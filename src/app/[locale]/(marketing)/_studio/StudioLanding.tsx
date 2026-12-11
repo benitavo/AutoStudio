@@ -16,6 +16,9 @@ import { Logo } from '@/components/Logo'
 import { BillingIntervalSwitch } from '@/components/BillingIntervalSwitch'
 import { plansFor, shownPrice, yearlyPercent, type PricedPlan } from '@/lib/plan-price'
 import type { BillingInterval } from '@/lib/billing-interval'
+import { LanguageSelect } from '@/components/LanguageSelect'
+import { INTL } from '@/i18n/tr-core'
+import type { Locale } from '@/i18n/routing'
 
 // The 3D scene loads after the text: the page reads before a single texture arrives.
 const StudioCanvas = dynamic(() => import('./StudioCanvas'), { ssr: false })
@@ -142,7 +145,7 @@ export function StudioLanding({ plans }: { plans: StudioPlan[] }) {
 
   const live = webgl === true && !reduced
   const still = stillFor(chapter, decor)
-  const fmt = (n: number) => new Intl.NumberFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)
+  const fmt = (n: number) => new Intl.NumberFormat(INTL[locale as Locale], { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)
 
   return (
     <div
@@ -246,7 +249,7 @@ export function StudioLanding({ plans }: { plans: StudioPlan[] }) {
                       {price > 0 && <span className="text-sm" style={{ color: '#BDB8AF' }}>{t('tarifs.perMonth')}</span>}
                       {shown.billedYearly !== undefined && <span className="w-full text-xs tabular-nums" style={{ color: '#BDB8AF' }}>{t('tarifs.billedYearly', { total: fmt(shown.billedYearly) })}</span>}
                       {promoPrice !== undefined && (
-                        <span className="w-full text-xs" style={{ color: C.tungsten }}>{plan.promoLabel ? `${plan.promoLabel} · ` : ''}{t('tarifs.firstYear')}</span>
+                        <span className="w-full text-xs" style={{ color: C.tungsten }}>{plan.promoLabel ? `${locale === 'fr' ? plan.promoLabel : t('tarifs.promo')} · ` : ''}{t('tarifs.firstYear')}</span>
                       )}
                     </div>
                     <p className="mt-2 text-sm tabular-nums" style={{ color: C.chalk }}>{t(shown.interval === 'year' ? 'tarifs.creditsYear' : 'tarifs.credits', { count: shown.credits })}</p>
@@ -410,6 +413,7 @@ function StudioHeader({ chapter }: { chapter: ChapterId }) {
           )}
         </nav>
         <div className="flex items-center gap-2 sm:gap-4">
+          <LanguageSelect dark className="max-sm:hidden" />
           <RouteLink href="/signin" className="hidden px-2 py-2 text-sm transition-colors hover:text-[#ECE8E1] sm:block" style={{ color: '#CFCAC1' }}>{t('signIn')}</RouteLink>
           {/* Outlined where the chapter has its own full button (pricing, contact): one filled
               button on screen at a time. */}

@@ -10,8 +10,11 @@ import RouteLink from 'next/link'
 import { PromoBanner } from './PromoBanner'
 import { trackEvent, ANALYTICS_EVENTS } from '@/lib/analytics/client'
 import { Logo } from '@/components/Logo'
+import { LanguageSelect } from '@/components/LanguageSelect'
+import { useTr } from '@/i18n/tr'
 
 export function Nav() {
+  const tr = useTr()
   const { data: session, status } = useSession()
   const isAuthenticated = status === 'authenticated' && !!session?.user
   const [scrolled, setScrolled]     = useState(false)
@@ -63,6 +66,18 @@ export function Nav() {
 
   if (onStudioHome) return null
 
+  // The articles and guides are written in French only.
+  const links = [
+    { label: tr('Le studio'), href: '/#studio' },
+    { label: tr('Tarifs'), href: '/#tarifs' },
+    ...(tr.locale === 'fr' ? [
+      { label: 'Fonctionnalités', href: '/features' },
+      { label: 'Guide', href: '/guide' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'À propos', href: '/about' },
+    ] : []),
+  ]
+
   return (
     <header ref={headerRef} className={cn(
       // Fully opaque — no backdrop-blur, no partial transparency. A fixed header re-blurring
@@ -84,14 +99,7 @@ export function Nav() {
 
         {/* Desktop links */}
         <ul className="hidden lg:flex items-center gap-1">
-          {[
-            { label: 'Le studio',         href: '/#studio' },
-            { label: 'Fonctionnalités',   href: '/features' },
-            { label: 'Tarifs',            href: '/#tarifs' },
-            { label: 'Guide',             href: '/guide' },
-            { label: 'Blog',              href: '/blog' },
-            { label: 'À propos',          href: '/about' },
-          ].map(item => (
+          {links.map(item => (
             <li key={item.href}>
               <Link href={item.href}
                 className="px-3 py-2 text-sm font-medium text-charcoal/60 hover:text-charcoal rounded-lg hover:bg-charcoal/[0.06] transition-all">
@@ -103,18 +111,18 @@ export function Nav() {
 
         {/* Actions */}
         <div className="hidden lg:flex items-center gap-3">
+          <LanguageSelect />
           {isAuthenticated ? (
             <RouteLink href="/app"
               className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-accent-500 hover:bg-accent-600 rounded-xl shadow-accent-sm transition-all">
-              <LayoutDashboard className="w-4 h-4" strokeWidth={2} />
-              Mon espace
-            </RouteLink>
+              <LayoutDashboard className="w-4 h-4" strokeWidth={2} />{tr('Mon espace')}</RouteLink>
           ) : (
+            <>
+            <RouteLink href="/signin" className="px-3 py-2 text-sm font-medium text-charcoal/60 hover:text-charcoal rounded-lg hover:bg-charcoal/[0.06] transition-all">{tr('Se connecter')}</RouteLink>
             <RouteLink href="/signup"
               onClick={() => trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId: 'nav_desktop', label: 'Essai gratuit', location: 'nav' })}
-              className="px-4 py-2 text-sm font-semibold text-white bg-accent-500 hover:bg-accent-600 rounded-xl shadow-accent-sm transition-all">
-              Essai gratuit
-            </RouteLink>
+              className="px-4 py-2 text-sm font-semibold text-white bg-accent-500 hover:bg-accent-600 rounded-xl shadow-accent-sm transition-all">{tr('Essai gratuit')}</RouteLink>
+            </>
           )}
         </div>
 
@@ -122,7 +130,7 @@ export function Nav() {
         <button
           className="lg:hidden p-3 -mr-3 rounded-lg text-charcoal/60 hover:text-charcoal hover:bg-charcoal/[0.06]"
           onClick={() => setMobileOpen(!mobileOpen)}
-          aria-label="Toggle menu"
+          aria-label={tr('Menu')}
         >
           {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -132,32 +140,25 @@ export function Nav() {
       {mobileOpen && (
         <div className="lg:hidden bg-offwhite border-t border-charcoal/[0.08]">
           <div className="page-container py-6 flex flex-col gap-2">
-            {[
-              { label: 'Le studio',         href: '/#studio' },
-              { label: 'Fonctionnalités',   href: '/features' },
-              { label: 'Tarifs',            href: '/#tarifs' },
-              { label: 'Guide',             href: '/guide' },
-              { label: 'Blog',              href: '/blog' },
-              { label: 'À propos',          href: '/about' },
-            ].map(item => (
+            {links.map(item => (
               <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)}
                 className="block px-4 py-3 rounded-xl text-sm font-medium text-charcoal/60 hover:text-charcoal hover:bg-charcoal/[0.06]">
                 {item.label}
               </Link>
             ))}
+            <LanguageSelect className="px-2" />
             <div className="mt-4 pt-4 border-t border-charcoal/[0.08] flex flex-col gap-3">
               {isAuthenticated ? (
                 <RouteLink href="/app" onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-2 py-3 rounded-xl bg-accent-500 text-sm font-semibold text-white">
-                  <LayoutDashboard className="w-4 h-4" strokeWidth={2} />
-                  Mon espace
-                </RouteLink>
+                  <LayoutDashboard className="w-4 h-4" strokeWidth={2} />{tr('Mon espace')}</RouteLink>
               ) : (
+                <>
+                <RouteLink href="/signin" onClick={() => setMobileOpen(false)} className="text-center py-3 rounded-xl border border-charcoal/15 text-sm font-semibold text-charcoal">{tr('Se connecter')}</RouteLink>
                 <RouteLink href="/signup"
                   onClick={() => { setMobileOpen(false); trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId: 'nav_mobile', label: 'Essai gratuit', location: 'nav' }) }}
-                  className="text-center py-3 rounded-xl bg-accent-500 text-sm font-semibold text-white">
-                  Essai gratuit
-                </RouteLink>
+                  className="text-center py-3 rounded-xl bg-accent-500 text-sm font-semibold text-white">{tr('Essai gratuit')}</RouteLink>
+                </>
               )}
             </div>
           </div>

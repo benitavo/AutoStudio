@@ -1,6 +1,7 @@
 // What a plan's card shows for an interval: the same figures on the home page, /pricing, the
 // billing page and the editor's payment window. Pure, for client components.
 import { yearlySaving, type BillingInterval } from './billing-interval'
+import type { Tr } from '@/i18n/tr-core'
 
 export interface PricedPlan {
   id: string
@@ -42,11 +43,11 @@ export function plansFor<T extends PricedPlan>(plans: T[], interval: BillingInte
   return plans.filter(p => interval === 'year' || !p.yearlyOnly)
 }
 
-export function euros(amount: number): string {
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 }).format(amount)
+export function euros(amount: number, intl: string): string {
+  return new Intl.NumberFormat(intl, { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(amount) ? 0 : 2, maximumFractionDigits: 2 }).format(amount)
 }
 
-export function creditsText(shown: ShownPrice): string {
-  const n = shown.credits.toLocaleString('fr-FR')
-  return `${n} crédit${shown.credits === 1 ? '' : 's'} / ${shown.interval === 'year' ? 'an, donnés en une fois' : 'mois'}`
+export function creditsText(shown: ShownPrice, tr: Tr): string {
+  const n = shown.credits.toLocaleString(tr.intl)
+  return tr(shown.interval === 'year' ? '{0} crédits / an, donnés en une fois' : '{0} crédits / mois', [n])
 }

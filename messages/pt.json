@@ -1,133 +1,133 @@
 {
   "nav": {
-    "pricing": "Pricing",
-    "about": "About",
-    "signIn": "Sign in",
-    "startFree": "Start free trial"
+    "pricing": "Preços",
+    "about": "Sobre nós",
+    "signIn": "Entrar",
+    "startFree": "Experimentar grátis"
   },
   "footer": {
-    "ctaTitle": "Ready to ship better listings?",
-    "ctaBody": "3 free photos. No card required. Cancel anytime.",
-    "ctaButton": "Start free trial",
-    "ctaSecondary": "Talk to sales",
-    "tagline": "AI photography for the automotive industry. Built in Europe.",
-    "copyright": "All rights reserved.",
-    "builtInEurope": "Built in Europe · GDPR compliant"
+    "ctaTitle": "Fotos dignas de um showroom.",
+    "ctaBody": "Primeira imagem grátis. Sem cartão bancário.",
+    "ctaButton": "Começar grátis",
+    "ctaSecondary": "Contactar",
+    "tagline": "Fotos de veículos com IA · AutoStudio, criado em França.",
+    "copyright": "Todos os direitos reservados.",
+    "builtInEurope": "Criado em França · Conforme ao RGPD"
   },
   "home": {},
   "pricing": {},
   "common": {},
   "studio": {
     "meta": {
-      "title": "AutoStudio — Votre voiture ne change pas. Son décor, si.",
-      "description": "AutoStudio remplace le fond de vos photos de véhicules par un décor de studio réaliste, sans toucher à la voiture. Premier rendu offert, sans carte bancaire."
+      "title": "AutoStudio — O seu carro não muda. O cenário, sim.",
+      "description": "O AutoStudio substitui o fundo das suas fotos de veículos por um estúdio realista, sem tocar no carro. Primeira imagem grátis, sem cartão bancário."
     },
     "nav": {
-      "label": "Chapitres",
-      "avant": "Avant",
-      "studio": "Le studio",
-      "fonds": "Les fonds",
-      "tarifs": "Tarifs",
-      "contact": "Contact",
-      "signIn": "Connexion",
-      "cta": "Essayer gratuitement",
-      "skip": "Aller au contenu",
-      "home": "AutoStudio, accueil",
+      "label": "Capítulos",
+      "avant": "Antes",
+      "studio": "O estúdio",
+      "fonds": "Os fundos",
+      "tarifs": "Preços",
+      "contact": "Contacto",
+      "signIn": "Entrar",
+      "cta": "Experimentar grátis",
+      "skip": "Ir para o conteúdo",
+      "home": "AutoStudio, início",
       "guides": "Guias",
       "features": "Funcionalidades"
     },
-    "scrollHint": "Faites défiler",
+    "scrollHint": "Deslize para baixo",
     "avant": {
-      "eyebrow": "01 — Avant",
-      "title": "Une photo d'annonce comme les autres.",
-      "body": "Un parking, un ciel gris, une lumière plate. C'est la photo que vous prenez chaque jour avec votre téléphone, et celle que vos acheteurs font défiler sans s'arrêter."
+      "eyebrow": "01 — Antes",
+      "title": "Uma foto de anúncio como as outras.",
+      "body": "Um parque de estacionamento, um céu cinzento, uma luz sem relevo. É a foto que tira todos os dias com o telemóvel, e aquela que os seus compradores passam sem parar."
     },
     "studio": {
-      "eyebrow": "02 — Le studio",
-      "title": "Votre voiture ne change pas. Son décor, si.",
-      "body": "AutoStudio remplace l'arrière-plan et garde le véhicule tel que vous l'avez photographié : carrosserie, jantes, vitres, plaque.",
-      "note": "Ce studio est un vrai rendu AutoStudio de cette photo. La voiture n'a pas bougé d'un pixel : seul le décor a été remplacé. (La photo de départ est un exemple généré, prise comme un garagiste le ferait.)"
+      "eyebrow": "02 — O estúdio",
+      "title": "O seu carro não muda. O cenário, sim.",
+      "body": "O AutoStudio substitui o fundo e mantém o veículo tal como o fotografou: carroçaria, jantes, vidros, matrícula.",
+      "note": "Este estúdio é uma imagem real do AutoStudio feita a partir desta foto. O carro não se mexeu um único píxel: só o cenário mudou. (A foto de partida é um exemplo gerado, tirada como um vendedor a tiraria.)"
     },
     "fonds": {
-      "eyebrow": "03 — Les fonds",
-      "title": "Glissez. Comparez.",
-      "body": "À gauche, la photo prise sur le parc. À droite, ce qu'AutoStudio en a fait. Faites glisser le curseur, changez de décor ou de voiture : la voiture ne bouge pas, seul le décor change.",
-      "pick": "Décor",
-      "pickCar": "Voiture",
-      "before": "Photo d'origine",
-      "after": "Rendu AutoStudio",
-      "handle": "Comparer la photo et le rendu",
-      "handleValue": "{percent} % de photo d'origine visible",
-      "beforeAlt": "Photo d'origine : {car} sur un parc de véhicules d'occasion",
-      "afterAlt": "Rendu AutoStudio : {car} dans le décor {decor}",
-      "honesty": "Vrais rendus AutoStudio en haute définition, montrés entiers et sans retouche. Les photos de départ sont des exemples générés, prises comme un garagiste le ferait sur son parc ; les voitures ne portent aucune marque.",
+      "eyebrow": "03 — Os fundos",
+      "title": "Deslize. Compare.",
+      "body": "À esquerda, a foto tirada no parque. À direita, o que o AutoStudio fez dela. Deslize o cursor, mude de cenário ou de carro: o carro não se mexe, só o cenário muda.",
+      "pick": "Cenário",
+      "pickCar": "Carro",
+      "before": "Foto original",
+      "after": "Imagem AutoStudio",
+      "handle": "Comparar a foto e a imagem",
+      "handleValue": "{percent} % da foto original visível",
+      "beforeAlt": "Foto original: {car} num parque de veículos usados",
+      "afterAlt": "Imagem AutoStudio: {car} no cenário {decor}",
+      "honesty": "Imagens reais do AutoStudio em alta definição, mostradas inteiras e sem retoques. As fotos de partida são exemplos gerados, tiradas como um vendedor as tiraria no seu parque; os carros não têm nenhuma marca.",
       "cars": {
         "coupe": "Coupé GT",
-        "suv": "SUV de luxe",
-        "berline": "Berline électrique",
-        "sportive": "Compacte sportive"
+        "suv": "SUV de luxo",
+        "berline": "Berlina elétrica",
+        "sportive": "Compacto desportivo"
       },
       "decors": {
         "showroom-nuit": {
-          "name": "Showroom du soir",
-          "desc": "Béton ciré, bois et éclairages LED chaleureux"
+          "name": "Showroom noturno",
+          "desc": "Betão polido, madeira e iluminação LED quente"
         },
         "studio-noir": {
-          "name": "Studio noir",
-          "desc": "Studio photo, fond noir infini, grande boîte à lumière"
+          "name": "Estúdio preto",
+          "desc": "Estúdio fotográfico, fundo preto infinito, grande caixa de luz"
         },
         "showroom-lumiere": {
-          "name": "Showroom lumière",
-          "desc": "Showroom vitré, sol de pierre clair, lumière du jour"
+          "name": "Showroom luminoso",
+          "desc": "Showroom envidraçado, chão de pedra clara, luz do dia"
         },
         "studio-blanc": {
-          "name": "Studio blanc",
-          "desc": "Cyclorama blanc, lumière douce, rendu catalogue"
+          "name": "Estúdio branco",
+          "desc": "Ciclorama branco, luz suave, estilo catálogo"
         }
       }
     },
     "tarifs": {
-      "eyebrow": "04 — Tarifs",
-      "title": "Commencez gratuitement.",
-      "body": "Chaque formule inclut des crédits mensuels. Les crédits achetés en plus n'expirent jamais.",
-      "free": "Gratuit",
-      "perMonth": "/mois",
-      "credits": "{count, plural, one {# crédit} other {# crédits}} par mois",
-      "firstYear": "la première année",
-      "popular": "Le plus choisi",
-      "ctaFree": "Commencer gratuitement",
-      "ctaPaid": "Créer mon compte",
-      "details": "Voir le détail des tarifs",
+      "eyebrow": "04 — Preços",
+      "title": "Comece grátis.",
+      "body": "Cada plano inclui créditos mensais. Os créditos comprados à parte nunca expiram.",
+      "free": "Grátis",
+      "perMonth": "/mês",
+      "credits": "{count, plural, one {# crédito} other {# créditos}} por mês",
+      "firstYear": "no primeiro ano",
+      "popular": "O mais escolhido",
+      "ctaFree": "Começar grátis",
+      "ctaPaid": "Criar a minha conta",
+      "details": "Ver os preços em detalhe",
       "plans": {
         "FREE": {
-          "name": "Découverte",
+          "name": "Descoberta",
           "features": [
-            "Tous les décors",
-            "Téléchargement HD"
+            "Todos os cenários",
+            "Transferência em HD"
           ]
         },
         "ESSENTIAL": {
-          "name": "Essentiel",
+          "name": "Essencial",
           "features": [
-            "Tous les décors",
-            "Téléchargement HD",
-            "Support prioritaire"
+            "Todos os cenários",
+            "Transferência em HD",
+            "Apoio prioritário"
           ]
         },
         "PRO": {
           "name": "Pro",
           "features": [
-            "Tous les décors",
-            "Téléchargement HD",
-            "Support dédié"
+            "Todos os cenários",
+            "Transferência em HD",
+            "Apoio dedicado"
           ]
         },
         "BUSINESS": {
           "name": "Business",
           "features": [
-            "Tous les décors",
-            "Téléchargement HD",
-            "Support dédié prioritaire"
+            "Todos os cenários",
+            "Transferência em HD",
+            "Apoio dedicado prioritário"
           ]
         },
         "MINI": {
@@ -139,88 +139,89 @@
         }
       },
       "billedYearly": "{total} faturados uma vez por ano",
-      "creditsYear": "{count, plural, one {# crédito} other {# créditos}} por ano, de uma só vez"
+      "creditsYear": "{count, plural, one {# crédito} other {# créditos}} por ano, de uma só vez",
+      "promo": "Oferta de lançamento"
     },
     "contact": {
-      "eyebrow": "05 — Contact",
-      "title": "Une question avant d'essayer ?",
+      "eyebrow": "05 — Contacto",
+      "title": "Alguma dúvida antes de experimentar?",
       "faq": [
         {
-          "q": "Comment fonctionne la génération de rendu ?",
-          "a": "Vous importez jusqu'à 5 photos du véhicule, choisissez l'un des 4 décors (showroom lumière, studio noir, studio blanc, showroom du soir) ou votre propre fond, et l'IA remplace l'arrière-plan en quelques secondes. Elle a pour consigne stricte de ne toucher ni à la carrosserie, ni aux vitres, ni aux jantes, ni à la plaque."
+          "q": "Como é gerada a imagem?",
+          "a": "Carrega até 5 fotos do veículo, escolhe um dos 4 cenários (showroom luminoso, estúdio preto, estúdio branco, showroom noturno) ou o seu próprio fundo, e a IA substitui o fundo em poucos segundos. Tem a instrução estrita de não tocar na carroçaria, nos vidros, nas jantes nem na matrícula."
         },
         {
-          "q": "Puis-je utiliser mon propre fond et mon logo ?",
-          "a": "Oui. Dans l'éditeur, choisissez « Votre propre fond » et importez une photo de votre showroom ou de votre atelier : elle reste mémorisée. Votre logo, ajouté une fois dans le kit de marque, peut être apposé sur chaque rendu, dans le coin de votre choix."
+          "q": "Posso usar o meu próprio fundo e o meu logótipo?",
+          "a": "Sim. No editor, escolha «O seu próprio fundo» e carregue uma foto do seu stand ou da sua oficina: fica guardada. O seu logótipo, adicionado uma vez no kit de marca, pode ser colocado em cada imagem, no canto que preferir."
         },
         {
-          "q": "Quelle qualité de photo est nécessaire ?",
-          "a": "Une photo prise avec un smartphone récent suffit largement. Photographiez en pleine lumière naturelle, de trois quarts avant, avec la carrosserie entière visible."
+          "q": "Que qualidade de foto é necessária?",
+          "a": "Basta uma foto tirada com um telemóvel recente. Fotografe com boa luz natural, a três quartos de frente, com toda a carroçaria visível."
         },
         {
-          "q": "Puis-je utiliser les rendus dans mes annonces ?",
-          "a": "Oui. Les rendus se téléchargent en haute résolution et s'utilisent librement dans vos annonces, sur vos réseaux sociaux ou votre site."
+          "q": "Posso usar as imagens nos meus anúncios?",
+          "a": "Sim. As imagens são transferidas em alta resolução e podem ser usadas livremente nos seus anúncios, nas redes sociais ou no seu site."
         },
         {
-          "q": "Puis-je publier ces vidéos sur mes réseaux ?",
-          "a": "Oui. Chaque rendu peut devenir une courte vidéo de présentation au format Reel, Story, paysage ou carré, prête à publier sur Instagram, Facebook, LinkedIn ou TikTok, sans montage."
+          "q": "Posso publicar os vídeos nas minhas redes?",
+          "a": "Sim. Cada imagem pode tornar-se um vídeo curto em formato Reel, Story, paisagem ou quadrado, pronto a publicar no Instagram, Facebook, LinkedIn ou TikTok, sem montagem."
         },
         {
-          "q": "Le rendu modifie-t-il le véhicule ?",
-          "a": "Il ne doit pas : seul l'arrière-plan est remplacé, et l'IA a pour consigne de conserver à l'identique la carrosserie, la peinture, les jantes, les vitres et la plaque. Comme pour toute photo d'annonce, relisez le rendu avant de le publier : si un détail du véhicule a bougé, relancez la génération ou corrigez-le avec la retouche."
+          "q": "A imagem altera o veículo?",
+          "a": "Não deve: só o fundo é substituído, e a IA tem a instrução de manter idênticas a carroçaria, a pintura, as jantes, os vidros e a matrícula. Como em qualquer foto de anúncio, reveja a imagem antes de a publicar: se algum detalhe do veículo tiver mudado, gere de novo ou corrija-o com o retoque."
         },
         {
-          "q": "Mon premier rendu est-il vraiment gratuit ?",
-          "a": "Oui, sans condition. Créez votre compte, importez votre photo, choisissez votre décor et générez votre premier rendu, sans carte bancaire ni engagement."
+          "q": "A minha primeira imagem é mesmo grátis?",
+          "a": "Sim, sem condições. Crie a sua conta, carregue a sua foto, escolha o cenário e gere a sua primeira imagem, sem cartão bancário nem compromisso."
         }
       ],
-      "ctaTitle": "Votre prochaine photo, en studio.",
-      "ctaBody": "Premier rendu offert, sans carte bancaire.",
-      "ctaButton": "Essayer gratuitement",
-      "write": "Nous écrire"
+      "ctaTitle": "A sua próxima foto, em estúdio.",
+      "ctaBody": "Primeira imagem grátis, sem cartão bancário.",
+      "ctaButton": "Experimentar grátis",
+      "write": "Escreva-nos"
     },
     "own": {
-      "eyebrow": "Votre décor, votre logo",
-      "title": "Votre showroom. Votre marque.",
-      "body": "Les quatre décors ne vous ressemblent pas ? Importez une photo de votre showroom, de votre atelier ou de votre cour : AutoStudio y installe chaque voiture, avec la lumière et les ombres du lieu.",
+      "eyebrow": "O seu cenário, o seu logótipo",
+      "title": "O seu stand. A sua marca.",
+      "body": "Os quatro cenários não combinam consigo? Carregue uma foto do seu stand, da sua oficina ou do seu pátio: o AutoStudio coloca aí cada carro, com a luz e as sombras do local.",
       "points": [
-        "Votre photo de fond est mémorisée : une seule fois, puis un clic pour chaque voiture.",
-        "Votre logo, enregistré dans le kit de marque, est apposé tel quel dans le coin de votre choix, jamais redessiné par l'IA.",
-        "Toutes vos annonces portent votre lieu et votre marque, comme une vitrine."
+        "A sua foto de fundo fica guardada: uma só vez, e depois um clique por carro.",
+        "O seu logótipo, guardado no kit de marca, é colocado tal como está no canto que escolher; a IA nunca o redesenha.",
+        "Todos os seus anúncios mostram o seu espaço e a sua marca, como uma montra."
       ],
-      "place": "Votre lieu",
-      "car": "Votre voiture",
-      "result": "Le rendu, avec votre logo",
-      "placeAlt": "Photo d'un showroom vide, importée comme fond personnalisé",
-      "carAlt": "Photo de départ d'un coupé GT gris sur un parc de véhicules d'occasion",
-      "resultAlt": "Rendu AutoStudio : le coupé GT dans le showroom, avec un logo en bas à droite",
-      "honesty": "Vrai rendu AutoStudio, logo posé par le même code que l'éditeur. Pour la démonstration, le showroom et la photo du coupé ont été générés et le logo « Votre garage » est fictif : avec votre photo et votre logo, le rendu est le vôtre."
+      "place": "O seu espaço",
+      "car": "O seu carro",
+      "result": "A imagem, com o seu logótipo",
+      "placeAlt": "Foto de um showroom vazio, carregada como fundo próprio",
+      "carAlt": "Foto de partida de um coupé GT cinzento num parque de veículos usados",
+      "resultAlt": "Imagem AutoStudio: o coupé GT no showroom, com um logótipo em baixo à direita",
+      "honesty": "Imagem real do AutoStudio, com o logótipo colocado pelo mesmo código do editor. Para a demonstração, o showroom e a foto do coupé foram gerados e o logótipo «Votre garage» é fictício: com a sua foto e o seu logótipo, a imagem é sua."
     },
     "batch": {
-      "eyebrow": "Plusieurs photos d'un coup",
-      "title": "Cinq photos. Une minute.",
-      "body": "Glissez toutes les vues extérieures d'un véhicule, ou cinq voitures différentes, en une seule fois. Elles sont traitées en même temps, dans le même décor : comptez 30 à 90 secondes pour tout le lot. Pendant ce temps, vous faites autre chose.",
+      "eyebrow": "Várias fotos de uma vez",
+      "title": "Cinco fotos. Um minuto.",
+      "body": "Arraste todas as vistas exteriores de um veículo, ou cinco carros diferentes, de uma só vez. São tratadas ao mesmo tempo, no mesmo cenário: conte com 30 a 90 segundos para todo o lote. Entretanto, trate de outra coisa.",
       "points": [
-        "Jusqu'à 5 photos par lot : JPG, PNG ou HEIC d'iPhone, jusqu'à 20 Mo chacune",
-        "Toutes rendues en parallèle, dans le même décor : une vitrine homogène",
-        "Plus de voiture à déplacer, plus de détourage à la main"
+        "Até 5 fotos por lote: JPG, PNG ou HEIC de iPhone, até 20 MB cada",
+        "Todas geradas em paralelo, no mesmo cenário: uma montra uniforme",
+        "Sem carros para mudar de sítio, sem recortes à mão"
       ],
-      "dropped": "4 photos importées",
-      "rendered": "4 rendus, même décor",
-      "renderAlt": "Rendu {n} du lot, dans le décor showroom lumière",
-      "caption": "Vrais rendus AutoStudio de quatre photos (exemples générés), traités en un seul lot dans le décor showroom lumière. L'apparition une à une illustre le traitement.",
-      "calcTitle": "Votre temps gagné",
-      "calcBody": "Entrez vos chiffres : le calcul compare le temps que vous passez aujourd'hui sur vos photos (déplacer la voiture, détourer, retoucher) à celui d'un lot AutoStudio.",
-      "vehicles": "Véhicules photographiés",
-      "photos": "Photos extérieures",
-      "minutes": "Votre temps aujourd'hui",
-      "perMonth": "par mois",
-      "perVehicle": "par véhicule",
-      "perPhoto": "min par photo",
-      "today": "Aujourd'hui",
-      "withUs": "Avec AutoStudio",
-      "saved": "Temps gagné chaque mois",
-      "assumption": "Hypothèse : {min} minutes de votre temps par véhicule avec AutoStudio (importer le lot, relire les rendus). Un calcul indicatif sur vos chiffres, pas une promesse."
+      "dropped": "4 fotos carregadas",
+      "rendered": "4 imagens, mesmo cenário",
+      "renderAlt": "Imagem {n} do lote, no cenário showroom luminoso",
+      "caption": "Imagens reais do AutoStudio a partir de quatro fotos (exemplos gerados), tratadas num só lote no cenário showroom luminoso. O aparecimento uma a uma ilustra o tratamento.",
+      "calcTitle": "O tempo que ganha",
+      "calcBody": "Introduza os seus números: o cálculo compara o tempo que dedica hoje às suas fotos (mudar o carro de sítio, recortar, retocar) com o de um lote AutoStudio.",
+      "vehicles": "Veículos fotografados",
+      "photos": "Fotos exteriores",
+      "minutes": "O seu tempo hoje",
+      "perMonth": "por mês",
+      "perVehicle": "por veículo",
+      "perPhoto": "min por foto",
+      "today": "Hoje",
+      "withUs": "Com o AutoStudio",
+      "saved": "Tempo ganho por mês",
+      "assumption": "Hipótese: {min} minutos do seu tempo por veículo com o AutoStudio (carregar o lote, rever as imagens). Um cálculo indicativo com os seus números, não uma promessa."
     }
   }
 }

@@ -3,6 +3,7 @@
 import { createContext, useContext, type ReactNode } from 'react'
 import { signIn } from 'next-auth/react'
 import { GoogleIcon } from '@/components/GoogleIcon'
+import { useTr } from '@/i18n/tr'
 
 // Whether Google sign-in is configured is only known on the server (GOOGLE_CLIENT_ID/SECRET);
 // the auth layout passes it down to the client sign-in and sign-up pages through this context.
@@ -14,6 +15,7 @@ export function GoogleSignInProvider({ enabled, children }: { enabled: boolean; 
 
 // The Google button and the "ou avec e-mail" divider below it; nothing when Google isn't set up.
 export function GoogleSignInSection({ label, note }: { label: string; note?: ReactNode }) {
+  const tr = useTr()
   const enabled = useContext(GoogleSignInContext)
   if (!enabled) return null
 
@@ -31,7 +33,7 @@ export function GoogleSignInSection({ label, note }: { label: string; note?: Rea
 
       <div className="flex items-center gap-3 my-6">
         <div className="h-px flex-1 bg-charcoal/[0.08]" />
-        <span className="text-[11px] uppercase tracking-widest text-charcoal/35">ou avec e-mail</span>
+        <span className="text-[11px] uppercase tracking-widest text-charcoal/35">{tr('ou avec e-mail')}</span>
         <div className="h-px flex-1 bg-charcoal/[0.08]" />
       </div>
     </>

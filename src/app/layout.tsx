@@ -7,6 +7,9 @@ import { ChunkReloadGuard } from '@/components/ChunkReloadGuard'
 import { TranslationGuard } from '@/components/TranslationGuard'
 import { ConsentEarlyMark } from '@/components/consent/ConsentEarlyMark'
 import { SITE_URL, CALENDLY_URL } from '@/lib/site-config'
+import { TrProvider } from '@/i18n/tr'
+import { loadUiMessages } from '@/i18n/ui-messages'
+import { parseLocale } from '@/i18n/detect'
 import './globals.css'
 
 const inter = Inter({
@@ -35,7 +38,8 @@ export const metadata: Metadata = {
 }
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = await getLocale()
+  const locale = parseLocale(await getLocale()) ?? 'fr'
+  const messages = await loadUiMessages(locale)
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
@@ -56,7 +60,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {CALENDLY_URL && <link rel="preconnect" href="https://calendly.com" />}
       </head>
       <body className="bg-offwhite text-charcoal antialiased">
-        <Providers>{children}</Providers>
+        <TrProvider locale={locale} messages={messages}>
+          <Providers>{children}</Providers>
+        </TrProvider>
         <SpeedInsights />
       </body>
     </html>

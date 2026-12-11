@@ -8,6 +8,7 @@ import { signIn } from 'next-auth/react'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/meta'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
+import { useTr } from '@/i18n/tr'
 
 function validatePassword(pwd: string): string | null {
   if (pwd.length < 8)        return 'Le mot de passe doit contenir au moins 8 caractères.'
@@ -18,6 +19,7 @@ function validatePassword(pwd: string): string | null {
 }
 
 export default function SignUpPage() {
+  const tr = useTr()
   const router = useRouter()
   const [name, setName]         = useState('')
   const [companyName, setCompanyName] = useState('')
@@ -36,10 +38,10 @@ export default function SignUpPage() {
 
   const benefits = [
     freeCredits
-      ? `${freeCredits} crédit${freeCredits === 1 ? '' : 's'} offert${freeCredits === 1 ? '' : 's'} chaque mois, sans carte bancaire`
-      : 'Crédits gratuits chaque mois, sans carte bancaire',
-    'Résiliation à tout moment',
-    'Conforme RGPD · Données hébergées en France',
+      ? tr('{0} crédit{1} offert{2} chaque mois, sans carte bancaire', [freeCredits, freeCredits === 1 ? '' : 's', freeCredits === 1 ? '' : 's'])
+      : tr('Crédits gratuits chaque mois, sans carte bancaire'),
+    tr('Résiliation à tout moment'),
+    tr('Conforme RGPD · Données hébergées en France'),
   ]
 
   const pwdError = password.length > 0 ? validatePassword(password) : null
@@ -59,7 +61,7 @@ export default function SignUpPage() {
       })
       const body = await res.json()
       if (!res.ok) {
-        setError(body.error ?? 'Impossible de créer le compte.')
+        setError(tr(body.error ?? 'Impossible de créer le compte.'))
         setLoading(false)
         return
       }
@@ -71,7 +73,7 @@ export default function SignUpPage() {
 
       const signInResult = await signIn('credentials', { email, password, redirect: false })
       if (signInResult?.error) {
-        setError('Compte créé — veuillez vous connecter.')
+        setError(tr('Compte créé — veuillez vous connecter.'))
         setLoading(false)
         router.push('/signin')
         return
@@ -80,7 +82,7 @@ export default function SignUpPage() {
       router.push('/check-email')
       router.refresh()
     } catch {
-      setError('Une erreur est survenue. Veuillez réessayer.')
+      setError(tr('Une erreur est survenue. Veuillez réessayer.'))
       setLoading(false)
     }
   }
@@ -88,55 +90,47 @@ export default function SignUpPage() {
   return (
     <div>
       <div className="mb-7">
-        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">
-          Essai gratuit
-        </div>
-        <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">
-          Créer votre compte.
-        </h1>
-        <p className="text-charcoal/50 mt-2 text-[15px]">
-          Déjà membre ?{' '}
-          <Link href="/signin" className="text-accent-500 hover:text-accent-600 font-medium">Se connecter</Link>
+        <div className="text-xs font-semibold tracking-[0.16em] uppercase text-accent-500 mb-2">{tr('Essai gratuit')}</div>
+        <h1 className="font-display font-bold tracking-tight text-3xl xl:text-4xl leading-[1.1] text-charcoal">{tr('Créer votre compte.')}</h1>
+        <p className="text-charcoal/50 mt-2 text-[15px]">{tr('Déjà membre ?')}{' '}
+          <Link href="/signin" className="text-accent-500 hover:text-accent-600 font-medium">{tr('Se connecter')}</Link>
         </p>
       </div>
 
       <GoogleSignInSection
-        label="S'inscrire avec Google"
+        label={tr('S\'inscrire avec Google')}
         note={
-          <p className="text-[11.5px] text-charcoal/45 text-center mt-2">
-            Accès immédiat à votre espace — aucune vérification d&apos;e-mail nécessaire.
-          </p>
+          <p className="text-[11.5px] text-charcoal/45 text-center mt-2">{tr('Accès immédiat à votre espace — aucune vérification d\'e-mail nécessaire.')}</p>
         }
       />
 
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Nom complet" icon={User}>
+        <Field label={tr('Nom complet')} icon={User}>
           <input type="text" required autoComplete="name" value={name}
-            onChange={e => setName(e.target.value)} placeholder="Thomas Bernard" className="auth-input" />
+            onChange={e => setName(e.target.value)} placeholder={tr('Thomas Bernard')} className="auth-input" />
         </Field>
 
-        <Field label="Nom de l'entreprise (optionnel)" icon={Building2}>
+        <Field label={tr('Nom de l\'entreprise (optionnel)')} icon={Building2}>
           <input type="text" autoComplete="organization" value={companyName}
-            onChange={e => setCompanyName(e.target.value)} placeholder="Concession Bernard" className="auth-input" />
+            onChange={e => setCompanyName(e.target.value)} placeholder={tr('Concession Bernard')} className="auth-input" />
         </Field>
 
-        <Field label="Email" icon={Mail}>
+        <Field label={tr('Email')} icon={Mail}>
           <input type="email" required autoComplete="email" value={email}
-            onChange={e => setEmail(e.target.value)} placeholder="vous@exemple.fr" className="auth-input" />
+            onChange={e => setEmail(e.target.value)} placeholder={tr('vous@exemple.fr')} className="auth-input" />
         </Field>
 
         <div className="space-y-1.5">
-          <label className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">Mot de passe</label>
+          <label className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">{tr('Mot de passe')}</label>
           <div className="relative">
             <KeyRound className="w-4 h-4 text-charcoal/35 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" strokeWidth={1.75} />
             <input type="password" required autoComplete="new-password" value={password}
-              onChange={e => setPassword(e.target.value)} placeholder="8 caractères minimum" className="auth-input" />
+              onChange={e => setPassword(e.target.value)} placeholder={tr('8 caractères minimum')} className="auth-input" />
           </div>
           {pwdError && <p className="text-xs text-rose-500">{pwdError}</p>}
           {!pwdError && password.length >= 8 && (
             <p className="text-xs text-accent-600 flex items-center gap-1">
-              <Check className="w-3 h-3" strokeWidth={3} /> Parfait
-            </p>
+              <Check className="w-3 h-3" strokeWidth={3} />{' '}{tr('Parfait')}</p>
           )}
         </div>
 
@@ -148,15 +142,14 @@ export default function SignUpPage() {
           )}>
           {loading
             ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
-            : <><span>Créer mon compte</span><ArrowRight className="w-4 h-4" strokeWidth={2.5} /></>
+            : <><span>{tr('Créer mon compte')}</span><ArrowRight className="w-4 h-4" strokeWidth={2.5} /></>
           }
         </button>
 
-        <p className="text-xs text-charcoal/40 text-center leading-relaxed">
-          En créant un compte, vous acceptez nos{' '}
-          <Link href="/legal/terms" className="text-charcoal/60 underline-offset-2 hover:underline">CGU</Link>
-          {' '}et notre{' '}
-          <Link href="/legal/privacy" className="text-charcoal/60 underline-offset-2 hover:underline">Politique de confidentialité</Link>.
+        <p className="text-xs text-charcoal/40 text-center leading-relaxed">{tr('En créant un compte, vous acceptez nos')}{' '}
+          <Link href="/legal/terms" className="text-charcoal/60 underline-offset-2 hover:underline">{tr('CGU')}</Link>
+          {' '}{tr('et notre')}{' '}
+          <Link href="/legal/privacy" className="text-charcoal/60 underline-offset-2 hover:underline">{tr('Politique de confidentialité')}</Link>.
         </p>
       </form>
 

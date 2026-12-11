@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { useConsent } from './ConsentProvider'
+import { useTr } from '@/i18n/tr'
 
 // CNIL requires "refuse" to be exactly as easy and visually prominent as "accept" — no
 // dark pattern where accept is a bold brand-colored button and refuse is a faint link.
@@ -18,6 +19,7 @@ function CategoryToggle({ title, description, checked, onToggle }: {
   checked: boolean
   onToggle: () => void
 }) {
+  const tr = useTr()
   return (
     <div className="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-charcoal/[0.04] border border-charcoal/[0.08]">
       <div>
@@ -28,7 +30,7 @@ function CategoryToggle({ title, description, checked, onToggle }: {
         type="button"
         role="switch"
         aria-checked={checked}
-        aria-label={`Autoriser : ${title}`}
+        aria-label={tr('Autoriser : {0}', [title])}
         onClick={onToggle}
         className={cn(
           'hit-area shrink-0 w-11 h-6 rounded-full transition-colors relative',
@@ -45,6 +47,7 @@ function CategoryToggle({ title, description, checked, onToggle }: {
 }
 
 export function CookieBanner() {
+  const tr = useTr()
   const { status, bannerOpen, categories, acceptAll, rejectAll, savePreferences } = useConsent()
   const [showDetails, setShowDetails] = useState(false)
   const [draftMarketing, setDraftMarketing] = useState(categories.marketing)
@@ -72,7 +75,7 @@ export function CookieBanner() {
       data-pending={status === 'unknown' ? '' : undefined}
       role="dialog"
       aria-modal="false"
-      aria-label="Préférences de cookies"
+      aria-label={tr('Préférences de cookies')}
       className="fixed inset-x-0 bottom-0 z-[100] px-3 pb-3 sm:px-6 sm:pb-6"
     >
       <div
@@ -85,81 +88,57 @@ export function CookieBanner() {
                 2026-12-07): this short version keeps what consent needs (purposes, PostHog,
                 Meta and the transfer to Meta, a link to the full policy); the categories are
                 spelled out under « Personnaliser » and in the cookie policy. */}
-            <p className="sm:hidden text-sm text-charcoal/70 leading-relaxed mb-3">
-              Avec votre accord, nous utilisons des cookies de mesure d&apos;audience (PostHog) et
-              marketing (Meta, avec transfert de données à Meta). Les cookies nécessaires restent
-              toujours actifs.{' '}
-              <Link href="/legal/cookies" className="underline hover:text-charcoal">
-                En savoir plus
-              </Link>
+            <p className="sm:hidden text-sm text-charcoal/70 leading-relaxed mb-3">{tr('Avec votre accord, nous utilisons des cookies de mesure d\'audience (PostHog) et marketing (Meta, avec transfert de données à Meta). Les cookies nécessaires restent toujours actifs.')}{' '}
+              <Link href="/legal/cookies" className="underline hover:text-charcoal">{tr('En savoir plus')}</Link>
             </p>
-            <p className="hidden sm:block text-sm text-charcoal/70 leading-relaxed mb-4">
-              Nous utilisons des cookies nécessaires au fonctionnement d&apos;AutoStudio et, avec votre
-              consentement, des cookies de mesure d&apos;audience (PostHog) pour améliorer le site et
-              des cookies marketing (Meta/Facebook) pour mesurer l&apos;efficacité de nos publicités ;
-              ces derniers impliquent un transfert de données à Meta. Voir notre{' '}
-              <Link href="/legal/cookies" className="underline hover:text-charcoal">
-                politique de cookies
-              </Link>{' '}
-              et notre{' '}
-              <Link href="/legal/privacy" className="underline hover:text-charcoal">
-                politique de confidentialité
-              </Link>
+            <p className="hidden sm:block text-sm text-charcoal/70 leading-relaxed mb-4">{tr('Nous utilisons des cookies nécessaires au fonctionnement d\'AutoStudio et, avec votre consentement, des cookies de mesure d\'audience (PostHog) pour améliorer le site et des cookies marketing (Meta/Facebook) pour mesurer l\'efficacité de nos publicités ; ces derniers impliquent un transfert de données à Meta. Voir notre')}{' '}
+              <Link href="/legal/cookies" className="underline hover:text-charcoal">{tr('politique de cookies')}</Link>{' '}{tr('et notre')}{' '}
+              <Link href="/legal/privacy" className="underline hover:text-charcoal">{tr('politique de confidentialité')}</Link>
               .
             </p>
             {/* Phone: refuse and accept side by side at the same size, « Personnaliser » full
                 width under them (two rows instead of three). From sm: one row of three. */}
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
-              <button onClick={rejectAll} className={PRIMARY_BUTTON}>Tout refuser</button>
-              <button onClick={() => setShowDetails(true)} className={cn(OUTLINE_BUTTON, 'col-span-2 order-last sm:col-span-1 sm:order-none')}>Personnaliser</button>
-              <button onClick={acceptAll} className={PRIMARY_BUTTON}>Tout accepter</button>
+              <button onClick={rejectAll} className={PRIMARY_BUTTON}>{tr('Tout refuser')}</button>
+              <button onClick={() => setShowDetails(true)} className={cn(OUTLINE_BUTTON, 'col-span-2 order-last sm:col-span-1 sm:order-none')}>{tr('Personnaliser')}</button>
+              <button onClick={acceptAll} className={PRIMARY_BUTTON}>{tr('Tout accepter')}</button>
             </div>
           </>
         ) : (
           <>
-            <h2 className="font-display font-semibold text-charcoal text-base mb-1">
-              Personnaliser mes préférences
-            </h2>
-            <p className="text-xs text-charcoal/45 mb-4">
-              Choisissez les cookies que vous acceptez, catégorie par catégorie.
-            </p>
+            <h2 className="font-display font-semibold text-charcoal text-base mb-1">{tr('Personnaliser mes préférences')}</h2>
+            <p className="text-xs text-charcoal/45 mb-4">{tr('Choisissez les cookies que vous acceptez, catégorie par catégorie.')}</p>
 
             <div className="flex flex-col gap-3 mb-5">
               <div className="flex items-center justify-between gap-4 p-3.5 rounded-xl bg-charcoal/[0.04] border border-charcoal/[0.08]">
                 <div>
-                  <p className="text-sm font-semibold text-charcoal">Nécessaires</p>
-                  <p className="text-xs text-charcoal/50 mt-0.5">
-                    Indispensables au fonctionnement du site (connexion, sécurité). Toujours actifs.
-                  </p>
+                  <p className="text-sm font-semibold text-charcoal">{tr('Nécessaires')}</p>
+                  <p className="text-xs text-charcoal/50 mt-0.5">{tr('Indispensables au fonctionnement du site (connexion, sécurité). Toujours actifs.')}</p>
                 </div>
-                <span className="shrink-0 text-xs font-medium text-charcoal/40 px-2.5 py-1 rounded-full bg-charcoal/[0.08] whitespace-nowrap">
-                  Toujours actif
-                </span>
+                <span className="shrink-0 text-xs font-medium text-charcoal/40 px-2.5 py-1 rounded-full bg-charcoal/[0.08] whitespace-nowrap">{tr('Toujours actif')}</span>
               </div>
 
               <CategoryToggle
-                title="Mesure d'audience"
-                description="PostHog — statistiques de visite et enregistrement des sessions (champs de saisie masqués) pour améliorer le site."
+                title={tr('Mesure d\'audience')}
+                description={tr('PostHog — statistiques de visite et enregistrement des sessions (champs de saisie masqués) pour améliorer le site.')}
                 checked={draftAnalytics}
                 onToggle={() => setDraftAnalytics(v => !v)}
               />
 
               <CategoryToggle
-                title="Marketing"
-                description="Meta (Facebook) Pixel — mesure de l'efficacité publicitaire. Implique un transfert de données à Meta."
+                title={tr('Marketing')}
+                description={tr('Meta (Facebook) Pixel — mesure de l\'efficacité publicitaire. Implique un transfert de données à Meta.')}
                 checked={draftMarketing}
                 onToggle={() => setDraftMarketing(v => !v)}
               />
             </div>
 
             <div className="flex flex-col sm:flex-row gap-2.5">
-              <button onClick={() => setShowDetails(false)} className={OUTLINE_BUTTON}>Retour</button>
+              <button onClick={() => setShowDetails(false)} className={OUTLINE_BUTTON}>{tr('Retour')}</button>
               <button
                 onClick={() => savePreferences({ marketing: draftMarketing, analytics: draftAnalytics })}
                 className="flex-1 px-5 py-3 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-sm font-semibold transition-colors text-center"
-              >
-                Enregistrer mes choix
-              </button>
+              >{tr('Enregistrer mes choix')}</button>
             </div>
           </>
         )}

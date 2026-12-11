@@ -14,6 +14,9 @@ import { identifyUser, resetAnalyticsIdentity } from '@/lib/analytics/client'
 import { PromoBanner } from './PromoBanner'
 import { CREDITS_CHANGED_EVENT } from '@/lib/credits-events'
 import { Logo } from '@/components/Logo'
+import { useTr } from '@/i18n/tr'
+import { localizedPath } from '@/i18n/routing'
+import { LanguageSelect } from '@/components/LanguageSelect'
 
 const VERIFY_DISMISS_KEY = 'autostudio-verify-reminder-dismissed'
 
@@ -22,6 +25,7 @@ const VERIFY_DISMISS_KEY = 'autostudio-verify-reminder-dismissed'
 // marketing, billing) needs a verified email, so this stays visible until they either
 // verify or dismiss it for the session.
 function VerifyReminderBanner() {
+  const tr = useTr()
   const [dismissed, setDismissed] = useState(true)
   const [sending, setSending]     = useState(false)
   const [sent, setSent]           = useState(false)
@@ -40,12 +44,12 @@ function VerifyReminderBanner() {
       const res = await fetch('/api/auth/resend-verification', { method: 'POST' })
       if (!res.ok) {
         const d = await res.json().catch(() => ({}))
-        setError(d.error ?? 'Erreur inconnue')
+        setError(tr(d.error ?? 'Erreur inconnue'))
       } else {
         setSent(true)
       }
     } catch {
-      setError('Erreur inconnue')
+      setError(tr('Erreur inconnue'))
     } finally {
       setSending(false)
     }
@@ -61,18 +65,16 @@ function VerifyReminderBanner() {
       <AlertCircle className="w-4 h-4 text-amber-500 shrink-0" strokeWidth={1.75} />
       <span className="flex-1 min-w-0 text-amber-900">
         {sent
-          ? 'E-mail de vérification envoyé — pensez à vérifier vos spams.'
-          : 'Vérifiez votre e-mail pour générer d\'autres rendus et accéder à la facturation.'}
+          ? tr('E-mail de vérification envoyé — pensez à vérifier vos spams.')
+          : tr('Vérifiez votre e-mail pour générer d\'autres rendus et accéder à la facturation.')}
       </span>
       {!sent && (
         <button onClick={resend} disabled={sending}
           className="inline-flex items-center gap-1.5 text-amber-700 hover:text-amber-900 font-semibold whitespace-nowrap disabled:opacity-60">
-          {sending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
-          Renvoyer l&apos;e-mail
-        </button>
+          {sending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}{tr('Renvoyer l\'e-mail')}</button>
       )}
       {error && <span className="text-rose-600 text-xs whitespace-nowrap">{error}</span>}
-      <button onClick={dismiss} aria-label="Masquer" className="text-amber-400 hover:text-amber-700 shrink-0">
+      <button onClick={dismiss} aria-label={tr('Masquer')} className="text-amber-400 hover:text-amber-700 shrink-0">
         <X className="w-4 h-4" />
       </button>
     </div>
@@ -118,6 +120,7 @@ export default function AppLayoutClient({
   initialWorkspace: InitialWorkspace | null
   emailVerified: boolean
 }) {
+  const tr = useTr()
   const pathname          = usePathname()
   const router            = useRouter()
   const { data: session } = useSession()
@@ -160,10 +163,10 @@ export default function AppLayoutClient({
   const nav = ws?.isSuperuser
     ? [
         ...NAV,
-        { label: 'Admin utilisateurs', href: '/app/admin/users',   icon: Users },
-        { label: 'Admin tarifs',       href: '/app/admin/pricing', icon: ShieldCheck },
-        { label: 'Admin avis',         href: '/app/admin/reviews', icon: MessageSquare },
-        { label: 'Admin feedback',     href: '/app/admin/feedback', icon: Gift },
+        { label: tr('Admin utilisateurs'), href: '/app/admin/users',   icon: Users },
+        { label: tr('Admin tarifs'),       href: '/app/admin/pricing', icon: ShieldCheck },
+        { label: tr('Admin avis'),         href: '/app/admin/reviews', icon: MessageSquare },
+        { label: tr('Admin feedback'),     href: '/app/admin/feedback', icon: Gift },
       ]
     : NAV
 
@@ -177,7 +180,7 @@ export default function AppLayoutClient({
   // The server-rendered summary comes first: useSession() is always empty while this renders on
   // the server, so the sidebar used to show "You" until the client session had loaded.
   const displayName = initialWorkspace?.name ?? initialWorkspace?.email
-    ?? session?.user?.name ?? session?.user?.email ?? 'Vous'
+    ?? session?.user?.name ?? session?.user?.email ?? tr('Vous')
   const planLabel   = ws?.plan ? ws.plan.charAt(0) + ws.plan.slice(1).toLowerCase() : '—'
   const avatarChar  = displayName.charAt(0).toUpperCase()
 
@@ -185,7 +188,7 @@ export default function AppLayoutClient({
     <div className="min-h-screen bg-offwhite text-charcoal flex">
       {/* Sidebar */}
       <aside className="hidden lg:flex w-[210px] shrink-0 flex-col border-r border-accent-100 bg-white">
-        <Link href="/" className="flex items-center h-24 px-5 border-b border-accent-100">
+        <Link href={localizedPath('/', tr.locale)} className="flex items-center h-24 px-5 border-b border-accent-100">
           <Logo className="w-full" />
         </Link>
 
@@ -204,7 +207,7 @@ export default function AppLayoutClient({
                 )}>
                 {active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-accent-500" />}
                 <item.icon className={cn('w-[17px] h-[17px] shrink-0', active ? 'text-accent-600' : 'text-charcoal/35')} strokeWidth={1.75} />
-                {item.label}
+                {tr(item.label)}
               </Link>
             )
           })}
@@ -223,12 +226,13 @@ export default function AppLayoutClient({
             )}
           >
             <span className={cn('text-xs', ws?.creditsRemaining === 0 ? 'text-rose-600' : 'text-charcoal/50')}>
-              {ws?.creditsRemaining === 0 ? "S'abonner" : 'Crédits'}
+              {ws?.creditsRemaining === 0 ? tr('S\'abonner') : tr('Crédits')}
             </span>
             <span className={cn('text-sm font-semibold tabular-nums', ws?.creditsRemaining === 0 ? 'text-rose-700' : 'text-accent-700')}>
-              {ws ? ws.creditsRemaining.toLocaleString('fr-FR') : '—'}
+              {ws ? ws.creditsRemaining.toLocaleString(tr.intl) : '—'}
             </span>
           </Link>
+          <LanguageSelect />
           <div className="flex items-center gap-2 px-2 py-1.5">
             <div className="w-7 h-7 rounded-lg bg-accent-100 border border-accent-200 flex items-center justify-center shrink-0">
               <span className="text-xs font-bold text-accent-600">{avatarChar}</span>
@@ -240,8 +244,8 @@ export default function AppLayoutClient({
             <button
               onClick={handleSignOut}
               className="text-charcoal/30 hover:text-rose-500 transition-colors p-1 rounded hover:bg-rose-50"
-              title="Déconnexion"
-              aria-label="Déconnexion"
+              title={tr('Déconnexion')}
+              aria-label={tr('Déconnexion')}
             >
               <LogOut className="w-3.5 h-3.5" strokeWidth={1.75} />
             </button>
@@ -269,7 +273,7 @@ export default function AppLayoutClient({
               className={cn('flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors',
                 active ? 'text-accent-600' : 'text-charcoal/40')}>
               <it.icon className="w-5 h-5" strokeWidth={1.75} />
-              <span className="text-[11px] font-medium">{it.label}</span>
+              <span className="text-[11px] font-medium">{tr(it.label)}</span>
             </Link>
           )
         })}

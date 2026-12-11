@@ -2,6 +2,7 @@ import { Resend } from 'resend'
 import { SITE_URL, EMAIL_FROM, CONTACT_EMAIL } from './site-config'
 import { db } from './db'
 import { unsubscribeLinks } from './unsubscribe'
+import { getTr } from '@/i18n/tr.server'
 
 const FROM     = EMAIL_FROM
 const REPLY_TO = CONTACT_EMAIL
@@ -91,10 +92,10 @@ async function sendEmail(opts: {
 
 // ── Shared layout ─────────────────────────────────────────────────────────────
 
-function layout(content: string): string {
+function layout(content: string, lang = 'fr'): string {
   return `
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="${lang}">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#F7F8FA;font-family:system-ui,sans-serif">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#F7F8FA;padding:40px 16px">
@@ -198,40 +199,41 @@ export async function sendInvoiceEmail(to: string, invoice: InvoiceData) {
 // ── 3. Email de vérification d'adresse ──────────────────────────────────────
 
 export async function sendVerificationEmail(to: string, verifyLink: string) {
+  // In the language of the request that asks for it (sign-up, resend).
+  const tr = await getTr()
   await sendEmail({
     to,
-    subject: 'Vérifiez votre adresse email — AutoStudio',
-    text: `Bonjour,\n\nCliquez sur ce lien pour confirmer votre adresse email (valable 24h) :\n${verifyLink}\n\nSi vous n'avez pas créé de compte AutoStudio, ignorez cet email.\n\nL'équipe AutoStudio`,
+    subject: tr('Vérifiez votre adresse email — AutoStudio'),
+    text: `${tr('Cliquez sur le bouton ci-dessous pour activer votre compte. Ce lien est valable 24 heures.')}\n${verifyLink}\n\n${tr('Si vous n\'avez pas créé de compte AutoStudio, ignorez simplement cet email.')}\n\n${tr('L\'équipe AutoStudio')}`,
     html: layout(`
-      ${h1('Confirmez votre adresse email')}
-      ${p('Merci de vous être inscrit sur AutoStudio ! Cliquez sur le bouton ci-dessous pour activer votre compte.')}
-      ${p('Ce lien est valable <strong>24 heures</strong>.')}
+      ${h1(tr('Confirmez votre adresse email'))}
+      ${p(tr('Cliquez sur le bouton ci-dessous pour activer votre compte. Ce lien est valable 24 heures.'))}
       <div style="text-align:center;margin:28px 0">
-        ${btn(verifyLink, 'Confirmer mon adresse email →')}
+        ${btn(verifyLink, `${tr('Confirmer mon adresse email')} →`)}
       </div>
-      ${p('Si vous n\'avez pas créé de compte AutoStudio, ignorez simplement cet email.')}
-      <p style="margin:24px 0 0;font-size:13px;color:#aaa">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br>${verifyLink}</p>
-    `),
+      ${p(tr('Si vous n\'avez pas créé de compte AutoStudio, ignorez simplement cet email.'))}
+      <p style="margin:24px 0 0;font-size:13px;color:#aaa">${tr('Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :')}<br>${verifyLink}</p>
+    `, tr.locale),
   })
 }
 
 // ── 4. Email de réinitialisation de mot de passe ─────────────────────────────
 
 export async function sendPasswordResetEmail(to: string, resetLink: string) {
+  const tr = await getTr()
   await sendEmail({
     to,
-    subject: 'Réinitialiser votre mot de passe AutoStudio',
-    text: `Bonjour,\n\nVous avez demandé à réinitialiser votre mot de passe.\n\nCliquez sur ce lien (valable 1 heure) :\n${resetLink}\n\nSi vous n'avez pas fait cette demande, ignorez cet email.\n\nL'équipe AutoStudio`,
+    subject: tr('Réinitialiser votre mot de passe AutoStudio'),
+    text: `${tr('Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Ce lien est valable 1 heure.')}\n${resetLink}\n\n${tr('Si vous n\'avez pas fait cette demande, ignorez simplement cet email : votre mot de passe ne changera pas.')}\n\n${tr('L\'équipe AutoStudio')}`,
     html: layout(`
-      ${h1('Réinitialisation du mot de passe')}
-      ${p('Vous avez demandé à réinitialiser le mot de passe de votre compte AutoStudio.')}
-      ${p('Cliquez sur le bouton ci-dessous. Ce lien est valable <strong>1 heure</strong>.')}
+      ${h1(tr('Réinitialisation du mot de passe'))}
+      ${p(tr('Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Ce lien est valable 1 heure.'))}
       <div style="text-align:center;margin:28px 0">
-        ${btn(resetLink, 'Réinitialiser mon mot de passe →')}
+        ${btn(resetLink, `${tr('Réinitialiser mon mot de passe')} →`)}
       </div>
-      ${p('Si vous n\'avez pas fait cette demande, ignorez simplement cet email — votre mot de passe ne changera pas.')}
-      <p style="margin:24px 0 0;font-size:13px;color:#aaa">Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :<br>${resetLink}</p>
-    `),
+      ${p(tr('Si vous n\'avez pas fait cette demande, ignorez simplement cet email : votre mot de passe ne changera pas.'))}
+      <p style="margin:24px 0 0;font-size:13px;color:#aaa">${tr('Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :')}<br>${resetLink}</p>
+    `, tr.locale),
   })
 }
 

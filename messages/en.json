@@ -193,7 +193,8 @@
         }
       },
       "billedYearly": "{total} billed once a year",
-      "creditsYear": "{count, plural, one {# credit} other {# credits}} a year, all at once"
+      "creditsYear": "{count, plural, one {# credit} other {# credits}} a year, all at once",
+      "promo": "Launch offer"
     },
     "contact": {
       "eyebrow": "05 — Contact",

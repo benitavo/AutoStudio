@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Lightbulb } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useTr } from '@/i18n/tr'
 
 const TIPS = [
   {
@@ -20,6 +21,7 @@ const TIPS = [
 ]
 
 export default function TipCarousel() {
+  const tr = useTr()
   const [idx, setIdx] = useState(0)
   const tip = TIPS[idx]
 
@@ -30,11 +32,11 @@ export default function TipCarousel() {
           <Lightbulb className="w-4 h-4" />
         </div>
         <div>
-          <div className="text-[10px] font-semibold tracking-widest uppercase text-charcoal/40">Tip of the day</div>
-          <div className="text-[13px] font-medium">{tip.title}</div>
+          <div className="text-[10px] font-semibold tracking-widest uppercase text-charcoal/40">{tr('Astuce du jour')}</div>
+          <div className="text-[13px] font-medium">{tr(tip.title)}</div>
         </div>
       </div>
-      <p className="text-[13px] text-charcoal/60 leading-relaxed">{tip.body}</p>
+      <p className="text-[13px] text-charcoal/60 leading-relaxed">{tr(tip.body)}</p>
       <div className="flex items-center gap-1 mt-4">
         {TIPS.map((_, i) => (
           <button

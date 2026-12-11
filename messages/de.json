@@ -139,7 +139,8 @@
         }
       },
       "billedYearly": "{total} einmal jährlich berechnet",
-      "creditsYear": "{count, plural, one {# Credit} other {# Credits}} pro Jahr, auf einmal"
+      "creditsYear": "{count, plural, one {# Credit} other {# Credits}} pro Jahr, auf einmal",
+      "promo": "Einführungsangebot"
     },
     "contact": {
       "eyebrow": "05 — Contact",

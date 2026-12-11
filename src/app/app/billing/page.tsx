@@ -10,6 +10,7 @@ import { BillingIntervalSwitch } from '@/components/BillingIntervalSwitch'
 import { creditsText, euros, plansFor, shownPrice, yearlyPercent } from '@/lib/plan-price'
 import { firstPeriodTotal } from '@/lib/credit-code-total'
 import type { BillingInterval } from '@/lib/billing-interval'
+import { useTr } from '@/i18n/tr'
 
 interface PricingPlan {
   id: 'FREE' | 'MINI' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
@@ -85,6 +86,7 @@ const REASON_LABEL: Record<string, string> = {
 }
 
 export default function BillingPage() {
+  const tr = useTr()
   const searchParams = useSearchParams()
   const router = useRouter()
   const [showTopUp, setShowTopUp]         = useState(false)
@@ -224,7 +226,7 @@ export default function BillingPage() {
   const toggleCancellation = useCallback(async () => {
     if (!workspace?.workspaceId || cancelLoading) return
     const resume = workspace.cancelAtPeriodEnd
-    if (!resume && !window.confirm('Annuler votre abonnement ? Vous gardez votre plan et vos crédits jusqu’à la fin de la période payée.')) return
+    if (!resume && !window.confirm(tr('Annuler votre abonnement ? Vous gardez votre plan et vos crédits jusqu’à la fin de la période payée.'))) return
     setCancelLoading(true)
     setCancelError(null)
     try {
@@ -234,14 +236,14 @@ export default function BillingPage() {
         body: JSON.stringify({ workspaceId: workspace.workspaceId, resume }),
       })
       const d = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(d.message ?? d.error ?? 'Une erreur est survenue.')
+      if (!res.ok) throw new Error(tr(d.message ?? d.error ?? 'Une erreur est survenue.'))
       setWorkspace(prev => prev ? { ...prev, cancelAtPeriodEnd: !!d.cancelAtPeriodEnd, renewalDate: d.renewalDate ?? prev.renewalDate } : prev)
     } catch (e) {
-      setCancelError(e instanceof Error ? e.message : 'Une erreur est survenue.')
+      setCancelError(e instanceof Error ? e.message : tr('Une erreur est survenue.'))
     } finally {
       setCancelLoading(false)
     }
-  }, [workspace, cancelLoading])
+  }, [workspace, cancelLoading, tr])
 
   const openPortal = useCallback(async () => {
     if (!workspace?.workspaceId || portalLoading) return
@@ -270,11 +272,11 @@ export default function BillingPage() {
     const d = await res?.json().catch(() => null)
     if (!res?.ok || !d) {
       setCode(null)
-      setCodeError(d?.error ?? 'Le code n’a pas pu être vérifié. Réessayez.')
+      setCodeError(tr(d?.error ?? 'Le code n’a pas pu être vérifié. Réessayez.'))
       return
     }
     setCode({ code: d.code, firstPeriodCredits: d.firstPeriodCredits ?? undefined, firstPeriodMultiplier: d.firstPeriodMultiplier ?? undefined })
-  }, [workspaceId])
+  }, [workspaceId, tr])
 
   const linkCode = searchParams.get('code')
   useEffect(() => {
@@ -309,19 +311,19 @@ export default function BillingPage() {
       // misconfigured) returns a non-JSON body, and res.json() throwing was previously
       // swallowed silently here — the button just stopped spinning with zero explanation.
       const { url, error, message } = await res.json().catch(() => {
-        throw new Error('Le paiement est temporairement indisponible. Réessayez dans un instant.')
+        throw new Error(tr('Le paiement est temporairement indisponible. Réessayez dans un instant.'))
       })
-      if (!res.ok) throw new Error(message ?? error ?? 'Le paiement a échoué. Réessayez.')
+      if (!res.ok) throw new Error(tr(message ?? error ?? 'Le paiement a échoué. Réessayez.'))
       window.location.href = url
     } catch (e) {
-      setCheckoutError(e instanceof Error ? e.message : 'Le paiement a échoué. Réessayez.')
+      setCheckoutError(e instanceof Error ? e.message : tr('Le paiement a échoué. Réessayez.'))
       console.error('[billing] checkout error:', e)
       setCheckoutLoading(null)
     }
-  }, [workspace, pricing, code])
+  }, [workspace, pricing, code, tr])
 
   const renewalDateLabel = workspace?.renewalDate
-    ? new Date(workspace.renewalDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+    ? new Date(workspace.renewalDate).toLocaleDateString(tr.intl, { day: 'numeric', month: 'long', year: 'numeric' })
     : null
 
   return (
@@ -331,14 +333,11 @@ export default function BillingPage() {
         <div className="px-6 lg:px-10 py-8 lg:py-10 max-w-[1480px]">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
-              <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-600/80 mb-2">
-                Abonnement &amp; facturation
-              </div>
-              <h1 className="font-display font-bold tracking-tight text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-charcoal">
-                Plan {currentPlanMeta?.label ?? plan}
+              <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-accent-600/80 mb-2">{tr('Abonnement & facturation')}</div>
+              <h1 className="font-display font-bold tracking-tight text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-charcoal">{tr('Plan {0}', [tr(currentPlanMeta?.label ?? plan)])}
               </h1>
               <p className="text-charcoal/45 mt-2 text-[15px]">
-                {workspace ? `${totalCredits.toLocaleString('fr-FR')} crédits disponibles` : 'Chargement…'}
+                {workspace ? tr('{0} crédits disponibles', [totalCredits.toLocaleString(tr.intl)]) : tr('Chargement…')}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -347,7 +346,7 @@ export default function BillingPage() {
                 disabled={portalLoading || !workspace}
                 className="rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-5 py-2.5 font-semibold text-sm transition-colors"
               >
-                {portalLoading ? 'Ouverture…' : 'Gérer mon plan'}
+                {portalLoading ? tr('Ouverture…') : tr('Gérer mon plan')}
               </button>
             </div>
           </div>
@@ -361,32 +360,32 @@ export default function BillingPage() {
           <div className="rounded-2xl border border-accent-100 bg-white shadow-sm p-6">
             <div className="flex items-start justify-between mb-5">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">Plan actuel</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">{tr('Plan actuel')}</div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display font-bold text-2xl text-charcoal">
-                    {currentPlanMeta?.label ?? plan}
+                    {tr(currentPlanMeta?.label ?? plan)}
                   </span>
                   {!!currentPlanMeta?.price && (
-                    <span className="text-charcoal/40 text-sm">{yearlySub && currentPlanMeta.yearlyPrice ? `${euros(currentPlanMeta.yearlyPrice)}/an` : `${euros(currentPlanMeta.price)}/mois`}</span>
+                    <span className="text-charcoal/40 text-sm">{yearlySub && currentPlanMeta.yearlyPrice ? `${euros(currentPlanMeta.yearlyPrice, tr.intl)}/${tr('an')}` : `${euros(currentPlanMeta.price, tr.intl)}/${tr('mois')}`}</span>
                   )}
                 </div>
               </div>
               <span className="text-[10px] font-semibold uppercase tracking-wider bg-emerald-50 border border-emerald-200 text-emerald-700 px-2 py-0.5 rounded">
-                {plan === 'FREE' ? 'Gratuit' : workspace?.subscriptionStatus === 'active' ? 'Actif' : workspace?.subscriptionStatus}
+                {plan === 'FREE' ? tr('Gratuit') : workspace?.subscriptionStatus === 'active' ? tr('Actif') : workspace?.subscriptionStatus}
               </span>
             </div>
 
             <ul className="space-y-2 mb-5">
               <li className="flex items-center gap-2 text-sm text-charcoal/65">
                 <Check className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" strokeWidth={2.5} />
-                {monthlyAllotment.toLocaleString('fr-FR')} crédit{monthlyAllotment === 1 ? '' : 's'} / {yearlySub ? 'an' : 'mois'}
+                {tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
               </li>
               {renewalDateLabel && (
                 <li className="flex items-center gap-2 text-sm text-charcoal/65">
                   <Clock className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" strokeWidth={2} />
                   {workspace?.cancelAtPeriodEnd && plan !== 'FREE'
-                    ? `Se termine le ${renewalDateLabel}, puis passage au plan gratuit`
-                    : `Renouvellement le ${renewalDateLabel}`}
+                    ? tr('Se termine le {0}, puis passage au plan gratuit', [renewalDateLabel])
+                    : tr('Renouvellement le {0}', [renewalDateLabel])}
                 </li>
               )}
             </ul>
@@ -396,9 +395,7 @@ export default function BillingPage() {
                 onClick={openPortal}
                 disabled={portalLoading || !workspace}
                 className="hit-area relative text-accent-600 hover:text-accent-700 disabled:opacity-50 inline-flex items-center gap-1 text-sm font-medium"
-              >
-                Gérer mon plan
-                <ExternalLink className="w-3 h-3" strokeWidth={1.75} />
+              >{tr('Gérer mon plan')}<ExternalLink className="w-3 h-3" strokeWidth={1.75} />
               </button>
               {plan !== 'FREE' && plan !== 'UNLIMITED' && (
                 <button
@@ -406,7 +403,7 @@ export default function BillingPage() {
                   disabled={cancelLoading || !workspace}
                   className="text-charcoal/50 hover:text-charcoal/80 disabled:opacity-50 text-sm underline underline-offset-2"
                 >
-                  {cancelLoading ? '…' : workspace?.cancelAtPeriodEnd ? 'Reprendre l’abonnement' : 'Annuler l’abonnement'}
+                  {cancelLoading ? '…' : workspace?.cancelAtPeriodEnd ? tr('Reprendre l’abonnement') : tr('Annuler l’abonnement')}
                 </button>
               )}
             </div>
@@ -417,13 +414,13 @@ export default function BillingPage() {
           <div className="rounded-2xl border border-accent-100 bg-white shadow-sm p-6">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">{yearlySub ? 'Crédits de l’année' : 'Crédits mensuels'}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">{yearlySub ? tr('Crédits de l’année') : tr('Crédits mensuels')}</div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display font-bold text-2xl tabular-nums text-charcoal">
-                    {monthlyCredits.toLocaleString('fr-FR')}
+                    {monthlyCredits.toLocaleString(tr.intl)}
                   </span>
                   <span className="text-charcoal/40 text-sm tabular-nums">
-                    / {monthlyAllotment.toLocaleString('fr-FR')}
+                    / {monthlyAllotment.toLocaleString(tr.intl)}
                   </span>
                 </div>
               </div>
@@ -432,9 +429,7 @@ export default function BillingPage() {
                 disabled={!workspace}
                 className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-3 py-2.5 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               >
-                <Plus className="w-3 h-3" strokeWidth={2.5} />
-                Recharger
-              </button>
+                <Plus className="w-3 h-3" strokeWidth={2.5} />{tr('Recharger')}</button>
             </div>
 
             <div className="space-y-1.5 mb-4">
@@ -445,14 +440,14 @@ export default function BillingPage() {
                 />
               </div>
               <div className="flex justify-between text-xs text-charcoal/45">
-                <span><span className="tabular-nums text-charcoal/70">{Math.round(pct)}%</span> restants</span>
-                <span>Expirent en fin de cycle</span>
+                <span><span className="tabular-nums text-charcoal/70">{Math.round(pct)}%</span>{' '}{tr('restants')}</span>
+                <span>{tr('Expirent en fin de cycle')}</span>
               </div>
             </div>
 
             <div className="pt-3 border-t border-accent-100 flex items-center justify-between">
-              <div className="text-xs text-charcoal/45">Crédits achetés (n&apos;expirent jamais)</div>
-              <div className="font-display font-bold text-charcoal tabular-nums">{bonusCredits.toLocaleString('fr-FR')}</div>
+              <div className="text-xs text-charcoal/45">{tr('Crédits achetés (n\'expirent jamais)')}</div>
+              <div className="font-display font-bold text-charcoal tabular-nums">{bonusCredits.toLocaleString(tr.intl)}</div>
             </div>
           </div>
 
@@ -464,12 +459,10 @@ export default function BillingPage() {
             {cameFromUpgrade && (
               <div className="rounded-2xl border border-accent-200 bg-accent-50 px-5 py-4 mb-4 flex items-start gap-3">
                 <Sparkles className="w-5 h-5 text-accent-600 shrink-0 mt-0.5" strokeWidth={1.75} />
-                <p className="text-sm text-accent-800">
-                  Vous avez utilisé tous vos crédits ce mois-ci — abonnez-vous pour continuer à générer des rendus.
-                </p>
+                <p className="text-sm text-accent-800">{tr('Vous avez utilisé tous vos crédits ce mois-ci — abonnez-vous pour continuer à générer des rendus.')}</p>
               </div>
             )}
-            <h2 className="font-display font-bold text-lg text-charcoal mb-3">Changer de plan</h2>
+            <h2 className="font-display font-bold text-lg text-charcoal mb-3">{tr('Changer de plan')}</h2>
             {yearlyOn && <div className="mb-6"><BillingIntervalSwitch value={interval} onChange={setChosenInterval} percent={yearlyPercent(pricing.plans)} /></div>}
             <div className={cn('grid sm:grid-cols-2 gap-3 items-stretch', plansFor(pricing.plans, shownInterval).length > 4 ? 'lg:grid-cols-3 xl:grid-cols-5' : 'lg:grid-cols-4')}>
               {plansFor(pricing.plans, shownInterval).map((p) => {
@@ -501,42 +494,38 @@ export default function BillingPage() {
                         isPromo ? 'bg-rose-500' : 'bg-accent-500',
                       )}>
                         {isPromo ? <Sparkles className="w-3 h-3" /> : null}
-                        {isPromo ? pricing.promo!.label : 'Recommandé'}
+                        {isPromo ? (tr.locale === 'fr' ? pricing.promo!.label : tr('Offre de lancement')) : tr('Recommandé')}
                       </span>
                     )}
-                    <div className="font-display font-bold text-charcoal mb-1">{p.label}</div>
+                    <div className="font-display font-bold text-charcoal mb-1">{tr(p.label)}</div>
                     <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
                       {(isPromo || price.before !== undefined) && (
-                        <span className="text-sm line-through text-charcoal/30">{euros(isPromo ? pricing.promo!.originalPrice : price.before!)}</span>
+                        <span className="text-sm line-through text-charcoal/30">{euros(isPromo ? pricing.promo!.originalPrice : price.before!, tr.intl)}</span>
                       )}
                       <span className="text-2xl font-display font-bold text-charcoal">
-                        {isPromo ? euros(pricing.promo!.discountedPrice) : p.price > 0 ? euros(price.perMonth) : 'Gratuit'}
+                        {isPromo ? euros(pricing.promo!.discountedPrice, tr.intl) : p.price > 0 ? euros(price.perMonth, tr.intl) : tr('Gratuit')}
                       </span>
-                      {p.price > 0 && <span className="text-xs text-charcoal/40 font-normal">/mois</span>}
+                      {p.price > 0 && <span className="text-xs text-charcoal/40 font-normal">{tr('/mois')}</span>}
                     </div>
-                    {isPromo && <div className="text-[11px] font-semibold text-rose-500 mb-1">1ère année</div>}
+                    {isPromo && <div className="text-[11px] font-semibold text-rose-500 mb-1">{tr('1ère année')}</div>}
                     <div className="text-xs text-charcoal/50 mb-3">
-                      {price.billedYearly !== undefined && <span className="block">{euros(price.billedYearly)} facturés une fois par an</span>}
-                      {creditsText(price)}
+                      {price.billedYearly !== undefined && <span className="block">{tr('{0} facturés une fois par an', [euros(price.billedYearly, tr.intl)])}</span>}
+                      {creditsText(price, tr)}
                       {firstTotal > price.credits && (
-                        <span className="block font-semibold text-emerald-700">Avec {code!.code} : {firstTotal.toLocaleString('fr-FR')} crédits {price.interval === 'year' ? 'la première année' : 'le premier mois'}</span>
+                        <span className="block font-semibold text-emerald-700">{tr('Avec {0} : {1} crédits {2}', [code!.code, firstTotal.toLocaleString(tr.intl), price.interval === 'year' ? tr('la première année') : tr('le premier mois')])}</span>
                       )}
                     </div>
                     {PLAN_PITCH[p.id] && (
-                      <p className="text-xs text-charcoal/45 leading-relaxed mb-4">{PLAN_PITCH[p.id]}</p>
+                      <p className="text-xs text-charcoal/45 leading-relaxed mb-4">{tr(PLAN_PITCH[p.id])}</p>
                     )}
                     <div className="mt-auto">
                       {isCurrent ? (
-                        <span className="block text-center text-xs font-semibold uppercase tracking-wide text-accent-600 py-2">
-                          Plan actuel
-                        </span>
+                        <span className="block text-center text-xs font-semibold uppercase tracking-wide text-accent-600 py-2">{tr('Plan actuel')}</span>
                       ) : p.id === 'FREE' ? (
                         <button
                           onClick={openPortal}
                           className="w-full rounded-lg border border-accent-200 hover:bg-charcoal/[0.04] text-charcoal/70 text-sm font-semibold py-2 transition-colors"
-                        >
-                          Rétrograder
-                        </button>
+                        >{tr('Rétrograder')}</button>
                       ) : (
                         <button
                           onClick={() => startCheckout({ plan: p.id, interval: price.interval })}
@@ -548,7 +537,7 @@ export default function BillingPage() {
                               : 'border border-charcoal/[0.12] hover:border-accent-400 text-charcoal/70 hover:text-accent-600',
                           )}
                         >
-                          {checkoutLoading === p.id ? 'Redirection…' : <>{isSwitch ? (price.interval === 'year' ? 'Passer à l’annuel' : 'Passer au mensuel') : `Passer à ${p.label}`} <ArrowUpRight className="w-3.5 h-3.5" /></>}
+                          {checkoutLoading === p.id ? tr('Redirection…') : <>{isSwitch ? (price.interval === 'year' ? tr('Passer à l’annuel') : tr('Passer au mensuel')) : tr('Passer à {0}', [tr(p.label)])} <ArrowUpRight className="w-3.5 h-3.5" /></>}
                         </button>
                       )}
                     </div>
@@ -563,38 +552,36 @@ export default function BillingPage() {
             )}
             <div className="mt-4 flex flex-col items-center gap-2">
               {!codeOpen ? (
-                <button onClick={() => setCodeOpen(true)} className="hit-area relative text-sm text-charcoal/50 hover:text-charcoal underline underline-offset-2">J’ai un code</button>
+                <button onClick={() => setCodeOpen(true)} className="hit-area relative text-sm text-charcoal/50 hover:text-charcoal underline underline-offset-2">{tr('J’ai un code')}</button>
               ) : code ? (
-                <p className="text-sm text-emerald-700 font-medium">Code {code.code} appliqué. Choisissez votre formule.</p>
+                <p className="text-sm text-emerald-700 font-medium">{tr('Code {0} appliqué. Choisissez votre formule.', [code.code])}</p>
               ) : (
                 <form onSubmit={e => { e.preventDefault(); void applyCode(codeInput) }} className="flex gap-2">
-                  <input value={codeInput} onChange={e => setCodeInput(e.target.value.toUpperCase())} aria-label="Code" placeholder="Votre code" className="w-44 rounded-lg border border-charcoal/15 bg-white px-3 py-2 text-sm focus:outline-none focus:border-accent-400" />
-                  <button type="submit" className="rounded-lg border border-charcoal/15 px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-accent-400">Appliquer</button>
+                  <input value={codeInput} onChange={e => setCodeInput(e.target.value.toUpperCase())} aria-label={tr('Code')} placeholder={tr('Votre code')} className="w-44 rounded-lg border border-charcoal/15 bg-white px-3 py-2 text-sm focus:outline-none focus:border-accent-400" />
+                  <button type="submit" className="rounded-lg border border-charcoal/15 px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-accent-400">{tr('Appliquer')}</button>
                 </form>
               )}
               {codeError && <p role="alert" className="text-sm text-rose-600">{codeError}</p>}
             </div>
             <p className="flex items-center justify-center gap-1.5 text-xs text-charcoal/35 mt-4">
-              <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
-              Paiement sécurisé par Stripe · Résiliable à tout moment, sans engagement
-            </p>
+              <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />{tr('Paiement sécurisé par Stripe · Résiliable à tout moment, sans engagement')}</p>
           </div>
         )}
 
         {/* Credit history */}
         {history.length > 0 && (
           <div>
-            <h2 className="font-display font-bold text-lg text-charcoal mb-3">Historique des crédits</h2>
+            <h2 className="font-display font-bold text-lg text-charcoal mb-3">{tr('Historique des crédits')}</h2>
             <div className="rounded-2xl border border-accent-100 bg-white shadow-sm overflow-x-auto">
               <table className="w-full min-w-[420px] text-sm">
                 <tbody>
                   {history.map((tx) => (
                     <tr key={tx.id} className="border-b border-accent-50 last:border-0">
                       <td className="px-4 py-3 text-charcoal/60">
-                        {new Date(tx.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
+                        {new Date(tx.createdAt).toLocaleDateString(tr.intl, { day: 'numeric', month: 'short', year: 'numeric' })}
                       </td>
                       <td className="px-4 py-3 text-charcoal/70">
-                        {REASON_LABEL[tx.reason] ?? tx.reason}
+                        {tr(REASON_LABEL[tx.reason] ?? tx.reason)}
                         {tx.featureKey && <span className="text-charcoal/40"> · {tx.featureKey}</span>}
                       </td>
                       <td className={cn('px-4 py-3 text-right font-semibold tabular-nums', tx.delta >= 0 ? 'text-emerald-600' : 'text-charcoal/70')}>
@@ -634,6 +621,7 @@ function TopUpModal({
   onCheckout: (body: { pack: string }) => void
   loading: string | null
 }) {
+  const tr = useTr()
   const [selected, setSelected] = useState(packs[1]?.id ?? packs[0].id)
   const pack = packs.find((p) => p.id === selected)!
   const perCredit = pack.price / pack.credits
@@ -645,10 +633,8 @@ function TopUpModal({
         <div className="bg-white border border-accent-100 rounded-2xl w-full max-w-xl p-6 pointer-events-auto shadow-card">
           <div className="flex items-start justify-between mb-5">
             <div>
-              <h3 className="font-display font-semibold text-lg text-charcoal">Recharger des crédits</h3>
-              <p className="text-sm text-charcoal/45 mt-0.5">
-                Les achats ponctuels n&apos;expirent jamais.
-              </p>
+              <h3 className="font-display font-semibold text-lg text-charcoal">{tr('Recharger des crédits')}</h3>
+              <p className="text-sm text-charcoal/45 mt-0.5">{tr('Les achats ponctuels n\'expirent jamais.')}</p>
             </div>
             <button onClick={onClose} className="p-1 rounded hover:bg-accent-50 text-charcoal/40">
               <X className="w-4 h-4" strokeWidth={1.75} />
@@ -669,17 +655,17 @@ function TopUpModal({
               >
                 <div className="flex items-center gap-2 mb-1">
                   <Zap className="w-4 h-4 text-accent-500" strokeWidth={2} />
-                  <span className="font-display font-bold text-lg tabular-nums text-charcoal">{p.credits.toLocaleString('fr-FR')}</span>
+                  <span className="font-display font-bold text-lg tabular-nums text-charcoal">{p.credits.toLocaleString(tr.intl)}</span>
                 </div>
-                <span className="tabular-nums font-semibold text-charcoal">{euros(p.price)}</span>
+                <span className="tabular-nums font-semibold text-charcoal">{euros(p.price, tr.intl)}</span>
               </button>
             ))}
           </div>
 
           <div className="mt-5 rounded-xl border border-accent-100 bg-offwhite p-4 space-y-2 text-sm">
-            <div className="flex justify-between text-charcoal/60"><span>Crédits</span><span className="tabular-nums text-charcoal">{pack.credits.toLocaleString('fr-FR')}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix</span><span className="tabular-nums text-charcoal">{euros(pack.price)}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix / crédit</span><span className="tabular-nums text-charcoal">{euros(Math.round(perCredit * 100) / 100)}</span></div>
+            <div className="flex justify-between text-charcoal/60"><span>{tr('Crédits')}</span><span className="tabular-nums text-charcoal">{pack.credits.toLocaleString(tr.intl)}</span></div>
+            <div className="flex justify-between text-charcoal/60"><span>{tr('Prix')}</span><span className="tabular-nums text-charcoal">{euros(pack.price, tr.intl)}</span></div>
+            <div className="flex justify-between text-charcoal/60"><span>{tr('Prix / crédit')}</span><span className="tabular-nums text-charcoal">{euros(Math.round(perCredit * 100) / 100, tr.intl)}</span></div>
           </div>
 
           {error && (
@@ -690,20 +676,16 @@ function TopUpModal({
 
           <div className="flex items-center justify-between gap-2 mt-5">
             <p className="hidden sm:flex items-center gap-1.5 text-xs text-charcoal/35">
-              <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
-              Paiement sécurisé par Stripe
-            </p>
+              <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />{tr('Paiement sécurisé par Stripe')}</p>
             <div className="flex gap-2 ml-auto">
-              <button onClick={onClose} className="rounded-lg border border-accent-200 bg-white hover:bg-charcoal/[0.04] px-3.5 py-2 text-sm text-charcoal/60">
-                Annuler
-              </button>
+              <button onClick={onClose} className="rounded-lg border border-accent-200 bg-white hover:bg-charcoal/[0.04] px-3.5 py-2 text-sm text-charcoal/60">{tr('Annuler')}</button>
               <button
                 onClick={() => onCheckout({ pack: pack.id })}
                 disabled={loading === pack.id || !workspaceId}
                 className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-60 text-white px-4 py-2 text-sm font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Lock className="w-3.5 h-3.5" strokeWidth={2} />
-                {loading === pack.id ? 'Redirection…' : `Payer ${euros(pack.price)}`}
+                {loading === pack.id ? tr('Redirection…') : tr('Payer {0}', [euros(pack.price, tr.intl)])}
               </button>
             </div>
           </div>

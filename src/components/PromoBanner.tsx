@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { X, Copy, Check, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useTr } from '@/i18n/tr'
 
 interface Promo {
   label: string
@@ -20,6 +21,7 @@ const DISMISS_KEY = 'autostudio-promo-dismissed'
 // session only (not forever): someone dismissing it on day 1 of the promo shouldn't lose it
 // if they come back on day 20, still well within the window.
 export function PromoBanner({ ctaHref }: { ctaHref: string }) {
+  const tr = useTr()
   const [promo, setPromo] = useState<Promo | null>(null)
   const [dismissed, setDismissed] = useState(true) // starts hidden until we know both promo + dismissal state
   const [copied, setCopied] = useState(false)
@@ -39,7 +41,7 @@ export function PromoBanner({ ctaHref }: { ctaHref: string }) {
   // date stored as UTC midnight can display as the day before or after depending where the
   // visitor is (a real bug caught while testing this).
   const endDateLabel = promo.endDate
-    ? new Date(promo.endDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', timeZone: 'UTC' })
+    ? new Date(promo.endDate).toLocaleDateString(tr.intl, { day: 'numeric', month: 'long', timeZone: 'UTC' })
     : null
 
   const dismiss = () => {
@@ -63,18 +65,17 @@ export function PromoBanner({ ctaHref }: { ctaHref: string }) {
         <span className="text-charcoal/50 hidden sm:inline">·</span>
         <span>
           <span className="line-through text-charcoal/40 mr-1">{promo.originalPrice}€</span>
-          <span className="font-bold text-accent-300">{promo.discountedPrice}€/mois</span> la 1ère année
-        </span>
+          <span className="font-bold text-accent-300">{tr('{0}€/mois', [promo.discountedPrice])}</span>{' '}{tr('la 1ère année')}</span>
         <span className="text-charcoal/50 hidden sm:inline">·</span>
         <button
           onClick={copyCode}
           className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/10 hover:bg-white/15 border border-white/15 font-mono text-xs transition-colors"
-          aria-label="Copier le code promo"
+          aria-label={tr('Copier le code promo')}
         >
           {copied ? <Check className="w-3 h-3 text-accent-300" /> : <Copy className="w-3 h-3 text-charcoal/60" />}
           {promo.code}
         </button>
-        {endDateLabel && <span className="text-charcoal/40 text-xs hidden md:inline">jusqu&apos;au {endDateLabel}</span>}
+        {endDateLabel && <span className="text-charcoal/40 text-xs hidden md:inline">{tr('jusqu\'au {0}', [endDateLabel])}</span>}
         {/* Plain <a>, not next/link — this component renders inside both the marketing site
             (locale-prefixed routes, e.g. /fr/pricing) and the app shell (/app/* explicitly
             bypasses locale routing in middleware.ts), so no single Link helper is correct for
@@ -82,13 +83,11 @@ export function PromoBanner({ ctaHref }: { ctaHref: string }) {
         <a
           href={ctaHref}
           className="ml-1 inline-flex items-center px-3 py-1 rounded-lg bg-accent-500 hover:bg-accent-400 text-white font-semibold text-xs transition-colors"
-        >
-          En profiter
-        </a>
+        >{tr('En profiter')}</a>
       </div>
       <button
         onClick={dismiss}
-        aria-label="Masquer"
+        aria-label={tr('Masquer')}
         className={cn(
           'absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-charcoal/40 hover:text-charcoal hover:bg-white/10 transition-colors',
         )}

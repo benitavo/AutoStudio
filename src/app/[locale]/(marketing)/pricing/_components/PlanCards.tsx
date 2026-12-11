@@ -7,6 +7,7 @@ import { creditsText, euros, plansFor, shownPrice, yearlyPercent } from '@/lib/p
 import type { ListedPlan } from '@/lib/plans.server'
 import type { BillingInterval } from '@/lib/billing-interval'
 import { TrackedLink } from '../../_components/TrackedLink'
+import { useTr } from '@/i18n/tr'
 
 const PLAN_META: Record<ListedPlan['id'], { desc: string; cta: string; href: string; badge?: string; highlight: boolean }> = {
   FREE:      { desc: 'Pour tester AutoStudio sur un premier véhicule, sans engagement.', cta: 'Commencer gratuitement', href: '/signup', highlight: false },
@@ -17,6 +18,7 @@ const PLAN_META: Record<ListedPlan['id'], { desc: string; cta: string; href: str
 }
 
 export function PlanCards({ plans, promo }: { plans: ListedPlan[]; promo: { plan: string; label: string; discountedPrice: number } | null }) {
+  const tr = useTr()
   const yearly = plans.some(p => p.yearlyPrice)
   const [interval, setInterval] = useState<BillingInterval>(yearly ? 'year' : 'month')
   const shown = plansFor(plans, interval)
@@ -42,22 +44,22 @@ export function PlanCards({ plans, promo }: { plans: ListedPlan[]; promo: { plan
             )}>
               {(planPromo || meta.badge) && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-accent-500 text-white text-xs font-bold whitespace-nowrap">
-                  {planPromo ? planPromo.label : meta.badge}
+                  {planPromo ? (tr.locale === 'fr' ? planPromo.label : tr('Offre de lancement')) : tr(meta.badge ?? '')}
                 </span>
               )}
               <div className="mb-6 flex-1">
-                <h2 className="font-display font-bold text-xl mb-1 text-charcoal">{plan.label}</h2>
-                <p className="text-xs mb-4 text-charcoal/50 md:min-h-[4rem]">{meta.desc}</p>
+                <h2 className="font-display font-bold text-xl mb-1 text-charcoal">{tr(plan.label)}</h2>
+                <p className="text-xs mb-4 text-charcoal/50 md:min-h-[4rem]">{tr(meta.desc)}</p>
                 <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
-                  {before !== undefined && <span className="text-lg line-through text-charcoal/35 tabular-nums">{euros(before)}</span>}
+                  {before !== undefined && <span className="text-lg line-through text-charcoal/35 tabular-nums">{euros(before, tr.intl)}</span>}
                   <span className="text-[2.25rem] font-display font-bold leading-none text-charcoal tabular-nums">
-                    {planPromo ? euros(planPromo.discountedPrice) : plan.id === 'FREE' ? 'Gratuit' : euros(price.perMonth)}
+                    {planPromo ? euros(planPromo.discountedPrice, tr.intl) : plan.id === 'FREE' ? tr('Gratuit') : euros(price.perMonth, tr.intl)}
                   </span>
-                  {plan.id !== 'FREE' && <span className="text-sm text-charcoal/50">/mois</span>}
-                  {planPromo && <span className="text-[11px] font-semibold text-accent-600 w-full">1ère année</span>}
+                  {plan.id !== 'FREE' && <span className="text-sm text-charcoal/50">{tr('/mois')}</span>}
+                  {planPromo && <span className="text-[11px] font-semibold text-accent-600 w-full">{tr('1ère année')}</span>}
                 </div>
-                {price.billedYearly !== undefined && <p className="text-xs text-charcoal/50 tabular-nums">{euros(price.billedYearly)} facturés une fois par an</p>}
-                <p className="text-xs mt-1 text-charcoal/60 font-medium">{creditsText(price)}</p>
+                {price.billedYearly !== undefined && <p className="text-xs text-charcoal/50 tabular-nums">{tr('{0} facturés une fois par an', [euros(price.billedYearly, tr.intl)])}</p>}
+                <p className="text-xs mt-1 text-charcoal/60 font-medium">{creditsText(price, tr)}</p>
               </div>
 
               <TrackedLink href={meta.href} ctaId={`pricing_${plan.id.toLowerCase()}`} label={meta.cta} location="pricing_page"
@@ -67,7 +69,7 @@ export function PlanCards({ plans, promo }: { plans: ListedPlan[]; promo: { plan
                     ? 'bg-accent-500 hover:bg-accent-600 text-white shadow-accent-sm'
                     : 'border border-charcoal/[0.12] hover:border-accent-400 text-charcoal/70 hover:text-accent-600',
                 )}>
-                {meta.cta}
+                {tr(meta.cta)}
               </TrackedLink>
             </div>
           )

@@ -1,7 +1,8 @@
 import NextAuth, { type NextAuthRequest } from 'next-auth'
 import { authConfig } from './auth.config'
 import createNextIntlMiddleware from 'next-intl/middleware'
-import { routing } from './i18n/routing'
+import { routing, splitLocale, TRANSLATED_PATHS } from './i18n/routing'
+import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from './i18n/detect'
 import { DEV_AUTH_BYPASS_ENABLED } from './lib/dev-auth-flag'
 import { NextResponse, type NextRequest, type NextFetchEvent } from 'next/server'
 
@@ -15,9 +16,9 @@ const LOCALE_PREFIXED_APP_PAGE = new RegExp(
   `^/(?:${routing.locales.join('|')})(/(?:app|signin|signup|forgot-password|reset-password|verify|check-email|auth)(?:/.*)?)$`,
 )
 
-// Editions that existed once but served untranslated French: any address under them is sent
+// The German edition existed once but served untranslated French: any address under it is sent
 // for good to the same page without the prefix, so old links and indexed URLs keep working.
-const RETIRED_LOCALES = /^\/(?:en|de|es|pt)(?=\/|$)/
+const RETIRED_LOCALES = /^\/de(?=\/|$)/
 
 // Pages that authenticated users should not see (redirect them to /app)
 const GUEST_ONLY = ['/signin', '/signup', '/forgot-password', '/reset-password', '/verify']
@@ -69,7 +70,22 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   // but in middleware it receives the fetch event, which is what it uses at runtime.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   if (needsAuth) return (authMiddleware as any)(req, event)
-  return intlMiddleware(req)
+
+  // A page written in French only, asked for under another language: the French page. Temporary:
+  // it may be translated one day.
+  const [locale, path] = splitLocale(pathname)
+  if (locale !== 'fr' && !TRANSLATED_PATHS.includes(path)) {
+    const url = req.nextUrl.clone()
+    url.pathname = path
+    return NextResponse.redirect(url, 307)
+  }
+  const res = intlMiddleware(req)
+  // The sign-in pages and the app follow the language of the site's page the visitor came from.
+  // An English customer reading a French-only page keeps English.
+  if (TRANSLATED_PATHS.includes(path) && req.cookies.get(LOCALE_COOKIE)?.value !== locale) {
+    res.cookies.set(LOCALE_COOKIE, locale, { path: '/', maxAge: LOCALE_COOKIE_MAX_AGE, sameSite: 'lax' })
+  }
+  return res
 }
 
 export const config = {

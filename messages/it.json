@@ -1,0 +1,227 @@
+{
+  "nav": {
+    "pricing": "Prezzi",
+    "about": "Chi siamo",
+    "signIn": "Accedi",
+    "startFree": "Prova gratuita"
+  },
+  "footer": {
+    "ctaTitle": "Foto degne di uno showroom.",
+    "ctaBody": "Prima immagine gratuita. Senza carta di credito.",
+    "ctaButton": "Inizia gratis",
+    "ctaSecondary": "Contattaci",
+    "tagline": "Foto di veicoli con l'IA · AutoStudio, ideato in Francia.",
+    "copyright": "Tutti i diritti riservati.",
+    "builtInEurope": "Ideato in Francia · Conforme al GDPR"
+  },
+  "home": {},
+  "pricing": {},
+  "common": {},
+  "studio": {
+    "meta": {
+      "title": "AutoStudio — La tua auto non cambia. Lo sfondo, sì.",
+      "description": "AutoStudio sostituisce lo sfondo delle tue foto di veicoli con uno studio realistico, senza toccare l'auto. Prima immagine gratuita, senza carta di credito."
+    },
+    "nav": {
+      "label": "Capitoli",
+      "avant": "Prima",
+      "studio": "Lo studio",
+      "fonds": "Gli sfondi",
+      "tarifs": "Prezzi",
+      "contact": "Contatti",
+      "signIn": "Accedi",
+      "cta": "Prova gratis",
+      "skip": "Vai al contenuto",
+      "home": "AutoStudio, home",
+      "guides": "Guide",
+      "features": "Funzioni"
+    },
+    "scrollHint": "Scorri",
+    "avant": {
+      "eyebrow": "01 — Prima",
+      "title": "Una foto d'annuncio come le altre.",
+      "body": "Un parcheggio, un cielo grigio, una luce piatta. È la foto che scatti ogni giorno con il telefono, quella che i tuoi acquirenti fanno scorrere senza fermarsi."
+    },
+    "studio": {
+      "eyebrow": "02 — Lo studio",
+      "title": "La tua auto non cambia. Lo sfondo, sì.",
+      "body": "AutoStudio sostituisce lo sfondo e mantiene il veicolo come l'hai fotografato: carrozzeria, cerchi, vetri, targa.",
+      "note": "Questo studio è una vera immagine AutoStudio ricavata da questa foto. L'auto non si è spostata di un pixel: è cambiato solo lo sfondo. (La foto di partenza è un esempio generato, scattata come farebbe un concessionario.)"
+    },
+    "fonds": {
+      "eyebrow": "03 — Gli sfondi",
+      "title": "Scorri. Confronta.",
+      "body": "A sinistra, la foto scattata nel piazzale. A destra, il risultato di AutoStudio. Sposta il cursore, cambia sfondo o auto: l'auto non si muove, cambia solo lo sfondo.",
+      "pick": "Sfondo",
+      "pickCar": "Auto",
+      "before": "Foto originale",
+      "after": "Immagine AutoStudio",
+      "handle": "Confronta la foto e l'immagine",
+      "handleValue": "{percent} % della foto originale visibile",
+      "beforeAlt": "Foto originale: {car} in un piazzale di auto usate",
+      "afterAlt": "Immagine AutoStudio: {car} nello sfondo {decor}",
+      "honesty": "Vere immagini AutoStudio in alta definizione, mostrate intere e senza ritocchi. Le foto di partenza sono esempi generati, scattate come farebbe un concessionario nel suo piazzale; le auto non portano alcun marchio.",
+      "cars": {
+        "coupe": "Coupé GT",
+        "suv": "SUV di lusso",
+        "berline": "Berlina elettrica",
+        "sportive": "Compatta sportiva"
+      },
+      "decors": {
+        "showroom-nuit": {
+          "name": "Showroom serale",
+          "desc": "Cemento lucidato, legno e calde luci LED"
+        },
+        "studio-noir": {
+          "name": "Studio nero",
+          "desc": "Studio fotografico, sfondo nero infinito, grande softbox"
+        },
+        "showroom-lumiere": {
+          "name": "Showroom luminoso",
+          "desc": "Showroom vetrato, pavimento in pietra chiara, luce del giorno"
+        },
+        "studio-blanc": {
+          "name": "Studio bianco",
+          "desc": "Ciclorama bianco, luce morbida, stile catalogo"
+        }
+      }
+    },
+    "tarifs": {
+      "eyebrow": "04 — Prezzi",
+      "title": "Inizia gratis.",
+      "body": "Ogni piano include crediti mensili. I crediti acquistati a parte non scadono mai.",
+      "free": "Gratis",
+      "perMonth": "/mese",
+      "credits": "{count, plural, one {# credito} other {# crediti}} al mese",
+      "firstYear": "il primo anno",
+      "popular": "Il più scelto",
+      "ctaFree": "Inizia gratis",
+      "ctaPaid": "Crea il mio account",
+      "details": "Vedi i prezzi nel dettaglio",
+      "plans": {
+        "FREE": {
+          "name": "Scoperta",
+          "features": [
+            "Tutti gli sfondi",
+            "Download in HD"
+          ]
+        },
+        "ESSENTIAL": {
+          "name": "Essenziale",
+          "features": [
+            "Tutti gli sfondi",
+            "Download in HD",
+            "Assistenza prioritaria"
+          ]
+        },
+        "PRO": {
+          "name": "Pro",
+          "features": [
+            "Tutti gli sfondi",
+            "Download in HD",
+            "Assistenza dedicata"
+          ]
+        },
+        "BUSINESS": {
+          "name": "Business",
+          "features": [
+            "Tutti gli sfondi",
+            "Download in HD",
+            "Assistenza dedicata prioritaria"
+          ]
+        },
+        "MINI": {
+          "name": "Mini",
+          "features": [
+            "Tutti gli sfondi",
+            "Download in HD"
+          ]
+        }
+      },
+      "billedYearly": "{total} fatturati una volta all''anno",
+      "creditsYear": "{count, plural, one {# credito} other {# crediti}} all''anno, tutti insieme",
+      "promo": "Offerta di lancio"
+    },
+    "contact": {
+      "eyebrow": "05 — Contatti",
+      "title": "Una domanda prima di provare?",
+      "faq": [
+        {
+          "q": "Come viene generata l'immagine?",
+          "a": "Carichi fino a 5 foto del veicolo, scegli uno dei 4 sfondi (showroom luminoso, studio nero, studio bianco, showroom serale) o il tuo sfondo, e l'IA sostituisce lo sfondo in pochi secondi. Ha l'istruzione tassativa di non toccare carrozzeria, vetri, cerchi e targa."
+        },
+        {
+          "q": "Posso usare il mio sfondo e il mio logo?",
+          "a": "Sì. Nell'editor scegli «Il tuo sfondo» e carica una foto del tuo showroom o della tua officina: resta memorizzata. Il tuo logo, aggiunto una volta nel kit del marchio, può comparire su ogni immagine, nell'angolo che preferisci."
+        },
+        {
+          "q": "Che qualità di foto serve?",
+          "a": "Basta una foto scattata con uno smartphone recente. Fotografa con buona luce naturale, di tre quarti anteriore, con tutta la carrozzeria visibile."
+        },
+        {
+          "q": "Posso usare le immagini nei miei annunci?",
+          "a": "Sì. Le immagini si scaricano in alta risoluzione e si usano liberamente negli annunci, sui social o sul tuo sito."
+        },
+        {
+          "q": "Posso pubblicare i video sui miei social?",
+          "a": "Sì. Ogni immagine può diventare un breve video in formato Reel, Story, orizzontale o quadrato, pronto da pubblicare su Instagram, Facebook, LinkedIn o TikTok, senza montaggio."
+        },
+        {
+          "q": "L'immagine modifica il veicolo?",
+          "a": "Non deve: cambia solo lo sfondo, e l'IA ha l'istruzione di mantenere identici carrozzeria, vernice, cerchi, vetri e targa. Come per ogni foto d'annuncio, controlla l'immagine prima di pubblicarla: se un dettaglio del veicolo è cambiato, rigenera o correggilo con il ritocco."
+        },
+        {
+          "q": "La mia prima immagine è davvero gratuita?",
+          "a": "Sì, senza condizioni. Crea il tuo account, carica la foto, scegli lo sfondo e genera la tua prima immagine, senza carta di credito né impegno."
+        }
+      ],
+      "ctaTitle": "La tua prossima foto, in studio.",
+      "ctaBody": "Prima immagine gratuita, senza carta di credito.",
+      "ctaButton": "Prova gratis",
+      "write": "Scrivici"
+    },
+    "own": {
+      "eyebrow": "Il tuo sfondo, il tuo logo",
+      "title": "Il tuo showroom. Il tuo marchio.",
+      "body": "I quattro sfondi non fanno per te? Carica una foto del tuo showroom, della tua officina o del tuo piazzale: AutoStudio vi inserisce ogni auto, con la luce e le ombre del luogo.",
+      "points": [
+        "La tua foto di sfondo resta memorizzata: una volta sola, poi un clic per ogni auto.",
+        "Il tuo logo, salvato nel kit del marchio, viene applicato così com'è nell'angolo che scegli; l'IA non lo ridisegna mai.",
+        "Tutti i tuoi annunci mostrano il tuo luogo e il tuo marchio, come una vetrina."
+      ],
+      "place": "Il tuo luogo",
+      "car": "La tua auto",
+      "result": "L'immagine, con il tuo logo",
+      "placeAlt": "Foto di uno showroom vuoto, caricata come sfondo personale",
+      "carAlt": "Foto di partenza di una coupé GT grigia in un piazzale di auto usate",
+      "resultAlt": "Immagine AutoStudio: la coupé GT nello showroom, con un logo in basso a destra",
+      "honesty": "Vera immagine AutoStudio, con il logo applicato dallo stesso codice dell'editor. Per la dimostrazione, lo showroom e la foto della coupé sono stati generati e il logo «Votre garage» è fittizio: con la tua foto e il tuo logo, l'immagine è la tua."
+    },
+    "batch": {
+      "eyebrow": "Più foto in una volta",
+      "title": "Cinque foto. Un minuto.",
+      "body": "Trascina tutte le viste esterne di un veicolo, o cinque auto diverse, in una volta sola. Vengono elaborate insieme, nello stesso sfondo: da 30 a 90 secondi per tutto il gruppo. Nel frattempo, fai altro.",
+      "points": [
+        "Fino a 5 foto per volta: JPG, PNG o HEIC da iPhone, fino a 20 MB ciascuna",
+        "Tutte elaborate in parallelo, nello stesso sfondo: una vetrina omogenea",
+        "Niente più auto da spostare, niente più scontorni a mano"
+      ],
+      "dropped": "4 foto caricate",
+      "rendered": "4 immagini, stesso sfondo",
+      "renderAlt": "Immagine {n} del gruppo, nello sfondo showroom luminoso",
+      "caption": "Vere immagini AutoStudio da quattro foto (esempi generati), elaborate in una sola volta nello sfondo showroom luminoso. La comparsa una a una illustra l'elaborazione.",
+      "calcTitle": "Il tempo che guadagni",
+      "calcBody": "Inserisci i tuoi numeri: il calcolo confronta il tempo che dedichi oggi alle foto (spostare l'auto, scontornare, ritoccare) con quello di un gruppo AutoStudio.",
+      "vehicles": "Veicoli fotografati",
+      "photos": "Foto esterne",
+      "minutes": "Il tuo tempo oggi",
+      "perMonth": "al mese",
+      "perVehicle": "per veicolo",
+      "perPhoto": "min per foto",
+      "today": "Oggi",
+      "withUs": "Con AutoStudio",
+      "saved": "Tempo guadagnato ogni mese",
+      "assumption": "Ipotesi: {min} minuti del tuo tempo per veicolo con AutoStudio (caricare il gruppo, controllare le immagini). Un calcolo indicativo sui tuoi numeri, non una promessa."
+    }
+  }
+}

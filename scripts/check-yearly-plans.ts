@@ -6,6 +6,7 @@ import {
   planOnSale, priceEnvKey, replacedSubscriptionStop, sellsInterval, subscriptionPeriodKey, yearlyPlansEnabled, yearlySaving,
 } from '../src/lib/billing-interval'
 import { creditsText, plansFor, shownPrice, yearlyPercent } from '../src/lib/plan-price'
+import { makeTr } from '../src/i18n/tr-core'
 
 const YEARLY_ENV = { STRIPE_PRICE_ESSENTIAL_YEARLY: 'p1', STRIPE_PRICE_PRO_YEARLY: 'p2', STRIPE_PRICE_BUSINESS_YEARLY: 'p3' }
 
@@ -53,7 +54,7 @@ assert.deepEqual(shownPrice(essential, 'month'), { perMonth: 39, credits: 100, i
 assert.equal(shownPrice(mini, 'year').before, undefined, 'Mini has no monthly price to strike out')
 assert.equal(shownPrice(free, 'year').interval, 'month', 'the free plan stays monthly')
 assert.deepEqual(plansFor(all, 'month').map(p => p.id), ['FREE', 'ESSENTIAL', 'PRO', 'BUSINESS'])
-assert.equal(creditsText(shownPrice(essential, 'month')), '100 crédits / mois')
+assert.equal(creditsText(shownPrice(essential, 'month'), makeTr('fr', {})), '100 crédits / mois')
 
 // A plan change: unused days credited on leaving a paid month, never on leaving a year.
 assert.deepEqual(replacedSubscriptionStop('month', 'active'), { prorate: true, invoice_now: true })

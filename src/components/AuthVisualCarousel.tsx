@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
+import { useTr } from '@/i18n/tr'
 
 const SLIDES = [
   '/scroll-car-1.jpeg',
@@ -14,6 +15,7 @@ const SLIDES = [
 ]
 
 export function AuthVisualCarousel() {
+  const tr = useTr()
   const [current, setCurrent] = useState(0)
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export function AuthVisualCarousel() {
         <Image
           key={src}
           src={src}
-          alt="Rendu de véhicule généré par AutoStudio"
+          alt={tr('Rendu de véhicule généré par AutoStudio')}
           fill
           priority={i === 0}
           className={cn(

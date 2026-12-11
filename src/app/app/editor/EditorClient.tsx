@@ -18,6 +18,8 @@ import { saveDraft, takeDraft, type PendingAction } from '@/lib/editor-draft'
 import { reconcileCheckout, trackPurchase } from '@/lib/checkout-return'
 import { announceCredits } from '@/lib/credits-events'
 import { Logo } from '@/components/Logo'
+import { useTr } from '@/i18n/tr'
+import type { Tr } from '@/i18n/tr-core'
 
 const MAX_PHOTOS = 5
 const MAX_FILE_SIZE = 20 * 1024 * 1024 // matches the "jusqu'à 20 Mo" copy on the dropzone
@@ -28,14 +30,14 @@ const ACCEPTED_EXTENSIONS = ['.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif']
 // registered MIME mapping), which made this reject valid HEIC uploads outright — exactly the
 // format iPhones capture in by default. Falls back to the extension when the browser can't or
 // won't report a type, rather than trusting `file.type` alone.
-function validateImageFile(f: File): string | null {
+function validateImageFile(f: File, tr: Tr): string | null {
   const hasAcceptedType = ACCEPTED_TYPES.includes(f.type) || f.type.startsWith('image/')
   const hasAcceptedExtension = ACCEPTED_EXTENSIONS.some(ext => f.name.toLowerCase().endsWith(ext))
   if (!hasAcceptedType && !hasAcceptedExtension) {
-    return 'Ce fichier n\'est pas une image. Formats acceptés : JPG, PNG, HEIC.'
+    return tr('Ce fichier n\'est pas une image. Formats acceptés : JPG, PNG, HEIC.')
   }
   if (f.size > MAX_FILE_SIZE) {
-    return `Cette photo pèse ${(f.size / (1024 * 1024)).toFixed(1)} Mo, la limite est de 20 Mo.`
+    return tr('Cette photo pèse {0} Mo, la limite est de 20 Mo.', [(f.size / (1024 * 1024)).toFixed(1)])
   }
   return null
 }
@@ -137,6 +139,7 @@ function focusAndScroll(ref: React.RefObject<HTMLElement | null>) {
 }
 
 export default function EditorClient({ userId }: { userId: string }) {
+  const tr = useTr()
   const [files, setFiles]                    = useState<File[]>([])
   const [previews, setPreviews]              = useState<string[]>([])
   const [backgroundSlug, setBackgroundSlug]  = useState<BackgroundChoice>(CAR_BACKGROUNDS[0].slug)
@@ -222,7 +225,7 @@ export default function EditorClient({ userId }: { userId: string }) {
   }, [])
 
   const pickCustomBackground = useCallback(async (file: File) => {
-    const error = validateImageFile(file)
+    const error = validateImageFile(file, tr)
     if (error) { setCustomBgError(error); return }
     setCustomBgError(null)
     const prepared = await prepareImageForUpload(file)
@@ -230,7 +233,7 @@ export default function EditorClient({ userId }: { userId: string }) {
     setCustomBg(dataUrl)
     setBackgroundSlug('custom')
     try { localStorage.setItem(CUSTOM_BG_KEY, dataUrl) } catch { /* too big or blocked: session only */ }
-  }, [])
+  }, [tr])
   useEffect(() => { setMarketingKitSeen(localStorage.getItem('autostudio-marketing-kit-seen') === '1') }, [])
 
   const selected = selectedIdx !== null ? versions[selectedIdx] : null
@@ -240,13 +243,13 @@ export default function EditorClient({ userId }: { userId: string }) {
   const addFiles = useCallback((incoming: File[]) => {
     const room = MAX_PHOTOS - files.length
     if (room <= 0) {
-      setUploadError(`Vous pouvez importer jusqu'à ${MAX_PHOTOS} photos.`)
+      setUploadError(tr('Vous pouvez importer jusqu\'à {0} photos.', [MAX_PHOTOS]))
       return
     }
     const accepted: File[] = []
     for (const f of incoming) {
       if (accepted.length >= room) break
-      const error = validateImageFile(f)
+      const error = validateImageFile(f, tr)
       if (error) { setUploadError(error); continue }
       accepted.push(f)
     }
@@ -256,7 +259,7 @@ export default function EditorClient({ userId }: { userId: string }) {
     setFiles(prev => [...prev, ...accepted])
     setPreviews(prev => [...prev, ...urls])
     setGen({ status: 'idle' })
-  }, [files.length])
+  }, [files.length, tr])
 
   const removeFile = useCallback((idx: number) => {
     setFiles(prev => prev.filter((_, i) => i !== idx))
@@ -294,16 +297,16 @@ export default function EditorClient({ userId }: { userId: string }) {
 
   const handleGenerate = useCallback(async () => {
     if (files.length === 0) {
-      setGen({ status: 'error', error: 'Ajoutez au moins une photo de votre véhicule avant de générer.' })
+      setGen({ status: 'error', error: tr('Ajoutez au moins une photo de votre véhicule avant de générer.') })
       focusAndScroll(uploadSectionRef)
       return
     }
     if (!workspaceId) {
-      setGen({ status: 'error', error: 'Session non chargée — rechargez la page et réessayez.' })
+      setGen({ status: 'error', error: tr('Session non chargée — rechargez la page et réessayez.') })
       return
     }
     if (backgroundSlug === 'custom' && !customBg) {
-      setGen({ status: 'error', error: 'Importez la photo de votre fond, ou choisissez un des décors proposés.' })
+      setGen({ status: 'error', error: tr('Importez la photo de votre fond, ou choisissez un des décors proposés.') })
       focusAndScroll(styleSectionRef)
       return
     }
@@ -337,18 +340,19 @@ export default function EditorClient({ userId }: { userId: string }) {
           const data = await res.json().catch(() => null)
           if (!data) {
             return { error: res.status === 413
-              ? 'Cette photo est trop volumineuse. Essayez une version compressée.'
-              : 'Le serveur a renvoyé une réponse inattendue. Réessayez.' }
+              ? tr('Cette photo est trop volumineuse. Essayez une version compressée.')
+              : tr('Le serveur a renvoyé une réponse inattendue. Réessayez.') }
           }
           if (res.status === 402 || data.error === 'insufficient_credits') {
-            return { error: 'Crédits insuffisants', code: 'insufficient_credits', available: data.available, required: data.required }
+            return { error: tr('Crédits insuffisants'), code: 'insufficient_credits', available: data.available, required: data.required }
           }
-          if (data.error === 'email_not_verified') return { error: data.message, code: 'email_not_verified' }
-          if (data.error === 'no_logo') return { error: data.message }
-          if (!res.ok) return { error: data.error ?? 'Erreur inconnue' }
-          return (data.results as SwapResult[])[0] ?? { error: 'La génération a échoué.' }
+          if (data.error === 'email_not_verified') return { error: tr(data.message), code: 'email_not_verified' }
+          if (data.error === 'no_logo') return { error: tr(data.message) }
+          if (!res.ok) return { error: tr(data.error ?? 'Erreur inconnue') }
+          const result = (data.results as SwapResult[])[0] ?? { error: 'La génération a échoué.' }
+          return result.error ? { ...result, error: tr(result.error) } : result
         } catch {
-          return { error: 'Connexion au serveur impossible. Réessayez.' }
+          return { error: tr('Connexion au serveur impossible. Réessayez.') }
         }
       }))
 
@@ -369,7 +373,7 @@ export default function EditorClient({ userId }: { userId: string }) {
           setShowVerifyModal(true)
           return
         }
-        throw new Error(failures[0]?.error ?? 'La génération a échoué.')
+        throw new Error(failures[0]?.error ?? tr('La génération a échoué.'))
       }
 
       setVersions(prev => {
@@ -379,19 +383,19 @@ export default function EditorClient({ userId }: { userId: string }) {
       })
       setGen({ status: 'done' })
       if (failures.length > 0) {
-        const reason = outOfCredits ? ' : crédits insuffisants' : needsVerification ? ' : vérifiez votre adresse e-mail' : ''
-        setPartialError(`${failures.length} photo${failures.length > 1 ? 's' : ''} sur ${files.length} n'${failures.length > 1 ? 'ont' : 'a'} pas pu être traitée${failures.length > 1 ? 's' : ''}${reason}.`)
+        const reason = outOfCredits ? tr(' : crédits insuffisants') : needsVerification ? tr(' : vérifiez votre adresse e-mail') : ''
+        setPartialError(tr('{0} photo{1} sur {2} n\'{3} pas pu être traitée{4}{5}.', [failures.length, failures.length > 1 ? 's' : '', files.length, failures.length > 1 ? 'ont' : 'a', failures.length > 1 ? 's' : '', reason]))
       }
       refreshCredits()
     } catch (err) {
-      setGen({ status: 'error', error: err instanceof Error ? err.message : 'Erreur inconnue' })
+      setGen({ status: 'error', error: err instanceof Error ? err.message : tr('Erreur inconnue') })
     }
-  }, [files, workspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner])
+  }, [files, workspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner, tr])
 
   const handleRetouch = useCallback(async () => {
     if (!retouchText.trim() || !selected) return
     if (!workspaceId) {
-      setRetouchError('Session non chargée — rechargez la page et réessayez.')
+      setRetouchError(tr('Session non chargée — rechargez la page et réessayez.'))
       setRetouchStatus('error')
       return
     }
@@ -418,8 +422,8 @@ export default function EditorClient({ userId }: { userId: string }) {
       })
       const data = await res.json().catch(() => {
         throw new Error(res.status === 413
-          ? 'Ce rendu est trop volumineux pour être retouché.'
-          : 'Le serveur a renvoyé une réponse inattendue. Réessayez.')
+          ? tr('Ce rendu est trop volumineux pour être retouché.')
+          : tr('Le serveur a renvoyé une réponse inattendue. Réessayez.'))
       })
       if (!res.ok) {
         if (res.status === 402 || data.error === 'insufficient_credits') {
@@ -432,7 +436,7 @@ export default function EditorClient({ userId }: { userId: string }) {
           setShowVerifyModal(true)
           return
         }
-        throw new Error(data.error ?? 'Erreur inconnue')
+        throw new Error(tr(data.error ?? 'Erreur inconnue'))
       }
       setVersions(prev => {
         const next = [...prev, { id: data.photoId, url: data.enhancedUrl, kind: 'retouch' as const, processingMs: data.processingMs }]
@@ -443,10 +447,10 @@ export default function EditorClient({ userId }: { userId: string }) {
       setRetouchStatus('idle')
       refreshCredits()
     } catch (err) {
-      setRetouchError(err instanceof Error ? err.message : 'Erreur inconnue')
+      setRetouchError(err instanceof Error ? err.message : tr('Erreur inconnue'))
       setRetouchStatus('error')
     }
-  }, [retouchText, selected, workspaceId, backgroundSlug, refreshCredits])
+  }, [retouchText, selected, workspaceId, backgroundSlug, refreshCredits, tr])
 
   // ── Payment window ────────────────────────────────────────────────────────
   const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)
@@ -467,10 +471,10 @@ export default function EditorClient({ userId }: { userId: string }) {
         body: JSON.stringify({ ...body, workspaceId, returnTo: 'editor' }),
       })
       const data = await res.json().catch(() => null)
-      if (!res.ok || !data?.url) throw new Error(data?.message ?? data?.error ?? 'Le paiement est temporairement indisponible. Réessayez dans un instant.')
+      if (!res.ok || !data?.url) throw new Error(tr(data?.message ?? data?.error ?? 'Le paiement est temporairement indisponible. Réessayez dans un instant.'))
       window.location.href = data.url
     } catch (err) {
-      setCheckoutError(err instanceof Error ? err.message : 'Le paiement a échoué. Réessayez.')
+      setCheckoutError(err instanceof Error ? err.message : tr('Le paiement a échoué. Réessayez.'))
       setCheckoutLoading(null)
     }
   }
@@ -501,13 +505,13 @@ export default function EditorClient({ userId }: { userId: string }) {
       const [paid] = await Promise.all([reconcileCheckout(sessionId), trackPurchase(sessionId)])
       refreshCredits()
       if (!paid || paid.status === 'skipped') {
-        setPaymentNotice({ ok: false, text: 'Votre paiement est en cours de confirmation. Vos crédits arrivent dans un instant : rechargez la page si besoin.' })
+        setPaymentNotice({ ok: false, text: tr('Votre paiement est en cours de confirmation. Vos crédits arrivent dans un instant : rechargez la page si besoin.') })
         return
       }
-      setPaymentNotice({ ok: true, text: `Paiement reçu, merci ! Vous avez ${(paid.monthlyCredits + paid.bonusCredits).toLocaleString('fr-FR')} crédits.` })
+      setPaymentNotice({ ok: true, text: tr('Paiement reçu, merci ! Vous avez {0} crédits.', [(paid.monthlyCredits + paid.bonusCredits).toLocaleString(tr.intl)]) })
       if (draft) setResume(draft.action)
     })()
-  }, [userId, refreshCredits])
+  }, [userId, refreshCredits, tr])
 
   useEffect(() => {
     if (!resume || !workspaceId) return
@@ -539,7 +543,7 @@ export default function EditorClient({ userId }: { userId: string }) {
       <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 sm:h-20 px-3 sm:px-5 border-b border-accent-100 bg-white/95 backdrop-blur-xl">
         <Link href="/app" className="flex items-center gap-2 text-charcoal/45 hover:text-charcoal text-sm transition-colors shrink-0">
           <ArrowLeft className="w-4 h-4" />
-          <span className="hidden sm:inline">Tableau de bord</span>
+          <span className="hidden sm:inline">{tr('Tableau de bord')}</span>
         </Link>
         <Link href="/" className="shrink-0">
           <Logo className="h-4 sm:h-5" />
@@ -556,7 +560,7 @@ export default function EditorClient({ userId }: { userId: string }) {
               : 'bg-accent-50 border-accent-200 text-accent-700 hover:bg-accent-100',
           )}
         >
-          {credits === null ? '…' : credits === 0 ? "S'abonner" : `${credits.toLocaleString('fr-FR')} crédit${credits === 1 ? '' : 's'}`}
+          {credits === null ? '…' : credits === 0 ? tr('S\'abonner') : tr('{0} crédit{1}', [credits.toLocaleString(tr.intl), credits === 1 ? '' : 's'])}
         </Link>
       </header>
 
@@ -564,7 +568,7 @@ export default function EditorClient({ userId }: { userId: string }) {
         <div role="status" className="mx-auto max-w-[1200px] mt-4 px-4 sm:px-5">
           <div className={cn('flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium', paymentNotice.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800')}>
             <span>{paymentNotice.text}</span>
-            <button onClick={() => setPaymentNotice(null)} aria-label="Fermer" className="hit-area relative shrink-0"><X className="w-4 h-4" /></button>
+            <button onClick={() => setPaymentNotice(null)} aria-label={tr('Fermer')} className="hit-area relative shrink-0"><X className="w-4 h-4" /></button>
           </div>
         </div>
       )}
@@ -575,9 +579,9 @@ export default function EditorClient({ userId }: { userId: string }) {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-5 pt-5 sm:pt-6">
         <ol className="flex items-center justify-center gap-2 sm:gap-3">
           {([
-            { n: 1, label: 'Photos', done: files.length > 0 },
-            { n: 2, label: 'Fond', done: files.length > 0 },
-            { n: 3, label: 'Résultat', done: versions.length > 0 },
+            { n: 1, label: tr('Photos'), done: files.length > 0 },
+            { n: 2, label: tr('Fond'), done: files.length > 0 },
+            { n: 3, label: tr('Résultat'), done: versions.length > 0 },
           ] as const).map((step, i) => (
             <li key={step.n} className="flex items-center gap-2 sm:gap-3">
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -627,16 +631,14 @@ export default function EditorClient({ userId }: { userId: string }) {
                 </div>
                 <div className="text-center">
                   <p className="font-semibold text-charcoal/55 mb-1">
-                    {isDragging ? 'Lâchez vos photos ici' : 'Déposez vos photos de véhicule'}
+                    {isDragging ? tr('Lâchez vos photos ici') : tr('Déposez vos photos de véhicule')}
                   </p>
-                  <p className="text-sm text-charcoal/35">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à 20 Mo chacune</p>
+                  <p className="text-sm text-charcoal/35">{tr('Jusqu\'à {0} photos · JPG, PNG, HEIC · jusqu\'à 20 Mo chacune', [MAX_PHOTOS])}</p>
                 </div>
                 <button
                   className="px-5 py-2.5 rounded-xl bg-white border border-accent-200 text-sm font-medium text-charcoal/55 hover:text-charcoal hover:border-accent-400 transition-all"
                   onClick={e => { e.stopPropagation(); fileInputRef.current?.click() }}
-                >
-                  Choisir des fichiers
-                </button>
+                >{tr('Choisir des fichiers')}</button>
               </div>
             ) : (
               <div className="p-4 grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -646,7 +648,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                     <img src={src} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
                     <button
                       onClick={e => { e.stopPropagation(); removeFile(i) }}
-                      aria-label="Retirer cette photo"
+                      aria-label={tr('Retirer cette photo')}
                       className="absolute top-1 right-1 w-6 h-6 rounded-full bg-charcoal/70 hover:bg-charcoal/90 text-white flex items-center justify-center transition-colors"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -659,7 +661,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                     className="aspect-square rounded-xl border-2 border-dashed border-accent-200 hover:border-accent-400 hover:bg-accent-50 flex flex-col items-center justify-center gap-1 text-accent-400 hover:text-accent-500 transition-all"
                   >
                     <Plus className="w-5 h-5" />
-                    <span className="text-[11px] font-medium">Ajouter</span>
+                    <span className="text-[11px] font-medium">{tr('Ajouter')}</span>
                   </button>
                 )}
               </div>
@@ -695,7 +697,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-accent-500" />
                   <span className="font-semibold text-sm text-accent-700">
-                    {selected.kind === 'retouch' ? 'Retouche appliquée' : 'Rendu généré'}
+                    {selected.kind === 'retouch' ? tr('Retouche appliquée') : tr('Rendu généré')}
                   </span>
                   {selected.processingMs && (
                     <span className="text-xs text-charcoal/30 ml-1">
@@ -718,27 +720,23 @@ export default function EditorClient({ userId }: { userId: string }) {
                       {!marketingKitSeen && (
                         <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white" />
                       )}
-                      <Clapperboard className="w-3.5 h-3.5" />
-                      Kit marketing
-                    </button>
+                      <Clapperboard className="w-3.5 h-3.5" />{tr('Kit marketing')}</button>
                   )}
                   <button
                     onClick={handleDownload}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-xs font-semibold transition-all"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    Télécharger
-                  </button>
+                    <Download className="w-3.5 h-3.5" />{tr('Télécharger')}</button>
                 </div>
               </div>
 
               {/* Quick actions — horizontal scroll strip on mobile, vertical rail from sm+ */}
               <div className="flex sm:hidden gap-2 overflow-x-auto px-3 py-2.5 border-b border-accent-100">
                 {[
-                  { label: 'Fond',      icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
-                  { label: 'Prompt',    icon: PenLine,    onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
-                  { label: 'Régénérer', icon: RefreshCw,  onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
-                  { label: 'Retoucher', icon: Wand2,      onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
+                  { label: tr('Fond'),      icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
+                  { label: tr('Prompt'),    icon: PenLine,    onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
+                  { label: tr('Régénérer'), icon: RefreshCw,  onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
+                  { label: tr('Retoucher'), icon: Wand2,      onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                 ].map(action => (
                   <button
                     key={action.label}
@@ -761,10 +759,10 @@ export default function EditorClient({ userId }: { userId: string }) {
                 {/* Quick actions rail (desktop) */}
                 <div className="hidden sm:flex flex-col shrink-0 w-36 border-r border-accent-100 py-2">
                   {[
-                    { label: 'Changer le fond',    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
-                    { label: 'Modifier le prompt', icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
-                    { label: 'Regénérer',          icon: RefreshCw, onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
-                    { label: 'Retoucher',          icon: Wand2,     onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
+                    { label: tr('Changer le fond'),    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
+                    { label: tr('Modifier le prompt'), icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
+                    { label: tr('Regénérer'),          icon: RefreshCw, onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
+                    { label: tr('Retoucher'),          icon: Wand2,     onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                   ].map(action => (
                     <button
                       key={action.label}
@@ -788,7 +786,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                     <img
                       key={selected.id}
                       src={selected.url}
-                      alt="Véhicule généré"
+                      alt={tr('Véhicule généré')}
                       className="w-full object-contain"
                       style={{ maxHeight: 520 }}
                     />
@@ -815,7 +813,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                               <Image src={v.url} alt="" fill sizes="96px" className="object-cover" />
                             </div>
                           )}
-                          <p className="text-[10px] text-center text-charcoal/45 py-1 truncate px-1">Version {i + 1}</p>
+                          <p className="text-[10px] text-center text-charcoal/45 py-1 truncate px-1">{tr('Version {0}', [i + 1])}</p>
                         </button>
                       ))}
                     </div>
@@ -825,8 +823,7 @@ export default function EditorClient({ userId }: { userId: string }) {
 
               {/* Retouch bar */}
               <div className="border-t border-accent-100 px-4 pt-3 pb-0 flex items-center justify-between">
-                <span className="text-[11px] text-charcoal/35">
-                  Retouche — Coûte {featureCosts.imageRetouch ?? 1} crédit{(featureCosts.imageRetouch ?? 1) === 1 ? '' : 's'}
+                <span className="text-[11px] text-charcoal/35">{tr('Retouche — Coûte {0} crédit{1}', [featureCosts.imageRetouch ?? 1, (featureCosts.imageRetouch ?? 1) === 1 ? '' : 's'])}
                 </span>
               </div>
               <div className="px-4 py-3 flex items-center gap-2 bg-charcoal/60">
@@ -836,7 +833,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                   value={retouchText}
                   onChange={e => setRetouchText(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && canRetouch && retouchText.trim()) handleRetouch() }}
-                  placeholder="Ex : atténuer les reflets sur le pare-brise, éclaircir légèrement la carrosserie…"
+                  placeholder={tr('Ex : atténuer les reflets sur le pare-brise, éclaircir légèrement la carrosserie…')}
                   className="flex-1 min-w-0 bg-white border border-accent-200 rounded-xl px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
                 />
                 <button
@@ -849,9 +846,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                       : 'bg-accent-100 text-accent-300 cursor-not-allowed',
                   )}
                 >
-                  {retouchStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                  Appliquer
-                </button>
+                  {retouchStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}{tr('Appliquer')}</button>
               </div>
               {retouchStatus === 'error' && retouchError && (
                 <div className="px-4 pb-3 -mt-1">
@@ -866,8 +861,8 @@ export default function EditorClient({ userId }: { userId: string }) {
             <div className="px-5 py-4 border-b border-accent-100 flex items-center gap-2">
               <PenLine className="w-4 h-4 text-accent-500" strokeWidth={1.75} />
               <div>
-                <h2 className="font-display font-semibold text-[15px] text-charcoal">Caractéristiques</h2>
-                <p className="text-xs text-charcoal/40 mt-0.5">Précisez votre projet — optionnel</p>
+                <h2 className="font-display font-semibold text-[15px] text-charcoal">{tr('Caractéristiques')}</h2>
+                <p className="text-xs text-charcoal/40 mt-0.5">{tr('Précisez votre projet — optionnel')}</p>
               </div>
             </div>
             <div className="p-4">
@@ -875,33 +870,29 @@ export default function EditorClient({ userId }: { userId: string }) {
                 ref={characteristicsRef}
                 value={characteristics}
                 onChange={e => setCharacteristics(e.target.value)}
-                placeholder="Ex : garder un léger reflet sur la carrosserie, cadrage serré sur l'avant du véhicule…"
+                placeholder={tr('Ex : garder un léger reflet sur la carrosserie, cadrage serré sur l\'avant du véhicule…')}
                 rows={4}
                 className="w-full bg-offwhite border border-accent-200 rounded-xl px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
               />
-              <p className="text-xs text-charcoal/30 mt-2">
-                Ces précisions seront transmises à l&apos;IA pour personnaliser le rendu.
-              </p>
+              <p className="text-xs text-charcoal/30 mt-2">{tr('Ces précisions seront transmises à l\'IA pour personnaliser le rendu.')}</p>
             </div>
           </div>
 
           {/* Tips */}
           <div className="order-9 lg:order-none rounded-2xl border border-accent-100 bg-offwhite p-5">
-            <p className="text-[11px] font-semibold text-charcoal/35 uppercase tracking-widest mb-3">
-              Conseils photo
-            </p>
+            <p className="text-[11px] font-semibold text-charcoal/35 uppercase tracking-widest mb-3">{tr('Conseils photo')}</p>
             <ul className="flex flex-col gap-2.5 text-xs text-charcoal/50 leading-relaxed">
               <li className="flex items-start gap-2">
                 <span>📸</span>
-                <span>Photographiez le véhicule de 3/4 avant, avec la carrosserie entière visible</span>
+                <span>{tr('Photographiez le véhicule de 3/4 avant, avec la carrosserie entière visible')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <span>☀️</span>
-                <span>La lumière naturelle du jour donne les meilleurs résultats</span>
+                <span>{tr('La lumière naturelle du jour donne les meilleurs résultats')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <span>🚗</span>
-                <span>Évitez les reflets et ombres portées trop marquées sur la carrosserie</span>
+                <span>{tr('Évitez les reflets et ombres portées trop marquées sur la carrosserie')}</span>
               </li>
             </ul>
           </div>
@@ -927,8 +918,8 @@ export default function EditorClient({ userId }: { userId: string }) {
           {/* Background picker */}
           <div ref={styleSectionRef} className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-accent-100">
-              <h2 className="font-display font-semibold text-[15px] text-charcoal">Fond sélectionné</h2>
-              <p className="text-xs text-charcoal/40 mt-0.5">Choisissez le décor pour vos photos</p>
+              <h2 className="font-display font-semibold text-[15px] text-charcoal">{tr('Fond sélectionné')}</h2>
+              <p className="text-xs text-charcoal/40 mt-0.5">{tr('Choisissez le décor pour vos photos')}</p>
             </div>
             <div className="p-3 flex flex-col gap-1">
               {CAR_BACKGROUNDS.map(bg => (
@@ -950,9 +941,9 @@ export default function EditorClient({ userId }: { userId: string }) {
                       'text-sm font-semibold',
                       backgroundSlug === bg.slug ? 'text-accent-700' : 'text-charcoal/75',
                     )}>
-                      {bg.name}
+                      {tr(bg.name)}
                     </p>
-                    <p className="text-xs text-charcoal/40">{bg.desc}</p>
+                    <p className="text-xs text-charcoal/40">{tr(bg.desc)}</p>
                   </div>
                 </button>
               ))}
@@ -978,11 +969,9 @@ export default function EditorClient({ userId }: { userId: string }) {
                   </span>
                 )}
                 <div>
-                  <p className={cn('text-sm font-semibold', backgroundSlug === 'custom' ? 'text-accent-700' : 'text-charcoal/75')}>
-                    Votre propre fond
-                  </p>
+                  <p className={cn('text-sm font-semibold', backgroundSlug === 'custom' ? 'text-accent-700' : 'text-charcoal/75')}>{tr('Votre propre fond')}</p>
                   <p className="text-xs text-charcoal/40">
-                    {customBg ? 'Votre photo, mémorisée sur cet appareil' : 'Importez une photo de votre showroom ou de votre atelier'}
+                    {customBg ? tr('Votre photo, mémorisée sur cet appareil') : tr('Importez une photo de votre showroom ou de votre atelier')}
                   </p>
                 </div>
               </button>
@@ -990,9 +979,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                 <button
                   onClick={() => customBgInputRef.current?.click()}
                   className="self-start ml-4 mt-0.5 text-xs font-medium text-accent-600 hover:text-accent-700 underline underline-offset-2"
-                >
-                  Remplacer la photo du fond
-                </button>
+                >{tr('Remplacer la photo du fond')}</button>
               )}
               {customBgError && <p className="ml-4 text-xs text-rose-600">{customBgError}</p>}
               <input
@@ -1008,9 +995,7 @@ export default function EditorClient({ userId }: { userId: string }) {
               />
             </div>
             {backgroundSlug === 'custom' && (
-              <p className="px-5 pb-4 -mt-1 text-xs leading-relaxed text-charcoal/45">
-                Conseil : une photo prise de face ou de trois quarts, sans voiture au centre, avec un sol bien visible. L&apos;IA y place votre véhicule avec la lumière et les ombres du lieu.
-              </p>
+              <p className="px-5 pb-4 -mt-1 text-xs leading-relaxed text-charcoal/45">{tr('Conseil : une photo prise de face ou de trois quarts, sans voiture au centre, avec un sol bien visible. L\'IA y place votre véhicule avec la lumière et les ombres du lieu.')}</p>
             )}
           </div>
 
@@ -1018,14 +1003,14 @@ export default function EditorClient({ userId }: { userId: string }) {
           <div className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-accent-100 flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-display font-semibold text-[15px] text-charcoal">Votre logo</h2>
-                <p className="text-xs text-charcoal/40 mt-0.5">Apposé sur chaque rendu, sans être redessiné</p>
+                <h2 className="font-display font-semibold text-[15px] text-charcoal">{tr('Votre logo')}</h2>
+                <p className="text-xs text-charcoal/40 mt-0.5">{tr('Apposé sur chaque rendu, sans être redessiné')}</p>
               </div>
               {brandLogo && (
                 <button
                   role="switch"
                   aria-checked={logoOn}
-                  aria-label="Ajouter mon logo sur les rendus"
+                  aria-label={tr('Ajouter mon logo sur les rendus')}
                   onClick={() => saveLogoPref(!logoOn, logoCorner)}
                   className={cn(
                     'hit-area relative w-11 h-6 rounded-full transition-colors shrink-0',
@@ -1039,15 +1024,13 @@ export default function EditorClient({ userId }: { userId: string }) {
             </div>
             <div className="p-4">
               {brandLogo === undefined ? (
-                <p className="text-xs text-charcoal/35">Chargement…</p>
+                <p className="text-xs text-charcoal/35">{tr('Chargement…')}</p>
               ) : brandLogo === null ? (
                 <div className="flex items-start gap-3">
                   <BadgeCheck className="w-5 h-5 text-accent-400 shrink-0 mt-0.5" strokeWidth={1.75} />
-                  <p className="text-xs leading-relaxed text-charcoal/50">
-                    Ajoutez votre logo une fois dans le{' '}
-                    <Link href="/app/brand-kit" className="font-semibold text-accent-600 hover:text-accent-700 underline underline-offset-2">kit de marque</Link>
-                    {' '}: il pourra ensuite figurer sur tous vos rendus.
-                  </p>
+                  <p className="text-xs leading-relaxed text-charcoal/50">{tr('Ajoutez votre logo une fois dans le')}{' '}
+                    <Link href="/app/brand-kit" className="font-semibold text-accent-600 hover:text-accent-700 underline underline-offset-2">{tr('kit de marque')}</Link>
+                    {' '}{tr(': il pourra ensuite figurer sur tous vos rendus.')}</p>
                 </div>
               ) : (
                 <div className="flex items-center gap-4">
@@ -1058,7 +1041,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                       return (
                         <button
                           key={c.id}
-                          aria-label={c.label}
+                          aria-label={tr(c.label)}
                           aria-pressed={logoCorner === c.id}
                           onClick={() => saveLogoPref(true, c.id)}
                           className={cn(
@@ -1080,8 +1063,8 @@ export default function EditorClient({ userId }: { userId: string }) {
                   </div>
                   <p className="text-xs leading-relaxed text-charcoal/50">
                     {logoOn
-                      ? `Logo ${LOGO_CORNERS.find(c => c.id === logoCorner)?.label.toLowerCase()}. Cliquez un autre coin pour le déplacer.`
-                      : 'Activez pour placer votre logo sur les prochains rendus.'}
+                      ? tr('Logo {0}. Cliquez un autre coin pour le déplacer.', [tr(LOGO_CORNERS.find(c => c.id === logoCorner)!.label).toLowerCase()])
+                      : tr('Activez pour placer votre logo sur les prochains rendus.')}
                   </p>
                 </div>
               )}
@@ -1106,29 +1089,22 @@ export default function EditorClient({ userId }: { userId: string }) {
           >
             {gen.status === 'loading' ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Génération en cours…
-              </>
+                <Loader2 className="w-4 h-4 animate-spin" />{tr('Génération en cours…')}</>
             ) : (
               <>
                 <Sparkles className="w-4 h-4" />
-                {files.length > 1 ? `Générer mes ${files.length} rendus` : 'Générer mon rendu'}
-                {featureCosts.imageGeneration != null ? ` · ${featureCosts.imageGeneration} crédit${featureCosts.imageGeneration === 1 ? '' : 's'}/photo` : ''}
+                {files.length > 1 ? tr('Générer mes {0} rendus', [files.length]) : tr('Générer mon rendu')}
+                {featureCosts.imageGeneration != null ? tr(' · {0} crédit{1}/photo', [featureCosts.imageGeneration, featureCosts.imageGeneration === 1 ? '' : 's']) : ''}
               </>
             )}
           </button>
 
           {gen.status === 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-charcoal/35 leading-relaxed">
-              L&apos;IA remplace l&apos;arrière-plan de vos photos, la voiture reste inchangée.<br />
-              Comptez 30 à 90 secondes selon le nombre de photos.
-            </p>
+            <p className="order-8 lg:order-none text-xs text-center text-charcoal/35 leading-relaxed">{tr('L\'IA remplace l\'arrière-plan de vos photos, la voiture reste inchangée.')}<br />{tr('Comptez 30 à 90 secondes selon le nombre de photos.')}</p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-charcoal/30">
-              Téléchargez d&apos;abord une ou plusieurs photos de votre véhicule
-            </p>
+            <p className="order-8 lg:order-none text-xs text-center text-charcoal/30">{tr('Téléchargez d\'abord une ou plusieurs photos de votre véhicule')}</p>
           )}
         </div>
       </div>
@@ -1167,20 +1143,15 @@ export default function EditorClient({ userId }: { userId: string }) {
 // affordance would just let the user believe they stopped something they didn't. It disappears
 // on its own the moment gen.status leaves 'loading', which is the real signal, not a timer.
 function GeneratingModal() {
+  const tr = useTr()
   return (
     <>
       <div className="fixed inset-0 z-40 bg-charcoal/40 backdrop-blur-sm" />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div className="bg-white rounded-2xl w-full max-w-sm p-7 pointer-events-auto shadow-card text-center">
           <Loader2 className="w-9 h-9 mx-auto text-accent-500 animate-spin mb-4" />
-          <h3 className="font-display font-semibold text-lg text-charcoal mb-2">
-            Génération du rendu en cours
-          </h3>
-          <p className="text-sm text-charcoal/50">
-            Merci de patienter, ne fermez pas cette page.
-            <br />
-            Comptez 30 à 90 secondes.
-          </p>
+          <h3 className="font-display font-semibold text-lg text-charcoal mb-2">{tr('Génération du rendu en cours')}</h3>
+          <p className="text-sm text-charcoal/50">{tr('Merci de patienter, ne fermez pas cette page.')}<br />{tr('Comptez 30 à 90 secondes.')}</p>
         </div>
       </div>
     </>

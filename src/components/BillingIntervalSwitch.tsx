@@ -2,6 +2,7 @@
 
 import { cn } from '@/lib/utils'
 import type { BillingInterval } from '@/lib/billing-interval'
+import { useTr } from '@/i18n/tr'
 
 // Monthly / yearly, as two segments: the public pricing (home, /pricing), the account's billing
 // page and the editor's payment window, always starting on « Annuel ». `dark` is the home page.
@@ -13,6 +14,7 @@ export function BillingIntervalSwitch({ value, onChange, percent, dark, classNam
   dark?: boolean
   className?: string
 }) {
+  const tr = useTr()
   const option = (interval: BillingInterval, text: string, badge?: string) => {
     const active = value === interval
     return (
@@ -32,10 +34,10 @@ export function BillingIntervalSwitch({ value, onChange, percent, dark, classNam
     )
   }
   return (
-    <div role="radiogroup" aria-label="Facturation"
+    <div role="radiogroup" aria-label={tr('Facturation')}
       className={cn('inline-flex items-center gap-1 rounded-xl border p-1', dark ? 'border-[#2A2D31]' : 'border-charcoal/10 bg-white', className)}>
-      {option('month', 'Mensuel')}
-      {option('year', 'Annuel', percent > 0 ? `−${percent} %` : undefined)}
+      {option('month', tr('Mensuel'))}
+      {option('year', tr('Annuel'), percent > 0 ? `−${percent} %` : undefined)}
     </div>
   )
 }

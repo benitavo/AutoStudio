@@ -139,7 +139,8 @@
         }
       },
       "billedYearly": "{total} facturés une fois par an",
-      "creditsYear": "{count, plural, one {# crédit} other {# crédits}} par an, donnés en une fois"
+      "creditsYear": "{count, plural, one {# crédit} other {# crédits}} par an, donnés en une fois",
+      "promo": "Offre de lancement"
     },
     "contact": {
       "eyebrow": "05 — Contact",
