@@ -24,7 +24,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 - Prisma `^7.8.0` avec `@prisma/adapter-pg` + `pg` (pool borné, `src/lib/db.ts`) ; client généré
   dans `src/generated/prisma` (import `@/generated/prisma/client`) ; migrations dans
   `prisma/migrations`
-- NextAuth `5.0.0-beta.32` + `@auth/prisma-adapter`, bcryptjs ; next-intl `^4` (français seul)
+- NextAuth `5.0.0-beta.32` + `@auth/prisma-adapter`, bcryptjs ; next-intl `^4`
 - Stripe `^17.5.0`, Resend `^4.8.0`, `@vercel/blob`, `@vercel/functions` 3.10.4, client-zip 2.5.1
 - posthog-js / posthog-node, sharp ; Gemini en REST direct (`fetch`, pas de SDK) ; service GPU
   Python sur Modal (`services/vehicle-protection`)
@@ -43,7 +43,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 ## Architecture
 
 - `src/app/[locale]/(marketing)/` : site public, blog, guide, tarifs, pages légales,
-  `/unsubscribe`. `/en`, `/de`, `/es`, `/pt` redirigent vers le français (`middleware.ts`).
+  `/unsubscribe`. Accueil et tarifs aussi sous `/en`, `/es`, `/pt`, `/it` ; le reste n'existe qu'en français (`middleware.ts`).
 - `src/app/(auth)/`, `src/auth.ts`, `src/auth.config.ts`, `src/lib/auth-url-guard.ts`.
 - `src/app/app/` : application connectée. `editor/EditorClient.tsx` (une requête par photo),
   `library` (zip groupé), `billing` (filet de paiement, annulation), `brand-kit`, `admin/*`.
@@ -91,7 +91,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 ## Conventions et pièges
 
 - Commentaires de code en anglais, messages de commit en français. Expliquer le pourquoi.
-- Les textes de l'interface sont en français dans le code (pas encore de `messages/` complet).
+- Textes de l'interface : `tr('Texte français')` (`src/i18n/`), traduit dans `messages/ui/*.json` ; l'accueil utilise `messages/*.json`. Après tout texte ajouté : `npm run check:translations`.
 - Une nouvelle colonne : modifier `schema.prisma`, puis `npx tsx scripts/local-db.ts new <nom>`
   (écrit la migration et l'applique en local ; `migrate dev` refuse de tourner sans terminal).
 - Restes de CarGlow : modèle `Vehicle`, `ShareLink` (aucune route ne s'en sert encore).
