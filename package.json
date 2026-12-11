@@ -25,6 +25,7 @@
     "test:e2e": "playwright test",
     "check:photo-file": "tsx scripts/check-photo-file.ts",
     "check:yearly-plans": "tsx scripts/check-yearly-plans.ts",
+    "check:stripe-customer": "tsx scripts/check-stripe-customer.ts",
     "check:translations": "tsx scripts/check-translations.ts"
   },
   "prisma": {

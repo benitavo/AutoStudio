@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { getStripe, priceIdForPlan, priceIdForPack, type CreditPackId } from '@/lib/stripe'
+import { withStripeCustomer } from '@/lib/stripe-customer'
 import { getPricingConfig, activePromo } from '@/lib/pricing'
 import { trackServerEvent } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
@@ -82,16 +83,16 @@ export async function POST(req: NextRequest) {
     const stripe = getStripe()
 
     // Reuse an existing Stripe customer for this workspace, or create one on first checkout.
-    let customerId = member.workspace.stripeCustomerId
-    if (!customerId) {
+    const createCustomer = async () => {
       const customer = await stripe.customers.create({
         email: session.user.email ?? undefined,
         name: member.workspace.name,
         metadata: { workspaceId },
       })
-      customerId = customer.id
-      await db.workspace.update({ where: { id: workspaceId }, data: { stripeCustomerId: customerId } })
+      await db.workspace.update({ where: { id: workspaceId }, data: { stripeCustomerId: customer.id } })
+      return customer.id
     }
+    const storedCustomerId = member.workspace.stripeCustomerId
 
     if (plan) {
       if (!isSubscriptionPlan(plan)) {
@@ -118,9 +119,9 @@ export async function POST(req: NextRequest) {
         if (found.data[0]) discounts = [{ promotion_code: found.data[0].id }]
       }
 
-      const checkoutSession = await stripe.checkout.sessions.create({
+      const checkoutSession = await withStripeCustomer(storedCustomerId, createCustomer, customer => stripe.checkout.sessions.create({
         mode: 'subscription',
-        customer: customerId,
+        customer,
         line_items: [{ price: priceIdForPlan(plan, interval), quantity: 1 }],
         ...(discounts ? { discounts } : { allow_promotion_codes: true }),
         // session_id lets the billing page look up the actual amount paid (via
@@ -130,7 +131,7 @@ export async function POST(req: NextRequest) {
         cancel_url: `${baseUrl}${returnPath}?checkout=cancelled`,
         metadata: { workspaceId, plan, interval, userId: session.user.id, email: session.user.email ?? '', ...codeMeta },
         subscription_data: { metadata: { workspaceId, plan, interval, userId: session.user.id, email: session.user.email ?? '', ...codeMeta } },
-      })
+      }))
       trackServerEvent(ANALYTICS_EVENTS.CHECKOUT_STARTED, { ...analyticsIdentity, kind: 'subscription', target: plan, interval, origin })
       return NextResponse.json({ url: checkoutSession.url })
     }
@@ -138,9 +139,9 @@ export async function POST(req: NextRequest) {
     if (!pack || !CREDIT_PACKS.includes(pack as CreditPackId)) {
       return NextResponse.json({ error: `Unknown pack: ${pack}` }, { status: 400 })
     }
-    const checkoutSession = await stripe.checkout.sessions.create({
+    const checkoutSession = await withStripeCustomer(storedCustomerId, createCustomer, customer => stripe.checkout.sessions.create({
       mode: 'payment',
-      customer: customerId,
+      customer,
       line_items: [{ price: priceIdForPack(pack as CreditPackId), quantity: 1 }],
       // session_id lets the billing page look up the actual amount paid (via
       // /api/billing/checkout-session) to fire the Meta Purchase event with a real value —
@@ -148,7 +149,7 @@ export async function POST(req: NextRequest) {
       success_url: `${baseUrl}${returnPath}?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${baseUrl}${returnPath}?checkout=cancelled`,
       metadata: { workspaceId, pack, userId: session.user.id, email: session.user.email ?? '' },
-    })
+    }))
     trackServerEvent(ANALYTICS_EVENTS.CHECKOUT_STARTED, { ...analyticsIdentity, kind: 'pack', target: pack, origin })
     return NextResponse.json({ url: checkoutSession.url })
 
