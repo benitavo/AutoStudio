@@ -31,6 +31,7 @@ export default function PrivacyPage() {
         <ul>
           <li>nom ;</li>
           <li>adresse e-mail ;</li>
+          <li>numéro de téléphone, demandé à l&apos;inscription pour vous aider à démarrer ;</li>
           <li>informations de connexion ;</li>
           <li>photographies importées ;</li>
           <li>historique des générations ;</li>

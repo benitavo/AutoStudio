@@ -8,6 +8,7 @@ import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { sendVerificationEmail } from '@/lib/email'
 import crypto from 'crypto'
 import { SITE_URL } from '@/lib/site-config'
+import { normalizePhone } from '@/lib/phone'
 
 /**
  * POST /api/auth/register
@@ -19,6 +20,7 @@ import { SITE_URL } from '@/lib/site-config'
  *   - email: required, must be a valid format
  *   - password: required, minimum 8 characters
  *   - name: optional; defaults to the email local-part
+ *   - phone: required (src/lib/phone.ts)
  *   - companyName: optional; used as the workspace name if provided, falling back to `name`
  *
  * Special handling:
@@ -29,7 +31,7 @@ import { SITE_URL } from '@/lib/site-config'
  *   - If an account already has a password, we reject with 409.
  */
 export async function POST(req: NextRequest) {
-  let body: { email?: string; password?: string; name?: string; companyName?: string }
+  let body: { email?: string; password?: string; name?: string; companyName?: string; phone?: string }
   try {
     body = await req.json()
   } catch {
@@ -40,6 +42,7 @@ export async function POST(req: NextRequest) {
   const password    = body.password ?? ''
   const name        = body.name?.trim() || undefined
   const companyName = body.companyName?.trim() || undefined
+  const phone       = normalizePhone(body.phone)
 
   // ── Validation ─────────────────────────────────────────────────────────
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -50,6 +53,9 @@ export async function POST(req: NextRequest) {
   }
   if (password.length > 200) {
     return NextResponse.json({ error: 'Le mot de passe est trop long.' }, { status: 400 })
+  }
+  if (!phone) {
+    return NextResponse.json({ error: 'Numéro de téléphone invalide.' }, { status: 400 })
   }
 
   // Every new account gets a free render and sends a verification email, so sign-ups from one
@@ -83,6 +89,7 @@ export async function POST(req: NextRequest) {
           email,
           name:     name ?? email.split('@')[0],
           password: passwordHash,
+          phone,
           // emailVerified reste null jusqu'à confirmation par email
         },
       })

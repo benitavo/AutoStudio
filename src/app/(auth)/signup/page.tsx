@@ -3,12 +3,13 @@
 import { useState, useEffect, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Mail, User, Building2, KeyRound, ArrowRight, Check, Loader2 } from 'lucide-react'
+import { Mail, User, Building2, KeyRound, ArrowRight, Check, Loader2, Phone } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/meta'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 import { useTr } from '@/i18n/tr'
+import { normalizePhone } from '@/lib/phone'
 
 function validatePassword(pwd: string): string | null {
   if (pwd.length < 8)        return 'Le mot de passe doit contenir au moins 8 caractères.'
@@ -24,6 +25,8 @@ export default function SignUpPage() {
   const [name, setName]         = useState('')
   const [companyName, setCompanyName] = useState('')
   const [email, setEmail]       = useState('')
+  const [phone, setPhone]       = useState('')
+  const [phoneTouched, setPhoneTouched] = useState(false)
   const [password, setPassword] = useState('')
   const [loading, setLoading]   = useState(false)
   const [error, setError]       = useState<string | null>(null)
@@ -45,7 +48,8 @@ export default function SignUpPage() {
   ]
 
   const pwdError = password.length > 0 ? validatePassword(password) : null
-  const valid    = name.trim().length > 1 && /\S+@\S+\.\S+/.test(email) && !validatePassword(password)
+  const phoneOk  = !!normalizePhone(phone)
+  const valid    = name.trim().length > 1 && /\S+@\S+\.\S+/.test(email) && phoneOk && !validatePassword(password)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
@@ -57,7 +61,7 @@ export default function SignUpPage() {
       const res = await fetch('/api/auth/register', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name: name.trim(), companyName: companyName.trim() || undefined }),
+        body: JSON.stringify({ email, password, name: name.trim(), companyName: companyName.trim() || undefined, phone }),
       })
       const body = await res.json()
       if (!res.ok) {
@@ -120,6 +124,15 @@ export default function SignUpPage() {
             onChange={e => setEmail(e.target.value)} placeholder={tr('vous@exemple.fr')} className="auth-input" />
         </Field>
 
+        <div>
+          <Field label={tr('Téléphone')} icon={Phone}>
+            <input type="tel" required autoComplete="tel" inputMode="tel" value={phone}
+              onChange={e => setPhone(e.target.value)} onBlur={() => setPhoneTouched(true)}
+              placeholder={tr('06 12 34 56 78')} className="auth-input" aria-invalid={phoneTouched && !!phone.trim() && !phoneOk} />
+          </Field>
+          {phoneTouched && phone.trim() && !phoneOk && <p className="mt-1.5 text-xs text-rose-500">{tr('Numéro de téléphone invalide.')}</p>}
+        </div>
+
         <div className="space-y-1.5">
           <label className="text-xs font-semibold tracking-widest uppercase text-charcoal/50">{tr('Mot de passe')}</label>
           <div className="relative">
@@ -127,7 +140,7 @@ export default function SignUpPage() {
             <input type="password" required autoComplete="new-password" value={password}
               onChange={e => setPassword(e.target.value)} placeholder={tr('8 caractères minimum')} className="auth-input" />
           </div>
-          {pwdError && <p className="text-xs text-rose-500">{pwdError}</p>}
+          {pwdError && <p className="text-xs text-rose-500">{tr(pwdError)}</p>}
           {!pwdError && password.length >= 8 && (
             <p className="text-xs text-accent-600 flex items-center gap-1">
               <Check className="w-3 h-3" strokeWidth={3} />{' '}{tr('Parfait')}</p>

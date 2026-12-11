@@ -6,13 +6,16 @@ import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
   PenLine, Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
-  ImagePlus, BadgeCheck,
+  ImagePlus, BadgeCheck, HelpCircle,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { downloadUrlAsFile } from '@/lib/download-file'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
+import { DictationButton, appendDictation } from '@/components/app/Dictation'
+import { EditorTour } from '@/components/app/EditorTour'
+import { WaitingTips } from '@/components/app/WaitingTips'
 import { PaywallModal, type PaywallCheckout } from '@/components/app/PaywallModal'
 import { saveDraft, takeDraft, type PendingAction } from '@/lib/editor-draft'
 import { reconcileCheckout, trackPurchase } from '@/lib/checkout-return'
@@ -122,6 +125,12 @@ function splitDataUrl(dataUrl: string): { base64: string; mimeType: string } {
 // (private window, full storage) the background simply lasts for the session.
 const CUSTOM_BG_KEY = 'autostudio-custom-background'
 const LOGO_PREF_KEY = 'autostudio-logo-on-renders'
+const TOUR_KEY = 'autostudio-tour-seen'
+// The tour opens by itself only if a first visit is still waiting for its photo after this long:
+// someone who starts at once needs no showing around.
+const TOUR_DELAY_MS = 20_000
+// A car photo of the home page, for a visitor with none at hand.
+const EXAMPLE_PHOTO = '/compare/coupe/before.webp'
 type BackgroundChoice = typeof CAR_BACKGROUNDS[number]['slug'] | 'custom'
 type LogoCorner = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
 const LOGO_CORNERS: { id: LogoCorner; label: string }[] = [
@@ -138,7 +147,7 @@ function focusAndScroll(ref: React.RefObject<HTMLElement | null>) {
   }
 }
 
-export default function EditorClient({ userId }: { userId: string }) {
+export default function EditorClient({ userId, hasRendered }: { userId: string; hasRendered: boolean }) {
   const tr = useTr()
   const [files, setFiles]                    = useState<File[]>([])
   const [previews, setPreviews]              = useState<string[]>([])
@@ -238,6 +247,22 @@ export default function EditorClient({ userId }: { userId: string }) {
 
   const selected = selectedIdx !== null ? versions[selectedIdx] : null
 
+  // ── Guided tour, example photo, dictation ────────────────────────────────
+  const [tourOpen, setTourOpen]               = useState(false)
+  const [loadingExample, setLoadingExample]   = useState(false)
+  const [dictation, setDictation]             = useState<{ field: 'characteristics' | 'retouch'; text: string } | null>(null)
+  const endTour = useCallback(() => {
+    setTourOpen(false)
+    try { localStorage.setItem(TOUR_KEY, '1') } catch { /* shown again next time */ }
+  }, [])
+  const idle = files.length === 0 && versions.length === 0 && gen.status === 'idle'
+  useEffect(() => {
+    if (hasRendered || !idle) return
+    try { if (localStorage.getItem(TOUR_KEY)) return } catch { return }
+    const timer = window.setTimeout(() => setTourOpen(true), TOUR_DELAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [hasRendered, idle])
+
   // The choice of files is made here, outside any state updater: an updater must stay pure (React
   // runs it twice in development, which used to add every preview twice).
   const addFiles = useCallback((incoming: File[]) => {
@@ -260,6 +285,17 @@ export default function EditorClient({ userId }: { userId: string }) {
     setPreviews(prev => [...prev, ...urls])
     setGen({ status: 'idle' })
   }, [files.length, tr])
+
+  const tryExample = async () => {
+    setLoadingExample(true)
+    try {
+      const blob = await (await fetch(EXAMPLE_PHOTO)).blob()
+      addFiles([new File([blob], 'exemple.webp', { type: 'image/webp' })])
+    } catch {
+      setUploadError(tr('Connexion au serveur impossible. Réessayez.'))
+    }
+    setLoadingExample(false)
+  }
 
   const removeFile = useCallback((idx: number) => {
     setFiles(prev => prev.filter((_, i) => i !== idx))
@@ -610,6 +646,7 @@ export default function EditorClient({ userId }: { userId: string }) {
           {/* Upload zone — up to MAX_PHOTOS photos of the same vehicle */}
           <div
             ref={uploadSectionRef}
+            data-tour="photos"
             className={cn(
               'order-1 lg:order-none relative rounded-3xl border-2 border-dashed transition-all',
               isDragging
@@ -639,6 +676,12 @@ export default function EditorClient({ userId }: { userId: string }) {
                   className="px-5 py-2.5 rounded-xl bg-white border border-accent-200 text-sm font-medium text-charcoal/55 hover:text-charcoal hover:border-accent-400 transition-all"
                   onClick={e => { e.stopPropagation(); fileInputRef.current?.click() }}
                 >{tr('Choisir des fichiers')}</button>
+                <button
+                  data-try-example
+                  disabled={loadingExample}
+                  className="min-h-11 -my-2 px-2 text-sm text-charcoal/50 hover:text-charcoal underline underline-offset-4 disabled:opacity-50"
+                  onClick={e => { e.stopPropagation(); void tryExample() }}
+                >{tr('Pas de photo sous la main ? Essayez avec la nôtre')}</button>
               </div>
             ) : (
               <div className="p-4 grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -827,6 +870,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                 </span>
               </div>
               <div className="px-4 py-3 flex items-center gap-2 bg-charcoal/60">
+                <DictationButton className="bg-white" onText={t => setRetouchText(prev => appendDictation(prev, t))} onStatus={text => setDictation({ field: 'retouch', text })} />
                 <input
                   ref={retouchInputRef}
                   type="text"
@@ -848,6 +892,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                 >
                   {retouchStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}{tr('Appliquer')}</button>
               </div>
+              {dictation?.field === 'retouch' && dictation.text && <p aria-live="polite" className="px-4 py-2 text-xs text-charcoal/60 italic">{dictation.text}</p>}
               {retouchStatus === 'error' && retouchError && (
                 <div className="px-4 pb-3 -mt-1">
                   <p className="text-xs text-rose-600">{retouchError}</p>
@@ -860,10 +905,11 @@ export default function EditorClient({ userId }: { userId: string }) {
           <div className="order-6 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-accent-100 flex items-center gap-2">
               <PenLine className="w-4 h-4 text-accent-500" strokeWidth={1.75} />
-              <div>
+              <div className="flex-1">
                 <h2 className="font-display font-semibold text-[15px] text-charcoal">{tr('Caractéristiques')}</h2>
                 <p className="text-xs text-charcoal/40 mt-0.5">{tr('Précisez votre projet — optionnel')}</p>
               </div>
+              <DictationButton onText={t => setCharacteristics(prev => appendDictation(prev, t))} onStatus={text => setDictation({ field: 'characteristics', text })} />
             </div>
             <div className="p-4">
               <textarea
@@ -874,6 +920,7 @@ export default function EditorClient({ userId }: { userId: string }) {
                 rows={4}
                 className="w-full bg-offwhite border border-accent-200 rounded-xl px-4 py-3 text-sm text-charcoal placeholder:text-charcoal/30 focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
               />
+              {dictation?.field === 'characteristics' && dictation.text && <p aria-live="polite" className="text-xs text-charcoal/60 italic mt-2">{dictation.text}</p>}
               <p className="text-xs text-charcoal/30 mt-2">{tr('Ces précisions seront transmises à l\'IA pour personnaliser le rendu.')}</p>
             </div>
           </div>
@@ -895,6 +942,8 @@ export default function EditorClient({ userId }: { userId: string }) {
                 <span>{tr('Évitez les reflets et ombres portées trop marquées sur la carrosserie')}</span>
               </li>
             </ul>
+            <button onClick={() => setTourOpen(true)} className="mt-3 min-h-11 inline-flex items-center gap-1.5 text-xs font-medium text-charcoal/55 hover:text-charcoal underline underline-offset-4">
+              <HelpCircle className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden />{tr('Revoir le guide')}</button>
           </div>
 
           {/* The "no photo yet" case is already shown right next to the upload zone above
@@ -916,7 +965,7 @@ export default function EditorClient({ userId }: { userId: string }) {
         <div className="contents lg:flex lg:flex-col lg:gap-4">
 
           {/* Background picker */}
-          <div ref={styleSectionRef} className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
+          <div ref={styleSectionRef} data-tour="background" className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-accent-100">
               <h2 className="font-display font-semibold text-[15px] text-charcoal">{tr('Fond sélectionné')}</h2>
               <p className="text-xs text-charcoal/40 mt-0.5">{tr('Choisissez le décor pour vos photos')}</p>
@@ -1000,7 +1049,7 @@ export default function EditorClient({ userId }: { userId: string }) {
           </div>
 
           {/* The dealer's logo, placed on the render by the server exactly as uploaded. */}
-          <div className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
+          <div data-tour="logo" className="order-5 lg:order-none rounded-2xl border border-accent-100 bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-accent-100 flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-display font-semibold text-[15px] text-charcoal">{tr('Votre logo')}</h2>
@@ -1073,6 +1122,7 @@ export default function EditorClient({ userId }: { userId: string }) {
 
           {/* Generate */}
           <button
+            data-tour="generate"
             onClick={handleGenerate}
             disabled={!canGenerate}
             className={cn(
@@ -1129,6 +1179,8 @@ export default function EditorClient({ userId }: { userId: string }) {
         />
       )}
 
+      {tourOpen && gen.status !== 'loading' && <EditorTour onEnd={endTour} />}
+
       {showVerifyModal && <VerifyEmailModal onClose={() => setShowVerifyModal(false)} />}
 
       {showMarketingKit && selected && (
@@ -1152,6 +1204,7 @@ function GeneratingModal() {
           <Loader2 className="w-9 h-9 mx-auto text-accent-500 animate-spin mb-4" />
           <h3 className="font-display font-semibold text-lg text-charcoal mb-2">{tr('Génération du rendu en cours')}</h3>
           <p className="text-sm text-charcoal/50">{tr('Merci de patienter, ne fermez pas cette page.')}<br />{tr('Comptez 30 à 90 secondes.')}</p>
+          <WaitingTips />
         </div>
       </div>
     </>
