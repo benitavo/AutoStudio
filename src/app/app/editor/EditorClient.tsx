@@ -1,12 +1,11 @@
 'use client'
 
 import { useState, useRef, useCallback, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
-  PenLine, Wand2, RefreshCw, Palette, Send, AlertTriangle, X, Clapperboard, Check, Star, Plus,
+  PenLine, Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
   ImagePlus, BadgeCheck,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -14,6 +13,9 @@ import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { downloadUrlAsFile } from '@/lib/download-file'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
+import { PaywallModal, type PaywallCheckout } from '@/components/app/PaywallModal'
+import { saveDraft, takeDraft, type PendingAction } from '@/lib/editor-draft'
+import { reconcileCheckout, trackPurchase } from '@/lib/checkout-return'
 import { announceCredits } from '@/lib/credits-events'
 import { Logo } from '@/components/Logo'
 
@@ -44,6 +46,8 @@ interface GenState {
 }
 
 interface CreditError {
+  /** What the credits ran out on: run again after the payment. */
+  action: PendingAction
   available: number
   required: number
 }
@@ -132,7 +136,7 @@ function focusAndScroll(ref: React.RefObject<HTMLElement | null>) {
   }
 }
 
-export default function EditorClient() {
+export default function EditorClient({ userId }: { userId: string }) {
   const [files, setFiles]                    = useState<File[]>([])
   const [previews, setPreviews]              = useState<string[]>([])
   const [backgroundSlug, setBackgroundSlug]  = useState<BackgroundChoice>(CAR_BACKGROUNDS[0].slug)
@@ -356,7 +360,7 @@ export default function EditorClient() {
       if (successes.length === 0) {
         if (outOfCredits) {
           setGen({ status: 'idle' })
-          setCreditError({ available: outOfCredits.available ?? 0, required: outOfCredits.required ?? 0 })
+          setCreditError({ action: 'generate', available: outOfCredits.available ?? 0, required: outOfCredits.required ?? 0 })
           refreshCredits()
           return
         }
@@ -420,7 +424,7 @@ export default function EditorClient() {
       if (!res.ok) {
         if (res.status === 402 || data.error === 'insufficient_credits') {
           setRetouchStatus('idle')
-          setCreditError({ available: data.available ?? 0, required: data.required ?? 0 })
+          setCreditError({ action: 'retouch', available: data.available ?? 0, required: data.required ?? 0 })
           return
         }
         if (data.error === 'email_not_verified') {
@@ -443,6 +447,76 @@ export default function EditorClient() {
       setRetouchStatus('error')
     }
   }, [retouchText, selected, workspaceId, backgroundSlug, refreshCredits])
+
+  // ── Payment window ────────────────────────────────────────────────────────
+  const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)
+  const [checkoutError, setCheckoutError]     = useState<string | null>(null)
+  const [paymentNotice, setPaymentNotice]     = useState<{ ok: boolean; text: string } | null>(null)
+  const [resume, setResume]                   = useState<PendingAction | null>(null)
+
+  const startCheckout = async (body: PaywallCheckout) => {
+    if (!workspaceId || !creditError) return
+    setCheckoutLoading('pack' in body ? body.pack : body.plan)
+    setCheckoutError(null)
+    try {
+      // The work is stored before the page leaves for Stripe.
+      await saveDraft(userId, { files, backgroundSlug, characteristics, retouchText, versions, selectedIdx, action: creditError.action })
+      const res = await fetch('/api/billing/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...body, workspaceId, returnTo: 'editor' }),
+      })
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.url) throw new Error(data?.message ?? data?.error ?? 'Le paiement est temporairement indisponible. Réessayez dans un instant.')
+      window.location.href = data.url
+    } catch (err) {
+      setCheckoutError(err instanceof Error ? err.message : 'Le paiement a échoué. Réessayez.')
+      setCheckoutLoading(null)
+    }
+  }
+
+  // Back from Stripe: the work comes back, and once the payment is confirmed the stopped action
+  // runs again. Once per page load: React mounts twice in development.
+  const returnHandled = useRef(false)
+  useEffect(() => {
+    if (returnHandled.current) return
+    const params = new URLSearchParams(window.location.search)
+    const outcome = params.get('checkout')
+    if (!outcome) return
+    returnHandled.current = true
+    const sessionId = params.get('session_id')
+    window.history.replaceState(null, '', window.location.pathname)
+    void (async () => {
+      const draft = await takeDraft(userId)
+      if (draft) {
+        setFiles(draft.files)
+        setPreviews(draft.files.map(f => URL.createObjectURL(f)))
+        setBackgroundSlug(draft.backgroundSlug as BackgroundChoice)
+        setCharacteristics(draft.characteristics)
+        setRetouchText(draft.retouchText)
+        setVersions(draft.versions)
+        setSelectedIdx(draft.selectedIdx)
+      }
+      if (outcome !== 'success' || !sessionId) return
+      const [paid] = await Promise.all([reconcileCheckout(sessionId), trackPurchase(sessionId)])
+      refreshCredits()
+      if (!paid || paid.status === 'skipped') {
+        setPaymentNotice({ ok: false, text: 'Votre paiement est en cours de confirmation. Vos crédits arrivent dans un instant : rechargez la page si besoin.' })
+        return
+      }
+      setPaymentNotice({ ok: true, text: `Paiement reçu, merci ! Vous avez ${(paid.monthlyCredits + paid.bonusCredits).toLocaleString('fr-FR')} crédits.` })
+      if (draft) setResume(draft.action)
+    })()
+  }, [userId, refreshCredits])
+
+  useEffect(() => {
+    if (!resume || !workspaceId) return
+    // The custom background is read back from localStorage on its own.
+    if (resume === 'generate' && (files.length === 0 || (backgroundSlug === 'custom' && !customBg))) return
+    if (resume === 'retouch' && (!selected || !retouchText.trim())) return
+    setResume(null)
+    void (resume === 'generate' ? handleGenerate() : handleRetouch())
+  }, [resume, workspaceId, files, backgroundSlug, customBg, selected, retouchText, handleGenerate, handleRetouch])
 
   const handleDownload = async () => {
     const url = selected?.url
@@ -485,6 +559,15 @@ export default function EditorClient() {
           {credits === null ? '…' : credits === 0 ? "S'abonner" : `${credits.toLocaleString('fr-FR')} crédit${credits === 1 ? '' : 's'}`}
         </Link>
       </header>
+
+      {paymentNotice && (
+        <div role="status" className="mx-auto max-w-[1200px] mt-4 px-4 sm:px-5">
+          <div className={cn('flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium', paymentNotice.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800')}>
+            <span>{paymentNotice.text}</span>
+            <button onClick={() => setPaymentNotice(null)} aria-label="Fermer" className="hit-area relative shrink-0"><X className="w-4 h-4" /></button>
+          </div>
+        </div>
+      )}
 
       {/* Step tracker — the layout below already follows this exact order (see the order-*
           comment further down); this just makes that implicit sequence visible so a first-time
@@ -1056,12 +1139,16 @@ export default function EditorClient() {
       {gen.status === 'loading' && <GeneratingModal />}
 
       {creditError && (
-        <InsufficientCreditsModal
+        <PaywallModal
+          action={creditError.action}
           available={creditError.available}
           required={creditError.required}
           workspaceId={workspaceId ?? undefined}
           feedbackCreditGranted={feedbackCreditGranted}
-          onClose={() => setCreditError(null)}
+          loading={checkoutLoading}
+          error={checkoutError}
+          onClose={() => { setCreditError(null); setCheckoutError(null) }}
+          onCheckout={startCheckout}
           onCreditGranted={refreshCredits}
         />
       )}
@@ -1075,7 +1162,7 @@ export default function EditorClient() {
   )
 }
 
-// No close button and the backdrop doesn't dismiss it — unlike InsufficientCreditsModal below,
+// No close button and the backdrop doesn't dismiss it — unlike the payment window,
 // there is nothing to cancel here: the fetch keeps running either way, so offering a "close"
 // affordance would just let the user believe they stopped something they didn't. It disappears
 // on its own the moment gen.status leaves 'loading', which is the real signal, not a timer.
@@ -1094,194 +1181,6 @@ function GeneratingModal() {
             <br />
             Comptez 30 à 90 secondes.
           </p>
-        </div>
-      </div>
-    </>
-  )
-}
-
-// Auto-redirects to the subscription plans after a few seconds instead of waiting for the user
-// to notice and click a link — a FREE user at 0 credits gets more value from subscribing to
-// Essentiel than from a one-time credit-pack top-up, so ?upgrade=1 scrolls straight to the
-// plans grid rather than opening the top-up modal. Still cancelable ("Rester ici") rather than
-// forced, and the countdown is visible rather than a surprise jump.
-const CREDIT_MODAL_REDIRECT_SECONDS = 5
-
-const MIN_FEEDBACK_LENGTH = 15
-
-function InsufficientCreditsModal({
-  available, required, workspaceId, feedbackCreditGranted, onClose, onCreditGranted,
-}: {
-  available: number
-  required: number
-  workspaceId?: string
-  feedbackCreditGranted: boolean
-  onClose: () => void
-  onCreditGranted: () => void
-}) {
-  const router = useRouter()
-  const [secondsLeft, setSecondsLeft] = useState(CREDIT_MODAL_REDIRECT_SECONDS)
-  const [autoRedirect, setAutoRedirect] = useState(true)
-  const isFullyOut = available === 0
-
-  // Lets a workspace that's fully out earn 1 non-expiring credit for a short, honest piece
-  // of feedback — a cheap way to both soften the wall and hear from the users likeliest to
-  // churn silently instead of subscribing. One-time only (server-enforced via
-  // feedbackCreditGrantedAt), so this can't be farmed by resubmitting each cycle.
-  const [feedbackOpen, setFeedbackOpen] = useState(false)
-  const [rating, setRating] = useState<number | null>(null)
-  const [message, setMessage] = useState('')
-  const [feedbackStatus, setFeedbackStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-  const [feedbackError, setFeedbackError] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!autoRedirect) return
-    if (secondsLeft <= 0) {
-      router.push('/app/billing?upgrade=1')
-      return
-    }
-    const t = setTimeout(() => setSecondsLeft(s => s - 1), 1000)
-    return () => clearTimeout(t)
-  }, [autoRedirect, secondsLeft, router])
-
-  const openFeedback = () => {
-    setAutoRedirect(false) // don't let the countdown yank them away mid-typing
-    setFeedbackOpen(true)
-  }
-
-  const submitFeedback = async () => {
-    if (!workspaceId || message.trim().length < MIN_FEEDBACK_LENGTH) return
-    setFeedbackStatus('sending')
-    setFeedbackError(null)
-    try {
-      const res = await fetch('/api/feedback/credit-bonus', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workspaceId, message: message.trim(), rating: rating ?? undefined }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        setFeedbackError(data.message ?? 'Erreur inconnue')
-        setFeedbackStatus('error')
-        return
-      }
-      setFeedbackStatus('done')
-      onCreditGranted()
-    } catch {
-      setFeedbackError('Erreur inconnue')
-      setFeedbackStatus('error')
-    }
-  }
-
-  return (
-    <>
-      <div className="fixed inset-0 z-40 bg-charcoal/30 backdrop-blur-sm" onClick={onClose} />
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-        <div className="bg-white border border-rose-100 rounded-2xl w-full max-w-sm p-6 pointer-events-auto shadow-card text-center relative">
-          <button
-            onClick={onClose}
-            className="absolute top-3 right-3 p-1 rounded hover:bg-accent-50 text-charcoal/40"
-            aria-label="Fermer"
-          >
-            <X className="w-4 h-4" strokeWidth={1.75} />
-          </button>
-
-          {feedbackStatus === 'done' ? (
-            <>
-              <div className="w-12 h-12 mx-auto rounded-full bg-accent-50 border border-accent-200 flex items-center justify-center mb-4">
-                <Check className="w-6 h-6 text-accent-600" strokeWidth={2} />
-              </div>
-              <h3 className="font-display font-semibold text-lg text-charcoal mb-2">Merci pour votre avis !</h3>
-              <p className="text-sm text-charcoal/50 mb-6">1 crédit gratuit vient d&apos;être ajouté à votre compte.</p>
-              <button
-                onClick={onClose}
-                className="w-full rounded-xl bg-accent-500 hover:bg-accent-600 text-white px-4 py-2.5 text-sm font-semibold transition-colors"
-              >
-                Continuer
-              </button>
-            </>
-          ) : (
-            <>
-              <div className="w-12 h-12 mx-auto rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center mb-4">
-                <AlertTriangle className="w-6 h-6 text-rose-500" strokeWidth={1.75} />
-              </div>
-              <h3 className="font-display font-semibold text-lg text-charcoal mb-2">
-                {isFullyOut ? 'Vous avez utilisé tous vos crédits' : 'Crédits insuffisants pour cette action'}
-              </h3>
-              <p className="text-sm text-charcoal/50 mb-6">
-                {isFullyOut
-                  ? 'Abonnez-vous pour continuer à générer des rendus et convaincre vos prochains clients.'
-                  : <>Il vous faut {required} crédit{required === 1 ? '' : 's'} pour cette action, il vous en reste {available}.</>}
-              </p>
-
-              {!feedbackOpen ? (
-                <div className="flex flex-col gap-2">
-                  <Link
-                    href="/app/billing?upgrade=1"
-                    className="rounded-xl bg-accent-500 hover:bg-accent-600 text-white px-4 py-2.5 text-sm font-semibold transition-colors"
-                  >
-                    Passer à l&apos;abonnement Essentiel
-                  </Link>
-                  {isFullyOut && workspaceId && !feedbackCreditGranted && (
-                    <button
-                      onClick={openFeedback}
-                      className="text-sm text-accent-600 hover:text-accent-700 font-medium py-1"
-                    >
-                      Ou laissez un avis honnête pour 1 crédit gratuit
-                    </button>
-                  )}
-                  {autoRedirect ? (
-                    <button onClick={() => setAutoRedirect(false)} className="text-sm text-charcoal/40 hover:text-charcoal/60 py-1">
-                      Rester ici <span className="tabular-nums">· redirection dans {secondsLeft}s</span>
-                    </button>
-                  ) : (
-                    <button onClick={onClose} className="text-sm text-charcoal/40 hover:text-charcoal/60 py-1">
-                      Fermer
-                    </button>
-                  )}
-                </div>
-              ) : (
-                <div className="flex flex-col gap-3 text-left">
-                  <div className="flex items-center justify-center gap-1">
-                    {[1, 2, 3, 4, 5].map(n => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setRating(n)}
-                        aria-label={`${n} étoile${n > 1 ? 's' : ''}`}
-                        className="p-0.5"
-                      >
-                        <Star
-                          className={cn('w-6 h-6 transition-colors', rating != null && n <= rating ? 'fill-amber-400 text-amber-400' : 'text-charcoal/20')}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                  <textarea
-                    value={message}
-                    onChange={e => setMessage(e.target.value)}
-                    rows={3}
-                    placeholder="Qu'est-ce qui vous plaît, ou vous freine, avec AutoStudio ?"
-                    className="w-full rounded-lg border border-accent-200 px-3 py-2 text-sm focus:outline-none focus:border-accent-400 resize-none"
-                  />
-                  <p className="text-[11px] text-charcoal/35">
-                    {message.trim().length}/{MIN_FEEDBACK_LENGTH} caractères minimum
-                  </p>
-                  {feedbackError && <p className="text-xs text-rose-500">{feedbackError}</p>}
-                  <button
-                    onClick={submitFeedback}
-                    disabled={feedbackStatus === 'sending' || message.trim().length < MIN_FEEDBACK_LENGTH}
-                    className="rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2.5 text-sm font-semibold transition-colors"
-                  >
-                    {feedbackStatus === 'sending' ? 'Envoi…' : 'Envoyer et recevoir mon crédit'}
-                  </button>
-                  <button onClick={() => setFeedbackOpen(false)} className="text-sm text-charcoal/40 hover:text-charcoal/60 py-1">
-                    Annuler
-                  </button>
-                </div>
-              )}
-            </>
-          )}
         </div>
       </div>
     </>

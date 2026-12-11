@@ -74,8 +74,11 @@ export async function takeDraft(userId: string): Promise<EditorDraft | null> {
     if (!stored) return null
     await withStore('readwrite', store => store.delete(userId))
     if (Date.now() - stored.at > MAX_AGE_MS) return null
-    const { at: _at, files, ...rest } = stored
-    return { ...rest, files: files.map(f => new File([f.bytes], f.name, { type: f.type })) }
+    const { backgroundSlug, characteristics, retouchText, versions, selectedIdx, action } = stored
+    return {
+      backgroundSlug, characteristics, retouchText, versions, selectedIdx, action,
+      files: stored.files.map(f => new File([f.bytes], f.name, { type: f.type })),
+    }
   } catch {
     return null
   }

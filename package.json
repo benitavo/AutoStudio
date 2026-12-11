@@ -17,7 +17,8 @@
     "db:studio": "prisma studio",
     "check:watchdog": "tsx scripts/check-watchdog.ts",
     "check:vehicle-protection": "tsx scripts/check-vehicle-protection.ts",
-    "check:photo-check": "tsx scripts/check-photo-check.ts"
+    "check:photo-check": "tsx scripts/check-photo-check.ts",
+    "check:yearly-plans": "tsx scripts/check-yearly-plans.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

@@ -242,7 +242,7 @@ export function StudioLanding({ plans }: { plans: StudioPlan[] }) {
                     <h3 className={cn(DISPLAY, 'mt-1 text-3xl font-bold')}>{t(`tarifs.plans.${plan.id}.name`)}</h3>
                     <div className="mt-6 flex flex-wrap items-baseline gap-x-2">
                       {before !== undefined && <span className="text-lg line-through" style={{ color: C.ash }}>{fmt(before)}</span>}
-                      <span className={cn('font-semibold tabular-nums tracking-tight', shownPlans.length > 4 ? 'text-4xl' : 'text-5xl')}>{fmt(price)}</span>
+                      <span className={cn('font-semibold tabular-nums tracking-tight', shownPlans.length > 4 ? 'text-3xl xl:text-4xl lg:whitespace-nowrap' : 'text-5xl')}>{fmt(price)}</span>
                       {price > 0 && <span className="text-sm" style={{ color: '#BDB8AF' }}>{t('tarifs.perMonth')}</span>}
                       {shown.billedYearly !== undefined && <span className="w-full text-xs tabular-nums" style={{ color: '#BDB8AF' }}>{t('tarifs.billedYearly', { total: fmt(shown.billedYearly) })}</span>}
                       {promoPrice !== undefined && (

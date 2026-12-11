@@ -6,5 +6,5 @@ export default async function EditorPage() {
   const session = await getSessionOrDevBypass()
   if (!session?.user?.id) redirect('/signin')
 
-  return <EditorClient />
+  return <EditorClient userId={session.user.id} />
 }

@@ -73,7 +73,7 @@ export function PaywallModal({
     onCheckout(body)
   }
 
-  const what = action === 'retouch' ? 'ma retouche' : 'mon rendu'
+  const what = action === 'retouch' ? 'votre retouche' : 'votre rendu'
   const out = available === 0
   const subscribed = !!plan && plan !== 'FREE'
   const paid = pricing?.plans.filter(p => p.id !== 'FREE') ?? []
@@ -152,7 +152,7 @@ export function PaywallModal({
           subscribed ? 'bg-accent-500 hover:bg-accent-600 text-white' : 'border border-charcoal/15 text-charcoal hover:border-accent-400',
         )}>
         <Lock className="w-4 h-4" strokeWidth={2} aria-hidden />
-        {loading === pack.id ? 'Redirection…' : `Payer ${euros(pack.price)} et lancer ${what}`}
+        {loading === pack.id ? 'Redirection…' : `Payer ${euros(pack.price)} et lancer ${what === 'votre retouche' ? 'ma retouche' : 'mon rendu'}`}
       </button>
     </section>
   )
@@ -176,7 +176,7 @@ export function PaywallModal({
           </p>
           <p className="mt-2 flex items-start gap-2 text-sm text-charcoal">
             <RotateCcw className="w-4 h-4 text-accent-600 shrink-0 mt-0.5" strokeWidth={2} aria-hidden />
-            <span>Après le paiement, vous revenez ici et {what} se lance tout seul.</span>
+            <span>Après le paiement, vous revenez ici et {what} se lance automatiquement.</span>
           </p>
 
           {failed && <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">Le paiement est temporairement indisponible. Réessayez dans un instant.</p>}
