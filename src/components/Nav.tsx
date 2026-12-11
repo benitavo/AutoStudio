@@ -3,13 +3,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { useSession } from 'next-auth/react'
 import { Menu, X, LayoutDashboard } from 'lucide-react'
-import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { Link, usePathname } from '@/i18n/routing'
 import { isStudioPath } from '@/lib/studio-paths'
 import RouteLink from 'next/link'
 import { PromoBanner } from './PromoBanner'
 import { trackEvent, ANALYTICS_EVENTS } from '@/lib/analytics/client'
+import { Logo } from '@/components/Logo'
 
 export function Nav() {
   const { data: session, status } = useSession()
@@ -79,14 +79,7 @@ export function Nav() {
       <nav className="page-container flex items-center justify-between gap-6">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <Image
-            src="/logo-autostudio.png"
-            alt="AutoStudio"
-            width={500}
-            height={500}
-            className="h-10 sm:h-16 lg:h-24 w-auto object-contain"
-            priority
-          />
+          <Logo className="h-4 sm:h-5 lg:h-6" />
         </Link>
 
         {/* Desktop links */}

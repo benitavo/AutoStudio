@@ -12,6 +12,7 @@ import { Comparator } from './Comparator'
 import { OwnDecor } from './OwnDecor'
 import { BatchSection } from './BatchSection'
 import { display, sans } from './fonts'
+import { Logo } from '@/components/Logo'
 
 // The 3D scene loads after the text: the page reads before a single texture arrives.
 const StudioCanvas = dynamic(() => import('./StudioCanvas'), { ssr: false })
@@ -384,8 +385,8 @@ function StudioHeader({ chapter }: { chapter: ChapterId }) {
     // A solid band: content scrolling underneath never shows through the links.
     <header className="fixed inset-x-0 top-0 z-30 border-b" style={{ background: C.night, borderColor: `${C.steel}99` }}>
       <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-8 lg:px-16">
-        <Link href="/" aria-label={t('home')} className={cn(DISPLAY, 'text-2xl font-extrabold tracking-[0.02em]')}>
-          AutoStudio
+        <Link href="/" aria-label={t('home')} className="shrink-0">
+          <Logo tone="light" className="h-4 sm:h-5" />
         </Link>
         <nav aria-label={t('label')} className="hidden items-center gap-6 md:flex">
           {CHAPTERS.slice(1).map(id => (

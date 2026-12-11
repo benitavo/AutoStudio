@@ -15,6 +15,7 @@ import { downloadUrlAsFile } from '@/lib/download-file'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { announceCredits } from '@/lib/credits-events'
+import { Logo } from '@/components/Logo'
 
 const MAX_PHOTOS = 5
 const MAX_FILE_SIZE = 20 * 1024 * 1024 // matches the "jusqu'à 20 Mo" copy on the dropzone
@@ -467,8 +468,7 @@ export default function EditorClient() {
           <span className="hidden sm:inline">Tableau de bord</span>
         </Link>
         <Link href="/" className="shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-autostudio.png" alt="AutoStudio" className="h-8 sm:h-14 w-auto object-contain" />
+          <Logo className="h-4 sm:h-5" />
         </Link>
         {/* Turns into a standing "recharge" prompt at 0 rather than a passive "0 crédits" —
             this is a permanent, always-visible reminder regardless of where the zero-credit

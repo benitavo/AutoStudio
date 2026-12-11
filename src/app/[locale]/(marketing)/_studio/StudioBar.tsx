@@ -2,6 +2,7 @@ import RouteLink from 'next/link'
 import { Link } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 import { TrackedLink } from '../_components/TrackedLink'
+import { Logo } from '@/components/Logo'
 
 // The dark top bar of the pages that continue the studio home page (the guides): the same band
 // as the home page's header, with plain links instead of the scroll chapters. The guides are
@@ -18,9 +19,7 @@ export function StudioBar({ active }: { active?: '/guides' | '/features' }) {
   return (
     <header className="fixed inset-x-0 top-0 z-30 border-b border-[#2A2D3199] bg-[#0C0D0F]">
       <div className="flex items-center justify-between gap-4 px-4 py-4 sm:px-8 lg:px-16">
-        <Link href="/" aria-label="AutoStudio, accueil" className="font-[family-name:var(--font-studio-display)] text-2xl font-extrabold uppercase tracking-[0.02em] text-[#ECE8E1]">
-          AutoStudio
-        </Link>
+        <Link href="/" aria-label="AutoStudio, accueil" className="shrink-0"><Logo tone="light" className="h-4 sm:h-5" /></Link>
         <nav aria-label="Site" className="hidden items-center gap-6 md:flex">
           {LINKS.map(l => (
             <Link key={l.href} href={l.href} aria-current={active === l.href ? 'page' : undefined}

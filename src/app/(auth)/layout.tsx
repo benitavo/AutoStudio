@@ -1,11 +1,11 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import { Quote } from 'lucide-react'
 import { AuthVisualCarousel } from '@/components/AuthVisualCarousel'
 import { TestimonialAvatar } from '@/components/TestimonialAvatar'
 import { getPublicTestimonials } from '@/lib/reviews'
 import { GOOGLE_SIGN_IN_ENABLED } from '@/lib/site-config'
 import { GoogleSignInProvider } from '@/components/auth/GoogleSignIn'
+import { Logo } from '@/components/Logo'
 
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   const testimonials = await getPublicTestimonials()
@@ -21,14 +21,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         {/* Logo */}
         <header className="px-6 lg:px-10 py-6 border-b border-charcoal/[0.06]">
           <Link href="/" className="inline-flex items-center">
-            <Image
-              src="/logo-autostudio.png"
-              alt="AutoStudio"
-              width={500}
-              height={500}
-              className="h-20 w-auto object-contain"
-              priority
-            />
+            <Logo className="h-6" />
           </Link>
         </header>
 

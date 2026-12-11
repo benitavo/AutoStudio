@@ -102,7 +102,7 @@ function layout(content: string): string {
       <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
         <!-- Logo -->
         <tr><td style="padding-bottom:24px;text-align:center">
-          <span style="font-size:22px;font-weight:700;color:#14161A;letter-spacing:-0.5px">AutoStudio</span>
+          <span style="font-size:22px;font-weight:700;color:#14161A;letter-spacing:-0.5px">AutoStudio <span style="color:#10B26F">IA.</span></span>
         </td></tr>
         <!-- Card -->
         <tr><td style="background:#ffffff;border-radius:16px;padding:40px 36px;border:1px solid rgba(20,22,26,0.07)">

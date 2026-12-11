@@ -4,7 +4,6 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useSession, signOut } from 'next-auth/react'
-import Image from 'next/image'
 import {
   LayoutDashboard, Wand2, FolderOpen,
   CreditCard, LogOut, ShieldCheck, Palette, Users, MessageSquare, Gift,
@@ -14,6 +13,7 @@ import { cn } from '@/lib/utils'
 import { identifyUser, resetAnalyticsIdentity } from '@/lib/analytics/client'
 import { PromoBanner } from './PromoBanner'
 import { CREDITS_CHANGED_EVENT } from '@/lib/credits-events'
+import { Logo } from '@/components/Logo'
 
 const VERIFY_DISMISS_KEY = 'autostudio-verify-reminder-dismissed'
 
@@ -186,7 +186,7 @@ export default function AppLayoutClient({
       {/* Sidebar */}
       <aside className="hidden lg:flex w-[210px] shrink-0 flex-col border-r border-accent-100 bg-white">
         <Link href="/" className="flex items-center h-24 px-5 border-b border-accent-100">
-          <Image src="/logo-autostudio.png" alt="AutoStudio" height={500} width={500} className="h-16 w-auto object-contain" />
+          <Logo className="w-full" />
         </Link>
 
         <nav className="flex-1 px-3 py-4 space-y-0.5">
