@@ -54,11 +54,12 @@ export async function POST(req: NextRequest) {
 
   // Every new account gets a free render and sends a verification email, so sign-ups from one
   // address are capped to keep both from being farmed.
-  if (!(await checkRateLimit(`register:${clientIp(req)}`, 5, HOUR))) {
-    return tooManyRequests('Trop de comptes créés depuis cette connexion. Réessayez dans une heure.')
-  }
-
+  // Inside the try: a database failure must answer JSON, the form cannot read anything else.
   try {
+    if (!(await checkRateLimit(`register:${clientIp(req)}`, 5, HOUR))) {
+      return tooManyRequests('Trop de comptes créés depuis cette connexion. Réessayez dans une heure.')
+    }
+
     const existing = await db.user.findUnique({
       where:  { email },
       select: { id: true },

@@ -32,9 +32,10 @@ valeur de `NEXTAUTH_URL`, le modèle d'image utilisé et les variables d'environ
    ```
 
    Le seed écrit les prix (`PricingConfig`), les coûts en crédits (`AiFeature`) et les styles.
-3. Ensuite, chaque commit qui ajoute un dossier dans `prisma/migrations` demande de relancer
-   `migrate deploy` (pas le seed) **avant** de déployer ce commit. `migrate deploy` n'applique que
-   les migrations manquantes et ne supprime rien.
+3. Ensuite, plus rien à faire : chaque déploiement de production applique lui-même les migrations
+   manquantes avant de construire le site (`scripts/migrate-production.ts`, lancé par
+   `vercel-build`). Si une migration échoue, le déploiement échoue et l'ancienne version reste en
+   ligne.
 4. Ne jamais lancer `prisma migrate dev`, `migrate reset` ni `db push` sur la production. En local,
    `npx tsx scripts/local-db.ts` fait tout cela sur la base de la machine et refuse toute autre.
 
