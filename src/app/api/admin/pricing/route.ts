@@ -21,6 +21,8 @@ const EDITABLE_FIELDS = [
   'essentialPrice', 'essentialCredits',
   'proPrice', 'proCredits',
   'businessPrice', 'businessCredits',
+  'essentialYearlyPrice', 'proYearlyPrice', 'businessYearlyPrice',
+  'miniCredits', 'miniYearlyPrice',
   'pack1Price', 'pack1Credits',
   'pack2Price', 'pack2Credits',
   'pack3Price', 'pack3Credits',

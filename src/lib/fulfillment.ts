@@ -18,13 +18,9 @@
 import type Stripe from 'stripe'
 import { db } from './db'
 import { getStripe, type SubscriptionPlan, type CreditPackId } from './stripe'
-import { getPricingConfig, creditPacks, monthlyCreditsForPlan } from './pricing'
-
-const PLAN_PRICE_ENV: Record<SubscriptionPlan, string> = {
-  ESSENTIAL: 'STRIPE_PRICE_ESSENTIAL',
-  PRO: 'STRIPE_PRICE_PRO',
-  BUSINESS: 'STRIPE_PRICE_BUSINESS',
-}
+import { getPricingConfig, creditPacks, creditsForSubscriptionPeriod, monthlyCreditsForPlan } from './pricing'
+import { findCreditCode, firstPeriodExtra } from './credit-codes'
+import { SUBSCRIPTION_PLANS, isSubscriptionPlan, leavesPaidYear, priceEnvKey, replacedSubscriptionStop, sellsInterval, subscriptionPeriodKey, type BillingInterval } from './billing-interval'
 
 export interface FulfillmentOutcome {
   /** fulfilled = this call did the work; already_fulfilled = someone beat us to it (both are success) */
@@ -33,6 +29,7 @@ export interface FulfillmentOutcome {
   reason?: string
   workspaceId?: string
   plan?: SubscriptionPlan
+  interval?: BillingInterval
   previousPlan?: string
   planChanged?: boolean
   creditsGranted?: number
@@ -75,35 +72,87 @@ export function invoiceSubscriptionId(invoice: Stripe.Invoice): string | null {
 // leave the workspace on its old plan.
 export function planFromSubscription(subscription: Stripe.Subscription, fallback?: string): SubscriptionPlan | null {
   const priceId = subscription.items.data[0]?.price.id
-  for (const plan of Object.keys(PLAN_PRICE_ENV) as SubscriptionPlan[]) {
-    if (priceId && process.env[PLAN_PRICE_ENV[plan]] === priceId) return plan
+  for (const plan of SUBSCRIPTION_PLANS) {
+    for (const interval of ['month', 'year'] as const) {
+      if (priceId && sellsInterval(plan, interval) && process.env[priceEnvKey(plan, interval)] === priceId) return plan
+    }
   }
-  const metaPlan = (subscription.metadata?.plan ?? fallback) as SubscriptionPlan | undefined
-  if (metaPlan && metaPlan in PLAN_PRICE_ENV) return metaPlan
-  return null
+  const metaPlan = subscription.metadata?.plan ?? fallback
+  return isSubscriptionPlan(metaPlan) ? metaPlan : null
 }
 
-// Grants one billing period's worth of monthly credits, exactly once.
+// Monthly or yearly, from the Price actually billed rather than the checkout metadata: a switch
+// made later in Stripe's customer portal changes the Price, never the metadata.
+function intervalFromSubscription(subscription: Stripe.Subscription): BillingInterval {
+  return subscription.items.data[0]?.price.recurring?.interval === 'year' ? 'year' : 'month'
+}
+
+const isLive = (status: Stripe.Subscription.Status) => status === 'active' || status === 'trialing' || status === 'past_due'
+
+// Grants one billing period's worth of credits, exactly once: a month's allotment, or the whole
+// year's at once for a yearly subscription (billing-interval.ts).
 //
 // The key carries the plan as well as the period so a mid-cycle upgrade (ESSENTIAL -> PRO,
 // same period_end) correctly grants the new tier's allotment instead of being mistaken for a
-// replay of the event already processed.
+// replay of the event we already processed.
 async function grantSubscriptionPeriod(params: {
   workspaceId: string
   plan: SubscriptionPlan
+  interval: BillingInterval
   subscriptionId: string
   periodEndUnix: number
+  /** creditCode from the checkout metadata (credit-codes.ts), if the customer entered one. */
+  creditCode?: string
+  /** When the subscription started: a code valid at checkout stays valid for its first period. */
+  startedAt?: Date
 }): Promise<{ granted: boolean; credits: number; total: number }> {
   const config = await getPricingConfig()
-  const fresh = monthlyCreditsForPlan(config, params.plan)
-  const key = `sub:${params.subscriptionId}:${params.periodEndUnix}:${params.plan}`
+  const fresh = await creditsForSubscriptionPeriod(config, params)
+  const key = subscriptionPeriodKey(params.subscriptionId, params.periodEndUnix, params.plan, params.interval)
+  const code = findCreditCode(params.creditCode, params.workspaceId, params.startedAt)
+  // A code's extra is worked out on one month, whatever the interval: « twice the credits the
+  // first month » on a yearly plan adds one month's worth to the year, not a second year.
+  const codeBase = params.interval === 'year' ? monthlyCreditsForPlan(config, params.plan) : fresh
 
   try {
-    return await db.$transaction(async (tx) => {
+    const result = await db.$transaction(async (tx) => {
+      // A credit code tops up the subscription's first period only, and once per workspace:
+      // any earlier grant on this subscription (a renewal, a mid-cycle upgrade) or an earlier
+      // use of the code means no extra. Read inside the transaction, so a racing trigger that
+      // loses on the period key below rolls this back with everything else.
+      let extra = 0
+      // The unused monthly credits the reset below overwrites: lost with the period they came
+      // from, except when the customer leaves a year already paid for (leavesPaidYear). Those
+      // move to the bonus credits, which no later reset touches.
+      const before = await tx.workspace.findUnique({
+        where: { id: params.workspaceId },
+        select: { monthlyCredits: true },
+      })
+      const lastReset = await tx.creditTransaction.findFirst({
+        where: { workspaceId: params.workspaceId, reason: 'MONTHLY_RESET' },
+        orderBy: { createdAt: 'desc' },
+        select: { fulfillmentKey: true },
+      })
+      const unused = Math.max(0, before?.monthlyCredits ?? 0)
+      const kept = leavesPaidYear(lastReset?.fulfillmentKey, params.subscriptionId) ? unused : 0
+      if (code) {
+        const codeKey = `code:${code.code}:${params.workspaceId}`
+        const earlierPeriod = await tx.creditTransaction.findFirst({
+          where: { workspaceId: params.workspaceId, fulfillmentKey: { startsWith: `sub:${params.subscriptionId}:` } },
+          select: { id: true },
+        })
+        const codeUsed = earlierPeriod ? null : await tx.creditTransaction.findUnique({
+          where: { fulfillmentKey: codeKey },
+          select: { id: true },
+        })
+        if (!earlierPeriod && !codeUsed) extra = firstPeriodExtra(code, codeBase)
+      }
+
       const updated = await tx.workspace.update({
         where: { id: params.workspaceId },
         data: {
-          monthlyCredits: fresh,
+          monthlyCredits: fresh + extra,
+          ...(kept > 0 ? { bonusCredits: { increment: kept } } : {}),
           lastCreditReset: new Date(),
           // A fresh cycle is a fresh chance to hit the wall again.
           creditsExhaustedEmailSentAt: null,
@@ -113,19 +162,55 @@ async function grantSubscriptionPeriod(params: {
       })
       // Inserted second but it is still the gate: a duplicate key aborts the whole
       // transaction, rolling the credit write above back with it.
+      const total = updated.monthlyCredits + updated.bonusCredits
+      // Explicit timestamps keep the history in order: the code's line comes after the reset.
+      const at = new Date()
       await tx.creditTransaction.create({
         data: {
           workspaceId: params.workspaceId,
+          // The plan's figure, never the bonus: the "keep your deal" floor in pricing.ts reads
+          // this delta, and the next renewal must go back to the normal allotment.
           delta: fresh,
-          balanceAfter: updated.monthlyCredits + updated.bonusCredits,
+          balanceAfter: total - extra - kept,
           reason: 'MONTHLY_RESET',
           bucket: 'monthly',
           fulfillmentKey: key,
-          notes: `Monthly credits set to ${fresh} for plan ${params.plan}`,
+          notes: params.interval === 'year'
+            ? `Yearly credits set to ${fresh} for plan ${params.plan} (twelve months at once)`
+            : `Monthly credits set to ${fresh} for plan ${params.plan}`,
+          createdAt: at,
         },
       })
-      return { granted: true, credits: fresh, total: updated.monthlyCredits + updated.bonusCredits }
+      if (code && extra > 0) {
+        await tx.creditTransaction.create({
+          data: {
+            workspaceId: params.workspaceId,
+            delta: extra,
+            balanceAfter: total - kept,
+            reason: 'ADJUSTMENT',
+            bucket: 'monthly',
+            fulfillmentKey: `code:${code.code}:${params.workspaceId}`,
+            notes: `Code ${code.code}: ${fresh + extra} credits for the first ${params.interval}. ${code.note}`,
+            createdAt: new Date(at.getTime() + 1),
+          },
+        })
+      }
+      if (kept > 0) {
+        await tx.creditTransaction.create({
+          data: {
+            workspaceId: params.workspaceId,
+            delta: kept,
+            balanceAfter: total,
+            reason: 'ADJUSTMENT',
+            bucket: 'bonus',
+            notes: `${kept} unused credits of the previous yearly subscription kept on a plan change`,
+            createdAt: new Date(at.getTime() + 2),
+          },
+        })
+      }
+      return { granted: true, credits: fresh + extra, total, extra, kept, expired: unused - kept }
     })
+    return { granted: result.granted, credits: result.credits, total: result.total }
   } catch (err) {
     if (!isUniqueViolation(err)) throw err
     const ws = await db.workspace.findUnique({
@@ -150,11 +235,31 @@ export async function fulfillSubscription(
   const plan = planFromSubscription(subscription, meta.plan)
   if (!plan) return { status: 'skipped', reason: `could not resolve plan for subscription ${subscription.id}` }
 
+  const interval = intervalFromSubscription(subscription)
+
   const periodEndUnix = currentPeriodEnd(subscription)
   if (!periodEndUnix) return { status: 'skipped', reason: `no current_period_end on subscription ${subscription.id}` }
 
-  const existing = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true } })
+  const existing = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true, stripeSubscriptionId: true } })
   if (!existing) return { status: 'skipped', reason: `workspace ${workspaceId} not found` }
+
+  // A workspace has one subscription. A plan change or a switch to yearly made from
+  // /app/billing goes through a new Checkout, so a second subscription appears beside the
+  // first; the newer one wins and the older one is stopped below. An event about the older one
+  // arriving late (a retried invoice, its own cancellation) must not take the account back.
+  const previousSubscriptionId = existing.stripeSubscriptionId && existing.stripeSubscriptionId !== subscription.id
+    ? existing.stripeSubscriptionId
+    : null
+  let replaced: Stripe.Subscription | null = null
+  if (previousSubscriptionId) {
+    const other = await getStripe().subscriptions.retrieve(previousSubscriptionId).catch(() => null)
+    const otherIsNewer = !!other && isLive(other.status) && other.start_date > subscription.start_date
+    if (otherIsNewer || !isLive(subscription.status)) {
+      return { status: 'skipped', reason: `subscription ${subscription.id} superseded by ${previousSubscriptionId}` }
+    }
+    if (other && other.status !== 'canceled' && other.status !== 'incomplete_expired') replaced = other
+    if (!other) console.error('[fulfillment] could not read the previous subscription, left running:', previousSubscriptionId)
+  }
 
   const previousPlan = existing.plan
   const planChanged = previousPlan !== plan
@@ -189,16 +294,30 @@ export async function fulfillSubscription(
     }
   }
 
+  // Only once the new subscription is paid for: the customer is never left with neither. Stopped
+  // at once; the unused days of a monthly plan become a credit on the customer's Stripe balance,
+  // taken off their next invoice, those of a year do not (replacedSubscriptionStop). Its deletion event then finds
+  // another subscription on the workspace and changes nothing (webhooks/stripe, deleted).
+  if (replaced) {
+    await getStripe().subscriptions.cancel(replaced.id, replacedSubscriptionStop(intervalFromSubscription(replaced), replaced.status)).catch((err) => {
+      // Already cancelled by a racing trigger is fine; anything else must be seen.
+      console.error('[fulfillment] could not stop the replaced subscription', replaced!.id, err instanceof Error ? err.message : err)
+    })
+  }
+
   const { granted, credits, total } = await grantSubscriptionPeriod({
     workspaceId,
     plan,
+    interval,
     subscriptionId: subscription.id,
     periodEndUnix,
+    creditCode: meta.creditCode,
+    startedAt: subscription.start_date ? new Date(subscription.start_date * 1000) : undefined,
   })
 
   return {
     status: granted ? 'fulfilled' : 'already_fulfilled',
-    workspaceId, plan, previousPlan, planChanged,
+    workspaceId, plan, interval, previousPlan, planChanged,
     creditsGranted: credits,
     totalCredits: total,
     userId: meta.userId,

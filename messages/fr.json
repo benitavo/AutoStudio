@@ -129,8 +129,17 @@
             "Téléchargement HD",
             "Support dédié prioritaire"
           ]
+        },
+        "MINI": {
+          "name": "Mini",
+          "features": [
+            "Tous les décors",
+            "Téléchargement HD"
+          ]
         }
-      }
+      },
+      "billedYearly": "{total} facturés une fois par an",
+      "creditsYear": "{count, plural, one {# crédit} other {# crédits}} par an, donnés en une fois"
     },
     "contact": {
       "eyebrow": "05 — Contact",

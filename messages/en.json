@@ -183,8 +183,17 @@
             "HD download",
             "Priority dedicated support"
           ]
+        },
+        "MINI": {
+          "name": "Mini",
+          "features": [
+            "All backgrounds",
+            "HD download"
+          ]
         }
-      }
+      },
+      "billedYearly": "{total} billed once a year",
+      "creditsYear": "{count, plural, one {# credit} other {# credits}} a year, all at once"
     },
     "contact": {
       "eyebrow": "05 — Contact",

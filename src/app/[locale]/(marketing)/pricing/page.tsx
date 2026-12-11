@@ -2,8 +2,9 @@ import { Link } from '@/i18n/routing'
 import { Check, Minus, ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { getPricingConfig, listAiFeatures, activePromo } from '@/lib/pricing'
-import { TrackedLink } from '../_components/TrackedLink'
+import { listPlans } from '@/lib/plans.server'
 import { PricingViewedTracker } from '../_components/PricingViewedTracker'
+import { PlanCards } from './_components/PlanCards'
 import { PricingFaqAccordion } from './_components/PricingFaqAccordion'
 
 // Reads pricing directly via Prisma instead of a client-side fetch to /api/pricing — the
@@ -11,20 +12,6 @@ import { PricingFaqAccordion } from './_components/PricingFaqAccordion'
 // grid rendered blank for a moment on every load. This is the exact same fix already
 // applied to the homepage's pricing section.
 export const revalidate = 60
-
-interface Plan {
-  id: 'FREE' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
-  label: string
-  price: number
-  credits: number
-}
-
-const PLAN_META: Record<string, { desc: string; cta: string; href: string; badge?: string; highlight: boolean }> = {
-  FREE:      { desc: 'Pour tester AutoStudio sur un premier véhicule, sans engagement.', cta: 'Commencer gratuitement', href: '/signup', highlight: false },
-  ESSENTIAL: { desc: 'Pour les concessions indépendantes qui publient régulièrement des annonces.', cta: 'Créer mon compte', href: '/signup?plan=essential', badge: 'Le plus populaire', highlight: true },
-  PRO:       { desc: 'Pour les équipes qui traitent des annonces au quotidien.', cta: 'Créer mon compte', href: '/signup?plan=pro', highlight: false },
-  BUSINESS:  { desc: 'Pour les groupes multi-sites avec des besoins de volume plus élevés.', cta: 'Créer mon compte', href: '/signup?plan=business', highlight: false },
-}
 
 type CellValue = boolean | string
 
@@ -41,12 +28,7 @@ function CellIcon({ value, highlight }: { value: CellValue; highlight: boolean }
 async function getPlansAndFeatures() {
   const config = await getPricingConfig()
   const features = await listAiFeatures()
-  const plans: Plan[] = [
-    { id: 'FREE', label: 'Découverte', price: 0, credits: config.freeCredits },
-    { id: 'ESSENTIAL', label: 'Essentiel', price: config.essentialPrice, credits: config.essentialCredits },
-    { id: 'PRO', label: 'Pro', price: config.proPrice, credits: config.proCredits },
-    { id: 'BUSINESS', label: 'Business', price: config.businessPrice, credits: config.businessCredits },
-  ]
+  const plans = listPlans(config)
   return {
     plans,
     promo: activePromo(config),
@@ -75,52 +57,7 @@ export default async function PricingPage() {
 
       {/* Plan cards */}
       <div className="page-container mb-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto mb-10">
-          {plans.map((plan) => {
-            const meta = PLAN_META[plan.id]
-            if (!meta) return null
-            const isPromo = promo && promo.plan === plan.id
-            return (
-              <div key={plan.id} className={cn(
-                'relative rounded-3xl p-8 flex flex-col border transition-all',
-                meta.highlight ? 'bg-offwhite border-accent-500/30 shadow-accent-md' : 'bg-white border-charcoal/[0.07] shadow-card',
-              )}>
-                {(isPromo || meta.badge) && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-accent-500 text-white text-xs font-bold whitespace-nowrap">
-                    {isPromo ? promo.label : meta.badge}
-                  </span>
-                )}
-                <div className="mb-6">
-                  <h2 className={cn('font-display font-bold text-xl mb-1', meta.highlight ? 'text-charcoal' : 'text-charcoal')}>{plan.label}</h2>
-                  <p className={cn('text-xs mb-4', meta.highlight ? 'text-charcoal/40' : 'text-charcoal/40')}>{meta.desc}</p>
-                  <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
-                    {isPromo && (
-                      <span className={cn('text-lg line-through', meta.highlight ? 'text-charcoal/35' : 'text-charcoal/30')}>€{promo.originalPrice}</span>
-                    )}
-                    <span className={cn('text-[2.75rem] font-display font-bold leading-none', meta.highlight ? 'text-charcoal' : 'text-charcoal')}>
-                      {isPromo ? `€${promo.discountedPrice}` : plan.price > 0 ? `€${plan.price}` : 'Gratuit'}
-                    </span>
-                    {plan.price > 0 && <span className={cn('text-sm', meta.highlight ? 'text-charcoal/40' : 'text-charcoal/40')}>/mois</span>}
-                    {isPromo && <span className="text-[11px] font-semibold text-accent-400 w-full">1ère année</span>}
-                  </div>
-                  <p className={cn('text-xs mt-1', meta.highlight ? 'text-charcoal/40' : 'text-charcoal/40')}>
-                    {plan.credits.toLocaleString('fr-FR')} crédit{plan.credits === 1 ? '' : 's'} / mois
-                  </p>
-                </div>
-
-                <TrackedLink href={meta.href} ctaId={`pricing_${plan.id.toLowerCase()}`} label={meta.cta} location="pricing_page"
-                  className={cn(
-                    'mb-8 text-center py-3 rounded-2xl text-sm font-semibold transition-all',
-                    meta.highlight
-                      ? 'bg-accent-500 hover:bg-accent-600 text-white shadow-accent-sm'
-                      : 'border border-charcoal/[0.12] hover:border-accent-400 text-charcoal/70 hover:text-accent-600'
-                  )}>
-                  {meta.cta}
-                </TrackedLink>
-              </div>
-            )
-          })}
-        </div>
+        <PlanCards plans={plans} promo={promo} />
 
         {/* Sur-mesure */}
         <div className="max-w-5xl mx-auto card-light rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -176,8 +113,8 @@ export default async function PricingPage() {
               <tr className="border-b border-charcoal/[0.07]">
                 <th className="text-left px-6 py-5 text-xs text-charcoal/30 uppercase tracking-widest font-semibold w-[40%]">Fonctionnalité</th>
                 {plans.map((p) => (
-                  <th key={p.id} className={cn('px-4 py-5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50')}>
-                    <span className={cn('text-sm font-bold', PLAN_META[p.id]?.highlight ? 'text-accent-600' : 'text-charcoal/70')}>
+                  <th key={p.id} className={cn('px-4 py-5 text-center', p.id === 'ESSENTIAL' && 'bg-accent-50')}>
+                    <span className={cn('text-sm font-bold', p.id === 'ESSENTIAL' ? 'text-accent-600' : 'text-charcoal/70')}>
                       {p.label}
                     </span>
                   </th>
@@ -193,24 +130,24 @@ export default async function PricingPage() {
               <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
                 <td className="px-6 py-3.5 text-sm text-charcoal/60">Crédits inclus / mois</td>
                 {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={p.credits.toLocaleString('fr-FR')} highlight={!!PLAN_META[p.id]?.highlight} />
+                  <td key={p.id} className={cn('px-4 py-3.5 text-center', p.id === 'ESSENTIAL' && 'bg-accent-50/30')}>
+                    <CellIcon value={p.credits.toLocaleString('fr-FR')} highlight={p.id === 'ESSENTIAL'} />
                   </td>
                 ))}
               </tr>
               <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
                 <td className="px-6 py-3.5 text-sm text-charcoal/60">Génération d&apos;images IA</td>
                 {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={true} highlight={!!PLAN_META[p.id]?.highlight} />
+                  <td key={p.id} className={cn('px-4 py-3.5 text-center', p.id === 'ESSENTIAL' && 'bg-accent-50/30')}>
+                    <CellIcon value={true} highlight={p.id === 'ESSENTIAL'} />
                   </td>
                 ))}
               </tr>
               <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
                 <td className="px-6 py-3.5 text-sm text-charcoal/60">Génération de vidéos</td>
                 {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={p.id !== 'FREE'} highlight={!!PLAN_META[p.id]?.highlight} />
+                  <td key={p.id} className={cn('px-4 py-3.5 text-center', p.id === 'ESSENTIAL' && 'bg-accent-50/30')}>
+                    <CellIcon value={p.id !== 'FREE'} highlight={p.id === 'ESSENTIAL'} />
                   </td>
                 ))}
               </tr>
@@ -222,8 +159,8 @@ export default async function PricingPage() {
               <tr className="border-t border-charcoal/[0.04] hover:bg-charcoal/[0.015] transition-colors">
                 <td className="px-6 py-3.5 text-sm text-charcoal/60">Support prioritaire</td>
                 {plans.map(p => (
-                  <td key={p.id} className={cn('px-4 py-3.5 text-center', PLAN_META[p.id]?.highlight && 'bg-accent-50/30')}>
-                    <CellIcon value={p.id !== 'FREE'} highlight={!!PLAN_META[p.id]?.highlight} />
+                  <td key={p.id} className={cn('px-4 py-3.5 text-center', p.id === 'ESSENTIAL' && 'bg-accent-50/30')}>
+                    <CellIcon value={p.id !== 'FREE'} highlight={p.id === 'ESSENTIAL'} />
                   </td>
                 ))}
               </tr>
@@ -240,6 +177,7 @@ export default async function PricingPage() {
           imageRetouchCost={costFor('imageRetouch') ?? 1}
           marketingVideoCost={costFor('marketingVideo') ?? 1}
           freeCredits={plans[0].credits}
+          yearly={plans.some(p => p.yearlyPrice)}
         />
       </div>
     </div>

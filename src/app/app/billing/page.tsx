@@ -6,12 +6,18 @@ import { Check, ExternalLink, Plus, Lock, Zap, X, ArrowUpRight, Clock, ShieldChe
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/meta'
 import { announceCredits } from '@/lib/credits-events'
+import { BillingIntervalSwitch } from '@/components/BillingIntervalSwitch'
+import { creditsText, euros, plansFor, shownPrice, yearlyPercent } from '@/lib/plan-price'
+import { firstPeriodTotal } from '@/lib/credit-code-total'
+import type { BillingInterval } from '@/lib/billing-interval'
 
 interface PricingPlan {
-  id: 'FREE' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
+  id: 'FREE' | 'MINI' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
   label: string
   price: number
   credits: number
+  yearlyPrice?: number
+  yearlyOnly?: boolean
 }
 
 interface CreditPack {
@@ -39,6 +45,7 @@ interface PricingData {
 // bare credit numbers alone don't sell it. Kept local rather than importing the marketing
 // site's PLAN_META to keep the app section's copy independent of the marketing pages'.
 const PLAN_PITCH: Record<string, string> = {
+  MINI:      'Quelques annonces par mois, payées une fois pour l’année.',
   ESSENTIAL: 'Le choix des concessions indépendantes qui publient des annonces chaque semaine.',
   PRO:       'Pour les équipes qui produisent des rendus au quotidien, sans compter.',
   BUSINESS:  'Volume et support dédié pour les groupes multi-sites.',
@@ -48,6 +55,8 @@ interface WorkspaceInfo {
   workspaceId: string
   workspaceName: string
   plan: string
+  billingInterval: BillingInterval | null
+  creditsPerPeriod: number
   monthlyCredits: number
   bonusCredits: number
   subscriptionStatus: string
@@ -87,13 +96,24 @@ export default function BillingPage() {
   const [checkoutError, setCheckoutError]     = useState<string | null>(null)
   const [cancelLoading, setCancelLoading]     = useState(false)
   const [cancelError, setCancelError]         = useState<string | null>(null)
+  // The plans start on yearly, wherever they are shown.
+  const [interval, setChosenInterval]         = useState<BillingInterval>('year')
+  // A credit code (src/lib/credit-codes.ts), typed here or carried by the link (?code=).
+  const [codeInput, setCodeInput]             = useState('')
+  const [code, setCode]                       = useState<{ code: string; firstPeriodCredits?: number; firstPeriodMultiplier?: number } | null>(null)
+  const [codeOpen, setCodeOpen]               = useState(false)
+  const [codeError, setCodeError]             = useState<string | null>(null)
 
   const plan             = workspace?.plan ?? 'FREE'
   const monthlyCredits   = workspace?.monthlyCredits ?? 0
   const bonusCredits     = workspace?.bonusCredits ?? 0
   const totalCredits     = monthlyCredits + bonusCredits
   const currentPlanMeta  = pricing?.plans.find(p => p.id === plan)
-  const monthlyAllotment = currentPlanMeta?.credits ?? 0
+  const yearlySub        = workspace?.billingInterval === 'year'
+  // The credits of one billing period: a month's, or a year's for a yearly subscriber.
+  const monthlyAllotment = workspace?.creditsPerPeriod ?? currentPlanMeta?.credits ?? 0
+  const yearlyOn         = !!pricing?.plans.some(p => p.yearlyPrice)
+  const shownInterval: BillingInterval = yearlyOn ? interval : 'month'
   const pct = monthlyAllotment > 0 ? (monthlyCredits / monthlyAllotment) * 100 : 0
 
   useEffect(() => {
@@ -111,6 +131,8 @@ export default function BillingPage() {
         workspaceId:        d.workspaceId,
         workspaceName:      d.workspaceName,
         plan:               d.plan ?? 'FREE',
+        billingInterval:    d.billingInterval ?? null,
+        creditsPerPeriod:   d.creditsPerMonth ?? 0,
         monthlyCredits:     d.monthlyCredits ?? 0,
         bonusCredits:       d.bonusCredits ?? 0,
         subscriptionStatus: d.subscriptionStatus ?? 'active',
@@ -194,7 +216,7 @@ export default function BillingPage() {
           })
           .catch(() => {})
 
-    Promise.all([fulfil, track]).finally(() => router.replace('/app/billing'))
+    Promise.all([fulfil, track]).finally(() => window.location.replace('/app/billing')) // a full reload: plan, interval and allotment all changed
   }, [searchParams, router])
 
   // Cancels at the end of the paid period, or undoes it — from the app, whatever the Stripe
@@ -240,7 +262,29 @@ export default function BillingPage() {
     }
   }, [workspace, portalLoading])
 
-  const startCheckout = useCallback(async (body: { plan?: string; pack?: string }) => {
+  const workspaceId = workspace?.workspaceId
+  const applyCode = useCallback(async (raw: string) => {
+    if (!workspaceId || !raw.trim()) return
+    setCodeError(null)
+    const res = await fetch(`/api/billing/code?workspaceId=${encodeURIComponent(workspaceId)}&code=${encodeURIComponent(raw.trim())}`).catch(() => null)
+    const d = await res?.json().catch(() => null)
+    if (!res?.ok || !d) {
+      setCode(null)
+      setCodeError(d?.error ?? 'Le code n’a pas pu être vérifié. Réessayez.')
+      return
+    }
+    setCode({ code: d.code, firstPeriodCredits: d.firstPeriodCredits ?? undefined, firstPeriodMultiplier: d.firstPeriodMultiplier ?? undefined })
+  }, [workspaceId])
+
+  const linkCode = searchParams.get('code')
+  useEffect(() => {
+    if (!linkCode || !workspaceId) return
+    setCodeOpen(true)
+    setCodeInput(linkCode.toUpperCase())
+    void applyCode(linkCode)
+  }, [linkCode, workspaceId, applyCode])
+
+  const startCheckout = useCallback(async (body: { plan?: string; pack?: string; interval?: BillingInterval }) => {
     if (!workspace?.workspaceId) return
     const key = body.plan ?? body.pack ?? ''
     setCheckoutLoading(key)
@@ -249,8 +293,9 @@ export default function BillingPage() {
     // Fires before the checkout redirect — the only mid-funnel Meta signal that exists
     // today (PostHog's CHECKOUT_STARTED already covers this server-side, but Meta had
     // nothing between signup and a completed Purchase, which starves ad optimization).
+    const target = pricing?.plans.find(p => p.id === body.plan)
     const price = body.plan
-      ? pricing?.plans.find(p => p.id === body.plan)?.price
+      ? body.interval === 'year' ? target?.yearlyPrice : target?.price
       : pricing?.packs.find(p => p.id === body.pack)?.price
     trackEvent('InitiateCheckout', { value: price, currency: 'EUR' })
 
@@ -258,22 +303,22 @@ export default function BillingPage() {
       const res = await fetch('/api/billing/checkout', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ ...body, workspaceId: workspace.workspaceId }),
+        body:    JSON.stringify({ ...body, ...(body.plan && code ? { code: code.code } : {}), workspaceId: workspace.workspaceId }),
       })
       // A caught-elsewhere real bug this session: an unhandled server exception (e.g. Stripe
       // misconfigured) returns a non-JSON body, and res.json() throwing was previously
       // swallowed silently here — the button just stopped spinning with zero explanation.
-      const { url, error } = await res.json().catch(() => {
+      const { url, error, message } = await res.json().catch(() => {
         throw new Error('Le paiement est temporairement indisponible. Réessayez dans un instant.')
       })
-      if (!res.ok) throw new Error(error ?? 'Le paiement a échoué. Réessayez.')
+      if (!res.ok) throw new Error(message ?? error ?? 'Le paiement a échoué. Réessayez.')
       window.location.href = url
     } catch (e) {
       setCheckoutError(e instanceof Error ? e.message : 'Le paiement a échoué. Réessayez.')
       console.error('[billing] checkout error:', e)
       setCheckoutLoading(null)
     }
-  }, [workspace, pricing])
+  }, [workspace, pricing, code])
 
   const renewalDateLabel = workspace?.renewalDate
     ? new Date(workspace.renewalDate).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -322,7 +367,7 @@ export default function BillingPage() {
                     {currentPlanMeta?.label ?? plan}
                   </span>
                   {!!currentPlanMeta?.price && (
-                    <span className="text-charcoal/40 text-sm">€{currentPlanMeta.price}/mois</span>
+                    <span className="text-charcoal/40 text-sm">{yearlySub && currentPlanMeta.yearlyPrice ? `${euros(currentPlanMeta.yearlyPrice)}/an` : `${euros(currentPlanMeta.price)}/mois`}</span>
                   )}
                 </div>
               </div>
@@ -334,7 +379,7 @@ export default function BillingPage() {
             <ul className="space-y-2 mb-5">
               <li className="flex items-center gap-2 text-sm text-charcoal/65">
                 <Check className="w-3.5 h-3.5 text-accent-500 flex-shrink-0" strokeWidth={2.5} />
-                {(currentPlanMeta?.credits ?? 0).toLocaleString('fr-FR')} crédit{(currentPlanMeta?.credits ?? 0) === 1 ? '' : 's'} / mois
+                {monthlyAllotment.toLocaleString('fr-FR')} crédit{monthlyAllotment === 1 ? '' : 's'} / {yearlySub ? 'an' : 'mois'}
               </li>
               {renewalDateLabel && (
                 <li className="flex items-center gap-2 text-sm text-charcoal/65">
@@ -372,7 +417,7 @@ export default function BillingPage() {
           <div className="rounded-2xl border border-accent-100 bg-white shadow-sm p-6">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">Crédits mensuels</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-charcoal/40 mb-1">{yearlySub ? 'Crédits de l’année' : 'Crédits mensuels'}</div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display font-bold text-2xl tabular-nums text-charcoal">
                     {monthlyCredits.toLocaleString('fr-FR')}
@@ -425,14 +470,21 @@ export default function BillingPage() {
               </div>
             )}
             <h2 className="font-display font-bold text-lg text-charcoal mb-3">Changer de plan</h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 items-stretch">
-              {pricing.plans.map((p) => {
-                const isCurrent = p.id === plan
-                const isPromo = pricing.promo && pricing.promo.plan === p.id
+            {yearlyOn && <div className="mb-6"><BillingIntervalSwitch value={interval} onChange={setChosenInterval} percent={yearlyPercent(pricing.plans)} /></div>}
+            <div className={cn('grid sm:grid-cols-2 gap-3 items-stretch', plansFor(pricing.plans, shownInterval).length > 4 ? 'lg:grid-cols-3 xl:grid-cols-5' : 'lg:grid-cols-4')}>
+              {plansFor(pricing.plans, shownInterval).map((p) => {
+                const price = shownPrice(p, shownInterval)
+                // A monthly subscriber may move to the yearly side of the same plan, and back.
+                const isCurrent = p.id === plan && (p.id === 'FREE' || !workspace?.billingInterval || workspace.billingInterval === price.interval)
+                const isSwitch = p.id === plan && !isCurrent
+                // A promo's price is a monthly one: the yearly price is already reduced.
+                const isPromo = price.interval === 'month' && pricing.promo && pricing.promo.plan === p.id
                 // Recommended defaults to Essentiel; a live promo on a different plan takes
                 // over that visual slot instead, so there's still exactly one emphasized card,
                 // not two competing for attention.
-                const isFeatured = isPromo || (p.id === 'ESSENTIAL' && !pricing.promo)
+                const isFeatured = isPromo || (p.id === 'ESSENTIAL' && (price.interval === 'year' || !pricing.promo))
+                // A code's extra is worked out on one month, whatever the interval (fulfillment.ts).
+                const firstTotal = code && p.id !== 'FREE' ? price.credits + firstPeriodTotal(code, p.credits) - p.credits : price.credits
                 return (
                   <div
                     key={p.id}
@@ -454,17 +506,21 @@ export default function BillingPage() {
                     )}
                     <div className="font-display font-bold text-charcoal mb-1">{p.label}</div>
                     <div className="flex items-baseline gap-1.5 mb-1 flex-wrap">
-                      {isPromo && (
-                        <span className="text-sm line-through text-charcoal/30">€{pricing.promo!.originalPrice}</span>
+                      {(isPromo || price.before !== undefined) && (
+                        <span className="text-sm line-through text-charcoal/30">{euros(isPromo ? pricing.promo!.originalPrice : price.before!)}</span>
                       )}
                       <span className="text-2xl font-display font-bold text-charcoal">
-                        {isPromo ? `€${pricing.promo!.discountedPrice}` : p.price > 0 ? `€${p.price}` : 'Gratuit'}
+                        {isPromo ? euros(pricing.promo!.discountedPrice) : p.price > 0 ? euros(price.perMonth) : 'Gratuit'}
                       </span>
                       {p.price > 0 && <span className="text-xs text-charcoal/40 font-normal">/mois</span>}
                     </div>
                     {isPromo && <div className="text-[11px] font-semibold text-rose-500 mb-1">1ère année</div>}
                     <div className="text-xs text-charcoal/50 mb-3">
-                      {p.credits.toLocaleString('fr-FR')} crédit{p.credits === 1 ? '' : 's'} / mois
+                      {price.billedYearly !== undefined && <span className="block">{euros(price.billedYearly)} facturés une fois par an</span>}
+                      {creditsText(price)}
+                      {firstTotal > price.credits && (
+                        <span className="block font-semibold text-emerald-700">Avec {code!.code} : {firstTotal.toLocaleString('fr-FR')} crédits {price.interval === 'year' ? 'la première année' : 'le premier mois'}</span>
+                      )}
                     </div>
                     {PLAN_PITCH[p.id] && (
                       <p className="text-xs text-charcoal/45 leading-relaxed mb-4">{PLAN_PITCH[p.id]}</p>
@@ -483,7 +539,7 @@ export default function BillingPage() {
                         </button>
                       ) : (
                         <button
-                          onClick={() => startCheckout({ plan: p.id })}
+                          onClick={() => startCheckout({ plan: p.id, interval: price.interval })}
                           disabled={checkoutLoading === p.id}
                           className={cn(
                             'w-full rounded-lg disabled:opacity-50 text-sm font-semibold py-2.5 flex items-center justify-center gap-1.5 transition-all',
@@ -492,7 +548,7 @@ export default function BillingPage() {
                               : 'border border-charcoal/[0.12] hover:border-accent-400 text-charcoal/70 hover:text-accent-600',
                           )}
                         >
-                          {checkoutLoading === p.id ? 'Redirection…' : <>Passer à {p.label} <ArrowUpRight className="w-3.5 h-3.5" /></>}
+                          {checkoutLoading === p.id ? 'Redirection…' : <>{isSwitch ? (price.interval === 'year' ? 'Passer à l’annuel' : 'Passer au mensuel') : `Passer à ${p.label}`} <ArrowUpRight className="w-3.5 h-3.5" /></>}
                         </button>
                       )}
                     </div>
@@ -505,6 +561,19 @@ export default function BillingPage() {
                 {checkoutError}
               </p>
             )}
+            <div className="mt-4 flex flex-col items-center gap-2">
+              {!codeOpen ? (
+                <button onClick={() => setCodeOpen(true)} className="hit-area relative text-sm text-charcoal/50 hover:text-charcoal underline underline-offset-2">J’ai un code</button>
+              ) : code ? (
+                <p className="text-sm text-emerald-700 font-medium">Code {code.code} appliqué. Choisissez votre formule.</p>
+              ) : (
+                <form onSubmit={e => { e.preventDefault(); void applyCode(codeInput) }} className="flex gap-2">
+                  <input value={codeInput} onChange={e => setCodeInput(e.target.value.toUpperCase())} aria-label="Code" placeholder="Votre code" className="w-44 rounded-lg border border-charcoal/15 bg-white px-3 py-2 text-sm focus:outline-none focus:border-accent-400" />
+                  <button type="submit" className="rounded-lg border border-charcoal/15 px-4 py-2 text-sm font-semibold text-charcoal/70 hover:border-accent-400">Appliquer</button>
+                </form>
+              )}
+              {codeError && <p role="alert" className="text-sm text-rose-600">{codeError}</p>}
+            </div>
             <p className="flex items-center justify-center gap-1.5 text-xs text-charcoal/35 mt-4">
               <ShieldCheck className="w-3.5 h-3.5" strokeWidth={1.75} />
               Paiement sécurisé par Stripe · Résiliable à tout moment, sans engagement
@@ -602,15 +671,15 @@ function TopUpModal({
                   <Zap className="w-4 h-4 text-accent-500" strokeWidth={2} />
                   <span className="font-display font-bold text-lg tabular-nums text-charcoal">{p.credits.toLocaleString('fr-FR')}</span>
                 </div>
-                <span className="tabular-nums font-semibold text-charcoal">€{p.price}</span>
+                <span className="tabular-nums font-semibold text-charcoal">{euros(p.price)}</span>
               </button>
             ))}
           </div>
 
           <div className="mt-5 rounded-xl border border-accent-100 bg-offwhite p-4 space-y-2 text-sm">
             <div className="flex justify-between text-charcoal/60"><span>Crédits</span><span className="tabular-nums text-charcoal">{pack.credits.toLocaleString('fr-FR')}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix</span><span className="tabular-nums text-charcoal">€{pack.price}</span></div>
-            <div className="flex justify-between text-charcoal/60"><span>Prix / crédit</span><span className="tabular-nums text-charcoal">€{perCredit.toFixed(2)}</span></div>
+            <div className="flex justify-between text-charcoal/60"><span>Prix</span><span className="tabular-nums text-charcoal">{euros(pack.price)}</span></div>
+            <div className="flex justify-between text-charcoal/60"><span>Prix / crédit</span><span className="tabular-nums text-charcoal">{euros(Math.round(perCredit * 100) / 100)}</span></div>
           </div>
 
           {error && (
@@ -634,7 +703,7 @@ function TopUpModal({
                 className="rounded-lg bg-accent-500 hover:bg-accent-600 disabled:opacity-60 text-white px-4 py-2 text-sm font-semibold flex items-center gap-1.5 transition-colors"
               >
                 <Lock className="w-3.5 h-3.5" strokeWidth={2} />
-                {loading === pack.id ? 'Redirection…' : `Payer €${pack.price}`}
+                {loading === pack.id ? 'Redirection…' : `Payer ${euros(pack.price)}`}
               </button>
             </div>
           </div>

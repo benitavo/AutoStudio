@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { getPricingConfig, activePromo } from '@/lib/pricing'
+import { listPlans } from '@/lib/plans.server'
 import { LandingViewedTracker } from './_components/LandingViewedTracker'
 import { StudioLanding, type StudioPlan } from './_studio/StudioLanding'
 
@@ -20,12 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 async function getPlans(): Promise<StudioPlan[]> {
   const config = await getPricingConfig()
   const promo = activePromo(config)
-  const plans: StudioPlan[] = [
-    { id: 'FREE', price: 0, credits: config.freeCredits },
-    { id: 'ESSENTIAL', price: config.essentialPrice, credits: config.essentialCredits },
-    { id: 'PRO', price: config.proPrice, credits: config.proCredits },
-    { id: 'BUSINESS', price: config.businessPrice, credits: config.businessCredits },
-  ]
+  const plans: StudioPlan[] = listPlans(config)
   return plans.map(p => (promo && promo.plan === p.id ? { ...p, promoPrice: promo.discountedPrice, promoLabel: promo.label } : p))
 }
 

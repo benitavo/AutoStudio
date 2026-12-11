@@ -4,6 +4,7 @@
 import { db } from './db'
 import type { PricingConfig, AiFeature, Plan } from '@/generated/prisma/client'
 import { DEFAULT_AI_FEATURES } from './ai-features'
+import { intervalFromPeriodKey, periodCredits, periodKeySuffix, type BillingInterval } from './billing-interval'
 
 let cachedConfig: PricingConfig | null = null
 let cachedAt = 0
@@ -60,6 +61,8 @@ export function monthlyCreditsForPlan(config: PricingConfig, plan: Plan): number
   switch (plan) {
     case 'FREE':
       return config.freeCredits
+    case 'MINI':
+      return config.miniCredits // granted twelve at a time: Mini is yearly only
     case 'ESSENTIAL':
       return config.essentialCredits
     case 'PRO':
@@ -71,10 +74,49 @@ export function monthlyCreditsForPlan(config: PricingConfig, plan: Plan): number
   }
 }
 
+// What one Stripe subscription receives each billing period: the plan's monthly allotment, or
+// twelve of them for a yearly subscription (billing-interval.ts). Lowering a plan's allotment in
+// PricingConfig only applies to subscriptions that start afterwards: customers keep the deal they
+// signed up for. The ledger already records every period granted to a subscription (the
+// fulfilment key is "sub:<subId>:<periodEnd>:<plan>", plus ":year" for a yearly one), so the last
+// grant on this subscription, plan and interval is the floor, with no per-customer column to
+// backfill. A raise still reaches everyone.
+export async function creditsForSubscriptionPeriod(
+  config: PricingConfig,
+  params: { workspaceId: string; subscriptionId: string; plan: Plan; interval: BillingInterval },
+): Promise<number> {
+  const current = periodCredits(monthlyCreditsForPlan(config, params.plan), params.interval)
+  const lastGrant = await db.creditTransaction.findFirst({
+    where: {
+      workspaceId: params.workspaceId,
+      reason: 'MONTHLY_RESET',
+      fulfillmentKey: { startsWith: `sub:${params.subscriptionId}:`, endsWith: periodKeySuffix(params.plan, params.interval) },
+    },
+    orderBy: { createdAt: 'desc' },
+    select: { delta: true },
+  })
+  return Math.max(current, lastGrant?.delta ?? 0)
+}
+
+// Whether a subscription is billed monthly or yearly, read from its last granted period. The
+// ledger, not Stripe, so the account page needs no Stripe call; a subscription not granted yet
+// (payment pending) reads as monthly until its first period lands.
+export async function subscriptionInterval(workspaceId: string, subscriptionId: string): Promise<BillingInterval> {
+  const last = await db.creditTransaction.findFirst({
+    where: { workspaceId, reason: 'MONTHLY_RESET', fulfillmentKey: { startsWith: `sub:${subscriptionId}:` } },
+    orderBy: { createdAt: 'desc' },
+    select: { fulfillmentKey: true },
+  })
+  return intervalFromPeriodKey(last?.fulfillmentKey)
+}
+
 export function priceForPlan(config: PricingConfig, plan: Plan): number {
   switch (plan) {
     case 'FREE':
       return 0
+    case 'MINI':
+      // No monthly price: its year spread over twelve months, what the cards show.
+      return Math.round((config.miniYearlyPrice / 12) * 100) / 100
     case 'ESSENTIAL':
       return config.essentialPrice
     case 'PRO':
@@ -83,6 +125,22 @@ export function priceForPlan(config: PricingConfig, plan: Plan): number {
       return config.businessPrice
     case 'ENTERPRISE':
       return config.businessPrice
+  }
+}
+
+// A whole year of a plan, in euros (PricingConfig). Null for a plan sold monthly only.
+export function yearlyPriceForPlan(config: PricingConfig, plan: Plan): number | null {
+  switch (plan) {
+    case 'MINI':
+      return config.miniYearlyPrice
+    case 'ESSENTIAL':
+      return config.essentialYearlyPrice
+    case 'PRO':
+      return config.proYearlyPrice
+    case 'BUSINESS':
+      return config.businessYearlyPrice
+    default:
+      return null
   }
 }
 

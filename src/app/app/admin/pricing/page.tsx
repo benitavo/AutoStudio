@@ -13,6 +13,11 @@ interface PricingConfig {
   proCredits: number
   businessPrice: number
   businessCredits: number
+  essentialYearlyPrice: number
+  proYearlyPrice: number
+  businessYearlyPrice: number
+  miniCredits: number
+  miniYearlyPrice: number
   pack1Price: number
   pack1Credits: number
   pack2Price: number
@@ -32,7 +37,8 @@ interface PricingConfig {
 // would otherwise widen config[field] to a union including those types.
 type NumericPricingField =
   | 'freeCredits' | 'essentialPrice' | 'essentialCredits' | 'proPrice' | 'proCredits'
-  | 'businessPrice' | 'businessCredits' | 'pack1Price' | 'pack1Credits'
+  | 'businessPrice' | 'businessCredits' | 'essentialYearlyPrice' | 'proYearlyPrice' | 'businessYearlyPrice'
+  | 'miniCredits' | 'miniYearlyPrice' | 'pack1Price' | 'pack1Credits'
   | 'pack2Price' | 'pack2Credits' | 'pack3Price' | 'pack3Credits'
 
 interface AiFeature {
@@ -176,6 +182,32 @@ export default function AdminPricingPage() {
                 <ConfigRow label="Essentiel" priceField="essentialPrice" creditsField="essentialCredits" config={config} onChange={updateConfigField} />
                 <ConfigRow label="Pro" priceField="proPrice" creditsField="proCredits" config={config} onChange={updateConfigField} />
                 <ConfigRow label="Business" priceField="businessPrice" creditsField="businessCredits" config={config} onChange={updateConfigField} />
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Yearly subscriptions: the amount must match the yearly Stripe Price, which is what the
+            customer is charged. */}
+        <div>
+          <h2 className="font-display font-bold text-lg text-charcoal mb-3">Abonnements annuels</h2>
+          <p className="text-sm text-charcoal/45 mb-3">
+            Prix de l&apos;année entière. Les crédits des douze mois sont donnés d&apos;un coup. Chaque prix doit être le même que celui du tarif annuel créé dans Stripe. Mini n&apos;existe qu&apos;à l&apos;année.
+          </p>
+          <div className="rounded-2xl border border-accent-100 bg-white shadow-sm overflow-x-auto">
+            <table className="w-full min-w-[480px] text-sm">
+              <thead>
+                <tr className="border-b border-accent-100 text-left text-xs uppercase tracking-wide text-charcoal/40">
+                  <th className="px-4 py-3 font-semibold">Plan</th>
+                  <th className="px-4 py-3 font-semibold">Prix (€/an)</th>
+                  <th className="px-4 py-3 font-semibold">Crédits / mois</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ConfigRow label="Mini" priceField="miniYearlyPrice" creditsField="miniCredits" config={config} onChange={updateConfigField} />
+                <ConfigRow label="Essentiel" priceField="essentialYearlyPrice" creditsField="essentialCredits" config={config} onChange={updateConfigField} />
+                <ConfigRow label="Pro" priceField="proYearlyPrice" creditsField="proCredits" config={config} onChange={updateConfigField} />
+                <ConfigRow label="Business" priceField="businessYearlyPrice" creditsField="businessCredits" config={config} onChange={updateConfigField} />
               </tbody>
             </table>
           </div>

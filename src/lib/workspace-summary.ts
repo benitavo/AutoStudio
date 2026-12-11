@@ -1,5 +1,6 @@
 import { db } from '@/lib/db'
-import { getPricingConfig, monthlyCreditsForPlan } from '@/lib/pricing'
+import { getPricingConfig, monthlyCreditsForPlan, creditsForSubscriptionPeriod, subscriptionInterval } from '@/lib/pricing'
+import { isYearlyOnlyPlan, type BillingInterval } from '@/lib/billing-interval'
 import { isSuperuserAccount } from '@/lib/superusers'
 
 export interface WorkspaceSummary {
@@ -12,7 +13,10 @@ export interface WorkspaceSummary {
   monthlyCredits: number
   bonusCredits: number
   creditsRemaining: number
+  /** The credits of one billing period: a month's, or a year's for a yearly subscription. */
   creditsPerMonth: number
+  /** How the subscription is billed; null on a plan without one. */
+  billingInterval: BillingInterval | null
   subscriptionStatus: string
   renewalDate: Date | null
   cancelAtPeriodEnd: boolean
@@ -43,6 +47,14 @@ export async function getWorkspaceSummary(
   const { workspace } = member
   const [isSuperuser, config] = await Promise.all([isSuperuserAccount({ id: userId }), getPricingConfig()])
 
+  // creditsPerMonth keeps its name for the pages that read it, but is the period's allotment: a
+  // yearly subscriber's year, granted at once (billing-interval.ts).
+  const subscriptionId = workspace.stripeSubscriptionId && workspace.plan !== 'FREE' ? workspace.stripeSubscriptionId : null
+  const billingInterval = !subscriptionId ? null : isYearlyOnlyPlan(workspace.plan) ? 'year' : await subscriptionInterval(workspace.id, subscriptionId)
+  const creditsPerMonth = subscriptionId && billingInterval
+    ? await creditsForSubscriptionPeriod(config, { workspaceId: workspace.id, subscriptionId, plan: workspace.plan, interval: billingInterval })
+    : monthlyCreditsForPlan(config, workspace.plan)
+
   return {
     userId,
     email: email ?? null,
@@ -53,7 +65,8 @@ export async function getWorkspaceSummary(
     monthlyCredits:      isSuperuser ? 999999 : workspace.monthlyCredits,
     bonusCredits:       isSuperuser ? 0 : workspace.bonusCredits,
     creditsRemaining:   isSuperuser ? 999999 : workspace.monthlyCredits + workspace.bonusCredits,
-    creditsPerMonth:    isSuperuser ? 999999 : monthlyCreditsForPlan(config, workspace.plan),
+    creditsPerMonth:    isSuperuser ? 999999 : creditsPerMonth,
+    billingInterval:    isSuperuser ? null : billingInterval,
     subscriptionStatus: workspace.subscriptionStatus,
     renewalDate:        workspace.renewalDate,
     cancelAtPeriodEnd:  workspace.cancelAtPeriodEnd,

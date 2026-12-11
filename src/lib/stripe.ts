@@ -1,4 +1,5 @@
 import Stripe from 'stripe'
+import { priceEnvKey, type BillingInterval, type SubscriptionPlanId } from './billing-interval'
 
 let cachedStripe: Stripe | null = null
 
@@ -11,13 +12,14 @@ export function getStripe(): Stripe {
   return cachedStripe
 }
 
-export type SubscriptionPlan = 'ESSENTIAL' | 'PRO' | 'BUSINESS'
+export type SubscriptionPlan = SubscriptionPlanId
 export type CreditPackId = 'pack1' | 'pack2' | 'pack3'
 
 // Maps our internal plan/pack identifiers to Stripe Price IDs. Kept in one place so a plan
 // rename or a new Stripe price never has to be hunted down across checkout/webhook code.
-export function priceIdForPlan(plan: SubscriptionPlan): string {
-  const key = `STRIPE_PRICE_${plan}` as const
+// Each plan has a monthly Price and a yearly one; Mini has the yearly one only.
+export function priceIdForPlan(plan: SubscriptionPlan, interval: BillingInterval = 'month'): string {
+  const key = priceEnvKey(plan, interval)
   const id = process.env[key]
   if (!id) throw new Error(`${key} is not set`)
   return id

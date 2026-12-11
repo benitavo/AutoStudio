@@ -39,7 +39,7 @@ async function handleSubscriptionUpsert(subscription: Stripe.Subscription, event
 
   const identity = { userId, email: email ?? null, plan, remainingCredits: totalCredits ?? 0, workspaceId }
   if (eventType === 'created' && outcome.status === 'fulfilled') {
-    trackServerEvent(ANALYTICS_EVENTS.SUBSCRIPTION_PURCHASED, { ...identity, amount: price?.unit_amount ?? undefined })
+    trackServerEvent(ANALYTICS_EVENTS.SUBSCRIPTION_PURCHASED, { ...identity, amount: price?.unit_amount ?? undefined, interval: outcome.interval })
   } else if (planChanged && previousPlan) {
     trackServerEvent(ANALYTICS_EVENTS.UPGRADE_SUBSCRIPTION, { ...identity, fromPlan: previousPlan, toPlan: plan })
   }
@@ -49,7 +49,13 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
   const workspaceId = subscription.metadata?.workspaceId
   if (!workspaceId) return
 
-  const workspace = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true } })
+  const workspace = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true, stripeSubscriptionId: true } })
+  // A subscription replaced by a newer one (a plan change or a switch to yearly, fulfillment.ts)
+  // is stopped once the newer one is paid: its end must not take the workspace back to FREE.
+  if (workspace?.stripeSubscriptionId && workspace.stripeSubscriptionId !== subscription.id) {
+    console.log('[webhooks/stripe] replaced subscription ended, workspace kept on', workspace.stripeSubscriptionId)
+    return
+  }
 
   await db.workspace.update({
     where: { id: workspaceId },
@@ -108,7 +114,7 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
     after(() => sendInvoiceEmail(email, {
       invoiceNumber: invoice.number ?? `INV-${Date.now()}`,
       date: today(),
-      description: `Abonnement ${outcome.plan ?? 'AutoStudio'} — renouvellement mensuel`,
+      description: `Abonnement ${outcome.plan ?? 'AutoStudio'} — renouvellement ${outcome.interval === 'year' ? 'annuel' : 'mensuel'}`,
       amountEur: euros(invoice.amount_paid),
       receiptUrl: invoice.hosted_invoice_url ?? undefined,
     }))

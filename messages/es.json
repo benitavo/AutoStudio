@@ -129,8 +129,17 @@
             "Téléchargement HD",
             "Support dédié prioritaire"
           ]
+        },
+        "MINI": {
+          "name": "Mini",
+          "features": [
+            "Todos los fondos",
+            "Descarga HD"
+          ]
         }
-      }
+      },
+      "billedYearly": "{total} facturados una vez al año",
+      "creditsYear": "{count, plural, one {# crédito} other {# créditos}} al año, de una vez"
     },
     "contact": {
       "eyebrow": "05 — Contact",

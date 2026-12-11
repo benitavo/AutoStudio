@@ -129,8 +129,17 @@
             "Téléchargement HD",
             "Support dédié prioritaire"
           ]
+        },
+        "MINI": {
+          "name": "Mini",
+          "features": [
+            "Todos os cenários",
+            "Transferência em HD"
+          ]
         }
-      }
+      },
+      "billedYearly": "{total} faturados uma vez por ano",
+      "creditsYear": "{count, plural, one {# crédito} other {# créditos}} por ano, de uma só vez"
     },
     "contact": {
       "eyebrow": "05 — Contact",

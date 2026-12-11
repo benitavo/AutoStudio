@@ -72,8 +72,8 @@ export interface EventPropertiesMap {
   [ANALYTICS_EVENTS.VIDEO_GENERATED]: { styleSlug?: string; processingMs?: number }
   // reason: 'refused' (the model declined the content), 'unavailable' (overloaded), 'timeout', 'error'.
   [ANALYTICS_EVENTS.RENDER_FAILED]: { featureKey: string; reason: 'refused' | 'unavailable' | 'timeout' | 'error'; refunded: boolean; processingMs: number }
-  [ANALYTICS_EVENTS.CHECKOUT_STARTED]: { kind: 'subscription' | 'pack'; target: string }
-  [ANALYTICS_EVENTS.SUBSCRIPTION_PURCHASED]: { amount?: number }
+  [ANALYTICS_EVENTS.CHECKOUT_STARTED]: { kind: 'subscription' | 'pack'; target: string; interval?: 'month' | 'year'; origin?: 'billing' | 'editor' }
+  [ANALYTICS_EVENTS.SUBSCRIPTION_PURCHASED]: { amount?: number; interval?: 'month' | 'year' }
   [ANALYTICS_EVENTS.CREDIT_PACK_PURCHASED]: { pack: string; credits: number; amount?: number }
   [ANALYTICS_EVENTS.PAYMENT_FAILED]: { reason?: string; amount?: number }
   [ANALYTICS_EVENTS.PAYMENT_COMPLETED]: { kind: 'subscription' | 'pack'; amount_eur: number | null; currency: string; stripe_customer_id: string | null; is_first_payment: boolean }

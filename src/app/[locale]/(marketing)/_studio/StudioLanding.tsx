@@ -13,14 +13,15 @@ import { OwnDecor } from './OwnDecor'
 import { BatchSection } from './BatchSection'
 import { display, sans } from './fonts'
 import { Logo } from '@/components/Logo'
+import { BillingIntervalSwitch } from '@/components/BillingIntervalSwitch'
+import { plansFor, shownPrice, yearlyPercent, type PricedPlan } from '@/lib/plan-price'
+import type { BillingInterval } from '@/lib/billing-interval'
 
 // The 3D scene loads after the text: the page reads before a single texture arrives.
 const StudioCanvas = dynamic(() => import('./StudioCanvas'), { ssr: false })
 
-export interface StudioPlan {
-  id: 'FREE' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
-  price: number
-  credits: number
+export interface StudioPlan extends PricedPlan {
+  id: 'FREE' | 'MINI' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
   promoPrice?: number
   promoLabel?: string
 }
@@ -72,6 +73,9 @@ export function StudioLanding({ plans }: { plans: StudioPlan[] }) {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const small = useMedia('(max-width: 767px)')
   const sections = useRef<(HTMLElement | null)[]>([])
+  const yearly = plans.some(p => p.yearlyPrice)
+  const [interval, setInterval] = useState<BillingInterval>(yearly ? 'year' : 'month')
+  const shownPlans = plansFor(plans, interval)
 
   // The live scene starts at the visitor's first gesture (scroll, touch, key) — the scene only
   // moves with the scroll, and until then the still image shows the very same first chapter — or
@@ -138,7 +142,7 @@ export function StudioLanding({ plans }: { plans: StudioPlan[] }) {
 
   const live = webgl === true && !reduced
   const still = stillFor(chapter, decor)
-  const fmt = (n: number) => new Intl.NumberFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
+  const fmt = (n: number) => new Intl.NumberFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(n)
 
   return (
     <div
@@ -222,24 +226,30 @@ export function StudioLanding({ plans }: { plans: StudioPlan[] }) {
             <h2 className={cn(DISPLAY, 'mt-4 font-extrabold leading-[0.9]')} style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)' }}>{t('tarifs.title')}</h2>
             <p className="mt-4 max-w-[34rem] text-base leading-relaxed" style={{ color: '#BDB8AF' }}>{t('tarifs.body')}</p>
             {/* Columns drawn by steel rules over the dimmed scene, not filled cards. */}
-            <div className="mt-10 grid border-y sm:grid-cols-2 lg:grid-cols-4 sm:border-r" style={{ borderColor: C.steel, background: `${C.night}99` }}>
-              {plans.map(plan => {
+            {yearly && <BillingIntervalSwitch dark className="mt-8" value={interval} onChange={setInterval} percent={yearlyPercent(plans)} />}
+            <div className={cn('mt-10 grid border-y sm:grid-cols-2 sm:border-r', shownPlans.length > 4 ? 'lg:grid-cols-5' : 'lg:grid-cols-4')} style={{ borderColor: C.steel, background: `${C.night}99` }}>
+              {shownPlans.map(plan => {
                 const featured = plan.id === 'ESSENTIAL'
-                const price = plan.promoPrice ?? plan.price
+                const shown = shownPrice(plan, interval)
+                // A promo's price is a monthly one: the yearly price is already reduced.
+                const promoPrice = shown.interval === 'month' ? plan.promoPrice : undefined
+                const price = promoPrice ?? shown.perMonth
+                const before = promoPrice !== undefined ? plan.price : shown.before
                 return (
                   <div key={plan.id} className="relative flex flex-col border-b px-6 py-7 sm:border-l lg:border-b-0" style={{ borderColor: C.steel, background: featured ? `${C.concrete}B3` : 'transparent' }}>
                     {featured && <span className="absolute inset-x-0 -top-px h-[3px]" style={{ background: C.tungsten }} />}
                     <p className="h-4 text-[11px] font-medium uppercase tracking-[0.12em]" style={{ color: C.tungsten }}>{featured ? t('tarifs.popular') : ''}</p>
                     <h3 className={cn(DISPLAY, 'mt-1 text-3xl font-bold')}>{t(`tarifs.plans.${plan.id}.name`)}</h3>
                     <div className="mt-6 flex flex-wrap items-baseline gap-x-2">
-                      {plan.promoPrice !== undefined && <span className="text-lg line-through" style={{ color: C.ash }}>{fmt(plan.price)}</span>}
-                      <span className="text-5xl font-semibold tabular-nums tracking-tight">{fmt(price)}</span>
+                      {before !== undefined && <span className="text-lg line-through" style={{ color: C.ash }}>{fmt(before)}</span>}
+                      <span className={cn('font-semibold tabular-nums tracking-tight', shownPlans.length > 4 ? 'text-4xl' : 'text-5xl')}>{fmt(price)}</span>
                       {price > 0 && <span className="text-sm" style={{ color: '#BDB8AF' }}>{t('tarifs.perMonth')}</span>}
-                      {plan.promoPrice !== undefined && (
+                      {shown.billedYearly !== undefined && <span className="w-full text-xs tabular-nums" style={{ color: '#BDB8AF' }}>{t('tarifs.billedYearly', { total: fmt(shown.billedYearly) })}</span>}
+                      {promoPrice !== undefined && (
                         <span className="w-full text-xs" style={{ color: C.tungsten }}>{plan.promoLabel ? `${plan.promoLabel} · ` : ''}{t('tarifs.firstYear')}</span>
                       )}
                     </div>
-                    <p className="mt-2 text-sm tabular-nums" style={{ color: C.chalk }}>{t('tarifs.credits', { count: plan.credits })}</p>
+                    <p className="mt-2 text-sm tabular-nums" style={{ color: C.chalk }}>{t(shown.interval === 'year' ? 'tarifs.creditsYear' : 'tarifs.credits', { count: shown.credits })}</p>
                     <ul className="mt-5 flex min-h-[6.5rem] flex-1 flex-col gap-2 border-t pt-5 text-sm" style={{ borderColor: C.steel, color: '#BDB8AF' }}>
                       {(t.raw(`tarifs.plans.${plan.id}.features`) as string[]).map(f => (
                         <li key={f} className="flex gap-3"><span aria-hidden="true" style={{ color: C.tungsten }}>—</span>{f}</li>

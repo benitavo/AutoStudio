@@ -31,6 +31,7 @@ enum WorkspaceRole {
 
 enum Plan {
   FREE
+  MINI
   ESSENTIAL
   PRO
   BUSINESS
@@ -489,6 +490,16 @@ model PricingConfig {
 
   businessPrice    Int      @default(199)
   businessCredits  Int      @default(700)
+
+  // Yearly subscriptions (src/lib/billing-interval.ts): the price of a whole year, in euros,
+  // about 40 % under twelve months. The year's credits are twelve times the monthly allotment,
+  // granted at once. Each amount must match its Stripe Price (STRIPE_PRICE_<PLAN>_YEARLY).
+  essentialYearlyPrice Int  @default(276)
+  proYearlyPrice       Int  @default(708)
+  businessYearlyPrice  Int  @default(1428)
+  // Mini, sold yearly only: miniCredits is its monthly allotment, miniYearlyPrice the year.
+  miniCredits          Int  @default(30)
+  miniYearlyPrice      Int  @default(120)
 
   pack1Price       Int      @default(19)
   pack1Credits     Int      @default(50)
