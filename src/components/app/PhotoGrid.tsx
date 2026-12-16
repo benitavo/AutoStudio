@@ -7,6 +7,8 @@ import { Download, ImageIcon, ArrowRight, X, ChevronLeft, ChevronRight, Play, Cl
 import { bulkDownload, slugForFile } from '@/lib/bulk-download'
 import { cn } from '@/lib/utils'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
+import { useTr } from '@/i18n/tr'
+import type { Tr } from '@/i18n/tr-core'
 
 interface Photo {
   id:           string
@@ -39,13 +41,13 @@ const STATUS_LABEL: Record<string, string> = {
   EXPIRED:    'Expiré',
 }
 
-function timeAgo(iso: string) {
+function timeAgo(iso: string, tr: Tr) {
   const s = Math.floor((Date.now() - new Date(iso).getTime()) / 1000)
-  if (s < 60)    return 'à l\'instant'
-  if (s < 3600)  return `il y a ${Math.floor(s / 60)} min`
-  if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`
+  if (s < 60)    return tr('à l\'instant')
+  if (s < 3600)  return tr('il y a {0} min', [Math.floor(s / 60)])
+  if (s < 86400) return tr('il y a {0} h', [Math.floor(s / 3600)])
   const d = Math.floor(s / 86400)
-  return d === 1 ? 'hier' : `il y a ${d} j`
+  return d === 1 ? tr('hier') : tr('il y a {0} j', [d])
 }
 
 function daysUntilExpiry(createdAt: string) {
@@ -59,6 +61,7 @@ function markDownloaded(id: string) {
 }
 
 export default function PhotoGrid({ photos }: { photos: Photo[] }) {
+  const tr = useTr()
   const [previewIdx, setPreviewIdx] = useState<number | null>(null)
   const [showMarketingKit, setShowMarketingKit] = useState(false)
 
@@ -100,15 +103,15 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
       // A downloaded render is kept past the 30-day purge, as with a single download.
       chosen.filter(p => !failed.includes(p.id)).forEach(p => markDownloaded(p.id))
       setZipMessage(failed.length
-        ? `${ok} fichier${ok > 1 ? 's' : ''} téléchargé${ok > 1 ? 's' : ''}, ${failed.length} n’${failed.length > 1 ? 'ont' : 'a'} pas pu être récupéré${failed.length > 1 ? 's' : ''}.`
+        ? tr('{0} fichier{1} téléchargé{2}, {3} n’{4} pas pu être récupéré{5}.', [ok, ok > 1 ? 's' : '', ok > 1 ? 's' : '', failed.length, failed.length > 1 ? 'ont' : 'a', failed.length > 1 ? 's' : ''])
         : null)
       if (!failed.length) stopSelecting()
     } catch {
-      setZipMessage('Le téléchargement a échoué. Réessayez.')
+      setZipMessage(tr('Le téléchargement a échoué. Réessayez.'))
     } finally {
       setZipProgress(null)
     }
-  }, [downloadable, selected, zipProgress, stopSelecting])
+  }, [downloadable, selected, zipProgress, stopSelecting, tr])
 
   const preview   = previewIdx !== null ? photos[previewIdx] : null
   const hasPrev   = previewIdx !== null && previewIdx > 0
@@ -146,15 +149,12 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
         <div className="w-16 h-16 rounded-2xl bg-as-cream border border-as-line flex items-center justify-center mb-5">
           <ImageIcon className="w-7 h-7 text-as-amber" strokeWidth={1.5} />
         </div>
-        <h2 className="font-display font-semibold text-lg text-as-ink mb-2">Aucun rendu encore</h2>
-        <p className="text-as-muted text-sm mb-6">
-          Téléchargez une photo de votre véhicule et AutoStudio génère un rendu photoréaliste en 60 secondes.
-        </p>
+        <h2 className="font-display font-semibold text-lg text-as-ink mb-2">{tr('Aucun rendu encore')}</h2>
+        <p className="text-as-muted text-sm mb-6">{tr('Téléchargez une photo de votre véhicule et AutoStudio génère un rendu photoréaliste en 60 secondes.')}</p>
         <Link
           href="/app/editor"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all shadow-sm shadow-accent-500/20"
-        >
-          Générer mon premier rendu <ArrowRight className="w-4 h-4" />
+        >{tr('Générer mon premier rendu')}{' '}<ArrowRight className="w-4 h-4" />
         </Link>
       </div>
     )
@@ -171,17 +171,14 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 onClick={() => setSelecting(true)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
               >
-                <Download className="w-3.5 h-3.5" strokeWidth={2} /> Télécharger plusieurs rendus
-              </button>
+                <Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger plusieurs rendus')}</button>
             ) : (
               <>
-                <span className="text-as-muted">{selected.size} sélectionné{selected.size > 1 ? 's' : ''}</span>
+                <span className="text-as-muted">{tr('{0} sélectionné{1}', [selected.size, selected.size > 1 ? 's' : ''])}</span>
                 <button
                   onClick={() => setSelected(new Set(downloadable.map(p => p.id)))}
                   className="rounded-lg px-2 py-1.5 font-medium text-as-amber hover:text-as-ink"
-                >
-                  Tout sélectionner
-                </button>
+                >{tr('Tout sélectionner')}</button>
                 <button
                   onClick={downloadSelection}
                   disabled={selected.size === 0 || !!zipProgress}
@@ -189,11 +186,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 >
                   {zipProgress
                     ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {zipProgress.done}/{zipProgress.total}</>
-                    : <><Download className="w-3.5 h-3.5" strokeWidth={2} /> Télécharger (zip)</>}
+                    : <><Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger (zip)')}</>}
                 </button>
-                <button onClick={stopSelecting} disabled={!!zipProgress} className="rounded-lg px-2 py-1.5 text-as-muted hover:text-as-ink">
-                  Annuler
-                </button>
+                <button onClick={stopSelecting} disabled={!!zipProgress} className="rounded-lg px-2 py-1.5 text-as-muted hover:text-as-ink">{tr('Annuler')}</button>
               </>
             )}
             {zipMessage && <span className="w-full text-amber-700">{zipMessage}</span>}
@@ -229,13 +224,13 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={p.thumbnailUrl}
-                    alt={p.vehicleName ?? 'Rendu véhicule'}
+                    alt={p.vehicleName ?? tr('Rendu véhicule')}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
                   <Image
                     src={p.thumbnailUrl}
-                    alt={p.vehicleName ?? 'Rendu véhicule'}
+                    alt={p.vehicleName ?? tr('Rendu véhicule')}
                     fill
                     sizes="(min-width: 1536px) 20vw, (min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -261,13 +256,13 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 'absolute top-2 right-2 text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border backdrop-blur-md',
                 STATUS_CLS[p.status] ?? STATUS_CLS.UPLOADED
               )}>
-                {STATUS_LABEL[p.status] ?? p.status}
+                {tr(STATUS_LABEL[p.status] ?? p.status)}
               </div>
 
               {expiryDays !== null && expiryDays <= 7 && (
                 <div className="absolute top-2 left-2 flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border border-white/20 bg-rose-500/90 text-white backdrop-blur-md">
                   <Clock className="w-2.5 h-2.5" strokeWidth={2.5} />
-                  {expiryDays === 0 ? 'Expire aujourd\'hui' : `${expiryDays} j restants`}
+                  {expiryDays === 0 ? tr('Expire aujourd\'hui') : tr('{0} j restants', [expiryDays])}
                 </div>
               )}
 
@@ -276,9 +271,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   <div className="text-[13px] font-medium text-as-ink truncate">{p.vehicleName}</div>
                 )}
                 <div className="text-[11px] text-as-muted mt-0.5 flex items-center gap-1.5">
-                  <span>{p.styleUsed ?? 'Personnalisé'}</span>
+                  <span>{p.styleUsed ?? tr('Personnalisé')}</span>
                   <span>·</span>
-                  <span suppressHydrationWarning>{timeAgo(p.createdAt)}</span>
+                  <span suppressHydrationWarning>{timeAgo(p.createdAt, tr)}</span>
                 </div>
               </div>
             </button>
@@ -303,9 +298,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   <div className="text-sm font-medium text-as-cream truncate">{preview.vehicleName}</div>
                 )}
                 <div className="text-[12px] text-as-cream/75 flex items-center gap-1.5">
-                  <span>{preview.styleUsed ?? 'Personnalisé'}</span>
+                  <span>{preview.styleUsed ?? tr('Personnalisé')}</span>
                   <span>·</span>
-                  <span suppressHydrationWarning>{timeAgo(preview.createdAt)}</span>
+                  <span suppressHydrationWarning>{timeAgo(preview.createdAt, tr)}</span>
                   <span>·</span>
                   <span className="tabular-nums">{previewIdx + 1} / {photos.length}</span>
                 </div>
@@ -316,8 +311,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     onClick={() => setShowMarketingKit(true)}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all"
                   >
-                    <Clapperboard className="w-4 h-4" strokeWidth={2} /> Kit marketing
-                  </button>
+                    <Clapperboard className="w-4 h-4" strokeWidth={2} />{' '}{tr('Kit marketing')}</button>
                 )}
                 {preview.fullUrl && (
                   <a
@@ -326,13 +320,12 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     onClick={() => markDownloaded(preview.id)}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
                   >
-                    <Download className="w-4 h-4" strokeWidth={2} /> Télécharger
-                  </a>
+                    <Download className="w-4 h-4" strokeWidth={2} />{' '}{tr('Télécharger')}</a>
                 )}
                 <button
                   onClick={close}
                   className="w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.08] flex items-center justify-center text-as-cream/75 hover:text-as-cream transition-colors"
-                  aria-label="Fermer"
+                  aria-label={tr('Fermer')}
                 >
                   <X className="w-4 h-4" strokeWidth={2} />
                 </button>
@@ -352,7 +345,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     ? 'text-as-cream hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
                     : 'text-as-cream/25 cursor-not-allowed'
                 )}
-                aria-label="Rendu précédent"
+                aria-label={tr('Rendu précédent')}
               >
                 <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
               </button>
@@ -374,7 +367,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     <img
                       key={preview.id}
                       src={preview.fullUrl}
-                      alt={preview.vehicleName ?? 'Rendu véhicule'}
+                      alt={preview.vehicleName ?? tr('Rendu véhicule')}
                       className="max-h-[75vh] w-auto object-contain"
                     />
                   )
@@ -382,9 +375,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                   <div className="h-64 flex flex-col items-center justify-center gap-2 py-16">
                     <ImageIcon className="w-10 h-10 text-charcoal/20" strokeWidth={1.5} />
                     {preview.status === 'EXPIRED' && (
-                      <p className="text-xs text-as-muted max-w-[220px] text-center leading-relaxed">
-                        Ce rendu n&apos;a pas été téléchargé dans les 30 jours et a été supprimé.
-                      </p>
+                      <p className="text-xs text-as-muted max-w-[220px] text-center leading-relaxed">{tr('Ce rendu n\'a pas été téléchargé dans les 30 jours et a été supprimé.')}</p>
                     )}
                   </div>
                 )}
@@ -401,7 +392,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     ? 'text-as-cream hover:bg-white/[0.12] hover:border-white/[0.25] cursor-pointer'
                     : 'text-as-cream/25 cursor-not-allowed'
                 )}
-                aria-label="Rendu suivant"
+                aria-label={tr('Rendu suivant')}
               >
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={2} />
               </button>

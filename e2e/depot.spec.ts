@@ -34,6 +34,7 @@ test('photo déposée → inscription → la photo est dans l’éditeur', async
   await expect(page).toHaveURL(/\/signup/)
   await page.getByLabel('Nom complet').fill('Dépôt Test')
   await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Téléphone').fill('06 12 34 56 78')
   await page.getByLabel(/Mot de passe/).fill(password)
   await page.getByRole('button', { name: /Créer mon compte/ }).click()
   await expect(page).toHaveURL(/\/app\/editor/, { timeout: 30_000 })

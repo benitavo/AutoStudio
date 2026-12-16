@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
+    "vercel-build": "tsx scripts/migrate-production.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate",
@@ -22,7 +23,9 @@
     "check:prompts": "tsx scripts/check-prompts.ts",
     "check:backgrounds": "tsx scripts/check-background-reference.ts",
     "test:e2e": "playwright test",
-    "check:photo-file": "tsx scripts/check-photo-file.ts"
+    "check:photo-file": "tsx scripts/check-photo-file.ts",
+    "check:yearly-plans": "tsx scripts/check-yearly-plans.ts",
+    "check:translations": "tsx scripts/check-translations.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

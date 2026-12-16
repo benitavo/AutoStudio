@@ -2,6 +2,9 @@ import { redirect } from 'next/navigation'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { getWorkspaceSummary } from '@/lib/workspace-summary'
 import { ensureWorkspaceId } from '@/lib/workspace'
+import { db } from '@/lib/db'
+import { needsPhone } from '@/lib/phone'
+import { PhoneGate } from '@/components/app/PhoneGate'
 import AppLayoutClient from '@/components/AppLayoutClient'
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -21,6 +24,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // here, so every page of the shell has a workspace to work with.
   await ensureWorkspaceId(session.user.id, session.user.name)
   const workspaceSummary = await getWorkspaceSummary(session.user.id, session.user.email, session.user.name)
+
+  // An account made with Google gives its phone number once, before anything else.
+  const account = await db.user.findUnique({ where: { id: session.user.id }, select: { phone: true, createdAt: true } })
+  if (account && needsPhone(account)) return <PhoneGate />
 
   return (
     <AppLayoutClient initialWorkspace={workspaceSummary} emailVerified={!!workspaceSummary?.emailVerified}>

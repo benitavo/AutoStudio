@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react'
 import { Star, Check, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useTr } from '@/i18n/tr'
 
 export default function ReviewPage() {
+  const tr = useTr()
   const [workspaceId, setWorkspaceId] = useState<string | null>(null)
   const [loading, setLoading]         = useState(true)
 
@@ -43,10 +45,10 @@ export default function ReviewPage() {
         body: JSON.stringify({ workspaceId, quote, stars, displayName, role, location }),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(data.error ?? 'Erreur inconnue')
+      if (!res.ok) throw new Error(tr(data.error ?? 'Erreur inconnue'))
       setSaved(true)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur inconnue')
+      setError(err instanceof Error ? err.message : tr('Erreur inconnue'))
     } finally {
       setSaving(false)
     }
@@ -64,11 +66,9 @@ export default function ReviewPage() {
     <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
       <section className="border-b border-as-line bg-gradient-to-b from-as-cream to-transparent">
         <div className="px-6 lg:px-10 py-8 max-w-[700px]">
-          <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">Votre avis</div>
-          <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">Racontez votre expérience.</h1>
-          <p className="text-as-muted mt-2 text-[15px]">
-            Deux minutes suffisent. Avec votre accord, votre témoignage peut être affiché publiquement sur le site AutoStudio.
-          </p>
+          <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Votre avis')}</div>
+          <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">{tr('Racontez votre expérience.')}</h1>
+          <p className="text-as-muted mt-2 text-[15px]">{tr('Deux minutes suffisent. Avec votre accord, votre témoignage peut être affiché publiquement sur le site AutoStudio.')}</p>
         </div>
       </section>
 
@@ -76,16 +76,16 @@ export default function ReviewPage() {
         {saved ? (
           <div className="rounded-2xl border border-as-line bg-as-cream p-8 text-center">
             <Check className="w-10 h-10 text-as-amber mx-auto mb-3" strokeWidth={1.75} />
-            <h2 className="font-display font-semibold text-lg text-as-ink mb-1">Merci !</h2>
-            <p className="text-as-muted text-sm">Votre avis a été transmis et sera examiné avant une éventuelle publication.</p>
+            <h2 className="font-display font-semibold text-lg text-as-ink mb-1">{tr('Merci !')}</h2>
+            <p className="text-as-muted text-sm">{tr('Votre avis a été transmis et sera examiné avant une éventuelle publication.')}</p>
           </div>
         ) : (
           <>
             <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
-              <h2 className="font-display font-semibold text-base text-as-ink mb-4">Note</h2>
+              <h2 className="font-display font-semibold text-base text-as-ink mb-4">{tr('Note')}</h2>
               <div className="flex items-center gap-1.5">
                 {[1, 2, 3, 4, 5].map(n => (
-                  <button key={n} onClick={() => setStars(n)} aria-label={`${n} étoiles`}>
+                  <button key={n} onClick={() => setStars(n)} aria-label={tr('{0} étoiles', [n])}>
                     <Star className={cn('w-7 h-7 transition-colors', n <= stars ? 'text-as-amber fill-accent-500' : 'text-charcoal/15')} />
                   </button>
                 ))}
@@ -93,47 +93,45 @@ export default function ReviewPage() {
             </div>
 
             <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
-              <h2 className="font-display font-semibold text-base text-as-ink mb-4">Votre témoignage</h2>
+              <h2 className="font-display font-semibold text-base text-as-ink mb-4">{tr('Votre témoignage')}</h2>
               <textarea
                 value={quote}
                 onChange={e => setQuote(e.target.value)}
                 maxLength={600}
                 rows={5}
-                placeholder="Qu'est-ce qu'AutoStudio vous a apporté ?"
+                placeholder={tr('Qu\'est-ce qu\'AutoStudio vous a apporté ?')}
                 className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors resize-none"
               />
               <p className="text-xs text-as-muted mt-1.5 text-right">{quote.length}/600</p>
             </div>
 
             <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6 space-y-4">
-              <h2 className="font-display font-semibold text-base text-as-ink">Comment vous présenter</h2>
+              <h2 className="font-display font-semibold text-base text-as-ink">{tr('Comment vous présenter')}</h2>
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">Nom affiché</label>
+                  <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">{tr('Nom affiché')}</label>
                   <input type="text" value={displayName} onChange={e => setDisplayName(e.target.value)}
-                    placeholder="Thomas B."
+                    placeholder={tr('Thomas B.')}
                     className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">Métier (optionnel)</label>
+                  <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">{tr('Métier (optionnel)')}</label>
                   <input type="text" value={role} onChange={e => setRole(e.target.value)}
-                    placeholder="Responsable commercial"
+                    placeholder={tr('Responsable commercial')}
                     className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
                 </div>
               </div>
               <div>
-                <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">Ville (optionnel)</label>
+                <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">{tr('Ville (optionnel)')}</label>
                 <input type="text" value={location} onChange={e => setLocation(e.target.value)}
-                  placeholder="Lyon, 69"
+                  placeholder={tr('Lyon, 69')}
                   className="w-full sm:w-1/2 bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
               </div>
             </div>
 
             <label className="flex items-start gap-3 text-sm text-as-muted px-1">
               <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-accent-500" />
-              J&apos;accepte que ce témoignage soit affiché publiquement sur le site AutoStudio, après validation.
-            </label>
+                className="mt-0.5 w-4 h-4 accent-accent-500" />{tr('J\'accepte que ce témoignage soit affiché publiquement sur le site AutoStudio, après validation.')}</label>
 
             {error && (
               <p className="text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-4 py-3">{error}</p>
@@ -144,7 +142,7 @@ export default function ReviewPage() {
               disabled={!valid || saving}
               className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-50 disabled:cursor-not-allowed text-as-ink font-semibold text-sm shadow-accent-sm transition-all"
             >
-              {saving ? <><Loader2 className="w-4 h-4 animate-spin" /> Envoi…</> : 'Envoyer mon avis'}
+              {saving ? <><Loader2 className="w-4 h-4 animate-spin" />{' '}{tr('Envoi…')}</> : tr('Envoyer mon avis')}
             </button>
           </>
         )}

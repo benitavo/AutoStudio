@@ -3,11 +3,13 @@
 import { Suspense, useState, useEffect, type FormEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Mail, User, Building2, KeyRound, Check, Loader2 } from 'lucide-react'
+import { Mail, User, Building2, KeyRound, Check, Loader2, Phone } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { trackEvent } from '@/lib/meta'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 import { hasPendingUpload } from '@/lib/pending-upload'
+import { useTr } from '@/i18n/tr'
+import { normalizePhone } from '@/lib/phone'
 
 function validatePassword(pwd: string): string | null {
   if (pwd.length < 8) return 'Au moins 8 caractères.'
@@ -19,14 +21,17 @@ function validatePassword(pwd: string): string | null {
 
 // The pricing cards link here with ?plan=: the account starts on the free plan (paying needs a
 // confirmed email), so the page says where the chosen plan is activated rather than ignoring it.
-const PLAN_NAMES: Record<string, string> = { essential: 'Essentiel', pro: 'Pro', business: 'Business' }
+const PLAN_NAMES: Record<string, string> = { mini: 'Mini', essential: 'Essentiel', pro: 'Pro', business: 'Business' }
 
 function SignUpForm() {
+  const tr = useTr()
   const router = useRouter()
   const chosenPlan = PLAN_NAMES[useSearchParams().get('plan') ?? '']
   const [name, setName] = useState('')
   const [companyName, setCompanyName] = useState('')
   const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
+  const [phoneTouched, setPhoneTouched] = useState(false)
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -40,22 +45,27 @@ function SignUpForm() {
   }, [])
 
   const benefits = [
-    freeCredits ? `${freeCredits} crédit${freeCredits === 1 ? '' : 's'} offert${freeCredits === 1 ? '' : 's'} chaque mois, sans carte bancaire` : 'Des crédits offerts chaque mois, sans carte bancaire',
-    'Votre premier rendu dès l’inscription',
-    'Sans engagement, résiliable à tout moment',
+    freeCredits
+      ? tr('{0} crédit{1} offert{2} chaque mois, sans carte bancaire', [freeCredits, freeCredits === 1 ? '' : 's', freeCredits === 1 ? '' : 's'])
+      : tr('Des crédits offerts chaque mois, sans carte bancaire'),
+    tr('Votre premier rendu dès l’inscription'),
+    tr('Sans engagement, résiliable à tout moment'),
   ]
 
   const pwdError = password.length > 0 ? validatePassword(password) : null
-  const valid = name.trim().length > 1 && /\S+@\S+\.\S+/.test(email) && !validatePassword(password)
+  // Required by /api/auth/register since 2026-12-12 (src/lib/phone.ts).
+  const phoneOk = !!normalizePhone(phone)
+  const valid = name.trim().length > 1 && /\S+@\S+\.\S+/.test(email) && phoneOk && !validatePassword(password)
 
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     // The button stays active: a click on an incomplete form says what is missing.
     if (!valid) {
       setError(
-        name.trim().length < 2 ? 'Indiquez votre nom.'
-          : !/\S+@\S+\.\S+/.test(email) ? 'Indiquez une adresse email valide.'
-            : `Mot de passe : ${validatePassword(password)?.toLowerCase()}`,
+        name.trim().length < 2 ? tr('Indiquez votre nom.')
+          : !/\S+@\S+\.\S+/.test(email) ? tr('Indiquez une adresse email valide.')
+            : !phoneOk ? tr('Indiquez un numéro de téléphone valide.')
+              : tr('Mot de passe : {0}', [tr(validatePassword(password) ?? '').toLowerCase()]),
       )
       return
     }
@@ -66,11 +76,11 @@ function SignUpForm() {
       const res = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name: name.trim(), companyName: companyName.trim() || undefined }),
+        body: JSON.stringify({ email, password, name: name.trim(), companyName: companyName.trim() || undefined, phone }),
       })
       const body = await res.json().catch(() => ({}))
       if (!res.ok) {
-        setError(body.error ?? 'Le compte n’a pas pu être créé. Réessayez dans un instant.')
+        setError(tr(body.error ?? 'Le compte n’a pas pu être créé. Réessayez dans un instant.'))
         setLoading(false)
         return
       }
@@ -81,7 +91,7 @@ function SignUpForm() {
 
       const signInResult = await signIn('credentials', { email, password, redirect: false })
       if (signInResult?.error) {
-        setError('Votre compte est créé : connectez-vous pour continuer.')
+        setError(tr('Votre compte est créé : connectez-vous pour continuer.'))
         setLoading(false)
         router.push('/signin')
         return
@@ -92,43 +102,61 @@ function SignUpForm() {
       router.push((await hasPendingUpload()) ? '/app/editor' : '/check-email')
       router.refresh()
     } catch {
-      setError('Le compte n’a pas pu être créé. Vérifiez votre connexion et réessayez.')
+      setError(tr('Le compte n’a pas pu être créé. Vérifiez votre connexion et réessayez.'))
       setLoading(false)
     }
   }
 
   return (
     <div>
-      <h1 className="auth-title font-display">Créer votre compte</h1>
+      <h1 className="auth-title font-display">{tr('Créer votre compte')}</h1>
       <p className="mt-2 text-as-muted">
-        Déjà un compte ?{' '}
-        <Link href="/signin" className="font-semibold text-as-amber underline underline-offset-4">Se connecter</Link>
+        {tr('Déjà un compte ?')}{' '}
+        <Link href="/signin" className="font-semibold text-as-amber underline underline-offset-4">{tr('Se connecter')}</Link>
       </p>
       {chosenPlan && (
         <p className="mt-4 rounded-card bg-as-surface px-4 py-3 text-sm leading-relaxed text-as-ink">
-          Vous avez choisi l’offre <strong className="text-as-ink">{chosenPlan}</strong>. Créez votre compte et confirmez votre email :
-          vous l’activerez ensuite depuis la page Facturation de votre espace.
+          {tr('Vous avez choisi l’offre')} <strong className="text-as-ink">{chosenPlan}</strong>. {tr('Créez votre compte et confirmez votre email : vous l’activerez ensuite depuis la page Facturation de votre espace.')}
         </p>
       )}
 
       <div className="mt-8">
         <GoogleSignInSection
-          label="S'inscrire avec Google"
-          note={<p className="mt-2 text-center text-sm text-as-muted">Accès immédiat, sans email de confirmation.</p>}
+          label={tr('S\'inscrire avec Google')}
+          note={<p className="mt-2 text-center text-sm text-as-muted">{tr('Accès immédiat, sans email de confirmation.')}</p>}
         />
       </div>
 
       <form onSubmit={submit} className="flex flex-col gap-4">
-        <Field id="signup-name" label="Nom complet" icon={User}>
-          <input id="signup-name" type="text" required autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder="Thomas Bernard" className="auth-input" />
+        <Field id="signup-name" label={tr('Nom complet')} icon={User}>
+          <input id="signup-name" type="text" required autoComplete="name" value={name} onChange={e => setName(e.target.value)} placeholder={tr('Thomas Bernard')} className="auth-input" />
         </Field>
-        <Field id="signup-company" label="Nom du garage ou de la concession" hint="facultatif" icon={Building2}>
-          <input id="signup-company" type="text" autoComplete="organization" value={companyName} onChange={e => setCompanyName(e.target.value)} placeholder="Garage Bernard" className="auth-input" />
+        <Field id="signup-company" label={tr('Nom du garage ou de la concession')} hint={tr('facultatif')} icon={Building2}>
+          <input id="signup-company" type="text" autoComplete="organization" value={companyName} onChange={e => setCompanyName(e.target.value)} placeholder={tr('Garage Bernard')} className="auth-input" />
         </Field>
-        <Field id="signup-email" label="Email" icon={Mail}>
-          <input id="signup-email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="vous@garage.fr" className="auth-input" />
+        <Field id="signup-email" label={tr('Email')} icon={Mail}>
+          <input id="signup-email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={tr('vous@garage.fr')} className="auth-input" />
         </Field>
-        <Field id="signup-password" label="Mot de passe" hint="8 caractères, dont une lettre et un chiffre" icon={KeyRound}>
+        <Field id="signup-phone" label={tr('Téléphone')} icon={Phone}>
+          <input
+            id="signup-phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            inputMode="tel"
+            value={phone}
+            onChange={e => setPhone(e.target.value)}
+            onBlur={() => setPhoneTouched(true)}
+            placeholder={tr('06 12 34 56 78')}
+            aria-invalid={phoneTouched && !!phone.trim() && !phoneOk}
+            aria-describedby="signup-phone-status"
+            className="auth-input"
+          />
+        </Field>
+        {phoneTouched && phone.trim() && !phoneOk && (
+          <p id="signup-phone-status" className="-mt-2 text-sm text-[#8A2A1C]">{tr('Numéro de téléphone invalide.')}</p>
+        )}
+        <Field id="signup-password" label={tr('Mot de passe')} hint={tr('8 caractères, dont une lettre et un chiffre')} icon={KeyRound}>
           <input
             id="signup-password"
             type="password"
@@ -141,22 +169,22 @@ function SignUpForm() {
           />
         </Field>
         <p id="signup-password-status" aria-live="polite" className="-mt-2 min-h-[1.25rem] text-sm">
-          {pwdError && <span className="text-[#8A2A1C]">{pwdError}</span>}
+          {pwdError && <span className="text-[#8A2A1C]">{tr(pwdError)}</span>}
           {!pwdError && password.length >= 8 && (
-            <span className="inline-flex items-center gap-1 text-[#2F6B3A]"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" /> Mot de passe valide</span>
+            <span className="inline-flex items-center gap-1 text-[#2F6B3A]"><Check className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" /> {tr('Mot de passe valide')}</span>
           )}
         </p>
 
         {error && <p role="alert" className="rounded-card border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
 
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg w-full disabled:cursor-not-allowed disabled:opacity-60">
-          {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> Création du compte…</> : 'Créer mon compte gratuit'}
+          {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> {tr('Création du compte…')}</> : tr('Créer mon compte gratuit')}
         </button>
 
         <p className="text-center text-sm leading-relaxed text-as-muted">
-          En créant un compte, vous acceptez les{' '}
-          <Link href="/legal/terms" className="underline underline-offset-2 hover:text-as-ink">conditions générales</Link> et la{' '}
-          <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-as-ink">politique de confidentialité</Link>.
+          {tr('En créant un compte, vous acceptez les')}{' '}
+          <Link href="/legal/terms" className="underline underline-offset-2 hover:text-as-ink">{tr('conditions générales')}</Link> {tr('et la')}{' '}
+          <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-as-ink">{tr('politique de confidentialité')}</Link>.
         </p>
       </form>
 

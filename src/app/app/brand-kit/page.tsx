@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Upload, Check, Loader2 } from 'lucide-react'
+import { useTr } from '@/i18n/tr'
 
 export default function BrandKitPage() {
+  const tr = useTr()
   const fileRef = useRef<HTMLInputElement>(null)
   const [businessName, setBusinessName] = useState('')
   const [logoUrl, setLogoUrl]           = useState<string | null>(null)
@@ -44,7 +46,7 @@ export default function BrandKitPage() {
 
       const res = await fetch('/api/brand-kit', { method: 'POST', body: formData })
       const data = await res.json()
-      if (!res.ok) throw new Error(data.error ?? 'Erreur inconnue')
+      if (!res.ok) throw new Error(tr(data.error ?? 'Erreur inconnue'))
 
       setLogoUrl(data.logoUrl ?? null)
       setLogoFile(null)
@@ -52,7 +54,7 @@ export default function BrandKitPage() {
       setSaved(true)
       setTimeout(() => setSaved(false), 2000)
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur inconnue')
+      setError(err instanceof Error ? err.message : tr('Erreur inconnue'))
     } finally {
       setSaving(false)
     }
@@ -72,10 +74,10 @@ export default function BrandKitPage() {
     <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
       <section className="border-b border-as-line bg-gradient-to-b from-as-cream to-transparent">
         <div className="px-6 lg:px-10 py-8 max-w-[900px]">
-          <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">Kit de marque</div>
-          <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">Votre marque.</h1>
+          <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Kit de marque')}</div>
+          <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">{tr('Votre marque.')}</h1>
           <p className="text-as-muted mt-2 text-[15px]">
-            Votre nom et votre logo apparaissent automatiquement sur l&apos;écran de fin de vos vidéos marketing.
+            {tr('Votre nom et votre logo apparaissent automatiquement sur l\'écran de fin de vos vidéos marketing.')}
           </p>
         </div>
       </section>
@@ -83,21 +85,21 @@ export default function BrandKitPage() {
       <div className="px-6 lg:px-10 py-8 max-w-[900px] space-y-6">
         {/* Business name */}
         <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
-          <h2 id="brand-name-title" className="font-display font-semibold text-base text-as-ink mb-4">Nom de l&apos;entreprise</h2>
+          <h2 id="brand-name-title" className="font-display font-semibold text-base text-as-ink mb-4">{tr('Nom de l\'entreprise')}</h2>
           <input
             type="text"
             aria-labelledby="brand-name-title"
             autoComplete="organization"
             value={businessName}
             onChange={e => setBusinessName(e.target.value)}
-            placeholder="Concession Dupont"
+            placeholder={tr('Concession Dupont')}
             className="w-full max-w-sm bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors"
           />
         </div>
 
         {/* Logo */}
         <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
-          <h2 className="font-display font-semibold text-base text-as-ink mb-4">Logo</h2>
+          <h2 className="font-display font-semibold text-base text-as-ink mb-4">{tr('Logo')}</h2>
           <div className="flex items-center gap-5">
             <button
               onClick={() => fileRef.current?.click()}
@@ -118,16 +120,16 @@ export default function BrandKitPage() {
             />
             <div>
               <button onClick={() => fileRef.current?.click()} className="hit-area relative text-sm font-medium text-as-amber hover:text-as-ink">
-                {displayedLogo ? 'Changer le logo' : 'Importer un logo'}
+                {displayedLogo ? tr('Changer le logo') : tr('Importer un logo')}
               </button>
-              <p className="text-xs text-as-muted mt-1">PNG avec fond transparent recommandé · 5 Mo max</p>
+              <p className="text-xs text-as-muted mt-1">{tr('PNG avec fond transparent recommandé · 5 Mo max')}</p>
             </div>
           </div>
         </div>
 
         {/* Color */}
         <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
-          <h2 className="font-display font-semibold text-base text-as-ink mb-4">Couleur de marque</h2>
+          <h2 className="font-display font-semibold text-base text-as-ink mb-4">{tr('Couleur de marque')}</h2>
           <div className="flex items-center gap-3">
             <input
               type="color"
@@ -143,7 +145,7 @@ export default function BrandKitPage() {
               onChange={e => setPrimaryColor(e.target.value)}
               className="w-32 bg-as-cream border border-as-line rounded-lg px-3 py-2 text-sm font-mono uppercase text-as-ink focus:outline-none focus:border-accent-400"
             />
-            <span className="text-sm text-as-muted">Couleur d&apos;accent par défaut du Kit marketing</span>
+            <span className="text-sm text-as-muted">{tr('Couleur d\'accent par défaut du Kit marketing')}</span>
           </div>
         </div>
 
@@ -157,10 +159,10 @@ export default function BrandKitPage() {
           className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-60 text-as-ink font-semibold text-sm shadow-accent-sm transition-all"
         >
           {saving
-            ? <><Loader2 className="w-4 h-4 animate-spin" /> Enregistrement…</>
+            ? <><Loader2 className="w-4 h-4 animate-spin" />{' '}{tr('Enregistrement…')}</>
             : saved
-              ? <><Check className="w-4 h-4" strokeWidth={2.5} /> Enregistré !</>
-              : 'Enregistrer'
+              ? <><Check className="w-4 h-4" strokeWidth={2.5} />{' '}{tr('Enregistré !')}</>
+              : tr('Enregistrer')
           }
         </button>
       </div>

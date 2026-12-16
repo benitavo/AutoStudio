@@ -1,18 +1,22 @@
 import { getPricingConfig, activePromo, creditPacks, listAiFeatures, type CreditPack } from './pricing'
 import { isVideoProviderConfigured } from './marketing-video/provider'
+import { listPlans, type PlanId } from './plans.server'
+import { euros as formatEuros, pricePerRender, type PricedPlan } from './plan-price'
+import { trKey } from '@/i18n/tr-core'
 
 // What the public pages show about prices, read from PricingConfig and AiFeature like the rest of
 // the product (never hardcoded): the plans, the credit packs and what one render costs. Every plan
-// has every feature: plans differ by their number of credits and their support.
+// has every feature: plans differ by their number of credits and their support. The plans on sale
+// (Mini and the yearly prices only once their Stripe Prices exist) come from listPlans(), the list
+// behind /api/pricing too. Texts are French keys, translated where they are shown (tr).
 
-export type PlanId = 'FREE' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
+export type { PlanId }
+export { pricePerRender }
 
-export interface PublicPlan {
+export interface PublicPlan extends PricedPlan {
   id: PlanId
   name: string
   pitch: string
-  price: number
-  credits: number
   promoPrice?: number
   promoLabel?: string
   features: string[]
@@ -23,35 +27,43 @@ export interface PublicPlan {
 
 const META: Record<PlanId, Pick<PublicPlan, 'name' | 'pitch' | 'features' | 'featured' | 'cta' | 'href'>> = {
   FREE: {
-    name: 'Découverte',
-    pitch: 'Pour essayer sur vos propres voitures.',
-    features: ['Les 4 décors, votre fond et votre logo', 'Téléchargement en haute définition', 'Sans carte bancaire'],
+    name: trKey('Découverte'),
+    pitch: trKey('Pour essayer sur vos propres voitures.'),
+    features: [trKey('Les 4 décors, votre fond et votre logo'), trKey('Téléchargement en haute définition'), trKey('Sans carte bancaire')],
     featured: false,
-    cta: 'Commencer gratuitement',
+    cta: trKey('Commencer gratuitement'),
     href: '/signup',
   },
+  MINI: {
+    name: trKey('Mini'),
+    pitch: trKey('Pour un vendeur qui publie quelques annonces par mois.'),
+    features: [trKey('Toutes les fonctionnalités'), trKey('Support prioritaire')],
+    featured: false,
+    cta: trKey('Choisir Mini'),
+    href: '/signup?plan=mini',
+  },
   ESSENTIAL: {
-    name: 'Essentiel',
-    pitch: 'Pour un garage qui publie chaque semaine.',
-    features: ['Toutes les fonctionnalités', 'Support prioritaire'],
+    name: trKey('Essentiel'),
+    pitch: trKey('Pour un garage qui publie chaque semaine.'),
+    features: [trKey('Toutes les fonctionnalités'), trKey('Support prioritaire')],
     featured: true,
-    cta: 'Choisir Essentiel',
+    cta: trKey('Choisir Essentiel'),
     href: '/signup?plan=essential',
   },
   PRO: {
-    name: 'Pro',
-    pitch: 'Pour une concession qui rentre du stock chaque jour.',
-    features: ['Toutes les fonctionnalités', 'Support dédié'],
+    name: trKey('Pro'),
+    pitch: trKey('Pour une concession qui rentre du stock chaque jour.'),
+    features: [trKey('Toutes les fonctionnalités'), trKey('Support dédié')],
     featured: false,
-    cta: 'Choisir Pro',
+    cta: trKey('Choisir Pro'),
     href: '/signup?plan=pro',
   },
   BUSINESS: {
-    name: 'Business',
-    pitch: 'Pour les groupes et les gros volumes.',
-    features: ['Toutes les fonctionnalités', 'Support dédié prioritaire'],
+    name: trKey('Business'),
+    pitch: trKey('Pour les groupes et les gros volumes.'),
+    features: [trKey('Toutes les fonctionnalités'), trKey('Support dédié prioritaire')],
     featured: false,
-    cta: 'Choisir Business',
+    cta: trKey('Choisir Business'),
     href: '/signup?plan=business',
   },
 }
@@ -67,16 +79,10 @@ export async function getPublicPricing(): Promise<{
 }> {
   const [config, features] = await Promise.all([getPricingConfig(), listAiFeatures()])
   const promo = activePromo(config)
-  const base: { id: PlanId; price: number; credits: number }[] = [
-    { id: 'FREE', price: 0, credits: config.freeCredits },
-    { id: 'ESSENTIAL', price: config.essentialPrice, credits: config.essentialCredits },
-    { id: 'PRO', price: config.proPrice, credits: config.proCredits },
-    { id: 'BUSINESS', price: config.businessPrice, credits: config.businessCredits },
-  ]
-  const plans = base.map(p => ({
-    ...p,
-    ...META[p.id],
-    ...(promo && promo.plan === p.id ? { promoPrice: promo.discountedPrice, promoLabel: promo.label } : {}),
+  const plans: PublicPlan[] = listPlans(config).map(({ id, price, credits, yearlyPrice, yearlyOnly }) => ({
+    id, price, credits, yearlyPrice, yearlyOnly,
+    ...META[id],
+    ...(promo && promo.plan === id ? { promoPrice: promo.discountedPrice, promoLabel: promo.label } : {}),
   }))
   // At least 1 for display: an admin may set a cost to 0 (free renders for a while), and the
   // pages divide by it ("x rendus offerts", price per render). They then show 1 credit, a
@@ -93,15 +99,7 @@ export async function getPublicPricing(): Promise<{
   }
 }
 
-export function euros(n: number): string {
-  // Both bounds: a maximum alone below the currency's default 2 throws a RangeError on engines
-  // older than ES2023's NumberFormat v3 (Safari before 15.4).
-  const digits = n % 1 === 0 ? 0 : 2
-  return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)
-}
-
-/** Price of one render on a plan, in euros (the plan's price over its credits, one render = renderCost credits). */
-export function pricePerRender(plan: { price: number; credits: number }, renderCost: number): number {
-  if (plan.price === 0 || plan.credits === 0) return 0
-  return (plan.price / plan.credits) * renderCost
+/** A price in euros, in the page's number format (plan-price.ts, shared with the client cards). */
+export function euros(n: number, intl = 'fr-FR'): string {
+  return formatEuros(n, intl)
 }

@@ -2,8 +2,9 @@
 
 SaaS de photos de véhicules par IA pour concessionnaires : la photo d'une voiture du stock reçoit
 l'un des 4 décors de référence (studio, showroom…) sans que le véhicule change, puis retouches et
-vidéos pour les réseaux. Site en français (`/`), éditeur basé au Portugal (pages légales).
-Pas encore en production. Même socle technique que Florelis (`benitavo/Verdia`, rendus de
+vidéos pour les réseaux. Site en français (`/`) et en anglais, espagnol, portugais, italien
+(accueil, tarifs, connexion, application), éditeur basé au Portugal (pages légales). Dépôt :
+`benitavo/AutoStudio` ; sa branche `main` est déployée sur Vercel. Même socle technique que Florelis (`benitavo/Verdia`, rendus de
 jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branche
 `feat/socle-florelis`).
 
@@ -12,8 +13,9 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 - **Base de données** : le CLI Prisma et `prisma/seed.ts` lisent `.env`, qui vise la base
   partagée (Prisma Postgres). Ne jamais lancer `npx prisma migrate dev|reset`, `db push` ni
   `db seed` directement. En local : `npx tsx scripts/local-db.ts migrate|new <nom>|seed <email>
-  <mdp>`, qui refuse toute URL non locale. La production se migre avec `migrate deploy` par la
-  connexion directe, à la main (docs/mise-en-ligne.md).
+  <mdp>`, qui refuse toute URL non locale. La production se migre à chaque déploiement de
+  production (`vercel-build` lance `scripts/migrate-production.ts`, docs/mise-en-ligne.md) : une
+  migration poussée sur `main` part en production.
 - Le dev local appelle la **vraie clé Gemini** : chaque rendu coûte (~0,05 € l'image). Demander un
   budget en euros avant une série de rendus de test.
 - Pas de commit, push, déploiement ni écriture en base partagée sans demande explicite.
@@ -24,7 +26,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 - Prisma `^7.8.0` avec `@prisma/adapter-pg` + `pg` (pool borné, `src/lib/db.ts`) ; client généré
   dans `src/generated/prisma` (import `@/generated/prisma/client`) ; migrations dans
   `prisma/migrations`
-- NextAuth `5.0.0-beta.32` + `@auth/prisma-adapter`, bcryptjs ; next-intl `^4` (français seul)
+- NextAuth `5.0.0-beta.32` + `@auth/prisma-adapter`, bcryptjs ; next-intl `^4`
 - Stripe `^17.5.0`, Resend `^4.8.0`, `@vercel/blob`, `@vercel/functions` 3.10.4, client-zip 2.5.1
 - posthog-js / posthog-node, sharp ; Gemini en REST direct (`fetch`, pas de SDK) ; service GPU
   Python sur Modal (`services/vehicle-protection`)
@@ -40,6 +42,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
 | `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
 | `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; choix de la pièce de face, de biais ou de biais en miroir selon le sens de la voiture |
+| `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les quatre langues ; formules annuelles et Mini (prix, crédits, clés de période) |
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
@@ -48,12 +51,16 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 ## Architecture
 
 - `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
-  `/unsubscribe`. `/en`, `/de`, `/es`, `/pt` redirigent vers le français (`middleware.ts`).
+  `/unsubscribe`. Accueil et tarifs aussi sous `/en`, `/es`, `/pt`, `/it` ; le reste n'existe
+  qu'en français et y redirige, `/de` est retiré (`middleware.ts`, `TRANSLATED_PATHS` dans
+  `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
+  vers les pages françaises, l'accueil les guides et les avis.
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
   FAQ partagés dans `src/components/site/` ; notes en italique, flèches, rendu annoté et zone de
   dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le
-  14/12/2026). Règles visuelles : DESIGN.md ; origine des images :
-  ASSETS.md (jamais d'avis, de logo client ni de chiffre inventé).
+  14/12/2026). Logo « AutoStudio IA. » (`src/components/Logo.tsx`, SVG, 11/12/2026). Règles
+  visuelles : DESIGN.md ; origine des images : ASSETS.md (jamais d'avis, de logo client ni de
+  chiffre inventé).
 - `scripts/marketing/` : images du site (`render.ts` avec registre et plafond de dépense Gemini,
   `compare_assets.py` pour les comparateurs, `site_images.py` ; Python avec Pillow, NumPy, OpenCV).
 - `src/app/(auth)/`, `src/auth.ts`, `src/auth.config.ts`, `src/lib/auth-url-guard.ts`.
@@ -111,7 +118,11 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 ## Conventions et pièges
 
 - Commentaires de code en anglais, messages de commit en français. Expliquer le pourquoi.
-- Les textes de l'interface sont en français dans le code (pas encore de `messages/` complet).
+- Textes de l'interface, accueil compris : `tr('Texte français')` (`useTr()` côté client,
+  `await getTr()` côté serveur, `src/i18n/`), traduit dans `messages/ui/{en,es,pt,it}.json` ; un
+  texte rangé dans une liste puis traduit par `tr(variable)` est marqué `trKey('…')`. Les
+  `messages/*.json` à clés next-intl restent vides. Après tout texte ajouté :
+  `npm run check:translations`, qui refuse un texte sans traduction.
 - Une nouvelle colonne : modifier `schema.prisma`, puis `npx tsx scripts/local-db.ts new <nom>`
   (écrit la migration et l'applique en local ; `migrate dev` refuse de tourner sans terminal).
 - Restes de CarGlow : modèle `Vehicle`, `ShareLink` (aucune route ne s'en sert encore).

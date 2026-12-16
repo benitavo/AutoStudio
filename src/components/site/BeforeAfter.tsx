@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
+import { useTr } from '@/i18n/tr'
 
 export interface Picture {
   src: string
@@ -35,8 +36,8 @@ export function BeforeAfter({
   sizes,
   priority = false,
   sweep = false,
-  beforeLabel = "Photo d'origine",
-  afterLabel = 'Rendu AutoStudio',
+  beforeLabel,
+  afterLabel,
   className,
   rounded = 'rounded-img',
 }: {
@@ -51,6 +52,7 @@ export function BeforeAfter({
   className?: string
   rounded?: string
 }) {
+  const tr = useTr()
   const [pos, setPos] = useState(0.5)
   const frame = useRef<HTMLDivElement>(null)
   const dragging = useRef(false)
@@ -140,24 +142,24 @@ export function BeforeAfter({
         className="pointer-events-none absolute left-3 top-3 rounded-img bg-as-ink/85 px-2.5 py-1 text-xs font-semibold text-as-cream transition-opacity duration-200"
         style={{ opacity: pos > 0.2 ? 1 : 0 }}
       >
-        {beforeLabel}
+        {beforeLabel ?? tr("Photo d'origine")}
       </span>
       <span
         className="pointer-events-none absolute right-3 top-3 rounded-img bg-as-action px-2.5 py-1 text-xs font-semibold text-as-ink transition-opacity duration-200"
         style={{ opacity: pos < 0.8 ? 1 : 0 }}
       >
-        {afterLabel}
+        {afterLabel ?? tr('Rendu AutoStudio')}
       </span>
 
       <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_10px_rgba(0,0,0,0.45)]" style={{ left: `${pos * 100}%` }} />
       <div
         role="slider"
         tabIndex={0}
-        aria-label="Comparer la photo d'origine et le rendu"
+        aria-label={tr("Comparer la photo d'origine et le rendu")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
-        aria-valuetext={`${percent} % de la photo d'origine visible`}
+        aria-valuetext={tr("{0} % de la photo d'origine visible", [percent])}
         onKeyDown={onKey}
         className="absolute top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-as-ink shadow-[0_4px_16px_rgba(0,0,0,0.35)] outline-none ring-as-action ring-offset-2 ring-offset-as-ink focus-visible:ring-[3px]"
         style={{ left: `${pos * 100}%` }}

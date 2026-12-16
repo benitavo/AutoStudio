@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { fr } from '@/lib/typo'
+import { useTr } from '@/i18n/tr'
 
 // A render annotated the way Florelis annotates its sketches (ported 14/12/2026): a numbered amber
 // disc on each thing worth noticing, a pen line from it to a white label from lg up, a numbered
@@ -23,6 +24,7 @@ export function Annotated({ src, srcSet, before, alt, beforeAlt, notes, sizes, c
   sizes: string
   className?: string
 }) {
+  const tr = useTr()
   const [showBefore, setShowBefore] = useState(false)
   const shown = showBefore ? before : { src, srcSet }
   const labelPos = (n: Note): [number, number] => n.labelAt ?? [n.x < 60 ? n.x + 4 : n.x - 26, n.y]
@@ -82,7 +84,7 @@ export function Annotated({ src, srcSet, before, alt, beforeAlt, notes, sizes, c
         </ol>
         <button type="button" aria-pressed={showBefore} onClick={() => setShowBefore(v => !v)}
           className="ml-auto min-h-11 shrink-0 rounded-card border border-as-ink px-4 text-sm font-semibold text-as-ink transition-colors hover:bg-as-ink hover:text-as-cream">
-          {showBefore ? 'Voir le rendu' : "Voir la photo d'origine"}
+          {showBefore ? tr('Voir le rendu') : tr("Voir la photo d'origine")}
         </button>
       </div>
     </figure>

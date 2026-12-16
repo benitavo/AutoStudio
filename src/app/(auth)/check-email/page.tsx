@@ -4,8 +4,10 @@ import { Suspense, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import { Mail, RefreshCw, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
+import { useTr } from '@/i18n/tr'
 
 function CheckEmailContent() {
+  const tr = useTr()
   const params  = useSearchParams()
   const router  = useRouter()
   const error   = params.get('error')
@@ -31,12 +33,12 @@ function CheckEmailContent() {
       const res = await fetch('/api/auth/resend-verification', { method: 'POST' })
       if (!res.ok) {
         const d = await res.json()
-        setResendErr(d.error ?? 'Erreur inconnue')
+        setResendErr(tr(d.error ?? 'Erreur inconnue'))
       } else {
         setSent(true)
       }
     } catch {
-      setResendErr('Une erreur est survenue. Réessayez.')
+      setResendErr(tr('Une erreur est survenue. Réessayez.'))
     } finally {
       setLoading(false)
     }
@@ -46,14 +48,12 @@ function CheckEmailContent() {
     return (
       <div className="text-center">
         <AlertCircle className="w-12 h-12 text-as-amber mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Lien expiré</h1>
-        <p className="text-as-muted text-[15px] mb-6">
-          Ce lien de vérification a expiré (valable 24h). Demandez-en un nouveau.
-        </p>
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">{tr('Lien expiré')}</h1>
+        <p className="text-as-muted text-[15px] mb-6">{tr('Ce lien de vérification a expiré (valable 24h). Demandez-en un nouveau.')}</p>
         <button onClick={resend} disabled={loading || sent}
           className="btn btn-primary disabled:opacity-60">
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
-          {sent ? 'Email envoyé !' : 'Renvoyer un lien'}
+          {sent ? tr('Email envoyé !') : tr('Renvoyer un lien')}
         </button>
       </div>
     )
@@ -63,12 +63,12 @@ function CheckEmailContent() {
     return (
       <div className="text-center">
         <AlertCircle className="w-12 h-12 text-[#8A2A1C] mx-auto mb-4" strokeWidth={1.5} />
-        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Lien invalide</h1>
-        <p className="text-as-muted text-[15px] mb-6">Ce lien n&apos;est pas valide.</p>
+        <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">{tr('Lien invalide')}</h1>
+        <p className="text-as-muted text-[15px] mb-6">{tr('Ce lien n\'est pas valide.')}</p>
         <button onClick={resend} disabled={loading || sent}
           className="btn btn-primary disabled:opacity-60">
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <RefreshCw className="w-4 h-4" />}
-          {sent ? 'Email envoyé !' : 'Recevoir un nouveau lien'}
+          {sent ? tr('Email envoyé !') : tr('Recevoir un nouveau lien')}
         </button>
       </div>
     )
@@ -79,46 +79,40 @@ function CheckEmailContent() {
       <div className="w-16 h-16 rounded-card bg-as-surface border border-as-line flex items-center justify-center mx-auto mb-5">
         <Mail className="w-8 h-8 text-as-amber" strokeWidth={1.5} />
       </div>
-      <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">Vérifiez votre boîte mail</h1>
-      <p className="text-as-muted text-[15px] leading-relaxed mb-8">
-        Nous vous avons envoyé un email avec un lien de confirmation.<br />
-        Cliquez dessus pour activer votre compte.
-      </p>
+      <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">{tr('Vérifiez votre boîte mail')}</h1>
+      <p className="text-as-muted text-[15px] leading-relaxed mb-8">{tr('Nous vous avons envoyé un email avec un lien de confirmation.')}<br />{tr('Cliquez dessus pour activer votre compte.')}</p>
 
       <div className="bg-as-surface border border-as-line rounded-card p-5 mb-6 text-left">
-        <p className="mb-2 text-sm font-bold text-as-ink">À faire</p>
+        <p className="mb-2 text-sm font-bold text-as-ink">{tr('À faire')}</p>
         <ol className="space-y-2 text-sm text-as-muted">
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} /> Ouvrez votre boîte mail</li>
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} /> Cherchez un email de <strong>AutoStudio</strong> (pensez à vérifier vos spams)</li>
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} /> Cliquez sur le bouton de confirmation</li>
+          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} />{' '}{tr('Ouvrez votre boîte mail')}</li>
+          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} />{' '}{tr('Cherchez un email de')}{' '}<strong>{tr('AutoStudio')}</strong>{' '}{tr('(pensez à vérifier vos spams)')}</li>
+          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} />{' '}{tr('Cliquez sur le bouton de confirmation')}</li>
         </ol>
       </div>
 
       {sent ? (
-        <p className="text-sm text-as-amber font-medium mb-3">✓ Nouvel email envoyé !</p>
+        <p className="text-sm text-as-amber font-medium mb-3">{tr('✓ Nouvel email envoyé !')}</p>
       ) : (
         <button onClick={resend} disabled={loading}
           className="inline-flex items-center gap-2 text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">
-          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
-          Renvoyer l&apos;email
-        </button>
+          {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}{tr('Renvoyer l\'email')}</button>
       )}
 
       {resendErr && <p className="text-xs text-[#8A2A1C] mt-2">{resendErr}</p>}
 
       <div className="mt-8 pt-6 border-t border-as-ink/[0.07]">
         <button onClick={backToSignIn} disabled={signingOut}
-          className="hit-area relative text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">
-          ← Retour à la connexion
-        </button>
+          className="hit-area relative text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">{tr('← Retour à la connexion')}</button>
       </div>
     </div>
   )
 }
 
 export default function CheckEmailPage() {
+  const tr = useTr()
   return (
-    <Suspense fallback={<div className="text-as-muted text-sm text-center">Chargement…</div>}>
+    <Suspense fallback={<div className="text-as-muted text-sm text-center">{tr('Chargement…')}</div>}>
       <CheckEmailContent />
     </Suspense>
   )

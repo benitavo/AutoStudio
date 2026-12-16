@@ -151,10 +151,19 @@ test('accueil : une ancre du menu tombe sous l’en-tête collant', async ({ pag
   expect(box!.y).toBeLessThan(200)
 })
 
-test('les éditions retirées redirigent vers le français', async ({ request }) => {
-  const res = await request.get('/en/pricing', { maxRedirects: 0 })
-  expect([301, 308]).toContain(res.status())
-  expect(res.headers()['location']).toMatch(/\/pricing$/)
+test('accueil et tarifs traduits ; les pages en français seul et l’allemand renvoient au français', async ({ request }) => {
+  for (const [path, lang] of [['/en', 'en'], ['/es/pricing', 'es'], ['/pt', 'pt'], ['/it/pricing', 'it']]) {
+    const res = await request.get(path, { maxRedirects: 0 })
+    expect(res.status(), path).toBe(200)
+    expect(await res.text(), path).toContain(`<html lang="${lang}"`)
+  }
+  // /de was retired for good; the other pages may be translated one day (temporary redirect).
+  const retired = await request.get('/de/pricing', { maxRedirects: 0 })
+  expect(retired.status()).toBe(308)
+  expect(retired.headers()['location']).toMatch(/\/pricing$/)
+  const frenchOnly = await request.get('/en/features', { maxRedirects: 0 })
+  expect(frenchOnly.status()).toBe(307)
+  expect(frenchOnly.headers()['location']).toMatch(/\/features$/)
 })
 
 test('robots.txt et sitemap.xml répondent', async ({ request }) => {

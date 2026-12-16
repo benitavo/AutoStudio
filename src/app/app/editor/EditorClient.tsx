@@ -1,23 +1,29 @@
 'use client'
 
 import { useState, useRef, useCallback, useEffect } from 'react'
-import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
-  PenLine, Wand2, RefreshCw, Palette, Send, AlertTriangle, X, Clapperboard, Check, Star, Plus,
-  ImagePlus, BadgeCheck,
+  PenLine, Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
+  ImagePlus, BadgeCheck, HelpCircle,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { downloadUrlAsFile } from '@/lib/download-file'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
-import { Logo } from '@/components/site/Logo'
+import { DictationButton, appendDictation } from '@/components/app/Dictation'
+import { EditorTour } from '@/components/app/EditorTour'
+import { WaitingTips } from '@/components/app/WaitingTips'
+import { PaywallModal, type PaywallCheckout } from '@/components/app/PaywallModal'
+import { saveDraft, takeDraft, type PendingAction } from '@/lib/editor-draft'
+import { reconcileCheckout, trackPurchase } from '@/lib/checkout-return'
 import { announceCredits } from '@/lib/credits-events'
 import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
 import { takePendingUpload } from '@/lib/pending-upload'
+import { Logo } from '@/components/Logo'
+import { useTr } from '@/i18n/tr'
 
 const MAX_PHOTOS = 5
 
@@ -27,6 +33,8 @@ interface GenState {
 }
 
 interface CreditError {
+  /** What the credits ran out on: run again after the payment. */
+  action: PendingAction
   available: number
   required: number
 }
@@ -99,6 +107,12 @@ function splitDataUrl(dataUrl: string): { base64: string; mimeType: string } {
 // (private window, full storage) the background simply lasts for the session.
 const CUSTOM_BG_KEY = 'autostudio-custom-background'
 const LOGO_PREF_KEY = 'autostudio-logo-on-renders'
+const TOUR_KEY = 'autostudio-tour-seen'
+// The tour opens by itself only if a first visit is still waiting for its photo after this long:
+// someone who starts at once needs no showing around.
+const TOUR_DELAY_MS = 20_000
+// A car photo of the home page, for a visitor with none at hand.
+const EXAMPLE_PHOTO = '/compare/coupe/before.webp'
 type BackgroundChoice = typeof CAR_BACKGROUNDS[number]['slug'] | 'custom'
 type LogoCorner = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
 const LOGO_CORNERS: { id: LogoCorner; label: string }[] = [
@@ -115,7 +129,8 @@ function focusAndScroll(ref: React.RefObject<HTMLElement | null>) {
   }
 }
 
-export default function EditorClient() {
+export default function EditorClient({ userId, hasRendered }: { userId: string; hasRendered: boolean }) {
+  const tr = useTr()
   const [files, setFiles]                    = useState<File[]>([])
   const [previews, setPreviews]              = useState<string[]>([])
   const [backgroundSlug, setBackgroundSlug]  = useState<BackgroundChoice>(CAR_BACKGROUNDS[0].slug)
@@ -218,7 +233,7 @@ export default function EditorClient() {
   }, [])
 
   const pickCustomBackground = useCallback(async (file: File) => {
-    const error = validatePhotoFile(file)
+    const error = validatePhotoFile(file, tr)
     if (error) { setCustomBgError(error); return }
     setCustomBgError(null)
     const prepared = await prepareImageForUpload(file)
@@ -226,23 +241,39 @@ export default function EditorClient() {
     setCustomBg(dataUrl)
     setBackgroundSlug('custom')
     try { localStorage.setItem(CUSTOM_BG_KEY, dataUrl) } catch { /* too big or blocked: session only */ }
-  }, [])
+  }, [tr])
   useEffect(() => { setMarketingKitSeen(localStorage.getItem('autostudio-marketing-kit-seen') === '1') }, [])
 
   const selected = selectedIdx !== null ? versions[selectedIdx] : null
+
+  // ── Guided tour, example photo, dictation ────────────────────────────────
+  const [tourOpen, setTourOpen]               = useState(false)
+  const [loadingExample, setLoadingExample]   = useState(false)
+  const [dictation, setDictation]             = useState<{ field: 'characteristics' | 'retouch'; text: string } | null>(null)
+  const endTour = useCallback(() => {
+    setTourOpen(false)
+    try { localStorage.setItem(TOUR_KEY, '1') } catch { /* shown again next time */ }
+  }, [])
+  const idle = files.length === 0 && versions.length === 0 && gen.status === 'idle'
+  useEffect(() => {
+    if (hasRendered || !idle) return
+    try { if (localStorage.getItem(TOUR_KEY)) return } catch { return }
+    const timer = window.setTimeout(() => setTourOpen(true), TOUR_DELAY_MS)
+    return () => window.clearTimeout(timer)
+  }, [hasRendered, idle])
 
   // The choice of files is made here, outside any state updater: an updater must stay pure (React
   // runs it twice in development, which used to add every preview twice).
   const addFiles = useCallback((incoming: File[]) => {
     const room = MAX_PHOTOS - files.length
     if (room <= 0) {
-      setUploadError(`Vous pouvez importer jusqu'à ${MAX_PHOTOS} photos.`)
+      setUploadError(tr('Vous pouvez importer jusqu\'à {0} photos.', [MAX_PHOTOS]))
       return
     }
     const accepted: File[] = []
     for (const f of incoming) {
       if (accepted.length >= room) break
-      const error = validatePhotoFile(f)
+      const error = validatePhotoFile(f, tr)
       if (error) { setUploadError(error); continue }
       accepted.push(f)
     }
@@ -252,7 +283,18 @@ export default function EditorClient() {
     setFiles(prev => [...prev, ...accepted])
     setPreviews(prev => [...prev, ...urls])
     setGen({ status: 'idle' })
-  }, [files.length])
+  }, [files.length, tr])
+
+  const tryExample = async () => {
+    setLoadingExample(true)
+    try {
+      const blob = await (await fetch(EXAMPLE_PHOTO)).blob()
+      addFiles([new File([blob], 'exemple.webp', { type: 'image/webp' })])
+    } catch {
+      setUploadError(tr('Connexion au serveur impossible. Réessayez.'))
+    }
+    setLoadingExample(false)
+  }
 
   // A photo dropped on the home page before the account (pending-upload.ts) opens here once,
   // ready to render. The ref keeps React's development double-run from taking it twice.
@@ -302,12 +344,12 @@ export default function EditorClient() {
     // the photos twice, even while the workspace is still being fetched below.
     if (generating.current) return
     if (files.length === 0) {
-      setGen({ status: 'error', error: 'Ajoutez au moins une photo de votre véhicule avant de générer.' })
+      setGen({ status: 'error', error: tr('Ajoutez au moins une photo de votre véhicule avant de générer.') })
       focusAndScroll(uploadSectionRef)
       return
     }
     if (backgroundSlug === 'custom' && !customBg) {
-      setGen({ status: 'error', error: 'Importez la photo de votre fond, ou choisissez un des décors proposés.' })
+      setGen({ status: 'error', error: tr('Importez la photo de votre fond, ou choisissez un des décors proposés.') })
       focusAndScroll(styleSectionRef)
       return
     }
@@ -317,7 +359,7 @@ export default function EditorClient() {
     setPartialError(null)
     try {
       const wsId = await ensureWorkspaceId()
-      if (!wsId) throw new Error('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.')
+      if (!wsId) throw new Error(tr('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.'))
       const prepared = await Promise.all(files.map(prepareImageForUpload))
       type SwapResult = { photoId?: string; enhancedUrl?: string; processingMs?: number; error?: string; code?: string; available?: number; required?: number }
 
@@ -344,18 +386,19 @@ export default function EditorClient() {
           const data = await res.json().catch(() => null)
           if (!data) {
             return { error: res.status === 413
-              ? 'Cette photo est trop volumineuse. Essayez une version compressée.'
-              : 'Le serveur a renvoyé une réponse inattendue. Réessayez.' }
+              ? tr('Cette photo est trop volumineuse. Essayez une version compressée.')
+              : tr('Le serveur a renvoyé une réponse inattendue. Réessayez.') }
           }
           if (res.status === 402 || data.error === 'insufficient_credits') {
-            return { error: 'Crédits insuffisants', code: 'insufficient_credits', available: data.available, required: data.required }
+            return { error: tr('Crédits insuffisants'), code: 'insufficient_credits', available: data.available, required: data.required }
           }
-          if (data.error === 'email_not_verified') return { error: data.message, code: 'email_not_verified' }
-          if (data.error === 'no_logo') return { error: data.message }
-          if (!res.ok) return { error: data.error ?? 'Erreur inconnue' }
-          return (data.results as SwapResult[])[0] ?? { error: 'La génération a échoué.' }
+          if (data.error === 'email_not_verified') return { error: tr(data.message), code: 'email_not_verified' }
+          if (data.error === 'no_logo') return { error: tr(data.message) }
+          if (!res.ok) return { error: tr(data.error ?? 'Erreur inconnue') }
+          const result = (data.results as SwapResult[])[0] ?? { error: 'La génération a échoué.' }
+          return result.error ? { ...result, error: tr(result.error) } : result
         } catch {
-          return { error: 'Connexion au serveur impossible. Réessayez.' }
+          return { error: tr('Connexion au serveur impossible. Réessayez.') }
         }
       }))
 
@@ -367,7 +410,7 @@ export default function EditorClient() {
       if (successes.length === 0) {
         if (outOfCredits) {
           setGen({ status: 'idle' })
-          setCreditError({ available: outOfCredits.available ?? 0, required: outOfCredits.required ?? 0 })
+          setCreditError({ action: 'generate', available: outOfCredits.available ?? 0, required: outOfCredits.required ?? 0 })
           refreshCredits()
           return
         }
@@ -376,7 +419,7 @@ export default function EditorClient() {
           setShowVerifyModal(true)
           return
         }
-        throw new Error(failures[0]?.error ?? 'La génération a échoué.')
+        throw new Error(failures[0]?.error ?? tr('La génération a échoué.'))
       }
 
       setVersions(prev => {
@@ -386,16 +429,16 @@ export default function EditorClient() {
       })
       setGen({ status: 'done' })
       if (failures.length > 0) {
-        const reason = outOfCredits ? ' : crédits insuffisants' : needsVerification ? ' : vérifiez votre adresse e-mail' : ''
-        setPartialError(`${failures.length} photo${failures.length > 1 ? 's' : ''} sur ${files.length} n'${failures.length > 1 ? 'ont' : 'a'} pas pu être traitée${failures.length > 1 ? 's' : ''}${reason}.`)
+        const reason = outOfCredits ? tr(' : crédits insuffisants') : needsVerification ? tr(' : vérifiez votre adresse e-mail') : ''
+        setPartialError(tr('{0} photo{1} sur {2} n\'{3} pas pu être traitée{4}{5}.', [failures.length, failures.length > 1 ? 's' : '', files.length, failures.length > 1 ? 'ont' : 'a', failures.length > 1 ? 's' : '', reason]))
       }
       refreshCredits()
     } catch (err) {
-      setGen({ status: 'error', error: err instanceof Error ? err.message : 'Erreur inconnue' })
+      setGen({ status: 'error', error: err instanceof Error ? err.message : tr('Erreur inconnue') })
     } finally {
       generating.current = false
     }
-  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner])
+  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner, tr])
 
   const handleRetouch = useCallback(async () => {
     if (!retouchText.trim() || !selected || retouching.current) return
@@ -404,7 +447,7 @@ export default function EditorClient() {
     setRetouchError(undefined)
     try {
       const wsId = await ensureWorkspaceId()
-      if (!wsId) throw new Error('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.')
+      if (!wsId) throw new Error(tr('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.'))
       // selected.url is a real hosted Blob URL in the normal case (that's the whole point of
       // the Blob migration) — only genuinely-old data: URIs (from before that migration, or a
       // storage-outage fallback) need the base64 split. Sending the URL and letting the server
@@ -425,13 +468,13 @@ export default function EditorClient() {
       })
       const data = await res.json().catch(() => {
         throw new Error(res.status === 413
-          ? 'Ce rendu est trop volumineux pour être retouché.'
-          : 'Le serveur a renvoyé une réponse inattendue. Réessayez.')
+          ? tr('Ce rendu est trop volumineux pour être retouché.')
+          : tr('Le serveur a renvoyé une réponse inattendue. Réessayez.'))
       })
       if (!res.ok) {
         if (res.status === 402 || data.error === 'insufficient_credits') {
           setRetouchStatus('idle')
-          setCreditError({ available: data.available ?? 0, required: data.required ?? 0 })
+          setCreditError({ action: 'retouch', available: data.available ?? 0, required: data.required ?? 0 })
           return
         }
         if (data.error === 'email_not_verified') {
@@ -439,7 +482,7 @@ export default function EditorClient() {
           setShowVerifyModal(true)
           return
         }
-        throw new Error(data.error ?? 'Erreur inconnue')
+        throw new Error(tr(data.error ?? 'Erreur inconnue'))
       }
       setVersions(prev => {
         const next = [...prev, { id: data.photoId, url: data.enhancedUrl, kind: 'retouch' as const, processingMs: data.processingMs }]
@@ -450,12 +493,82 @@ export default function EditorClient() {
       setRetouchStatus('idle')
       refreshCredits()
     } catch (err) {
-      setRetouchError(err instanceof Error ? err.message : 'Erreur inconnue')
+      setRetouchError(err instanceof Error ? err.message : tr('Erreur inconnue'))
       setRetouchStatus('error')
     } finally {
       retouching.current = false
     }
-  }, [retouchText, selected, ensureWorkspaceId, backgroundSlug, refreshCredits])
+  }, [retouchText, selected, ensureWorkspaceId, backgroundSlug, refreshCredits, tr])
+
+  // ── Payment window ────────────────────────────────────────────────────────
+  const [checkoutLoading, setCheckoutLoading] = useState<string | null>(null)
+  const [checkoutError, setCheckoutError]     = useState<string | null>(null)
+  const [paymentNotice, setPaymentNotice]     = useState<{ ok: boolean; text: string } | null>(null)
+  const [resume, setResume]                   = useState<PendingAction | null>(null)
+
+  const startCheckout = async (body: PaywallCheckout) => {
+    if (!workspaceId || !creditError) return
+    setCheckoutLoading('pack' in body ? body.pack : body.plan)
+    setCheckoutError(null)
+    try {
+      // The work is stored before the page leaves for Stripe.
+      await saveDraft(userId, { files, backgroundSlug, characteristics, retouchText, versions, selectedIdx, action: creditError.action })
+      const res = await fetch('/api/billing/checkout', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...body, workspaceId, returnTo: 'editor' }),
+      })
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.url) throw new Error(tr(data?.message ?? data?.error ?? 'Le paiement est temporairement indisponible. Réessayez dans un instant.'))
+      window.location.href = data.url
+    } catch (err) {
+      setCheckoutError(err instanceof Error ? err.message : tr('Le paiement a échoué. Réessayez.'))
+      setCheckoutLoading(null)
+    }
+  }
+
+  // Back from Stripe: the work comes back, and once the payment is confirmed the stopped action
+  // runs again. Once per page load: React mounts twice in development.
+  const returnHandled = useRef(false)
+  useEffect(() => {
+    if (returnHandled.current) return
+    const params = new URLSearchParams(window.location.search)
+    const outcome = params.get('checkout')
+    if (!outcome) return
+    returnHandled.current = true
+    const sessionId = params.get('session_id')
+    window.history.replaceState(null, '', window.location.pathname)
+    void (async () => {
+      const draft = await takeDraft(userId)
+      if (draft) {
+        setFiles(draft.files)
+        setPreviews(draft.files.map(f => URL.createObjectURL(f)))
+        setBackgroundSlug(draft.backgroundSlug as BackgroundChoice)
+        setCharacteristics(draft.characteristics)
+        setRetouchText(draft.retouchText)
+        setVersions(draft.versions)
+        setSelectedIdx(draft.selectedIdx)
+      }
+      if (outcome !== 'success' || !sessionId) return
+      const [paid] = await Promise.all([reconcileCheckout(sessionId), trackPurchase(sessionId)])
+      refreshCredits()
+      if (!paid || paid.status === 'skipped') {
+        setPaymentNotice({ ok: false, text: tr('Votre paiement est en cours de confirmation. Vos crédits arrivent dans un instant : rechargez la page si besoin.') })
+        return
+      }
+      setPaymentNotice({ ok: true, text: tr('Paiement reçu, merci ! Vous avez {0} crédits.', [(paid.monthlyCredits + paid.bonusCredits).toLocaleString(tr.intl)]) })
+      if (draft) setResume(draft.action)
+    })()
+  }, [userId, refreshCredits, tr])
+
+  useEffect(() => {
+    if (!resume || !workspaceId) return
+    // The custom background is read back from localStorage on its own.
+    if (resume === 'generate' && (files.length === 0 || (backgroundSlug === 'custom' && !customBg))) return
+    if (resume === 'retouch' && (!selected || !retouchText.trim())) return
+    setResume(null)
+    void (resume === 'generate' ? handleGenerate() : handleRetouch())
+  }, [resume, workspaceId, files, backgroundSlug, customBg, selected, retouchText, handleGenerate, handleRetouch])
 
   const handleDownload = async () => {
     const url = selected?.url
@@ -478,11 +591,11 @@ export default function EditorClient() {
       <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 px-3 sm:px-5 border-b border-as-line bg-white/95 backdrop-blur-xl">
         <Link href="/app" className="flex items-center gap-2 text-as-muted hover:text-as-ink text-sm transition-colors shrink-0">
           <ArrowLeft className="w-4 h-4" />
-          <span className="hidden sm:inline">Tableau de bord</span>
+          <span className="hidden sm:inline">{tr('Tableau de bord')}</span>
         </Link>
         {/* The sidebar carries the logo on a computer; the phone, without sidebar, shows it here. */}
-        <Link href="/" aria-label="AutoStudio, site public" className="shrink-0 lg:hidden">
-          <Logo />
+        <Link href="/" aria-label={tr('AutoStudio, site public')} className="shrink-0 lg:hidden">
+          <Logo className="h-4 sm:h-5" />
         </Link>
         {/* Turns into a standing "recharge" prompt at 0 rather than a passive "0 crédits" —
             this is a permanent, always-visible reminder regardless of where the zero-credit
@@ -496,9 +609,18 @@ export default function EditorClient() {
               : 'bg-as-cream border-as-line text-as-amber hover:bg-accent-100',
           )}
         >
-          {credits === null ? '…' : credits === 0 ? "S'abonner" : `${credits.toLocaleString('fr-FR')} crédit${credits === 1 ? '' : 's'}`}
+          {credits === null ? '…' : credits === 0 ? tr('S\'abonner') : tr('{0} crédit{1}', [credits.toLocaleString(tr.intl), credits === 1 ? '' : 's'])}
         </Link>
       </header>
+
+      {paymentNotice && (
+        <div role="status" className="mx-auto max-w-[1200px] mt-4 px-4 sm:px-5">
+          <div className={cn('flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm font-medium', paymentNotice.ok ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800')}>
+            <span>{paymentNotice.text}</span>
+            <button onClick={() => setPaymentNotice(null)} aria-label={tr('Fermer')} className="hit-area relative shrink-0"><X className="w-4 h-4" /></button>
+          </div>
+        </div>
+      )}
 
       {/* Step tracker — the layout below already follows this exact order (see the order-*
           comment further down); this just makes that implicit sequence visible so a first-time
@@ -506,9 +628,9 @@ export default function EditorClient() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-5 pt-5 sm:pt-6">
         <ol className="flex items-center justify-center gap-2 sm:gap-3">
           {([
-            { n: 1, label: 'Photos', done: files.length > 0 },
-            { n: 2, label: 'Fond', done: files.length > 0 },
-            { n: 3, label: 'Résultat', done: versions.length > 0 },
+            { n: 1, label: tr('Photos'), done: files.length > 0 },
+            { n: 2, label: tr('Fond'), done: files.length > 0 },
+            { n: 3, label: tr('Résultat'), done: versions.length > 0 },
           ] as const).map((step, i) => (
             <li key={step.n} className="flex items-center gap-2 sm:gap-3">
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -537,6 +659,7 @@ export default function EditorClient() {
           {/* Upload zone — up to MAX_PHOTOS photos of the same vehicle */}
           <div
             ref={uploadSectionRef}
+            data-tour="photos"
             className={cn(
               'order-1 lg:order-none relative rounded-3xl border-2 border-dashed transition-all',
               isDragging
@@ -558,16 +681,20 @@ export default function EditorClient() {
                 </div>
                 <div className="text-center">
                   <p className="font-semibold text-as-muted mb-1">
-                    {isDragging ? 'Lâchez vos photos ici' : 'Déposez vos photos de véhicule'}
+                    {isDragging ? tr('Lâchez vos photos ici') : tr('Déposez vos photos de véhicule')}
                   </p>
-                  <p className="text-sm text-as-muted">Jusqu&apos;à {MAX_PHOTOS} photos · JPG, PNG, HEIC · jusqu&apos;à {MAX_PHOTO_MB} Mo chacune</p>
+                  <p className="text-sm text-as-muted">{tr('Jusqu\'à {0} photos · JPG, PNG, HEIC · jusqu\'à {1} Mo chacune', [MAX_PHOTOS, MAX_PHOTO_MB])}</p>
                 </div>
                 <button
                   className="px-5 py-2.5 rounded-xl bg-white border border-as-line text-sm font-medium text-as-muted hover:text-as-ink hover:border-accent-400 transition-all"
                   onClick={e => { e.stopPropagation(); fileInputRef.current?.click() }}
-                >
-                  Choisir des fichiers
-                </button>
+                >{tr('Choisir des fichiers')}</button>
+                <button
+                  data-try-example
+                  disabled={loadingExample}
+                  className="min-h-11 -my-2 px-2 text-sm text-as-muted hover:text-as-ink underline underline-offset-4 disabled:opacity-50"
+                  onClick={e => { e.stopPropagation(); void tryExample() }}
+                >{tr('Pas de photo sous la main ? Essayez avec la nôtre')}</button>
               </div>
             ) : (
               <div className="p-4 grid grid-cols-3 sm:grid-cols-5 gap-2">
@@ -577,7 +704,7 @@ export default function EditorClient() {
                     <img src={src} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
                     <button
                       onClick={e => { e.stopPropagation(); removeFile(i) }}
-                      aria-label="Retirer cette photo"
+                      aria-label={tr('Retirer cette photo')}
                       className="absolute top-1 right-1 w-6 h-6 rounded-full bg-charcoal/70 hover:bg-charcoal/90 text-white flex items-center justify-center transition-colors"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -590,7 +717,7 @@ export default function EditorClient() {
                     className="aspect-square rounded-xl border-2 border-dashed border-as-line hover:border-accent-400 hover:bg-as-cream flex flex-col items-center justify-center gap-1 text-as-amber hover:text-as-ink transition-all"
                   >
                     <Plus className="w-5 h-5" />
-                    <span className="text-[11px] font-medium">Ajouter</span>
+                    <span className="text-[11px] font-medium">{tr('Ajouter')}</span>
                   </button>
                 )}
               </div>
@@ -626,7 +753,7 @@ export default function EditorClient() {
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-as-amber" />
                   <span className="font-semibold text-sm text-as-amber">
-                    {selected.kind === 'retouch' ? 'Retouche appliquée' : 'Rendu généré'}
+                    {selected.kind === 'retouch' ? tr('Retouche appliquée') : tr('Rendu généré')}
                   </span>
                   {selected.processingMs && (
                     <span className="text-xs text-as-muted ml-1">
@@ -649,27 +776,23 @@ export default function EditorClient() {
                       {!marketingKitSeen && (
                         <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white" />
                       )}
-                      <Clapperboard className="w-3.5 h-3.5" />
-                      Kit marketing
-                    </button>
+                      <Clapperboard className="w-3.5 h-3.5" />{tr('Kit marketing')}</button>
                   )}
                   <button
                     onClick={handleDownload}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink text-xs font-semibold transition-all"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    Télécharger
-                  </button>
+                    <Download className="w-3.5 h-3.5" />{tr('Télécharger')}</button>
                 </div>
               </div>
 
               {/* Quick actions — horizontal scroll strip on mobile, vertical rail from sm+ */}
               <div className="flex sm:hidden gap-2 overflow-x-auto px-3 py-2.5 border-b border-as-line">
                 {[
-                  { label: 'Fond',      icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
-                  { label: 'Prompt',    icon: PenLine,    onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
-                  { label: 'Régénérer', icon: RefreshCw,  onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
-                  { label: 'Retoucher', icon: Wand2,      onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
+                  { label: tr('Fond'),      icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
+                  { label: tr('Prompt'),    icon: PenLine,    onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
+                  { label: tr('Régénérer'), icon: RefreshCw,  onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
+                  { label: tr('Retoucher'), icon: Wand2,      onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                 ].map(action => (
                   <button
                     key={action.label}
@@ -692,10 +815,10 @@ export default function EditorClient() {
                 {/* Quick actions rail (desktop) */}
                 <div className="hidden sm:flex flex-col shrink-0 w-36 border-r border-as-line py-2">
                   {[
-                    { label: 'Changer le fond',    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
-                    { label: 'Modifier le prompt', icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
-                    { label: 'Régénérer',          icon: RefreshCw, onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
-                    { label: 'Retoucher',          icon: Wand2,     onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
+                    { label: tr('Changer le fond'),    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
+                    { label: tr('Modifier le prompt'), icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
+                    { label: tr('Régénérer'),          icon: RefreshCw, onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
+                    { label: tr('Retoucher'),          icon: Wand2,     onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                   ].map(action => (
                     <button
                       key={action.label}
@@ -719,7 +842,7 @@ export default function EditorClient() {
                     <img
                       key={selected.id}
                       src={selected.url}
-                      alt="Véhicule généré"
+                      alt={tr('Véhicule généré')}
                       className="w-full object-contain"
                       style={{ maxHeight: 520 }}
                     />
@@ -746,7 +869,7 @@ export default function EditorClient() {
                               <Image src={v.url} alt="" fill sizes="96px" className="object-cover" />
                             </div>
                           )}
-                          <p className="text-[10px] text-center text-as-muted py-1 truncate px-1">Version {i + 1}</p>
+                          <p className="text-[10px] text-center text-as-muted py-1 truncate px-1">{tr('Version {0}', [i + 1])}</p>
                         </button>
                       ))}
                     </div>
@@ -756,18 +879,18 @@ export default function EditorClient() {
 
               {/* Retouch bar */}
               <div className="border-t border-as-line px-4 pt-3 pb-0 flex items-center justify-between">
-                <span className="text-[11px] text-as-muted">
-                  Retouche — Coûte {featureCosts.imageRetouch ?? 1} crédit{(featureCosts.imageRetouch ?? 1) === 1 ? '' : 's'}
+                <span className="text-[11px] text-as-muted">{tr('Retouche — Coûte {0} crédit{1}', [featureCosts.imageRetouch ?? 1, (featureCosts.imageRetouch ?? 1) === 1 ? '' : 's'])}
                 </span>
               </div>
               <div className="px-4 py-3 flex items-center gap-2 bg-charcoal/60">
+                <DictationButton className="bg-white" onText={t => setRetouchText(prev => appendDictation(prev, t))} onStatus={text => setDictation({ field: 'retouch', text })} />
                 <input
                   ref={retouchInputRef}
                   type="text"
                   value={retouchText}
                   onChange={e => setRetouchText(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && canRetouch && retouchText.trim()) handleRetouch() }}
-                  placeholder="Ex : atténuer les reflets sur le pare-brise, éclaircir légèrement la carrosserie…"
+                  placeholder={tr('Ex : atténuer les reflets sur le pare-brise, éclaircir légèrement la carrosserie…')}
                   className="flex-1 min-w-0 bg-white border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
                 />
                 <button
@@ -780,10 +903,9 @@ export default function EditorClient() {
                       : 'bg-as-line text-as-muted cursor-not-allowed',
                   )}
                 >
-                  {retouchStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-                  Appliquer
-                </button>
+                  {retouchStatus === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}{tr('Appliquer')}</button>
               </div>
+              {dictation?.field === 'retouch' && dictation.text && <p aria-live="polite" className="px-4 py-2 text-xs text-charcoal/60 italic">{dictation.text}</p>}
               {retouchStatus === 'error' && retouchError && (
                 <div className="px-4 pb-3 -mt-1">
                   <p className="text-xs text-rose-600">{retouchError}</p>
@@ -796,45 +918,45 @@ export default function EditorClient() {
           <div className="order-6 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-as-line flex items-center gap-2">
               <PenLine className="w-4 h-4 text-as-amber" strokeWidth={1.75} />
-              <div>
-                <h2 className="font-display font-semibold text-[15px] text-as-ink">Caractéristiques</h2>
-                <p className="text-xs text-as-muted mt-0.5">Précisez votre projet — optionnel</p>
+              <div className="flex-1">
+                <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Caractéristiques')}</h2>
+                <p className="text-xs text-as-muted mt-0.5">{tr('Précisez votre projet — optionnel')}</p>
               </div>
+              <DictationButton onText={t => setCharacteristics(prev => appendDictation(prev, t))} onStatus={text => setDictation({ field: 'characteristics', text })} />
             </div>
             <div className="p-4">
               <textarea
                 ref={characteristicsRef}
                 value={characteristics}
                 onChange={e => setCharacteristics(e.target.value)}
-                placeholder="Ex : garder un léger reflet sur la carrosserie, cadrage serré sur l'avant du véhicule…"
+                placeholder={tr('Ex : garder un léger reflet sur la carrosserie, cadrage serré sur l\'avant du véhicule…')}
                 rows={4}
                 className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
               />
-              <p className="text-xs text-as-muted mt-2">
-                Ces précisions seront transmises à l&apos;IA pour personnaliser le rendu.
-              </p>
+              {dictation?.field === 'characteristics' && dictation.text && <p aria-live="polite" className="text-xs text-charcoal/60 italic mt-2">{dictation.text}</p>}
+              <p className="text-xs text-as-muted mt-2">{tr('Ces précisions seront transmises à l\'IA pour personnaliser le rendu.')}</p>
             </div>
           </div>
 
           {/* Tips */}
           <div className="order-9 lg:order-none rounded-2xl border border-as-line bg-as-cream p-5">
-            <p className="text-[11px] font-semibold text-as-muted uppercase tracking-widest mb-3">
-              Conseils photo
-            </p>
+            <p className="text-[11px] font-semibold text-as-muted uppercase tracking-widest mb-3">{tr('Conseils photo')}</p>
             <ul className="flex flex-col gap-2.5 text-xs text-as-muted leading-relaxed">
               <li className="flex items-start gap-2">
                 <span>📸</span>
-                <span>Photographiez le véhicule de 3/4 avant, avec la carrosserie entière visible</span>
+                <span>{tr('Photographiez le véhicule de 3/4 avant, avec la carrosserie entière visible')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <span>☀️</span>
-                <span>La lumière naturelle du jour donne les meilleurs résultats</span>
+                <span>{tr('La lumière naturelle du jour donne les meilleurs résultats')}</span>
               </li>
               <li className="flex items-start gap-2">
                 <span>🚗</span>
-                <span>Évitez les reflets et ombres portées trop marquées sur la carrosserie</span>
+                <span>{tr('Évitez les reflets et ombres portées trop marquées sur la carrosserie')}</span>
               </li>
             </ul>
+            <button onClick={() => setTourOpen(true)} className="mt-3 min-h-11 inline-flex items-center gap-1.5 text-xs font-medium text-as-muted hover:text-as-ink underline underline-offset-4">
+              <HelpCircle className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden />{tr('Revoir le guide')}</button>
           </div>
 
           {/* The "no photo yet" case is already shown right next to the upload zone above
@@ -856,10 +978,10 @@ export default function EditorClient() {
         <div className="contents lg:flex lg:flex-col lg:gap-4">
 
           {/* Background picker */}
-          <div ref={styleSectionRef} className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
+          <div ref={styleSectionRef} data-tour="background" className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-as-line">
-              <h2 className="font-display font-semibold text-[15px] text-as-ink">Fond sélectionné</h2>
-              <p className="text-xs text-as-muted mt-0.5">Choisissez le décor pour vos photos</p>
+              <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Fond sélectionné')}</h2>
+              <p className="text-xs text-as-muted mt-0.5">{tr('Choisissez le décor pour vos photos')}</p>
             </div>
             <div className="p-3 flex flex-col gap-1">
               {CAR_BACKGROUNDS.map(bg => (
@@ -881,9 +1003,9 @@ export default function EditorClient() {
                       'text-sm font-semibold',
                       backgroundSlug === bg.slug ? 'text-as-amber' : 'text-as-muted',
                     )}>
-                      {bg.name}
+                      {tr(bg.name)}
                     </p>
-                    <p className="text-xs text-as-muted">{bg.desc}</p>
+                    <p className="text-xs text-as-muted">{tr(bg.desc)}</p>
                   </div>
                 </button>
               ))}
@@ -909,11 +1031,9 @@ export default function EditorClient() {
                   </span>
                 )}
                 <div>
-                  <p className={cn('text-sm font-semibold', backgroundSlug === 'custom' ? 'text-as-amber' : 'text-as-muted')}>
-                    Votre propre fond
-                  </p>
+                  <p className={cn('text-sm font-semibold', backgroundSlug === 'custom' ? 'text-as-amber' : 'text-as-muted')}>{tr('Votre propre fond')}</p>
                   <p className="text-xs text-as-muted">
-                    {customBg ? 'Votre photo, mémorisée sur cet appareil' : 'Importez une photo de votre showroom ou de votre atelier'}
+                    {customBg ? tr('Votre photo, mémorisée sur cet appareil') : tr('Importez une photo de votre showroom ou de votre atelier')}
                   </p>
                 </div>
               </button>
@@ -921,9 +1041,7 @@ export default function EditorClient() {
                 <button
                   onClick={() => customBgInputRef.current?.click()}
                   className="self-start ml-4 mt-0.5 text-xs font-medium text-as-amber hover:text-as-ink underline underline-offset-2"
-                >
-                  Remplacer la photo du fond
-                </button>
+                >{tr('Remplacer la photo du fond')}</button>
               )}
               {customBgError && <p className="ml-4 text-xs text-rose-600">{customBgError}</p>}
               <input
@@ -942,23 +1060,23 @@ export default function EditorClient() {
               <p className="px-5 pb-4 -mt-1 text-xs leading-relaxed text-as-muted">
                 {/* Custom backgrounds are sent as they are (no angled copy as for the showrooms): the
                     car parks square only if the room was shot from the same angle as the cars. */}
-                Conseil : photographiez votre showroom vide sous le même angle que vos voitures, de trois quarts, avec un sol bien visible, pour que la voiture s&apos;y gare droite. L&apos;IA y place votre véhicule avec la lumière et les ombres du lieu.
+                {tr('Conseil : photographiez votre showroom vide sous le même angle que vos voitures, de trois quarts, avec un sol bien visible, pour que la voiture s\'y gare droite. L\'IA y place votre véhicule avec la lumière et les ombres du lieu.')}
               </p>
             )}
           </div>
 
           {/* The dealer's logo, placed on the render by the server exactly as uploaded. */}
-          <div className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
+          <div data-tour="logo" className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-as-line flex items-center justify-between gap-3">
               <div>
-                <h2 className="font-display font-semibold text-[15px] text-as-ink">Votre logo</h2>
-                <p className="text-xs text-as-muted mt-0.5">Apposé sur chaque rendu, sans être redessiné</p>
+                <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Votre logo')}</h2>
+                <p className="text-xs text-as-muted mt-0.5">{tr('Apposé sur chaque rendu, sans être redessiné')}</p>
               </div>
               {brandLogo && (
                 <button
                   role="switch"
                   aria-checked={logoOn}
-                  aria-label="Ajouter mon logo sur les rendus"
+                  aria-label={tr('Ajouter mon logo sur les rendus')}
                   onClick={() => saveLogoPref(!logoOn, logoCorner)}
                   className={cn(
                     'hit-area relative w-11 h-6 rounded-full transition-colors shrink-0',
@@ -972,15 +1090,13 @@ export default function EditorClient() {
             </div>
             <div className="p-4">
               {brandLogo === undefined ? (
-                <p className="text-xs text-as-muted">Chargement…</p>
+                <p className="text-xs text-as-muted">{tr('Chargement…')}</p>
               ) : brandLogo === null ? (
                 <div className="flex items-start gap-3">
                   <BadgeCheck className="w-5 h-5 text-as-amber shrink-0 mt-0.5" strokeWidth={1.75} />
-                  <p className="text-xs leading-relaxed text-as-muted">
-                    Ajoutez votre logo une fois dans le{' '}
-                    <Link href="/app/brand-kit" className="font-semibold text-as-amber hover:text-as-ink underline underline-offset-2">kit de marque</Link>
-                    {' '}: il pourra ensuite figurer sur tous vos rendus.
-                  </p>
+                  <p className="text-xs leading-relaxed text-as-muted">{tr('Ajoutez votre logo une fois dans le')}{' '}
+                    <Link href="/app/brand-kit" className="font-semibold text-as-amber hover:text-as-ink underline underline-offset-2">{tr('kit de marque')}</Link>
+                    {' '}{tr(': il pourra ensuite figurer sur tous vos rendus.')}</p>
                 </div>
               ) : (
                 <div className="flex items-center gap-4">
@@ -991,7 +1107,7 @@ export default function EditorClient() {
                       return (
                         <button
                           key={c.id}
-                          aria-label={c.label}
+                          aria-label={tr(c.label)}
                           aria-pressed={logoCorner === c.id}
                           onClick={() => saveLogoPref(true, c.id)}
                           className={cn(
@@ -1013,8 +1129,8 @@ export default function EditorClient() {
                   </div>
                   <p className="text-xs leading-relaxed text-as-muted">
                     {logoOn
-                      ? `Logo ${LOGO_CORNERS.find(c => c.id === logoCorner)?.label.toLowerCase()}. Cliquez un autre coin pour le déplacer.`
-                      : 'Activez pour placer votre logo sur les prochains rendus.'}
+                      ? tr('Logo {0}. Cliquez un autre coin pour le déplacer.', [tr(LOGO_CORNERS.find(c => c.id === logoCorner)!.label).toLowerCase()])
+                      : tr('Activez pour placer votre logo sur les prochains rendus.')}
                   </p>
                 </div>
               )}
@@ -1023,6 +1139,7 @@ export default function EditorClient() {
 
           {/* Generate */}
           <button
+            data-tour="generate"
             onClick={handleGenerate}
             disabled={!canGenerate}
             className={cn(
@@ -1039,29 +1156,22 @@ export default function EditorClient() {
           >
             {gen.status === 'loading' ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Génération en cours…
-              </>
+                <Loader2 className="w-4 h-4 animate-spin" />{tr('Génération en cours…')}</>
             ) : (
               <>
                 <Sparkles className="w-4 h-4" />
-                {files.length > 1 ? `Générer mes ${files.length} rendus` : 'Générer mon rendu'}
-                {featureCosts.imageGeneration != null ? ` · ${featureCosts.imageGeneration} crédit${featureCosts.imageGeneration === 1 ? '' : 's'}/photo` : ''}
+                {files.length > 1 ? tr('Générer mes {0} rendus', [files.length]) : tr('Générer mon rendu')}
+                {featureCosts.imageGeneration != null ? tr(' · {0} crédit{1}/photo', [featureCosts.imageGeneration, featureCosts.imageGeneration === 1 ? '' : 's']) : ''}
               </>
             )}
           </button>
 
           {gen.status === 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted leading-relaxed">
-              L&apos;IA remplace l&apos;arrière-plan de vos photos, la voiture reste inchangée.<br />
-              Comptez 30 à 90 secondes selon le nombre de photos.
-            </p>
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted leading-relaxed">{tr('L\'IA remplace l\'arrière-plan de vos photos, la voiture reste inchangée.')}<br />{tr('Comptez 30 à 90 secondes selon le nombre de photos.')}</p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted">
-              Téléchargez d&apos;abord une ou plusieurs photos de votre véhicule
-            </p>
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted">{tr('Téléchargez d\'abord une ou plusieurs photos de votre véhicule')}</p>
           )}
         </div>
       </div>
@@ -1072,15 +1182,21 @@ export default function EditorClient() {
       {gen.status === 'loading' && <GeneratingModal />}
 
       {creditError && (
-        <InsufficientCreditsModal
+        <PaywallModal
+          action={creditError.action}
           available={creditError.available}
           required={creditError.required}
           workspaceId={workspaceId ?? undefined}
           feedbackCreditGranted={feedbackCreditGranted}
-          onClose={() => setCreditError(null)}
+          loading={checkoutLoading}
+          error={checkoutError}
+          onClose={() => { setCreditError(null); setCheckoutError(null) }}
+          onCheckout={startCheckout}
           onCreditGranted={refreshCredits}
         />
       )}
+
+      {tourOpen && gen.status !== 'loading' && <EditorTour onEnd={endTour} />}
 
       {showVerifyModal && <VerifyEmailModal onClose={() => setShowVerifyModal(false)} />}
 
@@ -1091,213 +1207,21 @@ export default function EditorClient() {
   )
 }
 
-// No close button and the backdrop doesn't dismiss it — unlike InsufficientCreditsModal below,
+// No close button and the backdrop doesn't dismiss it — unlike the payment window,
 // there is nothing to cancel here: the fetch keeps running either way, so offering a "close"
 // affordance would just let the user believe they stopped something they didn't. It disappears
 // on its own the moment gen.status leaves 'loading', which is the real signal, not a timer.
 function GeneratingModal() {
+  const tr = useTr()
   return (
     <>
       <div className="fixed inset-0 z-40 bg-charcoal/40 backdrop-blur-sm" />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div className="bg-white rounded-2xl w-full max-w-sm p-7 pointer-events-auto shadow-card text-center">
           <Loader2 className="w-9 h-9 mx-auto text-as-amber animate-spin mb-4" />
-          <h3 className="font-display font-semibold text-lg text-as-ink mb-2">
-            Génération du rendu en cours
-          </h3>
-          <p className="text-sm text-as-muted">
-            Merci de patienter, ne fermez pas cette page.
-            <br />
-            Comptez 30 à 90 secondes.
-          </p>
-        </div>
-      </div>
-    </>
-  )
-}
-
-// Auto-redirects to the subscription plans after a few seconds instead of waiting for the user
-// to notice and click a link — a FREE user at 0 credits gets more value from subscribing to
-// Essentiel than from a one-time credit-pack top-up, so ?upgrade=1 scrolls straight to the
-// plans grid rather than opening the top-up modal. Still cancelable ("Rester ici") rather than
-// forced, and the countdown is visible rather than a surprise jump.
-const CREDIT_MODAL_REDIRECT_SECONDS = 5
-
-const MIN_FEEDBACK_LENGTH = 15
-
-function InsufficientCreditsModal({
-  available, required, workspaceId, feedbackCreditGranted, onClose, onCreditGranted,
-}: {
-  available: number
-  required: number
-  workspaceId?: string
-  feedbackCreditGranted: boolean
-  onClose: () => void
-  onCreditGranted: () => void
-}) {
-  const router = useRouter()
-  const [secondsLeft, setSecondsLeft] = useState(CREDIT_MODAL_REDIRECT_SECONDS)
-  const [autoRedirect, setAutoRedirect] = useState(true)
-  const isFullyOut = available === 0
-
-  // Lets a workspace that's fully out earn 1 non-expiring credit for a short, honest piece
-  // of feedback — a cheap way to both soften the wall and hear from the users likeliest to
-  // churn silently instead of subscribing. One-time only (server-enforced via
-  // feedbackCreditGrantedAt), so this can't be farmed by resubmitting each cycle.
-  const [feedbackOpen, setFeedbackOpen] = useState(false)
-  const [rating, setRating] = useState<number | null>(null)
-  const [message, setMessage] = useState('')
-  const [feedbackStatus, setFeedbackStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle')
-  const [feedbackError, setFeedbackError] = useState<string | null>(null)
-
-  useEffect(() => {
-    if (!autoRedirect) return
-    if (secondsLeft <= 0) {
-      router.push('/app/billing?upgrade=1')
-      return
-    }
-    const t = setTimeout(() => setSecondsLeft(s => s - 1), 1000)
-    return () => clearTimeout(t)
-  }, [autoRedirect, secondsLeft, router])
-
-  const openFeedback = () => {
-    setAutoRedirect(false) // don't let the countdown yank them away mid-typing
-    setFeedbackOpen(true)
-  }
-
-  const submitFeedback = async () => {
-    if (!workspaceId || message.trim().length < MIN_FEEDBACK_LENGTH) return
-    setFeedbackStatus('sending')
-    setFeedbackError(null)
-    try {
-      const res = await fetch('/api/feedback/credit-bonus', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workspaceId, message: message.trim(), rating: rating ?? undefined }),
-      })
-      const data = await res.json()
-      if (!res.ok) {
-        setFeedbackError(data.message ?? 'Erreur inconnue')
-        setFeedbackStatus('error')
-        return
-      }
-      setFeedbackStatus('done')
-      onCreditGranted()
-    } catch {
-      setFeedbackError('Erreur inconnue')
-      setFeedbackStatus('error')
-    }
-  }
-
-  return (
-    <>
-      <div className="fixed inset-0 z-40 bg-charcoal/30 backdrop-blur-sm" onClick={onClose} />
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-        <div className="bg-white border border-rose-100 rounded-2xl w-full max-w-sm p-6 pointer-events-auto shadow-card text-center relative">
-          <button
-            onClick={onClose}
-            className="absolute top-3 right-3 p-1 rounded hover:bg-as-cream text-as-muted"
-            aria-label="Fermer"
-          >
-            <X className="w-4 h-4" strokeWidth={1.75} />
-          </button>
-
-          {feedbackStatus === 'done' ? (
-            <>
-              <div className="w-12 h-12 mx-auto rounded-full bg-as-cream border border-as-line flex items-center justify-center mb-4">
-                <Check className="w-6 h-6 text-as-amber" strokeWidth={2} />
-              </div>
-              <h3 className="font-display font-semibold text-lg text-as-ink mb-2">Merci pour votre avis !</h3>
-              <p className="text-sm text-as-muted mb-6">1 crédit gratuit vient d&apos;être ajouté à votre compte.</p>
-              <button
-                onClick={onClose}
-                className="w-full rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink px-4 py-2.5 text-sm font-semibold transition-colors"
-              >
-                Continuer
-              </button>
-            </>
-          ) : (
-            <>
-              <div className="w-12 h-12 mx-auto rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center mb-4">
-                <AlertTriangle className="w-6 h-6 text-rose-500" strokeWidth={1.75} />
-              </div>
-              <h3 className="font-display font-semibold text-lg text-as-ink mb-2">
-                {isFullyOut ? 'Vous avez utilisé tous vos crédits' : 'Crédits insuffisants pour cette action'}
-              </h3>
-              <p className="text-sm text-as-muted mb-6">
-                {isFullyOut
-                  ? 'Abonnez-vous pour continuer à générer des rendus et convaincre vos prochains clients.'
-                  : <>Il vous faut {required} crédit{required === 1 ? '' : 's'} pour cette action, il vous en reste {available}.</>}
-              </p>
-
-              {!feedbackOpen ? (
-                <div className="flex flex-col gap-2">
-                  <Link
-                    href="/app/billing?upgrade=1"
-                    className="rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink px-4 py-2.5 text-sm font-semibold transition-colors"
-                  >
-                    Passer à l&apos;abonnement Essentiel
-                  </Link>
-                  {isFullyOut && workspaceId && !feedbackCreditGranted && (
-                    <button
-                      onClick={openFeedback}
-                      className="text-sm text-as-amber hover:text-as-ink font-medium py-1"
-                    >
-                      Ou laissez un avis honnête pour 1 crédit gratuit
-                    </button>
-                  )}
-                  {autoRedirect ? (
-                    <button onClick={() => setAutoRedirect(false)} className="text-sm text-as-muted hover:text-as-ink py-1">
-                      Rester ici <span className="tabular-nums">· redirection dans {secondsLeft}s</span>
-                    </button>
-                  ) : (
-                    <button onClick={onClose} className="text-sm text-as-muted hover:text-as-ink py-1">
-                      Fermer
-                    </button>
-                  )}
-                </div>
-              ) : (
-                <div className="flex flex-col gap-3 text-left">
-                  <div className="flex items-center justify-center gap-1">
-                    {[1, 2, 3, 4, 5].map(n => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setRating(n)}
-                        aria-label={`${n} étoile${n > 1 ? 's' : ''}`}
-                        className="p-0.5"
-                      >
-                        <Star
-                          className={cn('w-6 h-6 transition-colors', rating != null && n <= rating ? 'fill-amber-400 text-amber-400' : 'text-charcoal/20')}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                  <textarea
-                    value={message}
-                    onChange={e => setMessage(e.target.value)}
-                    rows={3}
-                    placeholder="Qu'est-ce qui vous plaît, ou vous freine, avec AutoStudio ?"
-                    className="w-full rounded-lg border border-as-line px-3 py-2 text-sm focus:outline-none focus:border-accent-400 resize-none"
-                  />
-                  <p className="text-[11px] text-as-muted">
-                    {message.trim().length}/{MIN_FEEDBACK_LENGTH} caractères minimum
-                  </p>
-                  {feedbackError && <p className="text-xs text-rose-500">{feedbackError}</p>}
-                  <button
-                    onClick={submitFeedback}
-                    disabled={feedbackStatus === 'sending' || message.trim().length < MIN_FEEDBACK_LENGTH}
-                    className="rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-50 disabled:cursor-not-allowed text-as-ink px-4 py-2.5 text-sm font-semibold transition-colors"
-                  >
-                    {feedbackStatus === 'sending' ? 'Envoi…' : 'Envoyer et recevoir mon crédit'}
-                  </button>
-                  <button onClick={() => setFeedbackOpen(false)} className="text-sm text-as-muted hover:text-as-ink py-1">
-                    Annuler
-                  </button>
-                </div>
-              )}
-            </>
-          )}
+          <h3 className="font-display font-semibold text-lg text-as-ink mb-2">{tr('Génération du rendu en cours')}</h3>
+          <p className="text-sm text-as-muted">{tr('Merci de patienter, ne fermez pas cette page.')}<br />{tr('Comptez 30 à 90 secondes.')}</p>
+          <WaitingTips />
         </div>
       </div>
     </>

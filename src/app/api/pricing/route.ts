@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getPricingConfig, creditPacks, listAiFeatures, activePromo } from '@/lib/pricing'
+import { yearlyPlansEnabled } from '@/lib/billing-interval'
+import { listPlans } from '@/lib/plans.server'
 import { isVideoProviderConfigured } from '@/lib/marketing-video/provider'
 
 // Public, read-only. The whole app (pricing page, account page, editor cost labels) fetches
@@ -9,12 +11,8 @@ export async function GET() {
   const features = await listAiFeatures()
 
   return NextResponse.json({
-    plans: [
-      { id: 'FREE', label: 'Découverte', price: 0, credits: config.freeCredits },
-      { id: 'ESSENTIAL', label: 'Essentiel', price: config.essentialPrice, credits: config.essentialCredits },
-      { id: 'PRO', label: 'Pro', price: config.proPrice, credits: config.proCredits },
-      { id: 'BUSINESS', label: 'Business', price: config.businessPrice, credits: config.businessCredits },
-    ],
+    yearly: yearlyPlansEnabled(),
+    plans: listPlans(config),
     packs: creditPacks(config),
     // `enabled` also reflects whether the feature can run here: the marketing video needs its
     // rendering provider configured.

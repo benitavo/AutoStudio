@@ -109,7 +109,9 @@ async function main() {
 
     await check('abonnement impayé (past_due) : aucun crédit accordé', async () => {
       const before = await balance()
-      const outcome = await fulfillSubscription({ ...subscription('past_due', 'BUSINESS'), id: `sub_test_unpaid_${stamp}` } as Stripe.Subscription)
+      // A failed renewal of the same subscription: past_due happens there. Another id would take
+      // the plan-change path, which reads the older subscription from Stripe (no network here).
+      const outcome = await fulfillSubscription(subscription('past_due', 'BUSINESS'))
       assert.equal(outcome.status, 'skipped')
       assert.equal((await balance()).monthlyCredits, before.monthlyCredits)
     })

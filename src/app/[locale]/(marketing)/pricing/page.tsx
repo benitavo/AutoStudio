@@ -1,6 +1,11 @@
 import type { Metadata } from 'next'
+import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/routing'
-import { SITE_URL } from '@/lib/site-config'
+import { localeAlternates } from '@/lib/seo'
+import { parseLocale } from '@/i18n/detect'
+import { getTr } from '@/i18n/tr.server'
+import { trKey } from '@/i18n/tr-core'
+import { fr } from '@/lib/typo'
 import { getPublicPricing, euros, pricePerRender, type PublicPlan } from '@/lib/public-pricing'
 import { PageIntro } from '@/components/site/PageIntro'
 import { Band, SectionHeading, Check } from '@/components/site/Section'
@@ -11,63 +16,76 @@ import { TrackedLink } from '../_components/TrackedLink'
 import { PricingViewedTracker } from '../_components/PricingViewedTracker'
 
 // Plans, packs and costs are read from PricingConfig and AiFeature (never hardcoded), on the
-// server: the page is static and refreshed within this window when an admin changes them.
+// server: the page is static and refreshed within this window when an admin changes them. It exists
+// in every language (/en/pricing…): its texts go through tr().
 export const revalidate = 60
 
-const TITLE = 'Tarifs'
-const DESCRIPTION =
-  "Les prix d'AutoStudio : une offre gratuite chaque mois, trois abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo."
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: `${SITE_URL}/pricing` },
-  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/pricing`, type: 'website' },
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const locale = parseLocale((await params).locale) ?? 'fr'
+  const tr = await getTr(locale)
+  const title = tr('Tarifs')
+  const description = tr("Les prix d'AutoStudio : une offre gratuite chaque mois, des abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo.")
+  const alternates = localeAlternates('/pricing', locale)
+  return {
+    title,
+    description,
+    alternates,
+    openGraph: { title: `${title} | AutoStudio`, description, url: alternates.canonical, type: 'website' },
+  }
 }
 
 const SUPPORT: Record<PublicPlan['id'], string> = {
-  FREE: 'Par email',
-  ESSENTIAL: 'Prioritaire',
-  PRO: 'Dédié',
-  BUSINESS: 'Dédié prioritaire',
+  FREE: trKey('Par email'),
+  MINI: trKey('Prioritaire'),
+  ESSENTIAL: trKey('Prioritaire'),
+  PRO: trKey('Dédié'),
+  BUSINESS: trKey('Dédié prioritaire'),
 }
 
-function credits(n: number) {
-  return `${n} crédit${n > 1 ? 's' : ''}`
-}
-
-export default async function PricingPage() {
+export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = parseLocale((await params).locale) ?? 'fr'
+  setRequestLocale(locale)
+  const tr = await getTr(locale)
+  const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
+  const money = (n: number) => euros(n, tr.intl)
   const { plans, packs, freeCredits, renderCost, retouchCost, videoCost } = await getPublicPricing()
   const freeRenders = Math.floor(freeCredits / renderCost)
+  const yearly = plans.some(p => p.yearlyPrice)
 
   const faq: FaqItem[] = [
     {
-      q: "Qu'est-ce qu'un crédit ?",
-      a: `L'unité de compte d'AutoStudio. Un rendu coûte ${credits(renderCost)}, une retouche ${credits(retouchCost)}${videoCost != null ? `, une vidéo ${credits(videoCost)} par format` : ''}. Si un rendu échoue, son crédit vous est rendu automatiquement.`,
+      q: tr("Qu'est-ce qu'un crédit ?"),
+      a: videoCost != null
+        ? tr("L'unité de compte d'AutoStudio. Un rendu coûte {0}, une retouche {1}, une vidéo {2} par format. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost), credits(videoCost)])
+        : tr("L'unité de compte d'AutoStudio. Un rendu coûte {0}, une retouche {1}. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost)]),
     },
     {
-      q: 'Les crédits non utilisés sont-ils reportés ?',
-      a: "Les crédits de votre forfait, non : à chaque renouvellement, ils repartent au montant du forfait. Les crédits achetés en pack, eux, restent acquis d'un mois sur l'autre et sont utilisés après ceux du forfait.",
+      q: tr('Les crédits non utilisés sont-ils reportés ?'),
+      a: tr("Les crédits de votre forfait, non : à chaque renouvellement, ils repartent au montant du forfait. Les crédits achetés en pack, eux, restent acquis d'un mois sur l'autre et sont utilisés après ceux du forfait."),
+    },
+    ...(yearly ? [{
+      q: tr("Comment fonctionne l'abonnement annuel ?"),
+      a: tr("Vous payez l'année en une fois, à prix réduit, et recevez tout de suite les crédits des douze mois, à utiliser quand vous voulez jusqu'au renouvellement."),
+    }] : []),
+    {
+      q: tr("Que contient l'offre Découverte ?"),
+      a: tr("{0} chaque mois, sans carte bancaire, avec les quatre décors, votre propre fond et votre logo. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)]),
     },
     {
-      q: "Que contient l'offre Découverte ?",
-      a: `${credits(freeCredits)} chaque mois, sans carte bancaire, avec les quatre décors, votre propre fond et votre logo. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.`,
+      q: tr('Puis-je changer de forfait ou résilier ?'),
+      a: tr("Oui, depuis la page Facturation de votre espace. Un changement de forfait est immédiat : le nouveau remplace l'ancien, et les jours non utilisés d'un forfait mensuel sont déduits. Les abonnements sont sans engagement : une résiliation prend effet à la fin de la période déjà payée."),
     },
     {
-      q: 'Puis-je changer de forfait ou résilier ?',
-      a: "Oui, depuis la page Facturation de votre espace. Les abonnements sont sans engagement : une résiliation prend effet à la fin de la période déjà payée.",
+      q: tr('Puis-je acheter des crédits sans abonnement ?'),
+      a: tr('Oui. Les packs de crédits s’achètent depuis votre espace, avec ou sans abonnement, en un paiement unique.'),
     },
     {
-      q: 'Puis-je acheter des crédits sans abonnement ?',
-      a: 'Oui. Les packs de crédits s’achètent depuis votre espace, avec ou sans abonnement, en un paiement unique.',
+      q: tr('Comment se fait le paiement ?'),
+      a: tr("Par carte bancaire, sur la page de paiement sécurisée de Stripe. AutoStudio ne voit ni ne conserve vos numéros de carte. Les factures de votre abonnement sont accessibles depuis la page Facturation de votre espace."),
     },
     {
-      q: 'Comment se fait le paiement ?',
-      a: "Par carte bancaire, sur la page de paiement sécurisée de Stripe. AutoStudio ne voit ni ne conserve vos numéros de carte. Les factures de votre abonnement sont accessibles depuis la page Facturation de votre espace.",
-    },
-    {
-      q: 'Vous avez plus de volume ou plusieurs sites ?',
-      a: 'Écrivez-nous ou réservez une démonstration : nous établissons un tarif sur mesure au-delà du forfait Business.',
+      q: tr('Vous avez plus de volume ou plusieurs sites ?'),
+      a: tr('Écrivez-nous ou réservez une démonstration : nous établissons un tarif sur mesure au-delà du forfait Business.'),
     },
   ]
 
@@ -76,14 +94,18 @@ export default async function PricingPage() {
       <PricingViewedTracker source="pricing_page" />
 
       <PageIntro
-        title="Des prix affichés, sans engagement."
-        lead={`Commencez avec ${freeRenders} rendus offerts chaque mois, sans carte bancaire. Chaque forfait donne accès à tout : ils ne diffèrent que par le nombre de rendus et le niveau de support.`}
+        title={tr('Des prix affichés, sans engagement.')}
+        lead={tr('Commencez avec {0} rendus offerts chaque mois, sans carte bancaire. Chaque forfait donne accès à tout : ils ne diffèrent que par le nombre de rendus et le niveau de support.', [freeRenders])}
       />
 
-      <section aria-label="Forfaits" className="pb-16 sm:pb-24">
+      <section aria-label={tr('Forfaits')} className="pb-16 sm:pb-24">
         <div className="page-container">
           <PricingPlans plans={plans} renderCost={renderCost} location="pricing_page" ctaPrefix="pricing" />
-          <p className="mt-6 text-sm text-as-muted">Paiement mensuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.</p>
+          <p className="mt-6 text-sm text-as-muted">
+            {yearly
+              ? tr('Paiement mensuel ou annuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.')
+              : tr('Paiement mensuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.')}
+          </p>
         </div>
       </section>
 
@@ -91,8 +113,8 @@ export default async function PricingPage() {
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
           <SectionHeading
             id="packs-title"
-            title="Un besoin ponctuel ? Les packs."
-            lead="Un paiement unique, sans abonnement. Les crédits d'un pack restent acquis d'un mois sur l'autre et s'ajoutent à ceux de votre forfait."
+            title={fr(tr('Un besoin ponctuel ? Les packs.'))}
+            lead={tr("Un paiement unique, sans abonnement. Les crédits d'un pack restent acquis d'un mois sur l'autre et s'ajoutent à ceux de votre forfait.")}
           />
           <ul className="grid gap-4 sm:grid-cols-3">
             {packs.map(pack => {
@@ -100,10 +122,10 @@ export default async function PricingPage() {
               const perRender = pricePerRender(pack, renderCost)
               return (
                 <li key={pack.id} className="flex flex-col rounded-card border border-as-line bg-white p-6">
-                  <p className="font-display text-[2.25rem] font-extrabold leading-none tabular-nums text-ink">{euros(pack.price)}</p>
+                  <p className="font-display text-[2.25rem] font-extrabold leading-none tabular-nums text-ink">{money(pack.price)}</p>
                   <p className="mt-3 font-semibold text-ink">{credits(pack.credits)}</p>
                   <p className="mt-1 text-sm text-as-muted">
-                    {renders} rendus, soit {euros(Math.round(perRender * 100) / 100)} la photo
+                    {tr('{0} rendus, soit {1} la photo', [renders, money(Math.round(perRender * 100) / 100)])}
                   </p>
                 </li>
               )
@@ -112,64 +134,69 @@ export default async function PricingPage() {
         </div>
         <div className="mt-8">
           <TrackedLink href="/signup" ctaId="pricing_packs_signup" label="Créer un compte" location="pricing_page" className="btn btn-secondary">
-            Créer un compte pour acheter un pack
+            {tr('Créer un compte pour acheter un pack')}
           </TrackedLink>
         </div>
       </Band>
 
       <Band labelledBy="compare-title">
-        <SectionHeading id="compare-title" title="Ce que contient chaque forfait." />
+        <SectionHeading id="compare-title" title={tr('Ce que contient chaque forfait.')} />
         {/* relative: the cells' sr-only labels are absolutely positioned and would otherwise escape
             this scroller and widen the whole page on a phone. */}
         <div className="relative mt-10 overflow-x-auto rounded-card border border-as-line">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-            <caption className="sr-only">Comparatif des forfaits AutoStudio</caption>
+            <caption className="sr-only">{tr('Comparatif des forfaits AutoStudio')}</caption>
             <thead>
               <tr className="border-b border-as-line bg-as-surface">
-                <th scope="col" className="w-[30%] px-5 py-4 font-semibold text-as-muted">Forfait</th>
+                <th scope="col" className="w-[30%] px-5 py-4 font-semibold text-as-muted">{tr('Forfait')}</th>
                 {plans.map(p => (
-                  <th key={p.id} scope="col" className="px-5 py-4 font-display text-lg font-extrabold text-ink">{p.name}</th>
+                  <th key={p.id} scope="col" className="px-5 py-4 font-display text-lg font-extrabold text-ink">{tr(p.name)}</th>
                 ))}
               </tr>
             </thead>
             <tbody className="text-as-ink">
-              <Row label="Prix par mois">{plans.map(p => <Cell key={p.id}>{euros(p.promoPrice ?? p.price)}</Cell>)}</Row>
-              <Row label="Rendus par mois">{plans.map(p => <Cell key={p.id}>{Math.floor(p.credits / renderCost)}</Cell>)}</Row>
-              <Row label="Prix par photo">
+              <Row label={tr('Prix par mois')}>
+                {plans.map(p => (
+                  <Cell key={p.id}>{p.yearlyOnly ? tr('{0}, payé à l\'année', [money(p.price)]) : money(p.promoPrice ?? p.price)}</Cell>
+                ))}
+              </Row>
+              <Row label={tr('Rendus par mois')}>{plans.map(p => <Cell key={p.id}>{Math.floor(p.credits / renderCost)}</Cell>)}</Row>
+              <Row label={tr('Prix par photo')}>
                 {plans.map(p => {
                   const per = pricePerRender({ price: p.promoPrice ?? p.price, credits: p.credits }, renderCost)
-                  return <Cell key={p.id}>{per > 0 ? euros(Math.round(per * 100) / 100) : 'Offert'}</Cell>
+                  return <Cell key={p.id}>{per > 0 ? money(Math.round(per * 100) / 100) : tr('Offert')}</Cell>
                 })}
               </Row>
-              <Row label="Les 4 décors, votre fond, votre logo">{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
-              <Row label="Lots de 5 photos, téléchargement groupé">{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
-              <Row label={`Retouche en une phrase (${credits(retouchCost)})`}>{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>
-              {videoCost != null && <Row label={`Vidéos pour les réseaux (${credits(videoCost)} par format)`}>{plans.map(p => <Cell key={p.id}><Yes /></Cell>)}</Row>}
-              <Row label="Support">{plans.map(p => <Cell key={p.id}>{SUPPORT[p.id]}</Cell>)}</Row>
+              <Row label={tr('Les 4 décors, votre fond, votre logo')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
+              <Row label={tr('Lots de 5 photos, téléchargement groupé')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
+              <Row label={tr('Retouche en une phrase ({0})', [credits(retouchCost)])}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
+              {videoCost != null && <Row label={tr('Vidéos pour les réseaux ({0} par format)', [credits(videoCost)])}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>}
+              <Row label={tr('Support')}>{plans.map(p => <Cell key={p.id}>{tr(SUPPORT[p.id])}</Cell>)}</Row>
             </tbody>
           </table>
         </div>
 
         <div className="mt-10 flex flex-col gap-5 rounded-card bg-as-ink p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h3 className="font-display text-2xl font-extrabold">Un groupe, plusieurs sites, beaucoup de volume ?</h3>
-            <p className="mt-2 text-as-cream/80">Un tarif sur mesure au-delà du forfait Business, et un accompagnement pour vos équipes.</p>
+            <h3 className="font-display text-2xl font-extrabold">{fr(tr('Un groupe, plusieurs sites, beaucoup de volume ?'))}</h3>
+            <p className="mt-2 text-as-cream/80">{tr('Un tarif sur mesure au-delà du forfait Business, et un accompagnement pour vos équipes.')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/book-a-demo" className="btn btn-primary">Réserver une démo</Link>
-            <Link href="/contact?type=enterprise" className="btn btn-ghost-light">Nous écrire</Link>
+            {/* The demo booking page is written in French only. */}
+            {locale === 'fr' && <Link href="/book-a-demo" className="btn btn-primary">Réserver une démo</Link>}
+            <Link href="/contact?type=enterprise" className={locale === 'fr' ? 'btn btn-ghost-light' : 'btn btn-primary'}>{tr('Nous écrire')}</Link>
           </div>
         </div>
       </Band>
 
       <Band id="faq" tone="atelier" labelledBy="faq-title">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-14">
-          <SectionHeading id="faq-title" title="Questions sur les tarifs" />
+          <SectionHeading id="faq-title" title={tr('Questions sur les tarifs')} />
           <Faq items={faq} />
         </div>
       </Band>
 
-      <CtaBand body={`${freeRenders} rendus offerts chaque mois, sans carte bancaire. Passez à un forfait quand vous voulez.`} location="pricing_final" />
+      <CtaBand body={tr('{0} rendus offerts chaque mois, sans carte bancaire. Passez à un forfait quand vous voulez.', [freeRenders])} location="pricing_final" />
     </>
   )
 }
@@ -187,11 +214,11 @@ function Cell({ children }: { children: React.ReactNode }) {
   return <td className="px-5 py-3.5 tabular-nums">{children}</td>
 }
 
-function Yes() {
+function Yes({ label }: { label: string }) {
   return (
     <>
       <Check className="mt-0" />
-      <span className="sr-only">Inclus</span>
+      <span className="sr-only">{label}</span>
     </>
   )
 }

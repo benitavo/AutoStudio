@@ -9,6 +9,7 @@ interface UserRow {
   id: string
   email: string
   name: string | null
+  phone: string | null
   createdAt: string
   emailVerified: boolean
   provider: string
@@ -109,7 +110,10 @@ export default function AdminUsersPage() {
                     {new Date(u.createdAt).toLocaleDateString('fr-FR')}
                   </td>
                   <td className="px-4 py-3 text-as-muted">{u.email}</td>
-                  <td className="px-4 py-3 text-as-muted">{u.name ?? '—'}</td>
+                  <td className="px-4 py-3 text-as-muted">
+                    {u.name ?? '—'}
+                    {u.phone && <a href={`tel:${u.phone}`} className="block text-xs text-charcoal/45 tabular-nums hover:underline">{u.phone}</a>}
+                  </td>
                   <td className="px-4 py-3">
                     {u.provider === 'google' ? (
                       <span className="inline-flex items-center gap-1.5 text-xs text-as-muted">

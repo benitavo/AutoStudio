@@ -38,6 +38,7 @@ test('inscription depuis les tarifs : l’offre choisie est rappelée, puis l’
   await page.getByLabel('Nom complet').fill('Camille Test')
   await page.getByLabel(/Nom du garage/).fill('Garage du Parcours')
   await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Téléphone').fill('06 12 34 56 78')
   await page.getByLabel(/Mot de passe/).fill('court')
   await page.getByRole('button', { name: /Créer mon compte/ }).click()
   await expect(page).toHaveURL(/\/signup/)

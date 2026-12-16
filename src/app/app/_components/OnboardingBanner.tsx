@@ -4,6 +4,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { Check, ChevronRight, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useTr } from '@/i18n/tr'
 
 interface Props {
   photoCount: number
@@ -12,11 +13,12 @@ interface Props {
 // Only steps with a real, checkable signal end up here — a checklist item that can
 // never actually be marked done (no backing data) is worse than not showing one at all.
 export default function OnboardingBanner({ photoCount }: Props) {
+  const tr = useTr()
   const [dismissed, setDismissed] = useState(false)
 
   const steps = [
-    { id: 'account', label: 'Créer votre compte',          done: true,           href: null },
-    { id: 'first',   label: 'Générer votre premier rendu', done: photoCount > 0, href: '/app/editor' },
+    { id: 'account', label: tr('Créer votre compte'),          done: true,           href: null },
+    { id: 'first',   label: tr('Générer votre premier rendu'), done: photoCount > 0, href: '/app/editor' },
   ]
 
   const completed = steps.filter(s => s.done).length
@@ -28,17 +30,17 @@ export default function OnboardingBanner({ photoCount }: Props) {
     <div className="rounded-2xl border border-as-line bg-gradient-to-br from-as-cream to-white overflow-hidden">
       <header className="flex items-start justify-between p-5 pb-3">
         <div>
-          <div className="text-[11px] font-semibold tracking-widest uppercase text-as-amber mb-1">Pour bien démarrer</div>
-          <h3 className="font-display font-semibold text-[15px] text-as-ink">Finalisez votre configuration</h3>
+          <div className="text-[11px] font-semibold tracking-widest uppercase text-as-amber mb-1">{tr('Pour bien démarrer')}</div>
+          <h3 className="font-display font-semibold text-[15px] text-as-ink">{tr('Finalisez votre configuration')}</h3>
         </div>
-        <button onClick={() => setDismissed(true)} className="text-as-muted hover:text-as-ink p-1" aria-label="Masquer">
+        <button onClick={() => setDismissed(true)} className="text-as-muted hover:text-as-ink p-1" aria-label={tr('Masquer')}>
           <X className="w-3.5 h-3.5" />
         </button>
       </header>
 
       <div className="px-5 pb-3">
         <div className="flex items-center justify-between text-[11px] mb-1.5">
-          <span className="text-as-muted">{completed} sur {steps.length} terminé{completed > 1 ? 's' : ''}</span>
+          <span className="text-as-muted">{tr('{0} sur {1} terminé{2}', [completed, steps.length, completed > 1 ? 's' : ''])}</span>
           <span className="text-as-amber font-semibold tabular-nums">{Math.round(pct)}%</span>
         </div>
         <div className="h-1 rounded-full bg-accent-100 overflow-hidden">

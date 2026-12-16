@@ -1,4 +1,5 @@
 import { CAR_BACKGROUNDS } from './carBackgrounds'
+import { trKey } from '@/i18n/tr-core'
 
 // The examples the marketing pages show: real AutoStudio renders of sample "before" photos
 // (public/compare/<car>/), made with the product's prompt and model, each checked to keep the car
@@ -50,5 +51,5 @@ export function compareThumb(car: CarId, name: 'before' | DecorSlug) {
   return `/compare/${car}/thumb-${name}.webp`
 }
 
-export const EXAMPLES_NOTE =
-  "Vrais rendus AutoStudio, montrés entiers et sans retouche. Les photos de départ sont des exemples générés pour la démonstration, prises comme un garagiste le ferait sur son parc ; les voitures ne portent aucune marque."
+export const EXAMPLES_NOTE = trKey(
+  "Vrais rendus AutoStudio, montrés entiers et sans retouche. Les photos de départ sont des exemples générés pour la démonstration, prises comme un garagiste le ferait sur son parc ; les voitures ne portent aucune marque.")

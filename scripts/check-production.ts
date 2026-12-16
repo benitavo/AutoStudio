@@ -206,18 +206,21 @@ async function checkStripe() {
   // With the Stripe key and the six price ids in the environment, check each price exists,
   // is live, recurring or one-time as it should be, and in euros.
   const key = process.env.STRIPE_SECRET_KEY
-  const prices = ['ESSENTIAL', 'PRO', 'BUSINESS', 'PACK_50', 'PACK_150', 'PACK_400'].map(name => [name, process.env[`STRIPE_PRICE_${name}`]] as const)
-  if (!key || prices.some(([, id]) => !id)) {
+  const read = (names: string[]) => names.map(name => [name, process.env[`STRIPE_PRICE_${name}`]] as const)
+  const required = read(['ESSENTIAL', 'PRO', 'BUSINESS', 'PACK_50', 'PACK_150', 'PACK_400'])
+  // The yearly plans are checked once their prices are set.
+  const prices = [...required, ...read(['ESSENTIAL_YEARLY', 'PRO_YEARLY', 'BUSINESS_YEARLY', 'MINI_YEARLY']).filter(([, id]) => id)]
+  if (!key || required.some(([, id]) => !id)) {
     report(null, "prix Stripe non vérifiables sans STRIPE_SECRET_KEY et les six STRIPE_PRICE_* dans l'environnement")
     return
   }
   for (const [name, id] of prices) {
     const r = await get(`https://api.stripe.com/v1/prices/${id}`, { headers: { Authorization: `Bearer ${key}` } })
-    const price = (await r.json()) as { currency?: string; unit_amount?: number; livemode?: boolean; active?: boolean; type?: string }
-    const wantRecurring = !name.startsWith('PACK')
-    const ok = r.ok && price.currency === 'eur' && price.active === true && (price.type === 'recurring') === wantRecurring
+    const price = (await r.json()) as { currency?: string; unit_amount?: number; livemode?: boolean; active?: boolean; type?: string; recurring?: { interval?: string } | null }
+    const wantInterval = name.startsWith('PACK') ? undefined : name.endsWith('_YEARLY') ? 'year' : 'month'
+    const ok = r.ok && price.currency === 'eur' && price.active === true && price.recurring?.interval === wantInterval
     report(ok, `${name} : ${r.ok ? `${(price.unit_amount ?? 0) / 100} € ${price.type}${price.livemode ? '' : ' (mode test)'}${price.active ? '' : ' (archivé)'}` : `illisible (${r.status})`}`,
-      `Stripe, Catalogue de produits : STRIPE_PRICE_${name} doit être un prix ${wantRecurring ? 'mensuel récurrent' : 'unique'} actif en euros`)
+      `Stripe, Catalogue de produits : STRIPE_PRICE_${name} doit être un prix ${wantInterval === 'month' ? 'mensuel récurrent' : wantInterval === 'year' ? 'annuel récurrent' : 'unique'} actif en euros`)
   }
 }
 

@@ -2,12 +2,15 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/routing'
 import { H2, H3, NOTE, RULE, SOFT, TEXT_LINK } from '@/components/croquis/styles'
 import { getPublishedGuides } from '@/lib/guides'
+import { getTr } from '@/i18n/tr.server'
 
 // « Pour aller plus loin » (Florelis' guides block): three photo guides a dealer reads first; one
-// not published (yet) is replaced by the newest others.
+// not published (yet) is replaced by the newest others. The guides are written in French only: the
+// other editions of the home page leave the block out.
 const PICKS = ['photographier-voiture-pour-vendre', 'photo-annonce-voiture', 'changer-fond-photo-voiture']
 
-export function GuidesTeaser() {
+export async function GuidesTeaser() {
+  if ((await getTr()).locale !== 'fr') return null
   const published = getPublishedGuides()
   const picked = PICKS.map(slug => published.find(g => g.frontmatter.slug === slug)).filter(g => g !== undefined)
   const guides = [...picked, ...published.filter(g => !picked.includes(g))].slice(0, 3).map(g => g.frontmatter)

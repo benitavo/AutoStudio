@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next'
 import { getAllArticles, SITE_URL } from '@/lib/blog'
 import { getGuide } from '@/lib/guide'
 import { getPublishedGuides } from '@/lib/guides'
+import { localeAlternates } from '@/lib/seo'
+import { routing, TRANSLATED_PATHS } from '@/i18n/routing-config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getAllArticles()
@@ -25,7 +27,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
 
   return [
-    { url: SITE_URL, changeFrequency: 'weekly', priority: 1 },
+    { url: SITE_URL, changeFrequency: 'weekly', priority: 1, alternates: { languages: localeAlternates('/', 'fr').languages } },
+    // The two pages that exist in every language.
+    ...routing.locales.filter((l) => l !== routing.defaultLocale).flatMap((l) =>
+      TRANSLATED_PATHS.map((path) => ({
+        url: localeAlternates(path, l).canonical,
+        changeFrequency: 'weekly' as const,
+        priority: path === '/' ? 0.9 : 0.7,
+        alternates: { languages: localeAlternates(path, l).languages },
+      })),
+    ),
     { url: `${SITE_URL}/blog`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${SITE_URL}/guides`, changeFrequency: 'weekly', priority: 0.8 },
     {

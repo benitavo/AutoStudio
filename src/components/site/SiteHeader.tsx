@@ -8,22 +8,27 @@ import { Link, usePathname } from '@/i18n/routing'
 import { cn } from '@/lib/utils'
 import { trackEvent, ANALYTICS_EVENTS } from '@/lib/analytics/client'
 import { PromoBanner } from '@/components/PromoBanner'
-import { Logo } from './Logo'
+import { Logo } from '@/components/Logo'
+import { LanguageSelect } from '@/components/LanguageSelect'
+import { useTr } from '@/i18n/tr'
+import { trKey } from '@/i18n/tr-core'
 
 // The one header of every public page, on the cream paper (Florelis' chart): sticky (it takes its
 // own room in the flow, so no page has to guess its height), opaque, with the trial button always
-// in reach.
+// in reach. The home page and the pricing exist in every language; the other pages are written in
+// French only, so their links show on the French site only (`frOnly`).
 export const NAV_LINKS = [
-  { href: '/#exemples', label: 'Exemples' },
-  { href: '/features', label: 'Fonctionnalités' },
-  { href: '/pricing', label: 'Tarifs' },
-  { href: '/guides', label: 'Guides photo' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/#exemples', label: trKey('Exemples') },
+  { href: '/features', label: trKey('Fonctionnalités'), frOnly: true },
+  { href: '/pricing', label: trKey('Tarifs') },
+  { href: '/guides', label: trKey('Guides photo'), frOnly: true },
+  { href: '/#faq', label: trKey('FAQ') },
 ] as const
 
 const LINK = 'rounded-img px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-as-ink/[0.05] hover:text-as-ink'
 
 export function SiteHeader() {
+  const tr = useTr()
   const { data: session, status } = useSession()
   const signedIn = status === 'authenticated' && !!session?.user
   const pathname = usePathname()
@@ -40,25 +45,26 @@ export function SiteHeader() {
 
   const isActive = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
   const trial = (ctaId: string) => () => trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId, label: 'Essai gratuit', location: 'nav' })
+  const links = NAV_LINKS.filter(item => tr.locale === 'fr' || !('frOnly' in item))
 
   return (
     <header className="sticky top-0 z-50 border-b border-as-line bg-as-cream">
       <PromoBanner ctaHref="/pricing" />
       <div className="page-container flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label="AutoStudio, accueil" className="shrink-0">
-          <Logo />
+        <Link href="/" aria-label={tr('AutoStudio, accueil')} className="shrink-0">
+          <Logo className="h-5 sm:h-6" />
         </Link>
 
-        <nav aria-label="Navigation principale" className="hidden lg:block">
+        <nav aria-label={tr('Navigation principale')} className="hidden lg:block">
           <ul className="flex items-center gap-1">
-            {NAV_LINKS.map(item => (
+            {links.map(item => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={cn(LINK, isActive(item.href) ? 'text-as-ink underline decoration-as-action decoration-2 underline-offset-[6px]' : 'text-as-muted')}
                 >
-                  {item.label}
+                  {tr(item.label)}
                 </Link>
               </li>
             ))}
@@ -66,15 +72,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <LanguageSelect />
           {signedIn ? (
-            <RouteLink href="/app" className="btn btn-dark">Mon espace</RouteLink>
+            <RouteLink href="/app" className="btn btn-dark">{tr('Mon espace')}</RouteLink>
           ) : (
             <>
               <RouteLink href="/signin" className="btn btn-secondary">
-                Se connecter
+                {tr('Se connecter')}
               </RouteLink>
               <RouteLink href="/signup" onClick={trial('nav_desktop')} className="btn btn-primary">
-                Essai gratuit
+                {tr('Essai gratuit')}
               </RouteLink>
             </>
           )}
@@ -83,7 +90,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-1 lg:hidden">
           {!signedIn && (
             <RouteLink href="/signup" onClick={trial('nav_mobile_bar')} className="btn btn-primary min-h-11 px-3.5 py-2 text-sm">
-              Essai gratuit
+              {tr('Essai gratuit')}
             </RouteLink>
           )}
           <button
@@ -92,7 +99,7 @@ export function SiteHeader() {
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-label={open ? tr('Fermer le menu') : tr('Ouvrir le menu')}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -101,24 +108,25 @@ export function SiteHeader() {
 
       {open && (
         <div id="mobile-menu" className="border-t border-as-line bg-as-cream lg:hidden">
-          <nav aria-label="Navigation principale" className="page-container flex flex-col py-3">
-            {NAV_LINKS.map(item => (
+          <nav aria-label={tr('Navigation principale')} className="page-container flex flex-col py-3">
+            {links.map(item => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="rounded-card px-2 py-3 text-base font-medium text-as-ink hover:bg-as-ink/[0.05]"
               >
-                {item.label}
+                {tr(item.label)}
               </Link>
             ))}
+            <LanguageSelect className="mt-1 self-start" />
             <div className="mt-3 flex flex-col gap-2 border-t border-as-line pt-4">
               {signedIn ? (
-                <RouteLink href="/app" className="btn btn-dark w-full">Mon espace</RouteLink>
+                <RouteLink href="/app" className="btn btn-dark w-full">{tr('Mon espace')}</RouteLink>
               ) : (
                 <>
-                  <RouteLink href="/signup" onClick={trial('nav_mobile')} className="btn btn-primary w-full">Essai gratuit</RouteLink>
-                  <RouteLink href="/signin" className="btn btn-secondary w-full">Se connecter</RouteLink>
+                  <RouteLink href="/signup" onClick={trial('nav_mobile')} className="btn btn-primary w-full">{tr('Essai gratuit')}</RouteLink>
+                  <RouteLink href="/signin" className="btn btn-secondary w-full">{tr('Se connecter')}</RouteLink>
                 </>
               )}
             </div>

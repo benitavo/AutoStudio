@@ -7,8 +7,10 @@ import { Mail, Loader2, KeyRound } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 import { safeCallback } from '@/lib/safe-callback'
+import { useTr } from '@/i18n/tr'
 
 function SignInForm() {
+  const tr = useTr()
   const router = useRouter()
   const params = useSearchParams()
   const next = safeCallback(params.get('callbackUrl'))
@@ -26,7 +28,7 @@ function SignInForm() {
     const result = await signIn('credentials', { email, password, redirect: false })
 
     if (result?.error) {
-      setError('Email ou mot de passe incorrect. Vérifiez-les, ou réinitialisez votre mot de passe.')
+      setError(tr('Email ou mot de passe incorrect. Vérifiez-les, ou réinitialisez votre mot de passe.'))
       setLoading(false)
       return
     }
@@ -37,29 +39,29 @@ function SignInForm() {
 
   return (
     <div>
-      <h1 className="auth-title font-display">Se connecter</h1>
+      <h1 className="auth-title font-display">{tr('Se connecter')}</h1>
       <p className="mt-2 text-as-muted">
-        Pas encore de compte ?{' '}
-        <Link href="/signup" className="font-semibold text-as-amber underline underline-offset-4">Créer un compte gratuit</Link>
+        {tr('Pas encore de compte ?')}{' '}
+        <Link href="/signup" className="font-semibold text-as-amber underline underline-offset-4">{tr('Créer un compte gratuit')}</Link>
       </p>
 
       <div className="mt-8">
-        <GoogleSignInSection label="Continuer avec Google" callbackUrl={next} />
+        <GoogleSignInSection label={tr('Continuer avec Google')} callbackUrl={next} />
       </div>
 
       <form onSubmit={submit} className="flex flex-col gap-4">
         <div>
-          <label htmlFor="email" className="auth-label">Email</label>
+          <label htmlFor="email" className="auth-label">{tr('Email')}</label>
           <div className="relative mt-1.5">
             <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />
-            <input id="email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="vous@garage.fr" className="auth-input" />
+            <input id="email" type="email" required autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} placeholder={tr('vous@garage.fr')} className="auth-input" />
           </div>
         </div>
 
         <div>
           <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor="password" className="auth-label">Mot de passe</label>
-            <Link href="/forgot-password" className="text-sm text-as-muted underline-offset-4 hover:text-as-ink hover:underline">Mot de passe oublié ?</Link>
+            <label htmlFor="password" className="auth-label">{tr('Mot de passe')}</label>
+            <Link href="/forgot-password" className="text-sm text-as-muted underline-offset-4 hover:text-as-ink hover:underline">{tr('Mot de passe oublié ?')}</Link>
           </div>
           <div className="relative mt-1.5">
             <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />
@@ -70,7 +72,7 @@ function SignInForm() {
         {error && <p role="alert" className="rounded-card border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
 
         <button type="submit" disabled={loading} className="btn btn-primary btn-lg mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60">
-          {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> Connexion…</> : 'Se connecter'}
+          {loading ? <><Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" /> {tr('Connexion…')}</> : tr('Se connecter')}
         </button>
       </form>
     </div>

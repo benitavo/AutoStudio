@@ -4,62 +4,26 @@ import { Suspense } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { AlertTriangle, ArrowLeft, LifeBuoy } from 'lucide-react'
-
-const ERROR_META: Record<string, { title: string; description: string }> = {
-  Configuration: {
-    title: 'Server configuration error',
-    description: 'Our sign-in service is misconfigured. We&apos;ve been notified — please try again in a few minutes.',
-  },
-  AccessDenied: {
-    title: 'Access denied',
-    description: 'Your account doesn&apos;t have permission to sign in. Contact your workspace admin.',
-  },
-  Verification: {
-    title: 'Link expired',
-    description: 'This sign-in link has expired or already been used. Request a new one to continue.',
-  },
-  OAuthSignin: {
-    title: 'Provider sign-in failed',
-    description: 'We couldn&apos;t connect to the sign-in provider. Try again, or use email instead.',
-  },
-  OAuthCallback: {
-    title: 'Sign-in interrupted',
-    description: 'The sign-in flow was interrupted before it finished. Try again.',
-  },
-  OAuthAccountNotLinked: {
-    title: 'Account already exists',
-    description: 'An account with this email exists with a different sign-in method. Use the original method to sign in.',
-  },
-  EmailSignin: {
-    title: 'Couldn&apos;t send email',
-    description: 'We couldn&apos;t deliver the sign-in email. Check the address and try again.',
-  },
-  CredentialsSignin: {
-    title: 'Wrong email or password',
-    description: 'The credentials you entered don&apos;t match an account. Try again, or reset your password.',
-  },
-  SessionRequired: {
-    title: 'Please sign in',
-    description: 'You need to be signed in to view that page.',
-  },
-  Default: {
-    title: 'Something went wrong',
-    description: 'An unexpected error occurred during sign-in. Please try again.',
-  },
-}
+import { useTr } from '@/i18n/tr'
 
 export default function AuthErrorPage() {
   return (
-    <Suspense fallback={<div className="text-center text-as-muted">Loading…</div>}>
+    <Suspense fallback={null}>
       <ErrorContent />
     </Suspense>
   )
 }
 
 function ErrorContent() {
-  const params = useSearchParams()
-  const errorKey = params.get('error') ?? 'Default'
-  const meta = ERROR_META[errorKey] ?? ERROR_META.Default
+  const tr = useTr()
+  const errorKey = useSearchParams().get('error') ?? 'Default'
+  const meta = errorKey === 'OAuthAccountNotLinked'
+    ? { title: tr('Ce compte existe déjà'), description: tr('Un compte existe déjà avec cette adresse, créé d’une autre façon. Connectez-vous comme la première fois.') }
+    : errorKey === 'Verification'
+      ? { title: tr('Lien expiré'), description: tr('Ce lien a expiré ou a déjà servi. Demandez-en un nouveau.') }
+      : errorKey === 'AccessDenied'
+        ? { title: tr('Connexion impossible'), description: tr('Accès refusé.') }
+        : { title: tr('Connexion impossible'), description: tr('La connexion n’a pas abouti. Réessayez, ou utilisez votre e-mail et votre mot de passe.') }
 
   return (
     <div className="text-center">
@@ -70,14 +34,9 @@ function ErrorContent() {
       <h1 className="auth-title font-display">
         {meta.title}
       </h1>
-      <p
-        className="text-as-muted mt-3 text-[15px] max-w-sm mx-auto"
-        dangerouslySetInnerHTML={{ __html: meta.description }}
-      />
+      <p className="text-as-muted mt-3 text-[15px] max-w-sm mx-auto">{meta.description}</p>
 
-      <div className="mt-2 text-sm text-as-muted">
-        Code: {errorKey}
-      </div>
+      <div className="mt-2 text-sm text-as-muted">{errorKey}</div>
 
       <div className="mt-8 flex flex-col gap-2">
         <Link
@@ -85,14 +44,14 @@ function ErrorContent() {
           className="btn btn-primary"
         >
           <ArrowLeft className="w-4 h-4" strokeWidth={2.5} />
-          Back to sign in
+          {tr('Retour à la connexion')}
         </Link>
         <Link
           href="/contact"
           className="text-xs text-as-muted hover:text-as-ink py-2 inline-flex items-center justify-center gap-1.5"
         >
           <LifeBuoy className="w-3.5 h-3.5" strokeWidth={1.75} />
-          Contact support
+          {tr('Nous contacter')}
         </Link>
       </div>
     </div>

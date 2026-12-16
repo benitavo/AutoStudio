@@ -1,45 +1,46 @@
 import type { FaqItem } from '@/components/site/Faq'
+import type { Tr } from '@/i18n/tr-core'
 
 // The objections a dealer raises before trying, answered with what the product really does
 // (credits and costs read from PricingConfig and AiFeature by the page).
-export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits: number; renderCost: number; retouchCost: number }): FaqItem[] {
-  const credits = (n: number) => `${n} crédit${n > 1 ? 's' : ''}`
+export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits: number; renderCost: number; retouchCost: number }, tr: Tr): FaqItem[] {
+  const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
     {
-      q: 'La voiture est-elle modifiée ?',
-      a: "Elle ne doit pas l'être : seul l'arrière-plan est remplacé, et l'IA a pour consigne de garder à l'identique la carrosserie, la peinture, les jantes, les vitres et la plaque. Comme pour toute photo d'annonce, relisez le rendu avant de le publier : si un détail a bougé, relancez le rendu ou corrigez-le avec la retouche.",
+      q: tr('La voiture est-elle modifiée ?'),
+      a: tr("Elle ne doit pas l'être : seul l'arrière-plan est remplacé, et l'IA a pour consigne de garder à l'identique la carrosserie, la peinture, les jantes, les vitres et la plaque. Comme pour toute photo d'annonce, relisez le rendu avant de le publier : si un détail a bougé, relancez le rendu ou corrigez-le avec la retouche."),
     },
     {
-      q: 'Combien de temps prend un rendu ?',
-      a: "En général moins d'une minute par photo. Un lot de cinq photos est traité en parallèle : comptez de 30 à 90 secondes pour l'ensemble.",
+      q: tr('Combien de temps prend un rendu ?'),
+      a: tr("En général moins d'une minute par photo. Un lot de cinq photos est traité en parallèle : comptez de 30 à 90 secondes pour l'ensemble."),
     },
     {
-      q: 'Quelle photo faut-il prendre ?',
-      a: "Une photo de smartphone récent suffit. Photographiez de jour, de trois quarts avant, avec la voiture entière dans le cadre. Les formats JPG, PNG et HEIC d'iPhone sont acceptés.",
+      q: tr('Quelle photo faut-il prendre ?'),
+      a: tr("Une photo de smartphone récent suffit. Photographiez de jour, de trois quarts avant, avec la voiture entière dans le cadre. Les formats JPG, PNG et HEIC d'iPhone sont acceptés."),
     },
     {
-      q: 'Puis-je utiliser mon propre fond et mon logo ?',
-      a: "Oui. Dans l'éditeur, choisissez « Votre propre fond » et importez une photo de votre showroom ou de votre atelier : elle reste mémorisée. Votre logo, ajouté une fois dans le kit de marque, peut être posé sur chaque rendu, dans le coin de votre choix.",
+      q: tr('Puis-je utiliser mon propre fond et mon logo ?'),
+      a: tr("Oui. Dans l'éditeur, choisissez « Votre propre fond » et importez une photo de votre showroom ou de votre atelier : elle reste mémorisée. Votre logo, ajouté une fois dans le kit de marque, peut être posé sur chaque rendu, dans le coin de votre choix."),
     },
     {
-      q: 'Puis-je publier les rendus dans mes annonces ?',
-      a: 'Oui. Les rendus se téléchargent en haute définition et s’utilisent librement dans vos annonces, sur votre site et sur vos réseaux sociaux.',
+      q: tr('Puis-je publier les rendus dans mes annonces ?'),
+      a: tr('Oui. Les rendus se téléchargent en haute définition et s’utilisent librement dans vos annonces, sur votre site et sur vos réseaux sociaux.'),
     },
     {
-      q: 'Que deviennent mes photos ?',
-      a: "Elles servent uniquement à produire vos rendus. AutoStudio ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA. Un rendu jamais téléchargé est effacé au bout de 30 jours : téléchargez ceux que vous gardez.",
+      q: tr('Que deviennent mes photos ?'),
+      a: tr("Elles servent uniquement à produire vos rendus. AutoStudio ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA. Un rendu jamais téléchargé est effacé au bout de 30 jours : téléchargez ceux que vous gardez."),
     },
     {
-      q: 'Et si un rendu est raté ?',
-      a: `Si la génération échoue, le crédit vous est rendu automatiquement. Si le résultat ne vous plaît pas, relancez-le (${credits(renderCost)}) ou corrigez-le en une phrase avec la retouche (${credits(retouchCost)}).`,
+      q: tr('Et si un rendu est raté ?'),
+      a: tr('Si la génération échoue, le crédit vous est rendu automatiquement. Si le résultat ne vous plaît pas, relancez-le ({0}) ou corrigez-le en une phrase avec la retouche ({1}).', [credits(renderCost), credits(retouchCost)]),
     },
     {
-      q: "L'essai gratuit, c'est vraiment gratuit ?",
-      a: `Oui : l'offre Découverte donne ${credits(freeCredits)} chaque mois, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.`,
+      q: tr("L'essai gratuit, c'est vraiment gratuit ?"),
+      a: tr("Oui : l'offre Découverte donne {0} chaque mois, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)]),
     },
     {
-      q: 'Puis-je arrêter quand je veux ?',
-      a: "Oui. Les abonnements sont sans engagement : vous les résiliez depuis votre espace, et ils s'arrêtent à la fin de la période déjà payée.",
+      q: tr('Puis-je arrêter quand je veux ?'),
+      a: tr("Oui. Les abonnements sont sans engagement : vous les résiliez depuis votre espace, et ils s'arrêtent à la fin de la période déjà payée."),
     },
   ]
 }

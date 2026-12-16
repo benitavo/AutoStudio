@@ -32,9 +32,10 @@ valeur de `NEXTAUTH_URL`, le modèle d'image utilisé et les variables d'environ
    ```
 
    Le seed écrit les prix (`PricingConfig`), les coûts en crédits (`AiFeature`) et les styles.
-3. Ensuite, chaque commit qui ajoute un dossier dans `prisma/migrations` demande de relancer
-   `migrate deploy` (pas le seed) **avant** de déployer ce commit. `migrate deploy` n'applique que
-   les migrations manquantes et ne supprime rien.
+3. Ensuite, plus rien à faire : chaque déploiement de production applique lui-même les migrations
+   manquantes avant de construire le site (`scripts/migrate-production.ts`, lancé par
+   `vercel-build`). Si une migration échoue, le déploiement échoue et l'ancienne version reste en
+   ligne.
 4. Ne jamais lancer `prisma migrate dev`, `migrate reset` ni `db push` sur la production. En local,
    `npx tsx scripts/local-db.ts` fait tout cela sur la base de la machine et refuse toute autre.
 
@@ -81,6 +82,8 @@ Facultatives :
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Connexion Google (section 4). Sans elles, le bouton n'apparaît pas. |
 | `OPS_ALERT_EMAIL` | Où partent les alertes d'exploitation (webhook Stripe en retard). Par défaut : l'adresse de contact. |
 | `INTERNAL_EMAILS` | Adresses de test, marquées `is_internal` dans PostHog. |
+| `STRIPE_PRICE_ESSENTIAL_YEARLY`, `STRIPE_PRICE_PRO_YEARLY`, `STRIPE_PRICE_BUSINESS_YEARLY` | Prix annuels récurrents. Le choix « Annuel » n'apparaît que quand les trois existent. |
+| `STRIPE_PRICE_MINI_YEARLY` | Prix annuel de la formule Mini, vendue à l'année seulement, en plus des trois précédents. |
 | `SHOTSTACK_API_KEY` | Vidéos du kit marketing. |
 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` | Statistiques. Le serveur n'envoie qu'en production Vercel. |
 | `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`, `FACEBOOK_DOMAIN_VERIFICATION` | Meta. |
@@ -129,7 +132,8 @@ En **mode production** :
 
 1. **Produits** : trois abonnements mensuels (Essentiel, Pro, Business) et trois packs à paiement
    unique (50, 150, 400 crédits), en euros, aux prix de la page admin « Tarifs » (table
-   `PricingConfig`). Copier chaque identifiant `price_…` dans sa variable.
+   `PricingConfig`). Copier chaque identifiant `price_…` dans sa variable. Pour vendre à l'année :
+   un prix **annuel** sur chaque abonnement (276, 708 et 1 428 €) et un produit Mini (120 €/an).
 2. **Webhook** : Développeurs, Webhooks, Ajouter un endpoint `https://<domaine>/api/webhooks/stripe`
    avec les événements `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
    `customer.subscription.created`, `customer.subscription.updated`,

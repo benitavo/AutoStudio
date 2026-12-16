@@ -33,10 +33,15 @@ const REQUIRED = [
   'LEGAL_VAT',
 ] as const
 
-// The site works without them: Google sign-in (the button hides), videos, analytics, ads.
+// The site works without them: Google sign-in (the button hides), yearly plans (the switch
+// hides), videos, analytics, ads.
 const OPTIONAL = [
   'GOOGLE_CLIENT_ID',
   'GOOGLE_CLIENT_SECRET',
+  'STRIPE_PRICE_ESSENTIAL_YEARLY',
+  'STRIPE_PRICE_PRO_YEARLY',
+  'STRIPE_PRICE_BUSINESS_YEARLY',
+  'STRIPE_PRICE_MINI_YEARLY',
   'NEXT_PUBLIC_SITE_URL',
   'NEXT_PUBLIC_CONTACT_EMAIL',
   'SHOTSTACK_API_KEY',

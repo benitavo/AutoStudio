@@ -1,14 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
-import { getStripe, priceIdForPlan, priceIdForPack, type SubscriptionPlan, type CreditPackId } from '@/lib/stripe'
+import { getStripe, priceIdForPlan, priceIdForPack, type CreditPackId } from '@/lib/stripe'
 import { getPricingConfig, activePromo } from '@/lib/pricing'
 import { trackServerEvent } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { isEmailVerified } from '@/lib/auth-guards'
 import { SITE_URL } from '@/lib/site-config'
+import { findCreditCode, normalizeCreditCode } from '@/lib/credit-codes'
+import { isBillingInterval, isSubscriptionPlan, isYearlyOnlyPlan, planOnSale } from '@/lib/billing-interval'
 
-const SUBSCRIPTION_PLANS: SubscriptionPlan[] = ['ESSENTIAL', 'PRO', 'BUSINESS']
 const CREDIT_PACKS: CreditPackId[] = ['pack1', 'pack2', 'pack3']
 
 export async function POST(req: NextRequest) {
@@ -24,10 +25,16 @@ export async function POST(req: NextRequest) {
     )
   }
 
-  const { plan, pack, workspaceId } = await req.json() as {
+  const { plan, pack, workspaceId, code, interval: rawInterval, returnTo } = await req.json() as {
     plan?: string
     pack?: string
     workspaceId?: string
+    /** 'year' for a yearly subscription (billing-interval.ts); anything else is monthly. */
+    interval?: string
+    /** An AutoStudio credit code (credit-codes.ts), for subscriptions only. */
+    code?: string
+    /** 'editor': started from the editor's payment window, which Stripe returns to. */
+    returnTo?: string
   }
 
   if (!workspaceId || (!plan && !pack)) {
@@ -43,6 +50,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
   }
 
+  // Refused out loud rather than dropped, and before anything is created at Stripe: a customer
+  // who typed a code must not pay while believing it applies.
+  const creditCode = plan && normalizeCreditCode(code) ? findCreditCode(code, workspaceId) : null
+  if (plan && normalizeCreditCode(code) && !creditCode) {
+    return NextResponse.json({ error: 'Ce code est inconnu ou n’est plus valable.' }, { status: 400 })
+  }
+  const codeMeta: Record<string, string> = creditCode ? { creditCode: creditCode.code } : {}
+
   const analyticsIdentity = {
     userId: session.user.id,
     email: session.user.email ?? null,
@@ -52,6 +67,11 @@ export async function POST(req: NextRequest) {
   }
 
   const baseUrl = SITE_URL
+
+  // Where Stripe sends the customer back: the editor when its payment window opened Checkout.
+  // Only a fixed path ever goes into the URL, never anything the client sends as a URL.
+  const origin = returnTo === 'editor' ? 'editor' as const : 'billing' as const
+  const returnPath = origin === 'editor' ? '/app/editor' : '/app/billing'
 
   // Everything below can throw on a real misconfiguration (e.g. STRIPE_SECRET_KEY missing —
   // getStripe() throws synchronously) or a live Stripe API error. Previously uncaught, which
@@ -74,8 +94,15 @@ export async function POST(req: NextRequest) {
     }
 
     if (plan) {
-      if (!SUBSCRIPTION_PLANS.includes(plan as SubscriptionPlan)) {
+      if (!isSubscriptionPlan(plan)) {
         return NextResponse.json({ error: `Unknown plan: ${plan}` }, { status: 400 })
+      }
+      // A yearly request while the yearly Prices are not set up is refused rather than sold
+      // monthly: the customer saw a yearly price and must not be charged another one. Mini is
+      // yearly only: without an interval it is the year, never a month.
+      const interval = isBillingInterval(rawInterval) ? rawInterval : isYearlyOnlyPlan(plan) ? 'year' : 'month'
+      if (!planOnSale(plan, interval)) {
+        return NextResponse.json({ error: 'Cette formule n’est pas disponible pour le moment.' }, { status: 400 })
       }
 
       // Auto-apply the active promo's Stripe Promotion Code when checking out for the plan it
@@ -86,7 +113,7 @@ export async function POST(req: NextRequest) {
       // rejects a session that requests both `discounts` and `allow_promotion_codes` together.
       const promo = activePromo(await getPricingConfig())
       let discounts: { promotion_code: string }[] | undefined
-      if (promo && promo.plan === plan) {
+      if (promo && promo.plan === plan && interval === 'month') {
         const found = await stripe.promotionCodes.list({ code: promo.code, active: true, limit: 1 })
         if (found.data[0]) discounts = [{ promotion_code: found.data[0].id }]
       }
@@ -94,17 +121,17 @@ export async function POST(req: NextRequest) {
       const checkoutSession = await stripe.checkout.sessions.create({
         mode: 'subscription',
         customer: customerId,
-        line_items: [{ price: priceIdForPlan(plan as SubscriptionPlan), quantity: 1 }],
+        line_items: [{ price: priceIdForPlan(plan, interval), quantity: 1 }],
         ...(discounts ? { discounts } : { allow_promotion_codes: true }),
         // session_id lets the billing page look up the actual amount paid (via
         // /api/billing/checkout-session) to fire the Meta Purchase event with a real value —
         // same reason the credit-pack success_url below already includes it.
-        success_url: `${baseUrl}/app/billing?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${baseUrl}/app/billing?checkout=cancelled`,
-        metadata: { workspaceId, plan, userId: session.user.id, email: session.user.email ?? '' },
-        subscription_data: { metadata: { workspaceId, plan, userId: session.user.id, email: session.user.email ?? '' } },
+        success_url: `${baseUrl}${returnPath}?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseUrl}${returnPath}?checkout=cancelled`,
+        metadata: { workspaceId, plan, interval, userId: session.user.id, email: session.user.email ?? '', ...codeMeta },
+        subscription_data: { metadata: { workspaceId, plan, interval, userId: session.user.id, email: session.user.email ?? '', ...codeMeta } },
       })
-      trackServerEvent(ANALYTICS_EVENTS.CHECKOUT_STARTED, { ...analyticsIdentity, kind: 'subscription', target: plan })
+      trackServerEvent(ANALYTICS_EVENTS.CHECKOUT_STARTED, { ...analyticsIdentity, kind: 'subscription', target: plan, interval, origin })
       return NextResponse.json({ url: checkoutSession.url })
     }
 
@@ -118,11 +145,11 @@ export async function POST(req: NextRequest) {
       // session_id lets the billing page look up the actual amount paid (via
       // /api/billing/checkout-session) to fire the Meta Purchase event with a real value —
       // purely additive, doesn't change how the purchase itself is processed.
-      success_url: `${baseUrl}/app/billing?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${baseUrl}/app/billing?checkout=cancelled`,
+      success_url: `${baseUrl}${returnPath}?checkout=success&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${baseUrl}${returnPath}?checkout=cancelled`,
       metadata: { workspaceId, pack, userId: session.user.id, email: session.user.email ?? '' },
     })
-    trackServerEvent(ANALYTICS_EVENTS.CHECKOUT_STARTED, { ...analyticsIdentity, kind: 'pack', target: pack })
+    trackServerEvent(ANALYTICS_EVENTS.CHECKOUT_STARTED, { ...analyticsIdentity, kind: 'pack', target: pack, origin })
     return NextResponse.json({ url: checkoutSession.url })
 
   } catch (err) {
