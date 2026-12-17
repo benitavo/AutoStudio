@@ -875,5 +875,7 @@
   "{0} photo{1} à relancer": "{0} foto{1} por relançar",
   "Relancer · {0} crédit{1}": "Relançar · {0} crédito{1}",
   "{0} / {1} photos prêtes": "{0} / {1} fotos prontas",
-  "Comptez environ {0} minute{1}.": "Conte com cerca de {0} minuto{1}."
+  "Comptez environ {0} minute{1}.": "Conte com cerca de {0} minuto{1}.",
+  "Intérieur": "Interior",
+  "Photo d'intérieur : il n'y a pas de fond à remplacer, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Fotografia do interior: não há fundo para substituir, fica tal como está e não foi consumido nenhum crédito."
 }

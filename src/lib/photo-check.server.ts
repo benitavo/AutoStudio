@@ -13,6 +13,10 @@ import type { CarRecede } from './background-reference.server'
 // (background-reference.server.ts), so the car ends up square to its walls. Asked as the direction
 // itself, a sedan facing right was read the wrong way; what is seen is read reliably. An unanswered
 // or odd side keeps the head-on room, as before.
+//
+// An interior shot (seats, dashboard: 2026-12-17, a Kangoo's open side door in a dealer's batch)
+// came back unchanged and still cost a credit: there is no background behind a car to replace.
+// It is now set aside like a photo without a car, free; the dealer keeps it as it is.
 
 const SCHEMA = {
   type: 'OBJECT',
@@ -20,6 +24,7 @@ const SCHEMA = {
     vehicle_present: { type: 'BOOLEAN' },
     is_photograph: { type: 'BOOLEAN' },
     near_end_side: { type: 'STRING', enum: ['left', 'right', 'none'] },
+    inside_view: { type: 'BOOLEAN' },
   },
   required: ['vehicle_present', 'is_photograph'],
 }
@@ -32,7 +37,10 @@ Answer in JSON:
 - near_end_side: the main vehicle is usually seen in three-quarter view: one of its ends (its
   front or its back) is nearer the camera and looks bigger than the other. On which side of the
   picture is that nearer end: "left" or "right"? "none" when the vehicle is seen straight from the
-  front, the back or the side (no end clearly nearer), or when there is no vehicle.`
+  front, the back or the side (no end clearly nearer), or when there is no vehicle.
+- inside_view: true if the picture mainly shows the inside of a vehicle (seats, dashboard, steering
+  wheel, boot space), even photographed through an open door; false when the vehicle's outside
+  body is the main subject.`
 
 /** The nearer end on one side: the car's length runs off towards the other. */
 const RECEDE_FROM_NEAR_END: Record<string, CarRecede> = { left: 'right', right: 'left', none: 'none' }
@@ -43,10 +51,13 @@ const CHECK_TIMEOUT_MS = 8_000
 
 export type PhotoCheck =
   | { ok: true; checked: boolean; recede: CarRecede | null }
-  | { ok: false; reason: 'no_vehicle'; message: string }
+  | { ok: false; reason: 'no_vehicle' | 'interior'; message: string }
 
 export const NO_VEHICLE_MESSAGE =
   "Aucun véhicule n'a été reconnu sur cette photo : aucun crédit n'a été consommé. Importez une photo où la voiture est bien visible."
+
+export const INTERIOR_MESSAGE =
+  "Photo d'intérieur : il n'y a pas de fond à remplacer, elle est gardée telle quelle et aucun crédit n'a été consommé."
 
 /** Whether the photo may be rendered. `checked: false` = the reading did not answer (allowed). */
 export async function checkVehiclePhoto(apiKey: string, base64: string): Promise<PhotoCheck> {
@@ -66,9 +77,10 @@ export async function checkVehiclePhoto(apiKey: string, base64: string): Promise
     [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }],
     SCHEMA,
     { timeoutMs: CHECK_TIMEOUT_MS },
-  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown } | null
+  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; inside_view?: unknown } | null
 
   if (!answer || typeof answer.vehicle_present !== 'boolean') return { ok: true, checked: false, recede: null }
   if (answer.vehicle_present === false) return { ok: false, reason: 'no_vehicle', message: NO_VEHICLE_MESSAGE }
+  if (answer.inside_view === true) return { ok: false, reason: 'interior', message: INTERIOR_MESSAGE }
   return { ok: true, checked: true, recede: RECEDE_FROM_NEAR_END[String(answer.near_end_side)] ?? null }
 }

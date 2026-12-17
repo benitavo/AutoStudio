@@ -60,7 +60,7 @@ interface Version {
 interface BatchFailures {
   total: number
   /** `retry`: worth sending again (false for a photo without a car: it must be replaced). */
-  failures: { file: File; error: string; retry: boolean }[]
+  failures: { file: File; error: string; retry: boolean; interior?: boolean }[]
 }
 
 function readFileAsDataUrl(file: File | Blob): Promise<string> {
@@ -411,7 +411,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         return
       }
 
-      type SwapResult = { photoId?: string; enhancedUrl?: string; processingMs?: number; error?: string; code?: string; available?: number; required?: number }
+      type SwapResult = { photoId?: string; enhancedUrl?: string; processingMs?: number; error?: string; code?: string; reason?: string; available?: number; required?: number }
       // One request per photo: several photos in a single body blow past Vercel's 4.5 Mo request
       // limit. A `code` marks what sending again cannot fix (no car, credits, e-mail, logo, size).
       const send = async (file: File): Promise<SwapResult> => {
@@ -480,7 +480,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       await Promise.all(Array.from({ length: Math.min(PARALLEL_RENDERS, batch.length) }, worker))
 
       const made = results.filter(r => r.enhancedUrl && r.photoId).length
-      const failures = results.flatMap((r, i) => (r.enhancedUrl ? [] : [{ file: batch[i], error: r.error ?? tr('La génération a échoué.'), code: r.code }]))
+      const failures = results.flatMap((r, i) => (r.enhancedUrl ? [] : [{ file: batch[i], error: r.error ?? tr('La génération a échoué.'), code: r.code, reason: r.reason }]))
       const outOfCredits = results.find(r => r.code === 'insufficient_credits')
       const needsVerification = results.some(r => r.code === 'email_not_verified')
 
@@ -491,7 +491,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       // have their own window.
       const marked = failures.filter(f => f.code !== 'insufficient_credits' && f.code !== 'email_not_verified')
       if (marked.length > 0) {
-        const fresh = marked.map(({ file, error, code }) => ({ file, error, retry: code !== 'unsuitable_photo' }))
+        const fresh = marked.map(({ file, error, code, reason }) => ({ file, error, retry: code !== 'unsuitable_photo', interior: reason === 'interior' }))
         setBatchFailures(prev => (prev ? { ...prev, failures: [...prev.failures, ...fresh] } : { total: batch.length, failures: fresh }))
       }
       if (outOfCredits) {
@@ -823,7 +823,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                     <img src={src} alt={`Photo ${i + 1}`} className={cn('w-full h-full object-cover', failure && !failure.retry && 'opacity-50')} />
                     {/* A photo without a car is simply left out (not charged): a quiet tag, no alarm. */}
                     <span className={cn('absolute bottom-1 left-1 rounded-md px-1.5 py-0.5 text-[10px] leading-tight font-semibold text-white', failure?.retry ? 'bg-rose-600' : 'bg-charcoal/60', failure && !failure.retry && 'right-1 text-center')}>
-                      {failure && !failure.retry ? tr('Pas de voiture') : i + 1}
+                      {failure && !failure.retry ? (failure.interior ? tr('Intérieur') : tr('Pas de voiture')) : i + 1}
                     </span>
                     <button
                       onClick={e => { e.stopPropagation(); removeFile(i) }}

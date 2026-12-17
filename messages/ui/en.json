@@ -875,5 +875,7 @@
   "{0} photo{1} à relancer": "{0} photo{1} to run again",
   "Relancer · {0} crédit{1}": "Run again · {0} credit{1}",
   "{0} / {1} photos prêtes": "{0} / {1} photos ready",
-  "Comptez environ {0} minute{1}.": "Allow about {0} minute{1}."
+  "Comptez environ {0} minute{1}.": "Allow about {0} minute{1}.",
+  "Intérieur": "Interior",
+  "Photo d'intérieur : il n'y a pas de fond à remplacer, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Interior photo: there is no background to replace, so it is kept as it is and no credit was used."
 }

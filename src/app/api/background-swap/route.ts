@@ -8,6 +8,7 @@ import { swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL,
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { protectVehicle, warmVehicleProtection } from '@/lib/vehicle-protection.server'
 import { checkVehiclePhoto } from '@/lib/photo-check.server'
+import { cropLetterbox } from '@/lib/letterbox.server'
 import { uploadBase64WithFallback } from '@/lib/blob-storage'
 import { deductCredits, refundCredits, getAvailableCredits, InsufficientCreditsError, type DeductResult } from '@/lib/credits'
 import { trackServerEvent, captureServerException } from '@/lib/analytics/server'
@@ -66,6 +67,8 @@ interface SwapResult {
   processingMs?: number
   error?: string
   code?: 'insufficient_credits' | 'unsuitable_photo'
+  /** Why a photo was set aside (code unsuitable_photo): no car on it, or an interior shot. */
+  reason?: 'no_vehicle' | 'interior'
   /** HTTP status this photo's failure would have on its own (422 refused, 503 overloaded, 504 timeout). */
   status?: number
   available?: number
@@ -123,6 +126,10 @@ export async function POST(req: NextRequest) {
     throw err
   }
 
+  // A phone screenshot's black bands are cut off first: the check, the render and its frame then
+  // see the photo alone (letterbox.server.ts).
+  photos = await Promise.all(photos.map(async p => (await cropLetterbox(p.base64)) ?? p))
+
   const [member, verified, isSuperuser] = await Promise.all([
     db.workspaceMember.findUnique({
       where: { workspaceId_userId: { workspaceId, userId } },
@@ -171,7 +178,7 @@ export async function POST(req: NextRequest) {
     // nonsense. Only a clear "no vehicle" refuses; an unanswered check lets the render go ahead.
     const photoCheck = await checkVehiclePhoto(apiKey, image.base64)
     if (!photoCheck.ok) {
-      return { index, error: photoCheck.message, code: 'unsuitable_photo', status: 422 }
+      return { index, error: photoCheck.message, code: 'unsuitable_photo', reason: photoCheck.reason, status: 422 }
     }
     // A preset showroom goes at the angle the car is seen at, so the car ends up square to its
     // walls (background-reference.server.ts); the dealer's own background goes as uploaded.

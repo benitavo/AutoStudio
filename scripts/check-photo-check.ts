@@ -46,6 +46,18 @@ async function main() {
       assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: true, recede })
     })
   }
+  // An interior shot has no background behind a car to replace: set aside, free (2026-12-17).
+  await check('an interior shot is set aside, free, with words for the dealer', async () => {
+    globalThis.fetch = answer({ vehicle_present: true, is_photograph: true, near_end_side: 'none', inside_view: true }) as typeof fetch
+    const r = await checkVehiclePhoto('key', photo)
+    assert.ok(!r.ok && r.reason === 'interior' && /aucun crédit/.test(r.message))
+  })
+  await check('an outside view stays rendered (inside_view false or missing)', async () => {
+    for (const inside of [false, undefined]) {
+      globalThis.fetch = answer({ vehicle_present: true, is_photograph: true, near_end_side: 'left', inside_view: inside }) as typeof fetch
+      assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: true, recede: 'right' })
+    }
+  })
   await check('an odd side is ignored, the render goes ahead head-on', async () => {
     globalThis.fetch = answer({ vehicle_present: true, is_photograph: true, near_end_side: 'up' }) as typeof fetch
     assert.deepEqual(await checkVehiclePhoto('key', photo), { ok: true, checked: true, recede: null })
