@@ -67,7 +67,7 @@ export async function ThreeSteps() {
             </div>
             <h3 className={cn(H3, 'mt-6')}><span className="text-as-amber">2</span> {tr('Choisissez le décor')}</h3>
             <p className={cn('mt-2 text-base', SOFT)}>
-              {fr(tr('Quatre décors de concession, ou une photo de votre propre showroom. Jusqu’à cinq photos par lot, toutes dans le même décor.'))}
+              {fr(tr('Quatre décors de concession, ou une photo de votre propre showroom. Jusqu’à vingt photos par lot, toutes dans le même décor.'))}
             </p>
             <HandArrow dir="right" className="absolute -right-9 top-24 hidden h-6 w-16 text-as-ink lg:block" />
           </li>

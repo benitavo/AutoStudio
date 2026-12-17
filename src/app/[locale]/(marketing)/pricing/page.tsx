@@ -168,7 +168,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 })}
               </Row>
               <Row label={tr('Les 4 décors, votre fond, votre logo')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
-              <Row label={tr('Lots de 5 photos, téléchargement groupé')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
+              <Row label={tr('Lots de 20 photos, téléchargement groupé')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
               <Row label={tr('Retouche en une phrase ({0})', [credits(retouchCost)])}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
               {videoCost != null && <Row label={tr('Vidéos pour les réseaux ({0} par format)', [credits(videoCost)])}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>}
               <Row label={tr('Support')}>{plans.map(p => <Cell key={p.id}>{tr(SUPPORT[p.id])}</Cell>)}</Row>

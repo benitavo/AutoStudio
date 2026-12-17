@@ -13,7 +13,7 @@ export interface EditorDraft {
   backgroundSlug: string
   characteristics: string
   retouchText: string
-  versions: { id: string; url: string; kind: 'generate' | 'retouch'; processingMs?: number }[]
+  versions: { id: string; url: string; kind: 'generate' | 'retouch'; processingMs?: number; photo?: number }[]
   selectedIdx: number | null
   action: PendingAction
 }

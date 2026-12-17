@@ -29,7 +29,7 @@ export function EditorTour({ onEnd }: { onEnd: () => void }) {
   const tr = useTr()
   const [steps] = useState(() => [
     { id: 'welcome', target: undefined, title: tr('Bienvenue dans AutoStudio'), body: tr('Trois gestes suffisent : vos photos, un décor, et c’est parti. On vous montre en 30 secondes.') },
-    { id: 'photos', target: '[data-tour="photos"]', title: tr('1. Vos photos'), body: tr('Déposez jusqu’à 5 photos du véhicule. Pas de photo sous la main ? Essayez avec la photo d’exemple.') },
+    { id: 'photos', target: '[data-tour="photos"]', title: tr('1. Vos photos'), body: tr('Déposez toutes les photos du véhicule, jusqu’à 20. Pas de photo sous la main ? Essayez avec la photo d’exemple.') },
     { id: 'background', target: '[data-tour="background"]', title: tr('2. Le décor'), body: tr('Choisissez un décor, ou importez la photo de votre propre showroom.') },
     { id: 'logo', target: '[data-tour="logo"]', title: tr('Votre logo'), body: tr('Ajouté une fois dans le kit de marque, il se pose sur chaque rendu, dans le coin de votre choix.') },
     { id: 'generate', target: '[data-tour="generate"]', title: tr('3. Le rendu'), body: tr('Un clic, 30 à 90 secondes. Ensuite, retouchez d’une phrase et téléchargez.') },

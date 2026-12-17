@@ -12,7 +12,7 @@ export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits:
     },
     {
       q: tr('Combien de temps prend un rendu ?'),
-      a: tr("En général moins d'une minute par photo. Un lot de cinq photos est traité en parallèle : comptez de 30 à 90 secondes pour l'ensemble."),
+      a: tr("En général moins d'une minute par photo. Les photos d'un lot sont traitées quatre par quatre en parallèle : comptez environ cinq minutes pour vingt photos."),
     },
     {
       q: tr('Quelle photo faut-il prendre ?'),

@@ -60,7 +60,7 @@ C'est sur cette photo, et sur les vues extérieures en général, qu'un remplace
 
 Une série homogène fait professionnel : même lumière, même hauteur de prise de vue, même décor pour les vues extérieures. Mélanger un 3/4 avant en studio et un profil sur le trottoir casse l'effet. Si vous remplacez le décor, faites-le pour toutes les vues extérieures de la voiture.
 
-Avec AutoStudio, vous pouvez importer jusqu'à cinq photos par génération : chacune donne un rendu dans le même décor, ce qui garde la série cohérente.
+Avec AutoStudio, vous pouvez importer jusqu'à vingt photos par génération : chacune donne un rendu dans le même décor, ce qui garde la série cohérente.
 
 ## Les photos de l'intérieur
 
@@ -82,4 +82,4 @@ Oui, si la voiture elle-même n'est pas modifiée. Signalez-le dans l'annonce : 
 
 ---
 
-*Toutes vos vues extérieures dans le même décor, en une seule fois : importez jusqu'à cinq photos dans AutoStudio. Premier rendu offert, sans carte bancaire.*
+*Toutes vos vues extérieures dans le même décor, en une seule fois : importez jusqu'à vingt photos dans AutoStudio. Premier rendu offert, sans carte bancaire.*

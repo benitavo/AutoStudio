@@ -6,11 +6,12 @@ import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
   PenLine, Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
-  ImagePlus, BadgeCheck, HelpCircle,
+  ImagePlus, BadgeCheck, HelpCircle, FolderDown,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { downloadUrlAsFile } from '@/lib/download-file'
+import { bulkDownload } from '@/lib/bulk-download'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { DictationButton, appendDictation } from '@/components/app/Dictation'
@@ -25,7 +26,11 @@ import { takePendingUpload } from '@/lib/pending-upload'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
 
-const MAX_PHOTOS = 5
+// A dealer publishes 10 to 20 photos of a car: all of them in one go.
+const MAX_PHOTOS = 20
+// Renders running at once: enough to finish a full car in a few minutes, few enough not to swamp
+// the image model (each one is its own request, see handleGenerate).
+const PARALLEL_RENDERS = 4
 
 interface GenState {
   status: 'idle' | 'loading' | 'done' | 'error'
@@ -37,6 +42,8 @@ interface CreditError {
   action: PendingAction
   available: number
   required: number
+  /** The photos still to render once paid: only those, so the renders already made are never billed twice. */
+  files?: File[]
 }
 
 interface Version {
@@ -44,6 +51,16 @@ interface Version {
   url: string
   kind: 'generate' | 'retouch'
   processingMs?: number
+  /** Position of the source photo in the upload grid (1-based) when it was rendered: a batch is
+   *  several photos of one car, not several versions of one picture. */
+  photo?: number
+}
+
+/** A batch whose photos did not all come back: which ones, and why. */
+interface BatchFailures {
+  total: number
+  /** `retry`: worth sending again (false for a photo without a car: it must be replaced). */
+  failures: { file: File; error: string; retry: boolean }[]
 }
 
 function readFileAsDataUrl(file: File | Blob): Promise<string> {
@@ -142,7 +159,13 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   const [logoCorner, setLogoCorner]          = useState<LogoCorner>('bottom-right')
   const [characteristics, setCharacteristics] = useState('')
   const [gen, setGen]                        = useState<GenState>({ status: 'idle' })
-  const [partialError, setPartialError]      = useState<string | null>(null)
+  const [batchFailures, setBatchFailures]    = useState<BatchFailures | null>(null)
+  // The photo each render came from, so « Régénérer » redoes that photo alone (1 credit) instead of
+  // the whole batch. In memory only: after a return from Stripe it falls back to the photo number.
+  const sourceOf                             = useRef(new Map<string, File>())
+  const [zipProgress, setZipProgress]        = useState<{ done: number; total: number } | null>(null)
+  const [zipMessage, setZipMessage]          = useState<string | null>(null)
+  const [progress, setProgress]            = useState<{ done: number; total: number } | null>(null)
   const [uploadError, setUploadError]        = useState<string | null>(null)
   const [isDragging, setIsDragging]          = useState(false)
   const dragCounter                          = useRef(0)
@@ -271,14 +294,19 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       return
     }
     const accepted: File[] = []
+    let lastError: string | null = null
+    let leftOut = 0
     for (const f of incoming) {
-      if (accepted.length >= room) break
       const error = validatePhotoFile(f, tr)
-      if (error) { setUploadError(error); continue }
+      if (error) { lastError = error; continue }
+      if (accepted.length >= room) { leftOut++; continue }
       accepted.push(f)
     }
+    // A dealer drops a whole folder: the photos past the limit are named, never dropped in silence.
+    setUploadError(leftOut > 0
+      ? tr('{0} photo{1} non ajoutée{1} : {2} photos au maximum par lot. Générez ce lot, puis importez la suite.', [leftOut, leftOut > 1 ? 's' : '', MAX_PHOTOS])
+      : lastError)
     if (accepted.length === 0) return
-    setUploadError(null)
     const urls = accepted.map(f => URL.createObjectURL(f))
     setFiles(prev => [...prev, ...accepted])
     setPreviews(prev => [...prev, ...urls])
@@ -306,6 +334,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   }, [addFiles])
 
   const removeFile = useCallback((idx: number) => {
+    setUploadError(null)
     setFiles(prev => prev.filter((_, i) => i !== idx))
     setPreviews(prev => {
       URL.revokeObjectURL(prev[idx])
@@ -339,11 +368,14 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     }
   }, [])
 
-  const handleGenerate = useCallback(async () => {
+  // `only`: a part of the batch (the photos still missing, or the one photo behind « Régénérer »);
+  // by default every uploaded photo.
+  const handleGenerate = useCallback(async (only?: File[]) => {
     // One batch at a time: each request is a debited render, so a double click must not send
     // the photos twice, even while the workspace is still being fetched below.
     if (generating.current) return
-    if (files.length === 0) {
+    const batch = only?.length ? only : files
+    if (batch.length === 0) {
       setGen({ status: 'error', error: tr('Ajoutez au moins une photo de votre véhicule avant de générer.') })
       focusAndScroll(uploadSectionRef)
       return
@@ -356,18 +388,36 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     generating.current = true
     const withLogo = logoOn && !!brandLogo
     setGen({ status: 'loading' })
-    setPartialError(null)
+    setProgress({ done: 0, total: batch.length })
+    setUploadError(null)
+    // The photos sent again leave the list of missing ones; the others stay marked.
+    setBatchFailures(prev => {
+      if (!only?.length || !prev) return null
+      const rest = prev.failures.filter(f => !batch.includes(f.file))
+      return rest.length ? { ...prev, failures: rest } : null
+    })
     try {
       const wsId = await ensureWorkspaceId()
       if (!wsId) throw new Error(tr('Votre session a expiré : rechargez la page, puis reconnectez-vous si besoin.'))
-      const prepared = await Promise.all(files.map(prepareImageForUpload))
-      type SwapResult = { photoId?: string; enhancedUrl?: string; processingMs?: number; error?: string; code?: string; available?: number; required?: number }
 
-      // One request per photo, in parallel: several photos in a single body blow past Vercel's
-      // 4.5 Mo request limit. Each request's outcome is folded into one result per photo, in
-      // upload order, so a single failure doesn't discard the renders that did succeed.
-      const results = await Promise.all(prepared.map(async (p): Promise<SwapResult> => {
+      // Not enough credits for the whole car: the payment window opens before anything starts,
+      // never halfway through the batch. Read fresh (a payment may have just landed); an
+      // unanswered read lets the server decide, photo by photo.
+      const balance = await fetch('/api/me').then(r => (r.ok ? r.json() : null)).catch(() => null)
+      const needed = batch.length * (featureCosts.imageGeneration ?? 1)
+      const available = balance && !balance.isSuperuser ? (balance.monthlyCredits ?? 0) + (balance.bonusCredits ?? 0) : null
+      if (available !== null && available < needed) {
+        setCreditError({ action: 'generate', available, required: needed, files: batch })
+        setGen({ status: 'idle' })
+        return
+      }
+
+      type SwapResult = { photoId?: string; enhancedUrl?: string; processingMs?: number; error?: string; code?: string; available?: number; required?: number }
+      // One request per photo: several photos in a single body blow past Vercel's 4.5 Mo request
+      // limit. A `code` marks what sending again cannot fix (no car, credits, e-mail, logo, size).
+      const send = async (file: File): Promise<SwapResult> => {
         try {
+          const p = await prepareImageForUpload(file)
           const res = await fetch('/api/background-swap', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -385,60 +435,117 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           // Large") — surface something a user can act on instead of the raw parse exception.
           const data = await res.json().catch(() => null)
           if (!data) {
-            return { error: res.status === 413
-              ? tr('Cette photo est trop volumineuse. Essayez une version compressée.')
-              : tr('Le serveur a renvoyé une réponse inattendue. Réessayez.') }
+            return res.status === 413
+              ? { error: tr('Cette photo est trop volumineuse. Essayez une version compressée.'), code: 'too_large' }
+              : { error: tr('Le serveur a renvoyé une réponse inattendue. Réessayez.') }
           }
           if (res.status === 402 || data.error === 'insufficient_credits') {
             return { error: tr('Crédits insuffisants'), code: 'insufficient_credits', available: data.available, required: data.required }
           }
           if (data.error === 'email_not_verified') return { error: tr(data.message), code: 'email_not_verified' }
-          if (data.error === 'no_logo') return { error: tr(data.message) }
-          if (!res.ok) return { error: tr(data.error ?? 'Erreur inconnue') }
+          if (data.error === 'no_logo') return { error: tr(data.message), code: 'no_logo' }
+          if (!res.ok) return { error: tr(data.error ?? 'Erreur inconnue'), ...(res.status === 400 ? { code: 'invalid' } : {}) }
           const result = (data.results as SwapResult[])[0] ?? { error: 'La génération a échoué.' }
           return result.error ? { ...result, error: tr(result.error) } : result
         } catch {
           return { error: tr('Connexion au serveur impossible. Réessayez.') }
         }
-      }))
+      }
 
-      const successes = results.filter(r => r.enhancedUrl)
-      const failures = results.filter(r => r.error)
+      // A few photos at a time, each render shown as soon as it is ready. A render that failed on
+      // our side (model busy, timeout, network: already refunded) goes once more on its own,
+      // without a word: the dealer just sees his photos come back.
+      const results: SwapResult[] = new Array(batch.length)
+      let next = 0
+      let done = 0
+      let shown = false
+      const worker = async () => {
+        while (next < batch.length) {
+          const i = next++
+          let r = await send(batch[i])
+          if (!r.enhancedUrl && !r.code) r = await send(batch[i])
+          results[i] = r
+          if (r.enhancedUrl && r.photoId) {
+            sourceOf.current.set(r.photoId, batch[i])
+            const v: Version = { id: r.photoId, url: r.enhancedUrl, kind: 'generate', processingMs: r.processingMs, photo: files.indexOf(batch[i]) + 1 || undefined }
+            const first = !shown
+            shown = true
+            setVersions(prev => {
+              if (first) setSelectedIdx(prev.length)
+              return [...prev, v]
+            })
+          }
+          setProgress({ done: ++done, total: batch.length })
+        }
+      }
+      await Promise.all(Array.from({ length: Math.min(PARALLEL_RENDERS, batch.length) }, worker))
+
+      const made = results.filter(r => r.enhancedUrl && r.photoId).length
+      const failures = results.flatMap((r, i) => (r.enhancedUrl ? [] : [{ file: batch[i], error: r.error ?? tr('La génération a échoué.'), code: r.code }]))
       const outOfCredits = results.find(r => r.code === 'insufficient_credits')
       const needsVerification = results.some(r => r.code === 'email_not_verified')
 
-      if (successes.length === 0) {
-        if (outOfCredits) {
-          setGen({ status: 'idle' })
-          setCreditError({ action: 'generate', available: outOfCredits.available ?? 0, required: outOfCredits.required ?? 0 })
-          refreshCredits()
-          return
-        }
-        if (needsVerification) {
-          setGen({ status: 'idle' })
-          setShowVerifyModal(true)
-          return
-        }
+      if (made === 0 && batch.length === 1 && !outOfCredits && !needsVerification) {
         throw new Error(failures[0]?.error ?? tr('La génération a échoué.'))
       }
-
-      setVersions(prev => {
-        const startIdx = prev.length
-        setSelectedIdx(startIdx)
-        return [...prev, ...successes.map(r => ({ id: r.photoId!, url: r.enhancedUrl!, kind: 'generate' as const, processingMs: r.processingMs }))]
-      })
-      setGen({ status: 'done' })
-      if (failures.length > 0) {
-        const reason = outOfCredits ? tr(' : crédits insuffisants') : needsVerification ? tr(' : vérifiez votre adresse e-mail') : ''
-        setPartialError(tr('{0} photo{1} sur {2} n\'{3} pas pu être traitée{4}{5}.', [failures.length, failures.length > 1 ? 's' : '', files.length, failures.length > 1 ? 'ont' : 'a', failures.length > 1 ? 's' : '', reason]))
+      // What is left after the automatic retry is marked on its thumbnail; credits and e-mail
+      // have their own window.
+      const marked = failures.filter(f => f.code !== 'insufficient_credits' && f.code !== 'email_not_verified')
+      if (marked.length > 0) {
+        const fresh = marked.map(({ file, error, code }) => ({ file, error, retry: code !== 'unsuitable_photo' }))
+        setBatchFailures(prev => (prev ? { ...prev, failures: [...prev.failures, ...fresh] } : { total: batch.length, failures: fresh }))
       }
+      if (outOfCredits) {
+        // Once paid, only the photos the credits ran out on are rendered: never the ones already made.
+        setCreditError({
+          action: 'generate', available: outOfCredits.available ?? 0, required: outOfCredits.required ?? 0,
+          files: failures.filter(f => f.code === 'insufficient_credits').map(f => f.file),
+        })
+      } else if (needsVerification) {
+        setShowVerifyModal(true)
+      }
+      setGen({ status: made > 0 ? 'done' : 'idle' })
       refreshCredits()
     } catch (err) {
       setGen({ status: 'error', error: err instanceof Error ? err.message : tr('Erreur inconnue') })
     } finally {
       generating.current = false
+      setProgress(null)
     }
-  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner, tr])
+  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner, featureCosts.imageGeneration, tr])
+
+  // « Régénérer » under a render: that render's photo only, 1 credit, not the whole batch again.
+  const regenerateSelected = useCallback(() => {
+    if (!selected) return
+    const source = sourceOf.current.get(selected.id) ?? (selected.photo ? files[selected.photo - 1] : files.length === 1 ? files[0] : undefined)
+    if (source) { void handleGenerate([source]); return }
+    // Source unknown (work brought back from a payment) with several photos: no silent batch at
+    // 1 credit a photo, the dealer starts it from the Generate button that shows the count.
+    focusAndScroll(styleSectionRef)
+  }, [selected, files, handleGenerate])
+
+  const downloadAll = useCallback(async () => {
+    if (zipProgress) return
+    setZipMessage(null)
+    setZipProgress({ done: 0, total: versions.length })
+    try {
+      const { ok, failed } = await bulkDownload(
+        versions.map((v, i) => ({
+          id: v.id,
+          url: v.url,
+          filename: `autostudio-${v.photo ? `photo-${v.photo}` : `rendu-${i + 1}`}${v.kind === 'retouch' ? '-retouche' : ''}.png`,
+        })),
+        (done, total) => setZipProgress({ done, total }),
+      )
+      if (failed.length) {
+        setZipMessage(tr('{0} fichier{1} téléchargé{2}, {3} n’{4} pas pu être récupéré{5}.', [ok, ok > 1 ? 's' : '', ok > 1 ? 's' : '', failed.length, failed.length > 1 ? 'ont' : 'a', failed.length > 1 ? 's' : '']))
+      }
+    } catch {
+      setZipMessage(tr('Le téléchargement a échoué. Réessayez.'))
+    } finally {
+      setZipProgress(null)
+    }
+  }, [versions, zipProgress, tr])
 
   const handleRetouch = useCallback(async () => {
     if (!retouchText.trim() || !selected || retouching.current) return
@@ -484,8 +591,10 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         }
         throw new Error(tr(data.error ?? 'Erreur inconnue'))
       }
+      const source = sourceOf.current.get(selected.id)
+      if (source) sourceOf.current.set(data.photoId, source)
       setVersions(prev => {
-        const next = [...prev, { id: data.photoId, url: data.enhancedUrl, kind: 'retouch' as const, processingMs: data.processingMs }]
+        const next = [...prev, { id: data.photoId, url: data.enhancedUrl, kind: 'retouch' as const, processingMs: data.processingMs, photo: selected.photo }]
         setSelectedIdx(next.length - 1)
         return next
       })
@@ -512,7 +621,16 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setCheckoutError(null)
     try {
       // The work is stored before the page leaves for Stripe.
-      await saveDraft(userId, { files, backgroundSlug, characteristics, retouchText, versions, selectedIdx, action: creditError.action })
+      // A batch cut short by credits comes back with only its missing photos: the resumed render
+      // then bills those alone.
+      const reduced = creditError.action === 'generate' && !!creditError.files?.length
+      await saveDraft(userId, {
+        files: reduced ? creditError.files! : files,
+        backgroundSlug, characteristics, retouchText,
+        // Photo numbers point into the upload grid: once the grid is cut down they no longer would.
+        versions: reduced ? versions.map(v => ({ ...v, photo: undefined })) : versions,
+        selectedIdx, action: creditError.action,
+      })
       const res = await fetch('/api/billing/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -697,11 +815,17 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 >{tr('Pas de photo sous la main ? Essayez avec la nôtre')}</button>
               </div>
             ) : (
-              <div className="p-4 grid grid-cols-3 sm:grid-cols-5 gap-2">
-                {previews.map((src, i) => (
-                  <div key={src} className="relative aspect-square rounded-xl overflow-hidden border border-as-line bg-white">
+              <div className="p-4 grid grid-cols-4 sm:grid-cols-5 gap-2">
+                {previews.map((src, i) => {
+                  const failure = batchFailures?.failures.find(f => f.file === files[i])
+                  return (
+                  <div key={src} data-failed={failure ? '' : undefined} title={failure?.error} className={cn('relative aspect-square rounded-xl overflow-hidden border bg-white', failure?.retry ? 'border-rose-400 ring-2 ring-rose-300' : 'border-as-line')}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
+                    <img src={src} alt={`Photo ${i + 1}`} className={cn('w-full h-full object-cover', failure && !failure.retry && 'opacity-50')} />
+                    {/* A photo without a car is simply left out (not charged): a quiet tag, no alarm. */}
+                    <span className={cn('absolute bottom-1 left-1 rounded-md px-1.5 py-0.5 text-[10px] leading-tight font-semibold text-white', failure?.retry ? 'bg-rose-600' : 'bg-charcoal/60', failure && !failure.retry && 'right-1 text-center')}>
+                      {failure && !failure.retry ? tr('Pas de voiture') : i + 1}
+                    </span>
                     <button
                       onClick={e => { e.stopPropagation(); removeFile(i) }}
                       aria-label={tr('Retirer cette photo')}
@@ -710,7 +834,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                ))}
+                  )
+                })}
                 {files.length < MAX_PHOTOS && (
                   <button
                     onClick={e => { e.stopPropagation(); fileInputRef.current?.click() }}
@@ -728,10 +853,31 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               user, instead of only in the generic error box further down the page which they'd
               have to keep scrolling to find. */}
           {(uploadError || (files.length === 0 && gen.status === 'error')) && (
-            <p className="order-1 lg:order-none -mt-3 text-sm text-rose-600 text-center">
+            <p role="alert" className="order-1 lg:order-none -mt-3 text-sm text-rose-600 text-center">
               {uploadError ?? gen.error}
             </p>
           )}
+
+          {/* Left after the automatic retry (rare): one line and one button, which sends those photos
+              alone, never the renders already made. The reason stays on the thumbnail's tooltip. */}
+          {batchFailures && (() => {
+            const retry = batchFailures.failures.filter(f => f.retry && files.includes(f.file)).map(f => f.file)
+            if (retry.length === 0) return null
+            const cost = retry.length * (featureCosts.imageGeneration ?? 1)
+            return (
+              <div role="alert" className="order-1 lg:order-none -mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-amber-50 border border-amber-200 px-4 py-2.5 text-sm text-amber-900">
+                <span>{tr('{0} photo{1} à relancer', [retry.length, retry.length > 1 ? 's' : ''])}</span>
+                <button
+                  onClick={() => void handleGenerate(retry)}
+                  disabled={!canGenerate}
+                  className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl bg-white border border-amber-300 font-semibold hover:bg-amber-100 disabled:opacity-50"
+                >
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  {tr('Relancer · {0} crédit{1}', [cost, cost > 1 ? 's' : ''])}
+                </button>
+              </div>
+            )
+          })()}
 
           <input
             ref={fileInputRef}
@@ -749,7 +895,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           {/* Result */}
           {selected && (
             <div className="order-2 lg:order-none rounded-3xl border border-as-line bg-white overflow-hidden shadow-sm">
-              <div className="flex items-center justify-between px-5 py-3.5 border-b border-as-line">
+              <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-as-line">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-as-amber" />
                   <span className="font-semibold text-sm text-as-amber">
@@ -761,7 +907,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                     </span>
                   )}
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 [&>button]:whitespace-nowrap">
                   {selected.kind === 'generate' && (
                     <button
                       onClick={() => {
@@ -778,6 +924,19 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                       )}
                       <Clapperboard className="w-3.5 h-3.5" />{tr('Kit marketing')}</button>
                   )}
+                  {/* The whole batch in one zip: a dealer publishes every photo of the car. */}
+                  {versions.length > 1 && (
+                    <button
+                      onClick={() => void downloadAll()}
+                      disabled={!!zipProgress}
+                      className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl border border-as-line text-as-amber hover:bg-as-cream text-xs font-semibold transition-all disabled:opacity-60"
+                    >
+                      {zipProgress ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FolderDown className="w-3.5 h-3.5" />}
+                      {zipProgress
+                        ? tr('Préparation {0}/{1}', [zipProgress.done, zipProgress.total])
+                        : tr('Tout télécharger ({0})', [versions.length])}
+                    </button>
+                  )}
                   <button
                     onClick={handleDownload}
                     className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink text-xs font-semibold transition-all"
@@ -786,12 +945,16 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 </div>
               </div>
 
+              {zipMessage && (
+                <p role="status" className="px-5 py-2 border-b border-as-line text-xs text-amber-800 bg-amber-50">{zipMessage}</p>
+              )}
+
               {/* Quick actions — horizontal scroll strip on mobile, vertical rail from sm+ */}
               <div className="flex sm:hidden gap-2 overflow-x-auto px-3 py-2.5 border-b border-as-line">
                 {[
                   { label: tr('Fond'),      icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
                   { label: tr('Prompt'),    icon: PenLine,    onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
-                  { label: tr('Régénérer'), icon: RefreshCw,  onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
+                  { label: tr('Régénérer'), icon: RefreshCw,  onClick: () => { if (canGenerate) regenerateSelected() },  disabled: !canGenerate },
                   { label: tr('Retoucher'), icon: Wand2,      onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                 ].map(action => (
                   <button
@@ -817,7 +980,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                   {[
                     { label: tr('Changer le fond'),    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
                     { label: tr('Modifier le prompt'), icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
-                    { label: tr('Régénérer'),          icon: RefreshCw, onClick: () => { if (canGenerate) handleGenerate() },  disabled: !canGenerate },
+                    { label: tr('Régénérer'),          icon: RefreshCw, onClick: () => { if (canGenerate) regenerateSelected() },  disabled: !canGenerate },
                     { label: tr('Retoucher'),          icon: Wand2,     onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                   ].map(action => (
                     <button
@@ -869,7 +1032,11 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                               <Image src={v.url} alt="" fill sizes="96px" className="object-cover" />
                             </div>
                           )}
-                          <p className="text-[10px] text-center text-as-muted py-1 truncate px-1">{tr('Version {0}', [i + 1])}</p>
+                          <p className="text-[10px] text-center text-as-muted py-1 truncate px-1">
+                            {v.photo
+                              ? (v.kind === 'retouch' ? tr('Photo {0} · retouche', [v.photo]) : tr('Photo {0}', [v.photo]))
+                              : tr('Version {0}', [i + 1])}
+                          </p>
                         </button>
                       ))}
                     </div>
@@ -965,11 +1132,6 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           {gen.status === 'error' && files.length > 0 && (
             <div role="alert" className="order-10 lg:order-none rounded-2xl bg-rose-50 border border-rose-200 px-5 py-4 text-sm text-rose-700">
               {gen.error}
-            </div>
-          )}
-          {partialError && (
-            <div role="alert" className="order-10 lg:order-none rounded-2xl bg-amber-50 border border-amber-200 px-5 py-4 text-sm text-amber-700">
-              {partialError}
             </div>
           )}
         </div>
@@ -1140,7 +1302,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           {/* Generate */}
           <button
             data-tour="generate"
-            onClick={handleGenerate}
+            onClick={() => void handleGenerate()}
             disabled={!canGenerate}
             className={cn(
               'order-7 lg:order-none w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-sm transition-all',
@@ -1167,7 +1329,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           </button>
 
           {gen.status === 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted leading-relaxed">{tr('L\'IA remplace l\'arrière-plan de vos photos, la voiture reste inchangée.')}<br />{tr('Comptez 30 à 90 secondes selon le nombre de photos.')}</p>
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted leading-relaxed">{tr('L\'IA remplace l\'arrière-plan de vos photos, la voiture reste inchangée.')}{files.length <= PARALLEL_RENDERS && <><br />{tr('Comptez 30 à 90 secondes selon le nombre de photos.')}</>}</p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
@@ -1179,7 +1341,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       {/* Blocking popup — the guaranteed-visible warning that a render is in progress and the
           user needs to wait, regardless of whether a previous result already fills the main
           content area (a first-ever generation has nothing else on screen to signal this). */}
-      {gen.status === 'loading' && <GeneratingModal />}
+      {gen.status === 'loading' && <GeneratingModal progress={progress} />}
 
       {creditError && (
         <PaywallModal
@@ -1211,16 +1373,29 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
 // there is nothing to cancel here: the fetch keeps running either way, so offering a "close"
 // affordance would just let the user believe they stopped something they didn't. It disappears
 // on its own the moment gen.status leaves 'loading', which is the real signal, not a timer.
-function GeneratingModal() {
+function GeneratingModal({ progress }: { progress: { done: number; total: number } | null }) {
   const tr = useTr()
+  const batch = progress && progress.total > 1 ? progress : null
+  // Four renders at a time, about a minute each.
+  const minutes = batch ? Math.max(1, Math.ceil(batch.total / PARALLEL_RENDERS)) : 0
   return (
     <>
       <div className="fixed inset-0 z-40 bg-charcoal/40 backdrop-blur-sm" />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div className="bg-white rounded-2xl w-full max-w-sm p-7 pointer-events-auto shadow-card text-center">
           <Loader2 className="w-9 h-9 mx-auto text-as-amber animate-spin mb-4" />
-          <h3 className="font-display font-semibold text-lg text-as-ink mb-2">{tr('Génération du rendu en cours')}</h3>
-          <p className="text-sm text-as-muted">{tr('Merci de patienter, ne fermez pas cette page.')}<br />{tr('Comptez 30 à 90 secondes.')}</p>
+          <h3 className="font-display font-semibold text-lg text-as-ink mb-2">
+            {batch ? tr('{0} / {1} photos prêtes', [batch.done, batch.total]) : tr('Génération du rendu en cours')}
+          </h3>
+          {batch && (
+            <div className="h-2 rounded-full bg-accent-100 overflow-hidden mb-3" role="progressbar" aria-valuemin={0} aria-valuemax={batch.total} aria-valuenow={batch.done}>
+              <div className="h-full bg-as-action transition-all duration-500" style={{ width: `${Math.max(4, (batch.done / batch.total) * 100)}%` }} />
+            </div>
+          )}
+          <p className="text-sm text-as-muted">
+            {tr('Merci de patienter, ne fermez pas cette page.')}<br />
+            {batch ? tr('Comptez environ {0} minute{1}.', [minutes, minutes > 1 ? 's' : '']) : tr('Comptez 30 à 90 secondes.')}
+          </p>
           <WaitingTips />
         </div>
       </div>

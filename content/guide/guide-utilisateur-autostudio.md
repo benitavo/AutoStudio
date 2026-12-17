@@ -63,7 +63,7 @@ Pour la séquence complète des photos d'une annonce : [les clichés qui font ve
 
 Dans l'**éditeur**, glissez vos photos dans la zone d'import ou cliquez pour les sélectionner.
 
-- jusqu'à **5 photos** par génération ;
+- jusqu'à **20 photos** par génération ;
 - formats acceptés : **JPG, PNG, WebP et HEIC** (photos d'iPhone) ;
 - jusqu'à **20 Mo** par photo : elles sont automatiquement redimensionnées avant l'envoi, sans perte visible pour le rendu.
 

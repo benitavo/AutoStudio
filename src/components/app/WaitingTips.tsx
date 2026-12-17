@@ -14,7 +14,7 @@ export function WaitingTips() {
     { icon: Wand2, text: tr('Un détail à changer ? Écrivez-le en une phrase sous le rendu : pas besoin de tout refaire.') },
     { icon: ImagePlus, text: tr('Importez la photo de votre showroom : elle devient le décor de toutes vos voitures.') },
     { icon: BadgeCheck, text: tr('Votre logo peut se poser tout seul sur chaque rendu.') },
-    { icon: Images, text: tr('Vous pouvez traiter jusqu’à 5 photos en une seule fois.') },
+    { icon: Images, text: tr('Vous pouvez traiter jusqu’à 20 photos en une seule fois : toute l’annonce d’un véhicule.') },
     { icon: Mic, text: tr('Les mains prises ? Dictez votre demande avec le micro.') },
   ]
   // A different first tip from one wait to the next.

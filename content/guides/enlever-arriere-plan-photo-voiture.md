@@ -82,7 +82,7 @@ Le plus souvent à cause de l'ombre manquante, des vitres qui montrent encore l'
 Oui, si elles sont ajourées : on doit voir le nouveau fond entre les branches. C'est une des zones où les outils automatiques se trompent le plus.
 
 **Peut-on enlever l'arrière-plan de plusieurs photos à la fois ?**
-Oui, la plupart des outils traitent des lots. Avec AutoStudio, jusqu'à cinq photos par génération, chacune dans le même décor.
+Oui, la plupart des outils traitent des lots. Avec AutoStudio, jusqu'à vingt photos par génération, chacune dans le même décor.
 
 ---
 

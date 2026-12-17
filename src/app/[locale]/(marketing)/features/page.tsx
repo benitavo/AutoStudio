@@ -18,7 +18,7 @@ export const revalidate = 60
 
 const TITLE = 'Fonctionnalités'
 const DESCRIPTION =
-  "Rendu de showroom à partir d'une photo de parc, votre propre fond et votre logo, retouche en une phrase, lots de cinq photos : tout ce que fait AutoStudio pour vos annonces."
+  "Rendu de showroom à partir d'une photo de parc, votre propre fond et votre logo, retouche en une phrase, lots de vingt photos : tout ce que fait AutoStudio pour vos annonces."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -114,8 +114,8 @@ export default async function FeaturesPage() {
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
           <SectionHeading
             id="lot-title"
-            title="Cinq photos d'un coup, un seul fichier."
-            lead="Glissez toutes les vues d'un véhicule, ou cinq voitures différentes. Elles sont rendues en même temps, dans le même décor, en 30 à 90 secondes. Dans la bibliothèque, téléchargez une photo ou tout un lot en un fichier zip."
+            title="Toute l'annonce d'un coup, un seul fichier."
+            lead="Glissez toutes les vues d'un véhicule, jusqu'à vingt photos. Elles sont rendues dans le même décor, quatre à la fois, en quelques minutes. Téléchargez ensuite tout le lot en un fichier zip."
           />
           <BatchGrid />
         </div>

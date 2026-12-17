@@ -6,7 +6,7 @@ import { trKey } from '@/i18n/tr-core'
 import { BatchGrid } from './BatchGrid'
 import { TimeCalculator } from './BatchCalculator'
 
-// The dealer's own showroom and logo, then the batch of five photos: the home's content of
+// The dealer's own showroom and logo, then the batch of up to twenty photos: the home's content of
 // 13/12/2026 in the croquis layout. The demo's background is a dealer showroom photographed at an
 // angle, sent as is like the product does (public/compare/custom, ASSETS.md); the note says how to
 // shoot one so the car parks square.
@@ -64,9 +64,9 @@ export async function OwnBackground() {
         <div className="page-container">
           <div className="grid grid-cols-1 items-center gap-x-10 gap-y-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 id="lot-title" className={H2}>{tr('Cinq photos d\'un coup.')}</h2>
+              <h2 id="lot-title" className={H2}>{tr('Toute l\'annonce d\'un coup.')}</h2>
               <p className={cn('mt-4 text-base md:text-xl', SOFT)}>
-                {fr(tr('Glissez toutes les vues d’un véhicule, ou cinq voitures différentes. Elles sont rendues en même temps, dans le même décor : comptez de 30 à 90 secondes pour le lot, puis téléchargez tout en un fichier.'))}
+                {fr(tr('Glissez toutes les vues d’un véhicule, jusqu’à vingt photos. Elles sont rendues dans le même décor, quatre à la fois : quelques minutes pour toute l’annonce, puis téléchargez tout en un fichier.'))}
               </p>
             </div>
             <div className="lg:col-span-7">

@@ -1,7 +1,7 @@
 import { getTr } from '@/i18n/tr.server'
 
 // Several photos at once: four "before" photos of a mixed stock and their whole real renders in one
-// background (public/renders). Up to 5 photos per batch, rendered in parallel, 30 to 90 s for the batch.
+// background (public/renders). Up to 20 photos per batch, rendered four at a time.
 const CARS = ['citadine', 'suv', 'berline', 'sportive'] as const
 const BATCH_DECOR = 'showroom-nuit'
 
