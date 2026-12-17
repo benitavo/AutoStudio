@@ -17,6 +17,8 @@ export const CAR_BACKGROUNDS = [
     name: 'Showroom lumière',
     desc: 'Showroom vitré, sol de pierre clair, lumière du jour',
     image: '/background/showroom-lumiere.jpg',
+    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    example: '/compare/citadine/showroom-lumiere-md.webp',
     angled: '/background/showroom-lumiere-biais.jpg',
     seamless: false,
   },
@@ -25,6 +27,8 @@ export const CAR_BACKGROUNDS = [
     name: 'Studio noir',
     desc: 'Studio photo, fond noir infini, grande boîte à lumière',
     image: '/background/studio-noir.jpg',
+    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    example: '/compare/citadine/studio-noir-md.webp',
     angled: null,
     seamless: true,
   },
@@ -33,6 +37,8 @@ export const CAR_BACKGROUNDS = [
     name: 'Studio blanc',
     desc: 'Cyclorama blanc, lumière douce, rendu catalogue',
     image: '/background/studio-blanc.jpg',
+    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    example: '/compare/citadine/studio-blanc-md.webp',
     angled: null,
     seamless: true,
   },
@@ -41,6 +47,8 @@ export const CAR_BACKGROUNDS = [
     name: 'Showroom du soir',
     desc: 'Béton ciré, bois et éclairages LED chaleureux',
     image: '/background/showroom-nuit.jpg',
+    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    example: '/compare/citadine/showroom-nuit-md.webp',
     angled: '/background/showroom-nuit-biais.jpg',
     seamless: false,
   },

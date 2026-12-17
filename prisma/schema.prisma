@@ -485,13 +485,13 @@ model PricingConfig {
   freeCredits      Int      @default(3) // FREE plan's monthly allotment, reset by /api/cron/reset-free-credits
 
   essentialPrice   Int      @default(39)
-  essentialCredits Int      @default(100)
+  essentialCredits Int      @default(50)
 
   proPrice         Int      @default(99)
-  proCredits       Int      @default(300)
+  proCredits       Int      @default(150)
 
   businessPrice    Int      @default(199)
-  businessCredits  Int      @default(700)
+  businessCredits  Int      @default(350)
 
   // Yearly subscriptions (src/lib/billing-interval.ts): the price of a whole year, in euros,
   // about 40 % under twelve months. The year's credits are twelve times the monthly allotment,
@@ -500,17 +500,17 @@ model PricingConfig {
   proYearlyPrice       Int  @default(708)
   businessYearlyPrice  Int  @default(1428)
   // Mini, sold yearly only: miniCredits is its monthly allotment, miniYearlyPrice the year.
-  miniCredits          Int  @default(30)
+  miniCredits          Int  @default(15)
   miniYearlyPrice      Int  @default(120)
 
   pack1Price       Int      @default(19)
-  pack1Credits     Int      @default(50)
+  pack1Credits     Int      @default(20)
 
   pack2Price       Int      @default(49)
-  pack2Credits     Int      @default(150)
+  pack2Credits     Int      @default(55)
 
   pack3Price       Int      @default(99)
-  pack3Credits     Int      @default(400)
+  pack3Credits     Int      @default(115)
 
   // Promotional pricing — a single active promo at a time, editable from the admin pricing
   // page instead of a hardcoded banner/date, so it can be started, changed or stopped without

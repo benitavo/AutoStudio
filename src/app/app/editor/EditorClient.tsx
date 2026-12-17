@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
-  PenLine, Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
+  Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
   ImagePlus, BadgeCheck, HelpCircle, FolderDown,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -184,7 +184,6 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   const [marketingKitSeen, setMarketingKitSeen] = useState(true)
   const uploadSectionRef  = useRef<HTMLDivElement>(null)
   const styleSectionRef   = useRef<HTMLDivElement>(null)
-  const characteristicsRef = useRef<HTMLTextAreaElement>(null)
   const retouchInputRef    = useRef<HTMLInputElement>(null)
   // Set synchronously on the first click, before any await: the button's disabled state only
   // follows on the next render.
@@ -953,7 +952,6 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               <div className="flex sm:hidden gap-2 overflow-x-auto px-3 py-2.5 border-b border-as-line">
                 {[
                   { label: tr('Fond'),      icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
-                  { label: tr('Prompt'),    icon: PenLine,    onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
                   { label: tr('Régénérer'), icon: RefreshCw,  onClick: () => { if (canGenerate) regenerateSelected() },  disabled: !canGenerate },
                   { label: tr('Retoucher'), icon: Wand2,      onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                 ].map(action => (
@@ -979,7 +977,6 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 <div className="hidden sm:flex flex-col shrink-0 w-36 border-r border-as-line py-2">
                   {[
                     { label: tr('Changer le fond'),    icon: Palette,    onClick: () => focusAndScroll(styleSectionRef),        disabled: false },
-                    { label: tr('Modifier le prompt'), icon: PenLine,   onClick: () => focusAndScroll(characteristicsRef),     disabled: false },
                     { label: tr('Régénérer'),          icon: RefreshCw, onClick: () => { if (canGenerate) regenerateSelected() },  disabled: !canGenerate },
                     { label: tr('Retoucher'),          icon: Wand2,     onClick: () => focusAndScroll(retouchInputRef),        disabled: false },
                   ].map(action => (
@@ -1081,30 +1078,6 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             </div>
           )}
 
-          {/* Characteristics */}
-          <div className="order-6 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
-            <div className="px-5 py-4 border-b border-as-line flex items-center gap-2">
-              <PenLine className="w-4 h-4 text-as-amber" strokeWidth={1.75} />
-              <div className="flex-1">
-                <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Caractéristiques')}</h2>
-                <p className="text-xs text-as-muted mt-0.5">{tr('Précisez votre projet — optionnel')}</p>
-              </div>
-              <DictationButton onText={t => setCharacteristics(prev => appendDictation(prev, t))} onStatus={text => setDictation({ field: 'characteristics', text })} />
-            </div>
-            <div className="p-4">
-              <textarea
-                ref={characteristicsRef}
-                value={characteristics}
-                onChange={e => setCharacteristics(e.target.value)}
-                placeholder={tr('Ex : garder un léger reflet sur la carrosserie, cadrage serré sur l\'avant du véhicule…')}
-                rows={4}
-                className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 resize-none transition-all"
-              />
-              {dictation?.field === 'characteristics' && dictation.text && <p aria-live="polite" className="text-xs text-charcoal/60 italic mt-2">{dictation.text}</p>}
-              <p className="text-xs text-as-muted mt-2">{tr('Ces précisions seront transmises à l\'IA pour personnaliser le rendu.')}</p>
-            </div>
-          </div>
-
           {/* Tips */}
           <div className="order-9 lg:order-none rounded-2xl border border-as-line bg-as-cream p-5">
             <p className="text-[11px] font-semibold text-as-muted uppercase tracking-widest mb-3">{tr('Conseils photo')}</p>
@@ -1145,67 +1118,76 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Fond sélectionné')}</h2>
               <p className="text-xs text-as-muted mt-0.5">{tr('Choisissez le décor pour vos photos')}</p>
             </div>
-            <div className="p-3 flex flex-col gap-1">
-              {CAR_BACKGROUNDS.map(bg => (
-                <button
-                  key={bg.slug}
-                  onClick={() => setBackgroundSlug(bg.slug)}
-                  aria-pressed={backgroundSlug === bg.slug}
-                  className={cn(
-                    'flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
-                    backgroundSlug === bg.slug
-                      ? 'bg-as-cream border border-accent-300'
-                      : 'border border-transparent hover:bg-charcoal/[0.06] hover:border-as-line',
-                  )}
-                >
-                  <Image src={bg.image} alt="" width={44} height={44} className="w-11 h-11 rounded-lg object-cover shrink-0" />
-                  <div>
-                    <p className={cn(
-                      'text-sm font-semibold',
-                      backgroundSlug === bg.slug ? 'text-as-amber' : 'text-as-muted',
-                    )}>
+            {/* Big pictures, each decor with a car already in it: the dealer sees the result he will
+                get, not a 44 px swatch. */}
+            <div className="p-3 grid grid-cols-2 gap-2">
+              {CAR_BACKGROUNDS.map(bg => {
+                const on = backgroundSlug === bg.slug
+                return (
+                  <button
+                    key={bg.slug}
+                    onClick={() => setBackgroundSlug(bg.slug)}
+                    aria-pressed={on}
+                    title={tr(bg.desc)}
+                    className={cn(
+                      'group relative aspect-[4/3] rounded-xl overflow-hidden text-left transition-all',
+                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
+                      on ? 'ring-[3px] ring-accent-500 ring-offset-2' : 'ring-1 ring-as-line hover:ring-accent-300',
+                    )}
+                  >
+                    <Image src={bg.example} alt="" fill sizes="(max-width: 1024px) 50vw, 180px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2.5 pb-2 pt-6 text-[13px] font-semibold text-white">
                       {tr(bg.name)}
-                    </p>
-                    <p className="text-xs text-as-muted">{tr(bg.desc)}</p>
-                  </div>
-                </button>
-              ))}
+                    </span>
+                    {on && (
+                      <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-as-action text-as-ink flex items-center justify-center shadow">
+                        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                      </span>
+                    )}
+                  </button>
+                )
+              })}
 
               {/* The dealer's own background: a photo of the showroom, the workshop, the forecourt. */}
               <button
                 onClick={() => (customBg ? setBackgroundSlug('custom') : customBgInputRef.current?.click())}
                 aria-pressed={backgroundSlug === 'custom'}
                 className={cn(
-                  'flex items-center gap-3 px-4 py-3 rounded-xl text-left transition-all',
+                  'relative col-span-2 aspect-[8/3] rounded-xl overflow-hidden transition-all',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
                   backgroundSlug === 'custom'
-                    ? 'bg-as-cream border border-accent-300'
-                    : 'border border-dashed border-as-line hover:bg-charcoal/[0.06] hover:border-accent-300',
+                    ? 'ring-[3px] ring-accent-500 ring-offset-2'
+                    : customBg ? 'ring-1 ring-as-line hover:ring-accent-300' : 'border-2 border-dashed border-as-line hover:border-accent-400 bg-as-cream',
                 )}
               >
                 {customBg ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={customBg} alt="" className="w-11 h-11 rounded-lg object-cover shrink-0" />
+                  <>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={customBg} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2.5 pb-2 pt-6 text-left text-[13px] font-semibold text-white">
+                      {tr('Votre propre fond')}
+                    </span>
+                    {backgroundSlug === 'custom' && (
+                      <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-as-action text-as-ink flex items-center justify-center shadow">
+                        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                      </span>
+                    )}
+                  </>
                 ) : (
-                  <span className="w-11 h-11 rounded-lg bg-as-cream border border-as-line flex items-center justify-center shrink-0">
-                    <ImagePlus className="w-5 h-5 text-as-amber" strokeWidth={1.75} />
+                  <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 px-4 text-center">
+                    <ImagePlus className="w-6 h-6 text-as-amber" strokeWidth={1.75} />
+                    <span className="text-sm font-semibold text-as-ink">{tr('Votre propre fond')}</span>
+                    <span className="text-xs text-as-muted">{tr('Importez une photo de votre showroom ou de votre atelier')}</span>
                   </span>
                 )}
-                <div>
-                  <p className={cn('text-sm font-semibold', backgroundSlug === 'custom' ? 'text-as-amber' : 'text-as-muted')}>{tr('Votre propre fond')}</p>
-                  <p className="text-xs text-as-muted">
-                    {customBg ? tr('Votre photo, mémorisée sur cet appareil') : tr('Importez une photo de votre showroom ou de votre atelier')}
-                  </p>
-                </div>
               </button>
               {customBg && (
                 <button
                   onClick={() => customBgInputRef.current?.click()}
-                  className="self-start ml-4 mt-0.5 text-xs font-medium text-as-amber hover:text-as-ink underline underline-offset-2"
+                  className="col-span-2 justify-self-start ml-1 text-xs font-medium text-as-amber hover:text-as-ink underline underline-offset-2"
                 >{tr('Remplacer la photo du fond')}</button>
               )}
-              {customBgError && <p className="ml-4 text-xs text-rose-600">{customBgError}</p>}
+              {customBgError && <p className="col-span-2 ml-1 text-xs text-rose-600">{customBgError}</p>}
               <input
                 ref={customBgInputRef}
                 type="file"
