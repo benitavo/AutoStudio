@@ -1,14 +1,17 @@
 import type { MetadataRoute } from 'next'
-import { getAllArticles, SITE_URL } from '@/lib/blog'
+import { getAllArticles, articlePath, articleTranslations, SITE_URL } from '@/lib/blog'
 import { getGuide } from '@/lib/guide'
-import { getPublishedGuides } from '@/lib/guides'
+import { getPublishedGuides, guidePath, guideTranslations } from '@/lib/guides'
 import { localeAlternates } from '@/lib/seo'
+import { alternatesFor, sectionAlternates } from '@/lib/content-seo'
 import { routing, TRANSLATED_PATHS } from '@/i18n/routing-config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const articles = getAllArticles()
+  const articles = routing.locales.flatMap((l) => getAllArticles(l))
   const guide = getGuide()
-  const guides = getPublishedGuides()
+  const guides = routing.locales.flatMap((l) => getPublishedGuides(l))
+  // hreflang of a page from its alternates (absent when it exists in one language only).
+  const languagesOf = (a: { languages?: unknown }) => (a.languages ? { languages: a.languages as Record<string, string> } : {})
 
   const marketingPages: { path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }[] = [
     { path: '/pricing', changeFrequency: 'weekly', priority: 0.9 },
@@ -37,8 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: localeAlternates(path, l).languages },
       })),
     ),
-    { url: `${SITE_URL}/blog`, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${SITE_URL}/guides`, changeFrequency: 'weekly', priority: 0.8 },
+    // The blog's and the guides' index, in every language.
+    ...routing.locales.flatMap((l) => ['/blog', '/guides'].map((path) => {
+      const alt = sectionAlternates(path, l)
+      return { url: alt.canonical as string, changeFrequency: 'weekly' as const, priority: 0.8, alternates: languagesOf(alt) }
+    })),
     {
       url: `${SITE_URL}${guide.frontmatter.canonical}`,
       lastModified: guide.frontmatter.updated,
@@ -51,13 +57,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: page.priority,
     })),
     ...articles.map((article) => ({
-      url: `${SITE_URL}/blog/${article.frontmatter.slug}`,
+      url: `${SITE_URL}${articlePath(article)}`,
       lastModified: article.frontmatter.updated,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+      alternates: languagesOf(alternatesFor(article.frontmatter.lang, Object.fromEntries(Object.entries(articleTranslations(article)).map(([l, a]) => [l, `/blog/${a!.frontmatter.slug}`])))),
     })),
     ...guides.map((g) => ({
-      url: `${SITE_URL}/guides/${g.frontmatter.slug}`,
+      url: `${SITE_URL}${guidePath(g)}`,
+      alternates: languagesOf(alternatesFor(g.frontmatter.lang, Object.fromEntries(Object.entries(guideTranslations(g)).map(([l, t]) => [l, `/guides/${t!.frontmatter.slug}`])))),
       lastModified: g.frontmatter.date,
       changeFrequency: 'monthly' as const,
       priority: 0.7,

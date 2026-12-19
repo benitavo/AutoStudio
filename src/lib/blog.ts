@@ -5,9 +5,25 @@ import type { RootContent, Paragraph, Blockquote, Heading, PhrasingContent } fro
 import { parseMarkdown, textContent, nodesToHtml, inlineToHtml, collectLinks, splitLeadingStrong, SITE_URL } from '@/lib/markdown'
 import type { ContentSegment, FaqItem } from '@/lib/markdown'
 
+import { routing, localizedPath, type Locale } from '@/i18n/routing-config'
+
 export { SITE_URL }
 export type { FaqItem }
+
+// French articles sit in content/blog, the other languages in content/blog/<locale>. Each language
+// has its own articles (own slug, written for its market); `ref` ties the versions of one subject
+// together for hreflang and the language menu.
 const BLOG_DIR = path.join(process.cwd(), 'content/blog')
+
+/**
+ * The languages whose articles and guides are read: all of them, except in the offline check
+ * (scripts/check-content.ts), where CONTENT_LOCALES=en,es narrows it to the languages being written.
+ */
+export function contentLocales(): readonly Locale[] {
+  const only = process.env.CONTENT_LOCALES?.split(',').map((l) => l.trim())
+  return only ? routing.locales.filter((l) => only.includes(l)) : routing.locales
+}
+const blogDir = (locale: Locale) => (locale === 'fr' ? BLOG_DIR : path.join(BLOG_DIR, locale))
 
 export interface BlogFrontmatter {
   title: string
@@ -25,6 +41,10 @@ export interface BlogFrontmatter {
   featured: boolean
   image: string
   imageAlt: string
+  /** Same value in every language version of a subject; absent on a subject written in one language. */
+  ref?: string
+  /** The language, from the folder the file is in. */
+  lang: Locale
 }
 
 const REQUIRED_FIELDS: (keyof BlogFrontmatter)[] = [
@@ -48,7 +68,7 @@ function toIsoDateString(value: unknown, field: string, file: string): string {
   throw new Error(`[blog] ${file}: "${field}" invalide`)
 }
 
-function validateFrontmatter(data: Record<string, unknown>, file: string): BlogFrontmatter {
+function validateFrontmatter(data: Record<string, unknown>, file: string, lang: Locale): BlogFrontmatter {
   for (const field of REQUIRED_FIELDS) {
     const value = data[field]
     const missing =
@@ -58,19 +78,41 @@ function validateFrontmatter(data: Record<string, unknown>, file: string): BlogF
       throw new Error(`[blog] ${file}: champ de frontmatter manquant ou vide — "${field}"`)
     }
   }
+  if (data.ref !== undefined && (typeof data.ref !== 'string' || !/^[a-z0-9-]+$/.test(data.ref))) {
+    throw new Error(`[blog] ${file}: "ref" doit être un identifiant en minuscules et tirets`)
+  }
   return {
     ...data,
+    lang,
     date: toIsoDateString(data.date, 'date', file),
     updated: toIsoDateString(data.updated, 'updated', file),
   } as unknown as BlogFrontmatter
 }
 
-function isCalloutTerrain(node: RootContent): node is Blockquote {
+/** The words that open the field-note callout (a blockquote starting with them in bold), by language. */
+export const CALLOUT_LABEL: Record<Locale, string> = {
+  fr: 'Retour de terrain',
+  en: 'From the field',
+  es: 'Desde el terreno',
+  pt: 'No terreno',
+  it: 'Dal campo',
+}
+
+/** The H2 that opens an article's questions (rendered as a FAQ, and as FAQPage data), by language. */
+export const FAQ_HEADING: Record<Locale, string> = {
+  fr: 'Questions fréquentes',
+  en: 'Frequently asked questions',
+  es: 'Preguntas frecuentes',
+  pt: 'Perguntas frequentes',
+  it: 'Domande frequenti',
+}
+
+function isCalloutTerrain(node: RootContent, locale: Locale): node is Blockquote {
   if (node.type !== 'blockquote') return false
   const first = node.children[0]
   if (!first || first.type !== 'paragraph') return false
   const firstInline = first.children[0]
-  return !!firstInline && firstInline.type === 'strong' && textContent(firstInline).trim() === 'Retour de terrain'
+  return !!firstInline && firstInline.type === 'strong' && textContent(firstInline).trim() === CALLOUT_LABEL[locale]
 }
 
 function calloutBodyHtml(node: Blockquote): string {
@@ -78,8 +120,8 @@ function calloutBodyHtml(node: Blockquote): string {
   return inlineToHtml(splitLeadingStrong(paragraph).rest)
 }
 
-function isFaqHeading(node: RootContent): node is Heading {
-  return node.type === 'heading' && node.depth === 2 && textContent(node).trim().toLowerCase() === 'questions fréquentes'
+function isFaqHeading(node: RootContent, locale: Locale): node is Heading {
+  return node.type === 'heading' && node.depth === 2 && textContent(node).trim().toLowerCase() === FAQ_HEADING[locale].toLowerCase()
 }
 
 function isCtaParagraph(node: RootContent): node is Paragraph {
@@ -124,7 +166,7 @@ function assertInternalLinksResolve(nodes: RootContent[], file: string, targets:
  * "Questions fréquentes" block (also returned as FAQ items for the JSON-LD) and the closing CTA.
  * Shared by the blog and the guides (src/lib/guides.ts).
  */
-export function parseArticleBody(body: string, file: string, targets: LinkTargets): { segments: BlogSegment[]; faqItems: FaqItem[] } {
+export function parseArticleBody(body: string, file: string, targets: LinkTargets, locale: Locale = 'fr'): { segments: BlogSegment[]; faqItems: FaqItem[] } {
   const tree = parseMarkdown(body)
   const nodes = tree.children
 
@@ -150,13 +192,13 @@ export function parseArticleBody(body: string, file: string, targets: LinkTarget
       continue
     }
 
-    if (isCalloutTerrain(node)) {
+    if (isCalloutTerrain(node, locale)) {
       flush()
-      segments.push({ type: 'callout', label: 'Retour de terrain', html: calloutBodyHtml(node) })
+      segments.push({ type: 'callout', label: CALLOUT_LABEL[locale], html: calloutBodyHtml(node) })
       continue
     }
 
-    if (isFaqHeading(node)) {
+    if (isFaqHeading(node, locale)) {
       flush()
       let j = i + 1
       const items: FaqItem[] = []
@@ -194,39 +236,67 @@ export function parseArticleBody(body: string, file: string, targets: LinkTarget
 
 let cache: BlogArticle[] | null = null
 
+/** Every article of every language, newest first. Throws on any invalid file (the build fails). */
 export function getAllArticlesUnfiltered(): BlogArticle[] {
   if (cache) return cache
 
-  const files = fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.md'))
-  const parsed = files.map((file) => {
-    const raw = fs.readFileSync(path.join(BLOG_DIR, file), 'utf-8')
-    const { data, content } = matter(raw)
-    const frontmatter = validateFrontmatter(data, file)
-    return { file, frontmatter, content }
+  const parsed = contentLocales().flatMap((lang) => {
+    const dir = blogDir(lang)
+    if (!fs.existsSync(dir)) return []
+    return fs.readdirSync(dir).filter((f) => f.endsWith('.md')).map((name) => {
+      const file = lang === 'fr' ? name : `${lang}/${name}`
+      const raw = fs.readFileSync(path.join(dir, name), 'utf-8')
+      const { data, content } = matter(raw)
+      const frontmatter = validateFrontmatter(data, file, lang)
+      if (`${frontmatter.slug}.md` !== name) throw new Error(`[blog] ${file}: le fichier doit s'appeler ${frontmatter.slug}.md`)
+      return { file, frontmatter, content }
+    })
   })
 
-  const knownSlugs = new Set(parsed.map((p) => p.frontmatter.slug))
+  // Links between articles carry the language's prefix (/blog/…, /en/blog/…): each must name an
+  // article of that language.
+  const targets: LinkTargets = Object.fromEntries(routing.locales.map((l) => [
+    `${localizedPath('/blog', l)}/`,
+    new Set(parsed.filter((p) => p.frontmatter.lang === l).map((p) => p.frontmatter.slug)),
+  ]))
+  const seen = new Set<string>()
+  for (const p of parsed) {
+    const key = `${p.frontmatter.lang}:${p.frontmatter.ref ?? `slug:${p.frontmatter.slug}`}`
+    if (seen.has(key)) throw new Error(`[blog] ${p.file}: deux articles ${p.frontmatter.lang} pour le même sujet ou le même slug (${key})`)
+    seen.add(key)
+  }
 
   const articles = parsed.map(({ file, frontmatter, content }) => {
-    const { segments, faqItems } = parseArticleBody(content, file, { '/blog/': knownSlugs })
+    const { segments, faqItems } = parseArticleBody(content, file, targets, frontmatter.lang)
     return { frontmatter, segments, faqItems }
   })
 
-  articles.sort((a, b) => (a.frontmatter.date < b.frontmatter.date ? 1 : -1))
+  articles.sort((a, b) => (a.frontmatter.date < b.frontmatter.date ? 1 : a.frontmatter.date > b.frontmatter.date ? -1 : a.frontmatter.title.localeCompare(b.frontmatter.title)))
   cache = articles
   return articles
 }
 
 /**
- * Publicly visible articles. Staggered-publishing (hiding posts whose `date` is in the
- * future) is intentionally disabled — all 7 articles are shown regardless of date.
- * To re-enable the SEO rollout calendar from README-strategie-seo.md, filter here on
- * `a.frontmatter.date <= new Date().toISOString().slice(0, 10)`.
+ * The articles of one language. Staggered publishing (hiding posts whose `date` is in the future)
+ * is intentionally disabled: every article is shown regardless of date. To re-enable it, filter
+ * here on `a.frontmatter.date <= new Date().toISOString().slice(0, 10)`.
  */
-export function getAllArticles(): BlogArticle[] {
-  return getAllArticlesUnfiltered()
+export function getAllArticles(locale: Locale = 'fr'): BlogArticle[] {
+  return getAllArticlesUnfiltered().filter((a) => a.frontmatter.lang === locale)
 }
 
-export function getArticleBySlug(slug: string): BlogArticle | null {
-  return getAllArticles().find((a) => a.frontmatter.slug === slug) ?? null
+export function getArticleBySlug(slug: string, locale: Locale = 'fr'): BlogArticle | null {
+  return getAllArticles(locale).find((a) => a.frontmatter.slug === slug) ?? null
+}
+
+/** The page of an article: /blog/<slug> in French, /<locale>/blog/<slug> otherwise. */
+export function articlePath(article: BlogArticle): string {
+  return localizedPath(`/blog/${article.frontmatter.slug}`, article.frontmatter.lang)
+}
+
+/** The versions of an article's subject, by language (itself included). */
+export function articleTranslations(article: BlogArticle): Partial<Record<Locale, BlogArticle>> {
+  const { ref, lang } = article.frontmatter
+  if (!ref) return { [lang]: article }
+  return Object.fromEntries(getAllArticlesUnfiltered().filter((a) => a.frontmatter.ref === ref).map((a) => [a.frontmatter.lang, a]))
 }

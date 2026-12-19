@@ -7,9 +7,9 @@ import { fr } from '@/lib/typo'
 // The pieces shared by the blog, the photo guides and the user guide: breadcrumbs, an article's
 // header and the cards of an index. Light pages, one reading column.
 
-export function Breadcrumbs({ items }: { items: { href?: string; label: string }[] }) {
+export function Breadcrumbs({ items, label = "Fil d'Ariane" }: { items: { href?: string; label: string }[]; label?: string }) {
   return (
-    <nav aria-label="Fil d'Ariane" className="text-sm text-as-muted">
+    <nav aria-label={label} className="text-sm text-as-muted">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((item, i) => (
           <li key={item.label} className="flex min-w-0 items-center gap-2">
@@ -33,8 +33,10 @@ export function ArticleHeader({
   description,
   meta,
   image,
+  breadcrumbLabel,
 }: {
   breadcrumbs: { href?: string; label: string }[]
+  breadcrumbLabel?: string
   category?: string
   title: string
   description: string
@@ -43,7 +45,7 @@ export function ArticleHeader({
 }) {
   return (
     <header>
-      <Breadcrumbs items={breadcrumbs} />
+      <Breadcrumbs items={breadcrumbs} label={breadcrumbLabel} />
       {category && <p className="mt-8 text-sm font-semibold text-as-amber">{category}</p>}
       <h1 className={cn('font-display text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1.0] text-ink', category ? 'mt-2' : 'mt-8')}>
         {fr(title)}
@@ -90,5 +92,10 @@ export function ArticleCard({
 }
 
 export function formatDateFr(iso: string) {
-  return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+  return formatDate(iso, 'fr-FR')
+}
+
+/** A date written out in a language (BCP 47 tag, tr.intl): « 17 décembre 2026 », "17 December 2026". */
+export function formatDate(iso: string, intl: string) {
+  return new Date(iso).toLocaleDateString(intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }

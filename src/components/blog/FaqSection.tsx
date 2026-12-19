@@ -2,10 +2,10 @@ import type { FaqItem } from '@/lib/markdown'
 
 // The questions at the end of an article: every answer shown (they are short, and search engines
 // read them with the page's FAQPage data).
-export function FaqSection({ items, showHeading = true }: { items: FaqItem[]; showHeading?: boolean }) {
+export function FaqSection({ items, showHeading = true, heading = 'Questions fréquentes' }: { items: FaqItem[]; showHeading?: boolean; heading?: string }) {
   return (
     <div className="not-prose my-8">
-      {showHeading && <h2 className="font-display mb-4 text-[1.875rem] font-extrabold leading-tight text-ink">Questions fréquentes</h2>}
+      {showHeading && <h2 className="font-display mb-4 text-[1.875rem] font-extrabold leading-tight text-ink">{heading}</h2>}
       <dl className="divide-y divide-as-line border-y border-as-line">
         {items.map(item => (
           <div key={item.question} className="py-4">

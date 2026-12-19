@@ -92,7 +92,7 @@ function assertNoTopLevelH1(nodes: RootContent[]) {
 }
 
 function assertInternalLinksResolve(nodes: RootContent[]) {
-  const blogSlugs = new Set(getAllArticlesUnfiltered().map((a) => a.frontmatter.slug))
+  const blogSlugs = new Set(getAllArticlesUnfiltered().filter((a) => a.frontmatter.lang === 'fr').map((a) => a.frontmatter.slug))
   const links: string[] = []
   for (const node of nodes) collectLinks(node, links)
   for (const url of links) {

@@ -1,0 +1,39 @@
+# Blog et guides en cinq langues
+
+Depuis le 17/12/2026, le blog et les guides photo existent en français, anglais (Royaume-Uni),
+espagnol (Espagne), portugais (Portugal) et italien. Chaque langue a ses propres pages, écrites pour
+son marché (plateformes, vocabulaire, règles locales) : ce ne sont pas des traductions mot à mot.
+
+## Où sont les fichiers
+
+| Langue | Blog | Guides | Adresse |
+|---|---|---|---|
+| fr | `content/blog/*.md` | `content/guides/*.md` | `/blog/<slug>`, `/guides/<slug>` |
+| en, es, pt, it | `content/blog/<langue>/*.md` | `content/guides/<langue>/*.md` | `/<langue>/blog/<slug>` |
+
+- Le nom du fichier est le slug, propre à chaque langue.
+- `ref` (même valeur dans toutes les langues d'un même sujet) relie les versions : balises hreflang,
+  plan du site, et menu des langues qui mène à la bonne traduction. Un sujet sans `ref` n'existe
+  que dans sa langue (les 26 pages françaises d'origine).
+- `categorie` d'un guide reste l'un des quatre noms français (`Photo et préparation`, `Studio et
+  décors`, `Outils et IA`, `Annonces et diffusion`), affiché traduit.
+- Liens internes avec le préfixe de la langue (`/en/guides/…`) et seulement vers des pages de la
+  même langue. Une adresse française demandée sous une autre langue (`/en/blog/<slug-français>`)
+  renvoie vers la page française.
+- Fin de page obligatoire : titre de FAQ exact de la langue (`Questions fréquentes`, `Frequently
+  asked questions`, `Preguntas frecuentes`, `Perguntas frequentes`, `Domande frequenti`), puis
+  `---` et un paragraphe en italique (appel à l'action). Encadré terrain : `Retour de terrain`,
+  `From the field`, `Desde el terreno`, `No terreno`, `Dal campo`.
+- Pas de tiret cadratin, pas de chiffre ni de témoignage inventé, pas de prix.
+
+## Contrôle
+
+`npm run check:content` (ou `CONTENT_LOCALES=en npx tsx scripts/check-content.ts` pour une langue) :
+frontmatter, liens internes, images, FAQ, appel à l'action, sujets auxquels il manque une langue.
+Le build refait les contrôles de base et échoue sur une page invalide.
+
+## Images
+
+Les nouvelles pages utilisent les vrais rendus du dépôt (`public/compare/<voiture>/<décor>.webp`)
+et des grilles 2×2 faites à partir d'eux (`public/guides/images/grille-*.webp`), sans appel payant.
+Les photos « avant » sont des exemples générés : les légendes le disent.

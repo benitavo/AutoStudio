@@ -10,7 +10,8 @@ function escapeXml(value: string): string {
 }
 
 export function GET() {
-  const articles = getAllArticles()
+  // The French articles (the feed's language); each edition's articles are in its own sitemap entries.
+  const articles = getAllArticles('fr')
 
   const items = articles.map((article) => {
     const { title, description, slug, date } = article.frontmatter

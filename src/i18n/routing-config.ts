@@ -1,8 +1,10 @@
 import { defineRouting } from 'next-intl/routing'
 
 // French at the root, the other languages under their prefix (/en, /es, /pt, /it). Translated:
-// the home page, the pricing, sign-up and sign-in, the app. The articles, guides and legal pages
-// are written in French only: their prefixed URLs redirect to the French page (middleware.ts).
+// the home page, the pricing, sign-up and sign-in, the app, the blog and the photo guides (each
+// language has its own articles, content/blog/<locale> and content/guides/<locale>). The legal
+// pages and the other inner pages are written in French only: their prefixed URLs redirect to the
+// French page (middleware.ts).
 // /de existed once, untranslated, and redirects for good (RETIRED_LOCALES there).
 export const routing = defineRouting({
   locales: ['fr', 'en', 'es', 'pt', 'it'],
@@ -24,6 +26,17 @@ export const LOCALE_NAMES: Record<Locale, string> = { fr: 'Français', en: 'Engl
 
 /** The marketing pages that exist in every language. */
 export const TRANSLATED_PATHS: readonly string[] = ['/', '/pricing']
+
+/**
+ * The sections written in every language: their index exists everywhere, their articles are each
+ * language's own (an article missing from a language sends to the French one, see the pages).
+ */
+export const TRANSLATED_SECTIONS: readonly string[] = ['/blog', '/guides']
+
+/** Whether a page (path without the language prefix) is served in every language. */
+export function isTranslatedPath(path: string): boolean {
+  return TRANSLATED_PATHS.includes(path) || TRANSLATED_SECTIONS.some(s => path === s || path.startsWith(`${s}/`))
+}
 
 /** '/es/pricing' → ['es', '/pricing'], '/pricing' → ['fr', '/pricing']. */
 export function splitLocale(pathname: string): [Locale, string] {

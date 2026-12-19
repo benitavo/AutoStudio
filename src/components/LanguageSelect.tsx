@@ -3,7 +3,7 @@
 import { Globe } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTr } from '@/i18n/tr'
-import { LOCALE_NAMES, TRANSLATED_PATHS, localizedPath, routing, splitLocale, type Locale } from '@/i18n/routing'
+import { LOCALE_NAMES, TRANSLATED_PATHS, TRANSLATED_SECTIONS, localizedPath, routing, splitLocale, type Locale } from '@/i18n/routing'
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from '@/i18n/detect'
 
 // The language menu: a native list, so it works the same on a phone. A full page load follows the
@@ -16,8 +16,15 @@ export function LanguageSelect({ dark, className }: { dark?: boolean; className?
     document.cookie = `${LOCALE_COOKIE}=${next}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`
     const { pathname, search, hash } = window.location
     const path = splitLocale(pathname)[1]
-    if (/^\/(app|signin|signup|forgot-password|reset-password|verify|check-email|auth)(\/|$)/.test(pathname)) window.location.reload()
-    else window.location.assign(TRANSLATED_PATHS.includes(path) ? `${localizedPath(path, next)}${search}${hash}` : localizedPath(next === 'fr' ? path : '/', next))
+    if (/^\/(app|signin|signup|forgot-password|reset-password|verify|check-email|auth)(\/|$)/.test(pathname)) return window.location.reload()
+    // An article or a guide names its own translations (hreflang links in the head): go there, on
+    // this host (the links name the production domain, a preview or a local server is another).
+    const translation = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${next}"]`)?.href
+    if (translation) return window.location.assign(new URL(translation).pathname)
+    if (TRANSLATED_PATHS.includes(path)) return window.location.assign(`${localizedPath(path, next)}${search}${hash}`)
+    // An article not written in that language: the section's index in it.
+    const section = TRANSLATED_SECTIONS.find(s => path === s || path.startsWith(`${s}/`))
+    window.location.assign(section ? localizedPath(section, next) : localizedPath(next === 'fr' ? path : '/', next))
   }
 
   return (

@@ -27,8 +27,8 @@ const COLUMNS = [
   {
     title: trKey('Ressources'),
     links: [
-      { href: '/guides', label: trKey('Guides photo'), frOnly: true },
-      { href: '/blog', label: trKey('Blog'), frOnly: true },
+      { href: '/guides', label: trKey('Guides photo') },
+      { href: '/blog', label: trKey('Blog') },
       { href: '/help', label: trKey('Aide'), frOnly: true },
       { href: '/book-a-demo', label: trKey('Réserver une démo'), frOnly: true },
     ],

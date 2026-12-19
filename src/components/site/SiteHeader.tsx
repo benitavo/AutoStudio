@@ -15,13 +15,13 @@ import { trKey } from '@/i18n/tr-core'
 
 // The one header of every public page, on the cream paper (Florelis' chart): sticky (it takes its
 // own room in the flow, so no page has to guess its height), opaque, with the trial button always
-// in reach. The home page and the pricing exist in every language; the other pages are written in
-// French only, so their links show on the French site only (`frOnly`).
+// in reach. The home page, the pricing, the guides and the blog exist in every language; the other
+// pages are written in French only, so their links show on the French site only (`frOnly`).
 export const NAV_LINKS = [
   { href: '/#exemples', label: trKey('Exemples') },
   { href: '/features', label: trKey('Fonctionnalités'), frOnly: true },
   { href: '/pricing', label: trKey('Tarifs') },
-  { href: '/guides', label: trKey('Guides photo'), frOnly: true },
+  { href: '/guides', label: trKey('Guides photo') },
   { href: '/#faq', label: trKey('FAQ') },
 ] as const
 
