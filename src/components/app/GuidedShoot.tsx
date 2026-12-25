@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils'
 import { useTr } from '@/i18n/tr'
 import { trKey } from '@/i18n/tr-core'
 import { validatePhotoFile } from '@/lib/photo-file'
+import { guidedFileName } from '@/lib/car-view'
 import {
   GUIDED_SHOTS, TILT_MAX, TILT_MIN, adviseHold, frameCrop, nextMissing, readHold,
   type GuidedShot, type Hold, type HoldAdvice,
@@ -221,7 +222,7 @@ export function GuidedShoot({ onDone }: { onDone: (files: File[]) => void }) {
       canvas.getContext('2d')?.drawImage(video, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height)
       const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92))
       if (!blob) { setError(tr('La photo n’a pas pu être prise. Réessayez.')); return }
-      review(new File([blob], `${index + 1}-${shot.id}.jpg`, { type: 'image/jpeg' }), advice)
+      review(new File([blob], guidedFileName(index, 'jpg'), { type: 'image/jpeg' }), advice)
     } finally {
       capturing.current = false
     }
@@ -230,7 +231,8 @@ export function GuidedShoot({ onDone }: { onDone: (files: File[]) => void }) {
   const pickNative = (file: File) => {
     const refused = validatePhotoFile(file, tr)
     if (refused) { setError(refused); return }
-    review(file, null)
+    // Named after its angle like the others: the editor picks the background by it (car-view.ts).
+    review(new File([file], guidedFileName(index, /\.([a-z]+)$/i.exec(file.name)?.[1] ?? 'jpg'), { type: file.type }), null)
   }
 
   const goTo = (i: number) => { setError(null); setDraft(null); setIndex(i); setPhase('shoot') }

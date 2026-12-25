@@ -3,9 +3,9 @@
 // (src/lib/carPrompts.ts), sent to Gemini. Every call is recorded in gemini-ledger.json with a
 // cautious cost estimate, and no call starts once the budget is spent.
 //
-//   npx tsx scripts/marketing/render.ts <car> <decor> [--recede=left|right|none] [--model=<id>] [--size=1K|2K] [--tag=x]
-//     (--recede: which way the car's length runs off, as the product's photo check reads it; a
-//     showroom is then sent at that angle, background-reference.server.ts)
+//   npx tsx scripts/marketing/render.ts <car> <decor> [--view=<angle>] [--model=<id>] [--size=1K|2K] [--tag=x]
+//     (--view: the side the car is photographed from, an id of src/lib/car-view.ts, `avant` by
+//     default; the decor is sent as seen from there)
 //   npx tsx scripts/marketing/render.ts --spent
 //   npx tsx scripts/marketing/render.ts --scene=<name> [--tag=x]   (an empty scene or a sample car
 //     photo from SCENES, text only)
@@ -23,7 +23,8 @@ import dotenv from 'dotenv'
 import sharp from 'sharp'
 import { buildBackgroundSwapPrompt, buildRetouchPrompt } from '../../src/lib/carPrompts'
 import { CAR_BACKGROUNDS } from '../../src/lib/carBackgrounds'
-import { loadBackgroundReference, type CarRecede } from '../../src/lib/background-reference.server'
+import { loadBackgroundReference } from '../../src/lib/background-reference.server'
+import { isCarView } from '../../src/lib/car-view'
 
 dotenv.config({ quiet: true })
 
@@ -88,9 +89,8 @@ async function main() {
   // --decor-file=<photo>: a dealer's own background (the editor's "Votre propre fond"), named by <decor>.
   const decorFile = opt('decor-file', '')
   const retouch = opt('retouch', '')
-  const recedeOpt = opt('recede', 'none')
-  if (!['left', 'right', 'none'].includes(recedeOpt)) throw new Error('--recede=left|right|none')
-  const recede = recedeOpt as CarRecede
+  const view = opt('view', 'avant')
+  if (!isCarView(view)) throw new Error('--view= : un angle de src/lib/car-view.ts')
   const bg = decorFile || retouch ? { slug: decor, image: '' } : CAR_BACKGROUNDS.find(b => b.slug === decor)
   if (scene && !SCENES[scene]) throw new Error(`scène inconnue : ${scene}`)
   if (!scene && (!car || !bg)) throw new Error('usage: render.ts <car> <decor> [--model=] [--size=] [--tag=]')
@@ -108,9 +108,8 @@ async function main() {
     // The product's prompt for this background: a seamless studio's leaves walls out.
     { text: buildBackgroundSwapPrompt(undefined, !decorFile && CAR_BACKGROUNDS.find(b => b.slug === decor)?.seamless ? 'seamless' : 'walls') },
     { inline_data: { mime_type: 'image/jpeg', data: await jpegBase64(carFile) } },
-    // A preset goes as the product sends it: a showroom at the car's angle (--recede=, read on the
-    // photo as the product's photo check reads it), a studio head-on.
-    { inline_data: { mime_type: 'image/jpeg', data: decorFile ? await jpegBase64(decorFile) : (await loadBackgroundReference(decor, recede)).base64 } },
+    // A preset goes as the product sends it: seen from the side the car is photographed from (--view=).
+    { inline_data: { mime_type: 'image/jpeg', data: decorFile ? await jpegBase64(decorFile) : (await loadBackgroundReference(decor, view)).base64 } },
   ]
   const generationConfig: Record<string, unknown> = { responseModalities: ['IMAGE', 'TEXT'], imageConfig: { aspectRatio: '4:3', ...(size ? { imageSize: size } : {}) } }
 

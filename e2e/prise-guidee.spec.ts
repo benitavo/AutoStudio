@@ -1,5 +1,6 @@
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
+import { GUIDED_SHOTS } from '../src/lib/guided-shots'
 import { collectErrors, creditsOf, deleteAccount, refuseCookies, resetSignupLimit } from './helpers'
 
 // The guided shoot on a phone, with Chrome's fake camera and simulated tilt: the seven angles,
@@ -106,6 +107,36 @@ test('les sept angles, un passé puis repris, arrivent dans l’éditeur sans d�
   await page.waitForTimeout(800)
   await snap(page, '08-choix-du-fond')
   expect(await creditsOf(email)).toEqual(before)
+})
+
+test('un fond pour chaque angle : montré pour chaque décor, demandé pour chaque photo', async () => {
+  const angles = page.locator('[data-angles] img')
+  await expect(angles).toHaveCount(8)
+  for (const [name, slug] of [['Studio noir', 'studio-noir'], ['Showroom du soir', 'showroom-nuit']]) {
+    await page.getByRole('button', { name }).click()
+    await expect(angles.first()).toHaveAttribute('src', new RegExp(slug))
+    await angles.last().scrollIntoViewIfNeeded()
+    for (const img of await angles.all()) {
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(0)
+    }
+    await snap(page, `12-angles-${slug}`)
+  }
+  // The render itself is answered here: nothing reaches the server, no credit is spent.
+  const asked: string[] = []
+  await page.route('**/api/me', async route => {
+    const response = await route.fetch()
+    await route.fulfill({ response, json: { ...(await response.json()), monthlyCredits: 50 } })
+  })
+  await page.route('**/api/background-swap', async route => {
+    const { images, backgroundSlug } = route.request().postDataJSON()
+    asked.push(`${backgroundSlug}/${images[0].view}`)
+    await route.fulfill({ json: { results: [{ index: 0, photoId: `faux-${asked.length}`, enhancedUrl: '/compare/citadine/showroom-nuit.webp' }] } })
+  })
+  await page.getByRole('button', { name: /Générer mes 7 rendus/ }).click()
+  await expect.poll(() => asked.length).toBe(7)
+  expect(asked.sort()).toEqual(GUIDED_SHOTS.map(s => `showroom-nuit/${s.id}`).sort())
+  await page.unroute('**/api/background-swap')
+  await page.unroute('**/api/me')
 })
 
 test('téléphone à l’horizontale : tout tient à l’écran ; fermer garde les photos prises', async () => {

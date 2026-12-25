@@ -2,15 +2,12 @@
 // for AutoStudio (scripts/marketing/render.ts --scene=fond-*), so their rights are clear; the
 // former ones (neon garage, hangar, car park, empty room) looked cheap.
 //
-// What the model receives (2026-12-14): the model keeps the viewpoint of the room picture it gets,
-// so a showroom photographed head-on put a car seen in three-quarter view askew to its walls and
-// floor joints. A showroom therefore also has `angled`: the same style of room seen at an angle,
-// its long walls (the glass) running off to the right, made once (a car generated parked along the
-// glass, then removed: scripts/marketing, ASSETS.md); its mirror serves a car running off to the
-// left (background-reference.server.ts). `image` stays the head-on room, for a car seen from the
-// front, the side or the back, and the editor's thumbnail. A seamless studio has no wall or joint
-// to align with (`angled: null`), and `seamless` keeps the parking clause, which speaks of walls
-// and joints, out of its prompt (carPrompts.ts).
+// What the model receives (2026-12-25): the model keeps the viewpoint of the room picture it gets,
+// so every decor also exists seen from each side of the car, same height and distance as the guided
+// shoot (public/background/angles/<slug>/<view>.jpg, background-reference.server.ts). Those rooms
+// are modelled in 3D after these four decors (scripts/marketing/decor_views.py). `image` is the
+// decor's own picture. `seamless`, a studio without walls or joints, keeps the parking clause, which
+// speaks of them, out of its prompt (carPrompts.ts).
 export const CAR_BACKGROUNDS = [
   {
     slug: 'showroom-lumiere',
@@ -19,7 +16,6 @@ export const CAR_BACKGROUNDS = [
     image: '/background/showroom-lumiere.jpg',
     /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
     example: '/compare/citadine/showroom-lumiere-md.webp',
-    angled: '/background/showroom-lumiere-biais.jpg',
     seamless: false,
   },
   {
@@ -29,7 +25,6 @@ export const CAR_BACKGROUNDS = [
     image: '/background/studio-noir.jpg',
     /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
     example: '/compare/citadine/studio-noir-md.webp',
-    angled: null,
     seamless: true,
   },
   {
@@ -39,7 +34,6 @@ export const CAR_BACKGROUNDS = [
     image: '/background/studio-blanc.jpg',
     /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
     example: '/compare/citadine/studio-blanc-md.webp',
-    angled: null,
     seamless: true,
   },
   {
@@ -49,7 +43,6 @@ export const CAR_BACKGROUNDS = [
     image: '/background/showroom-nuit.jpg',
     /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
     example: '/compare/citadine/showroom-nuit-md.webp',
-    angled: '/background/showroom-nuit-biais.jpg',
     seamless: false,
   },
 ] as const

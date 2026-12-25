@@ -1,47 +1,64 @@
-// Offline check of the room picture sent with a car (background-reference.server.ts): a showroom is
-// sent at the angle the car is seen at, so the car ends up parked square to its walls (the model
-// keeps the viewpoint of the room it gets). No network, no cost.
+// Offline check of the room picture sent with a car (background-reference.server.ts, car-view.ts):
+// every decor has its picture for every view, and each photo gets the one of its own side.
+// No network, no cost.
 //   npm run check:backgrounds
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
 import { loadBackgroundReference } from '../src/lib/background-reference.server'
-
-async function pixels(base64: string) {
-  return sharp(Buffer.from(base64, 'base64')).resize(64, 48, { fit: 'fill' }).greyscale().raw().toBuffer()
-}
+import { CAR_VIEWS, chooseView, guidedFileName, viewFromReading, viewOfFileName } from '../src/lib/car-view'
+import { GUIDED_SHOTS } from '../src/lib/guided-shots'
 
 async function main() {
-  for (const b of CAR_BACKGROUNDS) {
-    const showroom = b.slug.startsWith('showroom')
-    assert.equal(!!b.angled, showroom, `${b.slug} : pièce en biais pour un showroom seulement`)
+  assert.equal(CAR_VIEWS.length, 8)
 
-    for (const recede of [null, 'none'] as const) {
-      const r = await loadBackgroundReference(b.slug, recede)
-      assert.equal(r.view, 'head-on', `${b.slug} ${recede} : de face`)
-      assert.equal(r.mimeType, 'image/jpeg')
+  // Every picture exists, in 4:3 like the guided photos, and none is another one's copy.
+  for (const b of CAR_BACKGROUNDS) {
+    const seen = new Set<string>()
+    for (const { id } of CAR_VIEWS) {
+      const r = await loadBackgroundReference(b.slug, id)
+      const { width = 0, height = 0, format } = await sharp(Buffer.from(r.base64, 'base64')).metadata()
+      assert.equal(format, 'jpeg', `${b.slug}/${id}`)
+      assert.ok(width >= 1200 && Math.abs(width / height - 4 / 3) < .01, `${b.slug}/${id} : ${width}x${height}`)
+      assert.equal(r.view, id)
+      seen.add(r.base64)
     }
-    const right = await loadBackgroundReference(b.slug, 'right')
-    const left = await loadBackgroundReference(b.slug, 'left')
-    if (!showroom) {
-      // A seamless studio has no wall to align with: always its head-on picture.
-      assert.equal(right.view, 'head-on', b.slug)
-      assert.equal(left.view, 'head-on', b.slug)
-      continue
-    }
-    assert.equal(right.view, 'angled-right', b.slug)
-    assert.equal(left.view, 'angled-left', b.slug)
-    // The left room is the right one mirrored: compare a small greyscale copy, column by column.
-    const [r, l] = await Promise.all([pixels(right.base64), pixels(left.base64)])
-    let diff = 0
-    for (let y = 0; y < 48; y++) for (let x = 0; x < 64; x++) diff += Math.abs(r[y * 64 + x] - l[y * 64 + (63 - x)])
-    assert.ok(diff / (64 * 48) < 6, `${b.slug} : la pièce de gauche est le miroir de celle de droite (écart ${diff / (64 * 48)})`)
-    const head = await pixels((await loadBackgroundReference(b.slug, 'none')).base64)
-    let other = 0
-    for (let i = 0; i < head.length; i++) other += Math.abs(head[i] - r[i])
-    assert.ok(other / head.length > 10, `${b.slug} : la pièce en biais n'est pas la pièce de face`)
+    assert.equal(seen.size, CAR_VIEWS.length, `${b.slug} : une image par angle`)
   }
-  assert.rejects(loadBackgroundReference('inconnu', null))
-  console.log('OK : décors de face pour les studios, en biais et en miroir pour les showrooms')
+  await assert.rejects(loadBackgroundReference('inconnu', 'avant'))
+  await assert.rejects(loadBackgroundReference('studio-noir', '../../secret'))
+
+  // The guided shoot's file names carry the view; any other name says nothing.
+  GUIDED_SHOTS.forEach((s, i) => assert.equal(viewOfFileName(guidedFileName(i, 'jpg')), s.id))
+  assert.equal(viewOfFileName(guidedFileName(0, 'HEIC')), 'avant')
+  for (const name of ['IMG_2041.jpg', '1-photo.jpg', 'avant.jpg', '']) assert.equal(viewOfFileName(name), undefined)
+
+  // What is seen on an imported photo. From the car's left front, its nose is on the left of the
+  // picture; from its left back, its tail is on the right.
+  const read = (nearEndSide: unknown, visibleEnd?: unknown, frontSide?: unknown) => viewFromReading({ nearEndSide, visibleEnd, frontSide })
+  assert.equal(read('left', 'front'), 'trois-quarts-avant-gauche')
+  assert.equal(read('right', 'front'), 'trois-quarts-avant-droit')
+  assert.equal(read('right', 'back'), 'trois-quarts-arriere-gauche')
+  assert.equal(read('left', 'back'), 'trois-quarts-arriere-droit')
+  assert.equal(read('none', 'front'), 'avant')
+  assert.equal(read('none', 'back'), 'arriere')
+  assert.equal(read('none', 'none', 'left'), 'profil-gauche')
+  assert.equal(read('none', 'none', 'right'), 'profil-droit')
+  // Half an answer keeps the right slant; no answer says nothing.
+  assert.equal(read('left'), 'trois-quarts-avant-gauche')
+  assert.equal(read('right', 'none'), 'trois-quarts-avant-droit')
+  assert.equal(read('none', 'none', 'none'), null)
+  assert.equal(read(undefined, 'front'), null)
+  assert.equal(read('up', 'front'), null)
+
+  // The guided step wins, unless the car clearly runs off the other way.
+  assert.equal(chooseView('profil-gauche', 'trois-quarts-avant-gauche'), 'profil-gauche')
+  assert.equal(chooseView('arriere', null), 'arriere')
+  assert.equal(chooseView('trois-quarts-avant-gauche', 'trois-quarts-avant-droit'), 'trois-quarts-avant-droit')
+  assert.equal(chooseView('trois-quarts-avant-gauche', 'avant'), 'trois-quarts-avant-gauche')
+  assert.equal(chooseView(undefined, 'arriere'), 'arriere')
+  assert.equal(chooseView(undefined, null), 'avant')
+
+  console.log('OK : un fond par angle pour chaque décor, choisi selon le côté photographié')
 }
 main().catch(err => { console.error(err); process.exit(1) })

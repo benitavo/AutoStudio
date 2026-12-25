@@ -4,6 +4,7 @@ import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { loadBackgroundReference } from '@/lib/background-reference.server'
+import { chooseView, isCarView } from '@/lib/car-view'
 import { swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { protectVehicle, warmVehicleProtection } from '@/lib/vehicle-protection.server'
@@ -57,6 +58,8 @@ const MAX_BACKGROUND_BYTES = 6 * 1024 * 1024
 interface ImagePayload {
   base64: string
   mimeType: string
+  /** The step of the guided shoot the photo was taken at (car-view.ts); absent for an imported one. */
+  view?: string
 }
 
 interface SwapResult {
@@ -180,9 +183,11 @@ export async function POST(req: NextRequest) {
     if (!photoCheck.ok) {
       return { index, error: photoCheck.message, code: 'unsuitable_photo', reason: photoCheck.reason, status: 422 }
     }
-    // A preset showroom goes at the angle the car is seen at, so the car ends up square to its
-    // walls (background-reference.server.ts); the dealer's own background goes as uploaded.
-    const reference = ownBackground ? null : await loadBackgroundReference(backgroundSlug, photoCheck.recede)
+    // A preset decor goes as seen from the side the car is photographed from, so the car ends up
+    // square to it (background-reference.server.ts); the dealer's own background goes as uploaded.
+    const guidedView = images[index]?.view
+    const view = chooseView(isCarView(guidedView) ? guidedView : undefined, photoCheck.view)
+    const reference = ownBackground ? null : await loadBackgroundReference(backgroundSlug, view)
     const background = ownBackground ?? reference!
     // A seamless studio has no wall to park the car square to: its prompt leaves walls out.
     const room = CAR_BACKGROUNDS.find(b => b.slug === backgroundSlug)?.seamless ? 'seamless' : 'walls'
@@ -277,7 +282,7 @@ export async function POST(req: NextRequest) {
             imageModel: IMAGE_MODEL,
             backgroundSlug,
             customBackground: isCustom,
-            // The room as sent: head-on, or at the car's angle (a preset showroom).
+            // The side the room was sent from (a preset decor).
             roomView: reference?.view ?? null,
             logoCorner: logoUrl ? logoCorner : null,
             photoChecked: photoCheck.checked,

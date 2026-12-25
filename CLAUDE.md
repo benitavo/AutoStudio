@@ -41,7 +41,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run check:watchdog`, `npm run check:vehicle-protection`, `npm run check:photo-check` | tests hors ligne (`node:assert`, sans réseau ni base) |
 | `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
 | `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
-| `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; choix de la pièce de face, de biais ou de biais en miroir selon le sens de la voiture |
+| `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; un fond par angle pour chaque décor, choisi selon le côté photographié |
 | `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les quatre langues ; formules annuelles et Mini (prix, crédits, clés de période) |
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
@@ -95,16 +95,18 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 2. Vérifications avant débit : session, membre du workspace, format réel de l'image, email
    vérifié (un seul rendu gratuit sans vérification), présence d'un véhicule
    (`photo-check.server.ts`, refus seulement sur un « aucun véhicule » net). Le même appel dit
-   de quel côté la voiture s'éloigne (`recede` : gauche, droite, aucun ; mesuré le 14/12 : juste
-   sur les 6 photos d'exemple, et opposé sur chacun de leurs miroirs).
+   quel côté de la voiture est photographié (bout le plus proche, avant ou arrière, sens de
+   l'avant). L'angle d'une photo guidée vient de son nom de fichier (`car-view.ts`) et l'emporte,
+   sauf si la voiture s'éloigne nettement de l'autre côté.
 3. `deductCredits` (UPDATE atomique, 402 si le solde manque ; superutilisateurs non débités),
    `Photo` en `PROCESSING`, débit lié à la photo aussitôt.
 4. `swapBackground` (photo + image du décor, format de la photo imposé), envoi de l'original sur
    Blob en parallèle ; puis `protectVehicle` si le service est configuré. Le modèle garde le
-   point de vue de la pièce reçue : une voiture de trois quarts reçoit donc le showroom vu de
-   biais, ou son miroir (`background-reference.server.ts`, `angled` dans `carBackgrounds.ts`).
-   Les studios n'ont pas de murs : ils restent de face et leur consigne ne parle ni de murs ni de
-   joints (`seamless`, `buildBackgroundSwapPrompt(…, 'seamless')`).
+   point de vue de la pièce reçue : chaque décor existe donc sous 8 angles
+   (`public/background/angles/<décor>/<angle>.jpg`, les 7 de la prise guidée et le profil droit,
+   `background-reference.server.ts`), rendus en 3D par `scripts/marketing/decor_views.py`. Les
+   studios n'ont pas de murs : leur consigne ne parle ni de murs ni de joints (`seamless`,
+   `buildBackgroundSwapPrompt(…, 'seamless')`).
 5. Rendu sur Blob, `Photo` en `ENHANCED` avec `generationInput` (modèle, décor, cadre, consigne,
    issue de la protection).
 6. En cas d'échec ou à 285 s : remboursement, `Photo` en `FAILED`, `Render Failed`, message en

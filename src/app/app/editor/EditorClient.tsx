@@ -24,6 +24,7 @@ import { reconcileCheckout, trackPurchase } from '@/lib/checkout-return'
 import { announceCredits } from '@/lib/credits-events'
 import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
 import { takePendingUpload } from '@/lib/pending-upload'
+import { CAR_VIEWS, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
 
@@ -433,7 +434,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              images: [{ base64: p.base64, mimeType: p.mimeType }],
+              images: [{ base64: p.base64, mimeType: p.mimeType, view: viewOfFileName(file.name) }],
               backgroundSlug,
               characteristics: characteristics.trim() || undefined,
               workspaceId: wsId,
@@ -1173,6 +1174,24 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                   </button>
                 )
               })}
+
+              {/* The chosen decor from every side: the photo of the rear gets the wall behind the rear. */}
+              {backgroundSlug !== 'custom' && (
+                <div data-angles className="col-span-2 rounded-xl bg-as-cream p-2.5">
+                  <p className="text-[13px] font-semibold text-as-ink">{tr('Un fond pour chaque angle')}</p>
+                  <p className="mt-0.5 text-xs text-as-muted">{tr('Chaque photo reçoit le décor vu du même côté que la voiture.')}</p>
+                  <ul className="mt-2 grid grid-cols-4 gap-1.5">
+                    {CAR_VIEWS.map(v => (
+                      <li key={v.id}>
+                        <span className="relative block aspect-[4/3] rounded-md overflow-hidden ring-1 ring-as-line">
+                          <Image src={`/background/angles/${backgroundSlug}/${v.id}.jpg`} alt="" fill sizes="(max-width: 1024px) 25vw, 90px" className="object-cover" />
+                        </span>
+                        <span className="mt-1 block text-[11px] leading-tight text-as-muted">{tr(v.label)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
 
               {/* The dealer's own background: a photo of the showroom, the workshop, the forecourt. */}
               <button
