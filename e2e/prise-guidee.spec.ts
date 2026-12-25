@@ -136,8 +136,7 @@ test('un fond pour chaque angle : montré pour chaque décor, demandé pour chaq
   await page.getByRole('button', { name: /Générer mes 7 rendus/ }).click()
   await expect.poll(() => asked.length).toBe(7)
   expect(asked.sort()).toEqual(GUIDED_SHOTS.map(s => `showroom-nuit/${s.id}`).sort())
-  await page.unroute('**/api/background-swap')
-  await page.unroute('**/api/me')
+  await page.unrouteAll({ behavior: 'wait' })
 })
 
 test('logo sur le mur : seulement si le client le demande, avec un aperçu', async () => {
@@ -175,7 +174,30 @@ test('logo sur le mur : seulement si le client le demande, avec un aperçu', asy
   await expect(generate).toBeEnabled()
   await generate.click()
   await expect.poll(() => asked).toEqual([null, { corner: 'wall' }, { corner: 'bottom-right' }])
-  await page.unroute('**/api/background-swap')
+  await page.unrouteAll({ behavior: 'wait' })
+})
+
+test('connexion coupée pendant le rendu : le rendu est retrouvé, pas redemandé', async () => {
+  await page.goto('/app/editor')
+  await page.locator('input[type="file"]').first().setInputFiles(photo)
+  const sent: string[] = []
+  let asked = 0
+  await page.route('**/api/background-swap', async route => {
+    sent.push(route.request().postDataJSON().images[0].renderId)
+    await route.abort('connectionreset')
+  })
+  await page.route('**/api/photos/*/status', async route => {
+    expect(route.request().url()).toContain(sent[0])
+    asked++
+    await route.fulfill({ json: asked < 2 ? { state: 'processing' } : { state: 'done', result: { index: 0, photoId: sent[0], enhancedUrl: '/compare/citadine/showroom-nuit.webp' } } })
+  })
+  await page.getByRole('button', { name: /^Générer (mon|mes|le)/ }).click()
+  await expect(page.locator('img[src*="showroom-nuit.webp"]').first()).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByText(/connexion au serveur|connexion a été coupée/i)).toHaveCount(0)
+  expect(sent).toHaveLength(1)
+  await page.unrouteAll({ behavior: 'wait' })
+  // The browser logs the cut itself; nothing else may have gone wrong.
+  expect(errors.splice(0).filter(e => !/ERR_CONNECTION_RESET/.test(e))).toEqual([])
 })
 
 test('téléphone à l’horizontale : tout tient à l’écran ; fermer garde les photos prises', async () => {

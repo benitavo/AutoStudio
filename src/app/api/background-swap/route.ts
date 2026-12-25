@@ -19,6 +19,8 @@ import { isSuperuserAccount } from '@/lib/superusers'
 import { sendWelcomeEmail, sendReviewRequestEmail } from '@/lib/email'
 import { base64PhotoType, InvalidImageError, type PhotoMimeType } from '@/lib/image-validation'
 import { getDefaultBrandKit } from '@/lib/brand-kit'
+import { isRenderId } from '@/lib/render-request'
+import { renderStatus } from '@/lib/render-status.server'
 import { applyLogo, isLogoPlace, loadLogo, type LogoPlace } from '@/lib/logo-overlay.server'
 import { logoPicture, putLogoOnWall } from '@/lib/logo-wall.server'
 
@@ -61,6 +63,8 @@ interface ImagePayload {
   mimeType: string
   /** The step of the guided shoot the photo was taken at (car-view.ts); absent for an imported one. */
   view?: string
+  /** The name the browser gave this render, so as to find it again (render-request.ts). */
+  renderId?: string
 }
 
 interface SwapResult {
@@ -70,6 +74,8 @@ interface SwapResult {
   enhancedUrl?: string
   processingMs?: number
   error?: string
+  /** This very render is already under way, from a first request whose connection was lost. */
+  pending?: boolean
   code?: 'insufficient_credits' | 'unsuitable_photo'
   /** Why a photo was set aside (code unsuitable_photo): no car on it, or an interior shot. */
   reason?: 'no_vehicle' | 'interior'
@@ -143,6 +149,14 @@ export async function POST(req: NextRequest) {
     isSuperuserAccount(session.user),
   ])
   if (!member) return NextResponse.json({ error: 'Accès refusé' }, { status: 403 })
+
+  // The same render asked for again, its first answer lost on the way: told where it stands, never
+  // charged twice.
+  if (images.length === 1 && isRenderId(images[0].renderId)) {
+    const known = renderStatus(await db.photo.findFirst({ where: { id: images[0].renderId, workspaceId } }))
+    if (known.state === 'processing') return NextResponse.json({ results: [{ index: 0, pending: true }] })
+    if (known.state !== 'unknown') return NextResponse.json({ results: [known.result] })
+  }
 
   // An unverified account gets exactly one free render — enough to
   // see the product work — then every further one needs a verified email. Bounds disposable-
@@ -225,8 +239,10 @@ export async function POST(req: NextRequest) {
 
     const run: WatchedRun = { finishing: false, abandoned: false }
     const work = async (): Promise<SwapResult> => {
+      const renderId = images[index].renderId
       const photo = await db.photo.create({
         data: {
+          ...(isRenderId(renderId) ? { id: renderId } : {}),
           workspaceId,
           originalUrl: 'car-direct-upload',
           status: 'PROCESSING',
@@ -310,7 +326,7 @@ export async function POST(req: NextRequest) {
       console.error('[background-swap]', detail)
       if (reason === 'error') captureServerException(err, userId)
       if (photoId) {
-        await db.photo.update({ where: { id: photoId }, data: { status: 'FAILED', errorMessage: detail.slice(0, 1000) } })
+        await db.photo.update({ where: { id: photoId }, data: { status: 'FAILED', errorMessage: detail.slice(0, 1000), generationInput: { failure: { message, status } } } })
           .catch(recordErr => console.error(`[background-swap] failed render ${photoId} not recorded:`, recordErr))
       }
       await giveBack(reason)
@@ -331,6 +347,12 @@ export async function POST(req: NextRequest) {
       if (watched.ended) return watched.value
       return await fail(new Error(`watchdog: no end after ${WATCHDOG_MS / 1000} s`), TIMEOUT_MESSAGE, 504, 'timeout')
     } catch (err) {
+      // Both requests for one render at the same instant: the first has the row, this one gives its
+      // credit back and lets the browser ask after it.
+      if (!photoId && isRenderId(images[index].renderId) && (err as { code?: unknown })?.code === 'P2002') {
+        await giveBack('duplicate request')
+        return { index, pending: true }
+      }
       const failure = describeRenderFailure(err)
       return await fail(err, failure.message, failure.status, failure.reason)
     }

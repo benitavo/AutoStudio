@@ -24,6 +24,7 @@ import { reconcileCheckout, trackPurchase } from '@/lib/checkout-return'
 import { announceCredits } from '@/lib/credits-events'
 import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
 import { takePendingUpload } from '@/lib/pending-upload'
+import { newRenderId, requestRender } from '@/lib/render-request'
 import { CAR_VIEWS, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
@@ -194,6 +195,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   // follows on the next render.
   const generating = useRef(false)
   const retouching = useRef(false)
+  // Photos whose render was lost with the connection, and that render's name (render-request.ts).
+  const lostRenders = useRef(new WeakMap<File, { id: string; settings: string }>())
 
   const [workspaceId, setWorkspaceId] = useState<string | null>(null)
   const [credits, setCredits]         = useState<number | null>(null)
@@ -437,29 +440,49 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       // One request per photo: several photos in a single body blow past Vercel's 4.5 Mo request
       // limit. A `code` marks what sending again cannot fix (no car, credits, e-mail, logo, size).
       const send = async (file: File): Promise<SwapResult> => {
+        let p: { base64: string; mimeType: string }
         try {
-          const p = await prepareImageForUpload(file)
-          const res = await fetch('/api/background-swap', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              images: [{ base64: p.base64, mimeType: p.mimeType, view: viewOfFileName(file.name) }],
-              backgroundSlug,
-              characteristics: characteristics.trim() || undefined,
-              workspaceId: wsId,
-              ...(backgroundSlug === 'custom' && customBg ? { customBackground: splitDataUrl(customBg) } : {}),
-              ...(withLogo ? { logo: { corner: logoPlace } } : {}),
+          p = await prepareImageForUpload(file)
+        } catch {
+          // A phone takes back the right to read a photo (moved, deleted, still in the cloud).
+          return { error: tr('Cette photo n’est plus lisible sur votre appareil : retirez-la, puis importez-la de nouveau.'), code: 'unreadable' }
+        }
+        // A photo whose answer was lost keeps its render's name: sent again, it finds that render.
+        // Not with other settings: that is another render.
+        const settings = JSON.stringify([backgroundSlug, characteristics.trim(), customBg?.length, withLogo && logoPlace])
+        const lost = lostRenders.current.get(file)
+        const renderId = lost?.settings === settings ? lost.id : newRenderId()
+        try {
+          const answer = await requestRender<SwapResult>(
+            () => fetch('/api/background-swap', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                images: [{ base64: p.base64, mimeType: p.mimeType, view: viewOfFileName(file.name), renderId }],
+                backgroundSlug,
+                characteristics: characteristics.trim() || undefined,
+                workspaceId: wsId,
+                ...(backgroundSlug === 'custom' && customBg ? { customBackground: splitDataUrl(customBg) } : {}),
+                ...(withLogo ? { logo: { corner: logoPlace } } : {}),
+              }),
             }),
-          })
+            () => fetch(`/api/photos/${renderId}/status`, { cache: 'no-store' }),
+          )
+          if (answer.kind === 'lost') {
+            lostRenders.current.set(file, { id: renderId, settings })
+            return { error: tr('La connexion a été coupée. Si votre rendu a abouti, il est dans « Mes rendus » ; sinon, relancez : il ne sera pas payé deux fois.'), code: 'connection' }
+          }
+          lostRenders.current.delete(file)
+          if (answer.kind === 'recovered') {
+            return answer.result.error ? { ...answer.result, error: tr(answer.result.error) } : answer.result
+          }
+          const res = answer
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any -- the route's JSON, as before
+          const data = answer.data as any
           // A non-JSON body means the request never reached our route handler at all (e.g. the
           // platform itself rejecting an oversized payload with a plain-text "Request Entity Too
           // Large") — surface something a user can act on instead of the raw parse exception.
-          const data = await res.json().catch(() => null)
-          if (!data) {
-            return res.status === 413
-              ? { error: tr('Cette photo est trop volumineuse. Essayez une version compressée.'), code: 'too_large' }
-              : { error: tr('Le serveur a renvoyé une réponse inattendue. Réessayez.') }
-          }
+          if (!data) return { error: tr('Cette photo est trop volumineuse. Essayez une version compressée.'), code: 'too_large' }
           if (res.status === 402 || data.error === 'insufficient_credits') {
             return { error: tr('Crédits insuffisants'), code: 'insufficient_credits', available: data.available, required: data.required }
           }

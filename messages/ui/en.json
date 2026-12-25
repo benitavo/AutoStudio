@@ -955,5 +955,7 @@
   "Sur le mur": "On the wall",
   "Dans un coin": "In a corner",
   "Votre logo sur le mur du décor": "Your logo on the wall of the setting",
-  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "The AI blends your logo into the wall behind the car: check the small text on the picture. For a pixel-exact logo, choose a corner."
+  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "The AI blends your logo into the wall behind the car: check the small text on the picture. For a pixel-exact logo, choose a corner.",
+  "Cette photo n’est plus lisible sur votre appareil : retirez-la, puis importez-la de nouveau.": "This photo can no longer be read on your device: remove it, then add it again.",
+  "La connexion a été coupée. Si votre rendu a abouti, il est dans « Mes rendus » ; sinon, relancez : il ne sera pas payé deux fois.": "The connection was lost. If your picture was made, it is in “My renders”; otherwise, try again: it will not be charged twice."
 }

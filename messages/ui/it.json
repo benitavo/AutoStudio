@@ -955,5 +955,7 @@
   "Sur le mur": "Sulla parete",
   "Dans un coin": "In un angolo",
   "Votre logo sur le mur du décor": "Il tuo logo sulla parete dell’ambiente",
-  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "L’IA integra il tuo logo nella parete, dietro l’auto: controlla i testi piccoli sull’immagine. Per un logo identico al pixel, scegli un angolo."
+  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "L’IA integra il tuo logo nella parete, dietro l’auto: controlla i testi piccoli sull’immagine. Per un logo identico al pixel, scegli un angolo.",
+  "Cette photo n’est plus lisible sur votre appareil : retirez-la, puis importez-la de nouveau.": "Questa foto non è più leggibile sul tuo dispositivo: rimuovila e caricala di nuovo.",
+  "La connexion a été coupée. Si votre rendu a abouti, il est dans « Mes rendus » ; sinon, relancez : il ne sera pas payé deux fois.": "La connessione si è interrotta. Se l’immagine è stata creata, si trova in «Le mie immagini»; altrimenti riprova: non verrà addebitata due volte."
 }

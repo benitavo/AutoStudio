@@ -44,6 +44,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; un fond par angle pour chaque décor, choisi selon le côté photographié ; logo du client entier, à l'endroit et visible sur chaque mur |
 | `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les quatre langues ; formules annuelles et Mini (prix, crédits, clés de période) |
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
+| `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
@@ -91,7 +92,10 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 
 ### Flux d'un rendu (`POST /api/background-swap`)
 
-1. L'éditeur envoie une photo (base64, réduite dans le navigateur) avec le décor et la consigne.
+1. L'éditeur envoie une photo (base64, réduite dans le navigateur) avec le décor et la consigne,
+   et un nom de rendu (`renderId`, qui devient l'id de `Photo`). Si le téléphone perd la connexion
+   en attendant, il demande où en est ce rendu (`api/photos/[id]/status`, `render-request.ts`) au
+   lieu de le relancer ; la route reconnaît un rendu déjà demandé et ne le débite pas deux fois.
 2. Vérifications avant débit : session, membre du workspace, format réel de l'image, email
    vérifié (un seul rendu gratuit sans vérification), présence d'un véhicule
    (`photo-check.server.ts`, refus seulement sur un « aucun véhicule » net). Le même appel dit

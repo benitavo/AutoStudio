@@ -955,5 +955,7 @@
   "Sur le mur": "En la pared",
   "Dans un coin": "En una esquina",
   "Votre logo sur le mur du décor": "Tu logo en la pared del decorado",
-  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "La IA integra tu logo en la pared, detrás del coche: comprueba los textos pequeños en la imagen. Para un logo exacto al píxel, elige una esquina."
+  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "La IA integra tu logo en la pared, detrás del coche: comprueba los textos pequeños en la imagen. Para un logo exacto al píxel, elige una esquina.",
+  "Cette photo n’est plus lisible sur votre appareil : retirez-la, puis importez-la de nouveau.": "Esta foto ya no se puede leer en tu dispositivo: quítala y vuelve a subirla.",
+  "La connexion a été coupée. Si votre rendu a abouti, il est dans « Mes rendus » ; sinon, relancez : il ne sera pas payé deux fois.": "Se ha perdido la conexión. Si tu imagen se ha creado, está en «Mis imágenes»; si no, vuelve a intentarlo: no se cobrará dos veces."
 }
