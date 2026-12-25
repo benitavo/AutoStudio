@@ -3,13 +3,15 @@
 import { Suspense, useState, useEffect, type FormEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Mail, User, Building2, KeyRound, Check, Loader2, Phone } from 'lucide-react'
+import { Mail, User, Building2, Check, Loader2, Phone } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { trackEvent } from '@/lib/meta'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 import { hasPendingUpload } from '@/lib/pending-upload'
 import { useTr } from '@/i18n/tr'
 import { normalizePhone } from '@/lib/phone'
+import { PLAN_NAMES, rememberChosenPlan } from '@/lib/chosen-plan'
+import { PasswordInput } from '@/components/auth/PasswordInput'
 
 function validatePassword(pwd: string): string | null {
   if (pwd.length < 8) return 'Au moins 8 caractères.'
@@ -21,12 +23,11 @@ function validatePassword(pwd: string): string | null {
 
 // The pricing cards link here with ?plan=: the account starts on the free plan (paying needs a
 // confirmed email), so the page says where the chosen plan is activated rather than ignoring it.
-const PLAN_NAMES: Record<string, string> = { mini: 'Mini', essential: 'Essentiel', pro: 'Pro', business: 'Business' }
-
 function SignUpForm() {
   const tr = useTr()
   const router = useRouter()
-  const chosenPlan = PLAN_NAMES[useSearchParams().get('plan') ?? '']
+  const planId = useSearchParams().get('plan')
+  const chosenPlan = PLAN_NAMES[planId ?? '']
   const [name, setName] = useState('')
   const [companyName, setCompanyName] = useState('')
   const [email, setEmail] = useState('')
@@ -36,6 +37,8 @@ function SignUpForm() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [freeCredits, setFreeCredits] = useState<number | null>(null)
+
+  useEffect(() => rememberChosenPlan(planId), [planId])
 
   useEffect(() => {
     fetch('/api/pricing')
@@ -99,7 +102,7 @@ function SignUpForm() {
 
       // A photo dropped on the home page waits in this browser: the new account goes straight to
       // the editor, which opens it (one render is allowed before the email is confirmed).
-      router.push((await hasPendingUpload()) ? '/app/editor' : '/check-email')
+      router.push((await hasPendingUpload()) ? '/app/editor' : '/check-email?new=1')
       router.refresh()
     } catch {
       setError(tr('Le compte n’a pas pu être créé. Vérifiez votre connexion et réessayez.'))
@@ -156,16 +159,14 @@ function SignUpForm() {
         {phoneTouched && phone.trim() && !phoneOk && (
           <p id="signup-phone-status" className="-mt-2 text-sm text-[#8A2A1C]">{tr('Numéro de téléphone invalide.')}</p>
         )}
-        <Field id="signup-password" label={tr('Mot de passe')} hint={tr('8 caractères, dont une lettre et un chiffre')} icon={KeyRound}>
-          <input
+        <Field id="signup-password" label={tr('Mot de passe')} hint={tr('8 caractères, dont une lettre et un chiffre')} >
+          <PasswordInput
             id="signup-password"
-            type="password"
             required
             autoComplete="new-password"
             value={password}
             onChange={e => setPassword(e.target.value)}
             aria-describedby="signup-password-status"
-            className="auth-input"
           />
         </Field>
         <p id="signup-password-status" aria-live="polite" className="-mt-2 min-h-[1.25rem] text-sm">
@@ -200,7 +201,7 @@ function SignUpForm() {
   )
 }
 
-function Field({ id, label, hint, icon: Icon, children }: { id: string; label: string; hint?: string; icon: typeof Mail; children: ReactNode }) {
+function Field({ id, label, hint, icon: Icon, children }: { id: string; label: string; hint?: string; icon?: typeof Mail; children: ReactNode }) {
   return (
     <div>
       <label htmlFor={id} className="auth-label">
@@ -208,7 +209,7 @@ function Field({ id, label, hint, icon: Icon, children }: { id: string; label: s
         {hint && <span className="ml-1.5 font-normal text-as-muted">({hint})</span>}
       </label>
       <div className="relative mt-1.5">
-        <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />
+        {Icon && <Icon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />}
         {children}
       </div>
     </div>

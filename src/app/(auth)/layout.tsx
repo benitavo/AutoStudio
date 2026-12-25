@@ -9,6 +9,7 @@ import { GoogleSignInProvider } from '@/components/auth/GoogleSignIn'
 import { Logo } from '@/components/Logo'
 import { LanguageSelect } from '@/components/LanguageSelect'
 import { getTr } from '@/i18n/tr.server'
+import { localizedPath } from '@/i18n/routing'
 
 // Sign-in, sign-up and password pages, on the site's cream paper: the form on the left, and on the
 // right what the account is for, shown on a real AutoStudio render beside its original photo, with
@@ -23,7 +24,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
     <div className={`${note.variable} flex min-h-screen bg-as-cream text-as-ink`}>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center justify-between gap-4 border-b border-as-line px-6 lg:px-10">
-          <Link href="/" aria-label={tr('AutoStudio, accueil')} className="inline-flex rounded-img">
+          <Link href={localizedPath('/', tr.locale)} aria-label={tr('AutoStudio, accueil')} className="inline-flex rounded-img">
             <Logo className="h-5" />
           </Link>
           <LanguageSelect />

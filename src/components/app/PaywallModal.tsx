@@ -119,7 +119,7 @@ export function PaywallModal({
                     onClick={() => checkout({ plan: p.id, interval: price.interval }, price.billedYearly ?? promo?.discountedPrice ?? price.perMonth)}
                     className={cn(
                       'shrink-0 min-h-11 px-4 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50',
-                      featured ? 'bg-accent-500 hover:bg-accent-600 text-white' : 'border border-charcoal/15 text-charcoal hover:border-accent-400',
+                      featured ? 'bg-as-action hover:bg-as-action-hover text-as-ink' : 'border border-charcoal/15 text-charcoal hover:border-accent-400',
                     )}>
                     {loading === p.id ? tr('Redirection…') : tr('Choisir')}
                   </button>
@@ -149,7 +149,7 @@ export function PaywallModal({
       <button type="button" disabled={!!loading} data-paywall-pay onClick={() => checkout({ pack: pack.id }, pack.price)}
         className={cn(
           'mt-3 w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50',
-          subscribed ? 'bg-accent-500 hover:bg-accent-600 text-white' : 'border border-charcoal/15 text-charcoal hover:border-accent-400',
+          subscribed ? 'bg-as-action hover:bg-as-action-hover text-as-ink' : 'border border-charcoal/15 text-charcoal hover:border-accent-400',
         )}>
         <Lock className="w-4 h-4" strokeWidth={2} aria-hidden />
         {loading === pack.id ? tr('Redirection…') : tr('Payer {0} et lancer {1}', [euros(pack.price, tr.intl), action === 'retouch' ? tr('ma retouche') : tr('mon rendu')])}
@@ -252,7 +252,7 @@ function FeedbackForm({ workspaceId, onGranted }: { workspaceId: string; onGrant
         className="w-full rounded-xl border border-charcoal/15 px-3 py-2 text-base sm:text-sm focus:outline-none focus:border-accent-400 resize-none" />
       <p className="text-xs text-charcoal/60">{tr('{0}/{1} caractères minimum', [message.trim().length, MIN_FEEDBACK_LENGTH])}</p>
       {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
-      <button onClick={submit} disabled={sending || tooShort} className="min-h-11 rounded-xl bg-accent-500 hover:bg-accent-600 disabled:opacity-50 text-white px-4 text-sm font-semibold transition-colors">
+      <button onClick={submit} disabled={sending || tooShort} className="min-h-11 rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-50 text-as-ink px-4 text-sm font-semibold transition-colors">
         {sending ? tr('Envoi…') : tr('Envoyer et recevoir mon crédit')}
       </button>
     </div>

@@ -1,9 +1,10 @@
 'use client'
 
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
+import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { signOut } from 'next-auth/react'
-import { Mail, RefreshCw, CheckCircle, AlertCircle, Loader2 } from 'lucide-react'
+import { Mail, RefreshCw, AlertCircle, Loader2 } from 'lucide-react'
 import { useTr } from '@/i18n/tr'
 
 function CheckEmailContent() {
@@ -11,10 +12,25 @@ function CheckEmailContent() {
   const params  = useSearchParams()
   const router  = useRouter()
   const error   = params.get('error')
+  const isNew   = params.get('new') === '1'
   const [sent,     setSent]     = useState(false)
   const [loading,  setLoading]  = useState(false)
   const [signingOut, setSigningOut] = useState(false)
   const [resendErr, setResendErr] = useState<string | null>(null)
+
+  // The email is often confirmed on another device, or in another tab: this page moves on by itself.
+  useEffect(() => {
+    let stopped = false
+    const check = async () => {
+      if (document.visibilityState !== 'visible') return
+      const me = await fetch('/api/me').then(r => (r.ok ? r.json() : null)).catch(() => null)
+      if (!stopped && me?.emailVerified) router.replace('/app')
+    }
+    void check()
+    const timer = window.setInterval(check, 15_000)
+    document.addEventListener('visibilitychange', check)
+    return () => { stopped = true; window.clearInterval(timer); document.removeEventListener('visibilitychange', check) }
+  }, [router])
 
   // A user on this page already has a session (just an unverified one) — a plain link to
   // /signin bounced them straight back here: the middleware sees an authenticated user on
@@ -84,18 +100,24 @@ function CheckEmailContent() {
 
       <div className="bg-as-surface border border-as-line rounded-card p-5 mb-6 text-left">
         <p className="mb-2 text-sm font-bold text-as-ink">{tr('À faire')}</p>
-        <ol className="space-y-2 text-sm text-as-muted">
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} />{' '}{tr('Ouvrez votre boîte mail')}</li>
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} />{' '}{tr('Cherchez un email de')}{' '}<strong>{tr('AutoStudio')}</strong>{' '}{tr('(pensez à vérifier vos spams)')}</li>
-          <li className="flex items-center gap-2"><CheckCircle className="w-4 h-4 text-as-amber shrink-0" strokeWidth={2} />{' '}{tr('Cliquez sur le bouton de confirmation')}</li>
+        <ol className="list-decimal space-y-2 pl-5 text-sm text-as-muted marker:font-semibold marker:text-as-amber">
+          <li>{tr('Ouvrez votre boîte mail')}</li>
+          <li>{tr('Cherchez un email de')}{' '}<strong>{tr('AutoStudio')}</strong>{' '}{tr('(pensez à vérifier vos spams)')}</li>
+          <li>{tr('Cliquez sur le bouton de confirmation')}</li>
         </ol>
       </div>
+
+      {/* One render is allowed before the address is confirmed (api/background-swap): a new customer
+          sees the result now rather than waiting for an email. */}
+      <Link href={isNew ? '/app/editor' : '/app'} className={`btn ${isNew ? 'btn-primary btn-lg' : 'btn-secondary'} mb-6 w-full text-center`}>
+        {isNew ? tr('Faire mon premier rendu sans attendre') : tr('Retour à mon espace')}
+      </Link>
 
       {sent ? (
         <p className="text-sm text-as-amber font-medium mb-3">{tr('✓ Nouvel email envoyé !')}</p>
       ) : (
         <button onClick={resend} disabled={loading}
-          className="inline-flex items-center gap-2 text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">
+          className="hit-area relative inline-flex items-center gap-2 text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">
           {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}{tr('Renvoyer l\'email')}</button>
       )}
 

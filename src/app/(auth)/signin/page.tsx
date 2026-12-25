@@ -3,17 +3,26 @@
 import { Suspense, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Mail, Loader2, KeyRound } from 'lucide-react'
+import { Mail, Loader2 } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
+import { PasswordInput } from '@/components/auth/PasswordInput'
 import { safeCallback } from '@/lib/safe-callback'
 import { useTr } from '@/i18n/tr'
+import { trKey } from '@/i18n/tr-core'
+
+// Why the visitor lands here from an email's link while signed out (api/auth/verify-email).
+const NOTICES: Record<string, string> = {
+  verified: trKey('Votre adresse est confirmée. Connectez-vous pour continuer.'),
+  link: trKey('Ce lien a déjà servi ou a expiré. Connectez-vous : si votre adresse reste à confirmer, vous pourrez demander un nouveau lien.'),
+}
 
 function SignInForm() {
   const tr = useTr()
   const router = useRouter()
   const params = useSearchParams()
   const next = safeCallback(params.get('callbackUrl'))
+  const notice = NOTICES[params.get('notice') ?? '']
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -45,6 +54,8 @@ function SignInForm() {
         <Link href="/signup" className="font-semibold text-as-amber underline underline-offset-4">{tr('Créer un compte gratuit')}</Link>
       </p>
 
+      {notice && <p role="status" className="mt-4 rounded-card border border-as-line bg-as-surface px-4 py-3 text-sm leading-relaxed text-as-ink">{tr(notice)}</p>}
+
       <div className="mt-8">
         <GoogleSignInSection label={tr('Continuer avec Google')} callbackUrl={next} />
       </div>
@@ -63,9 +74,8 @@ function SignInForm() {
             <label htmlFor="password" className="auth-label">{tr('Mot de passe')}</label>
             <Link href="/forgot-password" className="text-sm text-as-muted underline-offset-4 hover:text-as-ink hover:underline">{tr('Mot de passe oublié ?')}</Link>
           </div>
-          <div className="relative mt-1.5">
-            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" strokeWidth={1.75} aria-hidden="true" />
-            <input id="password" type="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className="auth-input" />
+          <div className="mt-1.5">
+            <PasswordInput id="password" required autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} />
           </div>
         </div>
 

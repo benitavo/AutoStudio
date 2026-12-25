@@ -51,7 +51,7 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
   const [insufficientCredits, setInsufficientCredits] = useState<{ available: number; required: number } | null>(null)
   const [creditCost, setCreditCost] = useState<number | null>(null)
   // false when the video renderer isn't configured on this deployment (see /api/pricing)
-  const [videoAvailable, setVideoAvailable] = useState(true)
+  const [videoAvailable, setVideoAvailable] = useState<boolean | null>(null)
   const [showVerifyModal, setShowVerifyModal] = useState(false)
 
   const [captionStatus, setCaptionStatus] = useState<'idle' | 'loading' | 'error'>('idle')
@@ -73,12 +73,10 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
       .then(r => r.json())
       .then(d => {
         const feature = (d.features ?? []).find((f: { key: string }) => f.key === 'marketingVideo')
-        if (feature) {
-          setCreditCost(feature.creditCost)
-          setVideoAvailable(feature.enabled !== false)
-        }
+        if (feature) setCreditCost(feature.creditCost)
+        setVideoAvailable(!!feature && feature.enabled !== false)
       })
-      .catch(() => {})
+      .catch(() => setVideoAvailable(false))
   }, [])
 
   const selectedMusic = MUSIC_PRESETS.find(p => p.id === musicId) ?? null
@@ -120,7 +118,10 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
   }
 
   const download = () => {
-    if (videoUrl) downloadUrlAsFile(videoUrl, `autostudio-marketing-${format}-${Date.now()}.mp4`)
+    if (!videoUrl) return
+    downloadUrlAsFile(videoUrl, `autostudio-marketing-${format}-${Date.now()}.mp4`)
+      // The file can't be read from here: opened in a tab, from where it can be saved.
+      .catch(() => window.open(videoUrl, '_blank', 'noopener'))
   }
 
   const generateCaption = async () => {
@@ -155,11 +156,65 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
     })
   }
 
+  // The caption needs neither the video nor a credit: offered with or without the video renderer.
+  const captionBlock = (
+    <div className="rounded-xl border border-as-line p-4">
+      <div className="flex items-center justify-between mb-2">
+        <label className="text-xs font-semibold text-as-muted uppercase tracking-wide">{tr('Texte pour la publication')}</label>
+        {caption && (
+          <button onClick={copyCaption} className="text-xs text-as-amber hover:text-as-ink font-medium flex items-center gap-1">
+            {copied ? <><Check className="w-3.5 h-3.5" />{' '}{tr('Copié')}</> : <><Copy className="w-3.5 h-3.5" />{' '}{tr('Copier')}</>}
+          </button>
+        )}
+      </div>
+      {caption ? (
+        <p className="text-sm text-as-muted whitespace-pre-wrap leading-relaxed">{caption}</p>
+      ) : (
+        <button
+          onClick={generateCaption}
+          disabled={captionStatus === 'loading'}
+          className="flex items-center gap-2 text-sm text-as-amber hover:text-as-ink font-medium disabled:opacity-60"
+        >
+          {captionStatus === 'loading'
+            ? <><Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />{' '}{tr('Génération…')}</>
+            : <><PenLine className="w-4 h-4" strokeWidth={1.75} />{' '}{tr('Générer un texte pour la publication')}</>
+          }
+        </button>
+      )}
+      {captionError && <p className="text-[11px] text-rose-500 mt-1.5">{captionError}</p>}
+    </div>
+  )
+
+  const ctaField = (
+    <div>
+      <label className="text-xs font-semibold text-as-muted uppercase tracking-wide mb-2 block">{tr('Appel à l\'action')}</label>
+      <input
+        type="text"
+        value={ctaText}
+        maxLength={120}
+        onChange={e => setCtaText(e.target.value)}
+        placeholder={tr('Demandez votre devis.')}
+        className="w-full rounded-lg border border-as-line px-3 py-2 text-sm mb-2 focus:outline-none focus:border-accent-400"
+      />
+      <div className="flex flex-wrap gap-1.5">
+        {CTA_PRESETS.map(preset => (
+          <button
+            key={preset}
+            onClick={() => setCtaText(tr(preset))}
+            className="text-xs px-2.5 py-1 rounded-full border border-as-line text-as-muted hover:border-accent-300 hover:text-as-ink transition-colors"
+          >
+            {tr(preset)}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+
   return (
     <>
       <div className="fixed inset-0 z-40 bg-charcoal/30 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-        <div className="bg-white border border-as-line rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto pointer-events-auto shadow-card relative">
+        <div role="dialog" aria-modal="true" aria-label={tr('Kit marketing')} className="bg-white border border-as-line rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto pointer-events-auto shadow-card relative">
           <div className="sticky top-0 bg-white border-b border-as-line px-6 py-4 flex items-center justify-between z-10">
             <div className="flex items-center gap-2">
               <Clapperboard className="w-5 h-5 text-as-amber" strokeWidth={1.75} />
@@ -180,36 +235,20 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
                 >
                   <Download className="w-4 h-4" strokeWidth={2} />{' '}{tr('Télécharger la vidéo')}</button>
 
-                <div className="rounded-xl border border-as-line p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <label className="text-xs font-semibold text-as-muted uppercase tracking-wide">{tr('Texte pour la publication')}</label>
-                    {caption && (
-                      <button onClick={copyCaption} className="text-xs text-as-amber hover:text-as-ink font-medium flex items-center gap-1">
-                        {copied ? <><Check className="w-3.5 h-3.5" />{' '}{tr('Copié')}</> : <><Copy className="w-3.5 h-3.5" />{' '}{tr('Copier')}</>}
-                      </button>
-                    )}
-                  </div>
-                  {caption ? (
-                    <p className="text-sm text-as-muted whitespace-pre-wrap leading-relaxed">{caption}</p>
-                  ) : (
-                    <button
-                      onClick={generateCaption}
-                      disabled={captionStatus === 'loading'}
-                      className="flex items-center gap-2 text-sm text-as-amber hover:text-as-ink font-medium disabled:opacity-60"
-                    >
-                      {captionStatus === 'loading'
-                        ? <><Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />{' '}{tr('Génération…')}</>
-                        : <><PenLine className="w-4 h-4" strokeWidth={1.75} />{' '}{tr('Générer un texte pour la publication')}</>
-                      }
-                    </button>
-                  )}
-                  {captionError && <p className="text-[11px] text-rose-500 mt-1.5">{captionError}</p>}
-                </div>
+                {captionBlock}
 
                 <button
                   onClick={() => { setStatus('idle'); setVideoUrl(null); setCaption(null) }}
                   className="text-sm text-as-muted hover:text-as-ink py-1"
                 >{tr('Générer un autre format')}</button>
+              </>
+            ) : videoAvailable === null ? (
+              <Loader2 className="mx-auto my-6 h-6 w-6 animate-spin text-as-amber" aria-label={tr('Chargement…')} />
+            ) : !videoAvailable ? (
+              <>
+                <p className="text-sm leading-relaxed text-as-muted">{tr('Un texte prêt à publier avec votre photo sur Instagram ou Facebook, sans crédit. La vidéo avant/après arrive bientôt.')}</p>
+                {ctaField}
+                {captionBlock}
               </>
             ) : (
               <>
@@ -277,28 +316,7 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
                   />
                 </div>
 
-                <div>
-                  <label className="text-xs font-semibold text-as-muted uppercase tracking-wide mb-2 block">{tr('Appel à l\'action')}</label>
-                  <input
-                    type="text"
-                    value={ctaText}
-                    maxLength={120}
-                    onChange={e => setCtaText(e.target.value)}
-                    placeholder={tr('Demandez votre devis.')}
-                    className="w-full rounded-lg border border-as-line px-3 py-2 text-sm mb-2 focus:outline-none focus:border-accent-400"
-                  />
-                  <div className="flex flex-wrap gap-1.5">
-                    {CTA_PRESETS.map(preset => (
-                      <button
-                        key={preset}
-                        onClick={() => setCtaText(tr(preset))}
-                        className="text-xs px-2.5 py-1 rounded-full border border-as-line text-as-muted hover:border-accent-300 hover:text-as-ink transition-colors"
-                      >
-                        {tr(preset)}
-                      </button>
-                    ))}
-                  </div>
-                </div>
+                {ctaField}
 
                 <div>
                   <label className="text-xs font-semibold text-as-muted uppercase tracking-wide mb-2 block">{tr('Musique de fond')}</label>
@@ -339,17 +357,13 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
                 {insufficientCredits && (
                   <div className="text-sm text-rose-700 bg-rose-50 border border-rose-100 rounded-lg px-3 py-2.5">
                     <p className="mb-1.5">{tr('Il vous faut {0} crédit{1} pour cette action, il vous en reste {2}.', [insufficientCredits.required, insufficientCredits.required === 1 ? '' : 's', insufficientCredits.available])}</p>
-                    <Link href="/app/billing?upgrade=1" className="font-semibold underline underline-offset-2 hover:text-rose-800">{tr('Voir l\'abonnement Essentiel →')}</Link>
+                    <Link href="/app/billing?upgrade=1" className="font-semibold underline underline-offset-2 hover:text-rose-800">{tr('Obtenir des crédits →')}</Link>
                   </div>
-                )}
-
-                {!videoAvailable && (
-                  <p className="text-sm text-as-muted bg-charcoal/[0.03] border border-charcoal/[0.08] rounded-lg px-3 py-2">{tr('La création de vidéos marketing arrive bientôt. Le texte pour les réseaux sociaux est déjà disponible.')}</p>
                 )}
 
                 <button
                   onClick={generate}
-                  disabled={status === 'loading' || !videoAvailable}
+                  disabled={status === 'loading'}
                   className="flex items-center justify-center gap-2 rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-60 disabled:cursor-not-allowed text-as-ink px-4 py-3 text-sm font-semibold transition-colors"
                 >
                   {status === 'loading'
@@ -357,6 +371,8 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
                     : <>{tr('Générer la vidéo{0}', [creditCost != null && tr(' · {0} crédit{1}', [creditCost, creditCost === 1 ? '' : 's'])])}</>
                   }
                 </button>
+
+                {captionBlock}
               </>
             )}
           </div>

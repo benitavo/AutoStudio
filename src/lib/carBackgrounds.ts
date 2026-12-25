@@ -1,3 +1,5 @@
+import { trKey } from '@/i18n/tr-core'
+
 // The editor's four backgrounds. Since 2026-11-24, premium empty showrooms and studios generated
 // for AutoStudio (scripts/marketing/render.ts --scene=fond-*), so their rights are clear; the
 // former ones (neon garage, hangar, car park, empty room) looked cheap.
@@ -48,3 +50,10 @@ export const CAR_BACKGROUNDS = [
 ] as const
 
 export type CarBackground = (typeof CAR_BACKGROUNDS)[number]
+
+/** The name to show for a render's `styleUsed` (a decor's slug, or the dealer's own background). */
+export function backgroundName(style: string | null | undefined): string | null {
+  if (!style) return null
+  if (style === 'custom' || style === 'Fond personnalisé') return trKey('Votre propre fond')
+  return CAR_BACKGROUNDS.find(bg => bg.slug === style)?.name ?? null
+}

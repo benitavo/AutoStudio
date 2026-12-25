@@ -78,6 +78,10 @@ test('email confirmé par le lien reçu', async () => {
   await expect(page).toHaveURL(/\/app/)
   const [user] = await query<{ verified: Date | null }>('SELECT "emailVerified" AS verified FROM "User" WHERE email = $1', [email])
   expect(user.verified).not.toBeNull()
+
+  // Opened a second time (double click, mail scanner): no « lien expiré » for a confirmed address.
+  await page.goto(`/api/auth/verify-email?token=${token}&email=${encodeURIComponent(email)}`)
+  await expect(page).toHaveURL(/\/app$/)
 })
 
 test('éditeur : une photo sans voiture est refusée sans débit', async () => {
@@ -100,6 +104,11 @@ test('bibliothèque : le rendu s’y trouve et se télécharge, ou l’invitatio
   await page.locator('main button img').first().click()
   const link = page.getByRole('link', { name: 'Télécharger' })
   await expect(link).toHaveAttribute('download', /^autostudio-.*\.png$/)
+  // The renders live on another site, where a browser ignores `download`: the click must save the
+  // file, not open the picture.
+  const saved = page.waitForEvent('download')
+  await link.click()
+  expect((await saved).suggestedFilename()).toMatch(/^autostudio-.*\.png$/)
 })
 
 test('éditeur : les textes d’aide en gris atteignent le contraste AA sur leur fond', async () => {
@@ -157,7 +166,7 @@ test('visionneuse : sur son fond sombre, textes clairs et focus clavier visible'
   // The near-black overlay: the focus ring, the icons and the captions must be light on it.
   expect(luminance(await close.evaluate(el => getComputedStyle(el).outlineColor))).toBeGreaterThan(0.5)
   expect(luminance(await close.evaluate(el => getComputedStyle(el).color))).toBeGreaterThan(0.5)
-  const caption = page.getByText('studio-blanc', { exact: true }).last()
+  const caption = page.getByText('Studio blanc', { exact: true }).last()
   expect(luminance(await caption.evaluate(el => getComputedStyle(el).color))).toBeGreaterThan(0.5)
   await page.keyboard.press('Escape')
 })
@@ -214,8 +223,12 @@ test('mot de passe oublié : lien reçu, nouveau mot de passe, connexion', async
   await page.locator('#password').fill(newPassword)
   await page.locator('#password2').fill(newPassword)
   await page.getByRole('button', { name: /Enregistrer le mot de passe/ }).click()
-  await expect(page).toHaveURL(/\/signin/, { timeout: 15_000 })
+  // The new password opens the account at once.
+  await expect(page).toHaveURL(/\/app/, { timeout: 15_000 })
 
+  // The old one is refused, the new one works again.
+  await page.getByRole('button', { name: 'Déconnexion' }).click()
+  await expect(page).toHaveURL(/\/signin/)
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mot de passe', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Se connecter' }).click()

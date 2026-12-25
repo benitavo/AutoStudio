@@ -130,7 +130,7 @@ export function EditorTour({ onEnd }: { onEnd: () => void }) {
             <button type="button" onClick={() => setIndex(i => i - 1)} className="min-h-11 px-4 rounded-xl border border-charcoal/15 text-sm font-medium text-charcoal/60 hover:text-charcoal">{tr('Précédent')}</button>
           )}
           <button ref={primaryRef} type="button" onClick={next}
-            className="min-h-11 px-5 rounded-xl bg-accent-500 hover:bg-accent-600 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2">
+            className="min-h-11 px-5 rounded-xl bg-as-action hover:bg-as-action-hover text-sm font-semibold text-as-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2">
             {last ? tr('C’est parti') : tr('Suivant')}
           </button>
         </div>

@@ -20,8 +20,10 @@ const LOCALE_PREFIXED_APP_PAGE = new RegExp(
 // for good to the same page without the prefix, so old links and indexed URLs keep working.
 const RETIRED_LOCALES = /^\/de(?=\/|$)/
 
-// Pages that authenticated users should not see (redirect them to /app)
-const GUEST_ONLY = ['/signin', '/signup', '/forgot-password', '/reset-password', '/verify']
+// Pages that authenticated users should not see (redirect them to /app). The password pages are
+// not among them: a signed-in customer changes the password there, and the link of the reset email
+// must open whether or not this browser has a session.
+const GUEST_ONLY = ['/signin', '/signup', '/verify']
 // Pages that require auth but don't redirect verified users away
 const AUTH_ONLY  = ['/check-email']
 
@@ -44,7 +46,7 @@ const authMiddleware = auth(function middleware(req: NextAuthRequest) {
   // be tested without signing in (see src/lib/dev-auth.ts, used by the /app pages).
   if (!req.auth?.user && !DEV_AUTH_BYPASS_ENABLED) {
     const signInUrl = new URL('/signin', req.url)
-    signInUrl.searchParams.set('callbackUrl', pathname)
+    signInUrl.searchParams.set('callbackUrl', pathname + req.nextUrl.search)
     return Response.redirect(signInUrl)
   }
 })
@@ -81,8 +83,10 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   }
   const res = intlMiddleware(req)
   // The sign-in pages and the app follow the language of the site's page the visitor came from.
-  // An English customer reading a French-only page keeps English.
-  if (isTranslatedPath(path) && req.cookies.get(LOCALE_COOKIE)?.value !== locale) {
+  // An English customer reading a French-only page keeps English. Only a page really opened counts:
+  // the pages Next.js loads ahead for the links on screen (sec-fetch-dest « empty ») used to turn
+  // the whole application French because its logo pointed to « / ».
+  if (req.headers.get('sec-fetch-dest') !== 'empty' && isTranslatedPath(path) && req.cookies.get(LOCALE_COOKIE)?.value !== locale) {
     res.cookies.set(LOCALE_COOKIE, locale, { path: '/', maxAge: LOCALE_COOKIE_MAX_AGE, sameSite: 'lax' })
   }
   return res
@@ -95,8 +99,6 @@ export const config = {
     // Redirect authenticated users away from auth pages
     '/signin',
     '/signup',
-    '/forgot-password',
-    '/reset-password',
     '/verify',
     // Auth-required pages (not guest-only)
     '/check-email',

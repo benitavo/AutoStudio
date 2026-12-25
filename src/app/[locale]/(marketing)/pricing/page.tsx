@@ -98,7 +98,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         lead={tr('Commencez avec {0} rendus offerts chaque mois, sans carte bancaire. Chaque forfait donne accès à tout : ils ne diffèrent que par le nombre de rendus et le niveau de support.', [freeRenders])}
       />
 
-      <section aria-label={tr('Forfaits')} className="pb-16 sm:pb-24">
+      <section aria-labelledby="plans-title" className="pb-16 sm:pb-24">
+        <h2 id="plans-title" className="sr-only">{tr('Forfaits')}</h2>
         <div className="page-container">
           <PricingPlans plans={plans} renderCost={renderCost} location="pricing_page" ctaPrefix="pricing" />
           <p className="mt-6 text-sm text-as-muted">
@@ -143,7 +144,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         <SectionHeading id="compare-title" title={tr('Ce que contient chaque forfait.')} />
         {/* relative: the cells' sr-only labels are absolutely positioned and would otherwise escape
             this scroller and widen the whole page on a phone. */}
-        <div className="relative mt-10 overflow-x-auto rounded-card border border-as-line">
+        <div role="region" aria-label={tr('Comparatif des forfaits AutoStudio')} tabIndex={0} className="relative mt-10 overflow-x-auto rounded-card border border-as-line">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
             <caption className="sr-only">{tr('Comparatif des forfaits AutoStudio')}</caption>
             <thead>

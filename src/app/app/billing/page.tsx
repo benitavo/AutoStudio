@@ -10,7 +10,9 @@ import { BillingIntervalSwitch } from '@/components/BillingIntervalSwitch'
 import { creditsText, euros, plansFor, shownPrice, yearlyPercent } from '@/lib/plan-price'
 import { firstPeriodTotal } from '@/lib/credit-code-total'
 import type { BillingInterval } from '@/lib/billing-interval'
+import { PLAN_LABELS } from '@/components/app/account'
 import { useTr } from '@/i18n/tr'
+import { trKey } from '@/i18n/tr-core'
 
 interface PricingPlan {
   id: 'FREE' | 'MINI' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
@@ -86,6 +88,17 @@ const REASON_LABEL: Record<string, string> = {
   ADJUSTMENT: 'Ajustement',
 }
 
+// The features' keys (src/lib/ai-features.ts) in the words the editor uses.
+const FEATURE_LABEL: Record<string, string> = {
+  imageGeneration: trKey('Rendu'),
+  imageRetouch: trKey('Retouche'),
+  marketingVideo: trKey('Vidéo'),
+}
+
+/** What a payment just did, told after the reload that follows it. */
+type PaidNotice = { ok: true; credits: number } | { ok: false }
+const PAID_KEY = 'autostudio-paid-notice'
+
 export default function BillingPage() {
   const tr = useTr()
   const searchParams = useSearchParams()
@@ -108,6 +121,8 @@ export default function BillingPage() {
   const [codeOpen, setCodeOpen]               = useState(false)
   const [codeError, setCodeError]             = useState<string | null>(null)
 
+  const [paidNotice, setPaidNotice]           = useState<PaidNotice | null>(null)
+
   const plan             = workspace?.plan ?? 'FREE'
   const monthlyCredits   = workspace?.monthlyCredits ?? 0
   const bonusCredits     = workspace?.bonusCredits ?? 0
@@ -118,6 +133,10 @@ export default function BillingPage() {
   const monthlyAllotment = workspace?.creditsPerPeriod ?? currentPlanMeta?.credits ?? 0
   const yearlyOn         = !!pricing?.plans.some(p => p.yearlyPrice)
   const shownInterval: BillingInterval = yearlyOn ? interval : 'month'
+  const unlimited        = plan === 'UNLIMITED'
+  // Stripe's words for a renewal that did not go through (webhooks/stripe).
+  const paymentLate      = ['past_due', 'unpaid', 'incomplete'].includes(workspace?.subscriptionStatus ?? '')
+  const planLabel        = !workspace ? '…' : tr(currentPlanMeta?.label ?? PLAN_LABELS[plan] ?? plan)
   const pct = monthlyAllotment > 0 ? (monthlyCredits / monthlyAllotment) * 100 : 0
 
   useEffect(() => {
@@ -168,11 +187,21 @@ export default function BillingPage() {
   // subscribing to Essentiel than from a one-time top-up.
   const plansRef = useRef<HTMLDivElement>(null)
   const cameFromUpgrade = searchParams.get('upgrade') === '1'
+  const showsPlans = cameFromUpgrade || searchParams.get('plans') === '1'
   useEffect(() => {
-    if (cameFromUpgrade && pricing) {
+    if (showsPlans && pricing) {
       plansRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
-  }, [cameFromUpgrade, pricing])
+  }, [showsPlans, pricing])
+
+  useEffect(() => {
+    try {
+      const kept = sessionStorage.getItem(PAID_KEY)
+      if (!kept) return
+      sessionStorage.removeItem(PAID_KEY)
+      setPaidNotice(JSON.parse(kept) as PaidNotice)
+    } catch { /* storage unavailable: the new balance still shows */ }
+  }, [])
 
   // Back from Stripe Checkout. First the safety net: /api/billing/fulfill grants what was paid
   // for if the webhook has not (yet) — the customer never depends on the webhook having worked —
@@ -191,6 +220,10 @@ export default function BillingPage() {
     })
       .then(r => (r.ok ? r.json() : null))
       .then(d => {
+        const paid: PaidNotice = d?.workspaceId && d.status !== 'skipped'
+          ? { ok: true, credits: (d.monthlyCredits ?? 0) + (d.bonusCredits ?? 0) }
+          : { ok: false }
+        try { sessionStorage.setItem(PAID_KEY, JSON.stringify(paid)) } catch { /* no notice */ }
         if (!d?.workspaceId) return
         announceCredits((d.monthlyCredits ?? 0) + (d.bonusCredits ?? 0))
         setWorkspace(prev => prev && prev.workspaceId === d.workspaceId ? {
@@ -273,11 +306,11 @@ export default function BillingPage() {
       window.location.href = url
     } catch (e) {
       console.error('[billing] portal error:', e)
-      setPortalError('Le portail de facturation est momentanément indisponible. Réessayez dans un instant.')
+      setPortalError(tr('Le portail de facturation est momentanément indisponible. Réessayez dans un instant.'))
     } finally {
       setPortalLoading(false)
     }
-  }, [workspace, portalLoading])
+  }, [workspace, portalLoading, tr])
 
   const workspaceId = workspace?.workspaceId
   const applyCode = useCallback(async (raw: string) => {
@@ -351,10 +384,10 @@ export default function BillingPage() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
               <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Abonnement & facturation')}</div>
-              <h1 className="font-display font-bold tracking-tight text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">{tr('Plan {0}', [tr(currentPlanMeta?.label ?? plan)])}
+              <h1 className="font-display font-bold tracking-tight text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">{workspace ? tr('Plan {0}', [planLabel]) : tr('Abonnement')}
               </h1>
               <p className="text-as-muted mt-2 text-[15px]">
-                {workspace ? tr('{0} crédits disponibles', [totalCredits.toLocaleString(tr.intl)]) : tr('Chargement…')}
+                {!workspace ? tr('Chargement…') : unlimited ? tr('Crédits illimités') : tr('{0} crédits disponibles', [totalCredits.toLocaleString(tr.intl)])}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -374,6 +407,15 @@ export default function BillingPage() {
       </section>
 
       <section className="px-6 lg:px-10 py-8 max-w-[1480px] space-y-8">
+        {(paidNotice || searchParams.get('checkout') === 'success') && (
+          <p role="status" className={cn('rounded-2xl border px-5 py-4 text-sm font-medium', paidNotice && !paidNotice.ok ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-emerald-50 text-emerald-800')}>
+            {!paidNotice
+              ? tr('Paiement reçu, mise à jour de vos crédits…')
+              : paidNotice.ok
+                ? tr('Paiement reçu, merci ! Vous avez {0} crédits.', [paidNotice.credits.toLocaleString(tr.intl)])
+                : tr('Votre paiement est en cours de confirmation. Vos crédits arrivent dans un instant : rechargez la page si besoin.')}
+          </p>
+        )}
         <div className="grid lg:grid-cols-2 gap-4 max-w-2xl">
 
           {/* Plan card */}
@@ -383,22 +425,24 @@ export default function BillingPage() {
                 <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">{tr('Plan actuel')}</div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display font-bold text-2xl text-as-ink">
-                    {tr(currentPlanMeta?.label ?? plan)}
+                    {planLabel}
                   </span>
                   {!!currentPlanMeta?.price && (
                     <span className="text-as-muted text-sm">{yearlySub && currentPlanMeta.yearlyPrice ? `${euros(currentPlanMeta.yearlyPrice, tr.intl)}/${tr('an')}` : `${euros(currentPlanMeta.price, tr.intl)}/${tr('mois')}`}</span>
                   )}
                 </div>
               </div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider bg-emerald-50 border border-emerald-200 text-emerald-700 px-2 py-0.5 rounded">
-                {plan === 'FREE' ? tr('Gratuit') : workspace?.subscriptionStatus === 'active' ? tr('Actif') : workspace?.subscriptionStatus}
-              </span>
+              {workspace && (
+                <span className={cn('text-xs font-semibold border px-2 py-0.5 rounded', paymentLate ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-emerald-50 border-emerald-200 text-emerald-700')}>
+                  {plan === 'FREE' ? tr('Gratuit') : paymentLate ? tr('Paiement en attente') : tr('Actif')}
+                </span>
+              )}
             </div>
 
             <ul className="space-y-2 mb-5">
               <li className="flex items-center gap-2 text-sm text-as-muted">
                 <Check className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2.5} />
-                {tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
+                {unlimited ? tr('Crédits illimités') : tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
               </li>
               {renewalDateLabel && (
                 <li className="flex items-center gap-2 text-sm text-as-muted">
@@ -461,11 +505,13 @@ export default function BillingPage() {
                 <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">{yearlySub ? tr('Crédits de l’année') : tr('Crédits mensuels')}</div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display font-bold text-2xl tabular-nums text-as-ink">
-                    {monthlyCredits.toLocaleString(tr.intl)}
+                    {!workspace ? '…' : unlimited ? tr('Illimités') : monthlyCredits.toLocaleString(tr.intl)}
                   </span>
-                  <span className="text-as-muted text-sm tabular-nums">
-                    / {monthlyAllotment.toLocaleString(tr.intl)}
-                  </span>
+                  {workspace && !unlimited && (
+                    <span className="text-as-muted text-sm tabular-nums">
+                      / {monthlyAllotment.toLocaleString(tr.intl)}
+                    </span>
+                  )}
                 </div>
               </div>
               <button
@@ -500,10 +546,10 @@ export default function BillingPage() {
         {/* Plans grid */}
         {pricing && (
           <div ref={plansRef}>
-            {cameFromUpgrade && (
+            {cameFromUpgrade && totalCredits === 0 && (
               <div className="rounded-2xl border border-as-line bg-as-cream px-5 py-4 mb-4 flex items-start gap-3">
                 <Sparkles className="w-5 h-5 text-as-amber shrink-0 mt-0.5" strokeWidth={1.75} />
-                <p className="text-sm text-accent-800">{tr('Vous avez utilisé tous vos crédits ce mois-ci — abonnez-vous pour continuer à générer des rendus.')}</p>
+                <p className="text-sm text-accent-800">{plan === 'FREE' ? tr('Vous avez utilisé tous vos crédits ce mois-ci — abonnez-vous pour continuer à générer des rendus.') : tr('Vous avez utilisé tous vos crédits : rechargez, ou passez à une formule supérieure.')}</p>
               </div>
             )}
             <h2 id="changer-de-plan" tabIndex={-1} className="font-display font-bold text-lg text-as-ink mb-3 outline-none">{tr('Changer de plan')}</h2>
@@ -595,7 +641,7 @@ export default function BillingPage() {
             )}
             <div className="mt-4 flex flex-col items-center gap-2">
               {!codeOpen ? (
-                <button onClick={() => setCodeOpen(true)} className="hit-area relative text-sm text-charcoal/50 hover:text-charcoal underline underline-offset-2">{tr('J’ai un code')}</button>
+                <button onClick={() => setCodeOpen(true)} className="hit-area relative text-sm text-as-muted hover:text-as-ink underline underline-offset-2">{tr('J’ai un code')}</button>
               ) : code ? (
                 <p className="text-sm text-emerald-700 font-medium">{tr('Code {0} appliqué. Choisissez votre formule.', [code.code])}</p>
               ) : (
@@ -615,22 +661,22 @@ export default function BillingPage() {
         {history.length > 0 && (
           <div>
             <h2 className="font-display font-bold text-lg text-as-ink mb-3">{tr('Historique des crédits')}</h2>
-            <div className="rounded-2xl border border-as-line bg-white shadow-sm overflow-x-auto">
-              <table className="w-full min-w-[420px] text-sm">
+            <div role="region" aria-label={tr('Historique des crédits')} tabIndex={0} className="rounded-2xl border border-as-line bg-white shadow-sm overflow-x-auto">
+              <table className="w-full text-[13px] sm:text-sm">
                 <tbody>
                   {history.map((tx) => (
                     <tr key={tx.id} className="border-b border-as-line last:border-0">
-                      <td className="px-4 py-3 text-as-muted">
+                      <td className="px-2.5 sm:px-4 py-3 text-as-muted">
                         {new Date(tx.createdAt).toLocaleDateString(tr.intl, { day: 'numeric', month: 'short', year: 'numeric' })}
                       </td>
-                      <td className="px-4 py-3 text-as-muted">
+                      <td className="px-2.5 sm:px-4 py-3 text-as-muted">
                         {tr(REASON_LABEL[tx.reason] ?? tx.reason)}
-                        {tx.featureKey && <span className="text-as-muted"> · {tx.featureKey}</span>}
+                        {tx.featureKey && <span className="text-as-muted"> · {tr(FEATURE_LABEL[tx.featureKey] ?? tx.featureKey)}</span>}
                       </td>
-                      <td className={cn('px-4 py-3 text-right font-semibold tabular-nums', tx.delta >= 0 ? 'text-emerald-600' : 'text-as-muted')}>
+                      <td className={cn('px-2.5 sm:px-4 py-3 text-right font-semibold tabular-nums', tx.delta >= 0 ? 'text-emerald-600' : 'text-as-muted')}>
                         {tx.delta >= 0 ? '+' : ''}{tx.delta}
                       </td>
-                      <td className="px-4 py-3 text-right text-as-muted tabular-nums">{tx.balanceAfter}</td>
+                      <td className="px-2.5 sm:px-4 py-3 text-right text-as-muted tabular-nums">{tx.balanceAfter}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -673,13 +719,13 @@ function TopUpModal({
     <>
       <div className="fixed inset-0 z-40 bg-charcoal/30 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-        <div className="bg-white border border-as-line rounded-2xl w-full max-w-xl p-6 pointer-events-auto shadow-card">
+        <div role="dialog" aria-modal="true" aria-labelledby="topup-title" className="bg-white border border-as-line rounded-2xl w-full max-w-xl max-h-full overflow-y-auto p-6 pointer-events-auto shadow-card">
           <div className="flex items-start justify-between mb-5">
             <div>
-              <h3 className="font-display font-semibold text-lg text-as-ink">{tr('Recharger des crédits')}</h3>
+              <h3 id="topup-title" className="font-display font-semibold text-lg text-as-ink">{tr('Recharger des crédits')}</h3>
               <p className="text-sm text-as-muted mt-0.5">{tr('Les achats ponctuels n\'expirent jamais.')}</p>
             </div>
-            <button onClick={onClose} className="p-1 rounded hover:bg-as-cream text-as-muted">
+            <button onClick={onClose} aria-label={tr('Fermer')} className="hit-area relative p-1 rounded hover:bg-as-cream text-as-muted">
               <X className="w-4 h-4" strokeWidth={1.75} />
             </button>
           </div>
@@ -699,6 +745,7 @@ function TopUpModal({
                 <div className="flex items-center gap-2 mb-1">
                   <Zap className="w-4 h-4 text-as-amber" strokeWidth={2} />
                   <span className="font-display font-bold text-lg tabular-nums text-as-ink">{p.credits.toLocaleString(tr.intl)}</span>
+                  <span className="text-sm text-as-muted">{tr('crédits')}</span>
                 </div>
                 <span className="tabular-nums font-semibold text-as-ink">{euros(p.price, tr.intl)}</span>
               </button>

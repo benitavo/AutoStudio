@@ -3,7 +3,9 @@
 import { Suspense, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { KeyRound, ArrowRight, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
+import { ArrowRight, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
+import { signIn } from 'next-auth/react'
+import { PasswordInput } from '@/components/auth/PasswordInput'
 import { useTr } from '@/i18n/tr'
 
 function ResetPasswordForm() {
@@ -18,6 +20,7 @@ function ResetPasswordForm() {
   const [loading,   setLoading]   = useState(false)
   const [done,      setDone]      = useState(false)
   const [error,     setError]     = useState<string | null>(null)
+  const [linkDead,  setLinkDead]  = useState(false)
 
   const mismatch  = password2.length > 0 && password !== password2
   const tooShort  = password.length > 0 && password.length < 8
@@ -35,9 +38,13 @@ function ResetPasswordForm() {
         body:    JSON.stringify({ token, email, password }),
       })
       const data = await res.json()
-      if (!res.ok) { setError(tr(data.error ?? 'Erreur inconnue')); return }
+      if (!res.ok) { setLinkDead(data.error === 'Lien invalide ou expiré.'); setError(tr(data.error ?? 'Erreur inconnue')); return }
       setDone(true)
-      setTimeout(() => router.push('/signin'), 2500)
+      // Straight into the account: typing the new password a third time only loses people. It also
+      // replaces the session of whoever was signed in on this browser.
+      const signedIn = await signIn('credentials', { email, password, redirect: false }).catch(() => null)
+      router.push(signedIn && !signedIn.error ? '/app' : '/signin')
+      router.refresh()
     } catch {
       setError(tr('Une erreur est survenue. Veuillez réessayer.'))
     } finally {
@@ -61,7 +68,7 @@ function ResetPasswordForm() {
       <div className="text-center">
         <CheckCircle className="w-12 h-12 text-as-amber mx-auto mb-4" strokeWidth={1.5} />
         <h1 className="font-display mb-2 text-[2rem] font-extrabold leading-tight text-as-ink">{tr('Mot de passe mis à jour !')}</h1>
-        <p className="text-as-muted text-[15px]">{tr('Vous allez être redirigé vers la connexion…')}</p>
+        <p className="text-as-muted text-[15px]">{tr('Nous vous connectons à votre espace…')}</p>
       </div>
     )
   }
@@ -80,44 +87,34 @@ function ResetPasswordForm() {
       <form onSubmit={submit} className="space-y-4">
         <div className="space-y-1.5">
           <label htmlFor="password" className="auth-label">{tr('Nouveau mot de passe')}</label>
-          <div className="relative">
-            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" aria-hidden="true" strokeWidth={1.75} />
-            <input
-              id="password"
-              type="password"
-              required
-              autoComplete="new-password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              placeholder={tr('8 caractères minimum')}
-              className="auth-input"
-            />
-          </div>
+          <PasswordInput
+            id="password"
+            required
+            autoComplete="new-password"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            placeholder={tr('8 caractères minimum')}
+          />
           {tooShort && <p className="text-xs text-[#8A2A1C]">{tr('Au moins 8 caractères requis.')}</p>}
         </div>
 
         <div className="space-y-1.5">
           <label htmlFor="password2" className="auth-label">{tr('Confirmer le mot de passe')}</label>
-          <div className="relative">
-            <KeyRound className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-as-muted" aria-hidden="true" strokeWidth={1.75} />
-            <input
-              id="password2"
-              type="password"
-              required
-              autoComplete="new-password"
-              value={password2}
-              onChange={e => setPassword2(e.target.value)}
-              placeholder="••••••••"
-              className="auth-input"
-            />
-          </div>
+          <PasswordInput
+            id="password2"
+            required
+            autoComplete="new-password"
+            value={password2}
+            onChange={e => setPassword2(e.target.value)}
+            placeholder="••••••••"
+          />
           {mismatch && <p className="text-xs text-[#8A2A1C]">{tr('Les mots de passe ne correspondent pas.')}</p>}
         </div>
 
         {error && (
           <p className="text-sm text-[#8A2A1C] bg-[#FDF1EF] border border-[#E9B7B0] rounded-card px-4 py-3">
             {error}{' '}
-            {error.includes('expiré') && (
+            {linkDead && (
               <Link href="/forgot-password" className="underline">{tr('Demander un nouveau lien')}</Link>
             )}
           </p>

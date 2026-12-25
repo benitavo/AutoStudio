@@ -87,7 +87,7 @@ export function PricingPlans({
                 ctaId={`${ctaPrefix}_${plan.id.toLowerCase()}`}
                 label={plan.cta}
                 location={location}
-                className={cn('btn mt-6 w-full', plan.featured ? 'btn-primary' : 'btn-secondary')}
+                className={cn('btn mt-6 w-full whitespace-normal px-3 text-center leading-tight', plan.featured ? 'btn-primary' : 'btn-secondary')}
               >
                 {tr(plan.cta)}
               </TrackedLink>

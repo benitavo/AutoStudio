@@ -57,7 +57,7 @@ async function sendEmail(opts: {
 
       const links = unsubscribeLinks(user.id)
       html = html.replace(UNSUBSCRIBE_SLOT, `<br><br>Vous recevez cet email parce que vous avez un compte AutoStudio.<br>
-        <a href="${links.page}" style="color:#888;text-decoration:underline">Ne plus recevoir ces emails</a>`)
+        <a href="${links.page}" style="color:#666;text-decoration:underline">Ne plus recevoir ces emails</a>`)
       text = `${text}\n\n—\nVous recevez cet email parce que vous avez un compte AutoStudio.\nNe plus recevoir ces emails : ${links.page}`
       headers = unsubscribeHeaders(links.oneClick)
     } else {
@@ -97,21 +97,21 @@ function layout(content: string, lang = 'fr'): string {
 <!DOCTYPE html>
 <html lang="${lang}">
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#F7F8FA;font-family:system-ui,sans-serif">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F7F8FA;padding:40px 16px">
+<body style="margin:0;padding:0;background:#F2EFE6;font-family:system-ui,sans-serif">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#F2EFE6;padding:40px 16px;table-layout:fixed">
     <tr><td align="center">
-      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
+      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;table-layout:fixed">
         <!-- Logo -->
         <tr><td style="padding-bottom:24px;text-align:center">
           <span style="font-size:22px;font-weight:700;color:#14161A;letter-spacing:-0.5px">AutoStudio <span style="color:#10B26F">IA.</span></span>
         </td></tr>
         <!-- Card -->
-        <tr><td style="background:#ffffff;border-radius:16px;padding:40px 36px;border:1px solid rgba(20,22,26,0.07)">
+        <tr><td style="background:#ffffff;border-radius:16px;padding:36px 24px;border:1px solid rgba(20,22,26,0.07)">
           ${content}
         </td></tr>
         <!-- Footer -->
-        <tr><td style="padding-top:24px;text-align:center;font-size:12px;color:#888">
-          AutoStudio · <a href="${SITE_URL}" style="color:#2D7FF9;text-decoration:none">${SITE_HOST}</a>${UNSUBSCRIBE_SLOT}
+        <tr><td style="padding-top:24px;text-align:center;font-size:12px;color:#666">
+          AutoStudio · <a href="${SITE_URL}" style="color:#7A4505;text-decoration:none">${SITE_HOST}</a>${UNSUBSCRIBE_SLOT}
         </td></tr>
       </table>
     </td></tr>
@@ -121,7 +121,7 @@ function layout(content: string, lang = 'fr'): string {
 }
 
 const btn = (href: string, label: string) => `
-  <a href="${href}" style="display:inline-block;margin-top:8px;padding:14px 28px;background:#2D7FF9;color:#ffffff;font-size:15px;font-weight:600;border-radius:10px;text-decoration:none">${label}</a>
+  <a href="${href}" style="display:inline-block;margin-top:8px;padding:14px 28px;background:#F2A93B;color:#15171A;font-size:15px;font-weight:600;border-radius:4px;text-decoration:none">${label}</a>
 `
 
 const h1 = (text: string) =>
@@ -145,12 +145,12 @@ export async function sendWelcomeEmail(to: string, name: string, imageUrl?: stri
     html: layout(`
       ${h1(`Bravo, ${displayName} — voici votre premier rendu 👋`)}
       ${imageUrl ? `<div style="text-align:center;margin:0 0 20px"><img src="${imageUrl}" alt="Votre rendu" style="max-width:100%;border-radius:12px;border:1px solid rgba(20,22,26,0.08)"></div>` : ''}
-      ${p('Votre véhicule avec un nouvel arrière-plan, généré en quelques secondes. Essayez un autre style, ou passez à la vidéo pour un rendu encore plus percutant sur vos annonces.')}
+      ${p('Votre véhicule avec un nouvel arrière-plan, généré en quelques secondes. Téléchargez-le pour votre annonce, ou essayez un autre décor.')}
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Créer un nouveau rendu →')}
       </div>
       ${p('Si vous avez des questions, répondez simplement à cet email.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -177,11 +177,11 @@ export async function sendInvoiceEmail(to: string, invoice: InvoiceData) {
       ${p(`Merci pour votre achat du <strong>${date}</strong>. Voici le récapitulatif :`)}
       <table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0;border-collapse:collapse">
         <tr style="border-bottom:1px solid #eee">
-          <td style="padding:10px 0;font-size:14px;color:#888">Numéro</td>
+          <td style="padding:10px 0;font-size:14px;color:#666">Numéro</td>
           <td style="padding:10px 0;font-size:14px;color:#14161A;text-align:right">${invoiceNumber}</td>
         </tr>
         <tr style="border-bottom:1px solid #eee">
-          <td style="padding:10px 0;font-size:14px;color:#888">Description</td>
+          <td style="padding:10px 0;font-size:14px;color:#666">Description</td>
           <td style="padding:10px 0;font-size:14px;color:#14161A;text-align:right">${description}</td>
         </tr>
         <tr>
@@ -191,7 +191,7 @@ export async function sendInvoiceEmail(to: string, invoice: InvoiceData) {
       </table>
       ${receiptUrl ? `<div style="text-align:center;margin:24px 0">${btn(receiptUrl, 'Télécharger la facture →')}</div>` : ''}
       ${p('Pour toute question sur votre facture, répondez à cet email.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -212,7 +212,7 @@ export async function sendVerificationEmail(to: string, verifyLink: string) {
         ${btn(verifyLink, `${tr('Confirmer mon adresse email')} →`)}
       </div>
       ${p(tr('Si vous n\'avez pas créé de compte AutoStudio, ignorez simplement cet email.'))}
-      <p style="margin:24px 0 0;font-size:13px;color:#aaa">${tr('Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :')}<br>${verifyLink}</p>
+      <p style="margin:24px 0 0;font-size:13px;color:#666">${tr('Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :')}<br><span style="word-break:break-all">${verifyLink}</span></p>
     `, tr.locale),
   })
 }
@@ -232,7 +232,7 @@ export async function sendPasswordResetEmail(to: string, resetLink: string) {
         ${btn(resetLink, `${tr('Réinitialiser mon mot de passe')} →`)}
       </div>
       ${p(tr('Si vous n\'avez pas fait cette demande, ignorez simplement cet email : votre mot de passe ne changera pas.'))}
-      <p style="margin:24px 0 0;font-size:13px;color:#aaa">${tr('Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :')}<br>${resetLink}</p>
+      <p style="margin:24px 0 0;font-size:13px;color:#666">${tr('Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :')}<br><span style="word-break:break-all">${resetLink}</span></p>
     `, tr.locale),
   })
 }
@@ -258,7 +258,7 @@ export async function sendCreditsResetEmail(to: string, opts: { credits: number;
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Générer un rendu →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -282,7 +282,7 @@ export async function sendReactivationEmail(to: string, opts: { name?: string })
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Générer un rendu →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -306,7 +306,7 @@ export async function sendReviewRequestEmail(to: string, opts: { name?: string }
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/review`, 'Donner mon avis →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -330,7 +330,7 @@ export async function sendFeatureDiscoveryEmail(to: string, opts: { name?: strin
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Essayer maintenant →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -355,7 +355,7 @@ export async function sendCreditsExhaustedEmail(to: string, opts: { name?: strin
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/billing?upgrade=1`, "Voir l'abonnement Essentiel →")}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -377,7 +377,7 @@ export async function sendCreditsExhaustedFollowupEmail(to: string, opts: { name
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/billing`, 'Voir les plans →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -401,7 +401,7 @@ export async function sendActivationNudgeEmail(to: string, opts: { name?: string
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Essayer maintenant →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
@@ -425,7 +425,7 @@ export async function sendFinalActivationNudgeEmail(to: string, opts: { name?: s
         ${btn(`${SITE_URL}/#galerie`, 'Voir des exemples →')}
       </div>
       ${p('Et si vous préférez essayer directement avec votre propre véhicule, ça reste à un clic.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#888">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
     `),
   })
 }
