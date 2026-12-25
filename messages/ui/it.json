@@ -216,7 +216,6 @@
   "Remplacer la photo du fond": "Sostituisci la foto dello sfondo",
   "Conseil : une photo prise de face ou de trois quarts, sans voiture au centre, avec un sol bien visible. L'IA y place votre véhicule avec la lumière et les ombres du lieu.": "Consiglio: una foto frontale o di tre quarti, senza auto al centro e con il pavimento ben visibile. L'IA vi inserisce il tuo veicolo con la luce e le ombre del luogo.",
   "Votre logo": "Il tuo logo",
-  "Apposé sur chaque rendu, sans être redessiné": "Applicato su ogni immagine, mai ridisegnato",
   "Ajouter mon logo sur les rendus": "Aggiungi il mio logo alle immagini",
   "Ajoutez votre logo une fois dans le": "Aggiungi il tuo logo una volta nel",
   "kit de marque": "kit del marchio",
@@ -950,5 +949,11 @@
   "Revenez vers l’avant : l’avant et tout le flanc doivent être visibles.": "Torna verso il davanti: il frontale e tutta la fiancata devono essere visibili.",
   "Profil droit": "Profilo destro",
   "Un fond pour chaque angle": "Uno sfondo per ogni angolazione",
-  "Chaque photo reçoit le décor vu du même côté que la voiture.": "Ogni foto riceve l’ambiente visto dallo stesso lato dell’auto."
+  "Chaque photo reçoit le décor vu du même côté que la voiture.": "Ogni foto riceve l’ambiente visto dallo stesso lato dell’auto.",
+  "Sur le mur derrière la voiture, ou dans un coin de l’image": "Sulla parete dietro l’auto, o in un angolo dell’immagine",
+  "Emplacement du logo": "Posizione del logo",
+  "Sur le mur": "Sulla parete",
+  "Dans un coin": "In un angolo",
+  "Votre logo sur le mur du décor": "Il tuo logo sulla parete dell’ambiente",
+  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "L’IA integra il tuo logo nella parete, dietro l’auto: controlla i testi piccoli sull’immagine. Per un logo identico al pixel, scegli un angolo."
 }

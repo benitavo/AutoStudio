@@ -1,7 +1,8 @@
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
 import { GUIDED_SHOTS } from '../src/lib/guided-shots'
-import { collectErrors, creditsOf, deleteAccount, refuseCookies, resetSignupLimit } from './helpers'
+import { readFileSync } from 'node:fs'
+import { collectErrors, creditsOf, deleteAccount, query, refuseCookies, resetSignupLimit } from './helpers'
 
 // The guided shoot on a phone, with Chrome's fake camera and simulated tilt: the seven angles,
 // the height advice, a photo taken again, an angle skipped, the photos in the editor, and the way
@@ -137,6 +138,44 @@ test('un fond pour chaque angle : montré pour chaque décor, demandé pour chaq
   expect(asked.sort()).toEqual(GUIDED_SHOTS.map(s => `showroom-nuit/${s.id}`).sort())
   await page.unroute('**/api/background-swap')
   await page.unroute('**/api/me')
+})
+
+test('logo sur le mur : seulement si le client le demande, avec un aperçu', async () => {
+  const logo = `data:image/png;base64,${readFileSync(path.join(__dirname, '../scripts/marketing/demo/logo-votre-garage.png')).toString('base64')}`
+  await query(
+    `UPDATE "Workspace" SET "logoUrl" = $1 WHERE id IN (
+       SELECT m."workspaceId" FROM "WorkspaceMember" m JOIN "User" u ON u.id = m."userId" WHERE u.email = $2)`,
+    [logo, email],
+  )
+  await page.goto('/app/editor')
+  await page.locator('input[type="file"]').first().setInputFiles(photo)
+  const asked: unknown[] = []
+  await page.route('**/api/background-swap', async route => {
+    asked.push(route.request().postDataJSON().logo ?? null)
+    await route.fulfill({ json: { results: [{ index: 0, error: 'essai', code: 'invalid' }] } })
+  })
+  const generate = page.getByRole('button', { name: /^Générer (mon|mes|le)/ })
+  await expect(page.getByRole('switch', { name: 'Ajouter mon logo sur les rendus' })).toHaveAttribute('aria-checked', 'false')
+  await generate.click()
+  await expect.poll(() => asked).toEqual([null])
+
+  await page.getByRole('button', { name: 'Sur le mur' }).click()
+  const preview = page.getByRole('img', { name: 'Votre logo sur le mur du décor' })
+  await preview.scrollIntoViewIfNeeded()
+  await expect.poll(() => preview.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(800)
+  await page.waitForTimeout(800)
+  await snap(page, '13-logo-mur')
+  await expect(generate).toBeEnabled()
+  await generate.click()
+  await expect.poll(() => asked).toEqual([null, { corner: 'wall' }])
+
+  await page.getByRole('button', { name: 'Dans un coin' }).click()
+  await expect(preview).toHaveCount(0)
+  await snap(page, '14-logo-coin')
+  await expect(generate).toBeEnabled()
+  await generate.click()
+  await expect.poll(() => asked).toEqual([null, { corner: 'wall' }, { corner: 'bottom-right' }])
+  await page.unroute('**/api/background-swap')
 })
 
 test('téléphone à l’horizontale : tout tient à l’écran ; fermer garde les photos prises', async () => {

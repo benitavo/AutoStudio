@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
 import { loadBackgroundReference } from '../src/lib/background-reference.server'
 import { CAR_VIEWS, chooseView, guidedFileName, viewFromReading, viewOfFileName } from '../src/lib/car-view'
+import { putLogoOnWall } from '../src/lib/logo-wall.server'
 import { GUIDED_SHOTS } from '../src/lib/guided-shots'
 
 async function main() {
@@ -25,6 +26,30 @@ async function main() {
     }
     assert.equal(seen.size, CAR_VIEWS.length, `${b.slug} : une image par angle`)
   }
+  // The dealer's logo on the wall: whole, readable from left to right (red then blue), in the upper
+  // half of the picture, and nothing else touched. Dark or light, it stands out from every wall.
+  const flag = await sharp({ create: { width: 300, height: 100, channels: 4, background: '#e01010' } })
+    .composite([{ input: { create: { width: 150, height: 100, channels: 4, background: '#1010e0' } }, left: 150, top: 0 }]).png().toBuffer()
+  for (const b of CAR_BACKGROUNDS) for (const { id } of CAR_VIEWS) {
+    const room = Buffer.from((await loadBackgroundReference(b.slug, id)).base64, 'base64')
+    const { data, info } = await sharp(await putLogoOnWall(room, flag, b.slug, id)).raw().toBuffer({ resolveWithObject: true })
+    const before = await sharp(room).raw().toBuffer()
+    const seen = { red: [] as number[], blue: [] as number[] }
+    let strays = 0
+    for (let i = 0; i < data.length; i += 3) {
+      const [x, y] = [(i / 3) % info.width, Math.floor(i / 3 / info.width)]
+      if (data[i] > 170 && data[i + 1] < 70 && data[i + 2] < 70) seen.red.push(x)
+      else if (data[i + 2] > 170 && data[i] < 70 && data[i + 1] < 70) seen.blue.push(x)
+      else if (y > info.height / 2 && Math.abs(data[i] - before[i]) > 40) strays++
+    }
+    const mean = (l: number[]) => l.reduce((a, c) => a + c, 0) / l.length
+    const at = `${b.slug}/${id}`
+    assert.ok(seen.red.length > 1500 && seen.blue.length > 1500, `${at} : logo entier (${seen.red.length}, ${seen.blue.length})`)
+    assert.ok(mean(seen.red) < mean(seen.blue), `${at} : logo à l'endroit`)
+    assert.ok(Math.min(...seen.red) > 5 && Math.max(...seen.blue) < info.width - 5, `${at} : logo dans le cadre`)
+    assert.equal(strays, 0, `${at} : le reste du décor intact`)
+  }
+
   await assert.rejects(loadBackgroundReference('inconnu', 'avant'))
   await assert.rejects(loadBackgroundReference('studio-noir', '../../secret'))
 

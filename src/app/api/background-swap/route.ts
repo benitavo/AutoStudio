@@ -19,7 +19,8 @@ import { isSuperuserAccount } from '@/lib/superusers'
 import { sendWelcomeEmail, sendReviewRequestEmail } from '@/lib/email'
 import { base64PhotoType, InvalidImageError, type PhotoMimeType } from '@/lib/image-validation'
 import { getDefaultBrandKit } from '@/lib/brand-kit'
-import { applyLogo, isLogoCorner, type LogoCorner } from '@/lib/logo-overlay.server'
+import { applyLogo, isLogoPlace, loadLogo, type LogoPlace } from '@/lib/logo-overlay.server'
+import { logoPicture, putLogoOnWall } from '@/lib/logo-wall.server'
 
 export const maxDuration = 300
 
@@ -106,10 +107,10 @@ export async function POST(req: NextRequest) {
   if (!backgroundSlug || (!isCustom && !CAR_BACKGROUNDS.some(b => b.slug === backgroundSlug))) {
     return NextResponse.json({ error: 'Fond invalide.' }, { status: 400 })
   }
-  let logoCorner: LogoCorner | null = null
+  let logoPlace: LogoPlace | null = null
   if (logo) {
-    if (!isLogoCorner(logo.corner)) return NextResponse.json({ error: 'Position du logo invalide.' }, { status: 400 })
-    logoCorner = logo.corner
+    if (!isLogoPlace(logo.corner)) return NextResponse.json({ error: 'Position du logo invalide.' }, { status: 400 })
+    logoPlace = logo.corner
   }
   if (!workspaceId) {
     return NextResponse.json({ error: 'workspaceId requis' }, { status: 400 })
@@ -164,7 +165,7 @@ export async function POST(req: NextRequest) {
   // The logo comes from the workspace's brand kit, never from the request: checked before any
   // credit is taken, so asking for a logo without one costs nothing.
   let logoUrl: string | null = null
-  if (logoCorner) {
+  if (logoPlace) {
     logoUrl = (await getDefaultBrandKit(workspaceId)).logoUrl
     if (!logoUrl) {
       return NextResponse.json({ error: 'no_logo', message: 'Ajoutez votre logo dans le kit de marque pour l\'afficher sur vos rendus.' }, { status: 400 })
@@ -230,7 +231,7 @@ export async function POST(req: NextRequest) {
           originalUrl: 'car-direct-upload',
           status: 'PROCESSING',
           styleUsed: styleLabel,
-          toolsUsed: ['gemini_background_swap', ...(isCustom ? ['custom_background'] : []), ...(logoUrl ? ['logo_overlay'] : [])],
+          toolsUsed: ['gemini_background_swap', ...(isCustom ? ['custom_background'] : []), ...(logoUrl ? [logoPlace === 'wall' ? 'logo_wall' : 'logo_overlay'] : [])],
           createdById: userId,
         },
       })
@@ -243,14 +244,21 @@ export async function POST(req: NextRequest) {
 
       const left = WATCHDOG_MS - (Date.now() - requestStart)
       const aspectRatio = await photoAspectRatio(image.base64)
+      // A logo on the wall hangs in the room before the model sees it, so that the car, the light and
+      // the shadows fall right; a corner logo is added at the end.
+      const wallLogo = logoUrl && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
+      const roomSent = wallLogo && reference
+        ? { base64: (await putLogoOnWall(Buffer.from(reference.base64, 'base64'), wallLogo, backgroundSlug, reference.view)).toString('base64'), mimeType: 'image/jpeg' }
+        : background
       const [swapped, originalUrl] = await Promise.all([
         swapBackground(
           apiKey,
           { data: image.base64, mimeType: image.mimeType },
-          { data: background.base64, mimeType: background.mimeType },
+          { data: roomSent.base64, mimeType: roomSent.mimeType },
           characteristics,
           { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) },
           room,
+          wallLogo ? { image: { data: (await logoPicture(wallLogo)).toString('base64'), mimeType: 'image/png' }, kind: reference ? 'sign' : 'add' } : undefined,
         ),
         uploadBase64WithFallback(image.base64, image.mimeType, `original-${photo.id}.jpg`),
       ])
@@ -266,10 +274,10 @@ export async function POST(req: NextRequest) {
       if (run.abandoned) return { index, error: RENDER_FAILED_MESSAGE }
       run.finishing = true
 
-      // The dealer's logo goes on last, over the protected render, exactly as uploaded. A logo that
+      // A logo in a corner goes on last, over the protected render, exactly as uploaded. A logo that
       // cannot be placed fails the render (and refunds it): the dealer asked for it.
-      const final = logoUrl && logoCorner
-        ? await applyLogo(protection.image.toString('base64'), logoUrl, logoCorner)
+      const final = logoUrl && logoPlace && logoPlace !== 'wall'
+        ? await applyLogo(protection.image.toString('base64'), logoUrl, logoPlace)
         : { base64: protection.image.toString('base64'), mimeType: protection.mimeType }
       const enhancedUrl = await uploadBase64WithFallback(final.base64, final.mimeType, `enhanced-${photo.id}.png`)
       const processingMs = Date.now() - startMs
@@ -284,7 +292,7 @@ export async function POST(req: NextRequest) {
             customBackground: isCustom,
             // The side the room was sent from (a preset decor).
             roomView: reference?.view ?? null,
-            logoCorner: logoUrl ? logoCorner : null,
+            logoCorner: logoUrl ? logoPlace : null,
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,
             characteristics: characteristics?.trim() || null,

@@ -46,6 +46,22 @@ assert.match(studio, /pixel-identical/i)
 assert.match(studio, /Never\s+add\s+a\s+badge,\s+emblem,\s+logo/i)
 assert.match(buildBackgroundSwapPrompt('fond plus clair', 'seamless'), /"fond plus clair"/)
 assert.equal(buildBackgroundSwapPrompt(undefined, 'walls'), p, 'a room with walls keeps the parking clause')
+
+// The dealer's logo on the wall, only when he asks for it: a third image, to be copied exactly.
+for (const room of ['walls', 'seamless'] as const) {
+  const plain = buildBackgroundSwapPrompt('fond plus clair', room)
+  assert.ok(!/IMAGE 3|LOGO:/.test(plain), 'no logo unless asked')
+  for (const kind of ['sign', 'add'] as const) {
+    const withLogo = buildBackgroundSwapPrompt('fond plus clair', room, kind)
+    assert.match(withLogo, /three images/)
+    assert.match(withLogo, /IMAGE 3 is the dealer's own logo/)
+    assert.match(withLogo, /same letters/)
+    assert.match(withLogo, /never on the vehicle/)
+    assert.equal(withLogo.match(/IMAGE 3 is/g)?.length, 1)
+    // Nothing else of the prompt changes.
+    assert.equal(withLogo.replace(/\n\nDEALER'S LOGO:[\s\S]*?(?=\n\nMOOD:)/, '').replace('three images', 'two images'), plain)
+  }
+}
 const seamless = Object.fromEntries(CAR_BACKGROUNDS.map(b => [b.slug, b.seamless]))
 assert.deepEqual(seamless, { 'showroom-lumiere': false, 'studio-noir': true, 'studio-blanc': true, 'showroom-nuit': false })
 

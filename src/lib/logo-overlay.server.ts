@@ -1,8 +1,9 @@
 import sharp from 'sharp'
 
-// The dealer's logo on a render. Placed by code after the AI has drawn the image, never asked of
+// The dealer's logo in a corner of a render. Placed by code after the AI has drawn the image, never asked of
 // the model: an image model redraws a logo approximately (wrong letters, wrong colours), and a
-// dealer's mark must come out exactly as uploaded in the brand kit.
+// dealer's mark must come out exactly as uploaded in the brand kit. A logo on the wall behind the car
+// is another matter: logo-wall.server.ts.
 
 export const LOGO_CORNERS = ['bottom-right', 'bottom-left', 'top-right', 'top-left'] as const
 export type LogoCorner = (typeof LOGO_CORNERS)[number]
@@ -11,8 +12,14 @@ export function isLogoCorner(v: unknown): v is LogoCorner {
   return typeof v === 'string' && (LOGO_CORNERS as readonly string[]).includes(v)
 }
 
+/** Where the dealer wants his logo: a corner of the picture, or the wall behind the car. */
+export type LogoPlace = LogoCorner | 'wall'
+export function isLogoPlace(v: unknown): v is LogoPlace {
+  return v === 'wall' || isLogoCorner(v)
+}
+
 /** The logo's bytes, from the brand kit's stored URL (a Blob URL, or a data URI fallback). */
-async function loadLogo(logoUrl: string): Promise<Buffer> {
+export async function loadLogo(logoUrl: string): Promise<Buffer> {
   if (logoUrl.startsWith('data:')) {
     const comma = logoUrl.indexOf(',')
     if (comma < 0) throw new Error('Logo illisible')

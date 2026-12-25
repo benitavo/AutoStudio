@@ -216,7 +216,6 @@
   "Remplacer la photo du fond": "Replace the background photo",
   "Conseil : une photo prise de face ou de trois quarts, sans voiture au centre, avec un sol bien visible. L'IA y place votre véhicule avec la lumière et les ombres du lieu.": "Tip: a photo taken head-on or at three-quarters, with no car in the middle and the floor clearly visible. The AI places your vehicle in it with the light and shadows of the place.",
   "Votre logo": "Your logo",
-  "Apposé sur chaque rendu, sans être redessiné": "Placed on every render, never redrawn",
   "Ajouter mon logo sur les rendus": "Add my logo to the renders",
   "Ajoutez votre logo une fois dans le": "Add your logo once in the",
   "kit de marque": "brand kit",
@@ -950,5 +949,11 @@
   "Revenez vers l’avant : l’avant et tout le flanc doivent être visibles.": "Come back to the front: the front and the whole flank must be visible.",
   "Profil droit": "Right side",
   "Un fond pour chaque angle": "A background for every angle",
-  "Chaque photo reçoit le décor vu du même côté que la voiture.": "Each photo gets the setting seen from the same side as the car."
+  "Chaque photo reçoit le décor vu du même côté que la voiture.": "Each photo gets the setting seen from the same side as the car.",
+  "Sur le mur derrière la voiture, ou dans un coin de l’image": "On the wall behind the car, or in a corner of the picture",
+  "Emplacement du logo": "Logo position",
+  "Sur le mur": "On the wall",
+  "Dans un coin": "In a corner",
+  "Votre logo sur le mur du décor": "Your logo on the wall of the setting",
+  "L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.": "The AI blends your logo into the wall behind the car: check the small text on the picture. For a pixel-exact logo, choose a corner."
 }

@@ -27,6 +27,7 @@ import { takePendingUpload } from '@/lib/pending-upload'
 import { CAR_VIEWS, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
+import { trKey } from '@/i18n/tr-core'
 
 // A dealer publishes 10 to 20 photos of a car: all of them in one go.
 const MAX_PHOTOS = 20
@@ -134,6 +135,7 @@ const TOUR_DELAY_MS = 20_000
 const EXAMPLE_PHOTO = '/compare/coupe/before.webp'
 type BackgroundChoice = typeof CAR_BACKGROUNDS[number]['slug'] | 'custom'
 type LogoCorner = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
+type LogoPlace = LogoCorner | 'wall'
 const LOGO_CORNERS: { id: LogoCorner; label: string }[] = [
   { id: 'top-left', label: 'En haut à gauche' },
   { id: 'top-right', label: 'En haut à droite' },
@@ -158,7 +160,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   const customBgInputRef                     = useRef<HTMLInputElement>(null)
   const [brandLogo, setBrandLogo]            = useState<string | null | undefined>(undefined)
   const [logoOn, setLogoOn]                  = useState(false)
-  const [logoCorner, setLogoCorner]          = useState<LogoCorner>('bottom-right')
+  // On the wall behind the car, or in a corner of the picture. Off until the dealer asks for it.
+  const [logoPlace, setLogoPlace]            = useState<LogoPlace>('wall')
   const [characteristics, setCharacteristics] = useState('')
   const [gen, setGen]                        = useState<GenState>({ status: 'idle' })
   const [batchFailures, setBatchFailures]    = useState<BatchFailures | null>(null)
@@ -240,8 +243,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     try {
       const saved = localStorage.getItem(CUSTOM_BG_KEY)
       if (saved?.startsWith('data:image/')) setCustomBg(saved)
-      const pref = JSON.parse(localStorage.getItem(LOGO_PREF_KEY) ?? 'null') as { on?: boolean; corner?: LogoCorner } | null
-      if (pref?.corner && LOGO_CORNERS.some(c => c.id === pref.corner)) setLogoCorner(pref.corner)
+      const pref = JSON.parse(localStorage.getItem(LOGO_PREF_KEY) ?? 'null') as { on?: boolean; corner?: LogoPlace } | null
+      if (pref?.corner && (pref.corner === 'wall' || LOGO_CORNERS.some(c => c.id === pref.corner))) setLogoPlace(pref.corner)
       if (pref?.on) setLogoOn(true)
     } catch { /* storage unavailable: defaults */ }
     fetch('/api/brand-kit/default')
@@ -250,11 +253,17 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       .catch(() => setBrandLogo(null))
   }, [])
 
-  const saveLogoPref = useCallback((on: boolean, corner: LogoCorner) => {
+  const saveLogoPref = useCallback((on: boolean, corner: LogoPlace) => {
     setLogoOn(on)
-    setLogoCorner(corner)
+    setLogoPlace(corner)
     try { localStorage.setItem(LOGO_PREF_KEY, JSON.stringify({ on, corner })) } catch { /* session only */ }
   }, [])
+
+  // The chosen decor with the logo on its wall (api/brand-kit/wall-preview), while that is asked
+  // for; the end of the logo's address changes with the logo, and refreshes the picture.
+  const wallPreview = (view: string) => logoOn && brandLogo && logoPlace === 'wall' && backgroundSlug !== 'custom'
+    ? `/api/brand-kit/wall-preview?decor=${backgroundSlug}&view=${view}&v=${encodeURIComponent(brandLogo.slice(-24))}`
+    : null
 
   const pickCustomBackground = useCallback(async (file: File) => {
     const error = validatePhotoFile(file, tr)
@@ -439,7 +448,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               characteristics: characteristics.trim() || undefined,
               workspaceId: wsId,
               ...(backgroundSlug === 'custom' && customBg ? { customBackground: splitDataUrl(customBg) } : {}),
-              ...(withLogo ? { logo: { corner: logoCorner } } : {}),
+              ...(withLogo ? { logo: { corner: logoPlace } } : {}),
             }),
           })
           // A non-JSON body means the request never reached our route handler at all (e.g. the
@@ -524,7 +533,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       generating.current = false
       setProgress(null)
     }
-  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoCorner, featureCosts.imageGeneration, tr])
+  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoPlace, featureCosts.imageGeneration, tr])
 
   // « Régénérer » under a render: that render's photo only, 1 credit, not the whole batch again.
   const regenerateSelected = useCallback(() => {
@@ -1184,7 +1193,12 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                     {CAR_VIEWS.map(v => (
                       <li key={v.id}>
                         <span className="relative block aspect-[4/3] rounded-md overflow-hidden ring-1 ring-as-line">
-                          <Image src={`/background/angles/${backgroundSlug}/${v.id}.jpg`} alt="" fill sizes="(max-width: 1024px) 25vw, 90px" className="object-cover" />
+                          {wallPreview(v.id) ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={wallPreview(v.id)!} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                          ) : (
+                            <Image src={`/background/angles/${backgroundSlug}/${v.id}.jpg`} alt="" fill sizes="(max-width: 1024px) 25vw, 90px" className="object-cover" />
+                          )}
                         </span>
                         <span className="mt-1 block text-[11px] leading-tight text-as-muted">{tr(v.label)}</span>
                       </li>
@@ -1254,19 +1268,19 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             )}
           </div>
 
-          {/* The dealer's logo, placed on the render by the server exactly as uploaded. */}
+          {/* The dealer's logo: on the wall of the room before the render, or in a corner after it. */}
           <div data-tour="logo" className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-as-line flex items-center justify-between gap-3">
               <div>
                 <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Votre logo')}</h2>
-                <p className="text-xs text-as-muted mt-0.5">{tr('Apposé sur chaque rendu, sans être redessiné')}</p>
+                <p className="text-xs text-as-muted mt-0.5">{tr('Sur le mur derrière la voiture, ou dans un coin de l’image')}</p>
               </div>
               {brandLogo && (
                 <button
                   role="switch"
                   aria-checked={logoOn}
                   aria-label={tr('Ajouter mon logo sur les rendus')}
-                  onClick={() => saveLogoPref(!logoOn, logoCorner)}
+                  onClick={() => saveLogoPref(!logoOn, logoPlace)}
                   className={cn(
                     'hit-area relative w-11 h-6 rounded-full transition-colors shrink-0',
                     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
@@ -1288,39 +1302,71 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                     {' '}{tr(': il pourra ensuite figurer sur tous vos rendus.')}</p>
                 </div>
               ) : (
-                <div className="flex items-center gap-4">
-                  {/* A miniature of the render frame: pick the corner where the logo goes. */}
-                  <div className={cn('relative w-36 aspect-[4/3] rounded-lg border bg-as-cream shrink-0 transition-opacity', logoOn ? 'border-as-line' : 'border-as-line opacity-50')}>
-                    {LOGO_CORNERS.map(c => {
-                      const active = logoOn && logoCorner === c.id
+                <div className="grid gap-3">
+                  <div role="group" aria-label={tr('Emplacement du logo')} className="grid grid-cols-2 gap-1 rounded-xl bg-as-cream p-1">
+                    {([['wall', trKey('Sur le mur')], ['bottom-right', trKey('Dans un coin')]] as const).map(([place, label]) => {
+                      const on = logoOn && (place === 'wall') === (logoPlace === 'wall')
                       return (
                         <button
-                          key={c.id}
-                          aria-label={tr(c.label)}
-                          aria-pressed={logoCorner === c.id}
-                          onClick={() => saveLogoPref(true, c.id)}
+                          key={place}
+                          aria-pressed={on}
+                          onClick={() => { if (!on) saveLogoPref(true, place === 'wall' || logoPlace === 'wall' ? place : logoPlace) }}
                           className={cn(
-                            'absolute w-11 h-8 rounded-md flex items-center justify-center transition-all',
-                            c.id.startsWith('top') ? 'top-1.5' : 'bottom-1.5',
-                            c.id.endsWith('left') ? 'left-1.5' : 'right-1.5',
-                            active ? 'bg-white ring-2 ring-accent-500 shadow-sm' : 'hover:bg-white/80',
+                            'min-h-11 rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500',
+                            on ? 'bg-white text-as-ink shadow-sm ring-1 ring-as-line' : 'text-as-muted hover:text-as-ink',
                           )}
-                        >
-                          {active ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={brandLogo} alt="" className="max-w-[36px] max-h-[22px] object-contain" />
-                          ) : (
-                            <span className="w-4 h-1.5 rounded-full bg-charcoal/15" />
-                          )}
-                        </button>
+                        >{tr(label)}</button>
                       )
                     })}
                   </div>
-                  <p className="text-xs leading-relaxed text-as-muted">
-                    {logoOn
-                      ? tr('Logo {0}. Cliquez un autre coin pour le déplacer.', [tr(LOGO_CORNERS.find(c => c.id === logoCorner)!.label).toLowerCase()])
-                      : tr('Activez pour placer votre logo sur les prochains rendus.')}
-                  </p>
+                  {logoPlace === 'wall' ? (
+                    <div data-wall-logo>
+                      {wallPreview('profil-gauche') && (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={wallPreview('profil-gauche')!} alt={tr('Votre logo sur le mur du décor')} className="mb-2 w-full aspect-[4/3] rounded-lg object-cover bg-as-cream" />
+                      )}
+                      <p className="text-xs leading-relaxed text-as-muted">
+                        {logoOn
+                          ? tr('L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.')
+                          : tr('Activez pour placer votre logo sur les prochains rendus.')}
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="flex items-center gap-4">
+                      {/* A miniature of the render frame: pick the corner where the logo goes. */}
+                      <div className={cn('relative w-36 aspect-[4/3] rounded-lg border bg-as-cream shrink-0 transition-opacity', logoOn ? 'border-as-line' : 'border-as-line opacity-50')}>
+                        {LOGO_CORNERS.map(c => {
+                          const active = logoOn && logoPlace === c.id
+                          return (
+                            <button
+                              key={c.id}
+                              aria-label={tr(c.label)}
+                              aria-pressed={logoPlace === c.id}
+                              onClick={() => saveLogoPref(true, c.id)}
+                              className={cn(
+                                'absolute w-11 h-8 rounded-md flex items-center justify-center transition-all',
+                                c.id.startsWith('top') ? 'top-1.5' : 'bottom-1.5',
+                                c.id.endsWith('left') ? 'left-1.5' : 'right-1.5',
+                                active ? 'bg-white ring-2 ring-accent-500 shadow-sm' : 'hover:bg-white/80',
+                              )}
+                            >
+                              {active ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={brandLogo} alt="" className="max-w-[36px] max-h-[22px] object-contain" />
+                              ) : (
+                                <span className="w-4 h-1.5 rounded-full bg-charcoal/15" />
+                              )}
+                            </button>
+                          )
+                        })}
+                      </div>
+                      <p className="text-xs leading-relaxed text-as-muted">
+                        {logoOn
+                          ? tr('Logo {0}. Cliquez un autre coin pour le déplacer.', [tr(LOGO_CORNERS.find(c => c.id === logoPlace)?.label ?? LOGO_CORNERS[3].label).toLowerCase()])
+                          : tr('Activez pour placer votre logo sur les prochains rendus.')}
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
             </div>

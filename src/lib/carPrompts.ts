@@ -89,6 +89,23 @@ function dealerRequest(characteristics?: string) {
 constraints below.`
 }
 
+/** The dealer's logo on the wall: `sign` when it already hangs in the room sent (a preset decor,
+ *  logo-wall.server.ts), `add` when the model has to hang it (the dealer's own background). */
+export type WallLogo = 'sign' | 'add'
+
+function wallLogoClause(logo: WallLogo) {
+  return `
+
+DEALER'S LOGO: IMAGE 3 is the dealer's own logo. ${logo === 'sign'
+    ? 'It hangs as a sign on the surface behind the car in IMAGE 2: keep that sign.'
+    : 'Hang it as a sign on the main vertical surface behind the car, above the car.'}
+It is flat against that surface, in its perspective and its light, at a discreet size. It must be
+entirely visible: never cut by the frame, never hidden by the car; slide it along the surface if
+needed. Copy IMAGE 3 exactly: same letters, spelling, shapes, proportions and colours, never
+mirrored, sharp and readable. It appears once, on that surface only: never on the vehicle, its
+plate or the floor.`
+}
+
 /** A room with walls, glass and floor joints to park the car square to, or a seamless studio. */
 export type RoomKind = 'walls' | 'seamless'
 
@@ -100,8 +117,15 @@ export type RoomKind = 'walls' | 'seamless'
  * clause would invite the model to invent them, so it gets the instruction its site renders were
  * made with (24/11/2026), with the no-added-badge rule found since.
  */
-export function buildBackgroundSwapPrompt(characteristics?: string, room: RoomKind = 'walls') {
-  if (room === 'seamless') return seamlessStudioPrompt(characteristics)
+export function buildBackgroundSwapPrompt(characteristics?: string, room: RoomKind = 'walls', logo?: WallLogo) {
+  const prompt = room === 'seamless' ? seamlessStudioPrompt(characteristics) : walledRoomPrompt(characteristics)
+  if (!logo) return prompt
+  return prompt
+    .replace('You will receive two images.', 'You will receive three images.')
+    .replace('\n\nMOOD:', `${wallLogoClause(logo)}\n\nMOOD:`)
+}
+
+function walledRoomPrompt(characteristics?: string) {
   return `You will receive two images. IMAGE 1 is a vehicle photo. IMAGE 2 is a reference
 background/scene photo.
 

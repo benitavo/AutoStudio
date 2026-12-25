@@ -1,4 +1,4 @@
-import { buildRetouchPrompt, buildBackgroundSwapPrompt, type RoomKind } from './carPrompts'
+import { buildRetouchPrompt, buildBackgroundSwapPrompt, type RoomKind, type WallLogo } from './carPrompts'
 
 // Gemini, called over REST (no SDK). Every image of the product goes through callGeminiImage,
 // which bounds the call in time, tells refusals from overloads, and retries once when a second
@@ -217,8 +217,12 @@ export async function swapBackground(
   characteristics: string | undefined,
   opts: ImageCallOptions = {},
   room: RoomKind = 'walls',
+  wallLogo?: { image: ImageInput; kind: WallLogo },
 ): Promise<StyledImage> {
-  return callGeminiImage(apiKey, [{ text: buildBackgroundSwapPrompt(characteristics, room) }, imagePart(car), imagePart(background)], opts)
+  return callGeminiImage(apiKey, [
+    { text: buildBackgroundSwapPrompt(characteristics, room, wallLogo?.kind) },
+    imagePart(car), imagePart(background), ...(wallLogo ? [imagePart(wallLogo.image)] : []),
+  ], opts)
 }
 
 // Plain text completion (no image in/out) — used for the Marketing Kit's social-post caption.
