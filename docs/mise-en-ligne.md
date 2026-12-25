@@ -103,6 +103,12 @@ un commit plus ancien que `origin/main`, ouvrir l'onglet Deployments :
   personne qui commite à l'équipe Vercel, ou relancer le déploiement depuis le compte propriétaire.
 - **Statut Error** : lire le journal de build, la cause y est écrite.
 
+Vercel ne déploie que les commits dont l'auteur est accepté par l'équipe. Une pull request fusionnée
+depuis GitHub prend pour auteur le compte qui l'a ouverte : s'il n'est pas membre de l'équipe Vercel,
+le déploiement est refusé (« Deployment failed », lien vers la page des membres, constaté le
+25/12/2026 sur 326fd90) et le site reste sur la version précédente. Remède durable : ajouter ce
+compte à l'équipe Vercel.
+
 ## 3. Domaine et Resend
 
 1. Vercel, Settings, Domains : ajouter `<domaine>` (Production) et `www.<domaine>` en redirection
