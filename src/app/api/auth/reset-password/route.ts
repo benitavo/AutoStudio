@@ -20,11 +20,12 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Lien invalide ou expiré.' }, { status: 400 })
   }
 
-  const user = await db.user.findUnique({ where: { email: email.toLowerCase() }, select: { id: true } })
+  const user = await db.user.findUnique({ where: { email: email.toLowerCase() }, select: { id: true, emailVerified: true } })
   if (!user) return NextResponse.json({ error: 'Compte introuvable.' }, { status: 404 })
 
   const hash = await bcrypt.hash(password, 12)
-  await db.user.update({ where: { id: user.id }, data: { password: hash } })
+  // The link was received at that address: it proves as much as the confirmation email does.
+  await db.user.update({ where: { id: user.id }, data: { password: hash, emailVerified: user.emailVerified ?? new Date() } })
   await db.verificationToken.delete({ where: { identifier_token: { identifier: `reset:${email}`, token } } })
 
   return NextResponse.json({ ok: true })

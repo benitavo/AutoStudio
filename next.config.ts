@@ -16,6 +16,9 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' }, // Google account profile photos
     ],
   },
+  // Title and description always in <head>. Next streams them into <body> for the pages rendered on
+  // demand (the blog), where link previews and SEO tools don't look.
+  htmlLimitedBots: /.*/,
   experimental: {
     reactCompiler: false,
   },

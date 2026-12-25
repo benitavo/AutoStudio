@@ -5,6 +5,8 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { Download, ImageIcon, ArrowRight, X, ChevronLeft, ChevronRight, Play, Clock, Clapperboard, CheckCircle2, Circle, Loader2 } from 'lucide-react'
 import { bulkDownload, slugForFile } from '@/lib/bulk-download'
+import { downloadRender, markDownloaded } from '@/lib/download-file'
+import { backgroundName } from '@/lib/carBackgrounds'
 import { cn } from '@/lib/utils'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { useTr } from '@/i18n/tr'
@@ -33,7 +35,6 @@ const STATUS_CLS: Record<string, string> = {
 }
 
 const STATUS_LABEL: Record<string, string> = {
-  ENHANCED:   'Rendu',
   PROCESSING: 'En cours',
   QUEUED:     'En attente',
   FAILED:     'Échec',
@@ -56,9 +57,12 @@ function daysUntilExpiry(createdAt: string) {
   return Math.max(0, remaining)
 }
 
-function markDownloaded(id: string) {
-  fetch(`/api/photos/${id}/mark-downloaded`, { method: 'POST', keepalive: true }).catch(() => {})
+/** What the render was made with, in the dealer's words: the decor, not its internal name. */
+function styleName(p: Photo, tr: Tr) {
+  return tr(backgroundName(p.styleUsed) ?? p.styleUsed ?? 'Personnalisé')
 }
+
+const fileName = (p: Photo) => `autostudio-${slugForFile(p.vehicleName ?? backgroundName(p.styleUsed) ?? 'rendu')}.${p.isVideo ? 'mp4' : 'png'}`
 
 export default function PhotoGrid({ photos }: { photos: Photo[] }) {
   const tr = useTr()
@@ -96,7 +100,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
         chosen.map(p => ({
           id: p.id,
           url: p.fullUrl!,
-          filename: `${slugForFile(p.vehicleName ?? p.styleUsed ?? 'rendu')}.${p.isVideo ? 'mp4' : 'png'}`,
+          filename: fileName(p),
         })),
         (done, total) => setZipProgress({ done, total }),
       )
@@ -150,7 +154,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
           <ImageIcon className="w-7 h-7 text-as-amber" strokeWidth={1.5} />
         </div>
         <h2 className="font-display font-semibold text-lg text-as-ink mb-2">{tr('Aucun rendu encore')}</h2>
-        <p className="text-as-muted text-sm mb-6">{tr('Téléchargez une photo de votre véhicule et AutoStudio génère un rendu photoréaliste en 60 secondes.')}</p>
+        <p className="text-as-muted text-sm mb-6">{tr('Importez une photo de votre véhicule : AutoStudio en fait un rendu photoréaliste en une minute environ.')}</p>
         <Link
           href="/app/editor"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all shadow-sm shadow-accent-500/20"
@@ -252,12 +256,15 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 </div>
               )}
 
-              <div className={cn(
-                'absolute top-2 right-2 text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded border backdrop-blur-md',
-                STATUS_CLS[p.status] ?? STATUS_CLS.UPLOADED
-              )}>
-                {tr(STATUS_LABEL[p.status] ?? p.status)}
-              </div>
+              {/* Only what is not a finished render says so: a badge on every card says nothing. */}
+              {(p.status !== 'ENHANCED' || p.isRetouch) && (
+                <div className={cn(
+                  'absolute top-2 right-2 text-[11px] font-semibold px-1.5 py-0.5 rounded border backdrop-blur-md',
+                  STATUS_CLS[p.status] ?? STATUS_CLS.UPLOADED
+                )}>
+                  {p.status === 'ENHANCED' ? tr('Retouche') : tr(STATUS_LABEL[p.status] ?? p.status)}
+                </div>
+              )}
 
               {expiryDays !== null && expiryDays <= 7 && (
                 <div className="absolute top-2 left-2 flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border border-white/20 bg-rose-500/90 text-white backdrop-blur-md">
@@ -268,12 +275,12 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
 
               <div className="absolute bottom-0 left-0 right-0 p-3">
                 {p.vehicleName && (
-                  <div className="text-[13px] font-medium text-as-ink truncate">{p.vehicleName}</div>
+                  <div className="text-[13px] font-medium text-white truncate">{p.vehicleName}</div>
                 )}
-                <div className="text-[11px] text-as-muted mt-0.5 flex items-center gap-1.5">
-                  <span>{p.styleUsed ?? tr('Personnalisé')}</span>
-                  <span>·</span>
-                  <span suppressHydrationWarning>{timeAgo(p.createdAt, tr)}</span>
+                <div className="text-xs text-white/90 mt-0.5 flex flex-col sm:flex-row sm:items-center sm:gap-1.5">
+                  <span className="truncate">{styleName(p, tr)}</span>
+                  <span className="max-sm:hidden">·</span>
+                  <span suppressHydrationWarning className="whitespace-nowrap">{timeAgo(p.createdAt, tr)}</span>
                 </div>
               </div>
             </button>
@@ -288,37 +295,45 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
           onClick={close}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={tr('Rendu en grand')}
             className="relative max-w-5xl w-full max-h-full flex flex-col"
             onClick={e => e.stopPropagation()}
           >
             {/* Toolbar */}
-            <div className="flex items-center justify-between mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 mb-3">
               <div className="min-w-0">
                 {preview.vehicleName && (
                   <div className="text-sm font-medium text-as-cream truncate">{preview.vehicleName}</div>
                 )}
                 <div className="text-[12px] text-as-cream/75 flex items-center gap-1.5">
-                  <span>{preview.styleUsed ?? tr('Personnalisé')}</span>
+                  <span>{styleName(preview, tr)}</span>
                   <span>·</span>
                   <span suppressHydrationWarning>{timeAgo(preview.createdAt, tr)}</span>
                   <span>·</span>
                   <span className="tabular-nums">{previewIdx + 1} / {photos.length}</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-2 shrink-0 max-sm:w-full">
                 {preview.status === 'ENHANCED' && !preview.isRetouch && (
                   <button
                     onClick={() => setShowMarketingKit(true)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all"
+                    className="inline-flex max-sm:flex-1 justify-center whitespace-nowrap items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all"
                   >
                     <Clapperboard className="w-4 h-4" strokeWidth={2} />{' '}{tr('Kit marketing')}</button>
                 )}
-                {preview.fullUrl && (
+                {preview.fullUrl && preview.status === 'ENHANCED' && (
                   <a
                     href={preview.fullUrl}
-                    download={`autostudio-${preview.vehicleName ?? preview.id}.${preview.isVideo ? 'mp4' : 'png'}`}
-                    onClick={() => markDownloaded(preview.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
+                    download={fileName(preview)}
+                    onClick={e => {
+                      // A plain click saves the file; a new tab or « save as » still get the link.
+                      if (e.metaKey || e.ctrlKey || e.shiftKey) return
+                      e.preventDefault()
+                      void downloadRender({ id: preview.id, url: preview.fullUrl!, filename: fileName(preview) }).catch(() => {})
+                    }}
+                    className="inline-flex max-sm:flex-1 justify-center whitespace-nowrap items-center gap-1.5 px-3.5 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
                   >
                     <Download className="w-4 h-4" strokeWidth={2} />{' '}{tr('Télécharger')}</a>
                 )}
@@ -374,6 +389,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 ) : (
                   <div className="h-64 flex flex-col items-center justify-center gap-2 py-16">
                     <ImageIcon className="w-10 h-10 text-charcoal/20" strokeWidth={1.5} />
+                    {preview.status === 'FAILED' && (
+                      <p className="text-sm text-as-muted max-w-[260px] text-center leading-relaxed">{tr('Ce rendu n’a pas abouti. Le crédit vous a été rendu.')}</p>
+                    )}
                     {preview.status === 'EXPIRED' && (
                       <p className="text-xs text-as-muted max-w-[220px] text-center leading-relaxed">{tr('Ce rendu n\'a pas été téléchargé dans les 30 jours et a été supprimé.')}</p>
                     )}

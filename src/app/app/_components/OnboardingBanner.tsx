@@ -1,24 +1,37 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Check, ChevronRight, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTr } from '@/i18n/tr'
 
+const DISMISS_KEY = 'autostudio-onboarding-dismissed'
+
 interface Props {
   photoCount: number
+  hasDownloaded: boolean
+  hasLogo: boolean
 }
 
 // Only steps with a real, checkable signal end up here — a checklist item that can
 // never actually be marked done (no backing data) is worse than not showing one at all.
-export default function OnboardingBanner({ photoCount }: Props) {
+export default function OnboardingBanner({ photoCount, hasDownloaded, hasLogo }: Props) {
   const tr = useTr()
   const [dismissed, setDismissed] = useState(false)
+  useEffect(() => {
+    try { setDismissed(localStorage.getItem(DISMISS_KEY) === '1') } catch { /* storage unavailable: shown */ }
+  }, [])
+  const dismiss = () => {
+    setDismissed(true)
+    try { localStorage.setItem(DISMISS_KEY, '1') } catch { /* shown again next time */ }
+  }
 
   const steps = [
     { id: 'account', label: tr('Créer votre compte'),          done: true,           href: null },
     { id: 'first',   label: tr('Générer votre premier rendu'), done: photoCount > 0, href: '/app/editor' },
+    { id: 'save',    label: tr('Télécharger un rendu pour votre annonce'), done: hasDownloaded, href: photoCount > 0 ? '/app/library' : '/app/editor' },
+    { id: 'logo',    label: tr('Ajouter votre logo'),          done: hasLogo,        href: '/app/brand-kit' },
   ]
 
   const completed = steps.filter(s => s.done).length
@@ -31,9 +44,9 @@ export default function OnboardingBanner({ photoCount }: Props) {
       <header className="flex items-start justify-between p-5 pb-3">
         <div>
           <div className="text-[11px] font-semibold tracking-widest uppercase text-as-amber mb-1">{tr('Pour bien démarrer')}</div>
-          <h3 className="font-display font-semibold text-[15px] text-as-ink">{tr('Finalisez votre configuration')}</h3>
+          <h3 className="font-display font-semibold text-[15px] text-as-ink">{tr('Vos premières étapes')}</h3>
         </div>
-        <button onClick={() => setDismissed(true)} className="text-as-muted hover:text-as-ink p-1" aria-label={tr('Masquer')}>
+        <button onClick={dismiss} className="hit-area relative text-as-muted hover:text-as-ink p-1" aria-label={tr('Masquer')}>
           <X className="w-3.5 h-3.5" />
         </button>
       </header>

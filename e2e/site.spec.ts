@@ -170,3 +170,12 @@ test('robots.txt et sitemap.xml répondent', async ({ request }) => {
   expect((await request.get('/robots.txt')).status()).toBe(200)
   expect((await request.get('/sitemap.xml')).status()).toBe(200)
 })
+
+test('la langue choisie reste, même quand un lien de la page mène à l’accueil français', async ({ page }) => {
+  await page.goto('/en')
+  await page.goto('/signin')
+  // Next.js loads the pages of the links on screen ahead of the click: that must not change the language.
+  await page.waitForLoadState('networkidle')
+  await page.reload()
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})

@@ -31,6 +31,7 @@ export default async function LibraryPage() {
   })
 
   const enhancedCount = photos.filter(p => p.status === 'ENHANCED').length
+  const runningCount = photos.filter(p => p.status === 'PROCESSING').length
 
   return (
     <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
@@ -44,7 +45,7 @@ export default async function LibraryPage() {
               <p className="text-as-muted mt-2 text-[15px]">
                 {photos.length === 0
                   ? tr('Aucun rendu encore — générez votre première photo')
-                  : tr('{0} rendu{1} généré{2}{3}', [enhancedCount, enhancedCount !== 1 ? 's' : '', enhancedCount !== 1 ? 's' : '', photos.length > enhancedCount ? tr(' · {0} en cours', [photos.length - enhancedCount]) : ''])
+                  : tr('{0} rendu{1} généré{2}{3}', [enhancedCount, enhancedCount !== 1 ? 's' : '', enhancedCount !== 1 ? 's' : '', runningCount > 0 ? tr(' · {0} en cours', [runningCount]) : ''])
                 }
               </p>
             </div>

@@ -28,7 +28,7 @@ export default function GlobalError({
           </p>
           <button
             onClick={reset}
-            className="rounded-xl bg-accent-500 hover:bg-accent-600 text-white px-5 py-2.5 font-semibold text-sm transition-colors"
+            className="rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink px-5 py-2.5 font-semibold text-sm transition-colors"
           >
             Réessayer
           </button>

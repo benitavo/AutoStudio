@@ -2,24 +2,22 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { useSession, signOut } from 'next-auth/react'
+import { usePathname } from 'next/navigation'
+import { useSession } from 'next-auth/react'
 import {
   LayoutDashboard, Wand2, FolderOpen,
-  CreditCard, LogOut, ShieldCheck, Palette, Users, MessageSquare, Gift,
+  CreditCard, LogOut, Palette,
   AlertCircle, Loader2, RefreshCw, X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { identifyUser, resetAnalyticsIdentity } from '@/lib/analytics/client'
+import { identifyUser } from '@/lib/analytics/client'
 import { PromoBanner } from './PromoBanner'
 import { CREDITS_CHANGED_EVENT } from '@/lib/credits-events'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
 import { localizedPath } from '@/i18n/routing'
 import { LanguageSelect } from '@/components/LanguageSelect'
-
-// The plans' names as the pricing page shows them (the enum values are internal).
-const PLAN_LABELS: Record<string, string> = { FREE: 'Découverte', ESSENTIAL: 'Essentiel', PRO: 'Pro', BUSINESS: 'Business' }
+import { ADMIN_NAV, PLAN_LABELS, useSignOut } from '@/components/app/account'
 
 const VERIFY_DISMISS_KEY = 'autostudio-verify-reminder-dismissed'
 
@@ -100,6 +98,13 @@ const NAV_MOBILE = [
   { label: 'Plan',     href: '/app/billing',   icon: CreditCard },
 ]
 
+// The page arrives from the server as a lazy node. Placed directly under a DOM element, React
+// sometimes replayed that element while hydrating and gave up on the server's HTML (error #418,
+// about one load in ten); a component in between is replayed instead, without harm.
+function PageContent({ children }: { children: React.ReactNode }) {
+  return children
+}
+
 interface WorkspaceSummary {
   workspaceId:      string
   plan:             string
@@ -125,7 +130,6 @@ export default function AppLayoutClient({
 }) {
   const tr = useTr()
   const pathname          = usePathname()
-  const router            = useRouter()
   const { data: session } = useSession()
   // Seeded from the server (layout.tsx already fetched this) — the sidebar shows real
   // numbers immediately instead of "—" while a client fetch resolves. The effect below
@@ -163,29 +167,19 @@ export default function AppLayoutClient({
     return () => window.removeEventListener(CREDITS_CHANGED_EVENT, onChange)
   }, [])
 
-  const nav = ws?.isSuperuser
-    ? [
-        ...NAV,
-        { label: tr('Admin utilisateurs'), href: '/app/admin/users',   icon: Users },
-        { label: tr('Admin tarifs'),       href: '/app/admin/pricing', icon: ShieldCheck },
-        { label: tr('Admin avis'),         href: '/app/admin/reviews', icon: MessageSquare },
-        { label: tr('Admin feedback'),     href: '/app/admin/feedback', icon: Gift },
-      ]
-    : NAV
-
-  const handleSignOut = async () => {
-    await signOut({ redirect: false })
-    resetAnalyticsIdentity()
-    router.push('/signin')
-    router.refresh()
-  }
+  const nav = ws?.isSuperuser ? [...NAV, ...ADMIN_NAV] : NAV
+  const handleSignOut = useSignOut()
 
   // The server-rendered summary comes first: useSession() is always empty while this renders on
   // the server, so the sidebar used to show "You" until the client session had loaded.
   const displayName = initialWorkspace?.name ?? initialWorkspace?.email
     ?? session?.user?.name ?? session?.user?.email ?? tr('Vous')
-  const planLabel   = ws?.plan ? (PLAN_LABELS[ws.plan] ?? ws.plan) : '—'
+  const planLabel   = ws?.plan ? tr(PLAN_LABELS[ws.plan] ?? ws.plan) : '—'
   const avatarChar  = displayName.charAt(0).toUpperCase()
+
+  // Out of credits: a free account is offered the plans, a customer who already pays a top-up.
+  const outOfCredits = ws?.creditsRemaining === 0
+  const paying = !!ws && ws.plan !== 'FREE'
 
   return (
     <div className="min-h-screen bg-as-cream text-as-ink flex">
@@ -220,19 +214,19 @@ export default function AppLayoutClient({
           {/* Present on every /app page (this is the persistent sidebar) — the single most
               reliable place to catch a user at 0 credits regardless of which page they're on. */}
           <Link
-            href={ws?.creditsRemaining === 0 ? '/app/billing?upgrade=1' : '/app/billing'}
+            href={outOfCredits ? (paying ? '/app/billing?topup=1' : '/app/billing?upgrade=1') : '/app/billing'}
             className={cn(
               'flex items-center justify-between px-3 py-2 rounded-xl border transition-colors',
-              ws?.creditsRemaining === 0
+              outOfCredits
                 ? 'bg-rose-50 border-rose-200 hover:border-rose-300 animate-pulse'
                 : 'bg-as-cream border-as-line hover:border-accent-300',
             )}
           >
-            <span className={cn('text-xs', ws?.creditsRemaining === 0 ? 'text-rose-600' : 'text-as-muted')}>
-              {ws?.creditsRemaining === 0 ? tr('S\'abonner') : tr('Crédits')}
+            <span className={cn('text-xs', outOfCredits ? 'text-rose-600' : 'text-as-muted')}>
+              {outOfCredits ? (paying ? tr('Recharger') : tr('S\'abonner')) : tr('Crédits')}
             </span>
-            <span className={cn('text-sm font-semibold tabular-nums', ws?.creditsRemaining === 0 ? 'text-rose-700' : 'text-as-amber')}>
-              {ws ? ws.creditsRemaining.toLocaleString(tr.intl) : '—'}
+            <span className={cn('text-sm font-semibold tabular-nums', outOfCredits ? 'text-rose-700' : 'text-as-amber')}>
+              {!ws ? '—' : ws.isSuperuser ? tr('Illimités') : ws.creditsRemaining.toLocaleString(tr.intl)}
             </span>
           </Link>
           <LanguageSelect />
@@ -265,7 +259,7 @@ export default function AppLayoutClient({
             overflow-auto made main a scroll container that never scrolls and broke every sticky
             child (the editor's Generate button). overflow-x: clip still cuts wide content
             without making main a scroll container. lg+ unchanged. */}
-        <main className="flex-1 min-w-0 overflow-x-clip lg:overflow-auto pb-16 lg:pb-0">{children}</main>
+        <main className="flex-1 min-w-0 overflow-x-clip lg:overflow-auto pb-16 lg:pb-0"><PageContent>{children}</PageContent></main>
       </div>
 
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-16 bg-white border-t border-as-line flex">

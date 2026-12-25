@@ -81,6 +81,9 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
     hauteur se déduit de l'inclinaison du téléphone (aucun capteur ne la donne) ; sans caméra dans
     la page, l'application photo du téléphone prend le relais. Gabarits écrits par
     `scripts/marketing/shoot_outlines.py`. `Permissions-Policy` doit garder `camera=(self)`.
+  - `download-file.ts` : seul chemin pour télécharger un rendu (`downloadRender`). Les images sont sur
+    un autre domaine, où le navigateur ignore `download` ; il marque aussi le rendu téléchargé, sans
+    quoi il est effacé après 30 jours.
   - `watchdog.ts`, `stale-generations.ts` : un rendu finit toujours (285 s) et rend son crédit.
   - `vehicle-protection.server.ts` : remet la voiture photographiée dans le rendu (inactif sans
     `VEHICLE_PROTECTION_URL`), docs/vehicle-protection.md.

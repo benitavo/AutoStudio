@@ -1,4 +1,5 @@
 import { downloadZip } from 'client-zip'
+import { saveBlob } from '@/lib/download-file'
 
 // Browser-only. Downloads several renders as one zip, built in the browser while the files
 // arrive (4 at a time), so nothing waits on a serverless function and no size limit applies
@@ -21,16 +22,6 @@ export interface BulkDownloadResult {
 }
 
 const PARALLEL = 4
-
-function saveBlob(blob: Blob, filename: string) {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = filename
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(a.href), 10_000)
-}
 
 /** "audi-a3.png" twice in one zip becomes "audi-a3.png" and "audi-a3-2.png". */
 export function uniqueNames(names: string[]): string[] {

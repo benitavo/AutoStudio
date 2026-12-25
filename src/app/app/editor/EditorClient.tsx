@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
-import { downloadUrlAsFile } from '@/lib/download-file'
+import { downloadRender, markDownloaded } from '@/lib/download-file'
 import { bulkDownload } from '@/lib/bulk-download'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
@@ -28,6 +28,7 @@ import { newRenderId, requestRender } from '@/lib/render-request'
 import { CAR_VIEWS, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
+import { localizedPath } from '@/i18n/routing'
 import { trKey } from '@/i18n/tr-core'
 
 // A dealer publishes 10 to 20 photos of a car: all of them in one go.
@@ -194,12 +195,16 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   // Set synchronously on the first click, before any await: the button's disabled state only
   // follows on the next render.
   const generating = useRef(false)
+  const resultRef  = useRef<HTMLDivElement>(null)
+  // The photos and the background of the last finished batch.
+  const [rendered, setRendered] = useState<{ files: File[]; backgroundSlug: BackgroundChoice } | null>(null)
   const retouching = useRef(false)
   // Photos whose render was lost with the connection, and that render's name (render-request.ts).
   const lostRenders = useRef(new WeakMap<File, { id: string; settings: string }>())
 
   const [workspaceId, setWorkspaceId] = useState<string | null>(null)
   const [credits, setCredits]         = useState<number | null>(null)
+  const [account, setAccount]         = useState<{ paying: boolean; unlimited: boolean }>({ paying: false, unlimited: false })
   const [feedbackCreditGranted, setFeedbackCreditGranted] = useState(false)
   const [featureCosts, setFeatureCosts] = useState<Record<string, number>>({})
 
@@ -219,6 +224,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       .then(r => r.json())
       .then(d => {
         setCredits((d.monthlyCredits ?? 0) + (d.bonusCredits ?? 0))
+        setAccount({ paying: !!d.plan && d.plan !== 'FREE', unlimited: !!d.isSuperuser })
         if (typeof d.creditsRemaining === 'number') announceCredits(d.creditsRemaining)
         setFeedbackCreditGranted(!!d.feedbackCreditGranted)
         if (d.workspaceId) setWorkspaceId(d.workspaceId)
@@ -549,6 +555,13 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         setShowVerifyModal(true)
       }
       setGen({ status: made > 0 ? 'done' : 'idle' })
+      if (made > 0) {
+        setRendered({ files, backgroundSlug })
+        // On a phone the button is a screen and a half below the result.
+        window.setTimeout(() => {
+          if (window.innerWidth < 1024) resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }, 100)
+      }
       refreshCredits()
     } catch (err) {
       setGen({ status: 'error', error: err instanceof Error ? err.message : tr('Erreur inconnue') })
@@ -581,6 +594,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         })),
         (done, total) => setZipProgress({ done, total }),
       )
+      versions.filter(v => !failed.includes(v.id)).forEach(v => markDownloaded(v.id))
       if (failed.length) {
         setZipMessage(tr('{0} fichier{1} téléchargé{2}, {3} n’{4} pas pu être récupéré{5}.', [ok, ok > 1 ? 's' : '', ok > 1 ? 's' : '', failed.length, failed.length > 1 ? 'ont' : 'a', failed.length > 1 ? 's' : '']))
       }
@@ -735,7 +749,12 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   const handleDownload = async () => {
     const url = selected?.url
     if (!url) return
-    await downloadUrlAsFile(url, `autostudio-${backgroundSlug}-${Date.now()}.png`)
+    setZipMessage(null)
+    try {
+      await downloadRender({ id: selected.id, url, filename: `autostudio-${backgroundSlug}-${Date.now()}.png` })
+    } catch {
+      setZipMessage(tr('Le téléchargement a échoué. Réessayez.'))
+    }
   }
 
   // Deliberately does NOT require `files` — the button always stays clickable so a click with
@@ -745,25 +764,34 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   const canGenerate = gen.status !== 'loading'
   const canRetouch  = !!selected && retouchStatus !== 'loading'
 
+  // The renders of a batch come back in any order: shown in that of the photos, each retouch after
+  // its render. `i` stays the position in `versions`.
+  const shownVersions = versions
+    .map((v, i) => ({ v, i }))
+    .sort((a, b) => (a.v.photo ?? Infinity) === (b.v.photo ?? Infinity) ? a.i - b.i : (a.v.photo ?? Infinity) - (b.v.photo ?? Infinity))
+  // On a phone the Generate button floats over the page until these photos have this background:
+  // past that it would only cover the result.
+  const alreadyRendered = versions.length > 0 && rendered?.files === files && rendered.backgroundSlug === backgroundSlug
+
   return (
     <div className="min-h-screen bg-as-cream text-as-ink">
       {/* Topbar */}
       {/* Phone: the header scrolls away (max-lg:static) to leave room for the photo, the
           backgrounds and the sticky Generate button above the tab bar. */}
       <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 px-3 sm:px-5 border-b border-as-line bg-white/95 backdrop-blur-xl">
-        <Link href="/app" className="flex items-center gap-2 text-as-muted hover:text-as-ink text-sm transition-colors shrink-0">
+        <Link href="/app" aria-label={tr('Tableau de bord')} className="hit-area relative flex items-center gap-2 text-as-muted hover:text-as-ink text-sm transition-colors shrink-0">
           <ArrowLeft className="w-4 h-4" />
           <span className="hidden sm:inline">{tr('Tableau de bord')}</span>
         </Link>
         {/* The sidebar carries the logo on a computer; the phone, without sidebar, shows it here. */}
-        <Link href="/" aria-label={tr('AutoStudio, site public')} className="shrink-0 lg:hidden">
+        <Link href={localizedPath('/', tr.locale)} aria-label={tr('AutoStudio, site public')} className="shrink-0 lg:hidden">
           <Logo className="h-4 sm:h-5" />
         </Link>
         {/* Turns into a standing "recharge" prompt at 0 rather than a passive "0 crédits" —
             this is a permanent, always-visible reminder regardless of where the zero-credit
             moment was actually triggered (generate, video, retouch, kit marketing). */}
         <Link
-          href={credits === 0 ? '/app/billing?upgrade=1' : '/app/billing'}
+          href={credits === 0 ? (account.paying ? '/app/billing?topup=1' : '/app/billing?upgrade=1') : '/app/billing'}
           className={cn(
             'shrink-0 flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors',
             credits === 0
@@ -771,9 +799,11 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               : 'bg-as-cream border-as-line text-as-amber hover:bg-accent-100',
           )}
         >
-          {credits === null ? '…' : credits === 0 ? tr('S\'abonner') : tr('{0} crédit{1}', [credits.toLocaleString(tr.intl), credits === 1 ? '' : 's'])}
+          {credits === null ? '…' : account.unlimited ? tr('Crédits illimités') : credits === 0 ? (account.paying ? tr('Recharger') : tr('S\'abonner')) : tr('{0} crédit{1}', [credits.toLocaleString(tr.intl), credits === 1 ? '' : 's'])}
         </Link>
       </header>
+
+      <h1 className="sr-only">{tr('Générateur')}</h1>
 
       {paymentNotice && (
         <div role="status" className="mx-auto max-w-[1200px] mt-4 px-4 sm:px-5">
@@ -952,7 +982,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
 
           {/* Result */}
           {selected && (
-            <div className="order-2 lg:order-none rounded-3xl border border-as-line bg-white overflow-hidden shadow-sm">
+            <div ref={resultRef} className="order-2 lg:order-none min-w-0 scroll-mt-4 rounded-3xl border border-as-line bg-white overflow-hidden shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 px-5 py-3.5 border-b border-as-line">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-4 h-4 text-as-amber" />
@@ -1069,7 +1099,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
 
                   {versions.length > 1 && (
                     <div className="w-full sm:w-24 shrink-0 border-t sm:border-t-0 sm:border-l border-as-line overflow-x-auto sm:overflow-x-visible sm:overflow-y-auto py-2 sm:py-3 px-2 flex flex-row sm:flex-col gap-2" style={{ maxHeight: 520 }}>
-                      {versions.map((v, i) => (
+                      {shownVersions.map(({ v, i }) => (
                         <button
                           key={v.id}
                           onClick={() => setSelectedIdx(i)}
@@ -1105,7 +1135,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 <span className="text-[11px] text-as-muted">{tr('Retouche — Coûte {0} crédit{1}', [featureCosts.imageRetouch ?? 1, (featureCosts.imageRetouch ?? 1) === 1 ? '' : 's'])}
                 </span>
               </div>
-              <div className="px-4 py-3 flex items-center gap-2 bg-charcoal/60">
+              <div className="px-4 py-3 flex flex-wrap sm:flex-nowrap items-center gap-2">
                 <DictationButton className="bg-white" onText={t => setRetouchText(prev => appendDictation(prev, t))} onStatus={text => setDictation({ field: 'retouch', text })} />
                 <input
                   ref={retouchInputRef}
@@ -1114,13 +1144,14 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                   onChange={e => setRetouchText(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && canRetouch && retouchText.trim()) handleRetouch() }}
                   placeholder={tr('Ex : atténuer les reflets sur le pare-brise, éclaircir légèrement la carrosserie…')}
-                  className="flex-1 min-w-0 bg-white border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
+                  aria-label={tr('Retouche à appliquer')}
+                  className="max-sm:order-first max-sm:basis-full flex-1 min-w-0 bg-white border border-as-line rounded-xl px-4 py-2.5 text-base sm:text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:ring-2 focus:ring-accent-100 transition-all"
                 />
                 <button
                   onClick={handleRetouch}
                   disabled={!canRetouch || !retouchText.trim()}
                   className={cn(
-                    'flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shrink-0',
+                    'flex max-sm:flex-1 justify-center items-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all shrink-0',
                     canRetouch && retouchText.trim()
                       ? 'bg-as-action hover:bg-as-action-hover text-as-ink cursor-pointer'
                       : 'bg-as-line text-as-muted cursor-not-allowed',
@@ -1406,7 +1437,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               // On a phone the button sits below the five backgrounds and the logo card, about
               // one and a half screens down: once a photo is chosen it sticks just above the
               // bottom tab bar (h-16) so it stays in reach while the dealer picks a background.
-              files.length > 0 && 'max-lg:sticky max-lg:bottom-[calc(4rem+0.75rem)] max-lg:z-10 max-lg:shadow-lg',
+              files.length > 0 && !alreadyRendered && 'max-lg:sticky max-lg:bottom-[calc(4rem+0.75rem)] max-lg:z-10 max-lg:shadow-lg',
               canGenerate
                 ? 'bg-as-action hover:bg-as-action-hover text-as-ink shadow-sm hover:shadow-md cursor-pointer'
                 : 'bg-as-line text-as-muted cursor-not-allowed border border-as-line',
@@ -1429,7 +1460,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted">{tr('Téléchargez d\'abord une ou plusieurs photos de votre véhicule')}</p>
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted">{tr('Importez d\'abord une ou plusieurs photos de votre véhicule')}</p>
           )}
         </div>
       </div>
