@@ -1,0 +1,154 @@
+import path from 'node:path'
+import { expect, test, type Page } from '@playwright/test'
+import { collectErrors, creditsOf, deleteAccount, refuseCookies, resetSignupLimit } from './helpers'
+
+// The guided shoot on a phone, with Chrome's fake camera and simulated tilt: the seven angles,
+// the height advice, a photo taken again, an angle skipped, the photos in the editor, and the way
+// round when the camera is refused. Local database, no render: no credit is spent.
+test.describe.configure({ mode: 'serial' })
+
+const email = `guidee-${Date.now()}@autostudio.local`
+const photo = path.join(__dirname, 'fixtures', 'voiture.jpg')
+const SHOTS = process.env.E2E_SCREENSHOTS // folder for screenshots, none by default
+
+let page: Page
+let errors: string[]
+
+/** Holds the phone upright, its camera looking down by `down` degrees; eased by the page, so repeated. */
+async function tilt(p: Page, down: number, sideways = false) {
+  await p.evaluate(async ([d, side]) => {
+    for (let i = 0; i < 40; i++) {
+      window.dispatchEvent(new DeviceOrientationEvent('deviceorientation', side ? { alpha: 0, beta: 0, gamma: -(90 - (d as number)) } : { alpha: 0, beta: 90 - (d as number), gamma: 0 }))
+      await new Promise(r => setTimeout(r, 15))
+    }
+  }, [down, sideways] as const)
+}
+const shoot = (p: Page) => p.getByRole('button', { name: 'Prendre la photo' }).click()
+const snap = async (p: Page, name: string) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.png`), caret: 'initial' }) }
+
+test.beforeAll(async ({ browser }) => {
+  await resetSignupLimit()
+  page = await browser.newPage({ permissions: ['camera'] })
+  // The dev server's own badge covers the bottom left button of a phone.
+  await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+    document.head.append(Object.assign(document.createElement('style'), { textContent: 'nextjs-portal { display: none }' }))
+  }))
+  await page.goto('/signup')
+  await refuseCookies(page)
+  await page.getByLabel('Nom complet').fill('Prise Guidée')
+  await page.getByLabel('Email').fill(email)
+  await page.getByLabel('Téléphone').fill('06 12 34 56 78')
+  await page.getByLabel(/Mot de passe/).fill('Prise-guidee-2026')
+  await page.getByRole('button', { name: /Créer mon compte/ }).click()
+  await expect(page).not.toHaveURL(/\/signup$/, { timeout: 30_000 })
+})
+
+test.afterAll(async () => {
+  await page.close()
+  await deleteAccount(email)
+})
+
+test('hauteur : trop haut, trop bas, puis bonne hauteur', async () => {
+  errors = collectErrors(page)
+  await page.goto('/app/editor')
+  await refuseCookies(page)
+  await snap(page, '01-editeur')
+  await page.getByRole('button', { name: 'Commencer', exact: true }).click()
+  await snap(page, '02-introduction')
+  await page.getByRole('button', { name: 'Ouvrir l’appareil photo' }).click()
+  await expect(page.getByRole('button', { name: 'Prendre la photo' })).toBeEnabled()
+  await snap(page, '03-sans-capteur')
+  const advice = page.locator('[data-advice]')
+  for (const [down, expected] of [[18, 'too-high'], [-8, 'too-low'], [6, 'good']] as const) {
+    await tilt(page, down)
+    await expect(advice).toHaveAttribute('data-advice', expected)
+    await snap(page, `04-${expected}`)
+  }
+  // On its side with the page still upright: rotation is locked.
+  await tilt(page, 6, true)
+  await expect(advice).toHaveAttribute('data-advice', 'rotation-locked')
+})
+
+test('photo prise trop haut : signalée, puis reprise', async () => {
+  await tilt(page, 18)
+  await shoot(page)
+  await expect(page.getByText('Photo prise de trop haut : mieux vaut la reprendre.')).toBeVisible()
+  await snap(page, '05-verification')
+  await page.getByRole('button', { name: 'Reprendre' }).click()
+  await expect(page.getByText('Photo 1 sur 7')).toBeVisible()
+})
+
+test('les sept angles, un passé puis repris, arrivent dans l’éditeur sans débit', async () => {
+  const before = await creditsOf(email)
+  for (let n = 1; n <= 7; n++) {
+    await expect(page.getByText(`Photo ${n} sur 7`)).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Prendre la photo' })).toBeEnabled()
+    if (n === 3) { await page.getByRole('button', { name: 'Passer cet angle' }).click(); continue }
+    await tilt(page, 6)
+    await snap(page, `06-angle-${n}`)
+    await shoot(page)
+    await page.getByRole('button', { name: 'Garder' }).click()
+  }
+  await expect(page.getByRole('heading', { name: '6 photos sur 7' })).toBeVisible()
+  await snap(page, '07-recapitulatif')
+  await page.getByRole('button', { name: /Profil gauche/ }).click()
+  await shoot(page)
+  await page.getByRole('button', { name: 'Garder' }).click()
+  await expect(page.getByRole('heading', { name: '7 photos sur 7' })).toBeVisible()
+  await page.getByRole('button', { name: 'Continuer et choisir le fond' }).click()
+
+  await expect(page.getByRole('img', { name: 'Photo 7', exact: true })).toBeVisible()
+  // 4:3, and wider than high although the phone is upright.
+  const size = await page.getByRole('img', { name: 'Photo 1', exact: true }).evaluate((i: HTMLImageElement) => i.naturalWidth / i.naturalHeight)
+  expect(size).toBeCloseTo(4 / 3, 1)
+  await expect(page.getByRole('heading', { name: 'Fond sélectionné' })).toBeInViewport()
+  await expect(page.getByRole('button', { name: /Générer mes 7 rendus/ })).toBeVisible()
+  await page.waitForTimeout(800)
+  await snap(page, '08-choix-du-fond')
+  expect(await creditsOf(email)).toEqual(before)
+})
+
+test('téléphone à l’horizontale : tout tient à l’écran ; fermer garde les photos prises', async () => {
+  await page.goto('/app/editor')
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.getByRole('button', { name: 'Commencer', exact: true }).click()
+  await page.getByRole('button', { name: 'Ouvrir l’appareil photo' }).click()
+  await expect(page.getByRole('button', { name: 'Prendre la photo' })).toBeEnabled()
+  await tilt(page, 6, true)
+  await expect(page.locator('[data-advice]')).toHaveAttribute('data-advice', 'good')
+  await expect(page.getByRole('button', { name: 'Prendre la photo' })).toBeInViewport({ ratio: 1 })
+  await expect(page.getByRole('button', { name: 'Passer cet angle' })).toBeInViewport({ ratio: 1 })
+  await snap(page, '09-horizontal')
+  await shoot(page)
+  // The photo itself, not a black frame.
+  const review = page.getByRole('img', { name: 'Face avant' })
+  await expect.poll(() => review.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0)
+  const light = await review.evaluate((i: HTMLImageElement) => {
+    const c = document.createElement('canvas'); c.width = c.height = 16
+    const g = c.getContext('2d')!; g.drawImage(i, 0, 0, 16, 16)
+    return Math.max(...g.getImageData(0, 0, 16, 16).data.filter((_, k) => k % 4 !== 3))
+  })
+  expect(light).toBeGreaterThan(40)
+  await snap(page, '10-horizontal-verification')
+  await page.getByRole('button', { name: 'Garder' }).click()
+  await page.getByRole('button', { name: 'Fermer' }).click()
+  await expect(page.getByRole('img', { name: 'Photo 1', exact: true })).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 844 })
+})
+
+test('appareil photo refusé : la photo passe par l’application du téléphone', async () => {
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('refusé', 'NotAllowedError'))
+  })
+  await page.goto('/app/editor')
+  await page.getByRole('button', { name: 'Commencer', exact: true }).click()
+  await page.getByRole('button', { name: 'Ouvrir l’appareil photo' }).click()
+  await expect(page.getByText(/n’est pas accessible/)).toBeVisible()
+  await snap(page, '11-camera-refusee')
+  await page.locator('input[type="file"][capture]').setInputFiles(photo)
+  await page.getByRole('button', { name: 'Garder' }).click()
+  await expect(page.getByText('Photo 2 sur 7')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('img', { name: 'Photo 1', exact: true })).toBeVisible()
+  expect(errors).toEqual([])
+})

@@ -38,6 +38,15 @@ export default defineConfig({
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
     },
     { name: 'parcours', testMatch: /parcours\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
+    {
+      name: 'prise-guidee',
+      testMatch: /prise-guidee\.spec\.ts/,
+      use: {
+        viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2,
+        // E2E_CAMERA: an .mjpeg shown by the fake camera instead of Chrome's test pattern.
+        launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(process.env.E2E_CAMERA ? [`--use-file-for-fake-video-capture=${process.env.E2E_CAMERA}`] : [])] },
+      },
+    },
     { name: 'depot', testMatch: /depot\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
   ],
 })

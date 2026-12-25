@@ -44,6 +44,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; choix de la pièce de face, de biais ou de biais en miroir selon le sens de la voiture |
 | `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les quatre langues ; formules annuelles et Mini (prix, crédits, clés de période) |
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
+| `npm run check:guided-shots` | photos guidées : 7 angles, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |
@@ -75,6 +76,10 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
   - `carPrompts.ts`, `carBackgrounds.ts`, `carStyles.ts` : prompts et décors.
   - `photo-file.ts` (photo acceptée, partagé par l'accueil et l'éditeur), `pending-upload.ts`
     (photo déposée sur l'accueil, gardée dans IndexedDB jusqu'à l'éditeur).
+  - `guided-shots.ts` : photos guidées de l'éditeur (`src/components/app/GuidedShoot.tsx`). La
+    hauteur se déduit de l'inclinaison du téléphone (aucun capteur ne la donne) ; sans caméra dans
+    la page, l'application photo du téléphone prend le relais. Gabarits écrits par
+    `scripts/marketing/shoot_outlines.py`. `Permissions-Policy` doit garder `camera=(self)`.
   - `watchdog.ts`, `stale-generations.ts` : un rendu finit toujours (285 s) et rend son crédit.
   - `vehicle-protection.server.ts` : remet la voiture photographiée dans le rendu (inactif sans
     `VEHICLE_PROTECTION_URL`), docs/vehicle-protection.md.

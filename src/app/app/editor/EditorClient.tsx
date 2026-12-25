@@ -6,7 +6,7 @@ import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
   Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
-  ImagePlus, BadgeCheck, HelpCircle, FolderDown,
+  ImagePlus, BadgeCheck, HelpCircle, FolderDown, Camera,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
@@ -16,6 +16,7 @@ import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { DictationButton, appendDictation } from '@/components/app/Dictation'
 import { EditorTour } from '@/components/app/EditorTour'
+import { GuidedShoot } from '@/components/app/GuidedShoot'
 import { WaitingTips } from '@/components/app/WaitingTips'
 import { PaywallModal, type PaywallCheckout } from '@/components/app/PaywallModal'
 import { saveDraft, takeDraft, type PendingAction } from '@/lib/editor-draft'
@@ -276,7 +277,9 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setTourOpen(false)
     try { localStorage.setItem(TOUR_KEY, '1') } catch { /* shown again next time */ }
   }, [])
-  const idle = files.length === 0 && versions.length === 0 && gen.status === 'idle'
+  const [shootOpen, setShootOpen]             = useState(false)
+  // A guided shoot in progress is not idle: the tour must not open over the camera.
+  const idle = files.length === 0 && versions.length === 0 && gen.status === 'idle' && !shootOpen
   useEffect(() => {
     if (hasRendered || !idle) return
     try { if (localStorage.getItem(TOUR_KEY)) return } catch { return }
@@ -311,6 +314,15 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setPreviews(prev => [...prev, ...urls])
     setGen({ status: 'idle' })
   }, [files.length, tr])
+
+  // The photos of the guided shoot arrive like imported ones; the background is the next choice.
+  const endShoot = useCallback((taken: File[]) => {
+    setShootOpen(false)
+    if (taken.length === 0) return
+    addFiles(taken)
+    // Once the page behind the shoot has made room for the photos: the backgrounds, from their top.
+    window.setTimeout(() => styleSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
+  }, [addFiles])
 
   const tryExample = async () => {
     setLoadingExample(true)
@@ -773,6 +785,20 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             order flow; becomes a real flex column again from lg+ (see order-* on each child) */}
         <div className="contents lg:flex lg:flex-col lg:gap-6">
 
+          {/* The guided shoot first: on the forecourt, phone in hand, there is no file to drop yet. */}
+          {files.length === 0 && (
+            <div className="order-1 lg:order-none rounded-2xl border border-as-line bg-white p-4 sm:p-5 flex flex-wrap items-center gap-x-4 gap-y-3 shadow-sm">
+              <div className="flex-1 min-w-[14rem]">
+                <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Prendre les photos, guidé pas à pas')}</h2>
+                <p className="mt-0.5 text-sm text-as-muted">{tr('7 angles autour de la voiture, à la bonne hauteur, directement depuis votre téléphone.')}</p>
+              </div>
+              <button
+                onClick={() => setShootOpen(true)}
+                className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink text-sm font-semibold transition-all"
+              ><Camera className="w-4 h-4" />{tr('Commencer')}</button>
+            </div>
+          )}
+
           {/* Upload zone — up to MAX_PHOTOS photos of the same vehicle */}
           <div
             ref={uploadSectionRef}
@@ -1113,7 +1139,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         <div className="contents lg:flex lg:flex-col lg:gap-4">
 
           {/* Background picker */}
-          <div ref={styleSectionRef} data-tour="background" className="order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
+          <div ref={styleSectionRef} data-tour="background" className="scroll-mt-20 order-5 lg:order-none rounded-2xl border border-as-line bg-white overflow-hidden shadow-sm">
             <div className="px-5 py-4 border-b border-as-line">
               <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Fond sélectionné')}</h2>
               <p className="text-xs text-as-muted mt-0.5">{tr('Choisissez le décor pour vos photos')}</p>
@@ -1339,6 +1365,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           onCreditGranted={refreshCredits}
         />
       )}
+
+      {shootOpen && <GuidedShoot onDone={endShoot} />}
 
       {tourOpen && gen.status !== 'loading' && <EditorTour onEnd={endTour} />}
 
