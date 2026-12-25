@@ -5,7 +5,7 @@ import { db } from '@/lib/db'
 export async function POST(req: NextRequest) {
   const { token, email, password } = await req.json().catch(() => ({}))
 
-  if (!token || !email || !password) {
+  if (![token, email, password].every(v => typeof v === 'string' && v)) {
     return NextResponse.json({ error: 'Paramètres manquants.' }, { status: 400 })
   }
   if (password.length < 8) {

@@ -22,7 +22,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 
 ## Stack (package.json)
 
-- Next.js `^15.5.27` (App Router, Turbopack en dev), React `^19.1.0`, TypeScript `^5.7.3`
+- Next.js `^15.5.31` (App Router, Turbopack en dev), React `^19.1.0`, TypeScript `^5.7.3`
 - Prisma `^7.8.0` avec `@prisma/adapter-pg` + `pg` (pool borné, `src/lib/db.ts`) ; client généré
   dans `src/generated/prisma` (import `@/generated/prisma/client`) ; migrations dans
   `prisma/migrations`

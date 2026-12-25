@@ -26,10 +26,12 @@ export async function GET(req: NextRequest) {
     return member?.user.email ? member.user : null
   }
 
-  // ── 1. Day-1 nudge: created 20-28h ago, zero renders ever ──────────────────
+  // ── 1. Day-1 nudge: created 20-48h ago, zero renders ever ──────────────────
+  // Wider than the day between two runs: a 20-28h window missed every account created outside
+  // 05:00-13:00 UTC. The flag below keeps it to one email.
   const day1Due = await db.workspace.findMany({
     where: {
-      createdAt: { gte: new Date(now - 28 * HOUR_MS), lt: new Date(now - 20 * HOUR_MS) },
+      createdAt: { gte: new Date(now - 48 * HOUR_MS), lt: new Date(now - 20 * HOUR_MS) },
       neverActivatedNudgeSentAt: null,
       photos: { none: {} },
     },

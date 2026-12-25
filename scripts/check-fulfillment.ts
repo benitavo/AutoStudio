@@ -115,6 +115,22 @@ async function main() {
       assert.equal(outcome.status, 'skipped')
       assert.equal((await balance()).monthlyCredits, before.monthlyCredits)
     })
+
+    // The state an ended subscription leaves (webhooks/stripe, deleted): back on the free plan.
+    const backToFree = () => db.workspace.update({
+      where: { id: workspaceId },
+      data: { plan: 'FREE', subscriptionStatus: 'canceled', stripeSubscriptionId: null },
+    })
+    for (const status of ['canceled', 'incomplete_expired', 'incomplete']) {
+      await check(`abonnement « ${status} » rejoué (ancienne page de paiement rouverte) : le compte reste gratuit`, async () => {
+        await backToFree()
+        const outcome = await fulfillSubscription(subscription(status, 'PRO'))
+        assert.equal(outcome.status, 'skipped')
+        const ws = await db.workspace.findUniqueOrThrow({ where: { id: workspaceId } })
+        assert.equal(ws.plan, 'FREE')
+        assert.equal(ws.stripeSubscriptionId, null)
+      })
+    }
   } finally {
     // The workspace's rows (members, credit ledger) go with it (onDelete: Cascade).
     await db.workspace.delete({ where: { id: workspaceId } })
