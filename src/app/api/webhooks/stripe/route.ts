@@ -53,9 +53,15 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
   if (!workspaceId) return
 
   const workspace = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true, stripeSubscriptionId: true } })
+  // Unknown here: a Florelis customer (same Stripe account, see fulfillPackPurchase), or an
+  // account deleted since.
+  if (!workspace) {
+    console.warn('[webhooks/stripe] subscription ended for a workspace not found here:', workspaceId)
+    return
+  }
   // A subscription replaced by a newer one (a plan change or a switch to yearly, fulfillment.ts)
   // is stopped once the newer one is paid: its end must not take the workspace back to FREE.
-  if (workspace?.stripeSubscriptionId && workspace.stripeSubscriptionId !== subscription.id) {
+  if (workspace.stripeSubscriptionId && workspace.stripeSubscriptionId !== subscription.id) {
     console.log('[webhooks/stripe] replaced subscription ended, workspace kept on', workspace.stripeSubscriptionId)
     return
   }
@@ -76,7 +82,7 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
     plan: 'FREE', // workspace is downgraded to FREE by this point
     remainingCredits,
     workspaceId,
-    cancelledPlan: workspace?.plan ?? 'FREE', // the plan they were on before cancelling
+    cancelledPlan: workspace.plan, // the plan they were on before cancelling
     ...(subscription.start_date ? { durationDays: Math.round((endedAt - subscription.start_date) / 86400) } : {}),
   })
 }
@@ -140,7 +146,11 @@ async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
       // Only the workspace's current subscription: a replaced one failing says nothing about it.
       await db.workspace.updateMany({ where: { id: workspaceId, stripeSubscriptionId: subscriptionId }, data: { subscriptionStatus: subscription.status } }).catch(() => {})
       const ws = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true } })
-      plan = ws?.plan ?? 'FREE'
+      if (!ws) {
+        console.warn('[webhooks/stripe] payment failed for a workspace not found here:', workspaceId)
+        return
+      }
+      plan = ws.plan
     }
   }
 
