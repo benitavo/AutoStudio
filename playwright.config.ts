@@ -1,3 +1,4 @@
+import path from 'node:path'
 import { defineConfig } from '@playwright/test'
 
 // End-to-end tests against the local dev server and the local database (.env.local).
@@ -26,6 +27,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run dev',
+    env: { NODE_OPTIONS: `--require ${path.join(__dirname, 'e2e', 'fake-speech.cjs')}` },
     url: baseURL,
     reuseExistingServer: true,
     timeout: 180_000,

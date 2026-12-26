@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { trKey } from '@/i18n/tr-core'
 import { trackServerEvent, captureServerException } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
+import { decorName } from '@/lib/carBackgrounds'
 import { isEmailVerified } from '@/lib/auth-guards'
 import { uploadBuffer } from '@/lib/blob-storage'
 import { deductCredits, FeatureDisabledError, getAvailableCredits, InsufficientCreditsError, refundCredits, type DeductResult } from '@/lib/credits'
@@ -14,6 +15,7 @@ import {
 } from '@/lib/presentation-video/plan'
 import { renderPresentationVideo } from '@/lib/presentation-video/render.server'
 import { readVehicle } from '@/lib/presentation-video/vehicle-text.server'
+import { readAloud, VoiceFailedError, VoiceTooLongError } from '@/lib/presentation-video/voice.server'
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
 import { isSuperuserAccount } from '@/lib/superusers'
@@ -24,6 +26,8 @@ export const maxDuration = 300
 // Under maxDuration, with the time left to refund (watchdog.ts). A video takes about half a minute.
 const WATCHDOG_MS = 270_000
 const FAILED_MESSAGE = trKey('La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.')
+const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 18 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
+const NO_VOICE_MESSAGE = trKey('La voix n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez, ou décochez « Voix ».')
 /** What the library shows as the video's style. */
 const STYLE_LABEL = trKey('Vidéo de présentation')
 
@@ -55,26 +59,29 @@ export async function POST(req: NextRequest) {
   const { photoIds, format, renderId } = body ?? {}
   if (!Array.isArray(photoIds) || !photoIds.every(id => typeof id === 'string') || new Set(photoIds).size !== photoIds.length
     || photoIds.length < MIN_PHOTOS || photoIds.length > MAX_PHOTOS) {
-    return refuse(trKey('Choisissez entre 2 et 7 photos.'))
+    return refuse(trKey('Choisissez entre 1 et 7 photos.'))
   }
   if (!isVideoFormat(format)) return refuse(trKey('Format de vidéo invalide.'))
   if (!isRenderId(renderId)) return refuse(trKey('Demande invalide. Rechargez la page.'))
   const withText = body?.text !== undefined
   const text = typeof body?.text === 'string' ? body.text.trim() : ''
   if (withText && !text) return refuse(trKey('Écrivez le texte de la vidéo, ou retirez cette option.'))
-  if (text.length > MAX_TEXT_CHARS || textSeconds(text) > MAX_SECONDS) return refuse(trKey('Ce texte dure plus de 15 secondes. Raccourcissez-le.'))
+  if (text.length > MAX_TEXT_CHARS || textSeconds(text) > MAX_SECONDS) return refuse(trKey('Ce texte dure plus de 18 secondes. Raccourcissez-le.'))
   // On unless turned off: a page opened before the choice existed gets the music too.
   const music = body?.music !== false
+  const voice = withText && body?.voice !== false
   const vehicle = withText ? readVehicle(body?.vehicle) : null
 
   const found = await db.photo.findMany({
     where: { id: { in: photoIds }, status: 'ENHANCED', workspace: { members: { some: { userId } } } },
-    select: { id: true, workspaceId: true, enhancedUrl: true, toolsUsed: true, generationInput: true },
+    select: { id: true, workspaceId: true, enhancedUrl: true, toolsUsed: true, styleUsed: true },
   })
   const photos = (photoIds as string[]).flatMap(id => found.find(p => p.id === id && p.enhancedUrl && !isVideoRender(p.toolsUsed)) ?? [])
   if (photos.length !== photoIds.length || new Set(photos.map(p => p.workspaceId)).size !== 1) {
     return NextResponse.json({ error: trKey('Une de ces photos n’est plus disponible. Rechargez la page.') }, { status: 404 })
   }
+  // One place, several angles: the car never jumps from one decor to another.
+  if (new Set(photos.map(p => decorName(p.styleUsed))).size > 1) return refuse(trKey('Choisissez des photos prises dans le même décor.'))
   const { workspaceId } = photos[0]
 
   // The same video asked for again, its first answer lost on the way: never made nor paid twice.
@@ -131,13 +138,16 @@ export async function POST(req: NextRequest) {
   const work = async () => {
     // Linked at once: a function killed on the way is refunded from the ledger (stale-generations.ts).
     if (deduction) await db.creditTransaction.updateMany({ where: { id: { in: deduction.transactionIds } }, data: { photoId: renderId } })
-    const images = await Promise.all(photos.map(p => loadRender(p.enhancedUrl!)))
-    const views = photos.map(p => (p.generationInput as { roomView?: string | null } | null)?.roomView ?? null)
+    const [images, spoken] = await Promise.all([
+      Promise.all(photos.map(p => loadRender(p.enhancedUrl!))),
+      voice ? readAloud(process.env.GEMINI_API_KEY ?? '', text) : undefined,
+    ])
     const film = await renderPresentationVideo({
-      photos: images.map((image, i) => ({ image, view: views[i] })),
+      photos: images,
       format,
       text,
       music,
+      voice: spoken,
       title: vehicle ? `${vehicle.make} ${vehicle.model} · ${vehicle.year}` : undefined,
     }, stop.signal)
     if (run.abandoned) throw new Error('abandoned')
@@ -152,13 +162,14 @@ export async function POST(req: NextRequest) {
       where: { id: renderId },
       data: {
         enhancedUrl, thumbnailUrl, status: 'ENHANCED', processingMs, width: film.width, height: film.height, sizeBytes: film.video.length,
-        generationInput: { photoIds: photos.map(p => p.id), format, seconds: film.timeline.seconds, text: text || null, music, vehicle: vehicle ? { ...vehicle } : null },
+        generationInput: { photoIds: photos.map(p => p.id), format, seconds: film.timeline.seconds, text: text || null, music, voice, vehicle: vehicle ? { ...vehicle } : null },
       },
     })
     return { photoId: renderId, enhancedUrl, processingMs }
   }
 
   const fail = async (err: unknown, reason: 'timeout' | 'error', status: number) => {
+    const message = err instanceof VoiceTooLongError ? TOO_LONG_MESSAGE : err instanceof VoiceFailedError ? NO_VOICE_MESSAGE : FAILED_MESSAGE
     stop.abort()
     const detail = err instanceof Error ? err.message : String(err)
     console.error('[presentation-video]', detail)
@@ -167,11 +178,11 @@ export async function POST(req: NextRequest) {
     // the stale-generation cleanup claims it the same way.
     const claimed = await db.photo.updateMany({
       where: { id: renderId, status: 'PROCESSING' },
-      data: { status: 'FAILED', errorMessage: detail.slice(0, 1000), generationInput: { failure: { message: FAILED_MESSAGE, status } } },
+      data: { status: 'FAILED', errorMessage: detail.slice(0, 1000), generationInput: { failure: { message, status } } },
     })
     if (claimed.count > 0) await refund(reason, renderId)
     trackServerEvent(ANALYTICS_EVENTS.RENDER_FAILED, { ...analytics, remainingCredits: 0, featureKey: PRESENTATION_FEATURE, reason, refunded: !!deduction, processingMs: Date.now() - start })
-    return NextResponse.json({ error: FAILED_MESSAGE, results: [{ photoId: renderId, error: FAILED_MESSAGE, status }] }, { status })
+    return NextResponse.json({ error: message, results: [{ photoId: renderId, error: message, status }] }, { status })
   }
 
   try {

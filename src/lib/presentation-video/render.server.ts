@@ -5,7 +5,8 @@ import path from 'node:path'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import * as opentype from 'opentype.js'
 import sharp from 'sharp'
-import { buildTimeline, cameraMove, DISSOLVE, FPS, VIDEO_FORMATS, type Shot, type Timeline, type VideoFormat, type Window } from './plan'
+import { buildTimeline, cameraMove, DISSOLVE, FPS, TEXT_LEAD, VIDEO_FORMATS, type Shot, type Timeline, type VideoFormat, type Window } from './plan'
+import type { Voice } from './voice.server'
 
 // Draws the presentation video (plan.ts says what goes in it) with ffmpeg, on our own server: a
 // camera travelling over the dealer's renders. No video model is asked for the movement: it would
@@ -15,24 +16,23 @@ import { buildTimeline, cameraMove, DISSOLVE, FPS, VIDEO_FORMATS, type Shot, typ
 // nothing is downloaded from elsewhere during the build. It predates `xfade`, hence the
 // dissolves made of an alpha fade and an overlay.
 
-export interface VideoPhoto {
-  image: Buffer
-  /** The side it was taken from (car-view.ts), when known. */
-  view?: string | null
-}
 export interface VideoRequest {
-  photos: VideoPhoto[]
+  photos: Buffer[]
   format: VideoFormat
   text?: string
   /** « Peugeot 308 · 2022 », above the text. */
   title?: string
   /** Our own piece (scripts/marketing/video_music.py), as long as the video. Otherwise it is silent. */
   music?: boolean
+  /** The text read aloud (voice.server.ts), over the music. */
+  voice?: Voice & { tempo: number }
 }
 
 const MUSIC = path.join(process.cwd(), 'src', 'lib', 'presentation-video', 'musique.m4a')
 /** Seconds the music takes to fade out under the last shot. */
 const MUSIC_FADE = 1.2
+/** The music's level under the voice. */
+const MUSIC_UNDER = 0.26
 
 const INK = '#15171A'
 const CREAM = '#F2EFE6'
@@ -55,7 +55,7 @@ interface PreparedShot {
  * The part of a photo a shot travels over, at the size it is shown. Where the camera sees past the
  * photo, the decor is carried on: the photo's edge drawn out and strongly blurred, under a soft edge.
  */
-async function prepareShot(photo: { image: Buffer; width: number; height: number; view?: string | null }, frame: { width: number; height: number }, shot: Shot): Promise<PreparedShot> {
+async function prepareShot(photo: { image: Buffer; width: number; height: number }, frame: { width: number; height: number }, shot: Shot): Promise<PreparedShot> {
   const { from, to } = cameraMove(photo, frame, shot)
   // Full resolution at the closest point of the move.
   const scale = frame.width / (Math.min(from.width, to.width) * photo.width)
@@ -188,12 +188,12 @@ export interface RenderedVideo { video: Buffer; poster: Buffer; width: number; h
 export async function renderPresentationVideo(request: VideoRequest, signal?: AbortSignal): Promise<RenderedVideo> {
   const frame = VIDEO_FORMATS[request.format]
   const text = request.text?.trim() ?? ''
-  const timeline = buildTimeline(request.photos.length, text)
+  const timeline = buildTimeline(request.photos.length, text, request.voice)
 
   // Upright, in sRGB, and measured once per photo.
-  const photos = await Promise.all(request.photos.map(async p => {
-    const { data, info } = await sharp(p.image).rotate().toColourspace('srgb').removeAlpha().png({ compressionLevel: 1 }).toBuffer({ resolveWithObject: true })
-    return { image: data, width: info.width, height: info.height, view: p.view }
+  const photos = await Promise.all(request.photos.map(async photo => {
+    const { data, info } = await sharp(photo).rotate().toColourspace('srgb').removeAlpha().png({ compressionLevel: 1 }).toBuffer({ resolveWithObject: true })
+    return { image: data, width: info.width, height: info.height }
   }))
 
   const dir = await mkdtemp(path.join(tmpdir(), 'presentation-'))
@@ -259,12 +259,33 @@ export async function renderPresentationVideo(request: VideoRequest, signal?: Ab
 
     const output = path.join(dir, 'video.mp4')
     const still = path.join(dir, 'poster.png')
-    if (request.music) filters.push(`[${inputs.length}:a]atrim=0:${n(timeline.seconds)},afade=t=in:d=0.02,afade=t=out:st=${n(timeline.seconds - MUSIC_FADE)}:d=${MUSIC_FADE}[music]`)
+    const sounds: string[] = []
+    const soundInputs: string[] = []
+    const { voice } = request
+    if (request.music) {
+      // Steps back as the voice starts, and returns after it when the video goes on.
+      const [on, off] = [TEXT_LEAD, TEXT_LEAD + (voice?.seconds ?? 0)]
+      const under = voice ? `,volume=eval=frame:volume='1-${n(1 - MUSIC_UNDER)}*min(clip((t-${n(on - 0.4)})/0.4,0,1),clip((${n(off + 0.6)}-t)/0.6,0,1))'` : ''
+      filters.push(`[${inputs.length + sounds.length}:a]atrim=0:${n(timeline.seconds)}${under},afade=t=in:d=0.02,afade=t=out:st=${n(timeline.seconds - MUSIC_FADE)}:d=${MUSIC_FADE}[music]`)
+      soundInputs.push('-i', MUSIC)
+      sounds.push('[music]')
+    }
+    if (voice) {
+      const file = path.join(dir, 'voice.raw')
+      await writeFile(file, Buffer.from(voice.samples.buffer, voice.samples.byteOffset, voice.samples.byteLength))
+      const delay = Math.round(TEXT_LEAD * 1000)
+      filters.push(`[${inputs.length + sounds.length}:a]${voice.tempo > 1 ? `atempo=${n(voice.tempo)},` : ''}aresample=48000,aformat=channel_layouts=stereo,adelay=${delay}|${delay},apad,atrim=0:${n(timeline.seconds)}[voice]`)
+      soundInputs.push('-f', 's16le', '-ar', String(voice.rate), '-ac', '1', '-i', file)
+      sounds.push('[voice]')
+    }
+    // `amix` halves what it adds up.
+    if (sounds.length === 2) filters.push(`${sounds.join('')}amix=inputs=2:duration=first,volume=2,alimiter=limit=0.9:level=disabled[sound]`)
+    const sound = sounds.length === 2 ? '[sound]' : sounds[0]
     await runFfmpeg([
       ...inputs.flatMap(file => ['-framerate', String(FPS), '-i', file]),
-      ...(request.music ? ['-i', MUSIC] : []),
+      ...soundInputs,
       '-filter_complex', filters.join(';'),
-      '-map', `[${film}]`, ...(request.music ? ['-map', '[music]', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-r', String(FPS),
+      '-map', `[${film}]`, ...(sound ? ['-map', sound, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-r', String(FPS),
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
       '-movflags', '+faststart', output,

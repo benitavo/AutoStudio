@@ -39,7 +39,7 @@ const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: 
 
 /** The work in progress, kept for the tab: buying credits leaves the page. */
 const DRAFT_KEY = 'autostudio-video-draft'
-interface Draft { userId: string; selected: string[]; format: VideoFormat; withText: boolean; car: Car; text: string; music?: boolean }
+interface Draft { userId: string; selected: string[]; format: VideoFormat; withText: boolean; car: Car; text: string; music?: boolean; voice?: boolean }
 
 type Result = { photoId?: string; enhancedUrl?: string; error?: string }
 
@@ -49,10 +49,16 @@ const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-
 
 export default function VideoClient({ userId, photos, initialSelection, costs, enabled, textEnabled, initialCredits }: Props) {
   const tr = useTr()
-  const [selected, setSelected] = useState(() => initialSelection.slice(0, MAX_PHOTOS))
+  // One decor for the whole video: the car is seen from another angle, never moved to another place.
+  const decors = useMemo(() => [...new Set(photos.map(p => p.decor))], [photos])
+  const decorOf = (id: string | undefined) => photos.find(p => p.id === id)?.decor
+  const [decor, setDecor] = useState(() => decorOf(initialSelection[0]) ?? photos[0]?.decor ?? '')
+  const [selected, setSelected] = useState(() => initialSelection.filter(id => decorOf(id) === decorOf(initialSelection[0])).slice(0, MAX_PHOTOS))
+  const [leftOut, setLeftOut] = useState(() => initialSelection.some(id => decorOf(id) !== decorOf(initialSelection[0])))
   const [format, setFormat] = useState<VideoFormat>('vertical')
   const [music, setMusic] = useState(true)
   const [withText, setWithText] = useState(false)
+  const [voice, setVoice] = useState(true)
   const [car, setCar] = useState<Car>(NO_CAR)
   const [text, setText] = useState('')
   const [writing, setWriting] = useState(false)
@@ -87,9 +93,11 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     try {
       const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? 'null') as Draft | null
       if (draft?.userId === userId) {
-        if (!initialSelection.length) setSelected(draft.selected.filter(id => photos.some(p => p.id === id)))
+        const kept = draft.selected.filter(id => decorOf(id) && decorOf(id) === decorOf(draft.selected[0]))
+        if (!initialSelection.length && kept.length) { setDecor(decorOf(kept[0])!); setSelected(kept) }
         setFormat(draft.format)
         setMusic(draft.music ?? true)
+        setVoice(draft.voice ?? true)
         setWithText(draft.withText && textEnabled)
         setCar({ ...NO_CAR, ...draft.car })
         setText(draft.text)
@@ -101,9 +109,9 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   useEffect(() => {
     if (!draftRead) return
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ userId, selected, format, withText, car, text, music } satisfies Draft))
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ userId, selected, format, withText, car, text, music, voice } satisfies Draft))
     } catch { /* private mode: nothing kept */ }
-  }, [draftRead, userId, selected, format, withText, car, text, music])
+  }, [draftRead, userId, selected, format, withText, car, text, music, voice])
 
   const models = useMemo(() => modelsOf(car.make), [car.make])
   const years = useMemo(() => yearsOf(car.make, car.model), [car.make, car.model])
@@ -118,8 +126,15 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   const tooLong = seconds > MAX_SECONDS
   const cost = costs.video + (withText ? costs.text : 0)
   const plural = (n: number) => (n === 1 ? '' : 's')
+  // With a voice, an estimate: the recording decides.
   const length = selected.length >= MIN_PHOTOS ? Math.round(buildTimeline(selected.length, withText ? text : '').seconds) : null
 
+  const chooseDecor = (name: string) => {
+    if (name === decor) return
+    setDecor(name)
+    setSelected([])
+    setLeftOut(false)
+  }
   const toggle = (id: string) => setSelected(prev => prev.includes(id) ? prev.filter(p => p !== id) : prev.length < MAX_PHOTOS ? [...prev, id] : prev)
 
   const writeText = async () => {
@@ -143,9 +158,9 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   }
 
   // Said before asking the server; the button stays clickable, so a click always gets an answer.
-  const blocker = selected.length < MIN_PHOTOS ? tr('Choisissez au moins {0} photos de la voiture.', [MIN_PHOTOS])
+  const blocker = selected.length < MIN_PHOTOS ? tr('Choisissez au moins une photo de la voiture.')
     : withText && !text.trim() ? tr('Écrivez le texte de la vidéo, ou retirez cette option.')
-      : withText && tooLong ? tr('Ce texte dure plus de 15 secondes. Raccourcissez-le.')
+      : withText && tooLong ? tr('Ce texte dure plus de 18 secondes. Raccourcissez-le.')
         : null
 
   const create = async () => {
@@ -156,7 +171,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     if (credits !== null && credits < cost) { setMissing({ available: credits, required: cost }); return }
 
     setCreating(true)
-    const request = { photoIds: selected, format, music, ...(withText ? { text: text.trim(), vehicle: hasVehicle ? vehicle : undefined } : {}) }
+    const request = { photoIds: selected, format, music, ...(withText ? { text: text.trim(), voice, vehicle: hasVehicle ? vehicle : undefined } : {}) }
     const settings = JSON.stringify(request)
     const renderId = lost.current?.settings === settings ? lost.current.id : newRenderId()
     try {
@@ -216,7 +231,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     <div className="min-h-screen bg-as-cream pb-24 text-as-ink lg:pb-12">
       <div className="max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
         <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Vidéo de présentation')}</h1>
-        <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Des plans en travelling autour de la voiture, à partir de vos rendus. 15 secondes au plus, prête à publier.')}</p>
+        <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Un travelling lent sur la voiture, qui passe d’un angle à l’autre en fondu, dans un seul décor. De 10 à 18 secondes, prête à publier.')}</p>
 
         {video && (
           <section ref={resultRef} aria-label={tr('Votre vidéo')} className={cn(CARD, 'mt-6 scroll-mt-4')}>
@@ -235,9 +250,23 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
               <h2 className="font-display text-lg font-semibold">{tr('1. Les photos')}</h2>
               <span className="text-sm tabular-nums text-as-muted" aria-live="polite">{tr('{0} sur {1}', [selected.length, MAX_PHOTOS])}</span>
             </div>
-            <p className="mb-4 mt-1 text-sm text-as-muted">{tr('De 2 à 7 rendus de la même voiture, dans l’ordre où ils passeront à l’écran.')}</p>
+            <p className="mb-4 mt-1 text-sm text-as-muted">{tr('Jusqu’à 7 angles de la même voiture, dans l’ordre où ils passeront à l’écran. Avec une seule photo, la caméra la parcourt lentement.')}</p>
+            {decors.length > 1 && (
+              <div className="mb-4">
+                <p id="video-decor" className="mb-2 text-sm font-medium">{tr('Décor de la vidéo')}</p>
+                <div role="group" aria-labelledby="video-decor" className="flex flex-wrap gap-2">
+                  {decors.map(name => (
+                    <button key={name} type="button" onClick={() => chooseDecor(name)} disabled={creating} aria-pressed={decor === name} className={cn('min-h-11 rounded-full border px-4 text-sm font-medium transition-colors disabled:opacity-60', decor === name ? 'border-as-ink bg-as-ink text-as-cream' : 'border-as-line hover:border-accent-300')}>
+                      {tr(name)} <span className="tabular-nums opacity-70">{photos.filter(p => p.decor === name).length}</span>
+                    </button>
+                  ))}
+                </div>
+                {leftOut && <p role="status" className="mt-2 text-sm text-as-muted">{tr('La vidéo garde un seul décor : vos photos prises dans un autre décor n’ont pas été reprises.')}</p>}
+              </div>
+            )}
             <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4">
               {photos.map((p, i) => {
+                if (p.decor !== decor) return null
                 const position = selected.indexOf(p.id) + 1
                 const name = p.view ? tr(p.view) : tr('Rendu {0}', [photos.length - i])
                 return (
@@ -291,7 +320,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                 <label className="flex cursor-pointer items-start justify-between gap-3">
                   <span>
                     <span className="block font-display text-lg font-semibold">{tr('3. Le texte sur la vidéo')}</span>
-                    <span className="mt-0.5 block text-sm text-as-muted">{tr('En option, +{0} crédit{1}. Les caractéristiques du véhicule s’affichent à l’écran.', [costs.text, plural(costs.text)])}</span>
+                    <span className="mt-0.5 block text-sm text-as-muted">{tr('En option, +{0} crédit{1}. Les caractéristiques du véhicule s’affichent à l’écran, lues par une voix.', [costs.text, plural(costs.text)])}</span>
                   </span>
                   <input type="checkbox" checked={withText} disabled={creating} onChange={e => setWithText(e.target.checked)} aria-label={tr('Ajouter un texte sur la vidéo')} className="mt-1 h-6 w-6 shrink-0 accent-as-action" />
                 </label>
@@ -341,11 +370,18 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                       </div>
                       <textarea id="video-text" rows={6} value={text} maxLength={MAX_TEXT_CHARS} disabled={creating} onChange={e => setText(e.target.value)} aria-describedby="video-text-help" aria-invalid={tooLong} placeholder={tr('Générez un texte, ou écrivez le vôtre.')} className={cn(FIELD, 'h-auto py-2.5 leading-relaxed', tooLong && 'border-rose-400')} />
                       <p id="video-text-help" className="mt-1.5 text-xs leading-relaxed text-as-muted">
-                        {tooLong ? tr('Ce texte dure plus de 15 secondes. Raccourcissez-le.')
+                        {tooLong ? tr('Ce texte dure plus de 18 secondes. Raccourcissez-le.')
                           : text.trim() ? tr('{0} écran{1} de texte. Vérifiez les caractéristiques : elles varient selon la version du véhicule.', [textScreens(text).length, plural(textScreens(text).length)])
                             : tr('Une ligne ou une phrase par écran.')}
                       </p>
                     </div>
+                    <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-as-line pt-4">
+                      <span>
+                        <span className="block text-sm font-semibold">{tr('Voix')}</span>
+                        <span className="mt-0.5 block text-sm text-as-muted">{tr('Une voix de synthèse lit le texte au-dessus de la musique, dans la langue où il est écrit.')}</span>
+                      </span>
+                      <input type="checkbox" checked={voice} disabled={creating} onChange={e => setVoice(e.target.checked)} aria-label={tr('Lire le texte à voix haute')} className="mt-1 h-6 w-6 shrink-0 accent-as-action" />
+                    </label>
                   </div>
                 )}
               </section>
@@ -365,8 +401,8 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                   : tr('Créer la vidéo · {0} crédit{1}', [cost, plural(cost)])}
               </button>
               <p className="mt-2 text-center text-xs text-as-muted" aria-live="polite">
-                {creating ? tr('Comptez environ une minute. Gardez cette page ouverte.')
-                  : length ? tr('Durée : {0} secondes.', [length]) : tr('Choisissez au moins {0} photos de la voiture.', [MIN_PHOTOS])}
+                {creating ? tr('Comptez une à deux minutes. Gardez cette page ouverte.')
+                  : length ? tr('Durée : environ {0} secondes.', [length]) : tr('Choisissez au moins une photo de la voiture.')}
               </p>
             </section>
           </div>

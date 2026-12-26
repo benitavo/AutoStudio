@@ -22,6 +22,7 @@ interface ImageInput {
 // cost. To be confirmed on vehicles (badges, plates, wheels) before launch.
 export const IMAGE_MODEL = 'gemini-nano-banana-2.1'
 const TEXT_MODEL = 'gemini-3.1-flash-lite'
+const SPEECH_MODEL = 'gemini-3.8-flash-tts'
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models'
 
 // The output frames Gemini accepts. With two input images (the car and the reference
@@ -243,6 +244,41 @@ export async function generateText(apiKey: string, prompt: string, { timeoutMs =
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text as string | undefined
   if (!text) throw new Error('Gemini n\'a renvoyé aucun texte')
   return text.trim()
+}
+
+// A text read aloud, as a WAV file. Asked twice when overloaded or when the answer holds no sound.
+export async function generateSpeech(apiKey: string, text: string, { voice, style, timeoutMs }: { voice: string; style: string; timeoutMs: number }): Promise<Buffer> {
+  const signal = AbortSignal.timeout(timeoutMs)
+  for (let attempt = 1; ; attempt++) {
+    let problem: string
+    try {
+      const response = await fetch(`${API_BASE}/${SPEECH_MODEL}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+        signal,
+        body: JSON.stringify({
+          // The style goes beside the text: written in it, it would be read aloud too.
+          contents: [{ role: 'user', parts: [{ text, speechMetadata: { style } }] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice } } },
+        }),
+      })
+      if (response.ok) {
+        const data = await response.json()
+        const audio = (data?.candidates?.[0]?.content?.parts as ResponsePart[] | undefined)?.find(p => p.inlineData?.data)?.inlineData
+        if (audio) return Buffer.from(audio.data, 'base64')
+        problem = `no sound (${data?.promptFeedback?.blockReason ?? data?.candidates?.[0]?.finishReason ?? 'empty'})`
+      } else {
+        problem = `${response.status} ${(await response.text().catch(() => '')).slice(0, 300)}`
+        if (!RETRYABLE_STATUS.has(response.status)) attempt = 2
+      }
+    } catch (err) {
+      if (!(err instanceof TypeError)) throw err
+      problem = err.message
+    }
+    if (attempt >= 2) throw new Error(`Gemini speech: ${problem}`)
+    console.warn(`[gemini] speech: ${problem}, trying once more`)
+    await new Promise(resolve => setTimeout(resolve, 1500))
+  }
 }
 
 // A text-model call constrained to a JSON schema, for structured readings (the photo check).

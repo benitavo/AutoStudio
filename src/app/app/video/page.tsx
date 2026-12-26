@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { getAvailableCredits } from '@/lib/credits'
-import { backgroundName } from '@/lib/carBackgrounds'
+import { decorName } from '@/lib/carBackgrounds'
 import { CAR_VIEWS } from '@/lib/car-view'
 import { db } from '@/lib/db'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
@@ -38,7 +38,7 @@ export default async function VideoPage({ searchParams }: { searchParams: Promis
         id: p.id,
         url: p.thumbnailUrl ?? p.enhancedUrl!,
         view: CAR_VIEWS.find(v => v.id === view)?.label ?? null,
-        decor: backgroundName(p.styleUsed) ?? p.styleUsed ?? 'Personnalisé',
+        decor: decorName(p.styleUsed),
       }
     })
 

@@ -51,6 +51,11 @@ export const CAR_BACKGROUNDS = [
 
 export type CarBackground = (typeof CAR_BACKGROUNDS)[number]
 
+/** The place a render shows, to tell whether two renders share it. */
+export function decorName(style: string | null | undefined): string {
+  return backgroundName(style) ?? (style || trKey('Personnalisé'))
+}
+
 /** The name to show for a render's `styleUsed` (a decor's slug, or the dealer's own background). */
 export function backgroundName(style: string | null | undefined): string | null {
   if (!style) return null

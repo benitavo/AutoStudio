@@ -6,7 +6,7 @@ import { collectErrors, creditsOf, deleteAccount, query, refuseCookies } from '.
 
 // The presentation video, from the library to the downloaded file, on a phone: photos picked, a text
 // about the car, credits taken once, given back when the video fails. The videos are really made (by
-// ffmpeg, on this machine); only the text proposed by Gemini is played, so nothing is spent.
+// ffmpeg, on this machine); only what comes from Gemini is played, the text here and the voice in fake-speech.cjs, so nothing is spent.
 test.describe.configure({ mode: 'serial' })
 
 const email = `video-${Date.now()}@autostudio.local`
@@ -16,11 +16,11 @@ let page: Page
 let errors: string[]
 let workspace: string
 
-async function addRender(name: string, url: string, view: string) {
+async function addRender(name: string, url: string, view: string, decor = 'studio-blanc') {
   await query(
     `INSERT INTO "Photo" (id, "workspaceId", "originalUrl", "enhancedUrl", "thumbnailUrl", status, "styleUsed", "toolsUsed", "generationInput", "createdAt", "updatedAt")
-     VALUES ($1, $2, 'car-direct-upload', $3, $3, 'ENHANCED', 'studio-blanc', '["gemini_background_swap"]', $4, NOW(), NOW())`,
-    [id(name), workspace, url, JSON.stringify({ roomView: view })],
+     VALUES ($1, $2, 'car-direct-upload', $3, $3, 'ENHANCED', $5, '["gemini_background_swap"]', $4, NOW(), NOW())`,
+    [id(name), workspace, url, JSON.stringify({ roomView: view }), decor],
   )
 }
 const photo = (view: string) => page.getByRole('button', { name: new RegExp(`^${view}, `) })
@@ -37,6 +37,10 @@ test.beforeAll(async ({ browser }) => {
     const jpeg = await sharp(path.join(__dirname, '..', 'public', 'compare', 'suv', `${file}-md.webp`)).jpeg().toBuffer()
     await addRender(view, `data:image/jpeg;base64,${jpeg.toString('base64')}`, view)
   }
+  // The same car in another place, older than the others.
+  const [{ url }] = await query<{ url: string }>(`SELECT "enhancedUrl" AS url FROM "Photo" WHERE id = $1`, [id('avant')])
+  await addRender('ailleurs', url, 'arriere', 'showroom-nuit')
+  await query(`UPDATE "Photo" SET "createdAt" = NOW() - interval '1 day' WHERE id = $1`, [id('ailleurs')])
   page = await browser.newPage()
   errors = collectErrors(page)
   await page.goto('/signin?callbackUrl=/app/library')
@@ -59,7 +63,7 @@ test('depuis « Mes rendus » : les photos choisies arrivent dans l’ordre', as
   await cards.nth(0).click()
   await page.getByRole('link', { name: 'Créer une vidéo' }).click()
   await expect(page).toHaveURL(/\/app\/video\?photos=/)
-  await expect(page.locator('main [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
+  await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
   await expect(photo('3/4 avant droit')).toContainText('1')
   await expect(photo('Face avant')).toContainText('2')
   await expect(createButton()).toContainText('3 crédits')
@@ -81,20 +85,30 @@ test('depuis le générateur : les rendus d’un lot mènent à la vidéo, déj�
   await page.getByRole('button', { name: /^Générer/ }).last().click()
   await page.getByRole('link', { name: 'Créer une vidéo' }).click({ timeout: 60_000 })
   await expect(page).toHaveURL(/\/app\/video\?photos=/)
-  await expect(page.locator('main [aria-pressed="true"]')).toHaveCount(2)
+  await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2)
   await page.goto(`/app/video?photos=${id('trois-quarts-avant-droit')},${id('avant')}`)
 })
 
-test('une seule photo : c’est dit, sans rien débiter', async () => {
-  await photo('Face avant').click()
+test('un seul décor par vidéo : en changer vide la sélection', async () => {
+  await expect(photo('Face arrière')).toHaveCount(0)
+  await page.getByRole('button', { name: /^Showroom/ }).click()
+  await expect(photo('Face arrière')).toBeVisible()
+  await expect(photo('Face avant')).toHaveCount(0)
+  await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(0)
   await createButton().click()
-  await expect(page.getByRole('alert').filter({ hasText: 'au moins 2 photos' })).toBeVisible()
+  await expect(page.getByRole('alert').filter({ hasText: 'au moins une photo' })).toBeVisible()
+  // The server holds the same rule.
+  const res = await page.request.post('/api/presentation-video', { data: { photoIds: [id('avant'), id('ailleurs')], format: 'square', renderId: `r${'d'.repeat(32)}` } })
+  expect(res.status()).toBe(400)
   expect(await total()).toBe(8)
-  await photo('Face avant').click()
+  // Arriving with both keeps the first one's decor, and says so.
+  await page.goto(`/app/video?photos=${id('trois-quarts-avant-droit')},${id('ailleurs')},${id('avant')}`)
+  await expect(page.getByText('La vidéo garde un seul décor')).toBeVisible()
+  await expect(photo('Face avant')).toContainText('2')
   await photo('Profil gauche').click()
 })
 
-test('le texte : marque, modèle, année, proposé puis modifié, 15 secondes au plus', async () => {
+test('le texte : marque, modèle, année, proposé puis modifié, 18 secondes au plus', async () => {
   await page.getByLabel('Ajouter un texte sur la vidéo').check()
   await expect(createButton()).toContainText('4 crédits')
   await expect(page.getByLabel('Modèle', { exact: true })).toBeDisabled()
@@ -110,10 +124,11 @@ test('le texte : marque, modèle, année, proposé puis modifié, 15 secondes au
   const text = page.getByLabel('Texte affiché')
   await expect(text).toHaveValue(/grand SUV/)
 
+  await expect(page.getByLabel('Lire le texte à voix haute')).toBeChecked()
   await text.fill('Une phrase de plus sur cette voiture et son équipement. '.repeat(6))
-  await expect(page.getByText('Ce texte dure plus de 15 secondes. Raccourcissez-le.').first()).toBeVisible()
+  await expect(page.getByText('Ce texte dure plus de 18 secondes. Raccourcissez-le.').first()).toBeVisible()
   await createButton().click()
-  await expect(page.getByRole('alert').filter({ hasText: '15 secondes' })).toBeVisible()
+  await expect(page.getByRole('alert').filter({ hasText: '18 secondes' })).toBeVisible()
   expect(await total()).toBe(8)
   await text.fill('Le Range Rover de 2019, grand SUV à cinq portes.\nBoîte automatique à huit rapports.')
 })
@@ -130,8 +145,8 @@ test('la vidéo est créée, 4 crédits débités une fois, le fichier se télé
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 30_000 }).toBeGreaterThanOrEqual(2)
   const film = await video.evaluate((v: HTMLVideoElement) => ({ width: v.videoWidth, height: v.videoHeight, seconds: v.duration }))
   expect([film.width, film.height]).toEqual([1080, 1920])
-  expect(film.seconds).toBeGreaterThanOrEqual(8)
-  expect(film.seconds).toBeLessThanOrEqual(15.1)
+  expect(film.seconds).toBeGreaterThanOrEqual(9.9)
+  expect(film.seconds).toBeLessThanOrEqual(18.1)
 
   // It is heard: music in the file, and a player that is not muted.
   await expect(page.getByLabel('Ajouter une musique à la vidéo')).toBeChecked()
@@ -142,9 +157,12 @@ test('la vidéo est créée, 4 crédits débités une fois, le fichier se télé
   await page.getByRole('button', { name: 'Télécharger la vidéo' }).click()
   expect((await download).suggestedFilename()).toBe('autostudio-video-land-rover-range-rover-2019.mp4')
 
-  const [row] = await query<{ tools: string[]; input: { text: string; vehicle: { model: string }; photoIds: string[] } }>(
+  const [row] = await query<{ tools: string[]; input: { text: string; voice: boolean; seconds: number; vehicle: { model: string }; photoIds: string[] } }>(
     `SELECT "toolsUsed" AS tools, "generationInput" AS input FROM "Photo" WHERE "workspaceId" = $1 AND "toolsUsed"::text LIKE '%presentation_video%'`, [workspace])
   expect(row.input.vehicle.model).toBe('Range Rover')
+  // As long as the voice, which lasts 8.5 s, with its margins, but never under ten seconds.
+  expect(row.input.voice).toBe(true)
+  expect(row.input.seconds).toBeGreaterThanOrEqual(9.9)
   expect(row.input.photoIds).toEqual([id('trois-quarts-avant-droit'), id('avant'), id('profil-gauche')])
 })
 
@@ -178,7 +196,7 @@ test('plus assez de crédits : c’est dit avant de lancer, et le travail est ga
   // The form comes back as it was left: photos, text and vehicle.
   await expect(page.getByLabel('Texte affiché')).toHaveValue(/huit rapports/)
   await expect(page.getByLabel('Modèle', { exact: true })).toHaveValue('Range Rover')
-  await expect(page.locator('main [aria-pressed="true"]')).toHaveCount(3)
+  await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(3)
   await createButton().click()
   await expect(page.getByText('Il vous faut 4 crédits pour cette action, il vous en reste 1.')).toBeVisible()
   await expect(page.getByRole('link', { name: /Obtenir des crédits/ })).toHaveAttribute('href', /billing/)
