@@ -26,7 +26,7 @@ export const maxDuration = 300
 // Under maxDuration, with the time left to refund (watchdog.ts). A video takes about half a minute.
 const WATCHDOG_MS = 270_000
 const FAILED_MESSAGE = trKey('La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.')
-const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 18 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
+const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 25 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
 const NO_VOICE_MESSAGE = trKey('La voix n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez, ou décochez « Voix ».')
 /** What the library shows as the video's style. */
 const STYLE_LABEL = trKey('Vidéo de présentation')
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
   const withText = body?.text !== undefined
   const text = typeof body?.text === 'string' ? body.text.trim() : ''
   if (withText && !text) return refuse(trKey('Écrivez le texte de la vidéo, ou retirez cette option.'))
-  if (text.length > MAX_TEXT_CHARS || textSeconds(text) > MAX_SECONDS) return refuse(trKey('Ce texte dure plus de 18 secondes. Raccourcissez-le.'))
+  if (text.length > MAX_TEXT_CHARS || textSeconds(text) > MAX_SECONDS) return refuse(trKey('Ce texte dure plus de 25 secondes. Raccourcissez-le.'))
   // On unless turned off: a page opened before the choice existed gets the music too.
   const music = body?.music !== false
   const voice = withText && body?.voice !== false

@@ -22,6 +22,8 @@ interface ImageInput {
 // cost. To be confirmed on vehicles (badges, plates, wheels) before launch.
 export const IMAGE_MODEL = 'gemini-nano-banana-2.1'
 const TEXT_MODEL = 'gemini-3.1-flash-lite'
+/** Slower and dearer, for what takes real knowledge: a vehicle's specifications. */
+export const KNOWLEDGE_MODEL = 'gemini-3.8-flash'
 const SPEECH_MODEL = 'gemini-3.8-flash-tts'
 const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models'
 

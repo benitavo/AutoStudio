@@ -108,7 +108,7 @@ test('un seul décor par vidéo : en changer vide la sélection', async () => {
   await photo('Profil gauche').click()
 })
 
-test('le texte : marque, modèle, année, proposé puis modifié, 18 secondes au plus', async () => {
+test('le texte : marque, modèle, année, proposé puis modifié, 25 secondes au plus', async () => {
   await page.getByLabel('Ajouter un texte sur la vidéo').check()
   await expect(createButton()).toContainText('4 crédits')
   await expect(page.getByLabel('Modèle', { exact: true })).toBeDisabled()
@@ -125,10 +125,10 @@ test('le texte : marque, modèle, année, proposé puis modifié, 18 secondes au
   await expect(text).toHaveValue(/grand SUV/)
 
   await expect(page.getByLabel('Lire le texte à voix haute')).toBeChecked()
-  await text.fill('Une phrase de plus sur cette voiture et son équipement. '.repeat(6))
-  await expect(page.getByText('Ce texte dure plus de 18 secondes. Raccourcissez-le.').first()).toBeVisible()
+  await text.fill('Une phrase de plus sur cette voiture et son équipement. '.repeat(9))
+  await expect(page.getByText('Ce texte dure plus de 25 secondes. Raccourcissez-le.').first()).toBeVisible()
   await createButton().click()
-  await expect(page.getByRole('alert').filter({ hasText: '18 secondes' })).toBeVisible()
+  await expect(page.getByRole('alert').filter({ hasText: '25 secondes' })).toBeVisible()
   expect(await total()).toBe(8)
   await text.fill('Le Range Rover de 2019, grand SUV à cinq portes.\nBoîte automatique à huit rapports.')
 })
@@ -145,8 +145,8 @@ test('la vidéo est créée, 4 crédits débités une fois, le fichier se télé
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState), { timeout: 30_000 }).toBeGreaterThanOrEqual(2)
   const film = await video.evaluate((v: HTMLVideoElement) => ({ width: v.videoWidth, height: v.videoHeight, seconds: v.duration }))
   expect([film.width, film.height]).toEqual([1080, 1920])
-  expect(film.seconds).toBeGreaterThanOrEqual(9.9)
-  expect(film.seconds).toBeLessThanOrEqual(18.1)
+  expect(film.seconds).toBeGreaterThanOrEqual(14.9)
+  expect(film.seconds).toBeLessThanOrEqual(25.1)
 
   // It is heard: music in the file, and a player that is not muted.
   await expect(page.getByLabel('Ajouter une musique à la vidéo')).toBeChecked()
@@ -160,9 +160,9 @@ test('la vidéo est créée, 4 crédits débités une fois, le fichier se télé
   const [row] = await query<{ tools: string[]; input: { text: string; voice: boolean; seconds: number; vehicle: { model: string }; photoIds: string[] } }>(
     `SELECT "toolsUsed" AS tools, "generationInput" AS input FROM "Photo" WHERE "workspaceId" = $1 AND "toolsUsed"::text LIKE '%presentation_video%'`, [workspace])
   expect(row.input.vehicle.model).toBe('Range Rover')
-  // As long as the voice, which lasts 8.5 s, with its margins, but never under ten seconds.
+  // As long as the voice, which lasts 8.5 s, with its margins, but never under fifteen seconds.
   expect(row.input.voice).toBe(true)
-  expect(row.input.seconds).toBeGreaterThanOrEqual(9.9)
+  expect(row.input.seconds).toBeGreaterThanOrEqual(14.9)
   expect(row.input.photoIds).toEqual([id('trois-quarts-avant-droit'), id('avant'), id('profil-gauche')])
 })
 

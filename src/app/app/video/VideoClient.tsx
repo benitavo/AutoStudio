@@ -160,7 +160,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   // Said before asking the server; the button stays clickable, so a click always gets an answer.
   const blocker = selected.length < MIN_PHOTOS ? tr('Choisissez au moins une photo de la voiture.')
     : withText && !text.trim() ? tr('Écrivez le texte de la vidéo, ou retirez cette option.')
-      : withText && tooLong ? tr('Ce texte dure plus de 18 secondes. Raccourcissez-le.')
+      : withText && tooLong ? tr('Ce texte dure plus de 25 secondes. Raccourcissez-le.')
         : null
 
   const create = async () => {
@@ -231,7 +231,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     <div className="min-h-screen bg-as-cream pb-24 text-as-ink lg:pb-12">
       <div className="max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
         <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Vidéo de présentation')}</h1>
-        <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Un travelling lent sur la voiture, qui passe d’un angle à l’autre en fondu, dans un seul décor. De 10 à 18 secondes, prête à publier.')}</p>
+        <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Un travelling lent sur la voiture, qui passe d’un angle à l’autre en fondu, dans un seul décor. De 15 à 25 secondes, prête à publier.')}</p>
 
         {video && (
           <section ref={resultRef} aria-label={tr('Votre vidéo')} className={cn(CARD, 'mt-6 scroll-mt-4')}>
@@ -370,7 +370,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                       </div>
                       <textarea id="video-text" rows={6} value={text} maxLength={MAX_TEXT_CHARS} disabled={creating} onChange={e => setText(e.target.value)} aria-describedby="video-text-help" aria-invalid={tooLong} placeholder={tr('Générez un texte, ou écrivez le vôtre.')} className={cn(FIELD, 'h-auto py-2.5 leading-relaxed', tooLong && 'border-rose-400')} />
                       <p id="video-text-help" className="mt-1.5 text-xs leading-relaxed text-as-muted">
-                        {tooLong ? tr('Ce texte dure plus de 18 secondes. Raccourcissez-le.')
+                        {tooLong ? tr('Ce texte dure plus de 25 secondes. Raccourcissez-le.')
                           : text.trim() ? tr('{0} écran{1} de texte. Vérifiez les caractéristiques : elles varient selon la version du véhicule.', [textScreens(text).length, plural(textScreens(text).length)])
                             : tr('Une ligne ou une phrase par écran.')}
                       </p>

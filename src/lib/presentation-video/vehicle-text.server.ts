@@ -1,4 +1,4 @@
-import { generateJson } from '@/lib/gemini'
+import { generateJson, KNOWLEDGE_MODEL } from '@/lib/gemini'
 import type { Locale } from '@/i18n/routing-config'
 import { fitText } from './plan'
 
@@ -22,12 +22,22 @@ ${JSON.stringify(vehicle)}
 
 Answer in JSON:
 - known: false if you do not know this model as sold in Europe that year; then leave sentences empty.
-- sentences: 4 or 5 short sentences in ${LANGUAGE[locale]}, most important first, 55 characters at most each.
+- sentences: 7 or 8 sentences in ${LANGUAGE[locale]}, most important first, 60 characters at most each.
 
-Sentences:
-- The first names the make, the model and the year, with the body type.
-- Then its specifications: engines or energy, power range, gearboxes, number of seats, boot volume; for an electric car, battery and official WLTP range.
-- Only facts true of the whole range sold in Europe that year. When versions differ, give the range ("from 75 to 130 hp", in the text's language and its usual units) or say "depending on version".
+A buyer who knows cars should learn something from it. One subject per sentence, in this order:
+1. The make, the model and the year, with the body type and the generation when it has a known name.
+2. The engines: fuel, displacement and names of the main ones; for an electric car, motor and battery capacity.
+3. The power range, with the torque if you are sure of it.
+4. The gearboxes and the driven wheels.
+5. Fuel consumption, or the official WLTP range of an electric or plug-in hybrid car.
+6. The boot volume and the number of seats.
+7. The length or the wheelbase.
+8. One technical feature known on this generation: platform, suspension, braking, driving aids fitted to the whole range.
+
+Rules:
+- Give figures rather than adjectives, two figures at most per sentence.
+- Only facts true of the whole range sold in Europe that year. When versions differ, give the range ("from 75 to 130 horsepower") or say "depending on version".
+- Write units as they are said in ${LANGUAGE[locale]} (horsepower, litres, newton metres, kilometres), never abbreviated: the text is read aloud.
 - Leave out anything you are not sure of: a shorter text is better than a wrong figure.
 - Never anything about this particular car (mileage, condition, history, options, colour, price, warranty), no superlative, no advertising phrase, no emoji.
 - Each sentence stands on its own and ends with a full stop. It has to sound natural when read aloud: no brackets, no slashes, no lists of codes.`
@@ -35,7 +45,9 @@ Sentences:
 
 /** Null when the model did not answer; an empty text when it does not know the vehicle. */
 export async function writeVehicleText(apiKey: string, vehicle: Vehicle, locale: Locale): Promise<string | null> {
-  const answer = await generateJson(apiKey, [{ text: vehicleTextPrompt(vehicle, locale) }], SCHEMA, { timeoutMs: 25_000 }) as { known?: unknown; sentences?: unknown } | null
+  const ask = (options: { timeoutMs: number; model?: string }) => generateJson(apiKey, [{ text: vehicleTextPrompt(vehicle, locale) }], SCHEMA, options)
+  // Figures ask for a model that knows more than the usual one, which still answers if it cannot.
+  const answer = (await ask({ timeoutMs: 35_000, model: KNOWLEDGE_MODEL }) ?? await ask({ timeoutMs: 18_000 })) as { known?: unknown; sentences?: unknown } | null
   if (!answer || !Array.isArray(answer.sentences)) return null
   if (answer.known === false) return ''
   return fitText(answer.sentences.filter((s): s is string => typeof s === 'string'))

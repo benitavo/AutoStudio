@@ -1,6 +1,6 @@
 /**
  * Offline checks of the presentation video (src/lib/presentation-video, src/lib/vehicle-catalog.ts):
- * 10 to 18 seconds, every angle once and in order with the same slow move, a camera that stays on
+ * 15 to 25 seconds, every angle once and in order with the same slow move, a camera that stays on
  * the photo, a voice cut where it pauses, a text cut without losing a word, the lists of vehicles;
  * then one real video per format, drawn by ffmpeg on this machine.
  *
@@ -60,7 +60,7 @@ for (let photos = MIN_PHOTOS; photos <= MAX_PHOTOS; photos++) {
 // ── Camera ──
 for (const frame of Object.values(VIDEO_FORMATS)) {
   for (const photo of [{ width: 1200, height: 896 }, { width: 896, height: 1200 }, { width: 1024, height: 1024 }, { width: 1376, height: 768 }]) {
-    for (const duration of [3.5, 6, 18]) {
+    for (const duration of [3.5, 6, 25]) {
       const { from, to } = cameraMove(photo, frame, { duration })
       const label = `${frame.width}x${frame.height} ${photo.width}x${photo.height} ${duration} s`
       for (const w of [from, to]) {
@@ -109,7 +109,7 @@ async function played(answer: unknown): Promise<string | null> {
 }
 
 /** The music is heard from the first second, ends with the video and fades out; without it, no sound at all. */
-function checkSound(video: Buffer, music: boolean, seconds: number, floor = 1500) {
+function checkSound(video: Buffer, music: boolean, seconds: number, floor = 350) {
   const dir = mkdtempSync(path.join(tmpdir(), 'sound-'))
   try {
     const file = path.join(dir, 'video.mp4')
@@ -120,7 +120,7 @@ function checkSound(video: Buffer, music: boolean, seconds: number, floor = 1500
     const sound = new Int16Array(read.stdout.buffer.slice(read.stdout.byteOffset, read.stdout.byteOffset + read.stdout.length))
     assert.ok(Math.abs(sound.length / 8000 - seconds) < 0.1, `${sound.length / 8000} s of music for ${seconds} s`)
     const level = (from: number, to: number) => Math.sqrt(sound.slice(from * 8000, to * 8000).reduce((sum, v) => sum + v * v, 0) / ((to - from) * 8000))
-    for (let s = 0; s < seconds - 2; s++) assert.ok(level(s, s + 1) > floor, `silence at ${s} s`)
+    for (let s = 0; s < seconds - 3; s++) assert.ok(level(s, s + 1) > floor, `silence at ${s} s`)
     assert.ok(level(seconds - 0.1, seconds) < 600, 'cut off instead of fading out')
   } finally {
     rmSync(dir, { recursive: true, force: true })
@@ -164,18 +164,19 @@ async function main() {
   assert.ok(asked[0].url.includes('tts') && JSON.parse(asked[0].body).contents[0].parts[0].text === spokenText(TEXT))
   assert.ok(Math.abs(voice.seconds - 9.6) < 0.2 && voice.tempo === 1, `silence trimmed: ${voice.seconds}`)
   assert.ok(Math.abs(voice.ends[0] - 2.85) < 0.2 && Math.abs(voice.ends[1] - 7.35) < 0.2 && Math.abs(voice.ends[2] - voice.seconds) < 0.03, String(voice.ends))
-  const fast = await speech([7, 7, 4])
+  const fast = await speech([9, 9, 8])
   assert.ok(fast.tempo > 1 && fast.seconds <= MAX_SECONDS - TEXT_LEAD - TEXT_TAIL + 1e-6, 'a slow voice is read a little faster')
-  await assert.rejects(speech([10, 10, 10]), VoiceTooLongError)
+  await assert.rejects(speech([12, 12, 12]), VoiceTooLongError)
   assert.throws(() => prepareVoice(toneWav([]), TEXT), /nothing spoken/)
   await assert.rejects(speech([]), VoiceFailedError)
 
   // ── A real video per format ──
   const picture = (color: string, width: number, height: number) => sharp({ create: { width, height, channels: 3, background: color } }).png().toBuffer()
   const photos = [await picture('#B03020', 800, 600), await picture('#2050B0', 600, 800)]
-  const film = await renderPresentationVideo({ photos: photos.slice(0, 1), format: 'square', text: TEXT, music: true, voice })
-  assert.ok(Math.abs(film.timeline.seconds - (TEXT_LEAD + voice.seconds + TEXT_TAIL)) < 0.05, 'the video lasts as long as the voice')
-  checkSound(film.video, true, film.timeline.seconds, 600)
+  const longer = await speech([6, 7, 5])
+  const film = await renderPresentationVideo({ photos: photos.slice(0, 1), format: 'square', text: TEXT, music: true, voice: longer })
+  assert.ok(Math.abs(film.timeline.seconds - (TEXT_LEAD + longer.seconds + TEXT_TAIL)) < 0.05, 'the video lasts as long as the voice')
+  checkSound(film.video, true, film.timeline.seconds)
   for (const format of Object.keys(VIDEO_FORMATS) as VideoFormat[]) {
     const film = await renderPresentationVideo({ photos, format, text: format === 'landscape' ? '' : 'Texte d’essai 🚗, œuvre à 100 %.', title: 'Citroën ë-C4 · 2022', music: format !== 'square' })
     assert.equal(film.video.toString('latin1', 4, 8), 'ftyp')

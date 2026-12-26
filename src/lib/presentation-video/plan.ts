@@ -35,10 +35,10 @@ export function isVideoFormat(v: unknown): v is VideoFormat {
 // ── The text ────────────────────────────────────────────────────────────────
 
 /** The video, and the text read over it. */
-export const MIN_SECONDS = 10
-export const MAX_SECONDS = 18
+export const MIN_SECONDS = 15
+export const MAX_SECONDS = 25
 /** Characters the voice reads per second. Silent, the text stays up as long: subtitles go by a little faster. */
-const SPEAKING_SPEED = 14
+const SPEAKING_SPEED = 16
 /** « 2022 » is four characters, and six words once read aloud. */
 const DIGIT_WEIGHT = 4
 const MIN_SCREEN_SECONDS = 1.2
@@ -48,7 +48,7 @@ const SCREEN_CHARS = 64
 export const TEXT_LEAD = 0.5
 export const TEXT_TAIL = 0.6
 /** Bounds what a request can carry; the reading time is the real limit. */
-export const MAX_TEXT_CHARS = 400
+export const MAX_TEXT_CHARS = 600
 
 /** The text cut into what is shown at once: a line or a sentence, or part of a long one. */
 export function textScreens(text: string): string[] {
@@ -155,6 +155,7 @@ export const MAX_SPEED = 0.05
 const MAX_TRAVEL = 0.42
 /** The camera also comes a little closer, by this much a second. */
 const APPROACH = 0.008
+const MAX_APPROACH = 0.1
 
 /** Pixels of video per pixel of photo, when the photo just fills the frame. */
 function baseScale(photo: { width: number; height: number }, frame: { width: number; height: number }): number {
@@ -180,5 +181,5 @@ export function cameraMove(
   const zoom = 1.05
   const width = frame.width / (photo.width * base * zoom)
   const reach = Math.min(Math.max(0, 1 - width), Math.min(MAX_TRAVEL, MAX_SPEED * shot.duration) * width) / 2
-  return { from: window(zoom, 0.5 - reach, 0.52), to: window(zoom * (1 + APPROACH * shot.duration), 0.5 + reach, 0.52) }
+  return { from: window(zoom, 0.5 - reach, 0.52), to: window(zoom * (1 + Math.min(MAX_APPROACH, APPROACH * shot.duration)), 0.5 + reach, 0.52) }
 }

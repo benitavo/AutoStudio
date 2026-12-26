@@ -30,9 +30,9 @@ export interface VideoRequest {
 
 const MUSIC = path.join(process.cwd(), 'src', 'lib', 'presentation-video', 'musique.m4a')
 /** Seconds the music takes to fade out under the last shot. */
-const MUSIC_FADE = 1.2
+const MUSIC_FADE = 2.5
 /** The music's level under the voice. */
-const MUSIC_UNDER = 0.26
+const MUSIC_UNDER = 0.55
 
 const INK = '#15171A'
 const CREAM = '#F2EFE6'

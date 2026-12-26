@@ -6,7 +6,7 @@ import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { readVehicle, writeVehicleText } from '@/lib/presentation-video/vehicle-text.server'
 import { checkRateLimit, tooManyRequests, DAY } from '@/lib/rate-limit'
 
-export const maxDuration = 30
+export const maxDuration = 60
 
 const DAILY_TEXTS = 40
 
