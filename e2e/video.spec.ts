@@ -133,6 +133,11 @@ test('la vidéo est créée, 4 crédits débités une fois, le fichier se télé
   expect(film.seconds).toBeGreaterThanOrEqual(8)
   expect(film.seconds).toBeLessThanOrEqual(15.1)
 
+  // It is heard: music in the file, and a player that is not muted.
+  await expect(page.getByLabel('Ajouter une musique à la vidéo')).toBeChecked()
+  expect(await video.evaluate((v: HTMLVideoElement) => !v.muted && !v.paused)).toBe(true)
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement & { webkitAudioDecodedByteCount: number }) => v.webkitAudioDecodedByteCount)).toBeGreaterThan(0)
+
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Télécharger la vidéo' }).click()
   expect((await download).suggestedFilename()).toBe('autostudio-video-land-rover-range-rover-2019.mp4')

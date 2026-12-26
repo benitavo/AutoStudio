@@ -20,6 +20,7 @@ const ENTRIES = [
     title: 'Vidéo de présentation',
     items: [
       'Vos rendus d’une même voiture deviennent une vidéo de 15 secondes au plus, avec des plans en travelling, en format vertical, carré ou paysage.',
+      'Une musique libre de droits l’accompagne ; vous pouvez la retirer pour mettre la vôtre.',
       'En option, un texte présente le véhicule à l’écran : choisissez la marque, le modèle et l’année, puis corrigez le texte proposé.',
     ],
   },

@@ -63,6 +63,8 @@ export async function POST(req: NextRequest) {
   const text = typeof body?.text === 'string' ? body.text.trim() : ''
   if (withText && !text) return refuse(trKey('Écrivez le texte de la vidéo, ou retirez cette option.'))
   if (text.length > MAX_TEXT_CHARS || textSeconds(text) > MAX_SECONDS) return refuse(trKey('Ce texte dure plus de 15 secondes. Raccourcissez-le.'))
+  // On unless turned off: a page opened before the choice existed gets the music too.
+  const music = body?.music !== false
   const vehicle = withText ? readVehicle(body?.vehicle) : null
 
   const found = await db.photo.findMany({
@@ -135,6 +137,7 @@ export async function POST(req: NextRequest) {
       photos: images.map((image, i) => ({ image, view: views[i] })),
       format,
       text,
+      music,
       title: vehicle ? `${vehicle.make} ${vehicle.model} · ${vehicle.year}` : undefined,
     }, stop.signal)
     if (run.abandoned) throw new Error('abandoned')
@@ -149,7 +152,7 @@ export async function POST(req: NextRequest) {
       where: { id: renderId },
       data: {
         enhancedUrl, thumbnailUrl, status: 'ENHANCED', processingMs, width: film.width, height: film.height, sizeBytes: film.video.length,
-        generationInput: { photoIds: photos.map(p => p.id), format, seconds: film.timeline.seconds, text: text || null, vehicle: vehicle ? { ...vehicle } : null },
+        generationInput: { photoIds: photos.map(p => p.id), format, seconds: film.timeline.seconds, text: text || null, music, vehicle: vehicle ? { ...vehicle } : null },
       },
     })
     return { photoId: renderId, enhancedUrl, processingMs }

@@ -39,6 +39,12 @@ Les rendus bruts (`scripts/marketing/renders/`) ne sont pas versionnés.
 La maquette de téléphone de la section « vidéo » est dessinée en CSS autour d'un vrai rendu
 (`Features.tsx`) : ce n'est pas une capture de l'application.
 
+## Musique
+
+`src/lib/presentation-video/musique.m4a` (26/12/2026) : musique des vidéos de présentation, morceau original
+écrit et synthétisé note à note par `scripts/marketing/video_music.py`, sans échantillon, banque de sons ni IA.
+Les clients peuvent la publier partout sans droits à payer.
+
 ## Retirés le 13/12/2026
 
 Retirés parce que plus aucune page ne s'en servait :

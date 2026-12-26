@@ -26,7 +26,13 @@ export interface VideoRequest {
   text?: string
   /** « Peugeot 308 · 2022 », above the text. */
   title?: string
+  /** Our own piece (scripts/marketing/video_music.py), as long as the video. Otherwise it is silent. */
+  music?: boolean
 }
+
+const MUSIC = path.join(process.cwd(), 'src', 'lib', 'presentation-video', 'musique.m4a')
+/** Seconds the music takes to fade out under the last shot. */
+const MUSIC_FADE = 1.2
 
 const INK = '#15171A'
 const CREAM = '#F2EFE6'
@@ -253,10 +259,12 @@ export async function renderPresentationVideo(request: VideoRequest, signal?: Ab
 
     const output = path.join(dir, 'video.mp4')
     const still = path.join(dir, 'poster.png')
+    if (request.music) filters.push(`[${inputs.length}:a]atrim=0:${n(timeline.seconds)},afade=t=in:d=0.02,afade=t=out:st=${n(timeline.seconds - MUSIC_FADE)}:d=${MUSIC_FADE}[music]`)
     await runFfmpeg([
       ...inputs.flatMap(file => ['-framerate', String(FPS), '-i', file]),
+      ...(request.music ? ['-i', MUSIC] : []),
       '-filter_complex', filters.join(';'),
-      '-map', `[${film}]`, '-t', n(timeline.seconds), '-r', String(FPS),
+      '-map', `[${film}]`, ...(request.music ? ['-map', '[music]', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-r', String(FPS),
       '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '10M', '-bufsize', '20M', '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
       '-movflags', '+faststart', output,

@@ -1016,7 +1016,6 @@
   "De 2 à 7 rendus de la même voiture, dans l’ordre où ils passeront à l’écran.": "2 to 7 renders of the same car, in the order they will appear on screen.",
   "Rendu {0}": "Render {0}",
   "Ajouter d’autres rendus": "Add more renders",
-  "2. Le format": "2. The format",
   "3. Le texte sur la vidéo": "3. The text on the video",
   "En option, +{0} crédit{1}. Les caractéristiques du véhicule s’affichent à l’écran.": "Optional, +{0} credit{1}. The vehicle’s specifications appear on screen.",
   "Ajouter un texte sur la vidéo": "Add text to the video",
@@ -1037,5 +1036,9 @@
   "Comptez environ une minute. Gardez cette page ouverte.": "Allow about a minute. Keep this page open.",
   "Durée : {0} secondes.": "Length: {0} seconds.",
   "Une vidéo de présentation coûte {0}.": "A presentation video costs {0}.",
-  "Le texte affiché sur la vidéo est en option : {0} de plus.": "The text shown on the video is optional: {0} more."
+  "Le texte affiché sur la vidéo est en option : {0} de plus.": "The text shown on the video is optional: {0} more.",
+  "2. Le format et le son": "2. Format and sound",
+  "Musique": "Music",
+  "Comprise dans le prix et libre de droits. Décochez-la pour ajouter la vôtre.": "Included in the price and royalty-free. Untick it to add your own.",
+  "Ajouter une musique à la vidéo": "Add music to the video"
 }

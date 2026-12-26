@@ -1016,7 +1016,6 @@
   "De 2 à 7 rendus de la même voiture, dans l’ordre où ils passeront à l’écran.": "De 2 a 7 imagens do mesmo carro, pela ordem em que vão aparecer no ecrã.",
   "Rendu {0}": "Imagem {0}",
   "Ajouter d’autres rendus": "Adicionar mais imagens",
-  "2. Le format": "2. O formato",
   "3. Le texte sur la vidéo": "3. O texto no vídeo",
   "En option, +{0} crédit{1}. Les caractéristiques du véhicule s’affichent à l’écran.": "Opcional, +{0} crédito{1}. As características do veículo aparecem no ecrã.",
   "Ajouter un texte sur la vidéo": "Adicionar um texto ao vídeo",
@@ -1037,5 +1036,9 @@
   "Comptez environ une minute. Gardez cette page ouverte.": "Demora cerca de um minuto. Mantenha esta página aberta.",
   "Durée : {0} secondes.": "Duração: {0} segundos.",
   "Une vidéo de présentation coûte {0}.": "Um vídeo de apresentação custa {0}.",
-  "Le texte affiché sur la vidéo est en option : {0} de plus.": "O texto apresentado no vídeo é opcional: mais {0}."
+  "Le texte affiché sur la vidéo est en option : {0} de plus.": "O texto apresentado no vídeo é opcional: mais {0}.",
+  "2. Le format et le son": "2. O formato e o som",
+  "Musique": "Música",
+  "Comprise dans le prix et libre de droits. Décochez-la pour ajouter la vôtre.": "Incluída no preço e livre de direitos. Desmarque-a para juntar a sua.",
+  "Ajouter une musique à la vidéo": "Adicionar música ao vídeo"
 }

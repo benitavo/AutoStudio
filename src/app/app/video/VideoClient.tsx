@@ -39,7 +39,7 @@ const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: 
 
 /** The work in progress, kept for the tab: buying credits leaves the page. */
 const DRAFT_KEY = 'autostudio-video-draft'
-interface Draft { userId: string; selected: string[]; format: VideoFormat; withText: boolean; car: Car; text: string }
+interface Draft { userId: string; selected: string[]; format: VideoFormat; withText: boolean; car: Car; text: string; music?: boolean }
 
 type Result = { photoId?: string; enhancedUrl?: string; error?: string }
 
@@ -51,6 +51,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   const tr = useTr()
   const [selected, setSelected] = useState(() => initialSelection.slice(0, MAX_PHOTOS))
   const [format, setFormat] = useState<VideoFormat>('vertical')
+  const [music, setMusic] = useState(true)
   const [withText, setWithText] = useState(false)
   const [car, setCar] = useState<Car>(NO_CAR)
   const [text, setText] = useState('')
@@ -64,8 +65,21 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   const [video, setVideo] = useState<{ id: string; url: string } | null>(null)
   const [showVerify, setShowVerify] = useState(false)
   const resultRef = useRef<HTMLElement>(null)
+  const playerRef = useRef<HTMLVideoElement>(null)
   // A video whose answer was lost keeps its name: asked for again, it is found, not paid twice.
   const lost = useRef<{ id: string; settings: string } | null>(null)
+
+  // With its sound when the browser allows it. A phone that refuses plays it silent, the sound a tap
+  // away on the player, rather than not at all.
+  useEffect(() => {
+    const player = playerRef.current
+    if (!video || !player) return
+    player.play().catch((err: unknown) => {
+      if ((err as { name?: string })?.name !== 'NotAllowedError') return
+      player.muted = true
+      player.play().catch(() => { /* the controls are there */ })
+    })
+  }, [video])
 
   // Read after the first render, which has to match the server's.
   const [draftRead, setDraftRead] = useState(false)
@@ -75,6 +89,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
       if (draft?.userId === userId) {
         if (!initialSelection.length) setSelected(draft.selected.filter(id => photos.some(p => p.id === id)))
         setFormat(draft.format)
+        setMusic(draft.music ?? true)
         setWithText(draft.withText && textEnabled)
         setCar({ ...NO_CAR, ...draft.car })
         setText(draft.text)
@@ -86,9 +101,9 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   useEffect(() => {
     if (!draftRead) return
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ userId, selected, format, withText, car, text } satisfies Draft))
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ userId, selected, format, withText, car, text, music } satisfies Draft))
     } catch { /* private mode: nothing kept */ }
-  }, [draftRead, userId, selected, format, withText, car, text])
+  }, [draftRead, userId, selected, format, withText, car, text, music])
 
   const models = useMemo(() => modelsOf(car.make), [car.make])
   const years = useMemo(() => yearsOf(car.make, car.model), [car.make, car.model])
@@ -141,7 +156,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     if (credits !== null && credits < cost) { setMissing({ available: credits, required: cost }); return }
 
     setCreating(true)
-    const request = { photoIds: selected, format, ...(withText ? { text: text.trim(), vehicle: hasVehicle ? vehicle : undefined } : {}) }
+    const request = { photoIds: selected, format, music, ...(withText ? { text: text.trim(), vehicle: hasVehicle ? vehicle : undefined } : {}) }
     const settings = JSON.stringify(request)
     const renderId = lost.current?.settings === settings ? lost.current.id : newRenderId()
     try {
@@ -209,7 +224,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
               <h2 className="font-display text-lg font-semibold">{tr('Votre vidéo est prête')}</h2>
               <button onClick={download} className={PRIMARY}><Download className="h-4 w-4" />{tr('Télécharger la vidéo')}</button>
             </div>
-            <video key={video.id} src={video.url} controls autoPlay muted loop playsInline className="mx-auto mt-4 max-h-[70vh] max-w-full rounded-img bg-as-ink" />
+            <video ref={playerRef} key={video.id} src={video.url} controls loop playsInline className="mx-auto mt-4 max-h-[70vh] max-w-full rounded-img bg-as-ink" />
             <p className="mt-3 text-center text-sm text-as-muted">{tr('Elle est aussi enregistrée dans « Mes rendus ». Téléchargez-la dans les 30 jours pour la garder.')}</p>
           </section>
         )}
@@ -251,7 +266,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
 
           <div className="flex min-w-0 flex-col gap-5">
             <section className={CARD}>
-              <h2 id="video-format" className="mb-3 font-display text-lg font-semibold">{tr('2. Le format')}</h2>
+              <h2 id="video-format" className="mb-3 font-display text-lg font-semibold">{tr('2. Le format et le son')}</h2>
               <div role="radiogroup" aria-labelledby="video-format" className="grid grid-cols-3 gap-2">
                 {FORMATS.map(f => (
                   <label key={f.id} className={cn('flex cursor-pointer flex-col items-center rounded-xl border px-1.5 py-3 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', format === f.id ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')}>
@@ -262,6 +277,13 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                   </label>
                 ))}
               </div>
+              <label className="mt-4 flex cursor-pointer items-center justify-between gap-3 border-t border-as-line pt-4">
+                <span>
+                  <span className="block text-sm font-semibold">{tr('Musique')}</span>
+                  <span className="mt-0.5 block text-sm text-as-muted">{tr('Comprise dans le prix et libre de droits. Décochez-la pour ajouter la vôtre.')}</span>
+                </span>
+                <input type="checkbox" checked={music} disabled={creating} onChange={e => setMusic(e.target.checked)} aria-label={tr('Ajouter une musique à la vidéo')} className="mt-1 h-6 w-6 shrink-0 accent-as-action" />
+              </label>
             </section>
 
             {textEnabled && (

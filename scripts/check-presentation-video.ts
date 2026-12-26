@@ -7,6 +7,11 @@
  *   npx tsx scripts/check-presentation-video.ts   (npm run check:presentation-video)
  */
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import path from 'node:path'
+import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import sharp from 'sharp'
 import {
   buildTimeline, cameraMove, DISSOLVE, fitText, isPresentationVideo, isVideoFormat, isVideoRender, MAX_PHOTOS, MAX_SECONDS,
@@ -98,6 +103,25 @@ async function played(answer: unknown): Promise<string | null> {
   try { return await writeVehicleText('test', car, 'fr') } finally { globalThis.fetch = real }
 }
 
+/** The music is heard from the first second, ends with the video and fades out; without it, no sound at all. */
+function checkSound(video: Buffer, music: boolean, seconds: number) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'sound-'))
+  try {
+    const file = path.join(dir, 'video.mp4')
+    writeFileSync(file, video)
+    const read = spawnSync(ffmpeg.path, ['-v', 'error', '-i', file, '-vn', '-ac', '1', '-ar', '8000', '-f', 's16le', '-'], { maxBuffer: 1 << 24 })
+    if (!music) return assert.equal(read.stdout.length, 0, 'a silent video has no sound track')
+    assert.equal(read.status, 0, String(read.stderr))
+    const sound = new Int16Array(read.stdout.buffer.slice(read.stdout.byteOffset, read.stdout.byteOffset + read.stdout.length))
+    assert.ok(Math.abs(sound.length / 8000 - seconds) < 0.1, `${sound.length / 8000} s of music for ${seconds} s`)
+    const level = (from: number, to: number) => Math.sqrt(sound.slice(from * 8000, to * 8000).reduce((sum, v) => sum + v * v, 0) / ((to - from) * 8000))
+    for (let s = 0; s < seconds - 2; s++) assert.ok(level(s, s + 1) > 1500, `silence at ${s} s`)
+    assert.ok(level(seconds - 0.1, seconds) < 600, 'cut off instead of fading out')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
 async function main() {
   assert.equal(await played({ known: true, sentences: ['Peugeot 308 de 2022.', ' Coffre de 412 litres. '] }), 'Peugeot 308 de 2022.\nCoffre de 412 litres.')
   assert.equal(await played({ known: false, sentences: [] }), '', 'an unknown car: nothing is made up')
@@ -108,8 +132,9 @@ async function main() {
   const picture = (color: string, width: number, height: number) => sharp({ create: { width, height, channels: 3, background: color } }).png().toBuffer()
   const photos = [{ image: await picture('#B03020', 800, 600), view: 'avant' }, { image: await picture('#2050B0', 600, 800), view: 'profil-gauche' }]
   for (const format of Object.keys(VIDEO_FORMATS) as VideoFormat[]) {
-    const film = await renderPresentationVideo({ photos, format, text: format === 'landscape' ? '' : 'Texte d’essai 🚗, œuvre à 100 %.', title: 'Citroën ë-C4 · 2022' })
+    const film = await renderPresentationVideo({ photos, format, text: format === 'landscape' ? '' : 'Texte d’essai 🚗, œuvre à 100 %.', title: 'Citroën ë-C4 · 2022', music: format !== 'square' })
     assert.equal(film.video.toString('latin1', 4, 8), 'ftyp')
+    checkSound(film.video, format !== 'square', film.timeline.seconds)
     const poster = await sharp(film.poster).metadata()
     assert.deepEqual([poster.width, poster.height], [VIDEO_FORMATS[format].width, VIDEO_FORMATS[format].height])
     // The first photo, still red once encoded: neither black nor another shot.
