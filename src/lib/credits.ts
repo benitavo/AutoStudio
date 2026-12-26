@@ -11,7 +11,7 @@ import { getAiFeature, getPricingConfig, monthlyCreditsForPlan } from './pricing
 import { sendCreditsExhaustedEmail } from './email'
 import type { CreditReason } from '@/generated/prisma/client'
 
-export type FeatureKey = 'imageGeneration' | 'imageRetouch' | 'marketingVideo' | (string & {})
+export type FeatureKey = 'imageGeneration' | 'imageRetouch' | 'marketingVideo' | 'presentationVideo' | 'presentationVideoText' | (string & {})
 
 export class InsufficientCreditsError extends Error {
   constructor(public available: number, public required: number) {
@@ -90,13 +90,15 @@ interface DeductRow {
 
 // Throws InsufficientCreditsError (never calls the AI provider) if the workspace can't cover
 // the cost. Callers should wrap this in try/catch and return the buy-credits/upgrade prompt
-// on that specific error rather than a generic 500.
+// on that specific error rather than a generic 500. `withFeatures` adds paid options to the action
+// (the text of a presentation video): one debit for the whole, so that it is never half paid.
 export async function deductCredits(
   workspaceId: string,
   featureKey: FeatureKey,
-  opts: { photoId?: string; notes?: string } = {}
+  opts: { photoId?: string; notes?: string; withFeatures?: FeatureKey[] } = {}
 ): Promise<DeductResult> {
-  const cost = await getCreditCost(featureKey)
+  const costs = await Promise.all([featureKey, ...(opts.withFeatures ?? [])].map(getCreditCost))
+  const cost = costs.reduce((sum, c) => sum + c, 0)
 
   const rows = await db.$queryRaw<DeductRow[]>`
     WITH before AS (

@@ -1,3 +1,4 @@
+import { PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE } from './presentation-video/plan'
 import { getPricingConfig, activePromo, creditPacks, listAiFeatures, type CreditPack } from './pricing'
 import { isVideoProviderConfigured } from './marketing-video/provider'
 import { listPlans, type PlanId } from './plans.server'
@@ -76,6 +77,8 @@ export async function getPublicPricing(): Promise<{
   retouchCost: number
   /** null when the app can't make videos (feature off, or no provider key): pages then don't offer them. */
   videoCost: number | null
+  presentationCost: number | null
+  presentationTextCost: number | null
 }> {
   const [config, features] = await Promise.all([getPricingConfig(), listAiFeatures()])
   const promo = activePromo(config)
@@ -88,12 +91,16 @@ export async function getPublicPricing(): Promise<{
   // pages divide by it ("x rendus offerts", price per render). They then show 1 credit, a
   // figure in the customer's favour, rather than "Infinity".
   const cost = (key: string) => Math.max(1, features.find(f => f.key === key)?.creditCost ?? 1)
+  const enabled = (key: string) => features.find(f => f.key === key)?.enabled !== false
   return {
     plans,
     packs: creditPacks(config),
     freeCredits: config.freeCredits,
     renderCost: cost('imageGeneration'),
     retouchCost: cost('imageRetouch'),
+    // The presentation video (/app/video) and the text added to it; null when an admin switched it off.
+    presentationCost: enabled(PRESENTATION_FEATURE) ? cost(PRESENTATION_FEATURE) : null,
+    presentationTextCost: enabled(PRESENTATION_TEXT_FEATURE) ? cost(PRESENTATION_TEXT_FEATURE) : null,
     // Same rule as /api/pricing, which the app reads: a video is offered only if it can be made.
     videoCost: features.find(f => f.key === 'marketingVideo')?.enabled && isVideoProviderConfigured() ? cost('marketingVideo') : null,
   }

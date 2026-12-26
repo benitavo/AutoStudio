@@ -16,6 +16,14 @@ export const metadata: Metadata = {
 // What changed for the people who use AutoStudio, newest first (internal work is left out).
 const ENTRIES = [
   {
+    date: '2026-12-26',
+    title: 'Vidéo de présentation',
+    items: [
+      'Vos rendus d’une même voiture deviennent une vidéo de 15 secondes au plus, avec des plans en travelling, en format vertical, carré ou paysage.',
+      'En option, un texte présente le véhicule à l’écran : choisissez la marque, le modèle et l’année, puis corrigez le texte proposé.',
+    ],
+  },
+  {
     date: '2026-12-13',
     title: 'Un site plus clair',
     items: [

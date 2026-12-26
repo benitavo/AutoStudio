@@ -46,6 +46,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
+| `npm run check:presentation-video` | vidéo de présentation : 15 s au plus, photos dans l'ordre, caméra dans la photo, listes de véhicules, puis une vraie vidéo par format (ffmpeg, sans réseau) |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |
@@ -81,6 +82,14 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
     hauteur se déduit de l'inclinaison du téléphone (aucun capteur ne la donne) ; sans caméra dans
     la page, l'application photo du téléphone prend le relais. Gabarits écrits par
     `scripts/marketing/shoot_outlines.py`. `Permissions-Policy` doit garder `camera=(self)`.
+  - `presentation-video/` : vidéo de présentation (`/app/video`, `POST /api/presentation-video`), plans en
+    travelling sur les rendus d'une même voiture. `plan.ts` décide des plans, des mouvements et de la
+    durée du texte ; `render.server.ts` dessine avec ffmpeg (paquet npm, sur notre serveur) : aucune IA
+    vidéo, qui redessinerait la voiture. 3 crédits, texte +1 (`AiFeature` `presentationVideo` et
+    `presentationVideoText`, un seul débit). Texte proposé par Gemini d'après la marque, le modèle et
+    l'année (`vehicle-catalog.ts`), gratuit jusqu'à la vidéo, relu par le client. Le résultat est une
+    `Photo` marquée `presentation_video`. ffmpeg et la police sont joints à la fonction par
+    `outputFileTracingIncludes` (`next.config.ts`).
   - `download-file.ts` : seul chemin pour télécharger un rendu (`downloadRender`). Les images sont sur
     un autre domaine, où le navigateur ignore `download` ; il marque aussi le rendu téléchargé, sans
     quoi il est effacé après 30 jours.

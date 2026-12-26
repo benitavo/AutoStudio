@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import {
-  LayoutDashboard, Wand2, FolderOpen,
+  Clapperboard, LayoutDashboard, Wand2, FolderOpen,
   CreditCard, LogOut, Palette,
   AlertCircle, Loader2, RefreshCw, X,
 } from 'lucide-react'
@@ -15,6 +15,7 @@ import { PromoBanner } from './PromoBanner'
 import { CREDITS_CHANGED_EVENT } from '@/lib/credits-events'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
+import { trKey } from '@/i18n/tr-core'
 import { localizedPath } from '@/i18n/routing'
 import { LanguageSelect } from '@/components/LanguageSelect'
 import { ADMIN_NAV, PLAN_LABELS, useSignOut } from '@/components/app/account'
@@ -85,6 +86,7 @@ function VerifyReminderBanner() {
 const NAV = [
   { label: 'Tableau de bord', href: '/app',           icon: LayoutDashboard },
   { label: 'Générateur',      href: '/app/editor',    icon: Wand2 },
+  { label: trKey('Vidéo'),    href: '/app/video',     icon: Clapperboard },
   { label: 'Mes rendus',      href: '/app/library',   icon: FolderOpen },
   { label: 'Marque',          href: '/app/brand-kit', icon: Palette },
   { label: 'Abonnement',      href: '/app/billing',   icon: CreditCard },
@@ -93,6 +95,7 @@ const NAV = [
 const NAV_MOBILE = [
   { label: 'Accueil',  href: '/app',           icon: LayoutDashboard },
   { label: 'Générer',  href: '/app/editor',    icon: Wand2 },
+  { label: 'Vidéo',    href: '/app/video',     icon: Clapperboard },
   { label: 'Rendus',   href: '/app/library',   icon: FolderOpen },
   { label: 'Marque',   href: '/app/brand-kit', icon: Palette },
   { label: 'Plan',     href: '/app/billing',   icon: CreditCard },

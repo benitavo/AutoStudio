@@ -47,6 +47,11 @@ export default defineConfig({
         launchOptions: { args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', ...(process.env.E2E_CAMERA ? [`--use-file-for-fake-video-capture=${process.env.E2E_CAMERA}`] : [])] },
       },
     },
+    {
+      name: 'video',
+      testMatch: /video\.spec\.ts/,
+      use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+    },
     { name: 'depot', testMatch: /depot\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
   ],
 })

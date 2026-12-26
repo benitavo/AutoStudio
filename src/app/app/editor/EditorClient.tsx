@@ -5,10 +5,11 @@ import Link from 'next/link'
 import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
-  Wand2, RefreshCw, Palette, Send, X, Clapperboard, Check, Plus,
+  Wand2, RefreshCw, Palette, Send, X, Clapperboard, Film, Check, Plus,
   ImagePlus, BadgeCheck, HelpCircle, FolderDown, Camera,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { MAX_PHOTOS as MAX_VIDEO_PHOTOS, MIN_PHOTOS as MIN_VIDEO_PHOTOS } from '@/lib/presentation-video/plan'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { downloadRender, markDownloaded } from '@/lib/download-file'
 import { bulkDownload } from '@/lib/bulk-download'
@@ -769,6 +770,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   const shownVersions = versions
     .map((v, i) => ({ v, i }))
     .sort((a, b) => (a.v.photo ?? Infinity) === (b.v.photo ?? Infinity) ? a.i - b.i : (a.v.photo ?? Infinity) - (b.v.photo ?? Infinity))
+  // The presentation video starts from the latest version of each photo, in the photos' order.
+  const videoPhotos = [...new Map(shownVersions.map(({ v }) => [v.photo ?? v.id, v.id])).values()].slice(0, MAX_VIDEO_PHOTOS)
   // On a phone the Generate button floats over the page until these photos have this background:
   // past that it would only cover the result.
   const alreadyRendered = versions.length > 0 && rendered?.files === files && rendered.backgroundSlug === backgroundSlug
@@ -1011,6 +1014,13 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                         <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white" />
                       )}
                       <Clapperboard className="w-3.5 h-3.5" />{tr('Kit marketing')}</button>
+                  )}
+                  {videoPhotos.length >= MIN_VIDEO_PHOTOS && (
+                    <Link
+                      href={`/app/video?photos=${videoPhotos.join(',')}`}
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-as-line text-as-amber hover:bg-as-cream text-xs font-semibold whitespace-nowrap transition-all"
+                    >
+                      <Film className="w-3.5 h-3.5" />{tr('Créer une vidéo')}</Link>
                   )}
                   {/* The whole batch in one zip: a dealer publishes every photo of the car. */}
                   {versions.length > 1 && (

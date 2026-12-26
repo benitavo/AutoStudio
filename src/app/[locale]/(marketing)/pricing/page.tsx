@@ -48,16 +48,18 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const tr = await getTr(locale)
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   const money = (n: number) => euros(n, tr.intl)
-  const { plans, packs, freeCredits, renderCost, retouchCost, videoCost } = await getPublicPricing()
+  const { plans, packs, freeCredits, renderCost, retouchCost, videoCost, presentationCost, presentationTextCost } = await getPublicPricing()
   const freeRenders = Math.floor(freeCredits / renderCost)
   const yearly = plans.some(p => p.yearlyPrice)
 
   const faq: FaqItem[] = [
     {
       q: tr("Qu'est-ce qu'un crédit ?"),
-      a: videoCost != null
+      a: (videoCost != null
         ? tr("L'unité de compte d'AutoStudio. Un rendu coûte {0}, une retouche {1}, une vidéo {2} par format. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost), credits(videoCost)])
-        : tr("L'unité de compte d'AutoStudio. Un rendu coûte {0}, une retouche {1}. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost)]),
+        : tr("L'unité de compte d'AutoStudio. Un rendu coûte {0}, une retouche {1}. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost)]))
+        + (presentationCost != null ? ` ${tr('Une vidéo de présentation coûte {0}.', [credits(presentationCost)])}` : '')
+        + (presentationCost != null && presentationTextCost != null ? ` ${tr('Le texte affiché sur la vidéo est en option : {0} de plus.', [credits(presentationTextCost)])}` : ''),
     },
     {
       q: tr('Les crédits non utilisés sont-ils reportés ?'),

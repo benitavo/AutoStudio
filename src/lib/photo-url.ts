@@ -4,10 +4,12 @@
 // mid-flight can keep the sentinel indefinitely — anything falling back to `originalUrl` for
 // display must filter these out first, or a single stuck photo crashes the whole page (next/image
 // throws synchronously on a src that isn't a URL/path).
-const LEGACY_PLACEHOLDERS = ['jardin-direct-upload', 'jardin-retouche', 'car-direct-upload', 'car-retouche']
+// A presentation video keeps its marker: it is made from several renders, not from one photo.
+export const PRESENTATION_ORIGINAL = 'presentation-video'
+const PLACEHOLDERS = [PRESENTATION_ORIGINAL, 'jardin-direct-upload', 'jardin-retouche', 'car-direct-upload', 'car-retouche']
 
 export function isRealHostedUrl(url: string | null | undefined): url is string {
-  return !!url && !url.startsWith('data:') && !LEGACY_PLACEHOLDERS.includes(url)
+  return !!url && !url.startsWith('data:') && !PLACEHOLDERS.includes(url)
 }
 
 // Images the server fetches on a user's behalf (retouch source, marketing-kit logo) must come

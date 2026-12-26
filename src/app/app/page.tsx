@@ -5,6 +5,7 @@ import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { ensureWorkspaceId } from '@/lib/workspace'
 import { getDefaultBrandKit } from '@/lib/brand-kit'
+import { isPresentationVideo, isVideoRender } from '@/lib/presentation-video/plan'
 import { isRealHostedUrl } from '@/lib/photo-url'
 import PhotoGrid from '@/components/app/PhotoGrid'
 import OnboardingBanner from '@/app/app/_components/OnboardingBanner'
@@ -143,7 +144,8 @@ export default async function DashboardPage() {
             status:       p.status,
             createdAt:    p.createdAt.toISOString(),
             processingMs: p.processingMs ?? null,
-            isVideo:      Array.isArray(p.toolsUsed) && p.toolsUsed.includes('veo_video_generation'),
+            isVideo:      isVideoRender(p.toolsUsed),
+            isPresentation: isPresentationVideo(p.toolsUsed),
             isRetouch:    Array.isArray(p.toolsUsed) && p.toolsUsed.includes('gemini_image_retouch'),
           }))} />
         </section>

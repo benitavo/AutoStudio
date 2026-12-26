@@ -8,6 +8,7 @@ import { bulkDownload, slugForFile } from '@/lib/bulk-download'
 import { downloadRender, markDownloaded } from '@/lib/download-file'
 import { backgroundName } from '@/lib/carBackgrounds'
 import { cn } from '@/lib/utils'
+import { MAX_PHOTOS, MIN_PHOTOS } from '@/lib/presentation-video/plan'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { useTr } from '@/i18n/tr'
 import type { Tr } from '@/i18n/tr-core'
@@ -23,6 +24,8 @@ interface Photo {
   processingMs: number | null
   isVideo:      boolean
   isRetouch:    boolean
+  /** Travelling video (/app/video): several renders, so no before/after kit. */
+  isPresentation: boolean
 }
 
 const STATUS_CLS: Record<string, string> = {
@@ -75,6 +78,9 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
   const [zipProgress, setZipProgress] = useState<{ done: number; total: number } | null>(null)
   const [zipMessage, setZipMessage] = useState<string | null>(null)
   const downloadable = photos.filter(p => p.status === 'ENHANCED' && p.fullUrl)
+
+  // In the order they were picked: the order of the video's shots.
+  const videoSources = [...selected].filter(id => photos.some(p => p.id === id && p.status === 'ENHANCED' && !p.isVideo))
 
   const toggleSelected = useCallback((id: string) => {
     setSelected(prev => {
@@ -171,11 +177,18 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
         {downloadable.length > 1 && (
           <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
             {!selecting ? (
+              <>
               <button
                 onClick={() => setSelecting(true)}
                 className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
               >
                 <Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger plusieurs rendus')}</button>
+              <Link
+                href="/app/video"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
+              >
+                <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>
+              </>
             ) : (
               <>
                 <span className="text-as-muted">{tr('{0} sélectionné{1}', [selected.size, selected.size > 1 ? 's' : ''])}</span>
@@ -192,6 +205,13 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {zipProgress.done}/{zipProgress.total}</>
                     : <><Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger (zip)')}</>}
                 </button>
+                {videoSources.length >= MIN_PHOTOS && videoSources.length <= MAX_PHOTOS && !zipProgress && (
+                  <Link
+                    href={`/app/video?photos=${videoSources.join(',')}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-ink hover:border-accent-300"
+                  >
+                    <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>
+                )}
                 <button onClick={stopSelecting} disabled={!!zipProgress} className="rounded-lg px-2 py-1.5 text-as-muted hover:text-as-ink">{tr('Annuler')}</button>
               </>
             )}
@@ -316,7 +336,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0 max-sm:w-full">
-                {preview.status === 'ENHANCED' && !preview.isRetouch && (
+                {preview.status === 'ENHANCED' && !preview.isRetouch && !preview.isPresentation && (
                   <button
                     onClick={() => setShowMarketingKit(true)}
                     className="inline-flex max-sm:flex-1 justify-center whitespace-nowrap items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all"
@@ -375,6 +395,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                       controls
                       autoPlay
                       loop
+                      playsInline
                       className="max-h-[75vh] w-auto object-contain"
                     />
                   ) : (
