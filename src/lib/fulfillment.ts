@@ -342,6 +342,12 @@ async function fulfillPackPurchase(session: Stripe.Checkout.Session): Promise<Fu
   const packDef = creditPacks(config).find(p => p.id === pack)
   if (!packDef) return { status: 'skipped', reason: `unknown pack "${pack}"` }
 
+  // Florelis sells from the same Stripe account, which sends every event to both sites' webhooks.
+  // A workspace unknown here is a Florelis purchase: throwing would answer 500 and make Stripe
+  // retry it for days, then flag this endpoint as failing.
+  const existing = await db.workspace.findUnique({ where: { id: workspaceId }, select: { id: true } })
+  if (!existing) return { status: 'skipped', reason: `workspace ${workspaceId} not found` }
+
   const key = `pack:${session.id}`
 
   try {

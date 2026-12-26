@@ -87,6 +87,11 @@ async function main() {
       assert.deepEqual(await balance(), before)
     })
 
+    await check('pack: un achat fait sur Florelis (même compte Stripe, compte client inconnu ici) est ignoré sans erreur', async () => {
+      const foreign = { ...session, id: `cs_test_foreign_${stamp}`, metadata: { ...session.metadata, workspaceId: `inconnu-${stamp}` } } as Stripe.Checkout.Session
+      assert.equal((await fulfillCheckoutSession(foreign)).status, 'skipped')
+    })
+
     const periodEnd = Math.floor(Date.now() / 1000) + 30 * 24 * 3600
     const subscription = (status: string, plan: string) => ({
       id: `sub_test_${stamp}`,
