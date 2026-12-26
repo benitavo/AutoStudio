@@ -137,6 +137,10 @@ export async function POST(req: NextRequest) {
       toolsUsed: ['gemini_image_retouch'],
       createdById: session.user.id,
     },
+  }).catch(async err => {
+    // No row, so nothing else would ever give this credit back (stale-generations.ts reads rows).
+    if (deduction) await refundCredits(workspaceId, deduction, { featureKey: FEATURE_KEY, notes: 'Automatic refund: not started' })
+    throw err
   })
   // Linked at once: if the function is killed anyway, stale-generations.ts refunds from the ledger.
   if (deduction) {

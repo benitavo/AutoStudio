@@ -232,6 +232,13 @@ export async function fulfillSubscription(
   const workspaceId = meta.workspaceId
   if (!workspaceId) return { status: 'skipped', reason: 'no workspaceId in subscription or session metadata' }
 
+  // Over, or never paid for: nothing to sync. Without this, the success page of an old Checkout
+  // opened again after a cancellation put the workspace back on its paid plan, attached to a dead
+  // subscription, and the monthly job that refills free accounts no longer saw it.
+  if (['canceled', 'incomplete_expired', 'incomplete'].includes(subscription.status)) {
+    return { status: 'skipped', reason: `subscription ${subscription.id} is "${subscription.status}"` }
+  }
+
   const plan = planFromSubscription(subscription, meta.plan)
   if (!plan) return { status: 'skipped', reason: `could not resolve plan for subscription ${subscription.id}` }
 

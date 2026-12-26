@@ -23,7 +23,10 @@ const euros = (cents: number | null | undefined) =>
   cents ? `${(cents / 100).toFixed(2).replace('.', ',')} €` : '—'
 const today = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 
-async function handleSubscriptionUpsert(subscription: Stripe.Subscription, eventType: 'created' | 'updated') {
+async function handleSubscriptionUpsert(eventSubscription: Stripe.Subscription, eventType: 'created' | 'updated') {
+  // Read again from Stripe: events arrive in any order and are retried for days, so the one in hand
+  // may describe an « active » subscription cancelled since.
+  const subscription = await getStripe().subscriptions.retrieve(eventSubscription.id)
   const outcome = await fulfillSubscription(subscription)
   if (outcome.status === 'skipped') {
     console.warn('[webhooks/stripe] subscription not fulfilled:', outcome.reason)
@@ -134,7 +137,8 @@ async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
     userId = subscription.metadata?.userId
     email = subscription.metadata?.email || null
     if (workspaceId) {
-      await db.workspace.update({ where: { id: workspaceId }, data: { subscriptionStatus: subscription.status } }).catch(() => {})
+      // Only the workspace's current subscription: a replaced one failing says nothing about it.
+      await db.workspace.updateMany({ where: { id: workspaceId, stripeSubscriptionId: subscriptionId }, data: { subscriptionStatus: subscription.status } }).catch(() => {})
       const ws = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true } })
       plan = ws?.plan ?? 'FREE'
     }
