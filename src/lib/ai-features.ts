@@ -9,6 +9,6 @@ export const DEFAULT_AI_FEATURES: ReadonlyArray<{ key: string; label: string; cr
   { key: 'marketingVideo', label: 'Marketing video kit', creditCost: 1 },
   // Travelling shots over the renders of one car, whatever their number; the text laid over the
   // video is an option added to it (src/lib/presentation-video).
-  { key: 'presentationVideo', label: 'Presentation video', creditCost: 3 },
+  { key: 'presentationVideo', label: 'Presentation video', creditCost: 5 },
   { key: 'presentationVideoText', label: 'Presentation video: vehicle text', creditCost: 1 },
 ]

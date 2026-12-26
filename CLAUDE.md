@@ -86,7 +86,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
     25 s : un même travelling lent sur 1 à 7 angles d'une voiture, enchaînés en fondu, dans un seul
     décor (vérifié par la route). `plan.ts` décide des plans et de la durée du texte ;
     `render.server.ts` dessine avec ffmpeg (paquet npm, sur notre serveur) : aucune IA vidéo, qui
-    redessinerait la voiture. 3 crédits, texte +1 (`AiFeature` `presentationVideo` et
+    redessinerait la voiture. 5 crédits, texte +1 (`AiFeature` `presentationVideo` et
     `presentationVideoText`, un seul débit). Texte proposé par Gemini d'après la marque, le modèle et
     l'année (`vehicle-catalog.ts`), gratuit jusqu'à la vidéo, relu par le client, puis lu par une voix
     Gemini (`voice.server.ts` : l'enregistrement décide quand chaque écran s'affiche) au-dessus de la

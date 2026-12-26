@@ -47,7 +47,7 @@ export default async function VideoPage({ searchParams }: { searchParams: Promis
       userId={session.user.id}
       photos={photos}
       initialSelection={asked.filter(id => photos.some(p => p.id === id))}
-      costs={{ video: film?.creditCost ?? 3, text: text?.creditCost ?? 1 }}
+      costs={{ video: film?.creditCost ?? 5, text: text?.creditCost ?? 1 }}
       enabled={film?.enabled !== false}
       textEnabled={text?.enabled !== false}
       initialCredits={unlimited ? null : credits.total}

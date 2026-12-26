@@ -31,7 +31,7 @@ test.beforeAll(async ({ browser }) => {
   workspace = id('ws')
   const user = id('user')
   await query(`INSERT INTO "User" (id, email, name, password, phone, "emailVerified", "updatedAt") VALUES ($1, $2, 'Camille Vidéo', $3, '0612345678', NOW(), NOW())`, [user, email, await bcrypt.hash(password, 10)])
-  await query(`INSERT INTO "Workspace" (id, name, slug, "monthlyCredits", "bonusCredits", "renewalDate", "updatedAt") VALUES ($1, 'Garage Vidéo', $1, 2, 6, NOW() + interval '1 month', NOW())`, [workspace])
+  await query(`INSERT INTO "Workspace" (id, name, slug, "monthlyCredits", "bonusCredits", "renewalDate", "updatedAt") VALUES ($1, 'Garage Vidéo', $1, 2, 10, NOW() + interval '1 month', NOW())`, [workspace])
   await query(`INSERT INTO "WorkspaceMember" (id, "workspaceId", "userId", role) VALUES ($1, $2, $3, 'OWNER')`, [id('member'), workspace, user])
   for (const [file, view] of [['studio-blanc', 'trois-quarts-avant-droit'], ['studio-noir', 'profil-gauche'], ['showroom-nuit', 'avant']]) {
     const jpeg = await sharp(path.join(__dirname, '..', 'public', 'compare', 'suv', `${file}-md.webp`)).jpeg().toBuffer()
@@ -66,7 +66,7 @@ test('depuis « Mes rendus » : les photos choisies arrivent dans l’ordre', as
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
   await expect(photo('3/4 avant droit')).toContainText('1')
   await expect(photo('Face avant')).toContainText('2')
-  await expect(createButton()).toContainText('3 crédits')
+  await expect(createButton()).toContainText('5 crédits')
   // Nothing on the page runs past the phone's edge.
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0)
 })
@@ -100,7 +100,7 @@ test('un seul décor par vidéo : en changer vide la sélection', async () => {
   // The server holds the same rule.
   const res = await page.request.post('/api/presentation-video', { data: { photoIds: [id('avant'), id('ailleurs')], format: 'square', renderId: `r${'d'.repeat(32)}` } })
   expect(res.status()).toBe(400)
-  expect(await total()).toBe(8)
+  expect(await total()).toBe(12)
   // Arriving with both keeps the first one's decor, and says so.
   await page.goto(`/app/video?photos=${id('trois-quarts-avant-droit')},${id('ailleurs')},${id('avant')}`)
   await expect(page.getByText('La vidéo garde un seul décor')).toBeVisible()
@@ -110,7 +110,7 @@ test('un seul décor par vidéo : en changer vide la sélection', async () => {
 
 test('le texte : marque, modèle, année, proposé puis modifié, 25 secondes au plus', async () => {
   await page.getByLabel('Ajouter un texte sur la vidéo').check()
-  await expect(createButton()).toContainText('4 crédits')
+  await expect(createButton()).toContainText('6 crédits')
   await expect(page.getByLabel('Modèle', { exact: true })).toBeDisabled()
   await page.getByLabel('Marque', { exact: true }).selectOption('Land Rover')
   await page.getByLabel('Modèle', { exact: true }).selectOption('Range Rover')
@@ -129,16 +129,16 @@ test('le texte : marque, modèle, année, proposé puis modifié, 25 secondes au
   await expect(page.getByText('Ce texte dure plus de 25 secondes. Raccourcissez-le.').first()).toBeVisible()
   await createButton().click()
   await expect(page.getByRole('alert').filter({ hasText: '25 secondes' })).toBeVisible()
-  expect(await total()).toBe(8)
+  expect(await total()).toBe(12)
   await text.fill('Le Range Rover de 2019, grand SUV à cinq portes.\nBoîte automatique à huit rapports.')
 })
 
-test('la vidéo est créée, 4 crédits débités une fois, le fichier se télécharge', async () => {
+test('la vidéo est créée, 6 crédits débités une fois, le fichier se télécharge', async () => {
   test.setTimeout(240_000)
   await createButton().click()
   await expect(page.getByRole('button', { name: 'Création de la vidéo…' })).toBeDisabled()
   await expect(page.getByRole('heading', { name: 'Votre vidéo est prête' })).toBeVisible({ timeout: 200_000 })
-  expect(await total()).toBe(4)
+  expect(await total()).toBe(6)
 
   // Playable, at the right size and length.
   const video = page.locator('video')
@@ -170,16 +170,16 @@ test('la même demande envoyée deux fois : une seule vidéo, un seul débit', a
   const [{ id: made }] = await query<{ id: string }>(`SELECT id FROM "Photo" WHERE "workspaceId" = $1 AND "toolsUsed"::text LIKE '%presentation_video%'`, [workspace])
   const again = await page.request.post('/api/presentation-video', { data: { photoIds: [id('avant'), id('profil-gauche')], format: 'square', renderId: made } })
   expect((await again.json()).results[0].photoId).toBe(made)
-  expect(await total()).toBe(4)
+  expect(await total()).toBe(6)
 })
 
 test('une vidéo qui échoue rend ses crédits', async () => {
   await addRender('cassee', 'data:image/jpeg;base64,AAAA', 'arriere')
   const res = await page.request.post('/api/presentation-video', { data: { photoIds: [id('avant'), id('cassee')], format: 'square', renderId: `r${'0123456789abcdef'.repeat(2)}` } })
   expect(res.status()).toBe(500)
-  expect(await total()).toBe(4)
+  expect(await total()).toBe(6)
   const ledger = await query<{ sum: string }>(`SELECT SUM(delta) AS sum FROM "CreditTransaction" WHERE "workspaceId" = $1`, [workspace])
-  expect(Number(ledger[0].sum)).toBe(-4)
+  expect(Number(ledger[0].sum)).toBe(-6)
   await query(`DELETE FROM "Photo" WHERE id = $1`, [id('cassee')])
 })
 
@@ -187,7 +187,7 @@ test('la photo d’un autre garage est refusée', async () => {
   const [other] = await query<{ id: string }>(`SELECT id FROM "Photo" WHERE "workspaceId" <> $1 AND status = 'ENHANCED' LIMIT 1`, [workspace])
   const res = await page.request.post('/api/presentation-video', { data: { photoIds: [id('avant'), other?.id ?? 'inconnue'], format: 'square', renderId: `r${'f'.repeat(32)}` } })
   expect(res.status()).toBe(404)
-  expect(await total()).toBe(4)
+  expect(await total()).toBe(6)
 })
 
 test('plus assez de crédits : c’est dit avant de lancer, et le travail est gardé', async () => {
@@ -198,7 +198,7 @@ test('plus assez de crédits : c’est dit avant de lancer, et le travail est ga
   await expect(page.getByLabel('Modèle', { exact: true })).toHaveValue('Range Rover')
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(3)
   await createButton().click()
-  await expect(page.getByText('Il vous faut 4 crédits pour cette action, il vous en reste 1.')).toBeVisible()
+  await expect(page.getByText('Il vous faut 6 crédits pour cette action, il vous en reste 1.')).toBeVisible()
   await expect(page.getByRole('link', { name: /Obtenir des crédits/ })).toHaveAttribute('href', /billing/)
   // The server says no as well.
   const res = await page.request.post('/api/presentation-video', { data: { photoIds: [id('avant'), id('profil-gauche')], format: 'square', renderId: `r${'e'.repeat(32)}` } })
