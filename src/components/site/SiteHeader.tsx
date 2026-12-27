@@ -52,7 +52,7 @@ export function SiteHeader() {
       <PromoBanner ctaHref="/pricing" />
       <div className="page-container flex h-16 items-center justify-between gap-6">
         <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="shrink-0">
-          <Logo className="h-5 sm:h-6" />
+          <Logo className="h-7 max-[359px]:h-5 sm:h-8" />
         </Link>
 
         <nav aria-label={tr('Navigation principale')} className="hidden lg:block">

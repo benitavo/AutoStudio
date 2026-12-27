@@ -41,7 +41,7 @@ export function PhoneGate() {
   return (
     <main className="relative min-h-[100dvh] flex flex-col items-center justify-center gap-8 px-5 py-10 bg-as-cream">
       <LanguageSelect className="absolute top-3 right-3" />
-      <Logo className="h-6" />
+      <Logo className="h-8" />
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-charcoal/[0.08] bg-white p-6 shadow-sm">
         <h1 className="font-display text-2xl font-bold tracking-tight text-charcoal">{tr('Votre numéro de téléphone')}</h1>
         <p className="mt-2 text-[15px] leading-relaxed text-as-muted">{tr('Pour vous aider à démarrer si besoin. Une seule fois, puis place à vos photos.')}</p>

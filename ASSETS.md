@@ -57,7 +57,8 @@ Retirés parce que plus aucune page ne s'en servait :
 - les captures `howitworks-*`, `marketing/*` et `features/kit-marketing.webp` ;
 - l'ancien logo PNG.
 
-Le logo est maintenant un SVG (`src/components/site/Logo.tsx`). L'histoire de la scène 3D se
+Le logo est maintenant un SVG (`src/components/Logo.tsx`), écrit par
+`scripts/marketing/brand_logo.py`. L'histoire de la scène 3D se
 trouve dans `docs/archive/`.
 
 ## Polices

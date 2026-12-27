@@ -14,7 +14,9 @@ comme un carnet d'atelier :
 - de vrais rendus, posés à plat ;
 - des notes en italique et des flèches au stylo, qui montrent ce qu'il faut regarder.
 
-L'ambre du logo ne sert qu'à l'action. Les galeries de voitures, l'appel final et le pied de
+Le logo est un V en deux moitiés, la photo d'origine (crème) et le rendu (ambre), sur une pastille
+d'encre ; sur fond d'encre, ce V est l'initiale du nom (`scripts/marketing/brand_logo.py`). Hors du
+logo, l'ambre ne sert qu'à l'action. Les galeries de voitures, l'appel final et le pied de
 page sont sur l'encre.
 
 ## Palette (`as-*`, `tailwind.config.ts`)

@@ -67,7 +67,7 @@ export function SiteFooter() {
       <div className="page-container grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-8">
         <div>
           <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="inline-flex rounded-img">
-            <Logo tone="light" className="h-6" />
+            <Logo tone="light" className="h-7" />
           </Link>
           <p className="mt-4 max-w-[260px] text-sm leading-relaxed text-as-cream/70">
             {tr('Des photos de showroom pour tout votre stock, à partir des photos prises sur votre parc.')}

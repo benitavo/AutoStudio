@@ -839,7 +839,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         </Link>
         {/* The sidebar carries the logo on a computer; the phone, without sidebar, shows it here. */}
         <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, site public')} className="shrink-0 lg:hidden">
-          <Logo className="h-4 sm:h-5" />
+          <Logo className="h-6 sm:h-7" />
         </Link>
         {/* Turns into a standing "recharge" prompt at 0 rather than a passive "0 crédits" —
             this is a permanent, always-visible reminder regardless of where the zero-credit
