@@ -19,7 +19,9 @@ import { outsideFromReading, viewFromReading } from './car-view'
 // An interior shot (seats, dashboard: 2026-12-17, a Kangoo's open side door in a dealer's batch)
 // came back unchanged and still cost a credit: there is no background behind a car to replace.
 // It is set aside like a photo without a car, free, and the dealer keeps it as it is, unless he asks
-// for the decor behind the glass (2026-12-27) and the photo does show some of the outside.
+// for the decor behind the glass (2026-12-27) and the photo does show some of the outside. A cockpit
+// shot through its open door, white sill in the frame, was read as an outside view and got the car's
+// render: the question now says what fills the picture.
 
 const SCHEMA = {
   type: 'OBJECT',
@@ -52,9 +54,11 @@ Answer in JSON:
   "back" (tail lights, boot lid). "none" when only its side is seen, or when there is no vehicle.
 - front_side: towards which side of the picture does the vehicle's front point: "left" or "right"?
   "none" when it points straight at the camera or straight away from it, or when there is no vehicle.
-- inside_view: true if the picture mainly shows the inside of a vehicle (seats, dashboard, steering
-  wheel, boot space), even photographed through an open door; false when the vehicle's outside
-  body is the main subject.
+- inside_view: true if the inside of a vehicle (seats, dashboard, steering wheel, boot space) fills
+  most of the picture. It is still true when the photographer stands outside and shoots through an
+  open door or an open boot, with the door frame, the sill, a pillar or some of the body around the
+  cabin. False only when the vehicle is seen as a whole from outside, or its outside body fills most
+  of the picture.
 - outside_visible: only when inside_view is true: true if some of the surroundings of the vehicle can
   be seen, through a window, the windscreen, an open door or an open boot; false if there is none.
 - inside_facing: only when inside_view is true: which way the camera looks: "front" towards the

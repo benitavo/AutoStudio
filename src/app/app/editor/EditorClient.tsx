@@ -1011,9 +1011,10 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             </p>
           )}
 
-          {/* The choice for the photos of the inside. Those kept as they are live in this page only:
+          {/* The choice for the photos of the inside, offered with any photo: an imported one is only
+              known to be of the inside once sent. Those kept as they are live in this page only:
               said, with the way to keep them. */}
-          {(interiorPhotos.length > 0 || files.some(f => isInteriorFileName(f.name))) && (
+          {files.length > 0 && (
             <div data-interior className="order-1 lg:order-none -mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white border border-as-line px-4 py-3 text-sm text-as-muted">
               <label className="w-full flex items-start gap-3 min-h-11 cursor-pointer">
                 <input
