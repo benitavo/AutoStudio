@@ -215,9 +215,12 @@ the camera of IMAGE 1, at a believable distance and scale, slightly out of focus
 is. ${room === 'seamless'
     ? 'It is a seamless studio: a plain, continuous backdrop and floor, with nothing else in it.'
     : 'Its floor stays level with the ground the vehicle stands on, and its horizon at the camera\'s eye height.'}
+The cabin hides most of the place: whatever falls behind the dashboard, a door, a pillar or a seat is
+simply not visible. Never draw it over them, even if IMAGE 2 has it at that height.
 Seen through glass, it keeps the tint, the faint reflections and the dirt of that glass.
 
-CAMERA: Exactly the camera position, lens, framing and crop of IMAGE 1. Every edge of the cabin
+CAMERA: Exactly the camera position, lens, framing and crop of IMAGE 1: never step back, never show
+more of the roof, the windscreen or the sides than IMAGE 1 does. Every edge of the cabin
 stays at the same place in the picture.
 
 ${dealerRequest(characteristics)}

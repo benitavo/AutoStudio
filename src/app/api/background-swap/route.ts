@@ -5,8 +5,9 @@ import { db } from '@/lib/db'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { loadBackgroundReference } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
-import { swapBackground, swapOutside, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
+import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
+import { CABIN_CHANGED, swapOutsideChecked } from '@/lib/cabin-check.server'
 import { protectVehicle, warmVehicleProtection, type VehicleProtectionResult } from '@/lib/vehicle-protection.server'
 import { checkVehiclePhoto } from '@/lib/photo-check.server'
 import { cropLetterbox } from '@/lib/letterbox.server'
@@ -78,7 +79,8 @@ interface SwapResult {
   error?: string
   /** This very render is already under way, from a first request whose connection was lost. */
   pending?: boolean
-  code?: 'insufficient_credits' | 'unsuitable_photo'
+  /** cabin_changed: already drawn twice, so the browser does not ask again on its own. */
+  code?: 'insufficient_credits' | 'unsuitable_photo' | 'cabin_changed'
   /** Why a photo was set aside (code unsuitable_photo): no car on it, or an interior shot. */
   reason?: 'no_vehicle' | 'interior'
   /** HTTP status this photo's failure would have on its own (422 refused, 503 overloaded, 504 timeout). */
@@ -281,7 +283,7 @@ export async function POST(req: NextRequest) {
       const decorSent = { data: roomSent.base64, mimeType: roomSent.mimeType }
       const callOptions = { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) }
       const [swapped, originalUrl] = await Promise.all([
-        inside ? swapOutside(apiKey, photoSent, decorSent, characteristics, callOptions, room) : swapBackground(
+        inside ? swapOutsideChecked(apiKey, photoSent, decorSent, characteristics, callOptions, room) : swapBackground(
           apiKey,
           photoSent,
           decorSent,
@@ -371,7 +373,8 @@ export async function POST(req: NextRequest) {
         return { index, pending: true }
       }
       const failure = describeRenderFailure(err)
-      return await fail(err, failure.message, failure.status, failure.reason)
+      const failed = await fail(err, failure.message, failure.status, failure.reason)
+      return err instanceof GeminiBlockedError && err.reason === CABIN_CHANGED ? { ...failed, code: 'cabin_changed' } : failed
     }
   }))
 
