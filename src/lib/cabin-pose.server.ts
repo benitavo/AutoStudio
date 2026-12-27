@@ -94,8 +94,9 @@ export function solvePose(edges: CabinEdge[], yaw: number, horizon: number, { wi
       }
     }
   }
-  search(first, { yaw: YAW_REACH, pitch: 16, roll: 8 }, 4)
-  search(best, { yaw: 4, pitch: 4, roll: 4 }, 1)
+  // A phone is held about level: a stronger lean comes from misread edges.
+  search(first, { yaw: YAW_REACH, pitch: 16, roll: 4 }, 4)
+  search(best, { yaw: 4, pitch: 4, roll: 2 }, 1)
   return { pose: { ...best, yaw: ((best.yaw + 540) % 360) - 180 }, misfit: misfit(lines, best) / total }
 }
 

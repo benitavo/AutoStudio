@@ -289,8 +289,7 @@ export async function POST(req: NextRequest) {
       const cabinPose = inside && reference ? { ...pose, read: reading?.yaw ?? null, careful: reading?.careful ?? null, edges: reading?.edges.length ?? 0, clear: reading?.clear.map(c => ({ ...c })) ?? [], misfit } : null
       // The decor as this very camera would see it through the glass, the car parked square in it.
       const outside = inside && reference && size ? await decorFromCabin(backgroundSlug, pose, size) : null
-      const signed = outside && size && wallLogo ? await putLogoOutside(outside, wallLogo, backgroundSlug, pose, size, reading?.clear ?? []) : null
-      const roomSent = outside ? { base64: (signed ?? outside).toString('base64'), mimeType: 'image/jpeg' } : wallLogo && reference
+      const roomSent = outside ? { base64: outside.toString('base64'), mimeType: 'image/jpeg' } : wallLogo && reference
         ? { base64: (await putLogoOnWall(Buffer.from(reference.base64, 'base64'), wallLogo, backgroundSlug, reference.view)).toString('base64'), mimeType: 'image/jpeg' }
         : inside && size
           // The dealer's own picture has one side only: just its horizon at the height of the windows.
@@ -300,7 +299,7 @@ export async function POST(req: NextRequest) {
       const decorSent = { data: roomSent.base64, mimeType: roomSent.mimeType }
       const callOptions = { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) }
       const [swapped, originalUrl] = await Promise.all([
-        inside ? swapOutsideChecked(photoCheck.band?.lowest, apiKey, photoSent, decorSent, characteristics, callOptions, room, signed && wallLogo ? { data: (await logoPicture(wallLogo)).toString('base64'), mimeType: 'image/png' } : undefined) : swapBackground(
+        inside ? swapOutsideChecked(photoCheck.band?.lowest, apiKey, photoSent, decorSent, characteristics, callOptions, room) : swapBackground(
           apiKey,
           photoSent,
           decorSent,
@@ -326,9 +325,13 @@ export async function POST(req: NextRequest) {
 
       // A logo in a corner goes on last, over the protected render, exactly as uploaded. A logo that
       // cannot be placed fails the render (and refunds it): the dealer asked for it.
+      // On a wall seen through the glass, it goes on now too, whole or not at all.
+      const signed = inside && reference && wallLogo
+        ? await putLogoOutside(protection.image, Buffer.from(image.base64, 'base64'), wallLogo, backgroundSlug, pose, reading?.clear ?? [])
+        : null
       const final = logoUrl && logoPlace && logoPlace !== 'wall'
         ? await applyLogo(protection.image.toString('base64'), logoUrl, logoPlace)
-        : { base64: protection.image.toString('base64'), mimeType: protection.mimeType }
+        : signed ? { base64: signed.toString('base64'), mimeType: 'image/jpeg' } : { base64: protection.image.toString('base64'), mimeType: protection.mimeType }
       const enhancedUrl = await uploadBase64WithFallback(final.base64, final.mimeType, `enhanced-${photo.id}.png`)
       const processingMs = Date.now() - startMs
       await db.photo.update({

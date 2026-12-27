@@ -121,23 +121,62 @@ export async function putLogoOnWall(room: Buffer, logo: Buffer, slug: string, vi
   return hang(room, await artOf(logo), camera(spot.azimuth), { ...sign, wall: spot.wall, along: spot.along })
 }
 
-/** The same behind the glass of a photo of the inside, `room` being the decor cut for it
- *  (decorFromCabin) and `clear` the parts of the photo where only the outside shows. Null when no wall
- *  that can carry a sign shows well enough through them. */
-export async function putLogoOutside(room: Buffer, logo: Buffer, slug: string, pose: CabinPose, photo: Size, clear: Opening[]): Promise<Buffer | null> {
+/** The same on a wall seen through the glass of a photo of the inside, once the render is made: what
+ *  the model left of the photo hides the sign, so it is drawn exactly, whole or not at all. Asked to
+ *  copy it, the model let the pillars cut the name (2026-12-27). `clear`: the windows, as read on the
+ *  photo. Null when no wall that can carry a sign shows well enough through them. */
+export async function putLogoOutside(render: Buffer, photo: Buffer, logo: Buffer, slug: string, pose: CabinPose, clear: Opening[]): Promise<Buffer | null> {
   const art = await artOf(logo)
   const { ahead, right, up } = cameraAxes(pose)
   const cam: Camera = { at: [0, 0, CABIN_EYE], forward: ahead, right, up }
-  const sign = signOutside(cam, slug, photo, clear, art.info.width / art.info.height)
-  return sign && hang(room, art, cam, sign, CABIN_FOCAL * Math.max(1, photo.height / photo.width))
+  const outside = await outsideOf(render, photo)
+  const sign = signOutside(cam, slug, outside, clear, art.info.width / art.info.height)
+  return sign && hang(render, art, cam, sign, CABIN_FOCAL * Math.max(1, outside.height / outside.width))
+}
+
+const MASK_SIDE = 480
+/** Difference with the photo, out of 255, from which a spot of the render is the decor. */
+const REPLACED = 24
+/** Share of the sign's place that must be decor: a pillar or a mirror takes more than the rest. */
+const WHOLE = 0.985
+
+/** Where the render no longer shows the photo. `share`: how much of a rectangle, in pixels, that is. */
+interface Outside extends Size { share: (x0: number, y0: number, x1: number, y1: number) => number }
+
+async function outsideOf(render: Buffer, photo: Buffer): Promise<Outside> {
+  const { data: after, info: { width, height } } = await sharp(render).resize({ width: MASK_SIDE, height: MASK_SIDE, fit: 'inside' }).removeAlpha().toColourspace('srgb').blur(0.8).raw().toBuffer({ resolveWithObject: true })
+  const before = await sharp(await sharp(photo).rotate().toBuffer()).resize({ width, height, fit: 'fill' }).removeAlpha().toColourspace('srgb').blur(0.8).raw().toBuffer()
+  // Summed over the rectangles from the top left corner.
+  const sums = new Uint32Array((width + 1) * (height + 1))
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const i = (y * width + x) * 3
+    const replaced = Math.max(Math.abs(after[i] - before[i]), Math.abs(after[i + 1] - before[i + 1]), Math.abs(after[i + 2] - before[i + 2])) > REPLACED
+    const at = (y + 1) * (width + 1) + x + 1
+    sums[at] = (replaced ? 1 : 0) + sums[at - 1] + sums[at - width - 1] - sums[at - width - 2]
+  }
+  return {
+    width, height,
+    share: (x0, y0, x1, y1) => {
+      const [a, b] = [Math.max(0, Math.floor(x0)), Math.max(0, Math.floor(y0))]
+      const [c, d] = [Math.min(width, Math.ceil(x1)), Math.min(height, Math.ceil(y1))]
+      if (c <= a || d <= b) return 0
+      const at = (x: number, y: number) => sums[y * (width + 1) + x]
+      return (at(c, d) - at(a, d) - at(c, b) + at(a, b)) / ((c - a) * (d - b))
+    },
+  }
 }
 
 /** The place where the sign shows largest, hidden by nothing of the car. */
-function signOutside(cam: Camera, slug: string, photo: Size, clear: Opening[], ratio: number): Sign | null {
+function signOutside(cam: Camera, slug: string, photo: Outside, clear: Opening[], ratio: number): Sign | null {
   const room = CABIN_WALLS[slug as CarBackground['slug']]
   if (!room) return null
   const long = Math.max(photo.width, photo.height)
   const [w, h] = [photo.width / long, photo.height / long]
+  const isWhole = (quad: [number, number][]) => {
+    const xs = quad.map(c => c[0] * long + photo.width / 2)
+    const ys = quad.map(c => c[1] * long + photo.height / 2)
+    return photo.share(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)) >= WHOLE
+  }
   let best: Sign | null = null
   let most = 0
   for (const o of clear) {
@@ -154,7 +193,7 @@ function signOutside(cam: Camera, slug: string, photo: Size, clear: Opening[], r
             if (!corners.every(c => c && c[0] >= x0 && c[0] <= x1 && c[1] >= y0 && c[1] <= y1)) continue
             const [p, q, r, s] = corners as [number, number][]
             const area = Math.abs((r[0] - p[0]) * (s[1] - q[1]) - (s[0] - q[0]) * (r[1] - p[1])) / 2
-            if (area > most && Math.hypot(q[0] - p[0], q[1] - p[1]) >= READABLE) { most = area; best = { wall, along, z, width, height } }
+            if (area > most && Math.hypot(q[0] - p[0], q[1] - p[1]) >= READABLE && isWhole([p, q, r, s])) { most = area; best = { wall, along, z, width, height } }
           }
         }
       }
@@ -166,7 +205,7 @@ function signOutside(cam: Camera, slug: string, photo: Size, clear: Opening[], r
 /** Draws the logo on a wall of the picture. `focal`: in picture widths. */
 async function hang(room: Buffer, art: Art, cam: Camera, sign: Sign, focal = FOCAL): Promise<Buffer> {
   const { width: lw, height: lh } = art.info
-  const { data: pixels, info } = await sharp(room).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+  const { data: pixels, info } = await sharp(room).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })
   const { width: W, height: H } = info
 
   const metres = Math.min(sign.width / lw, sign.height / lh) // per logo pixel

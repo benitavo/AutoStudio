@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
 import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
-import { cameraAxes, FOCAL, solvePose, yawOfView, type CabinAxis, type CabinEdge } from '../src/lib/cabin-pose.server'
+import { cameraAxes, FOCAL, solvePose, yawOfView, type CabinAxis, type CabinEdge, type CabinPose } from '../src/lib/cabin-pose.server'
 import { putLogoOutside } from '../src/lib/logo-wall.server'
 import { bandFromBoxes, cutPanorama, decorFromCabin, OWN_HORIZON, frameOutside, horizonOf, outsideCrop } from '../src/lib/outside-view.server'
 import { CABIN_CHANGED, changedBelow, framingScore, swapOutsideChecked } from '../src/lib/cabin-check.server'
@@ -42,14 +42,18 @@ async function main() {
     const { width, height } = await sharp(`public/background/angles/${slug}/cabine.jpg`).metadata()
     assert.ok(width === 4096 && Math.abs(height! - 4096 * 105 / 360) < 4, `${slug}: ${width} x ${height}`)
   }
-  // The dealer's logo on a wall seen through the glass: whole inside the clear part, the right way
+  // The dealer's logo on a wall seen through the glass: whole beside a pillar, the right way
   // round; none on the windows of the showroom, nor through too small a gap.
   const flag = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><rect width="150" height="100" fill="#f00"/><rect x="150" width="150" height="100" fill="#00f"/></svg>')
   const frame = { width: 1200, height: 900 }
   const glass = { left: 0.3, top: 0.05, right: 0.8, bottom: 0.4 }
+  // The photo is all magenta; the render keeps of it a slanted pillar across the glass.
+  const magenta = await sharp({ create: { ...frame, channels: 3, background: '#f0f' } }).jpeg().toBuffer()
+  const pillar = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><polygon points="480,0 540,0 640,500 580,500" fill="#f0f"/></svg>')
+  const rendered = async (slug: string, pose: CabinPose) => sharp(await decorFromCabin(slug, pose, frame)).composite([{ input: pillar }]).jpeg({ quality: 95 }).toBuffer()
   for (const [slug, yaw] of [['showroom-lumiere', 80], ['showroom-nuit', 0], ['showroom-nuit', 170], ['studio-blanc', -60], ['studio-noir', 45]] as const) {
     const pose = { yaw, pitch: 15, roll: 0 }
-    const signed = await putLogoOutside(await decorFromCabin(slug, pose, frame), flag, slug, pose, frame, [glass])
+    const signed = await putLogoOutside(await rendered(slug, pose), magenta, flag, slug, pose, [glass])
     assert.ok(signed, `${slug} ${yaw}: a sign`)
     const { data, info } = await sharp(signed).raw().toBuffer({ resolveWithObject: true })
     const [red, blue]: [number[], number[]] = [[], []]
@@ -60,12 +64,15 @@ async function main() {
       colour.push(x)
       assert.ok(x > glass.left * 1200 - 2 && x < glass.right * 1200 + 2 && y > glass.top * 900 - 2 && y < glass.bottom * 900 + 2, `${slug} ${yaw}: whole in the glass`)
     }
+    // On one side of the pillar only, whose left edge runs from 480 to 580 and right from 540 to 640.
+    const xs = [...red, ...blue]
+    assert.ok(xs.every(x => x < 575) || xs.every(x => x > 540), `${slug} ${yaw}: not across the pillar`)
     const mean = (v: number[]) => v.reduce((s, n) => s + n, 0) / v.length
-    assert.ok(red.length > 1500 && blue.length > 1500 && mean(red) < mean(blue), `${slug} ${yaw}: whole and the right way round`)
+    assert.ok(red.length > 800 && blue.length > 800 && mean(red) < mean(blue), `${slug} ${yaw}: whole and the right way round`)
   }
   const left = { yaw: -80, pitch: 15, roll: 0 }
-  assert.equal(await putLogoOutside(await decorFromCabin('showroom-lumiere', left, frame), flag, 'showroom-lumiere', left, frame, [glass]), null, 'no sign on a window')
-  assert.equal(await putLogoOutside(await decorFromCabin('studio-noir', left, frame), flag, 'studio-noir', left, frame, [{ left: 0.4, top: 0.1, right: 0.46, bottom: 0.3 }]), null, 'no sign in a small gap')
+  assert.equal(await putLogoOutside(await rendered('showroom-lumiere', left), magenta, flag, 'showroom-lumiere', left, [glass]), null, 'no sign on a window')
+  assert.equal(await putLogoOutside(await rendered('studio-noir', left), magenta, flag, 'studio-noir', left, [{ left: 0.4, top: 0.1, right: 0.46, bottom: 0.3 }]), null, 'no sign in a small gap')
   // A post 30 degrees to the right and the horizon, seen from two cameras.
   const [W, H] = [1440, 420]
   const round = { data: Buffer.alloc(W * H * 3, 255), width: W, height: H }
