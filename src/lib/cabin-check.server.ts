@@ -155,11 +155,11 @@ const SECOND_TRY_MS = 60_000
 /** `swapOutside`, delivered only with the photographed cabin. `lowest`: the bottom of the lowest opening
  *  of the photo, when it was read. */
 export async function swapOutsideChecked(lowest: number | undefined, ...args: Parameters<typeof swapOutside>): Promise<Awaited<ReturnType<typeof swapOutside>>> {
-  const [apiKey, cabin, background, characteristics, opts = {}, room] = args
+  const [apiKey, cabin, background, characteristics, opts = {}, room, sign] = args
   const photo = Buffer.from(cabin.data, 'base64')
   const end = Date.now() + (opts.timeoutMs ?? 200_000)
   for (let attempt = 1; ; attempt++) {
-    const render = await swapOutside(apiKey, cabin, background, characteristics, { ...opts, timeoutMs: end - Date.now() }, room)
+    const render = await swapOutside(apiKey, cabin, background, characteristics, { ...opts, timeoutMs: end - Date.now() }, room, sign)
     const problem = await cabinProblem(apiKey, photo, Buffer.from(render.base64, 'base64'), characteristics, lowest)
     if (!problem) return render
     console.warn(`[cabin-check] try ${attempt}: ${problem}`)

@@ -199,8 +199,8 @@ the vehicle from IMAGE 1 placed believably into the scene from IMAGE 2.`
  * this photo: its wear, its options and its screens must come out as photographed, which is why it
  * is not relit either.
  */
-export function buildInteriorDecorPrompt(characteristics?: string, room: RoomKind = 'walls') {
-  return `You will receive two images. IMAGE 1 is a photo of the inside of a vehicle. IMAGE 2 is a
+export function buildInteriorDecorPrompt(characteristics?: string, room: RoomKind = 'walls', sign = false) {
+  return `You will receive ${sign ? 'three' : 'two'} images. IMAGE 1 is a photo of the inside of a vehicle. IMAGE 2 is a
 reference photo of a place.
 
 TASK: Replace ONLY the surroundings of the vehicle that are visible in IMAGE 1, as if the vehicle
@@ -215,12 +215,19 @@ horizon height. Laid over each other, the two pictures match: what is seen throu
 vehicle is what IMAGE 2 shows at that same spot of the frame. Do not tilt, raise, lower or recentre
 the place: its horizon is level and stays at its height in IMAGE 2. Slightly out of focus where IMAGE 1 is. ${room === 'seamless'
     ? 'It is a seamless studio: a plain, continuous backdrop and floor, with nothing else in it.'
-    : 'Its walls stand upright and meet the floor at the height they do in IMAGE 2; its floor is level with the ground the vehicle stands on.'}
+    : 'Its walls stand upright and meet the floor at the height they do in IMAGE 2; its floor is level with the ground the vehicle stands on. ' +
+      'The vehicle is parked square in that place, its walls run along the vehicle or across it: every line of a wall, a window or the floor keeps the slope it has in IMAGE 2. Never turn a wall to face the camera, never straighten it.'}
 The cabin hides most of the place: whatever falls behind the dashboard, a door, a pillar or a seat is
 simply not visible. Never draw it over them, even if IMAGE 2 has it at that height. Door panels,
 armrests and trim are solid, even pale, shiny or in full sun: only the glass above them is see-through.
 Seen through glass, it keeps the tint, the faint reflections and the dirt of that glass.
-
+${sign ? `
+DEALER'S LOGO: IMAGE 3 is the dealer's own logo. It hangs as a sign on a wall of IMAGE 2, outside the
+vehicle: keep that sign at that very spot of the frame, at that size, flat against its wall and in its
+perspective. What the cabin has in front of it hides it. Copy IMAGE 3 exactly: same letters, spelling,
+shapes, proportions and colours, never mirrored, sharp and readable. It appears once, on that wall
+only: never on the vehicle, its glass or its screens.
+` : ''}
 CAMERA: Exactly the camera position, lens, framing and crop of IMAGE 1: never step back, never show
 more of the roof, the windscreen or the sides than IMAGE 1 does. Every edge of the cabin
 stays at the same place in the picture.

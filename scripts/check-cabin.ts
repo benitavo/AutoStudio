@@ -3,7 +3,10 @@
 //   npm run check:cabin
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
-import { bandFromBoxes, DECOR_HORIZON, frameOutside, horizonOf, outsideCrop } from '../src/lib/outside-view.server'
+import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
+import { cameraAxes, FOCAL, solvePose, yawOfView, type CabinAxis, type CabinEdge } from '../src/lib/cabin-pose.server'
+import { putLogoOutside } from '../src/lib/logo-wall.server'
+import { bandFromBoxes, cutPanorama, decorFromCabin, OWN_HORIZON, frameOutside, horizonOf, outsideCrop } from '../src/lib/outside-view.server'
 import { CABIN_CHANGED, changedBelow, framingScore, swapOutsideChecked } from '../src/lib/cabin-check.server'
 
 // A drawn cabin: a window above, a dashboard, a wheel and seats below.
@@ -14,7 +17,84 @@ const cabin = (outside: string) => Buffer.from(`<svg xmlns="http://www.w3.org/20
   <path d="M60 800V600Q200 540 340 800Z" fill="#777"/><path d="M820 800Q960 520 1140 640V800Z" fill="#999"/></svg>`)
 const jpeg = (svg: Buffer) => sharp(svg).jpeg().toBuffer()
 
+/** Edges of a cabin seen from a known camera, as a photo would show them. */
+function edgesFrom(pose: { yaw: number; pitch: number; roll: number }, size: { width: number; height: number }): CabinEdge[] {
+  const cam = cameraAxes(pose)
+  const long = Math.max(size.width, size.height)
+  const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+  const see = (p: number[]) => {
+    const z = dot(p, cam.ahead)
+    return z < 0.05 ? null : { x: 500 + 1000 * FOCAL * dot(p, cam.right) / z * long / size.width, y: 500 - 1000 * FOCAL * dot(p, cam.up) / z * long / size.height }
+  }
+  const out: CabinEdge[] = []
+  const add = (axis: CabinAxis, a: number[], b: number[]) => {
+    const [p, q] = [see(a), see(b)]
+    if (p && q && [p, q].every(c => c.x > -300 && c.x < 1300 && c.y > -300 && c.y < 1300)) out.push({ axis, x0: Math.round(p.x), y0: Math.round(p.y), x1: Math.round(q.x), y1: Math.round(q.y) })
+  }
+  for (const side of [-0.8, 0.8]) for (const z of [-0.2, -0.5]) for (const y of [-1.2, -0.8, -0.4, 0, 0.4]) add('along', [side, y, z], [side, y + 0.5, z])
+  for (const ahead of [-0.9, 0.9]) for (const z of [-0.25, -0.5]) for (const x of [-0.8, -0.4, 0, 0.4]) add('across', [x, ahead, z], [x + 0.4, ahead, z])
+  return out
+}
+
 async function main() {
+  // Every decor can be seen all round, 105 degrees high.
+  for (const { slug } of CAR_BACKGROUNDS) {
+    const { width, height } = await sharp(`public/background/angles/${slug}/cabine.jpg`).metadata()
+    assert.ok(width === 4096 && Math.abs(height! - 4096 * 105 / 360) < 4, `${slug}: ${width} x ${height}`)
+  }
+  // The dealer's logo on a wall seen through the glass: whole inside the clear part, the right way
+  // round; none on the windows of the showroom, nor through too small a gap.
+  const flag = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="100"><rect width="150" height="100" fill="#f00"/><rect x="150" width="150" height="100" fill="#00f"/></svg>')
+  const frame = { width: 1200, height: 900 }
+  const glass = { left: 0.3, top: 0.05, right: 0.8, bottom: 0.4 }
+  for (const [slug, yaw] of [['showroom-lumiere', 80], ['showroom-nuit', 0], ['showroom-nuit', 170], ['studio-blanc', -60], ['studio-noir', 45]] as const) {
+    const pose = { yaw, pitch: 15, roll: 0 }
+    const signed = await putLogoOutside(await decorFromCabin(slug, pose, frame), flag, slug, pose, frame, [glass])
+    assert.ok(signed, `${slug} ${yaw}: a sign`)
+    const { data, info } = await sharp(signed).raw().toBuffer({ resolveWithObject: true })
+    const [red, blue]: [number[], number[]] = [[], []]
+    for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) {
+      const [r, g, b] = data.subarray((y * info.width + x) * 3)
+      const colour = r > 180 && g < 70 && b < 70 ? red : b > 180 && r < 70 && g < 70 ? blue : null
+      if (!colour) continue
+      colour.push(x)
+      assert.ok(x > glass.left * 1200 - 2 && x < glass.right * 1200 + 2 && y > glass.top * 900 - 2 && y < glass.bottom * 900 + 2, `${slug} ${yaw}: whole in the glass`)
+    }
+    const mean = (v: number[]) => v.reduce((s, n) => s + n, 0) / v.length
+    assert.ok(red.length > 1500 && blue.length > 1500 && mean(red) < mean(blue), `${slug} ${yaw}: whole and the right way round`)
+  }
+  const left = { yaw: -80, pitch: 15, roll: 0 }
+  assert.equal(await putLogoOutside(await decorFromCabin('showroom-lumiere', left, frame), flag, 'showroom-lumiere', left, frame, [glass]), null, 'no sign on a window')
+  assert.equal(await putLogoOutside(await decorFromCabin('studio-noir', left, frame), flag, 'studio-noir', left, frame, [{ left: 0.4, top: 0.1, right: 0.46, bottom: 0.3 }]), null, 'no sign in a small gap')
+  // A post 30 degrees to the right and the horizon, seen from two cameras.
+  const [W, H] = [1440, 420]
+  const round = { data: Buffer.alloc(W * H * 3, 255), width: W, height: H }
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (Math.abs(x - (180 + 30) * 4) < 4 || Math.abs(y - 45 * 4) < 4) round.data.fill(0, (y * W + x) * 3, (y * W + x) * 3 + 3)
+  for (const yaw of [30, 10]) {
+    const cut = await sharp(await cutPanorama(round, { yaw, pitch: 15, roll: 0 }, { width: 1200, height: 900 })).greyscale().raw().toBuffer({ resolveWithObject: true })
+    const dark = (x: number, y: number) => cut.data[(Math.round(y) * cut.info.width + Math.round(x)) * cut.info.channels] < 90
+    const rad = Math.PI / 180
+    const f = FOCAL * 1200
+    assert.ok(dark(100, 450 - f * Math.tan(15 * rad)) && dark(1100, 450 - f * Math.tan(15 * rad)), 'the horizon level, 15 degrees above the middle')
+    // Along the horizon, at the post's own direction.
+    const depth = Math.cos((30 - yaw) * rad) * Math.cos(15 * rad)
+    assert.ok(dark(600 + f * Math.sin((30 - yaw) * rad) / depth, 450 - f * Math.cos((30 - yaw) * rad) * Math.sin(15 * rad) / depth), `the post from ${yaw}`)
+  }
+
+  // The camera's angles come back from the cabin's edges, from a first sight 20 degrees off and with
+  // one edge wrong.
+  for (const size of [{ width: 1600, height: 1200 }, { width: 1200, height: 1600 }]) {
+    for (const [yaw, pitch, roll] of [[0, 12, 0], [-52, 20, 0], [38, 15, 3], [90, 10, -2], [-120, 12, 0]]) {
+      const edges = edgesFrom({ yaw, pitch, roll }, size)
+      assert.ok(edges.length >= 3, `edges in sight at ${yaw}`)
+      const horizon = 0.5 - Math.tan(pitch * Math.PI / 180) * FOCAL * Math.max(size.width, size.height) / size.height
+      const { pose } = solvePose([...edges, { axis: 'along', x0: 100, y0: 100, x1: 300, y1: 700 }], yaw + 20, horizon + 0.03, size)
+      assert.ok(Math.abs(pose.yaw - yaw) <= 6 && Math.abs(pose.roll - roll) <= 3, `yaw ${yaw}: ${JSON.stringify(pose)}`)
+    }
+  }
+  assert.equal(solvePose([], -42, 0.2, { width: 4, height: 3 }).pose.yaw, -42, 'no edge: the first sight')
+  assert.deepEqual(['arriere', 'profil-gauche', 'profil-droit', 'avant'].map(yawOfView), [0, 90, -90, 180])
+
   // The decor's horizon lands at the height of the windows, inside the picture, whatever the photo.
   assert.deepEqual(bandFromBoxes([[100, 200, 300, 800]]), { top: 0.1, bottom: 0.3, lowest: 0.3 })
   // A small low quarter glass hardly moves the band, but counts for what may change.
@@ -25,15 +105,15 @@ async function main() {
   for (const ratio of [4 / 3, 3 / 2, 16 / 9, 3 / 4]) {
     for (const band of [undefined, { top: 0, bottom: 0.2, lowest: 1 }, { top: 0.1, bottom: 0.4, lowest: 1 }, { top: 0.3, bottom: 0.7, lowest: 1 }]) {
       const to = horizonOf(band)
-      const c = outsideCrop(1200, 900, ratio, DECOR_HORIZON, to)
+      const c = outsideCrop(1200, 900, ratio, OWN_HORIZON, to)
       assert.ok(c.left >= 0 && c.top >= 0 && c.left + c.width <= 1200 && c.top + c.height <= 901, 'inside the picture')
       assert.ok(Math.abs(c.width / c.height - ratio) < 0.01, 'the ratio of the photo')
-      assert.ok(Math.abs((DECOR_HORIZON * 900 - c.top) / c.height - to) < 0.01, 'the horizon where asked')
+      assert.ok(Math.abs((OWN_HORIZON * 900 - c.top) / c.height - to) < 0.01, 'the horizon where asked')
     }
   }
   // On pixels: a line drawn at the decor's horizon comes out at the windows' height.
-  const lined = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><rect y="${DECOR_HORIZON * 900 - 3}" width="1200" height="6" fill="#000"/></svg>`)).jpeg().toBuffer()
-  const framed = await sharp(await frameOutside(lined, { width: 3000, height: 2000 }, { top: 0.1, bottom: 0.3, lowest: 0.3 }, DECOR_HORIZON)).greyscale().raw().toBuffer({ resolveWithObject: true })
+  const lined = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900"><rect width="1200" height="900" fill="#fff"/><rect y="${OWN_HORIZON * 900 - 3}" width="1200" height="6" fill="#000"/></svg>`)).jpeg().toBuffer()
+  const framed = await sharp(await frameOutside(lined, { width: 3000, height: 2000 }, { top: 0.1, bottom: 0.3, lowest: 0.3 }, OWN_HORIZON)).greyscale().raw().toBuffer({ resolveWithObject: true })
   let darkest = 0
   for (let y = 0; y < framed.info.height; y++) if (framed.data[y * framed.info.width + 600] < framed.data[darkest * framed.info.width + 600]) darkest = y
   assert.ok(Math.abs(darkest / framed.info.height - 0.21) < 0.02, `horizon at ${darkest / framed.info.height}`)

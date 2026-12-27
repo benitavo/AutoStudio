@@ -132,10 +132,14 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
    studios n'ont pas de murs : leur consigne ne parle ni de murs ni de joints (`seamless`,
    `buildBackgroundSwapPrompt(…, 'seamless')`).
    Photo d'intérieur (`decorInside`, 27/12/2026) : consigne à part (`buildInteriorDecorPrompt`,
-   `swapOutside`), décor vu dans la direction de la photo (lue sur une photo importée,
-   `outsideFromReading`) et recadré pour que son horizon tombe à hauteur des vitres
-   (`outside-view.server.ts`), ni service GPU ni logo sur le mur ; refusée sans crédit si l'extérieur ne s'y
-   voit pas. Rien ne remet l'habitacle photographié dans le rendu : chaque rendu est comparé à sa photo
+   `swapOutside`), sans service GPU ; refusée sans crédit si l'extérieur ne s'y voit pas. Le décor est
+   découpé, à l'angle exact de l'appareil, dans une vue à 360° prise depuis l'habitacle
+   (`angles/<décor>/cabine.jpg`, `decor_views.py --view=cabine`, `decorFromCabin`) : la voiture y est
+   garée droite. L'angle se calcule sur les lignes de l'habitacle lues par le modèle texte
+   (`cabin-pose.server.ts`, points de fuite) ; à défaut, sur la direction de la photo
+   (`outsideFromReading`). Un fond importé n'a qu'un côté : juste recadré, horizon à hauteur des vitres
+   (`outside-view.server.ts`). Le logo « sur le mur » s'y pose sur un mur plein visible en entier par
+   une vitre (`putLogoOutside`) ; sinon il est laissé de côté. Rien ne remet l'habitacle photographié dans le rendu : chaque rendu est comparé à sa photo
    (`cabin-check.server.ts` : cadrage, changement sous les vitres, puis lecture par le modèle
    texte) ; habitacle changé = un second
    essai, puis refus et crédit rendu (`npm run check:cabin`).

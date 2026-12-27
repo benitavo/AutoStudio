@@ -47,6 +47,10 @@ assert.match(studio, /Never\s+add\s+a\s+badge,\s+emblem,\s+logo/i)
 assert.match(buildBackgroundSwapPrompt('fond plus clair', 'seamless'), /"fond plus clair"/)
 assert.equal(buildBackgroundSwapPrompt(undefined, 'walls'), p, 'a room with walls keeps the parking clause')
 
+// Behind the glass of a photo of the inside too.
+assert.ok(!/IMAGE 3|LOGO:/.test(buildInteriorDecorPrompt(undefined, 'walls')), 'no logo unless asked')
+for (const room of ['walls', 'seamless'] as const) assert.match(buildInteriorDecorPrompt(undefined, room, true), /three images[\s\S]*IMAGE 3 is the dealer's own logo/)
+
 // The dealer's logo on the wall, only when he asks for it: a third image, to be copied exactly.
 for (const room of ['walls', 'seamless'] as const) {
   const plain = buildBackgroundSwapPrompt('fond plus clair', room)

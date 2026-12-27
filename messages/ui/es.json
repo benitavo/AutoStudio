@@ -1083,5 +1083,6 @@
   "Aucune de ces photos n’a de fond à changer : ajoutez-en une autre.": "Ninguna de estas fotos necesita render: añada otra para cambiar su fondo.",
   "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Foto del interior: no se ve el exterior, se conserva tal cual y no se ha consumido ningún crédito.",
   "7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi peut remplacer ce qu’on voit par les vitres.": "7 vistas: puesto de conducción, cuadro, consola, plazas traseras, maletero. El fondo elegido puede sustituir lo que se ve por las ventanillas.",
-  "L'IA a modifié l'habitacle sur cette photo : le rendu a été écarté et votre crédit restitué. Réessayez, ou gardez la photo telle quelle.": "La IA ha modificado el habitáculo en esta foto: el render se ha descartado y su crédito se ha devuelto. Inténtelo de nuevo o conserve la foto tal cual."
+  "L'IA a modifié l'habitacle sur cette photo : le rendu a été écarté et votre crédit restitué. Réessayez, ou gardez la photo telle quelle.": "La IA ha modificado el habitáculo en esta foto: el render se ha descartado y su crédito se ha devuelto. Inténtelo de nuevo o conserve la foto tal cual.",
+  "Photos d’intérieur : le logo apparaît seulement si un mur se voit en entier par une vitre. Sinon, le rendu est fait sans logo.": "Fotos del interior: el logotipo aparece solo si una pared se ve entera por un cristal. Si no, la imagen se hace sin logotipo."
 }

@@ -236,8 +236,12 @@ export async function swapOutside(
   characteristics: string | undefined,
   opts: ImageCallOptions = {},
   room: RoomKind = 'walls',
+  sign?: ImageInput,
 ): Promise<StyledImage> {
-  return callGeminiImage(apiKey, [{ text: buildInteriorDecorPrompt(characteristics, room) }, imagePart(cabin), imagePart(background)], opts)
+  return callGeminiImage(apiKey, [
+    { text: buildInteriorDecorPrompt(characteristics, room, !!sign) },
+    imagePart(cabin), imagePart(background), ...(sign ? [imagePart(sign)] : []),
+  ], opts)
 }
 
 // Plain text completion (no image in/out) — used for the Marketing Kit's social-post caption.

@@ -8,7 +8,8 @@ import { chooseView, isCarView } from '@/lib/car-view'
 import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { CABIN_CHANGED, swapOutsideChecked } from '@/lib/cabin-check.server'
-import { DECOR_HORIZON, frameOutside, OWN_HORIZON } from '@/lib/outside-view.server'
+import { readCabinPose, solvePose, yawOfView } from '@/lib/cabin-pose.server'
+import { decorFromCabin, frameOutside, horizonOf } from '@/lib/outside-view.server'
 import { protectVehicle, warmVehicleProtection, type VehicleProtectionResult } from '@/lib/vehicle-protection.server'
 import { checkVehiclePhoto } from '@/lib/photo-check.server'
 import { cropLetterbox } from '@/lib/letterbox.server'
@@ -24,7 +25,7 @@ import { getDefaultBrandKit } from '@/lib/brand-kit'
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
 import { applyLogo, isLogoPlace, loadLogo, type LogoPlace } from '@/lib/logo-overlay.server'
-import { logoPicture, putLogoOnWall } from '@/lib/logo-wall.server'
+import { logoPicture, putLogoOnWall, putLogoOutside } from '@/lib/logo-wall.server'
 
 export const maxDuration = 300
 
@@ -218,6 +219,9 @@ export async function POST(req: NextRequest) {
     // A seamless studio has no wall to park the car square to: its prompt leaves walls out.
     const room = CAR_BACKGROUNDS.find(b => b.slug === backgroundSlug)?.seamless ? 'seamless' : 'walls'
 
+    // Which way the camera looks in the cabin, measured while the credit is taken.
+    const poseReading = inside && reference ? readCabinPose(apiKey, Buffer.from(image.base64, 'base64')) : null
+
     let deduction: DeductResult | null = null
     if (!isSuperuser) {
       try {
@@ -238,8 +242,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // A sign on a wall seen in pieces through the glass would come out cut or misspelt: left out.
-    const logoShown = logoUrl && !(inside && logoPlace === 'wall')
+    // Behind the glass of a cabin, a sign hangs only on our own decors, whose walls are known.
+    const logoShown = logoUrl && !(inside && logoPlace === 'wall' && !reference)
 
     const startMs = Date.now()
     let photoId: string | null = null
@@ -278,17 +282,22 @@ export async function POST(req: NextRequest) {
       // A logo on the wall hangs in the room before the model sees it, so that the car, the light and
       // the shadows fall right; a corner logo is added at the end.
       const wallLogo = logoUrl && logoShown && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
-      const roomSent = wallLogo && reference
+      const reading = await poseReading
+      const { pose, misfit } = solvePose(reading?.edges ?? [], reading?.yaw ?? yawOfView(view), horizonOf(photoCheck.band), size ?? { width: 4, height: 3 })
+      // The decor as this very camera would see it through the glass, the car parked square in it.
+      const outside = inside && reference && size ? await decorFromCabin(backgroundSlug, pose, size) : null
+      const signed = outside && size && wallLogo ? await putLogoOutside(outside, wallLogo, backgroundSlug, pose, size, reading?.clear ?? []) : null
+      const roomSent = outside ? { base64: (signed ?? outside).toString('base64'), mimeType: 'image/jpeg' } : wallLogo && reference
         ? { base64: (await putLogoOnWall(Buffer.from(reference.base64, 'base64'), wallLogo, backgroundSlug, reference.view)).toString('base64'), mimeType: 'image/jpeg' }
         : inside && size
-          // Behind the glass, the decor's horizon at the height of the windows.
-          ? { base64: (await frameOutside(Buffer.from(background.base64, 'base64'), size, photoCheck.band, reference ? DECOR_HORIZON : OWN_HORIZON)).toString('base64'), mimeType: 'image/jpeg' }
+          // The dealer's own picture has one side only: just its horizon at the height of the windows.
+          ? { base64: (await frameOutside(Buffer.from(background.base64, 'base64'), size, photoCheck.band)).toString('base64'), mimeType: 'image/jpeg' }
           : background
       const photoSent = { data: image.base64, mimeType: image.mimeType }
       const decorSent = { data: roomSent.base64, mimeType: roomSent.mimeType }
       const callOptions = { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) }
       const [swapped, originalUrl] = await Promise.all([
-        inside ? swapOutsideChecked(photoCheck.band?.lowest, apiKey, photoSent, decorSent, characteristics, callOptions, room) : swapBackground(
+        inside ? swapOutsideChecked(photoCheck.band?.lowest, apiKey, photoSent, decorSent, characteristics, callOptions, room, signed && wallLogo ? { data: (await logoPicture(wallLogo)).toString('base64'), mimeType: 'image/png' } : undefined) : swapBackground(
           apiKey,
           photoSent,
           decorSent,
@@ -331,8 +340,10 @@ export async function POST(req: NextRequest) {
             // The side the room was sent from (a preset decor).
             roomView: inside ? null : reference?.view ?? null,
             // A photo of the inside: the view of the decor behind its glass.
-            ...(inside ? { interior: true, outsideView: reference?.view ?? null, outsideBand: photoCheck.band ? { ...photoCheck.band } : null } : {}),
+            ...(inside ? { interior: true, outsideView: reference?.view ?? null, cabinPose: reference ? { ...pose, read: reading?.yaw ?? null, edges: reading?.edges.length ?? 0, misfit } : null, outsideBand: photoCheck.band ? { ...photoCheck.band } : null } : {}),
             logoCorner: logoShown ? logoPlace : null,
+            // Null when a wall logo found no wall in sight through the glass.
+            ...(inside && wallLogo ? { logoOutside: !!signed } : {}),
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,
             characteristics: characteristics?.trim() || null,

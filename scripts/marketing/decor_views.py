@@ -8,6 +8,9 @@ place, its walls and floor joints square to the car. No image model is called: i
     pip install bpy numpy pillow          (Python 3.13, Blender 5 as a module)
     python scripts/marketing/decor_views.py <out> [--decor=slug] [--view=id] [--width=1200] [--samples=32]
 
+    --view=cabine: all round, from the driver's cabin, for the photos of the inside. The server cuts from
+    it what a photo's own camera would see through the glass (src/lib/outside-view.server.ts).
+
 Writes <out>/<slug>/<view>.png, then the site's files:
     python scripts/marketing/decor_views.py <out> --export
 """
@@ -26,6 +29,9 @@ VIEWS = {
     'arriere': 180, 'trois-quarts-arriere-droit': 222, 'profil-droit': 270, 'trois-quarts-avant-droit': 318,
 }
 EYE, DIST, AIM = 1.30, 5.5, 0.75
+# From the cabin: a full turn, the car's front in the middle, from CABIN_UP to CABIN_DOWN degrees.
+CABIN = 'cabine'
+CABIN_EYE, CABIN_UP, CABIN_DOWN, CABIN_WIDTH = 1.20, 45, 60, 4096
 LENS = 26                       # mm, on a 36 mm wide sensor: a phone's main camera
 # The room: the car stands at the origin, its front towards +Y, its left side towards -X.
 X0, X1, Y0, Y1 = -8.0, 8.0, -9.0, 9.0
@@ -612,6 +618,22 @@ def studio_noir():
 DECORS = {'showroom-lumiere': showroom_lumiere, 'studio-noir': studio_noir, 'studio-blanc': studio_blanc, 'showroom-nuit': showroom_nuit}
 
 
+def shoot_cabin(scene, ob, file):
+    cam, r = ob.data, scene.render
+    cam.type, cam.panorama_type = 'PANO', 'EQUIRECTANGULAR'
+    ob.location, ob.rotation_euler = (0, 0, CABIN_EYE), (math.pi / 2, 0, 0)
+    before = r.resolution_x, r.resolution_y
+    r.resolution_x, r.resolution_y = CABIN_WIDTH, CABIN_WIDTH // 2
+    r.use_border = r.use_crop_to_border = True
+    r.border_min_x, r.border_max_x = 0, 1
+    r.border_min_y, r.border_max_y = (90 - CABIN_DOWN) / 180, (90 + CABIN_UP) / 180
+    r.filepath = str(file)
+    bpy.ops.render.render(write_still=True)
+    print('done', file, flush=True)
+    r.use_border, cam.type = False, 'PERSP'
+    r.resolution_x, r.resolution_y = before
+
+
 def shoot(out, slug, views, width, samples):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     random.seed(1)
@@ -638,6 +660,9 @@ def shoot(out, slug, views, width, samples):
     bpy.context.collection.objects.link(ob)
     scene.camera = ob
     for view in views:
+        if view == CABIN:
+            shoot_cabin(scene, ob, Path(out).resolve() / slug / f'{view}.png')
+            continue
         a = math.radians(VIEWS[view])
         ob.location = (-DIST * math.sin(a), DIST * math.cos(a), EYE)
         ob.rotation_euler = (Vector((0, 0, AIM)) - ob.location).to_track_quat('-Z', 'Y').to_euler()

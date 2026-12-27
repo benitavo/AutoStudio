@@ -1489,6 +1489,11 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                           ? tr('L’IA intègre votre logo au mur, derrière la voiture : vérifiez les petits textes sur le rendu. Pour un logo exact au pixel près, choisissez un coin.')
                           : tr('Activez pour placer votre logo sur les prochains rendus.')}
                       </p>
+                      {logoOn && decorInside && files.length > 0 && (
+                        <p className="mt-2 text-xs leading-relaxed text-as-muted">
+                          {tr('Photos d’intérieur : le logo apparaît seulement si un mur se voit en entier par une vitre. Sinon, le rendu est fait sans logo.')}
+                        </p>
+                      )}
                     </div>
                   ) : (
                     <div className="flex items-center gap-4">

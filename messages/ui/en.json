@@ -1083,5 +1083,6 @@
   "Aucune de ces photos n’a de fond à changer : ajoutez-en une autre.": "None of these photos is to be rendered: add another one to change its background.",
   "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Interior photo: nothing of the outside is visible, so it is kept as it is and no credit was used.",
   "7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi peut remplacer ce qu’on voit par les vitres.": "7 views: cockpit, dials, console, rear seats, boot. The chosen background can replace what is seen through the windows.",
-  "L'IA a modifié l'habitacle sur cette photo : le rendu a été écarté et votre crédit restitué. Réessayez, ou gardez la photo telle quelle.": "The AI altered the cabin on this photo: the render was discarded and your credit refunded. Try again, or keep the photo as it is."
+  "L'IA a modifié l'habitacle sur cette photo : le rendu a été écarté et votre crédit restitué. Réessayez, ou gardez la photo telle quelle.": "The AI altered the cabin on this photo: the render was discarded and your credit refunded. Try again, or keep the photo as it is.",
+  "Photos d’intérieur : le logo apparaît seulement si un mur se voit en entier par une vitre. Sinon, le rendu est fait sans logo.": "Interior photos: the logo appears only if a whole wall area shows through a window. Otherwise, the picture is made without a logo."
 }

@@ -1,5 +1,7 @@
 import sharp from 'sharp'
+import { cameraAxes, FOCAL as CABIN_FOCAL, type CabinPose, type Size } from './cabin-pose.server'
 import type { CarBackground } from './carBackgrounds'
+import type { Opening } from './outside-view.server'
 
 // The dealer's logo as a sign on the wall behind the car, when he asks for it. The rooms are 3D
 // models seen from known places (scripts/marketing/decor_views.py): each pixel of the sign is
@@ -40,12 +42,39 @@ const SIGN: Record<CarBackground['slug'], { z: number; width: number; height: nu
   'studio-noir': { z: 2.8, width: 3.2, height: 1.1 },
 }
 
+// Seen from inside the car (outside-view.server.ts), the camera is in the middle of the room and may
+// look at any wall, so the sign goes where it shows through the glass. The walls that can carry one,
+// from and to in metres along the wall: no window nor glazed office, nor the rounded corners of the
+// studios. `low`: the lowest a sign may reach, above the studios' curved foot.
+const CABIN_EYE = 1.2
+const CABIN_WALLS: Record<CarBackground['slug'], { low: number; walls: [keyof typeof WALLS, number, number][] }> = {
+  'showroom-lumiere': { low: 0.9, walls: [['+x', -7.5, 7.5], ['-y', -4, 7.5], ['+y', -3.8, 0.4]] },
+  'showroom-nuit': { low: 0.9, walls: [['+x', -7.5, 7.5], ['-y', -4, 7.5], ['+y', -4, 7.5]] },
+  'studio-blanc': { low: 1.4, walls: [['+x', -6.4, 6.4], ['-x', -6.4, 6.4], ['-y', -5.4, 5.4], ['+y', -5.4, 5.4]] },
+  'studio-noir': { low: 1.1, walls: [['+x', -7.4, 7.4], ['-x', -7.4, 7.4], ['-y', -6.4, 6.4], ['+y', -6.4, 6.4]] },
+}
+/** Below this share of the photo's long side, a sign could not be read. */
+const READABLE = 0.1
+const PAD = 0.16
+
 type Vec = [number, number, number]
 const dot = (a: Vec, b: Vec) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const cross = (a: Vec, b: Vec): Vec => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 const unit = (a: Vec): Vec => { const n = Math.hypot(...a); return [a[0] / n, a[1] / n, a[2] / n] }
 
-function camera(azimuth: number) {
+interface Camera { at: Vec; forward: Vec; right: Vec; up: Vec }
+/** Centre and largest size of a sign, in metres. */
+interface Sign { wall: keyof typeof WALLS; along: number; z: number; width: number; height: number }
+
+/** A point of a wall as the camera sees it, from the middle of the picture, or null behind it. */
+function sight(cam: Camera, focal: number, wall: keyof typeof WALLS, along: number, z: number): [number, number] | null {
+  const p: Vec = wall[1] === 'x' ? [WALLS[wall], along, z] : [along, WALLS[wall], z]
+  const d: Vec = [p[0] - cam.at[0], p[1] - cam.at[1], p[2] - cam.at[2]]
+  const depth = dot(d, cam.forward)
+  return depth < 0.5 ? null : [(focal * dot(d, cam.right)) / depth, (-focal * dot(d, cam.up)) / depth]
+}
+
+function camera(azimuth: number): Camera {
   const a = (azimuth * Math.PI) / 180
   const at: Vec = [-DISTANCE * Math.sin(a), DISTANCE * Math.cos(a), EYE]
   const forward = unit([-at[0], -at[1], AIM - EYE])
@@ -75,17 +104,67 @@ function inkOf(rgba: Buffer) {
   return { ink: ink / cover, cover: cover / (rgba.length / 4) }
 }
 
+type Art = Awaited<ReturnType<typeof artOf>>
+async function artOf(logo: Buffer) {
+  // Transparent margins off first, so the logo itself fills the sign (a plain colour stays: it is
+  // part of the logo).
+  const trimmed = await sharp(logo, { density: 300 }).ensureAlpha().trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer().catch(() => logo)
+  return sharp(trimmed, { density: 300 })
+    .resize({ width: 480, height: 320, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })
+}
+
 /** The logo on the wall of a decor seen from one side of the car. Returns a JPEG. */
 export async function putLogoOnWall(room: Buffer, logo: Buffer, slug: string, view: string): Promise<Buffer> {
   const spot = SPOTS[view]
   const sign = SIGN[slug as CarBackground['slug']]
   if (!spot || !sign) throw new Error(`Pas de mur pour le logo : ${slug}/${view}`)
+  return hang(room, await artOf(logo), camera(spot.azimuth), { ...sign, wall: spot.wall, along: spot.along })
+}
 
-  // Transparent margins off first, so the logo itself fills the sign (a plain colour stays: it is
-  // part of the logo).
-  const trimmed = await sharp(logo, { density: 300 }).ensureAlpha().trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer().catch(() => logo)
-  const art = await sharp(trimmed, { density: 300 })
-    .resize({ width: 480, height: 320, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })
+/** The same behind the glass of a photo of the inside, `room` being the decor cut for it
+ *  (decorFromCabin) and `clear` the parts of the photo where only the outside shows. Null when no wall
+ *  that can carry a sign shows well enough through them. */
+export async function putLogoOutside(room: Buffer, logo: Buffer, slug: string, pose: CabinPose, photo: Size, clear: Opening[]): Promise<Buffer | null> {
+  const art = await artOf(logo)
+  const { ahead, right, up } = cameraAxes(pose)
+  const cam: Camera = { at: [0, 0, CABIN_EYE], forward: ahead, right, up }
+  const sign = signOutside(cam, slug, photo, clear, art.info.width / art.info.height)
+  return sign && hang(room, art, cam, sign, CABIN_FOCAL * Math.max(1, photo.height / photo.width))
+}
+
+/** The place where the sign shows largest, hidden by nothing of the car. */
+function signOutside(cam: Camera, slug: string, photo: Size, clear: Opening[], ratio: number): Sign | null {
+  const room = CABIN_WALLS[slug as CarBackground['slug']]
+  if (!room) return null
+  const long = Math.max(photo.width, photo.height)
+  const [w, h] = [photo.width / long, photo.height / long]
+  let best: Sign | null = null
+  let most = 0
+  for (const o of clear) {
+    // A little air around the sign.
+    const [mx, my] = [(o.right - o.left) * 0.04, (o.bottom - o.top) * 0.06]
+    const [x0, x1, y0, y1] = [(o.left + mx - 0.5) * w, (o.right - mx - 0.5) * w, (o.top + my - 0.5) * h, (o.bottom - my - 0.5) * h]
+    for (const [wall, from, to] of room.walls) {
+      for (let width = Math.min(3.4, 1.3 * ratio); width >= 0.6; width *= 0.9) {
+        const height = width / ratio
+        const [a, b] = [width / 2 + PAD, height / 2 + PAD]
+        for (let along = from + a; along <= to - a; along += 0.2) {
+          for (let z = room.low + b; z + b <= 3.8; z += 0.1) {
+            const corners = [[-a, -b], [a, -b], [a, b], [-a, b]].map(([i, j]) => sight(cam, CABIN_FOCAL, wall, along + i, z + j))
+            if (!corners.every(c => c && c[0] >= x0 && c[0] <= x1 && c[1] >= y0 && c[1] <= y1)) continue
+            const [p, q, r, s] = corners as [number, number][]
+            const area = Math.abs((r[0] - p[0]) * (s[1] - q[1]) - (s[0] - q[0]) * (r[1] - p[1])) / 2
+            if (area > most && Math.hypot(q[0] - p[0], q[1] - p[1]) >= READABLE) { most = area; best = { wall, along, z, width, height } }
+          }
+        }
+      }
+    }
+  }
+  return best
+}
+
+/** Draws the logo on a wall of the picture. `focal`: in picture widths. */
+async function hang(room: Buffer, art: Art, cam: Camera, sign: Sign, focal = FOCAL): Promise<Buffer> {
   const { width: lw, height: lh } = art.info
   const { data: pixels, info } = await sharp(room).removeAlpha().raw().toBuffer({ resolveWithObject: true })
   const { width: W, height: H } = info
@@ -93,20 +172,15 @@ export async function putLogoOnWall(room: Buffer, logo: Buffer, slug: string, vi
   const metres = Math.min(sign.width / lw, sign.height / lh) // per logo pixel
   const halfW = (lw * metres) / 2
   const halfH = (lh * metres) / 2
-  const pad = 0.16
-  const cam = camera(spot.azimuth)
-  const axis = spot.wall[1] === 'x' ? 0 : 1
+  const pad = PAD
+  const axis = sign.wall[1] === 'x' ? 0 : 1
   const other = 1 - axis
   // Reading direction: the way along the wall that runs to the right of the picture.
   const way = cam.right[other] > 0 ? 1 : -1
 
   const project = (s: number, z: number) => {
-    const p: Vec = [0, 0, z]
-    p[axis] = WALLS[spot.wall]
-    p[other] = spot.along + way * s
-    const d: Vec = [p[0] - cam.at[0], p[1] - cam.at[1], p[2] - cam.at[2]]
-    const k = (FOCAL * W) / dot(d, cam.forward)
-    return [W / 2 + dot(d, cam.right) * k, H / 2 - dot(d, cam.up) * k]
+    const [x, y] = sight(cam, focal * W, sign.wall, sign.along + way * s, z)!
+    return [W / 2 + x, H / 2 + y]
   }
   const corners = [-1, 1].flatMap(i => [-1, 1].map(j => project(i * (halfW + pad), sign.z + j * (halfH + pad))))
   const [x0, x1] = [Math.max(0, Math.floor(Math.min(...corners.map(c => c[0])))), Math.min(W - 1, Math.ceil(Math.max(...corners.map(c => c[0]))))]
@@ -144,12 +218,12 @@ export async function putLogoOnWall(room: Buffer, logo: Buffer, slug: string, vi
     for (let x = x0; x <= x1; x++) {
       const sum = [0, 0, 0, 0]
       for (let r = 0; r < RAYS * RAYS; r++) {
-        const px = (x + ((r % RAYS) + 0.5) / RAYS - W / 2) / (FOCAL * W)
-        const py = (H / 2 - y - (Math.floor(r / RAYS) + 0.5) / RAYS) / (FOCAL * W)
+        const px = (x + ((r % RAYS) + 0.5) / RAYS - W / 2) / (focal * W)
+        const py = (H / 2 - y - (Math.floor(r / RAYS) + 0.5) / RAYS) / (focal * W)
         const ray = cam.forward.map((f, i) => f + cam.right[i] * px + cam.up[i] * py)
-        const t = (WALLS[spot.wall] - cam.at[axis]) / ray[axis]
+        const t = (WALLS[sign.wall] - cam.at[axis]) / ray[axis]
         if (t <= 0) continue
-        sample(way * (cam.at[other] + t * ray[other] - spot.along), cam.at[2] + t * ray[2] - sign.z, one)
+        sample(way * (cam.at[other] + t * ray[other] - sign.along), cam.at[2] + t * ray[2] - sign.z, one)
         for (let c = 0; c < 4; c++) sum[c] += one[c] / (RAYS * RAYS)
       }
       if (sum[3] === 0) continue
