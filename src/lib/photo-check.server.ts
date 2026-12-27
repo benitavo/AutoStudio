@@ -1,6 +1,6 @@
 import sharp from 'sharp'
 import { generateJson } from './gemini'
-import { bandFromReading, type OutsideBand } from './outside-view.server'
+import { bandFromBoxes, type OutsideBand } from './outside-view.server'
 import { outsideFromReading, viewFromReading } from './car-view'
 
 // A photo with no vehicle in it (a document, a screenshot, a picture of the showroom only) used to
@@ -34,8 +34,7 @@ const SCHEMA = {
     inside_view: { type: 'BOOLEAN' },
     outside_visible: { type: 'BOOLEAN' },
     inside_facing: { type: 'STRING', enum: ['front', 'front_left', 'front_right', 'rear', 'side', 'none'] },
-    window_top: { type: 'INTEGER' },
-    window_bottom: { type: 'INTEGER' },
+    openings: { type: 'ARRAY', items: { type: 'OBJECT', properties: { box_2d: { type: 'ARRAY', items: { type: 'INTEGER' } } } } },
   },
   required: ['vehicle_present', 'is_photograph'],
 }
@@ -67,9 +66,10 @@ Answer in JSON:
   "front_left" ahead and clearly across towards its own left side, "rear" towards the rear
   window, "side" across the vehicle from one of its doors; "none" otherwise. For "side", front_side
   still says towards which side of the picture the front of the vehicle is.
-- window_top, window_bottom: only when outside_visible is true: consider the largest area where the
-  surroundings are seen through glass (windscreen or window). The heights of its top edge and of its
-  bottom edge in the picture, from 0 (top of the picture) to 1000 (bottom of the picture).`
+- openings: only when outside_visible is true: every area of the picture where the surroundings of
+  the vehicle are really seen (windscreen, each window, the gap of an open door), at most 6, each as
+  box_2d [ymin, xmin, ymax, xmax] normalized to 0-1000. Tight boxes around what is seen outside:
+  not the seats, the dashboard, the door panels or the floor of an open boot.`
 
 /** Downscaled before sending: the question needs no detail, and a smaller image answers faster. */
 const CHECK_SIDE = 768
@@ -115,7 +115,7 @@ export async function checkVehiclePhoto(apiKey: string, base64: string, { decorI
     [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }],
     SCHEMA,
     { timeoutMs: CHECK_TIMEOUT_MS },
-  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown; outside_visible?: unknown; inside_facing?: unknown; window_top?: unknown; window_bottom?: unknown } | null
+  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown; outside_visible?: unknown; inside_facing?: unknown; openings?: unknown } | null
 
   if (!answer || typeof answer.vehicle_present !== 'boolean') return unread
   // A seat or an empty boot from the guided shoot may not read as a vehicle: its step says what it is.
@@ -123,7 +123,7 @@ export async function checkVehiclePhoto(apiKey: string, base64: string, { decorI
   if (outside || answer.inside_view === true) {
     if (!decorInside) return { ok: false, reason: 'interior', message: INTERIOR_MESSAGE }
     if (answer.outside_visible === false) return { ok: false, reason: 'interior', message: NO_OUTSIDE_MESSAGE }
-    const band = bandFromReading(answer.window_top, answer.window_bottom)
+    const band = bandFromBoxes(Array.isArray(answer.openings) ? answer.openings.map(o => (o as { box_2d?: unknown } | null)?.box_2d) : undefined)
     return { ok: true, checked: true, ...(band ? { band } : {}), inside: true, view: outside ?? outsideFromReading({ insideFacing: answer.inside_facing, frontSide: answer.front_side }) }
   }
   return { ok: true, checked: true, view: viewFromReading({ nearEndSide: answer.near_end_side, visibleEnd: answer.visible_end, frontSide: answer.front_side }) }

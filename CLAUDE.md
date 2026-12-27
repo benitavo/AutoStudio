@@ -136,7 +136,8 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
    `outsideFromReading`) et recadré pour que son horizon tombe à hauteur des vitres
    (`outside-view.server.ts`), ni service GPU ni logo sur le mur ; refusée sans crédit si l'extérieur ne s'y
    voit pas. Rien ne remet l'habitacle photographié dans le rendu : chaque rendu est comparé à sa photo
-   (`cabin-check.server.ts` : cadrage, puis lecture par le modèle texte) ; habitacle changé = un second
+   (`cabin-check.server.ts` : cadrage, changement sous les vitres, puis lecture par le modèle
+   texte) ; habitacle changé = un second
    essai, puis refus et crédit rendu (`npm run check:cabin`).
    Logo du client, seulement s'il l'active : « sur le mur » (`logo-wall.server.ts`), il est posé en
    perspective sur le mur du décor avant l'envoi, et joint en troisième image pour être recopié (le

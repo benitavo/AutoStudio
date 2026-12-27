@@ -217,7 +217,8 @@ the place: its horizon is level and stays at its height in IMAGE 2. Slightly out
     ? 'It is a seamless studio: a plain, continuous backdrop and floor, with nothing else in it.'
     : 'Its walls stand upright and meet the floor at the height they do in IMAGE 2; its floor is level with the ground the vehicle stands on.'}
 The cabin hides most of the place: whatever falls behind the dashboard, a door, a pillar or a seat is
-simply not visible. Never draw it over them, even if IMAGE 2 has it at that height.
+simply not visible. Never draw it over them, even if IMAGE 2 has it at that height. Door panels,
+armrests and trim are solid, even pale, shiny or in full sun: only the glass above them is see-through.
 Seen through glass, it keeps the tint, the faint reflections and the dirt of that glass.
 
 CAMERA: Exactly the camera position, lens, framing and crop of IMAGE 1: never step back, never show

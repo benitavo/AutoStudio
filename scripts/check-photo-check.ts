@@ -65,6 +65,10 @@ async function main() {
       assert.deepEqual(await checkVehiclePhoto('key', photo, { decorInside: true }), { ok: true, checked: true, inside: true, view })
     })
   }
+  await check('the openings read on the photo give the height of the windows', async () => {
+    globalThis.fetch = answer({ ...inside, outside_visible: true, inside_facing: 'front', openings: [{ box_2d: [100, 200, 300, 800] }, {}] }) as typeof fetch
+    assert.deepEqual(await checkVehiclePhoto('key', photo, { decorInside: true }), { ok: true, checked: true, inside: true, view: 'arriere', band: { top: 0.1, bottom: 0.3, lowest: 0.3 } })
+  })
   await check('asked for, but nothing of the outside in the frame: set aside, free', async () => {
     globalThis.fetch = answer({ ...inside, outside_visible: false }) as typeof fetch
     for (const outside of [undefined, 'arriere']) {

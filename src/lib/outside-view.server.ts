@@ -13,17 +13,29 @@ export const DECOR_HORIZON = 0.404
 /** A dealer's own background: a photo of a room held about level. */
 export const OWN_HORIZON = 0.45
 
-/** Top and bottom of the main window in the photo, 0 to 1 from the top. */
-export interface OutsideBand { top: number; bottom: number }
+/** Where the outside is seen in the photo, 0 to 1 from the top: the usual height of the openings,
+ *  the larger ones counting more, and the bottom of the lowest one. */
+export interface OutsideBand { top: number; bottom: number; lowest: number }
 
 /** When the photo's reading did not say. */
-const USUAL_BAND: OutsideBand = { top: 0.08, bottom: 0.38 }
+const USUAL_BAND: OutsideBand = { top: 0.08, bottom: 0.38, lowest: 1 }
 
-/** The band read on the photo (thousandths of its height), or undefined when it makes no sense. */
-export function bandFromReading(top: unknown, bottom: unknown): OutsideBand | undefined {
-  if (typeof top !== 'number' || typeof bottom !== 'number') return undefined
-  if (top < 0 || bottom > 1000 || bottom - top < 30) return undefined
-  return { top: top / 1000, bottom: bottom / 1000 }
+/** The band, from the boxes read on the photo ([top, left, bottom, right], thousandths of its sides),
+ *  or undefined when none makes sense. Boxes and not two heights: asked for the heights, the reading
+ *  of an open boot took in its whole opening and the ceiling came back (2026-12-27). */
+export function bandFromBoxes(boxes: unknown): OutsideBand | undefined {
+  if (!Array.isArray(boxes)) return undefined
+  let area = 0, top = 0, bottom = 0, lowest = 0
+  for (const box of boxes) {
+    if (!Array.isArray(box) || box.length !== 4 || !box.every(v => typeof v === 'number' && v >= 0 && v <= 1000)) continue
+    const [y0, x0, y1, x1] = box as number[]
+    const size = (y1 - y0) * (x1 - x0)
+    // Too thin to tell anything, or the whole cabin taken for an opening.
+    if (y1 - y0 < 30 || x1 - x0 < 30 || (y1 - y0 > 600 && x1 - x0 > 600)) continue
+    area += size; top += y0 * size; bottom += y1 * size
+    lowest = Math.max(lowest, y1)
+  }
+  return area ? { top: top / area / 1000, bottom: bottom / area / 1000, lowest: lowest / 1000 } : undefined
 }
 
 /** The horizon in the photo: a phone in or beside a car is held at the height of its windows, so the
