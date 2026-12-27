@@ -307,7 +307,7 @@ export async function generateJson(
   apiKey: string,
   parts: Array<{ text: string } | { inline_data: { mime_type: string; data: string } }>,
   responseSchema: Record<string, unknown>,
-  { timeoutMs = 30_000, temperature = 0, model = TEXT_MODEL }: { timeoutMs?: number; temperature?: number; model?: string } = {},
+  { timeoutMs = 30_000, temperature = 0, model = TEXT_MODEL, thinking }: { timeoutMs?: number; temperature?: number; model?: string; thinking?: 'MINIMAL' | 'LOW' | 'MEDIUM' | 'HIGH' } = {},
 ): Promise<unknown> {
   try {
     const response = await fetch(`${API_BASE}/${model}:generateContent`, {
@@ -316,7 +316,7 @@ export async function generateJson(
       signal: AbortSignal.timeout(timeoutMs),
       body: JSON.stringify({
         contents: [{ parts }],
-        generationConfig: { responseMimeType: 'application/json', responseSchema, temperature },
+        generationConfig: { responseMimeType: 'application/json', responseSchema, temperature, ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}) },
       }),
     })
     if (!response.ok) {

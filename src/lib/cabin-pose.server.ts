@@ -129,7 +129,9 @@ Answer in JSON:
   windscreen, 45 ahead and to the right, 90 straight across to the right side, 135 back and to the
   right, 180 to the rear, -45 ahead and to the left, -90 straight across to the left side, -135 back
   and to the left. From the right-hand seat towards the steering wheel of a left-hand-drive car, for
-  instance, it is about -45.
+  instance, it is about -45. Go by what fills the middle of the picture: the centre of the dashboard,
+  seen square on, is near 0; the steering wheel with a front door behind it is 45 to 70 to that side;
+  a door seen square on is 90 to its side.
 - edges: 6 to 12 long, straight, clearly visible edges of the vehicle, each with the part it belongs to,
   its two ends as [y, x] normalized to 0-1000, and its real direction in the vehicle:
   "along" when it runs from rear to front (door sill, lower edge of a side window, armrest or trim line
@@ -143,7 +145,8 @@ Answer in JSON:
   in a corner. As box_2d = [ymin, xmin, ymax, xmax], normalized to 0-1000. At most 4, largest first.`
 
 const SIDE = 1024
-/** The better reader thinks for a while; the quick one, asked at the same time, stands in for it. */
+/** The better reader, left to think at length, had not answered after 45 s: it is asked to think
+ *  little. The quick one, asked at the same time, stands in for it. */
 const TIMEOUT_MS = 45_000
 const QUICK_TIMEOUT_MS = 25_000
 
@@ -162,7 +165,7 @@ export async function readCabinPose(apiKey: string, photo: Buffer): Promise<Pose
   }
   const parts = [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }]
   const quick = generateJson(apiKey, parts, SCHEMA, { timeoutMs: QUICK_TIMEOUT_MS })
-  const careful = parseReading(await generateJson(apiKey, parts, SCHEMA, { timeoutMs: TIMEOUT_MS, model: KNOWLEDGE_MODEL }), true)
+  const careful = parseReading(await generateJson(apiKey, parts, SCHEMA, { timeoutMs: TIMEOUT_MS, model: KNOWLEDGE_MODEL, thinking: 'LOW' }), true)
   return careful ?? parseReading(await quick, false)
 }
 
