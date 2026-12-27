@@ -234,7 +234,7 @@ test('téléphone à l’horizontale : tout tient à l’écran ; fermer garde l
   await page.setViewportSize({ width: 390, height: 844 })
 })
 
-test('intérieur : sept vues gardées telles quelles, sans rendu ni crédit, jointes au téléchargement', async () => {
+test('intérieur : le décor derrière les vitres de cinq vues, les autres gardées et jointes au téléchargement', async () => {
   test.setTimeout(120_000)
   await page.goto('/app/editor')
   const before = await creditsOf(email)
@@ -269,25 +269,39 @@ test('intérieur : sept vues gardées telles quelles, sans rendu ni crédit, joi
   await page.keyboard.press('Escape')
 
   await expect(page.getByRole('img', { name: 'Photo 8', exact: true })).toBeVisible()
+  // Five of the seven show the outside; the dealer may keep them all as they are.
+  const choice = page.getByRole('checkbox', { name: /Mettre le décor derrière les vitres/ })
+  await expect(choice).toBeChecked()
+  await choice.uncheck()
   await expect(page.getByRole('button', { name: /Générer mon rendu/ })).toBeEnabled()
+  await expect(page.getByRole('button', { name: 'Télécharger l’intérieur (7)' })).toBeVisible()
+  await choice.check()
+  await expect(page.getByRole('button', { name: /Générer mes 6 rendus/ })).toBeEnabled()
   await page.locator('[data-interior]').scrollIntoViewIfNeeded()
   await page.waitForTimeout(600)
   await snap(page, '22-editeur')
 
-  // Only the outside goes to a render (answered here: nothing reaches the server).
+  // Each with the side its decor is seen from (answered here: nothing reaches the server).
   const asked: string[] = []
   await page.route('**/api/background-swap', async route => {
-    asked.push(route.request().postDataJSON().images[0].view)
-    await route.fulfill({ json: { results: [{ index: 0, photoId: 'faux-interieur', enhancedUrl: '/compare/citadine/showroom-nuit.webp' }] } })
+    const body = route.request().postDataJSON()
+    expect(body.decorInside).toBe(true)
+    asked.push(body.images[0].view ?? `dedans ${body.images[0].outside}`)
+    await route.fulfill({ json: { results: [{ index: 0, photoId: `faux-interieur-${asked.length}`, enhancedUrl: '/compare/citadine/showroom-nuit.webp' }] } })
   })
-  await page.getByRole('button', { name: /Générer mon rendu/ }).click()
+  // Six renders cost more than a new account holds.
+  await page.route('**/api/me', async route => {
+    const response = await route.fetch()
+    await route.fulfill({ response, json: { ...await response.json(), monthlyCredits: 20 } })
+  })
+  await page.getByRole('button', { name: /Générer mes 6 rendus/ }).click()
   const all = page.getByRole('button', { name: 'Tout télécharger (8)' }).first()
   await expect(all).toBeVisible()
-  expect(asked).toEqual(['avant'])
+  expect(asked.sort()).toEqual(['avant', 'dedans arriere', 'dedans arriere', 'dedans profil-droit', 'dedans profil-gauche', 'dedans profil-gauche'])
   const download = page.waitForEvent('download')
   await all.click()
   const zip = readFileSync(await (await download).path()).toString('latin1')
-  for (const [i] of INTERIOR_SHOTS.entries()) expect(zip).toContain(`autostudio-${interiorFileName(i, 'jpg')}`)
+  for (const [i, s] of INTERIOR_SHOTS.entries()) if (!s.outside) expect(zip).toContain(`autostudio-${interiorFileName(i, 'jpg')}`)
   expect(await creditsOf(email)).toEqual(before)
   await page.unrouteAll({ behavior: 'wait' })
   // The made-up render has no record to mark as downloaded; nothing else may have gone wrong.

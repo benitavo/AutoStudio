@@ -29,7 +29,7 @@ const STEPS: readonly Step[] = [
 ]
 const PARTS: readonly { id: ShootPart; label: string; about: string }[] = [
   { id: 'exterior', label: trKey('Extérieur'), about: trKey('7 angles tout autour de la voiture. Vous choisirez leur fond ensuite.') },
-  { id: 'interior', label: trKey('Intérieur'), about: trKey('7 vues : cockpit, compteur, console, places arrière, coffre. Gardées telles quelles, sans crédit.') },
+  { id: 'interior', label: trKey('Intérieur'), about: trKey('7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi remplace ce qu’on voit par les vitres.') },
 ]
 
 type Phase = 'intro' | 'shoot' | 'review' | 'recap'

@@ -4,7 +4,7 @@
 // frontally behind a car seen in three-quarter view (walls and floor joints askew to the car).
 //   npm run check:prompts
 import assert from 'node:assert/strict'
-import { buildBackgroundSwapPrompt } from '../src/lib/carPrompts'
+import { buildBackgroundSwapPrompt, buildInteriorDecorPrompt } from '../src/lib/carPrompts'
 import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
 
 const p = buildBackgroundSwapPrompt()
@@ -64,5 +64,18 @@ for (const room of ['walls', 'seamless'] as const) {
 }
 const seamless = Object.fromEntries(CAR_BACKGROUNDS.map(b => [b.slug, b.seamless]))
 assert.deepEqual(seamless, { 'showroom-lumiere': false, 'studio-noir': true, 'studio-blanc': true, 'showroom-nuit': false })
+
+// A photo of the inside: only the outside changes, the cabin is neither relit nor tidied up.
+for (const room of ['walls', 'seamless'] as const) {
+  const inside = buildInteriorDecorPrompt('fond plus clair', room)
+  assert.match(inside, /Replace ONLY the surroundings/)
+  assert.match(inside, /windscreen[\s\S]*open door/)
+  assert.match(inside, /pixel-identical to IMAGE 1/)
+  assert.match(inside, /do not relight/)
+  assert.match(inside, /every trace of wear/)
+  assert.match(inside, /Never invent, complete or alter any text or number/)
+  assert.match(inside, /"fond plus clair"/)
+}
+assert.ok(!/\bwalls?\b|corner|joint/i.test(buildInteriorDecorPrompt(undefined, 'seamless')), 'no wall asked of a studio')
 
 console.log('OK : consigne de rendu (perspective, voiture intacte, demande du client, studios sans murs)')

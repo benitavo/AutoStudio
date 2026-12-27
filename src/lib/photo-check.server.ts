@@ -1,6 +1,6 @@
 import sharp from 'sharp'
 import { generateJson } from './gemini'
-import { viewFromReading } from './car-view'
+import { outsideFromReading, viewFromReading } from './car-view'
 
 // A photo with no vehicle in it (a document, a screenshot, a picture of the showroom only) used to
 // be charged a credit, then rendered into nonsense. A small, cheap reading by the text model
@@ -17,7 +17,8 @@ import { viewFromReading } from './car-view'
 //
 // An interior shot (seats, dashboard: 2026-12-17, a Kangoo's open side door in a dealer's batch)
 // came back unchanged and still cost a credit: there is no background behind a car to replace.
-// It is now set aside like a photo without a car, free; the dealer keeps it as it is.
+// It is set aside like a photo without a car, free, and the dealer keeps it as it is, unless he asks
+// for the decor behind the glass (2026-12-27) and the photo does show some of the outside.
 
 const SCHEMA = {
   type: 'OBJECT',
@@ -28,6 +29,8 @@ const SCHEMA = {
     visible_end: { type: 'STRING', enum: ['front', 'back', 'none'] },
     front_side: { type: 'STRING', enum: ['left', 'right', 'none'] },
     inside_view: { type: 'BOOLEAN' },
+    outside_visible: { type: 'BOOLEAN' },
+    inside_facing: { type: 'STRING', enum: ['front', 'rear', 'side', 'none'] },
   },
   required: ['vehicle_present', 'is_photograph'],
 }
@@ -35,7 +38,7 @@ const SCHEMA = {
 const PROMPT = `You check a picture uploaded to a tool that replaces the background behind a vehicle.
 Answer in JSON:
 - vehicle_present: true if at least one road vehicle (car, SUV, van, pickup, truck, motorcycle)
-  is clearly visible as a main subject, even partly; false only if there is clearly none.
+  is clearly visible as a main subject, even partly or only its inside (seats, dashboard, boot); false only if there is clearly none.
 - is_photograph: true for a real photograph, false for a drawing, a document or a screenshot of text.
 - near_end_side: the main vehicle is usually seen in three-quarter view: one of its ends (its
   front or its back) is nearer the camera and looks bigger than the other. On which side of the
@@ -47,14 +50,21 @@ Answer in JSON:
   "none" when it points straight at the camera or straight away from it, or when there is no vehicle.
 - inside_view: true if the picture mainly shows the inside of a vehicle (seats, dashboard, steering
   wheel, boot space), even photographed through an open door; false when the vehicle's outside
-  body is the main subject.`
+  body is the main subject.
+- outside_visible: only when inside_view is true: true if some of the surroundings of the vehicle can
+  be seen, through a window, the windscreen, an open door or an open boot; false if there is none.
+- inside_facing: only when inside_view is true: which way the camera looks: "front" towards the
+  windscreen or the front of the vehicle (an open boot seen from behind too), "rear" towards the rear
+  window, "side" across the vehicle from one of its doors; "none" otherwise. For "side", front_side
+  still says towards which side of the picture the front of the vehicle is.`
 
 /** Downscaled before sending: the question needs no detail, and a smaller image answers faster. */
 const CHECK_SIDE = 768
 const CHECK_TIMEOUT_MS = 8_000
 
 export type PhotoCheck =
-  | { ok: true; checked: boolean; view: string | null }
+  /** `inside`: a photo of the inside whose outside is to be replaced; `view` is then the decor's. */
+  | { ok: true; checked: boolean; view: string | null; inside?: true }
   | { ok: false; reason: 'no_vehicle' | 'interior'; message: string }
 
 export const NO_VEHICLE_MESSAGE =
@@ -63,8 +73,19 @@ export const NO_VEHICLE_MESSAGE =
 export const INTERIOR_MESSAGE =
   "Photo d'intérieur : il n'y a pas de fond à remplacer, elle est gardée telle quelle et aucun crédit n'a été consommé."
 
+export const NO_OUTSIDE_MESSAGE =
+  "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé."
+
+export interface InsideOptions {
+  /** The dealer wants the decor behind the glass of his photos of the inside. */
+  decorInside?: boolean
+  /** The decor's view for a photo of the guided shoot, known to be of the inside. */
+  outside?: string
+}
+
 /** Whether the photo may be rendered. `checked: false` = the reading did not answer (allowed). */
-export async function checkVehiclePhoto(apiKey: string, base64: string): Promise<PhotoCheck> {
+export async function checkVehiclePhoto(apiKey: string, base64: string, { decorInside = false, outside }: InsideOptions = {}): Promise<PhotoCheck> {
+  const unread: PhotoCheck = outside ? { ok: true, checked: false, view: outside, inside: true } : { ok: true, checked: false, view: null }
   let small: Buffer
   try {
     small = await sharp(Buffer.from(base64, 'base64'))
@@ -73,7 +94,7 @@ export async function checkVehiclePhoto(apiKey: string, base64: string): Promise
       .jpeg({ quality: 80 })
       .toBuffer()
   } catch {
-    return { ok: true, checked: false, view: null } // HEIC on a sharp build without it: not readable here
+    return unread // HEIC on a sharp build without it: not readable here
   }
 
   const answer = await generateJson(
@@ -81,10 +102,15 @@ export async function checkVehiclePhoto(apiKey: string, base64: string): Promise
     [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }],
     SCHEMA,
     { timeoutMs: CHECK_TIMEOUT_MS },
-  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown } | null
+  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown; outside_visible?: unknown; inside_facing?: unknown } | null
 
-  if (!answer || typeof answer.vehicle_present !== 'boolean') return { ok: true, checked: false, view: null }
-  if (answer.vehicle_present === false) return { ok: false, reason: 'no_vehicle', message: NO_VEHICLE_MESSAGE }
-  if (answer.inside_view === true) return { ok: false, reason: 'interior', message: INTERIOR_MESSAGE }
+  if (!answer || typeof answer.vehicle_present !== 'boolean') return unread
+  // A seat or an empty boot from the guided shoot may not read as a vehicle: its step says what it is.
+  if (answer.vehicle_present === false && !outside) return { ok: false, reason: 'no_vehicle', message: NO_VEHICLE_MESSAGE }
+  if (outside || answer.inside_view === true) {
+    if (!decorInside) return { ok: false, reason: 'interior', message: INTERIOR_MESSAGE }
+    if (answer.outside_visible === false) return { ok: false, reason: 'interior', message: NO_OUTSIDE_MESSAGE }
+    return { ok: true, checked: true, inside: true, view: outside ?? outsideFromReading({ insideFacing: answer.inside_facing, frontSide: answer.front_side }) }
+  }
   return { ok: true, checked: true, view: viewFromReading({ nearEndSide: answer.near_end_side, visibleEnd: answer.visible_end, frontSide: answer.front_side }) }
 }

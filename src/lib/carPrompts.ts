@@ -193,6 +193,51 @@ OUTPUT: a single photorealistic image, same resolution/aspect ratio as IMAGE 1, 
 the vehicle from IMAGE 1 placed believably into the scene from IMAGE 2.`
 }
 
+/**
+ * A photo of the inside (IMAGE 1): only what is seen outside, through the glass or an open door,
+ * becomes the decor (IMAGE 2, sent as seen from the same direction). The buyer judges the cabin on
+ * this photo: its wear, its options and its screens must come out as photographed, which is why it
+ * is not relit either.
+ */
+export function buildInteriorDecorPrompt(characteristics?: string, room: RoomKind = 'walls') {
+  return `You will receive two images. IMAGE 1 is a photo of the inside of a vehicle. IMAGE 2 is a
+reference photo of a place.
+
+TASK: Replace ONLY the surroundings of the vehicle that are visible in IMAGE 1, as if the vehicle
+had been parked in the place of IMAGE 2 when the photo was taken. The surroundings are what is seen
+OUTSIDE the vehicle: through the windscreen, the side windows, the rear window and the glass roof,
+through an open door or an open boot, and the ground and everything else around the vehicle.
+Replace all of them, including small areas between the seats, the headrests, the pillars and the
+steering wheel: nothing of the original street, yard, sky, buildings or other cars may remain.
+
+THE PLACE: IMAGE 2 looks in the same direction as IMAGE 1. Show that place as it would appear from
+the camera of IMAGE 1, at a believable distance and scale, slightly out of focus where IMAGE 1
+is. ${room === 'seamless'
+    ? 'It is a seamless studio: a plain, continuous backdrop and floor, with nothing else in it.'
+    : 'Its floor stays level with the ground the vehicle stands on, and its horizon at the camera\'s eye height.'}
+Seen through glass, it keeps the tint, the faint reflections and the dirt of that glass.
+
+CAMERA: Exactly the camera position, lens, framing and crop of IMAGE 1. Every edge of the cabin
+stays at the same place in the picture.
+
+${dealerRequest(characteristics)}
+
+CONSTRAINTS (always apply):
+- Everything that belongs to the vehicle must be pixel-identical to IMAGE 1: seats, upholstery,
+  stitching, dashboard, steering wheel, controls, trim, carpets, boot, open doors, pillars, mirrors,
+  window frames and any visible bodywork. Same colours, same light, same shadows: do not relight,
+  clean, repair, smooth or restyle it.
+- Keep every trace of wear, stain, scratch and crease: the photo is used to sell this vehicle.
+- Keep every screen, dial, figure, warning light, button symbol, badge and label exactly as it is.
+  Never invent, complete or alter any text or number.
+- Do not add, remove, open, close or move any part of the vehicle or any object in it.
+- Never put the place of IMAGE 2 on a surface of the cabin, on a screen or on a seat.
+- No people, other vehicles, or logos outside unless already present in IMAGE 2.
+
+OUTPUT: a single photorealistic image, same resolution/aspect ratio as IMAGE 1, showing the same
+photo of the same cabin with the place of IMAGE 2 outside.`
+}
+
 export function buildRetouchPrompt(instruction: string) {
   return `Edit this already-rendered vehicle photo with one specific, targeted change.
 

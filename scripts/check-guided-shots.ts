@@ -8,7 +8,7 @@
  */
 import assert from 'node:assert/strict'
 import { GUIDED_SHOTS, INTERIOR_SHOTS, adviseHold, frameCrop, nextMissing, readHold } from '../src/lib/guided-shots'
-import { guidedFileName, interiorFileName, isInteriorFileName, viewOfFileName } from '../src/lib/car-view'
+import { guidedFileName, interiorFileName, isCarView, isInteriorFileName, outsideOfFileName, viewOfFileName } from '../src/lib/car-view'
 import { OUTLINES } from '../src/components/app/guided-shoot-outlines'
 import { INTERIOR_OUTLINES } from '../src/components/app/interior-outlines'
 
@@ -33,6 +33,11 @@ GUIDED_SHOTS.forEach((s, i) => {
   assert.ok(!isInteriorFileName(guidedFileName(i, 'jpg')), s.id)
 })
 assert.ok(!isInteriorFileName('interieur-voiture.jpg'))
+// The decor behind the glass looks the same way as the photo: across from a door, ahead otherwise.
+assert.deepEqual(INTERIOR_SHOTS.map((_, i) => outsideOfFileName(interiorFileName(i, 'jpg'))),
+  ['profil-gauche', undefined, undefined, 'profil-gauche', 'arriere', 'arriere', 'profil-droit'])
+for (const s of INTERIOR_SHOTS) assert.ok(s.outside === null || isCarView(s.outside), s.id)
+assert.equal(outsideOfFileName('1-avant.jpg'), undefined)
 
 // Upright phone: beta 90 is vertical, less than 90 leans it back so that the camera looks down.
 const upright = (down: number) => readHold(90 - down, 0)

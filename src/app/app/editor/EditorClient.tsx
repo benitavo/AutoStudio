@@ -26,7 +26,7 @@ import { announceCredits } from '@/lib/credits-events'
 import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
 import { takePendingUpload } from '@/lib/pending-upload'
 import { newRenderId, requestRender } from '@/lib/render-request'
-import { CAR_VIEWS, isInteriorFileName, viewOfFileName } from '@/lib/car-view'
+import { CAR_VIEWS, isInteriorFileName, outsideOfFileName, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
 import { localizedPath } from '@/i18n/routing'
@@ -130,6 +130,8 @@ function splitDataUrl(dataUrl: string): { base64: string; mimeType: string } {
 // (private window, full storage) the background simply lasts for the session.
 const CUSTOM_BG_KEY = 'autostudio-custom-background'
 const LOGO_PREF_KEY = 'autostudio-logo-on-renders'
+/** « off » once the dealer prefers his photos of the inside untouched. */
+const INSIDE_PREF_KEY = 'autostudio-decor-inside'
 const TOUR_KEY = 'autostudio-tour-seen'
 // The tour opens by itself only if a first visit is still waiting for its photo after this long:
 // someone who starts at once needs no showing around.
@@ -335,16 +337,26 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setGen({ status: 'idle' })
   }, [files.length, tr])
 
+  // Photos of the inside: the decor behind their glass (a render each), unless the dealer declines.
+  const [decorInside, setDecorInside] = useState(true)
+  useEffect(() => {
+    try { setDecorInside(localStorage.getItem(INSIDE_PREF_KEY) !== 'off') } catch { /* session only */ }
+  }, [])
+  const chooseDecorInside = (on: boolean) => {
+    setDecorInside(on)
+    try { localStorage.setItem(INSIDE_PREF_KEY, on ? 'on' : 'off') } catch { /* session only */ }
+  }
+
   // The photos of the guided shoot arrive like imported ones; the background is the next choice.
   const endShoot = useCallback((taken: File[]) => {
     setShootOpen(false)
     if (taken.length === 0) return
     addFiles(taken)
     // Once the page behind the shoot has made room for the photos: the backgrounds, from their top
-    // (or the photos themselves, when they are all of the inside: no background to choose).
-    const next = taken.every(f => isInteriorFileName(f.name)) ? uploadSectionRef : styleSectionRef
+    // (or the photos themselves, when none of them gets one).
+    const next = taken.every(f => isInteriorFileName(f.name) && !(decorInside && outsideOfFileName(f.name))) ? uploadSectionRef : styleSectionRef
     window.setTimeout(() => next.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
-  }, [addFiles])
+  }, [addFiles, decorInside])
 
   // Reopened with photos already there: the part still missing is ticked, both otherwise.
   const [shootParts, setShootParts] = useState<ShootPart[]>(['exterior', 'interior'])
@@ -411,12 +423,13 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     }
   }, [])
 
-  // Photos of the inside have no background to replace: never sent to a render, free, and joined as
-  // they are to the download. Those of the guided shoot say so by their name; the check of an
-  // imported photo finds the others (unsuitable_photo, reason « interior »).
-  const toRender = useMemo(() => files.filter(f => !isInteriorFileName(f.name)), [files])
+  // A photo of the inside is rendered for what it shows of the outside. The others (dials, console,
+  // or all of them when the dealer declines) are never sent, free, and joined as they are to the
+  // download. Those of the guided shoot say so by their name; the check of an imported photo finds
+  // the others (unsuitable_photo, reason « interior »).
+  const toRender = useMemo(() => files.filter(f => !isInteriorFileName(f.name) || (decorInside && !!outsideOfFileName(f.name))), [files, decorInside])
   const interiorPhotos = files.flatMap((file, i) =>
-    isInteriorFileName(file.name) || batchFailures?.failures.some(f => f.file === file && f.interior) ? [{ file, url: previews[i], number: i + 1 }] : [])
+    !toRender.includes(file) || batchFailures?.failures.some(f => f.file === file && f.interior) ? [{ file, url: previews[i], number: i + 1 }] : [])
   const downloadCount = versions.length + interiorPhotos.length
 
   // `only`: a part of the batch (the photos still missing, or the one photo behind « Régénérer »);
@@ -476,7 +489,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         }
         // A photo whose answer was lost keeps its render's name: sent again, it finds that render.
         // Not with other settings: that is another render.
-        const settings = JSON.stringify([backgroundSlug, characteristics.trim(), customBg?.length, withLogo && logoPlace])
+        const settings = JSON.stringify([backgroundSlug, characteristics.trim(), customBg?.length, withLogo && logoPlace, decorInside])
         const lost = lostRenders.current.get(file)
         const renderId = lost?.settings === settings ? lost.id : newRenderId()
         try {
@@ -485,7 +498,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                images: [{ base64: p.base64, mimeType: p.mimeType, view: viewOfFileName(file.name), renderId }],
+                images: [{ base64: p.base64, mimeType: p.mimeType, view: viewOfFileName(file.name), outside: outsideOfFileName(file.name), renderId }],
+                decorInside,
                 backgroundSlug,
                 characteristics: characteristics.trim() || undefined,
                 workspaceId: wsId,
@@ -590,7 +604,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       generating.current = false
       setProgress(null)
     }
-  }, [files, toRender, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoPlace, featureCosts.imageGeneration, tr])
+  }, [files, toRender, decorInside, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoPlace, featureCosts.imageGeneration, tr])
 
   // « Régénérer » under a render: that render's photo only, 1 credit, not the whole batch again.
   const regenerateSelected = useCallback(() => {
@@ -711,8 +725,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       // then bills those alone.
       const reduced = creditError.action === 'generate' && !!creditError.files?.length
       await saveDraft(userId, {
-        // The photos of the inside, never billed, come back with them.
-        files: reduced ? [...creditError.files!, ...files.filter(f => isInteriorFileName(f.name) && !creditError.files!.includes(f))] : files,
+        // The photos kept as they are, never billed, come back with them.
+        files: reduced ? [...creditError.files!, ...files.filter(f => !toRender.includes(f) && !creditError.files!.includes(f))] : files,
         backgroundSlug, characteristics, retouchText,
         // Photo numbers point into the upload grid: once the grid is cut down they no longer would.
         versions: reduced ? versions.map(v => ({ ...v, photo: undefined })) : versions,
@@ -790,7 +804,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   // no photo yet still reaches handleGenerate(), which shows a clear "add a photo" message and
   // scrolls to the upload zone, instead of silently doing nothing (a real bug report: a user
   // clicked a disabled-looking button repeatedly and assumed the site was broken).
-  // Only photos of the inside: nothing to render, the button waits for a photo of the car.
+  // Only photos kept as they are: nothing to render, the button waits for another one.
   const nothingToRender = files.length > 0 && toRender.length === 0
   const canGenerate = gen.status !== 'loading'
   const canRetouch  = !!selected && retouchStatus !== 'loading'
@@ -945,8 +959,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt={`Photo ${i + 1}`} className={cn('w-full h-full object-cover', failure && !failure.retry && !interior && 'opacity-50')} />
                     {/* A photo without a car is simply left out (not charged): a quiet tag, no alarm. */}
-                    <span className={cn('absolute bottom-1 left-1 rounded-md px-1.5 py-0.5 text-[10px] leading-tight font-semibold text-white', failure?.retry ? 'bg-rose-600' : 'bg-charcoal/60', (interior || (failure && !failure.retry)) && 'right-1 text-center')}>
-                      {interior ? tr('Intérieur') : failure && !failure.retry ? tr('Pas de voiture') : i + 1}
+                    <span className={cn('absolute bottom-1 left-1 rounded-md px-1.5 py-0.5 text-[10px] leading-tight font-semibold text-white', failure?.retry ? 'bg-rose-600' : 'bg-charcoal/60', (interior || isInteriorFileName(files[i].name) || (failure && !failure.retry)) && 'right-1 text-center')}>
+                      {interior || isInteriorFileName(files[i].name) ? tr('Intérieur') : failure && !failure.retry ? tr('Pas de voiture') : i + 1}
                     </span>
                     <button
                       onClick={e => { e.stopPropagation(); removeFile(i) }}
@@ -990,10 +1004,25 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             </p>
           )}
 
-          {/* They live in this page only: said, with the way to keep them. */}
-          {interiorPhotos.length > 0 && (
+          {/* The choice for the photos of the inside. Those kept as they are live in this page only:
+              said, with the way to keep them. */}
+          {(interiorPhotos.length > 0 || files.some(f => isInteriorFileName(f.name))) && (
             <div data-interior className="order-1 lg:order-none -mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white border border-as-line px-4 py-3 text-sm text-as-muted">
-              <p className="flex-1 min-w-[14rem] leading-snug">{tr('Les photos d’intérieur restent telles quelles, sans crédit. Téléchargez-les avant de quitter la page : elles ne sont pas gardées dans vos rendus.')}</p>
+              <label className="w-full flex items-start gap-3 min-h-11 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={decorInside}
+                  disabled={gen.status === 'loading'}
+                  onChange={e => chooseDecorInside(e.target.checked)}
+                  className="mt-0.5 w-5 h-5 shrink-0 accent-accent-500"
+                />
+                <span className="leading-snug">
+                  <span className="block font-semibold text-as-ink">{tr('Mettre le décor derrière les vitres')}</span>
+                  {tr('Sur vos photos d’intérieur, le décor choisi remplace ce qu’on voit dehors, l’habitacle est conservé. Chaque photo compte comme un rendu.')}
+                </span>
+              </label>
+              {interiorPhotos.length > 0 && <>
+              <p className="flex-1 min-w-[14rem] leading-snug">{tr('{0} photo{1} d’intérieur sans décor à changer : gardée{1} telle{1} quelle{1}, sans crédit. À télécharger avant de quitter la page.', [interiorPhotos.length, interiorPhotos.length > 1 ? 's' : ''])}</p>
               <button
                 onClick={() => void downloadAll()}
                 disabled={!!zipProgress}
@@ -1002,6 +1031,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 {zipProgress ? <Loader2 className="w-4 h-4 animate-spin" /> : <FolderDown className="w-4 h-4" />}
                 {versions.length > 0 ? tr('Tout télécharger ({0})', [downloadCount]) : tr('Télécharger l’intérieur ({0})', [interiorPhotos.length])}
               </button>
+              </>}
               {zipMessage && !selected && <p role="status" className="w-full text-xs text-amber-800">{zipMessage}</p>}
             </div>
           )}
@@ -1527,7 +1557,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           )}
 
           {nothingToRender && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted">{tr('Ajoutez des photos de l’extérieur pour changer leur fond.')}</p>
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted">{tr('Aucune de ces photos n’a de fond à changer : ajoutez-en une autre.')}</p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (

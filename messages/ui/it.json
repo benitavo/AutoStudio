@@ -1046,12 +1046,9 @@
   "7 photos de l’extérieur, 7 de l’intérieur : le bon cadrage à chaque étape, directement depuis votre téléphone.": "7 foto degli esterni, 7 degli interni: l'inquadratura giusta a ogni passo, direttamente dal telefono.",
   "Prendre d’autres photos, guidé": "Scatta altre foto, guidato",
   "Guidé": "Guidato",
-  "Les photos d’intérieur restent telles quelles, sans crédit. Téléchargez-les avant de quitter la page : elles ne sont pas gardées dans vos rendus.": "Le foto degli interni restano così come sono, senza crediti. Scaricale prima di lasciare la pagina: non vengono conservate con le tue immagini.",
   "Télécharger l’intérieur ({0})": "Scarica gli interni ({0})",
-  "Ajoutez des photos de l’extérieur pour changer leur fond.": "Aggiungi foto degli esterni per cambiarne lo sfondo.",
   "Extérieur": "Esterni",
   "7 angles tout autour de la voiture. Vous choisirez leur fond ensuite.": "7 angolazioni attorno all'auto. Lo sfondo lo scegli dopo.",
-  "7 vues : cockpit, compteur, console, places arrière, coffre. Gardées telles quelles, sans crédit.": "7 viste: abitacolo, strumenti, console, posti dietro, bagagliaio. Restano così come sono, senza crediti.",
   "Bien tenu : prenez la photo": "Ben tenuto: scatta la foto",
   "Trop plongeant : redressez et baissez le téléphone": "Troppo inclinato verso il basso: raddrizza e abbassa il telefono",
   "Orienté trop haut : inclinez le téléphone vers le bas": "Punta troppo in alto: inclina il telefono verso il basso",
@@ -1079,5 +1076,11 @@
   "Coffre ouvert": "Bagagliaio aperto",
   "Coffre vide et grand ouvert, face à vous : le plancher et les deux côtés visibles.": "Bagagliaio vuoto e ben aperto, di fronte a te: il piano e i due lati visibili.",
   "Cockpit, côté passager": "Abitacolo, lato passeggero",
-  "Ouvrez grand la portière passager. À un mètre : le siège et la planche de bord entiers.": "Apri bene la portiera del passeggero. A un metro: sedile e plancia interi."
+  "Ouvrez grand la portière passager. À un mètre : le siège et la planche de bord entiers.": "Apri bene la portiera del passeggero. A un metro: sedile e plancia interi.",
+  "Mettre le décor derrière les vitres": "Metti lo sfondo dietro i finestrini",
+  "Sur vos photos d’intérieur, le décor choisi remplace ce qu’on voit dehors, l’habitacle est conservé. Chaque photo compte comme un rendu.": "Nelle foto degli interni, lo sfondo scelto sostituisce ciò che si vede fuori e l’abitacolo resta invariato. Ogni foto conta come un render.",
+  "{0} photo{1} d’intérieur sans décor à changer : gardée{1} telle{1} quelle{1}, sans crédit. À télécharger avant de quitter la page.": "Foto degli interni lasciate come sono, senza usare crediti: {0}. Scaricale prima di lasciare la pagina.",
+  "Aucune de ces photos n’a de fond à changer : ajoutez-en une autre.": "Nessuna di queste foto richiede un render: aggiungine un’altra per cambiarne lo sfondo.",
+  "7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi remplace ce qu’on voit par les vitres.": "7 viste: posto di guida, contachilometri, console, sedili posteriori, bagagliaio. Lo sfondo scelto sostituisce ciò che si vede dai finestrini.",
+  "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Foto degli interni: l'esterno non si vede, resta com'è e non è stato consumato alcun credito."
 }

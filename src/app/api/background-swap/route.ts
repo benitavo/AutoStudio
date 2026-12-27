@@ -5,9 +5,9 @@ import { db } from '@/lib/db'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { loadBackgroundReference } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
-import { swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
+import { swapBackground, swapOutside, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
-import { protectVehicle, warmVehicleProtection } from '@/lib/vehicle-protection.server'
+import { protectVehicle, warmVehicleProtection, type VehicleProtectionResult } from '@/lib/vehicle-protection.server'
 import { checkVehiclePhoto } from '@/lib/photo-check.server'
 import { cropLetterbox } from '@/lib/letterbox.server'
 import { uploadBase64WithFallback } from '@/lib/blob-storage'
@@ -63,6 +63,8 @@ interface ImagePayload {
   mimeType: string
   /** The step of the guided shoot the photo was taken at (car-view.ts); absent for an imported one. */
   view?: string
+  /** For a guided photo of the inside: the view of the decor behind its glass (guided-shots.ts). */
+  outside?: string
   /** The name the browser gave this render, so as to find it again (render-request.ts). */
   renderId?: string
 }
@@ -97,13 +99,15 @@ export async function POST(req: NextRequest) {
   const userId = session.user.id
 
   const body = await req.json()
-  const { images, backgroundSlug, workspaceId, characteristics, customBackground, logo } = body as {
+  const { images, backgroundSlug, workspaceId, characteristics, customBackground, logo, decorInside } = body as {
     images: ImagePayload[]
     backgroundSlug: string
     workspaceId: string
     characteristics?: string
     customBackground?: ImagePayload
     logo?: { corner?: string }
+    /** Photos of the inside get the decor behind their glass; otherwise they are set aside, free. */
+    decorInside?: boolean
   }
   const isCustom = backgroundSlug === CUSTOM_BACKGROUND
 
@@ -188,20 +192,24 @@ export async function POST(req: NextRequest) {
 
   const styleLabel = isCustom ? CUSTOM_BACKGROUND_LABEL : backgroundSlug
   // The GPU container wakes while Gemini draws, so its cold start is mostly hidden.
-  warmVehicleProtection()
+  if (images.some(i => !isCarView(i.outside))) warmVehicleProtection()
   const analyticsIdentity = { userId, email: session.user.email ?? null, plan: member.workspace.plan, workspaceId }
 
   const results = await Promise.all(photos.map(async (image, index): Promise<SwapResult> => {
     // Before any credit: a photo with no vehicle in it is refused, not charged then rendered into
     // nonsense. Only a clear "no vehicle" refuses; an unanswered check lets the render go ahead.
-    const photoCheck = await checkVehiclePhoto(apiKey, image.base64)
+    const photoCheck = await checkVehiclePhoto(apiKey, image.base64, {
+      decorInside: decorInside === true,
+      outside: decorInside === true && isCarView(images[index].outside) ? images[index].outside : undefined,
+    })
     if (!photoCheck.ok) {
       return { index, error: photoCheck.message, code: 'unsuitable_photo', reason: photoCheck.reason, status: 422 }
     }
     // A preset decor goes as seen from the side the car is photographed from, so the car ends up
     // square to it (background-reference.server.ts); the dealer's own background goes as uploaded.
+    const inside = !!photoCheck.inside
     const guidedView = images[index]?.view
-    const view = chooseView(isCarView(guidedView) ? guidedView : undefined, photoCheck.view)
+    const view = inside ? photoCheck.view! : chooseView(isCarView(guidedView) ? guidedView : undefined, photoCheck.view)
     const reference = ownBackground ? null : await loadBackgroundReference(backgroundSlug, view)
     const background = ownBackground ?? reference!
     // A seamless studio has no wall to park the car square to: its prompt leaves walls out.
@@ -227,6 +235,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    // A sign on a wall seen in pieces through the glass would come out cut or misspelt: left out.
+    const logoShown = logoUrl && !(inside && logoPlace === 'wall')
+
     const startMs = Date.now()
     let photoId: string | null = null
     // Set by whoever gives the credit back, before doing it: never twice.
@@ -247,7 +258,7 @@ export async function POST(req: NextRequest) {
           originalUrl: 'car-direct-upload',
           status: 'PROCESSING',
           styleUsed: styleLabel,
-          toolsUsed: ['gemini_background_swap', ...(isCustom ? ['custom_background'] : []), ...(logoUrl ? [logoPlace === 'wall' ? 'logo_wall' : 'logo_overlay'] : [])],
+          toolsUsed: ['gemini_background_swap', ...(inside ? ['interior'] : []), ...(isCustom ? ['custom_background'] : []), ...(logoShown ? [logoPlace === 'wall' ? 'logo_wall' : 'logo_overlay'] : [])],
           createdById: userId,
         },
       })
@@ -262,17 +273,20 @@ export async function POST(req: NextRequest) {
       const aspectRatio = await photoAspectRatio(image.base64)
       // A logo on the wall hangs in the room before the model sees it, so that the car, the light and
       // the shadows fall right; a corner logo is added at the end.
-      const wallLogo = logoUrl && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
+      const wallLogo = logoUrl && logoShown && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
       const roomSent = wallLogo && reference
         ? { base64: (await putLogoOnWall(Buffer.from(reference.base64, 'base64'), wallLogo, backgroundSlug, reference.view)).toString('base64'), mimeType: 'image/jpeg' }
         : background
+      const photoSent = { data: image.base64, mimeType: image.mimeType }
+      const decorSent = { data: roomSent.base64, mimeType: roomSent.mimeType }
+      const callOptions = { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) }
       const [swapped, originalUrl] = await Promise.all([
-        swapBackground(
+        inside ? swapOutside(apiKey, photoSent, decorSent, characteristics, callOptions, room) : swapBackground(
           apiKey,
-          { data: image.base64, mimeType: image.mimeType },
-          { data: roomSent.base64, mimeType: roomSent.mimeType },
+          photoSent,
+          decorSent,
           characteristics,
-          { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) },
+          callOptions,
           room,
           wallLogo ? { image: { data: (await logoPicture(wallLogo)).toString('base64'), mimeType: 'image/png' }, kind: reference ? 'sign' : 'add' } : undefined,
         ),
@@ -282,9 +296,10 @@ export async function POST(req: NextRequest) {
 
       // The photographed car put back over Gemini's redraw (badges, wheels, plate), when the
       // GPU service is configured; otherwise, or on any refusal, the render as drawn.
-      const protection = await protectVehicle(
+      const drawn = { data: Buffer.from(swapped.base64, 'base64'), mimeType: swapped.mimeType }
+      const protection: VehicleProtectionResult = inside ? { image: drawn.data, mimeType: drawn.mimeType, protected: false, skipped: 'interior' } : await protectVehicle(
         Buffer.from(image.base64, 'base64'),
-        { data: Buffer.from(swapped.base64, 'base64'), mimeType: swapped.mimeType },
+        drawn,
         { mimeType: image.mimeType, requests: characteristics, remainingMs: WATCHDOG_MS - (Date.now() - requestStart) - STORE_MARGIN_MS },
       )
       if (run.abandoned) return { index, error: RENDER_FAILED_MESSAGE }
@@ -307,8 +322,10 @@ export async function POST(req: NextRequest) {
             backgroundSlug,
             customBackground: isCustom,
             // The side the room was sent from (a preset decor).
-            roomView: reference?.view ?? null,
-            logoCorner: logoUrl ? logoPlace : null,
+            roomView: inside ? null : reference?.view ?? null,
+            // A photo of the inside: the view of the decor behind its glass.
+            ...(inside ? { interior: true, outsideView: reference?.view ?? null } : {}),
+            logoCorner: logoShown ? logoPlace : null,
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,
             characteristics: characteristics?.trim() || null,

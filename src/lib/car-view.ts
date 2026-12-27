@@ -36,14 +36,33 @@ export function viewOfFileName(name: string): string | undefined {
   return isCarView(id) ? id : undefined
 }
 
-/** The photos of the inside carry their name too: the editor keeps them as they are, without a
- *  render or a credit (« interieur-3-console-centrale.jpg »). */
+/** The photos of the inside carry their name too (« interieur-3-console-centrale.jpg »): the editor
+ *  renders those that show the outside, and keeps the others as they are, without a credit. */
 export function interiorFileName(index: number, extension: string): string {
   return `interieur-${index + 1}-${INTERIOR_SHOTS[index].id}.${extension}`
 }
-export function isInteriorFileName(name: string): boolean {
+function interiorShotOf(name: string) {
   const id = /^interieur-[1-7]-([a-z-]+)\.[a-z]+$/i.exec(name)?.[1]
-  return INTERIOR_SHOTS.some(s => s.id === id)
+  return INTERIOR_SHOTS.find(s => s.id === id)
+}
+export function isInteriorFileName(name: string): boolean {
+  return !!interiorShotOf(name)
+}
+/** The view of the decor seen through the glass of a guided photo of the inside. Undefined when the
+ *  photo is not one of them, or shows nothing of the outside. */
+export function outsideOfFileName(name: string): string | undefined {
+  return interiorShotOf(name)?.outside ?? undefined
+}
+
+/** The same, read on an imported photo of the inside (photo-check.server.ts). From an open door the
+ *  front of the car tells the side, as for its profile; ahead over the bonnet otherwise. */
+export function outsideFromReading(reading: { insideFacing?: unknown; frontSide?: unknown }): string {
+  if (reading.insideFacing === 'rear') return 'avant'
+  if (reading.insideFacing === 'side') {
+    if (reading.frontSide === 'left') return 'profil-gauche'
+    if (reading.frontSide === 'right') return 'profil-droit'
+  }
+  return 'arriere'
 }
 
 /** The view, from what is seen on a photo (the questions of photo-check.server.ts). Null when the

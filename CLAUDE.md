@@ -80,8 +80,10 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
     (photo déposée sur l'accueil, gardée dans IndexedDB jusqu'à l'éditeur).
   - `guided-shots.ts` : photos guidées de l'éditeur (`src/components/app/GuidedShoot.tsx`), 7 de
     l'extérieur puis 7 de l'intérieur, chaque partie au choix. Une photo d'intérieur se reconnaît à
-    son nom (`isInteriorFileName`, `car-view.ts`) : jamais envoyée au rendu, sans crédit, jointe au
-    téléchargement ; elle n'existe que dans la page. Extérieur : la
+    son nom (`isInteriorFileName`, `car-view.ts`). Cinq des sept montrent l'extérieur (`outside`) :
+    le décor y remplace ce qu'on voit par les vitres ou la portière ouverte, un crédit chacune, sauf si le
+    client décoche la case ; compteur et console restent telles quelles, sans crédit, jointes au
+    téléchargement ; elles n'existent que dans la page. Extérieur : la
     hauteur se déduit de l'inclinaison du téléphone (aucun capteur ne la donne) ; sans caméra dans
     la page, l'application photo du téléphone prend le relais. Gabarits écrits par
     `scripts/marketing/shoot_outlines.py`. `Permissions-Policy` doit garder `camera=(self)`.
@@ -129,6 +131,10 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
    `background-reference.server.ts`), rendus en 3D par `scripts/marketing/decor_views.py`. Les
    studios n'ont pas de murs : leur consigne ne parle ni de murs ni de joints (`seamless`,
    `buildBackgroundSwapPrompt(…, 'seamless')`).
+   Photo d'intérieur (`decorInside`, 27/12/2026) : consigne à part (`buildInteriorDecorPrompt`,
+   `swapOutside`), décor vu dans la direction de la photo (lue sur une photo importée,
+   `outsideFromReading`), ni service GPU ni logo sur le mur ; refusée sans crédit si l'extérieur ne s'y
+   voit pas. Rien ne remet l'habitacle photographié dans le rendu : le modèle le redessine.
    Logo du client, seulement s'il l'active : « sur le mur » (`logo-wall.server.ts`), il est posé en
    perspective sur le mur du décor avant l'envoi, et joint en troisième image pour être recopié (le
    modèle le redessine ; sur un fond importé, c'est lui qui le place) ; « dans un coin »

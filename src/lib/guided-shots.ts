@@ -27,8 +27,9 @@ export const GUIDED_SHOTS: readonly GuidedShot[] = [
 ]
 
 // ── The inside ──────────────────────────────────────────────────────────────
-// Taken after the walk, from the driver's door to the passenger's. These photos get no render: there
-// is no background behind the car to replace, and a cabin has to be shown as it is.
+// Taken after the walk, from the driver's door to the passenger's. The cabin has to be
+// shown as it is: only what is seen outside, through the glass or an open door, takes the decor
+// (2026-12-27), and a photo that shows nothing of the outside gets no render.
 export interface InteriorShot {
   id: string
   label: string
@@ -40,16 +41,19 @@ export interface InteriorShot {
   to: readonly [number, number]
   /** How far down the phone may look, in degrees: a seat is seen from above, a dashboard is not. */
   tilt: readonly [number, number]
+  /** The picture of the decor (car-view.ts) that looks the same way as this photo: over the bonnet
+   *  is what the camera behind the car sees. Null when nothing of the outside is in the frame. */
+  outside: string | null
 }
 
 export const INTERIOR_SHOTS: readonly InteriorShot[] = [
-  { id: 'cockpit-conducteur', view: 'driver', mirrored: false, from: [14, 46], to: [48, 44], tilt: [0, 25], label: trKey('Cockpit, côté conducteur'), hint: trKey('Ouvrez grand la portière conducteur. À un mètre, téléphone à hauteur du volant : le volant et le siège entiers.') },
-  { id: 'compteur', view: 'dials', mirrored: false, from: [42, 50], to: [42, 32], tilt: [0, 40], label: trKey('Compteur'), hint: trKey('Assis au volant, contact mis : le kilométrage doit être lisible, sans reflet.') },
-  { id: 'console-centrale', view: 'console', mirrored: false, from: [50, 54], to: [50, 34], tilt: [0, 50], label: trKey('Écran et console centrale'), hint: trKey('Depuis le milieu des sièges avant, écran allumé : de l’écran au levier de vitesses.') },
-  { id: 'places-arriere', view: 'rearSeats', mirrored: false, from: [14, 64], to: [48, 64], tilt: [0, 30], label: trKey('Places arrière'), hint: trKey('Ouvrez la portière arrière : la banquette entière et la place pour les jambes.') },
-  { id: 'planche-de-bord', view: 'dashboard', mirrored: false, from: [50, 70], to: [50, 34], tilt: [0, 25], label: trKey('Planche de bord'), hint: trKey('Depuis le milieu de la banquette arrière, téléphone entre les deux sièges avant.') },
-  { id: 'coffre', view: 'boot', mirrored: false, from: [50, 94], to: [50, 78], tilt: [5, 45], label: trKey('Coffre ouvert'), hint: trKey('Coffre vide et grand ouvert, face à vous : le plancher et les deux côtés visibles.') },
-  { id: 'cockpit-passager', view: 'passenger', mirrored: true, from: [86, 46], to: [52, 44], tilt: [0, 25], label: trKey('Cockpit, côté passager'), hint: trKey('Ouvrez grand la portière passager. À un mètre : le siège et la planche de bord entiers.') },
+  { id: 'cockpit-conducteur', outside: 'profil-gauche', view: 'driver', mirrored: false, from: [14, 46], to: [48, 44], tilt: [0, 25], label: trKey('Cockpit, côté conducteur'), hint: trKey('Ouvrez grand la portière conducteur. À un mètre, téléphone à hauteur du volant : le volant et le siège entiers.') },
+  { id: 'compteur', outside: null, view: 'dials', mirrored: false, from: [42, 50], to: [42, 32], tilt: [0, 40], label: trKey('Compteur'), hint: trKey('Assis au volant, contact mis : le kilométrage doit être lisible, sans reflet.') },
+  { id: 'console-centrale', outside: null, view: 'console', mirrored: false, from: [50, 54], to: [50, 34], tilt: [0, 50], label: trKey('Écran et console centrale'), hint: trKey('Depuis le milieu des sièges avant, écran allumé : de l’écran au levier de vitesses.') },
+  { id: 'places-arriere', outside: 'profil-gauche', view: 'rearSeats', mirrored: false, from: [14, 64], to: [48, 64], tilt: [0, 30], label: trKey('Places arrière'), hint: trKey('Ouvrez la portière arrière : la banquette entière et la place pour les jambes.') },
+  { id: 'planche-de-bord', outside: 'arriere', view: 'dashboard', mirrored: false, from: [50, 70], to: [50, 34], tilt: [0, 25], label: trKey('Planche de bord'), hint: trKey('Depuis le milieu de la banquette arrière, téléphone entre les deux sièges avant.') },
+  { id: 'coffre', outside: 'arriere', view: 'boot', mirrored: false, from: [50, 94], to: [50, 78], tilt: [5, 45], label: trKey('Coffre ouvert'), hint: trKey('Coffre vide et grand ouvert, face à vous : le plancher et les deux côtés visibles.') },
+  { id: 'cockpit-passager', outside: 'profil-droit', view: 'passenger', mirrored: true, from: [86, 46], to: [52, 44], tilt: [0, 25], label: trKey('Cockpit, côté passager'), hint: trKey('Ouvrez grand la portière passager. À un mètre : le siège et la planche de bord entiers.') },
 ]
 
 // ── How the phone is held ───────────────────────────────────────────────────

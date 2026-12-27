@@ -54,6 +54,30 @@ async function main() {
     const r = await checkVehiclePhoto('key', photo)
     assert.ok(!r.ok && r.reason === 'interior' && /aucun crédit/.test(r.message))
   })
+  // Unless the dealer asks for the decor behind the glass (2026-12-27).
+  const inside = { vehicle_present: true, is_photograph: true, near_end_side: 'none', inside_view: true }
+  for (const [facing, front, view] of [
+    ['front', 'none', 'arriere'], ['rear', 'none', 'avant'], ['side', 'left', 'profil-gauche'], ['side', 'right', 'profil-droit'], [undefined, undefined, 'arriere'],
+  ] as const) {
+    await check(`asked for, an interior shot facing "${facing}", front "${front}", gets the decor seen from "${view}"`, async () => {
+      globalThis.fetch = answer({ ...inside, outside_visible: true, inside_facing: facing, front_side: front }) as typeof fetch
+      assert.deepEqual(await checkVehiclePhoto('key', photo, { decorInside: true }), { ok: true, checked: true, inside: true, view })
+    })
+  }
+  await check('asked for, but nothing of the outside in the frame: set aside, free', async () => {
+    globalThis.fetch = answer({ ...inside, outside_visible: false }) as typeof fetch
+    for (const outside of [undefined, 'arriere']) {
+      const r = await checkVehiclePhoto('key', photo, { decorInside: true, outside })
+      assert.ok(!r.ok && r.reason === 'interior' && /aucun crédit/.test(r.message))
+    }
+  })
+  await check('the step of the guided shoot wins over the reading, or its absence', async () => {
+    const guided = { decorInside: true, outside: 'profil-droit' }
+    globalThis.fetch = answer({ vehicle_present: false, is_photograph: true, inside_view: false }) as typeof fetch
+    assert.deepEqual(await checkVehiclePhoto('key', photo, guided), { ok: true, checked: true, inside: true, view: 'profil-droit' })
+    globalThis.fetch = (async () => new Response('overloaded', { status: 503 })) as typeof fetch
+    assert.deepEqual(await checkVehiclePhoto('key', photo, guided), { ok: true, checked: false, inside: true, view: 'profil-droit' })
+  })
   await check('an outside view stays rendered (inside_view false or missing)', async () => {
     for (const inside of [false, undefined]) {
       globalThis.fetch = answer({ vehicle_present: true, is_photograph: true, near_end_side: 'left', inside_view: inside }) as typeof fetch

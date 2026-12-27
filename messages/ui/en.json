@@ -1046,12 +1046,9 @@
   "7 photos de l’extérieur, 7 de l’intérieur : le bon cadrage à chaque étape, directement depuis votre téléphone.": "7 photos of the outside, 7 of the inside: the right framing at every step, straight from your phone.",
   "Prendre d’autres photos, guidé": "Take more photos, guided",
   "Guidé": "Guided",
-  "Les photos d’intérieur restent telles quelles, sans crédit. Téléchargez-les avant de quitter la page : elles ne sont pas gardées dans vos rendus.": "Interior photos stay as they are, at no credit. Download them before leaving the page: they are not kept with your renders.",
   "Télécharger l’intérieur ({0})": "Download the interior ({0})",
-  "Ajoutez des photos de l’extérieur pour changer leur fond.": "Add photos of the outside to change their background.",
   "Extérieur": "Exterior",
   "7 angles tout autour de la voiture. Vous choisirez leur fond ensuite.": "7 angles all around the car. You choose their background afterwards.",
-  "7 vues : cockpit, compteur, console, places arrière, coffre. Gardées telles quelles, sans crédit.": "7 views: cockpit, dials, console, rear seats, boot. Kept as they are, at no credit.",
   "Bien tenu : prenez la photo": "Well held: take the photo",
   "Trop plongeant : redressez et baissez le téléphone": "Pointing down too much: straighten and lower the phone",
   "Orienté trop haut : inclinez le téléphone vers le bas": "Pointing too high: tilt the phone down",
@@ -1079,5 +1076,11 @@
   "Coffre ouvert": "Open boot",
   "Coffre vide et grand ouvert, face à vous : le plancher et les deux côtés visibles.": "Boot empty and wide open, facing you: the floor and both sides visible.",
   "Cockpit, côté passager": "Cockpit, passenger's side",
-  "Ouvrez grand la portière passager. À un mètre : le siège et la planche de bord entiers.": "Open the passenger's door wide. From one metre: the whole seat and dashboard."
+  "Ouvrez grand la portière passager. À un mètre : le siège et la planche de bord entiers.": "Open the passenger's door wide. From one metre: the whole seat and dashboard.",
+  "Mettre le décor derrière les vitres": "Put the background behind the windows",
+  "Sur vos photos d’intérieur, le décor choisi remplace ce qu’on voit dehors, l’habitacle est conservé. Chaque photo compte comme un rendu.": "On your interior photos, the chosen background replaces what is seen outside and the cabin is kept. Each photo counts as one render.",
+  "{0} photo{1} d’intérieur sans décor à changer : gardée{1} telle{1} quelle{1}, sans crédit. À télécharger avant de quitter la page.": "Interior photos kept as they are, with no credit used: {0}. Download them before leaving the page.",
+  "Aucune de ces photos n’a de fond à changer : ajoutez-en une autre.": "None of these photos is to be rendered: add another one to change its background.",
+  "7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi remplace ce qu’on voit par les vitres.": "7 views: cockpit, dials, console, rear seats, boot. The chosen background replaces what is seen through the windows.",
+  "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Interior photo: nothing of the outside is visible, so it is kept as it is and no credit was used."
 }
