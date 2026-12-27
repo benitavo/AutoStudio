@@ -16,6 +16,13 @@ export const metadata: Metadata = {
 // What changed for the people who use VirtuAuto, newest first (internal work is left out).
 const ENTRIES = [
   {
+    date: '2026-12-27',
+    title: 'Un commentaire sur votre voiture',
+    items: [
+      'Le commentaire de la vidéo de présentation tient compte de la motorisation, du kilométrage et des points forts que vous indiquez, sur le ton d’une émission auto.',
+    ],
+  },
+  {
     date: '2026-12-26',
     title: 'Vidéo de présentation',
     items: [

@@ -10,7 +10,7 @@ import { useTr } from '@/i18n/tr'
 import { slugForFile } from '@/lib/bulk-download'
 import { announceCredits } from '@/lib/credits-events'
 import { downloadRender } from '@/lib/download-file'
-import { buildTimeline, MAX_PHOTOS, MAX_SECONDS, MAX_TEXT_CHARS, MIN_PHOTOS, textScreens, textSeconds, type VideoFormat } from '@/lib/presentation-video/plan'
+import { buildTimeline, MAX_DETAILS, MAX_PHOTOS, MAX_SECONDS, MAX_TEXT_CHARS, MIN_PHOTOS, textScreens, textSeconds, type VideoFormat } from '@/lib/presentation-video/plan'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { cn } from '@/lib/utils'
 import { MAKES, modelsOf, OTHER, yearsOf } from '@/lib/vehicle-catalog'
@@ -34,8 +34,8 @@ const FORMATS: { id: VideoFormat; label: string; use: string; shape: string }[] 
   { id: 'landscape', label: trKey('Paysage'), use: 'YouTube, Facebook', shape: 'h-5 w-9' },
 ]
 
-interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string }
-const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '' }
+interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string; engine: string; mileage: string; highlights: string }
+const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '', engine: '', mileage: '', highlights: '' }
 
 /** The work in progress, kept for the tab: buying credits leaves the page. */
 const DRAFT_KEY = 'virtuauto-video-draft'
@@ -119,6 +119,9 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     make: (car.make === OTHER ? car.otherMake : car.make).trim(),
     model: (car.make === OTHER || car.model === OTHER ? car.otherModel : car.model).trim(),
     year: Number(car.year),
+    engine: car.engine.trim(),
+    mileage: car.mileage.trim(),
+    highlights: car.highlights.trim(),
   }
   const hasVehicle = !!(vehicle.make && vehicle.model && vehicle.year)
 
@@ -330,7 +333,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                     <div className="grid grid-cols-2 gap-3">
                       <div className="col-span-2">
                         {label('video-make', tr('Marque'))}
-                        <select id="video-make" value={car.make} onChange={e => setCar({ ...NO_CAR, make: e.target.value })} className={FIELD}>
+                        <select id="video-make" value={car.make} onChange={e => setCar({ ...car, make: e.target.value, model: '', otherMake: '', otherModel: '', year: '', engine: '' })} className={FIELD}>
                           <option value="">{tr('Choisir')}</option>
                           {MAKES.map(m => <option key={m}>{m}</option>)}
                           <option value={OTHER}>{tr('Autre marque')}</option>
@@ -340,7 +343,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                       <div>
                         {label(car.make === OTHER ? 'video-other-model' : 'video-model', tr('Modèle'))}
                         {car.make !== OTHER && (
-                          <select id="video-model" value={car.model} disabled={!car.make} onChange={e => setCar({ ...car, model: e.target.value, otherModel: '', year: '' })} className={FIELD}>
+                          <select id="video-model" value={car.model} disabled={!car.make} onChange={e => setCar({ ...car, model: e.target.value, otherModel: '', year: '', engine: '' })} className={FIELD}>
                             <option value="">{tr('Choisir')}</option>
                             {models.map(m => <option key={m.name}>{m.name}</option>)}
                             <option value={OTHER}>{tr('Autre modèle')}</option>
@@ -354,6 +357,19 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                           <option value="">{tr('Choisir')}</option>
                           {years.map(y => <option key={y}>{y}</option>)}
                         </select>
+                      </div>
+                      <div>
+                        {label('video-engine', tr('Motorisation'))}
+                        <input id="video-engine" value={car.engine} maxLength={MAX_DETAILS.engine} onChange={e => setCar({ ...car, engine: e.target.value })} placeholder="1.5 BlueHDi 130" className={FIELD} />
+                      </div>
+                      <div>
+                        {label('video-mileage', tr('Kilométrage'))}
+                        <input id="video-mileage" value={car.mileage} maxLength={MAX_DETAILS.mileage} onChange={e => setCar({ ...car, mileage: e.target.value })} placeholder={tr('42 000 km')} className={FIELD} />
+                      </div>
+                      <div className="col-span-2">
+                        {label('video-highlights', tr('Points forts de cette voiture'))}
+                        <input id="video-highlights" value={car.highlights} maxLength={MAX_DETAILS.highlights} onChange={e => setCar({ ...car, highlights: e.target.value })} placeholder={tr('Première main, toit ouvrant, carnet à jour')} aria-describedby="video-details-help" className={FIELD} />
+                        <p id="video-details-help" className="mt-1.5 text-xs leading-relaxed text-as-muted">{tr('Facultatif, mais sans la motorisation, le texte parle de toute la gamme et non de votre voiture.')}</p>
                       </div>
                     </div>
 

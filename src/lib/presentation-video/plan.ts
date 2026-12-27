@@ -49,6 +49,8 @@ export const TEXT_LEAD = 0.5
 export const TEXT_TAIL = 0.6
 /** Bounds what a request can carry; the reading time is the real limit. */
 export const MAX_TEXT_CHARS = 600
+/** What the dealer may add about the car, in characters. */
+export const MAX_DETAILS = { engine: 60, mileage: 20, highlights: 200 } as const
 
 /** The text cut into what is shown at once: a line or a sentence, or part of a long one. */
 export function textScreens(text: string): string[] {

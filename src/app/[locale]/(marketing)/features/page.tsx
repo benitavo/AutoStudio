@@ -8,6 +8,7 @@ import { CtaBand } from '@/components/site/CtaBand'
 import { Features, Row } from '../_home/Features'
 import { BatchGrid } from '../_home/BatchGrid'
 import { ProblemPairs } from '../_home/ProblemPairs'
+import { VideoPromo } from '../_home/VideoPromo'
 import { Showcase } from '../_home/Showcase'
 
 // What VirtuAuto does, feature by feature, each shown on a real output of the editor; the
@@ -33,12 +34,15 @@ const SECTIONS = [
   { id: 'votre-fond', label: 'Votre fond et votre logo' },
   { id: 'retouche', label: 'La retouche' },
   { id: 'reseaux', label: 'Les vidéos', video: true },
+  { id: 'video', label: 'La vidéo avec voix off', presentation: true },
   { id: 'lot', label: 'Les lots' },
 ]
 
 export default async function FeaturesPage() {
-  const { renderCost, retouchCost, videoCost, freeCredits } = await getPublicPricing()
+  const { renderCost, retouchCost, videoCost, presentationCost, presentationTextCost, freeCredits } = await getPublicPricing()
   const freeRenders = Math.floor(freeCredits / renderCost)
+
+  const withPresentation = presentationCost != null && presentationTextCost != null
 
   return (
     <>
@@ -47,7 +51,7 @@ export default async function FeaturesPage() {
         lead="Tout ce que fait VirtuAuto pour vos annonces, montré sur de vrais rendus."
       >
         <nav aria-label="Sur cette page" className="mt-8 flex flex-wrap gap-2">
-          {SECTIONS.filter(s => !s.video || videoCost != null).map(s => (
+          {SECTIONS.filter(s => (!s.video || videoCost != null) && (!s.presentation || withPresentation)).map(s => (
             <a
               key={s.id}
               href={`#${s.id}`}
@@ -109,6 +113,8 @@ export default async function FeaturesPage() {
         <SectionHeading id="fonctions-title" title="Plus qu'un changement de fond." lead="Ce qu'il faut pour des annonces homogènes, à votre marque, et prêtes pour vos réseaux." />
         <Features retouchCost={retouchCost} videoCost={videoCost} level="h3" />
       </Band>
+
+      {withPresentation && <VideoPromo videoCost={presentationCost} commentaryCost={presentationTextCost} />}
 
       <Band id="lot" tone="atelier" labelledBy="lot-title">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">

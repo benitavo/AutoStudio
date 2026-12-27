@@ -18,7 +18,7 @@ export class VoiceTooLongError extends Error {
 /** The voice did not come: the dealer is told, and can make the video without it. */
 export class VoiceFailedError extends Error {}
 
-const STYLE = 'Warm, confident car presenter. Natural, lively pace, clear articulation, no long pauses.'
+const STYLE = 'Voice-over of a television car programme: warm, confident, enthusiastic about the car. Lively, natural pace with energy on the key figures, clear articulation, no long pauses.'
 const VOICE = 'Charon'
 /** Beyond this, a voice sped up sounds hurried. */
 const MAX_TEMPO = 1.3

@@ -100,7 +100,9 @@ répond encore.
     `render.server.ts` dessine avec ffmpeg (paquet npm, sur notre serveur) : aucune IA vidéo, qui
     redessinerait la voiture. 5 crédits, texte +1 (`AiFeature` `presentationVideo` et
     `presentationVideoText`, un seul débit). Texte proposé par Gemini d'après la marque, le modèle et
-    l'année (`vehicle-catalog.ts`), gratuit jusqu'à la vidéo, relu par le client, puis lu par une voix
+    l'année (`vehicle-catalog.ts`), et, si le client les donne, la motorisation, le kilométrage et les
+    points forts, sur le ton d'une émission auto (aucune émission n'est nommée : marques déposées),
+    gratuit jusqu'à la vidéo, relu par le client, puis lu par une voix
     Gemini (`voice.server.ts` : l'enregistrement décide quand chaque écran s'affiche) au-dessus de la
     musique (`musique.m4a`, morceau original écrit par `scripts/marketing/video_music.py`) ; les deux
     se décochent. Le résultat est une `Photo` marquée `presentation_video`. ffmpeg, la police et la

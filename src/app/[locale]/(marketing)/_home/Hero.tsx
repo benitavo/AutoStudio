@@ -12,7 +12,7 @@ import { getTr } from '@/i18n/tr.server'
 // first screen. From lg up the text column sits left and the comparator right, centred on it.
 const SIZES = '(min-width: 1280px) 600px, (min-width: 1024px) 48vw, calc(100vw - 40px)'
 
-export async function Hero({ freeRenders }: { freeRenders: number }) {
+export async function Hero({ freeRenders, withVideo }: { freeRenders: number; withVideo: boolean }) {
   const tr = await getTr()
   return (
     <section aria-labelledby="hero-title" className="on-ink bg-as-ink pb-12 pt-8 text-as-cream md:pb-16 md:pt-12">
@@ -51,6 +51,12 @@ export async function Hero({ freeRenders }: { freeRenders: number }) {
             >
               {tr('Ou commencer sans photo')}
             </TrackedLink>
+            {withVideo && (
+              <p className="mt-1 text-sm text-as-cream/80">
+                {tr('Nouveau :')}{' '}
+                <a href="#video" className="inline-flex min-h-11 items-center rounded-img font-semibold text-as-sand underline underline-offset-4 hover:text-as-cream">{tr('la vidéo de votre voiture, avec voix off')}</a>
+              </p>
+            )}
           </div>
           <p className="text-base leading-relaxed text-as-cream/80 md:text-xl lg:col-span-6 lg:col-start-1 lg:row-start-3">
             {tr('Photographiez la voiture là où elle est garée. VirtuAuto remplace le parking, le grillage et le ciel gris par un décor de concession, sans toucher à la voiture, en moins d\'une minute.')}

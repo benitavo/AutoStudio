@@ -15,6 +15,7 @@ import { LandingViewedTracker } from './_components/LandingViewedTracker'
 import { TrackedLink } from './_components/TrackedLink'
 import { Hero } from './_home/Hero'
 import { ThreeSteps } from './_home/ThreeSteps'
+import { VideoPromo } from './_home/VideoPromo'
 import { AnnotatedRender } from './_home/AnnotatedRender'
 import { TargetedRetouch } from './_home/TargetedRetouch'
 import { TwoExamples } from './_home/TwoExamples'
@@ -25,7 +26,7 @@ import { homeFaq } from './_home/home-faq'
 import { fr } from '@/lib/typo'
 
 // The home on Florelis' "Croquis" model (14/12/2026): the ink hero where the photo of a car is
-// dropped, three steps drawn with pen arrows, one render annotated like a plan, the retouch, two
+// dropped, three steps drawn with pen arrows, one render annotated like a plan, the video, the retouch, two
 // more cars, the dealer's own showroom and the batch, then prices, questions, guides and a last
 // call over a showroom. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
@@ -52,16 +53,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
   const tr = await getTr(locale)
   const [pricing, testimonials] = await Promise.all([getPublicPricing(), getPublicTestimonials()])
-  const { plans, packs, freeCredits, renderCost, retouchCost } = pricing
+  const { plans, packs, freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost } = pricing
   const cheapestPack = packs.reduce((a, b) => (b.price < a.price ? b : a), packs[0])
   const freeRenders = Math.floor(freeCredits / renderCost)
 
   return (
     <>
       <LandingViewedTracker />
-      <Hero freeRenders={freeRenders} />
+      <Hero freeRenders={freeRenders} withVideo={presentationCost != null && presentationTextCost != null} />
       <ThreeSteps />
       <AnnotatedRender />
+      {presentationCost != null && presentationTextCost != null && <VideoPromo videoCost={presentationCost} commentaryCost={presentationTextCost} />}
       <TargetedRetouch retouchCost={retouchCost} />
       <TwoExamples />
       <OwnBackground />
@@ -97,7 +99,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {fr(tr('Une autre question ?'))} <Link href="/contact" className={TEXT_LINK}>{tr('Écrivez-nous')}</Link>.
             </p>
           </div>
-          <Faq items={homeFaq({ freeCredits, renderCost, retouchCost }, tr)} columns={2} />
+          <Faq items={homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost }, tr)} columns={2} />
         </div>
       </section>
 

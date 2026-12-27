@@ -100,6 +100,12 @@ const car = { make: 'Peugeot', model: '308', year: 2022 }
 assert.deepEqual(readVehicle({ make: ' Peugeot ', model: '308', year: '2022' }), car)
 for (const bad of [null, {}, { ...car, model: '' }, { ...car, year: 1850 }, { ...car, year: 'x' }, { ...car, make: 'a'.repeat(41) }]) assert.equal(readVehicle(bad), null)
 assert.ok(vehicleTextPrompt(car, 'pt').includes('European Portuguese'))
+// The dealer's own details: kept short, and only then may the text speak of this very car.
+const detailed = readVehicle({ ...car, engine: ' 1.5 BlueHDi 130 ', mileage: '42 000 km', highlights: 'x'.repeat(500) })!
+assert.deepEqual([detailed.engine, detailed.mileage, detailed.highlights?.length], ['1.5 BlueHDi 130', '42 000 km', 200])
+assert.ok(!('engine' in readVehicle({ ...car, engine: '  ' })!) && !('mileage' in readVehicle({ ...car, mileage: 42 })!))
+assert.ok(vehicleTextPrompt(car, 'fr').includes('say nothing') && vehicleTextPrompt(car, 'fr').includes('whole range'))
+assert.ok(vehicleTextPrompt(detailed, 'fr').includes('mileage and highlights') && !vehicleTextPrompt(detailed, 'fr').includes('true of the whole range'))
 
 /** Gemini's answer, played without network. */
 async function played(answer: unknown): Promise<string | null> {

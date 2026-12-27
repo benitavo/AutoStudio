@@ -3,7 +3,7 @@ import type { Tr } from '@/i18n/tr-core'
 
 // The objections a dealer raises before trying, answered with what the product really does
 // (credits and costs read from PricingConfig and AiFeature by the page).
-export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits: number; renderCost: number; retouchCost: number }, tr: Tr): FaqItem[] {
+export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost }: { freeCredits: number; renderCost: number; retouchCost: number; presentationCost: number | null; presentationTextCost: number | null }, tr: Tr): FaqItem[] {
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
     {
@@ -26,6 +26,10 @@ export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits:
       q: tr('Puis-je publier les rendus dans mes annonces ?'),
       a: tr('Oui. Les rendus se téléchargent en haute définition et s’utilisent librement dans vos annonces, sur votre site et sur vos réseaux sociaux.'),
     },
+    ...(presentationCost != null && presentationTextCost != null ? [{
+      q: tr('D’où viennent les informations lues dans la vidéo ?'),
+      a: tr('De vous et de l’IA. Vous indiquez le véhicule, sa motorisation, son kilométrage et ses points forts ; l’IA complète avec ce qu’elle sait du modèle et rédige le commentaire. Elle peut se tromper : relisez-le et corrigez-le avant de créer la vidéo ({0} avec la voix off).', [credits(presentationCost + presentationTextCost)]),
+    }] : []),
     {
       q: tr('Que deviennent mes photos ?'),
       a: tr("Elles servent uniquement à produire vos rendus. VirtuAuto ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA. Un rendu jamais téléchargé est effacé au bout de 30 jours : téléchargez ceux que vous gardez."),
