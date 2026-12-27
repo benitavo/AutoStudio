@@ -6,7 +6,7 @@ ref: reconditioning-margin
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Mestiere
 tags: [ricondizionamento, preparazione estetica, margine, usato]
 targetKeyword: preparazione estetica auto usata
@@ -72,7 +72,7 @@ Per far rendere la preparazione:
 - **fotografa i dettagli trattati**: cerchi, fari, sedili, cruscotto;
 - **scegli uno sfondo che non distragga**.
 
-Su quest'ultimo punto, uno strumento come AutoStudio permette di fotografare l'auto appena preparata dove si trova e di collocarla in uno studio o in uno showroom, con ombra e riflessi coerenti. L'immagine in cima all'articolo mostra una compatta sportiva rossa nello sfondo Studio bianco. L'auto non viene modificata: il lavoro di preparazione deve essere reale, perché l'IA non pulisce né ripara nulla, ed è giusto così. Ogni immagine va riletta e lo sfondo generato indicato nell'annuncio.
+Su quest'ultimo punto, uno strumento come VirtuAuto permette di fotografare l'auto appena preparata dove si trova e di collocarla in uno studio o in uno showroom, con ombra e riflessi coerenti. L'immagine in cima all'articolo mostra una compatta sportiva rossa nello sfondo Studio bianco. L'auto non viene modificata: il lavoro di preparazione deve essere reale, perché l'IA non pulisce né ripara nulla, ed è giusto così. Ogni immagine va riletta e lo sfondo generato indicato nell'annuncio.
 
 Per i riflessi sulle carrozzerie lucidate, la guida su come [evitare i riflessi nelle foto auto](/it/guides/evitare-riflessi-foto-auto) è utile; per i dettagli, la guida sulle [foto dei dettagli dell'auto](/it/guides/foto-dettagli-auto-annuncio).
 
@@ -89,8 +89,8 @@ Una pulizia completa conviene quasi sempre. Gli interventi più costosi (lucidat
 È buona pratica indicare gli interventi fatti. Quello che non va mai fatto è nascondere un danno importante dietro un intervento estetico.
 
 **L'IA può sostituire la preparazione estetica nelle foto?**
-No. Uno strumento come AutoStudio cambia lo sfondo e mantiene l'auto identica, quindi sporco e difetti restano visibili. La preparazione va fatta sull'auto.
+No. Uno strumento come VirtuAuto cambia lo sfondo e mantiene l'auto identica, quindi sporco e difetti restano visibili. La preparazione va fatta sull'auto.
 
 ---
 
-*Hai appena preparato un'auto? Fotografala subito e carica le viste esterne su AutoStudio per uno sfondo all'altezza del lavoro fatto: i primi rendering sono gratuiti, senza carta.*
+*Hai appena preparato un'auto? Fotografala subito e carica le viste esterne su VirtuAuto per uno sfondo all'altezza del lavoro fatto: i primi rendering sono gratuiti, senza carta.*

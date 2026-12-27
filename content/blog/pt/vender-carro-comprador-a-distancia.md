@@ -6,7 +6,7 @@ ref: remote-buyers
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [venda à distância, usados, anúncio, confiança]
 targetKeyword: vender carro comprador à distância
@@ -38,7 +38,7 @@ Um anúncio normal já deve ter exterior, interior, bagageira e jantes. Para um 
 - **as chaves**, todas juntas;
 - **os pormenores de equipamento** que justificam o preço.
 
-As vistas exteriores ganham em ser coerentes e limpas: um cenário uniforme, como o showroom da imagem acima, transmite seriedade. O AutoStudio coloca a viatura nesse cenário sem a alterar; cada imagem é relida antes de publicar e o anúncio refere que o cenário foi gerado. As fotografias de pormenor e de defeitos ficam sempre reais. O guia sobre [fotos de detalhes para anúncio](/pt/guides/fotos-detalhes-carro-anuncio) explica como as tirar.
+As vistas exteriores ganham em ser coerentes e limpas: um cenário uniforme, como o showroom da imagem acima, transmite seriedade. O VirtuAuto coloca a viatura nesse cenário sem a alterar; cada imagem é relida antes de publicar e o anúncio refere que o cenário foi gerado. As fotografias de pormenor e de defeitos ficam sempre reais. O guia sobre [fotos de detalhes para anúncio](/pt/guides/fotos-detalhes-carro-anuncio) explica como as tirar.
 
 ## Os documentos: enviados antes da viagem
 
@@ -100,4 +100,4 @@ Sim, para as vistas exteriores, desde que a viatura não seja alterada e o anún
 
 ---
 
-*Experimente o AutoStudio nas vistas exteriores da próxima viatura que quer vender à distância: um cenário uniforme, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto nas vistas exteriores da próxima viatura que quer vender à distância: um cenário uniforme, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

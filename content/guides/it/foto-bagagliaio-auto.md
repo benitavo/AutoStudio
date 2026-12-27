@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-suv.webp
 image_alt: "Quattro immagini dello stesso SUV di lusso nero: su un piazzale, in uno studio nero, in uno studio bianco e in uno showroom serale"
-image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering AutoStudio dello stesso SUV: Studio nero, Studio bianco, Showroom serale."
+image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering VirtuAuto dello stesso SUV: Studio nero, Studio bianco, Showroom serale."
 ---
 
 Per una familiare, una station wagon, un SUV o una monovolume, il bagagliaio è spesso una delle ragioni dell'acquisto. Eppure molti annunci lo mostrano con una sola foto, chiuso a metà, o pieno di oggetti. Le **foto del bagagliaio di un'auto** devono rispondere a una domanda semplice: quanto ci sta dentro, e come si usa?
@@ -76,7 +76,7 @@ Se il telefono rende il vano troppo scuro, tocca lo schermo sul fondo del bagagl
 
 ## E lo sfondo?
 
-La foto principale del bagagliaio (portellone aperto, vista da dietro) mostra anche parte dell'auto e dello sfondo. È una vista esterna: puoi sostituire lo sfondo come per le altre viste, per mantenere la coerenza dell'annuncio. Con AutoStudio, caricandola in blocco insieme alle altre viste esterne, riceve lo stesso sfondo.
+La foto principale del bagagliaio (portellone aperto, vista da dietro) mostra anche parte dell'auto e dello sfondo. È una vista esterna: puoi sostituire lo sfondo come per le altre viste, per mantenere la coerenza dell'annuncio. Con VirtuAuto, caricandola in blocco insieme alle altre viste esterne, riceve lo stesso sfondo.
 
 Le foto ravvicinate del vano (sedili abbattuti dall'interno, doppio fondo, accessori) sono invece foto di interni: restano reali. Come sempre, rileggi ogni rendering prima di pubblicarlo, come spiegato nella guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia).
 
@@ -101,4 +101,4 @@ All'altezza del piano di carico o poco sopra, dal centro, a un paio di metri. È
 
 ---
 
-*Hai le viste esterne del tuo SUV o della tua familiare? Caricale su AutoStudio e ricevile con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*
+*Hai le viste esterne del tuo SUV o della tua familiare? Caricale su VirtuAuto e ricevile con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*

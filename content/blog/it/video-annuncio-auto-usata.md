@@ -6,7 +6,7 @@ ref: listing-video
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Foto e annunci
 tags: [video, annuncio, auto usata, smartphone]
 targetKeyword: video annuncio auto usata
@@ -19,7 +19,7 @@ imageAlt: "Una compatta sportiva rossa con cerchi neri in uno showroom serale co
 
 Le foto mostrano l'auto, il video la fa "vedere dal vivo". Un giro attorno alla carrozzeria, il motore che si avvia, il cruscotto che si accende: per un acquirente che non può venire subito a vedere l'auto, è un passo in più verso la visita. Ma un **video nell'annuncio di un'auto usata** costa tempo, e non sempre ripaga. Vediamo quando conviene e come girarlo bene con un semplice telefono.
 
-Una precisazione subito: AutoStudio lavora sulle foto, non realizza video. Questo articolo parla di video girati da te.
+Una precisazione subito: VirtuAuto lavora sulle foto, non realizza video. Questo articolo parla di video girati da te.
 
 ## Quando un video vale la pena
 
@@ -91,9 +91,9 @@ No. Le foto restano la base dell'annuncio. Il video è utile per le auto di valo
 **Quanto deve durare il video di un'auto usata?**
 Il tempo di fare il giro dell'auto, mostrare l'abitacolo e l'avviamento. Meglio corto e completo che lungo e ripetitivo.
 
-**AutoStudio può creare un video della mia auto?**
-No, AutoStudio lavora sulle foto: sostituisce lo sfondo delle viste esterne mantenendo l'auto identica. Il video si gira con il telefono.
+**VirtuAuto può creare un video della mia auto?**
+No, VirtuAuto lavora sulle foto: sostituisce lo sfondo delle viste esterne mantenendo l'auto identica. Il video si gira con il telefono.
 
 ---
 
-*Le foto restano la prima cosa che l'acquirente vede. Carica una vista esterna della tua auto su AutoStudio e prova uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*
+*Le foto restano la prima cosa che l'acquirente vede. Carica una vista esterna della tua auto su VirtuAuto e prova uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*

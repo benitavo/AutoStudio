@@ -5,7 +5,7 @@
 ## Pourquoi
 
 Le site refait le 13/12 est plus clair, mais il « fait générique ». Le client veut la mise en
-forme de son autre produit, Florelis (florelis-app.com), avec le contenu actuel d'AutoStudio. Sur
+forme de son autre produit, Florelis (florelis-app.com), avec le contenu actuel de VirtuAuto. Sur
 les photos d'exemple, la voiture ne suit pas la pièce : salle vue de face, voiture de trois
 quarts, murs et vitres en biais par rapport à elle. Ces photos sont de vrais rendus du produit :
 le défaut est celui de l'application, que les clients ont aussi.
@@ -18,7 +18,7 @@ le défaut est celui de l'application, que les clients ont aussi.
    d'horizon que la photo.
 2. **Tous les rendus du site refaits** avec la consigne corrigée, chacun contrôlé.
 3. **Site public et pages de connexion refaits** sur le modèle Florelis « Croquis », aux couleurs
-   d'AutoStudio.
+   de VirtuAuto.
 
 ## Hors champ
 
@@ -34,7 +34,7 @@ le défaut est celui de l'application, que les clients ont aussi.
   fourni par le client.
 - Choisir à la main les rendus réussis sans corriger la consigne : le site montrerait mieux que
   ce que le produit fait.
-- Recopier Florelis mot pour mot ou garder son vert : le site reste AutoStudio.
+- Recopier Florelis mot pour mot ou garder son vert : le site reste VirtuAuto.
 - Dépasser le budget Gemini : 2,00 € accordés, arrêt net à 1,90 € (`render.ts`).
 
 ## Contraintes
@@ -90,7 +90,7 @@ légendes en Architects Daughter (jamais pour un paragraphe ni un bouton).
    légende manuscrite ; zone « Déposez la photo d'une voiture » ; preuve sous la zone (rendus
    offerts lus dans `PricingConfig`, sans carte bancaire, crédit rendu si le rendu échoue) ;
    lien « Ou commencer sans photo ».
-2. « Trois temps » : photo du parc, choix du décor (encadré « ce qu'AutoStudio vérifie »),
+2. « Trois temps » : photo du parc, choix du décor (encadré « ce que VirtuAuto vérifie »),
    photo d'annonce ; flèches au stylo entre les étapes ; note manuscrite sur le refus d'une
    photo sans voiture (sans débit).
 3. Rendu annoté : pastilles numérotées sur un rendu (sol recréé et reflet, ombre de contact,

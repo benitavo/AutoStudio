@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-coupe.webp
 image_alt: "Quattro immagini della stessa coupé gran turismo grigia: su un piazzale, in uno studio bianco, in uno showroom serale e in uno showroom di concessionario reale"
-image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering AutoStudio: Studio bianco, Showroom serale e uno sfondo personale ricavato dalla foto di uno showroom vuoto."
+image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering VirtuAuto: Studio bianco, Showroom serale e uno sfondo personale ricavato dalla foto di uno showroom vuoto."
 ---
 
 Le viste esterne fanno cliccare sull'annuncio. I dettagli fanno telefonare. Un acquirente che ha già scelto il modello confronta più esemplari: questo ha il tetto apribile? I sedili sono in pelle o in tessuto? Il graffio di cui si parla è grande o piccolo? Le **foto dei dettagli dell'auto nell'annuncio** sono le risposte a queste domande.
@@ -81,7 +81,7 @@ I dettagli vanno dopo le viste esterne, gli interni, il cruscotto e il bagagliai
 
 ## Dettagli reali, sfondo generato
 
-Le viste esterne possono avere uno sfondo generato, come la coupé grigia nella griglia in cima a questa guida, collocata da AutoStudio in Studio bianco, Showroom serale e in uno showroom reale usato come sfondo personale. I dettagli, invece, restano foto reali: sono la prova dello stato dell'auto.
+Le viste esterne possono avere uno sfondo generato, come la coupé grigia nella griglia in cima a questa guida, collocata da VirtuAuto in Studio bianco, Showroom serale e in uno showroom reale usato come sfondo personale. I dettagli, invece, restano foto reali: sono la prova dello stato dell'auto.
 
 Anzi, quando usi uno sfondo generato per le viste esterne, controlla nei rendering proprio i dettagli che hai fotografato da vicino: badge, loghi, cerchi, fari. Devono essere identici. La guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia) contiene la lista completa.
 
@@ -104,4 +104,4 @@ Sì, se un acquirente attento li noterebbe alla visita. Mostrarli prima evita di
 
 ---
 
-*I dettagli restano reali, le viste esterne possono avere uno sfondo all'altezza. Carica una foto della tua auto su AutoStudio: i primi rendering sono gratuiti, senza carta.*
+*I dettagli restano reali, le viste esterne possono avere uno sfondo all'altezza. Carica una foto della tua auto su VirtuAuto: i primi rendering sono gratuiti, senza carta.*

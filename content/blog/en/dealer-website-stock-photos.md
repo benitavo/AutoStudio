@@ -6,7 +6,7 @@ ref: dealer-website
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Marketing
 tags: [website, stock pages, photos, page speed]
 targetKeyword: dealer website stock photos
@@ -41,7 +41,7 @@ The list is a grid of main images, like a marketplace results page.
 - **Show the key facts** under each image: price, year, mileage, fuel, gearbox.
 - **Remove sold cars promptly**, or mark them clearly as sold.
 
-The image at the top of this article is a real AutoStudio render: a black SUV in the black studio backdrop. A dark, uniform setting like this works well for a grid of premium cars; a lighter one suits everyday stock. The choice matters less than applying it consistently.
+The image at the top of this article is a real VirtuAuto render: a black SUV in the black studio backdrop. A dark, uniform setting like this works well for a grid of premium cars; a lighter one suits everyday stock. The choice matters less than applying it consistently.
 
 ## The car page
 
@@ -74,7 +74,7 @@ Buyers often move between a marketplace listing and your website. Anything that 
 - **The same description and history.**
 - **The same status**: a car sold on your website but still live on a marketplace, or the reverse, wastes everyone's time.
 
-The simplest way to keep photos consistent is to process them once and reuse them everywhere. With AutoStudio, all the views of one car are processed as a batch with the same backdrop and downloaded in one file; those same files then go to your website, AutoTrader and your other channels. Our guide on [AutoTrader car photos](/en/guides/autotrader-car-photos) covers the specifics of the UK's main marketplace.
+The simplest way to keep photos consistent is to process them once and reuse them everywhere. With VirtuAuto, all the views of one car are processed as a batch with the same backdrop and downloaded in one file; those same files then go to your website, AutoTrader and your other channels. Our guide on [AutoTrader car photos](/en/guides/autotrader-car-photos) covers the specifics of the UK's main marketplace.
 
 > **From the field** Once a month, open five random cars on your website on a phone with mobile data rather than office Wi-Fi. Slow galleries, missing photos and sold cars still listed show up very quickly that way.
 
@@ -103,4 +103,4 @@ Use descriptive page titles with the make, model and your location, describe ima
 
 ---
 
-*Want your website stock to look as good as your best listing? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want your website stock to look as good as your best listing? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

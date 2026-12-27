@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-noir.webp
 image_alt: "Un grande SUV di lusso nero in uno studio nero con un grande pannello luminoso a soffitto e pavimento scuro lucido"
-image_legende: "Un rendering AutoStudio nello sfondo Studio nero (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). I riflessi sulla carrozzeria corrispondono al nuovo sfondo."
+image_legende: "Un rendering VirtuAuto nello sfondo Studio nero (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). I riflessi sulla carrozzeria corrispondono al nuovo sfondo."
 ---
 
 Una carrozzeria lucida è uno specchio. Riflette il cielo, gli edifici, le altre auto, gli alberi, e spesso il fotografo stesso. Sulle auto chiare i riflessi si notano poco; sulle auto nere, blu scuro o grigio antracite diventano il soggetto della foto. Sapere come **evitare i riflessi nelle foto auto** è una delle competenze più utili per chi fotografa lo stock.
@@ -91,7 +91,7 @@ Per le auto nere e scure, tutti i consigli valgono il doppio. In più:
 
 Se sostituisci lo sfondo dopo lo scatto, i riflessi diventano un tema diverso. Un'auto collocata in un nuovo ambiente che riflette ancora il vecchio (alberi, palazzi) sembra incollata. È il limite principale del ritaglio classico, spiegato nella guida sulle [ombre realistiche quando si cambia lo sfondo](/it/guides/ombra-realistica-auto-cambiare-sfondo).
 
-AutoStudio produce un rendering in cui luce, ombra a terra e riflessi sono coerenti con il nuovo sfondo, come nel SUV nero in cima a questa guida, nello sfondo Studio nero. Puoi anche chiedere un ritocco in una frase, per esempio "riduci i riflessi sul parabrezza": una richiesta che cambierebbe l'auto non viene applicata, e ogni ritocco crea una nuova versione. Rileggi sempre il risultato, come spiegato nella guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia).
+VirtuAuto produce un rendering in cui luce, ombra a terra e riflessi sono coerenti con il nuovo sfondo, come nel SUV nero in cima a questa guida, nello sfondo Studio nero. Puoi anche chiedere un ritocco in una frase, per esempio "riduci i riflessi sul parabrezza": una richiesta che cambierebbe l'auto non viene applicata, e ogni ritocco crea una nuova versione. Rileggi sempre il risultato, come spiegato nella guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia).
 
 Lo scatto di partenza conta comunque: un riflesso che nasconde un difetto, o il fotografo visibile nella portiera, vanno evitati al momento dello scatto.
 
@@ -108,4 +108,4 @@ Quasi sempre sì. La luce è morbida e i riflessi sono uniformi, senza macchie b
 
 ---
 
-*Hai un'auto scura difficile da fotografare? Carica una vista esterna su AutoStudio e guarda come luce e riflessi seguono il nuovo sfondo: i primi rendering sono gratuiti, senza carta.*
+*Hai un'auto scura difficile da fotografare? Carica una vista esterna su VirtuAuto e guarda come luce e riflessi seguono il nuovo sfondo: i primi rendering sono gratuiti, senza carta.*

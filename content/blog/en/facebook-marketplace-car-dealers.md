@@ -6,7 +6,7 @@ ref: facebook-marketplace
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Marketing
 tags: [Facebook Marketplace, social media, listings, dealers]
 targetKeyword: facebook marketplace car dealers
@@ -36,7 +36,7 @@ It also works in your favour: many Marketplace buyers are wary of private seller
 On Marketplace, listings appear as a grid of square thumbnails in a feed, mixed with sofas, bikes and baby clothes. The first photo has to say "car" and "professional" in a fraction of a second.
 
 - **Front three-quarter, whole car in frame**, with enough space around it that a square crop does not cut off the bumpers. Check how your image looks as a square before publishing.
-- **A clean, uncluttered background.** Against the visual noise of the feed, a car on a plain background stands out. The image at the top of this article is a real AutoStudio render of a grey hatchback in the white studio backdrop: on a phone screen, nothing competes with the car.
+- **A clean, uncluttered background.** Against the visual noise of the feed, a car on a plain background stands out. The image at the top of this article is a real VirtuAuto render of a grey hatchback in the white studio backdrop: on a phone screen, nothing competes with the car.
 - **No text, prices or stickers on the image.** Put the facts in the listing fields.
 
 Our guide on [car photo formats for social media](/en/guides/car-photo-sizes-social-media) explains how to crop without cutting the car.
@@ -85,7 +85,7 @@ Marketplace generates a lot of messages, many of them one-line "is this still av
 
 ## Making it part of the routine
 
-Marketplace works best as one channel among others, fed by the same photos and descriptions as your main listings. Process all the photos of a car once, with one backdrop, and reuse them everywhere. AutoStudio processes a whole set as a batch with the same backdrop and lets you download everything in one file, so the Marketplace listing uses exactly the same pictures as your website. Our articles on [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity) and [the used car listing checklist](/en/blog/used-car-listing-checklist) help keep every channel consistent.
+Marketplace works best as one channel among others, fed by the same photos and descriptions as your main listings. Process all the photos of a car once, with one backdrop, and reuse them everywhere. VirtuAuto processes a whole set as a batch with the same backdrop and lets you download everything in one file, so the Marketplace listing uses exactly the same pictures as your website. Our articles on [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity) and [the used car listing checklist](/en/blog/used-car-listing-checklist) help keep every channel consistent.
 
 ## Frequently asked questions
 
@@ -103,4 +103,4 @@ No. Use the price field. Text on images clutters the feed and goes out of date w
 
 ---
 
-*Want your cars to stand out in the Marketplace feed? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want your cars to stand out in the Marketplace feed? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

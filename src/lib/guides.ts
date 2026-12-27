@@ -39,7 +39,7 @@ export interface GuideFrontmatter {
   auteur: string
   image: string
   image_alt: string
-  /** What the illustration is, said under it: a real AutoStudio render, or the photo before. */
+  /** What the illustration is, said under it: a real VirtuAuto render, or the photo before. */
   image_legende: string
   /** Same value in every language version of a subject; absent on a subject written in one language. */
   ref?: string

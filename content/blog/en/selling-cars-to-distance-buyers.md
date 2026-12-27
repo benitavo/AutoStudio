@@ -6,7 +6,7 @@ ref: remote-buyers
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Used car sales
 tags: [distance selling, delivery, buyers, trust]
 targetKeyword: selling cars to distance buyers
@@ -71,7 +71,7 @@ A distant buyer is also checking the seller. They cannot see your premises, so s
 - Use the same presentation across your website and every marketplace, so the buyer who looks you up finds a coherent business.
 - Make the contact details, opening hours and address easy to find.
 
-The image at the top of this article is a real AutoStudio render: a black SUV placed in the evening showroom backdrop. A clean, consistent setting helps the first impression; it does not replace the condition photos, which must show the car as it is. If you use a generated background, say so in the listing and keep the car exactly as photographed.
+The image at the top of this article is a real VirtuAuto render: a black SUV placed in the evening showroom backdrop. A clean, consistent setting helps the first impression; it does not replace the condition photos, which must show the car as it is. If you use a generated background, say so in the listing and keep the car exactly as photographed.
 
 > **From the field** Before agreeing a sale at a distance, send the buyer a short video of the car started from cold that morning. It answers the question most of them are too polite to ask.
 
@@ -104,4 +104,4 @@ No, as long as the car itself is unchanged, the listing says the background was 
 
 ---
 
-*Want a cleaner first impression for buyers who cannot visit? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want a cleaner first impression for buyers who cannot visit? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

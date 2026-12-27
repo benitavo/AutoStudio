@@ -5,7 +5,7 @@ Mission autonome du 21/11/2026. Aucun blocage d'arrêt : rien n'a demandé de so
 est poussée sur `Rbd-Antoine/AutoStudio` ; rien n'est fusionné dans `main`.
 
 **En une phrase** : l'accueil est désormais une seule scène, une vraie photo de client puis son vrai
-rendu AutoStudio, que le scroll parcourt en 5 chapitres. Le site est complet et fonctionne de bout
+rendu VirtuAuto, que le scroll parcourt en 5 chapitres. Le site est complet et fonctionne de bout
 en bout, mais il plafonne à **5/10 en moyenne** selon les juges, loin des 8/10 visés. Les deux causes
 principales : l'absence de modèle 3D libre utilisable, et la règle que je me suis imposée de ne
 jamais embellir la voiture (voir « Décisions importantes »).
@@ -14,7 +14,7 @@ jamais embellir la voiture (voir « Décisions importantes »).
 
 Retour de Benoit : les fonds font « cheap ». Budget accordé : +1,50 € (total 4,50 €).
 - **Nouveaux fonds de l'éditeur** (produit) : Showroom lumière, Studio noir, Studio blanc, Showroom du
-  soir, générés pour AutoStudio (`render.ts --scene=fond-*`, `public/background/*.jpg`) : plus de réserve
+  soir, générés pour VirtuAuto (`render.ts --scene=fond-*`, `public/background/*.jpg`) : plus de réserve
   de licence Freepik. `src/lib/carBackgrounds.ts` remplace les quatre anciens ; vérifié de bout en bout
   par un vrai rendu via la route locale (17 s).
 - **Rendus HD** des 4 voitures premium sur ces fonds. Dans ces vrais intérieurs, le modèle réduit souvent
@@ -24,7 +24,7 @@ Retour de Benoit : les fonds font « cheap ». Budget accordé : +1,50 € (tota
   Aucun emblème ajouté (vérifié au zoom).
 - **Accueil** : la scène 3D allume le Showroom du soir (bandeau LED, lattes de bois, corniche du plafond) ;
   nouvelle section « Cinq photos. Une minute. » (lot de 4 voitures, un même décor) et calculateur de temps
-  gagné sur les chiffres du garagiste, hypothèse affichée (2 min par véhicule avec AutoStudio).
+  gagné sur les chiffres du garagiste, hypothèse affichée (2 min par véhicule avec VirtuAuto).
 - Guides : les 12 images de rendus refaites sur les nouveaux fonds, légendes réécrites. Le guide utilisateur
   et la FAQ présentent les nouveaux fonds. L'article de blog « quel fond pour quelle voiture » décrit
   encore les décors en général (hangar, pièce vide, néon) : à reprendre si besoin.
@@ -134,7 +134,7 @@ Budget donné : 3 € de clé Gemini. **Dépense estimée : 0,65 €** (13 appel
 - **Ancienne accueil** conservée dans `_legacy/HomeLegacy.tsx`. Pour revenir en arrière, une ligne
   suffit dans `page.tsx` (la procédure est écrite en tête du fichier).
 - **Navigation et pied de page** : la navigation globale s'efface sur l'accueil, qui a son propre
-  en-tête. Le pied de page y prend une variante sombre, avec le mot-symbole AutoStudio.
+  en-tête. Le pied de page y prend une variante sombre, avec le mot-symbole VirtuAuto.
 - **Documents** : `DESIGN.md` (direction, palette, typographies, interdits), `ASSETS.md`
   (provenance et licences), `JOURNAL.md` (toutes les décisions et tous les tours notés).
 
@@ -215,7 +215,7 @@ Mesuré sur le build de production avec Lighthouse 12.2.1 en mobile simulé
 
 ## Les 5 prochaines améliorations recommandées
 
-1. ~~Produire le même véhicule sur les 4 décors avec AutoStudio lui-même~~ : **fait le 22/11**
+1. ~~Produire le même véhicule sur les 4 décors avec VirtuAuto lui-même~~ : **fait le 22/11**
    (voir plus haut). Reste à faire juger de nouveau les chapitres 2 et 3 sur cette matière.
 2. **Afficher le bandeau cookies dès le rendu serveur.** Le consentement est dans un cookie, que le
    serveur peut lire. Le LCP passerait sous 2 s en première visite.

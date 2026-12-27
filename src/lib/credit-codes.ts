@@ -1,4 +1,4 @@
-// Codes that raise a new subscription's FIRST month of credits. They are AutoStudio codes, not Stripe Promotion Codes, for two reasons:
+// Codes that raise a new subscription's FIRST month of credits. They are VirtuAuto codes, not Stripe Promotion Codes, for two reasons:
 //   - a Stripe code must carry a price discount, and these change credits, not the price;
 //   - while a price promo is live on a plan (PricingConfig.promo*), checkout applies it
 //     automatically, and Stripe then refuses to let the customer type any other code.

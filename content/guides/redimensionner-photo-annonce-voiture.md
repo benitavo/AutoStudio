@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/citadine/showroom-lumiere.webp
 image_alt: "Une citadine grise dans un showroom lumineux, grandes baies vitrées, sol clair brillant et panneau mural en bois"
-image_legende: "Un rendu AutoStudio de la citadine dans le décor Showroom lumière (photo de départ : un exemple généré, pris comme sur un parc), en paysage."
+image_legende: "Un rendu VirtuAuto de la citadine dans le décor Showroom lumière (photo de départ : un exemple généré, pris comme sur un parc), en paysage."
 ---
 
 Une photo prise avec un téléphone récent pèse souvent plusieurs mégaoctets et compte des millions de pixels. C'est beaucoup plus que ce qu'une annonce affiche, et parfois plus que ce qu'une plateforme accepte. À l'inverse, une photo trop compressée devient floue, pixelisée, et la voiture paraît de mauvaise qualité. Savoir **redimensionner une photo d'annonce de voiture**, et la compresser correctement, permet d'avoir des images nettes, rapides à charger et acceptées partout.
@@ -50,7 +50,7 @@ Quelques règles valables partout :
 - **JPEG** : le format universel, accepté partout. Bon compromis entre qualité et poids.
 - **PNG** : sans perte, mais lourd pour une photo. À réserver aux logos et aux images avec transparence.
 - **WebP** : plus léger que le JPEG à qualité comparable, de plus en plus accepté, et très utile sur un site internet. Vérifiez qu'il est accepté par chaque plateforme.
-- **HEIC** : le format par défaut des iPhone récents. Pratique pour stocker, mais pas toujours accepté par les plateformes. AutoStudio l'accepte en entrée ; pour publier ailleurs, exportez en JPEG.
+- **HEIC** : le format par défaut des iPhone récents. Pratique pour stocker, mais pas toujours accepté par les plateformes. VirtuAuto l'accepte en entrée ; pour publier ailleurs, exportez en JPEG.
 
 Notre guide pour [photographier une voiture au smartphone](/guides/photo-voiture-smartphone) explique comment régler le format de capture sur iPhone.
 
@@ -78,7 +78,7 @@ C'est la règle la plus importante. Rangez les photos d'origine dans le dossier 
 - répondre à un acheteur qui demande une photo en meilleure qualité ;
 - vérifier un rendu retouché par rapport à la photo réelle.
 
-AutoStudio produit des rendus en haute définition, téléchargeables tels quels. Gardez-les aussi comme « originaux » de vos rendus, et créez à partir d'eux les versions allégées pour chaque usage.
+VirtuAuto produit des rendus en haute définition, téléchargeables tels quels. Gardez-les aussi comme « originaux » de vos rendus, et créez à partir d'eux les versions allégées pour chaque usage.
 
 ## Le poids et le site du garage
 
@@ -95,8 +95,8 @@ Cela dépend de chaque plateforme, et leurs recommandations évoluent. Consultez
 Si elles dépassent le poids accepté, oui, avec une qualité élevée. Sinon, la plateforme s'en charge ; évitez simplement de compresser plusieurs fois.
 
 **Le format HEIC de l'iPhone est-il accepté partout ?**
-Non. Exportez en JPEG pour les plateformes qui ne l'acceptent pas. AutoStudio accepte le HEIC en entrée.
+Non. Exportez en JPEG pour les plateformes qui ne l'acceptent pas. VirtuAuto accepte le HEIC en entrée.
 
 ---
 
-*Importez vos photos telles quelles, JPG, PNG ou HEIC, dans AutoStudio, et téléchargez des rendus en haute définition. Les premiers rendus sont offerts, sans carte bancaire.*
+*Importez vos photos telles quelles, JPG, PNG ou HEIC, dans VirtuAuto, et téléchargez des rendus en haute définition. Les premiers rendus sont offerts, sans carte bancaire.*

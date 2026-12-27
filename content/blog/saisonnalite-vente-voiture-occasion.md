@@ -6,7 +6,7 @@ ref: seasonality
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Vente VO
 tags: [saisonnalité, stock VO, marketing, annonce]
 targetKeyword: saisonnalité vente voiture occasion
@@ -67,7 +67,7 @@ Les équipements saisonniers méritent une place dans le titre ou les premières
 
 La tentation est de photographier un cabriolet au soleil et un 4x4 dans la neige. Si vous le pouvez, ce n'est pas interdit. Mais ces mises en scène ont deux défauts : elles dépendent de la météo du jour, et elles vieillissent mal (un 4x4 photographié dans la neige qui est encore en ligne en avril paraît oublié).
 
-Un décor intérieur, studio ou showroom, ne vieillit pas. L'image en tête de cet article montre un rendu AutoStudio d'une berline dans le Showroom du soir : cette photo peut rester en ligne en toute saison. Gardez le même décor que le reste de votre stock pour préserver votre [identité visuelle](/blog/identite-visuelle-annonces-garage).
+Un décor intérieur, studio ou showroom, ne vieillit pas. L'image en tête de cet article montre un rendu VirtuAuto d'une berline dans le Showroom du soir : cette photo peut rester en ligne en toute saison. Gardez le même décor que le reste de votre stock pour préserver votre [identité visuelle](/blog/identite-visuelle-annonces-garage).
 
 ### Les photos de détail : là où la saison s'exprime
 
@@ -101,4 +101,4 @@ Non, si elles ont été prises dans un décor neutre. Refaites-les si elles trah
 
 ---
 
-*Préparez vos véhicules de saison à l'avance : essayez AutoStudio sur leurs vues extérieures, dans un décor qui ne vieillit pas. Les premiers rendus sont offerts, sans carte bancaire.*
+*Préparez vos véhicules de saison à l'avance : essayez VirtuAuto sur leurs vues extérieures, dans un décor qui ne vieillit pas. Les premiers rendus sont offerts, sans carte bancaire.*

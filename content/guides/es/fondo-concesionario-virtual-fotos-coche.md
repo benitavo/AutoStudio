@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-berline.webp
 image_alt: "Cuadrícula de cuatro imágenes de una berlina eléctrica blanca: la foto de partida en una campa, y los renders en showroom luminoso, estudio negro y showroom nocturno"
-image_legende: "La misma berlina blanca: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de AutoStudio en Showroom luminoso, Estudio negro y Showroom nocturno."
+image_legende: "La misma berlina blanca: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de VirtuAuto en Showroom luminoso, Estudio negro y Showroom nocturno."
 ---
 
 Un **fondo de concesionario virtual para fotos de coche** coloca el vehículo, fotografiado en cualquier sitio, en un entorno de exposición: suelo pulido, ventanales, paredes cuidadas. Bien hecho, el coche parece haberse fotografiado allí. Mal hecho, parece pegado: flota, no tiene sombra, refleja la campa de donde viene. Esta guía explica qué es, cuándo tiene sentido y qué lo hace creíble.
@@ -27,7 +27,7 @@ Es un entorno de presentación que sustituye el fondo real de la foto. Hay dos g
 Y dos formas de aplicarlo:
 
 - **Recorte y pegado**: se recorta el coche y se pega sobre una imagen. Rápido, pero la luz, la sombra y los reflejos no cuadran.
-- **Render generativo**: una herramienta redibuja el entorno alrededor del coche, recalculando luz, sombra en el suelo y reflejos. Es lo que hace AutoStudio.
+- **Render generativo**: una herramienta redibuja el entorno alrededor del coche, recalculando luz, sombra en el suelo y reflejos. Es lo que hace VirtuAuto.
 
 ## Cuándo tiene sentido
 
@@ -64,9 +64,9 @@ A través de las ventanillas debe verse el nuevo entorno, no la campa original.
 
 Un coche demasiado grande o pequeño respecto a las puertas, ventanales o mobiliario del fondo rompe la ilusión.
 
-## Cómo lo hace AutoStudio
+## Cómo lo hace VirtuAuto
 
-Subes la foto del coche hecha con el móvil y eliges un fondo: Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno, o tu propio fondo. AutoStudio coloca el coche en ese entorno con luz coherente, sombra en el suelo y reflejos. El modelo está configurado para mantener el coche idéntico: carrocería, pintura, llantas, cristales y matrícula; solo cambia el fondo.
+Subes la foto del coche hecha con el móvil y eliges un fondo: Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno, o tu propio fondo. VirtuAuto coloca el coche en ese entorno con luz coherente, sombra en el suelo y reflejos. El modelo está configurado para mantener el coche idéntico: carrocería, pintura, llantas, cristales y matrícula; solo cambia el fondo.
 
 La imagen de arriba muestra la misma berlina blanca en su foto de partida (un ejemplo generado, tomado en una campa) y en tres fondos: Showroom luminoso, Estudio negro y Showroom nocturno.
 
@@ -79,7 +79,7 @@ Si quieres que los coches aparezcan en tu exposición:
 - **Suelo bien visible**, con espacio para el coche.
 - **Luz uniforme**, sin zonas quemadas en los ventanales.
 
-AutoStudio guarda ese fondo para los siguientes coches.
+VirtuAuto guarda ese fondo para los siguientes coches.
 
 > **Desde el terreno** Fotografía tu exposición vacía a la misma hora del día en que suele haber más luz, con todas las luces interiores encendidas. Es la foto que se repetirá en todos tus anuncios: merece diez minutos de cuidado.
 
@@ -114,4 +114,4 @@ Sí, una frase en el anuncio basta. El coche debe ser idéntico al real.
 
 ---
 
-*Prueba los cuatro fondos de AutoStudio, o el de tu propia exposición, con la foto de un coche de tu stock. Los primeros renders son gratis, sin tarjeta.*
+*Prueba los cuatro fondos de VirtuAuto, o el de tu propia exposición, con la foto de un coche de tu stock. Los primeros renders son gratis, sin tarjeta.*

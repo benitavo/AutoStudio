@@ -6,7 +6,7 @@ ref: time-to-online
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Métier
 tags: [stock VO, organisation, délai, préparation]
 targetKeyword: délai mise en ligne véhicule occasion
@@ -65,7 +65,7 @@ C'est l'étape la plus souvent repoussée, parce qu'elle dépend de la météo, 
 - **un emplacement défini**, toujours le même ;
 - **une méthode écrite** pour que n'importe qui dans l'équipe puisse photographier : voir notre article sur [le protocole photo de l'équipe](/blog/protocole-photo-equipe-concession).
 
-Le décor n'est plus un motif d'attente : une photo prise sur le parc, même par temps gris, peut être placée dans un showroom ou un studio avec AutoStudio, en général en moins d'une minute par photo, ou en lot pour toutes les vues d'une voiture. La voiture reste celle de la photo, et chaque rendu se relit avant publication.
+Le décor n'est plus un motif d'attente : une photo prise sur le parc, même par temps gris, peut être placée dans un showroom ou un studio avec VirtuAuto, en général en moins d'une minute par photo, ou en lot pour toutes les vues d'une voiture. La voiture reste celle de la photo, et chaque rendu se relit avant publication.
 
 ### Préparer l'annonce en parallèle
 
@@ -100,4 +100,4 @@ Les photos d'arrivée, oui, comme trace. Les photos de l'annonce, non : une voit
 
 ---
 
-*Supprimez l'attente liée au décor : essayez AutoStudio sur les photos de votre prochaine voiture préparée, en lot si vous voulez. Les premiers rendus sont offerts, sans carte bancaire.*
+*Supprimez l'attente liée au décor : essayez VirtuAuto sur les photos de votre prochaine voiture préparée, en lot si vous voulez. Les premiers rendus sont offerts, sans carte bancaire.*

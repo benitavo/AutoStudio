@@ -6,7 +6,7 @@ ref: van-listing
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Foto e annunci
 tags: [furgone, veicolo commerciale, foto, annuncio]
 targetKeyword: foto annuncio furgone usato
@@ -86,7 +86,7 @@ Un furgone che ha lavorato ha graffi, ammaccature sulle porte posteriori, segni 
 
 Un furgone fotografato tra le altre auto del piazzale, o davanti a un muro di cantiere, comunica poca cura. Uno sfondo neutro rende l'annuncio più leggibile e mette in risalto il veicolo.
 
-Con AutoStudio puoi fotografare il furgone dove si trova e sostituire lo sfondo delle viste esterne con uno studio bianco, uno studio nero, uno showroom o una foto del tuo piazzale o della tua officina. Il veicolo resta identico, scritte e adesivi compresi. Le foto del vano di carico e della cabina sono foto di interni: restano quelle reali. E se hai un piazzale ordinato, lo puoi usare come sfondo personale, come spiegato nell'articolo per il [commerciante senza showroom](/it/blog/commerciante-auto-senza-showroom).
+Con VirtuAuto puoi fotografare il furgone dove si trova e sostituire lo sfondo delle viste esterne con uno studio bianco, uno studio nero, uno showroom o una foto del tuo piazzale o della tua officina. Il veicolo resta identico, scritte e adesivi compresi. Le foto del vano di carico e della cabina sono foto di interni: restano quelle reali. E se hai un piazzale ordinato, lo puoi usare come sfondo personale, come spiegato nell'articolo per il [commerciante senza showroom](/it/blog/commerciante-auto-senza-showroom).
 
 ## La descrizione che accompagna le foto
 
@@ -115,4 +115,4 @@ Sì, lo sfondo cambia e il veicolo resta com'è, scritte comprese. Se le scritte
 
 ---
 
-*Hai un furgone da mettere online? Carica una foto su AutoStudio e prova uno sfondo neutro per le viste esterne: i primi rendering sono gratuiti, senza carta.*
+*Hai un furgone da mettere online? Carica una foto su VirtuAuto e prova uno sfondo neutro per le viste esterne: i primi rendering sono gratuiti, senza carta.*

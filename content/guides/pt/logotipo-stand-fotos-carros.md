@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-fond-perso.webp
 image_alt: "Grelha de quatro imagens: um showroom de stand vazio, um coupé cinzento num parque, o mesmo coupé colocado nesse showroom e o coupé num estúdio branco"
-image_legende: "A fotografia de um showroom vazio usada como fundo próprio, o coupé no parque (exemplo gerado, tirado como um stand faria) e duas imagens AutoStudio: o coupé nesse showroom e no estúdio branco. O logótipo, quando definido, é acrescentado no canto escolhido."
+image_legende: "A fotografia de um showroom vazio usada como fundo próprio, o coupé no parque (exemplo gerado, tirado como um stand faria) e duas imagens VirtuAuto: o coupé nesse showroom e no estúdio branco. O logótipo, quando definido, é acrescentado no canto escolhido."
 ---
 
 O logótipo nas fotografias de viaturas tem uma função simples: lembrar ao comprador quem vende. Quando as fotografias circulam (partilhadas, guardadas, vistas fora do anúncio), o logótipo leva o nome do stand com elas. Mas mal colocado, demasiado grande ou demasiado visível, estraga a imagem e tapa o que o comprador quer ver.
@@ -71,7 +71,7 @@ Num software de edição de imagem, colocar o logótipo em cada fotografia. Func
 
 Muitas ferramentas permitem aplicar o mesmo logótipo a várias fotografias, com o mesmo tamanho e a mesma posição.
 
-### No AutoStudio
+### No VirtuAuto
 
 O logótipo é acrescentado uma vez no kit de marca e colocado em cada imagem no canto escolhido. É colocado por código, não desenhado pela IA: fica sempre igual, nítido e sem deformação. Combinado com o seu próprio fundo, como o showroom da imagem acima, dá anúncios com a identidade completa do stand.
 
@@ -100,4 +100,4 @@ PNG com fundo transparente, numa versão clara e numa escura, para se adaptar ao
 
 ---
 
-*Acrescente o seu logótipo ao kit de marca do AutoStudio e veja-o colocado no canto que escolher, em cada imagem. As primeiras imagens são grátis, sem cartão bancário.*
+*Acrescente o seu logótipo ao kit de marca do VirtuAuto e veja-o colocado no canto que escolher, em cada imagem. As primeiras imagens são grátis, sem cartão bancário.*

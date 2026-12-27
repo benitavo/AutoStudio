@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-suv.webp
 image_alt: "Grelha de quatro imagens do mesmo SUV de luxo preto: no parque, no estúdio preto, no estúdio branco e no showroom noturno"
-image_legende: "O SUV preto na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens AutoStudio: estúdio preto, estúdio branco, showroom noturno. A bagageira, como o interior, fica em fotografia real."
+image_legende: "O SUV preto na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens VirtuAuto: estúdio preto, estúdio branco, showroom noturno. A bagageira, como o interior, fica em fotografia real."
 ---
 
 Para muitos compradores, a bagageira é um critério de escolha tão importante como o motor. Uma família quer saber se o carrinho de bebé cabe. Quem viaja quer saber se as malas cabem. Quem tem um cão quer ver se há espaço para a caixa de transporte. E o anúncio responde muitas vezes com uma fotografia tirada à pressa, de cima, com a bagageira meio cheia.
@@ -70,7 +70,7 @@ A bagageira de um usado tem marcas: riscos na soleira, alcatifa gasta, plástico
 
 ## E o novo cenário?
 
-As fotografias da bagageira são tiradas com a porta traseira aberta e o enquadramento centrado no interior. Não precisam de novo cenário: o que interessa é o espaço, não o fundo. No AutoStudio, as fotografias de interior são mantidas tal como foram tiradas e não consomem créditos.
+As fotografias da bagageira são tiradas com a porta traseira aberta e o enquadramento centrado no interior. Não precisam de novo cenário: o que interessa é o espaço, não o fundo. No VirtuAuto, as fotografias de interior são mantidas tal como foram tiradas e não consomem créditos.
 
 O novo cenário serve para as vistas exteriores, como mostra a imagem acima: o mesmo SUV preto, fotografado no parque, colocado em três cenários diferentes. Se optar por um cenário, aplique-o a todas as vistas exteriores da viatura. Os interiores, incluindo a bagageira, ficam reais.
 
@@ -105,4 +105,4 @@ Sim, se existir: levante o piso e fotografe-o. Se a viatura tiver apenas um kit 
 
 ---
 
-*Para as vistas exteriores da mesma viatura, experimente o AutoStudio: o mesmo cenário em todas, a bagageira e o interior mantidos tal como estão. As primeiras imagens são grátis, sem cartão bancário.*
+*Para as vistas exteriores da mesma viatura, experimente o VirtuAuto: o mesmo cenário em todas, a bagageira e o interior mantidos tal como estão. As primeiras imagens são grátis, sem cartão bancário.*

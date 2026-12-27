@@ -11,7 +11,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/photo-annonce-voiture.webp
 image_alt: "Compacte rouge garée le long de la vitrine d’un showroom baigné de lumière du jour"
-image_legende: "Un rendu AutoStudio dans le décor showroom lumière (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
+image_legende: "Un rendu VirtuAuto dans le décor showroom lumière (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
 ---
 
 Dans une liste de résultats, l'acheteur voit des dizaines de vignettes. Il en ouvre quelques-unes. La photo principale de votre annonce a une fraction de seconde pour faire partie de celles-là. Voici dix règles pour qu'elle y arrive, puis pour que le reste de l'annonce transforme le clic en appel.
@@ -38,7 +38,7 @@ La photo grossit tout : traces d'eau, jantes sales, poussière. Le guide du [net
 
 ## 6. Un fond qui ne distrait pas
 
-Le regard doit aller à la voiture, pas à la benne ni aux chariots derrière elle. Si le décor du parc ne convient pas, il peut être remplacé : l'image en tête de ce guide est un rendu AutoStudio, la voiture a été photographiée sur un parc. Voir notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
+Le regard doit aller à la voiture, pas à la benne ni aux chariots derrière elle. Si le décor du parc ne convient pas, il peut être remplacé : l'image en tête de ce guide est un rendu VirtuAuto, la voiture a été photographiée sur un parc. Voir notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
 
 ## 7. Nette, droite, en paysage
 
@@ -85,4 +85,4 @@ Le plus souvent : un angle trop haut, une lumière dure, un fond encombré ou un
 
 ---
 
-*Votre prochaine vignette, dans un décor de studio en quelques secondes : importez une photo dans AutoStudio. Premier rendu offert, sans carte bancaire.*
+*Votre prochaine vignette, dans un décor de studio en quelques secondes : importez une photo dans VirtuAuto. Premier rendu offert, sans carte bancaire.*

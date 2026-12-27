@@ -68,7 +68,7 @@ const config: Config = {
           800: '#5C3404',
           900: '#3F2403',
         },
-        // ── The chart of 14/12/2026 (DESIGN.md), Florelis' "Croquis" in AutoStudio's colours:
+        // ── The chart of 14/12/2026 (DESIGN.md), Florelis' "Croquis" in VirtuAuto's colours:
         //    cream paper, graphite ink, the logo's amber for the one action. Contrasts (WCAG AA,
         //    text): ink on cream 15.6, muted on cream 7.2, ink on action 9.0, amber on cream 6.8,
         //    sand on ink 11.5, cream on ink 15.6. Action and sand are never text on cream. ──

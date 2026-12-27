@@ -6,7 +6,7 @@ ref: listing-checklist
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [anúncio, usados, checklist, stand]
 targetKeyword: checklist anúncio carro usado
@@ -102,7 +102,7 @@ Para imprimir ou colar no escritório:
 9. Quilómetros, cor, versão e equipamento coerentes em todo o anúncio.
 10. O mesmo anúncio em todos os canais.
 
-Se as fotografias de exterior foram tiradas no parque, com outros carros atrás e céu cinzento, é possível tratá-las numa única passagem: o AutoStudio coloca a viatura num dos seus cenários ou numa fotografia do seu próprio stand, sem alterar o carro. Para saber que erros evitar logo na captação, leia também [os erros nas fotos de anúncio de carro](/pt/blog/erros-fotos-anuncio-carro) e o artigo sobre [a identidade visual dos anúncios do stand](/pt/blog/identidade-visual-anuncios-stand).
+Se as fotografias de exterior foram tiradas no parque, com outros carros atrás e céu cinzento, é possível tratá-las numa única passagem: o VirtuAuto coloca a viatura num dos seus cenários ou numa fotografia do seu próprio stand, sem alterar o carro. Para saber que erros evitar logo na captação, leia também [os erros nas fotos de anúncio de carro](/pt/blog/erros-fotos-anuncio-carro) e o artigo sobre [a identidade visual dos anúncios do stand](/pt/blog/identidade-visual-anuncios-stand).
 
 ## Perguntas frequentes
 
@@ -120,4 +120,4 @@ Sim, sobretudo os que não geram contactos. O artigo sobre [como relançar um ca
 
 ---
 
-*Experimente o AutoStudio numa das suas fotografias de parque: escolha um cenário e compare com a original. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto numa das suas fotografias de parque: escolha um cenário e compare com a original. As primeiras imagens são grátis, sem cartão bancário.*

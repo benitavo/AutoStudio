@@ -1,13 +1,13 @@
-# Mise en ligne d'AutoStudio : configuration des tableaux de bord
+# Mise en ligne de VirtuAuto : configuration des tableaux de bord
 
 Tu vas configurer, dans les tableaux de bord ouverts dans ce navigateur, tout ce qu'il faut pour
-mettre en ligne AutoStudio. AutoStudio est un SaaS Next.js : un garagiste importe la photo d'une
+mettre en ligne VirtuAuto. VirtuAuto est un SaaS Next.js : un garagiste importe la photo d'une
 voiture, l'IA remplace l'arrière-plan. Le code est prêt. Il ne reste que des réglages dans Prisma,
 Vercel, le registrar du domaine, Resend, Stripe et Google Cloud. Tu ne modifies aucun code.
 
 ## Informations à utiliser (Benoit les remplit avant de lancer)
 
-- Domaine : `[DOMAINE]` (exemple : `autostudio.fr`, sans `www`)
+- Domaine : `[DOMAINE]` (exemple : `virtuauto.fr`, sans `www`)
 - Registrar du domaine (où sont gérés les DNS) : `[REGISTRAR]`
 - Équipe Vercel qui héberge le projet : `[ÉQUIPE VERCEL]` (dépôt GitHub `Rbd-Antoine/AutoStudio`)
 - Compte Stripe à utiliser : `[COMPTE STRIPE]`
@@ -26,7 +26,7 @@ Si une de ces informations manque encore entre crochets, arrête-toi et demande-
    ou Prisma payante) ; la suppression ou le remplacement d'un élément déjà présent ; un DNS déjà
    utilisé par autre chose ; le compte Stripe s'il contient déjà d'autres produits (Florelis par
    exemple). Ne touche jamais à un projet, un produit ou un domaine qui n'est pas celui
-   d'AutoStudio.
+   de VirtuAuto.
 3. **Pas de paiement de test** avec une vraie carte. Benoit fera lui-même le parcours d'achat.
 4. Avance dans l'ordre ci-dessous. Après chaque section, écris un compte rendu court : fait, en
    attente, bloqué et pourquoi.
@@ -58,7 +58,7 @@ Si une de ces informations manque encore entre crochets, arrête-toi et demande-
    | `AUTH_SECRET` | Génère une valeur aléatoire d'au moins 32 caractères. Une fois en place, ne la change **jamais** : elle signe les sessions et les liens de désinscription. |
    | `NEXTAUTH_URL` | `https://[DOMAINE]` (sans `www` ni barre finale) |
    | `NEXT_PUBLIC_SITE_URL` | `https://[DOMAINE]` |
-   | `EMAIL_FROM` | `AutoStudio <noreply@[DOMAINE]>` |
+   | `EMAIL_FROM` | `VirtuAuto <noreply@[DOMAINE]>` |
    | `NEXT_PUBLIC_CONTACT_EMAIL` | `[EMAIL CONTACT]` |
    | `CRON_SECRET` | Génère une valeur aléatoire de 64 caractères hexadécimaux |
    | `SUPERUSER_EMAILS` | `[EMAILS ADMIN]` |
@@ -85,7 +85,7 @@ Si une de ces informations manque encore entre crochets, arrête-toi et demande-
 2. Chez `[REGISTRAR]`, crée les enregistrements affichés (`resend._domainkey` et `send`, en TXT et
    MX), plus un TXT `_dmarc` de valeur `v=DMARC1; p=none;`.
 3. Clique sur « Verify DNS Records » jusqu'à obtenir le statut **Verified**.
-4. API Keys : crée une clé « AutoStudio production » dans **ce même compte Resend**, puis colle-la
+4. API Keys : crée une clé « VirtuAuto production » dans **ce même compte Resend**, puis colle-la
    dans Vercel sous `RESEND_API_KEY`.
 
 ## 5. Stripe (mode live)
@@ -97,9 +97,9 @@ Vérifie d'abord que tu es dans le compte `[COMPTE STRIPE]` et en **mode live** 
 
    | Produit | Type | Prix | Variable Vercel du `price_…` |
    |---|---|---|---|
-   | AutoStudio Essentiel (100 crédits / mois) | Récurrent mensuel | 39 € | `STRIPE_PRICE_ESSENTIAL` |
-   | AutoStudio Pro (300 crédits / mois) | Récurrent mensuel | 99 € | `STRIPE_PRICE_PRO` |
-   | AutoStudio Business (700 crédits / mois) | Récurrent mensuel | 199 € | `STRIPE_PRICE_BUSINESS` |
+   | VirtuAuto Essentiel (100 crédits / mois) | Récurrent mensuel | 39 € | `STRIPE_PRICE_ESSENTIAL` |
+   | VirtuAuto Pro (300 crédits / mois) | Récurrent mensuel | 99 € | `STRIPE_PRICE_PRO` |
+   | VirtuAuto Business (700 crédits / mois) | Récurrent mensuel | 199 € | `STRIPE_PRICE_BUSINESS` |
    | Pack 50 crédits | Paiement unique | 19 € | `STRIPE_PRICE_PACK_50` |
    | Pack 150 crédits | Paiement unique | 49 € | `STRIPE_PRICE_PACK_150` |
    | Pack 400 crédits | Paiement unique | 99 € | `STRIPE_PRICE_PACK_400` |
@@ -114,8 +114,8 @@ Vérifie d'abord que tu es dans le compte `[COMPTE STRIPE]` et en **mode live** 
    `STRIPE_SECRET_KEY`.
 4. Paramètres, Facturation, Portail client : active le changement de moyen de paiement et
    l'historique des factures.
-5. Paramètres publics de l'entreprise : nom AutoStudio, adresse de contact `[EMAIL CONTACT]`, site
-   `https://[DOMAINE]`, libellé de relevé bancaire `AUTOSTUDIO`. Si ces champs sont déjà remplis
+5. Paramètres publics de l'entreprise : nom VirtuAuto, adresse de contact `[EMAIL CONTACT]`, site
+   `https://[DOMAINE]`, libellé de relevé bancaire `VIRTUAUTO`. Si ces champs sont déjà remplis
    pour une autre activité, demande avant de les changer.
 
 ## 6. Connexion Google (facultative : demande à Benoit s'il la veut maintenant)
@@ -124,7 +124,7 @@ Vérifie d'abord que tu es dans le compte `[COMPTE STRIPE]` et en **mode live** 
    « Application Web ».
    - Origine JavaScript autorisée : `https://[DOMAINE]`
    - URI de redirection autorisé : `https://[DOMAINE]/api/auth/callback/google`
-2. Google Auth Platform, Branding : nom AutoStudio, page d'accueil `https://[DOMAINE]`,
+2. Google Auth Platform, Branding : nom VirtuAuto, page d'accueil `https://[DOMAINE]`,
    confidentialité `https://[DOMAINE]/legal/privacy`, conditions `https://[DOMAINE]/legal/terms`,
    domaine autorisé `[DOMAINE]`. **Sans logo** : un logo déclencherait une vérification par Google.
 3. Audience : statut de publication **En production**.

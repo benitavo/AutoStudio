@@ -68,7 +68,7 @@ export default function ReviewPage() {
         <div className="px-6 lg:px-10 py-8 max-w-[700px]">
           <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Votre avis')}</div>
           <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">{tr('Racontez votre expérience.')}</h1>
-          <p className="text-as-muted mt-2 text-[15px]">{tr('Deux minutes suffisent. Avec votre accord, votre témoignage peut être affiché publiquement sur le site AutoStudio.')}</p>
+          <p className="text-as-muted mt-2 text-[15px]">{tr('Deux minutes suffisent. Avec votre accord, votre témoignage peut être affiché publiquement sur le site VirtuAuto.')}</p>
         </div>
       </section>
 
@@ -99,7 +99,7 @@ export default function ReviewPage() {
                 onChange={e => setQuote(e.target.value)}
                 maxLength={600}
                 rows={5}
-                placeholder={tr('Qu\'est-ce qu\'AutoStudio vous a apporté ?')}
+                placeholder={tr('Qu\'est-ce que VirtuAuto vous a apporté ?')}
                 className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors resize-none"
               />
               <p className="text-xs text-as-muted mt-1.5 text-right">{quote.length}/600</p>
@@ -131,7 +131,7 @@ export default function ReviewPage() {
 
             <label className="flex items-start gap-3 text-sm text-as-muted px-1">
               <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)}
-                className="mt-0.5 w-4 h-4 accent-accent-500" />{tr('J\'accepte que ce témoignage soit affiché publiquement sur le site AutoStudio, après validation.')}</label>
+                className="mt-0.5 w-4 h-4 accent-accent-500" />{tr('J\'accepte que ce témoignage soit affiché publiquement sur le site VirtuAuto, après validation.')}</label>
 
             {error && (
               <p className="text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-4 py-3">{error}</p>

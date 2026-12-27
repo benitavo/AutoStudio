@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-coupe.webp
 image_alt: "Four pictures of a grey grand-tourer coupé with dark wheels: on an outdoor car lot, in a white studio, in an evening showroom and in a dealership showroom"
-image_legende: "A grey coupé: the starting photo on a lot (a generated example, shot the way a dealer would) and three real AutoStudio renders of it in the white studio, the evening showroom and a dealer's own showroom."
+image_legende: "A grey coupé: the starting photo on a lot (a generated example, shot the way a dealer would) and three real VirtuAuto renders of it in the white studio, the evening showroom and a dealer's own showroom."
 ---
 
 The exterior and interior views show the car. Detail photos show what makes this particular car worth buying, and what is wrong with it. They are the shots buyers zoom into, and the ones that turn a vague interest into a phone call. Choosing the right **car detail photos for a listing**, and taking them sharply, is what separates a complete advert from a gallery of general views.
@@ -85,9 +85,9 @@ After the exterior and interior views, a logical order:
 
 ## Detail photos and edited images
 
-Detail photos are condition evidence. They should be kept exactly as taken: no smoothing, no colour shift, no tidying up. In AutoStudio, interior photos uploaded with the rest of a car's set are kept as they are and use no credit.
+Detail photos are condition evidence. They should be kept exactly as taken: no smoothing, no colour shift, no tidying up. In VirtuAuto, interior photos uploaded with the rest of a car's set are kept as they are and use no credit.
 
-The exterior views can be presented in a studio or showroom setting without changing the car. The image at the top of this guide shows a grey coupé: the starting photo on a wet lot and three real AutoStudio renders of it, in the white studio, the evening showroom and a dealer's own empty showroom used as the backdrop. If you use a replaced background, the exterior detail shots taken close to the car (badges, lights, wheels) are usually best left as they are: they show the car, not the setting. Reread every render before publishing, and say in the listing that the background was generated. See [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing).
+The exterior views can be presented in a studio or showroom setting without changing the car. The image at the top of this guide shows a grey coupé: the starting photo on a wet lot and three real VirtuAuto renders of it, in the white studio, the evening showroom and a dealer's own empty showroom used as the backdrop. If you use a replaced background, the exterior detail shots taken close to the car (badges, lights, wheels) are usually best left as they are: they show the car, not the setting. Reread every render before publishing, and say in the listing that the background was generated. See [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing).
 
 ## A quick checklist
 
@@ -115,4 +115,4 @@ Close-up detail photos are best kept as taken. Replaced backgrounds are for the 
 
 ---
 
-*Want your exterior views in a consistent setting, with the details kept as they are? Try AutoStudio on one photo: your first renders are free, and no card is needed.*
+*Want your exterior views in a consistent setting, with the details kept as they are? Try VirtuAuto on one photo: your first renders are free, and no card is needed.*

@@ -6,7 +6,7 @@ ref: dealer-website
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Marketing
 tags: [web, stock, fotos, concesionario]
 targetKeyword: web concesionario fotos stock
@@ -50,7 +50,7 @@ El comprador que pasa de coches.net a tu web tiene que reconocer el mismo coche 
 - **Mismo fondo en las vistas exteriores**. Si usas un fondo propio o un fondo de estudio en los anuncios, úsalo también en la web.
 - **Mismos datos y mismo precio**, salvo que haya una explicación (por ejemplo, una oferta solo en la web, claramente indicada).
 
-Esta coherencia forma parte de [la identidad visual de los anuncios del concesionario](/es/blog/identidad-visual-anuncios-concesionario). La imagen de arriba es un render real de AutoStudio del SUV negro en el fondo Estudio negro, a partir de una foto de ejemplo tomada en una campa: un fondo así, aplicado a todo el stock, da a la web un aspecto homogéneo.
+Esta coherencia forma parte de [la identidad visual de los anuncios del concesionario](/es/blog/identidad-visual-anuncios-concesionario). La imagen de arriba es un render real de VirtuAuto del SUV negro en el fondo Estudio negro, a partir de una foto de ejemplo tomada en una campa: un fondo así, aplicado a todo el stock, da a la web un aspecto homogéneo.
 
 ## La velocidad de carga
 
@@ -83,10 +83,10 @@ La guía para [redimensionar las fotos del anuncio de coche](/es/guides/redimens
 La web se queda atrás cuando actualizarla es un trabajo aparte. Algunas soluciones:
 
 - **Un proveedor de web conectado a tu gestión de stock**, si trabajas con uno.
-- **Un único lote de fotos por coche**, el mismo para los portales y la web. Con AutoStudio, las vistas de un coche (hasta 20) se procesan juntas y se descargan en un solo archivo, listas para subir a todos los canales.
+- **Un único lote de fotos por coche**, el mismo para los portales y la web. Con VirtuAuto, las vistas de un coche (hasta 20) se procesan juntas y se descargan en un solo archivo, listas para subir a todos los canales.
 - **Una persona responsable** de retirar los vendidos el mismo día.
 
-AutoStudio no publica en tu web ni en los portales: genera las fotos, y tú las subes donde quieras.
+VirtuAuto no publica en tu web ni en los portales: genera las fotos, y tú las subes donde quieras.
 
 ## Preguntas frecuentes
 
@@ -99,9 +99,9 @@ Depende de tu plantilla web. Lo importante es redimensionar y comprimir para que
 **¿Hay que poner el logo en las fotos de la web?**
 Es opcional. Si lo haces, que sea discreto y en la misma esquina en todas las fotos.
 
-**¿AutoStudio publica los coches en mi web?**
-No. AutoStudio genera las fotos con el nuevo fondo; las descargas y las subes a tu web y a los portales.
+**¿VirtuAuto publica los coches en mi web?**
+No. VirtuAuto genera las fotos con el nuevo fondo; las descargas y las subes a tu web y a los portales.
 
 ---
 
-*Da a tu web un stock homogéneo: sube las fotos de un coche a AutoStudio y descárgalas con el mismo fondo. Los primeros renders son gratis, sin tarjeta.*
+*Da a tu web un stock homogéneo: sube las fotos de un coche a VirtuAuto y descárgalas con el mismo fondo. Los primeros renders son gratis, sin tarjeta.*

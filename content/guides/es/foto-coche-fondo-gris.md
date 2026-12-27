@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-studio-blanc.webp
 image_alt: "Cuadrícula de cuatro coches en un estudio blanco con panel de luz en el techo y suelo claro: una berlina blanca, un compacto gris, un compacto rojo y un SUV negro"
-image_legende: "Cuatro renders reales de AutoStudio en el fondo Estudio blanco, cada uno a partir de una foto de ejemplo generada, tomada como lo haría un vendedor en la campa."
+image_legende: "Cuatro renders reales de VirtuAuto en el fondo Estudio blanco, cada uno a partir de una foto de ejemplo generada, tomada como lo haría un vendedor en la campa."
 ---
 
 El fondo blanco es el clásico de catálogo y el negro el de las fotos espectaculares. Entre los dos queda una opción que se usa menos y que muchas veces funciona mejor: la **foto de coche con fondo gris o neutro**. No compite con el coche, no lo apaga, y sirve para casi todos los colores. Esta guía explica cuándo es la mejor elección y cómo conseguirla.
@@ -25,7 +25,7 @@ Un fondo funciona cuando el coche se separa bien de él:
 - **Un coche negro o gris oscuro sobre fondo negro** pierde el volumen: solo se ven los reflejos.
 - **Un coche de color vivo** (rojo, azul, amarillo) destaca en casi cualquier fondo.
 
-La imagen de arriba muestra cuatro coches en el fondo Estudio blanco de AutoStudio. Compara cómo se separa cada color del fondo: el rojo y el negro contrastan por naturaleza con un estudio claro, mientras que en la berlina blanca son la sombra en el suelo y la luz del techo las que marcan la forma.
+La imagen de arriba muestra cuatro coches en el fondo Estudio blanco de VirtuAuto. Compara cómo se separa cada color del fondo: el rojo y el negro contrastan por naturaleza con un estudio claro, mientras que en la berlina blanca son la sombra en el suelo y la luz del techo las que marcan la forma.
 
 ## Cuándo un fondo gris o neutro es mejor
 
@@ -57,7 +57,7 @@ Un estudio con fondo infinito permite cualquier tono, pero requiere espacio, ilu
 
 ### Con un fondo generado
 
-AutoStudio propone cuatro fondos (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno) y la opción de tu propio fondo. Para un resultado neutro:
+VirtuAuto propone cuatro fondos (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno) y la opción de tu propio fondo. Para un resultado neutro:
 
 - **El Estudio blanco** da un aspecto claro y sobrio; con su suelo claro y su luz de techo, la sombra separa el coche del fondo.
 - **Tu propio fondo**: si tienes una nave o una pared gris presentable, fotografíala vacía y úsala como fondo. Todos tus coches aparecerán en ese entorno neutro, con luz y sombra coherentes.
@@ -99,4 +99,4 @@ Sí, y es lo recomendable. Elige uno que funcione con los colores más frecuente
 
 ---
 
-*Compara fondos con tus propios coches: sube una foto a AutoStudio y prueba varios. Los primeros renders son gratis, sin tarjeta.*
+*Compara fondos con tus propios coches: sube una foto a VirtuAuto y prueba varios. Los primeros renders son gratis, sin tarjeta.*

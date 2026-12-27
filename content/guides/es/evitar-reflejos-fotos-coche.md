@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-noir.webp
 image_alt: "SUV grande de lujo negro en un estudio negro con una gran caja de luz en el techo y suelo oscuro brillante"
-image_legende: "Un render de AutoStudio en el fondo Estudio negro (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Los reflejos de la carrocería corresponden al nuevo entorno."
+image_legende: "Un render de VirtuAuto en el fondo Estudio negro (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Los reflejos de la carrocería corresponden al nuevo entorno."
 ---
 
 Una carrocería bien pulida es un espejo. Refleja la fachada del concesionario, los coches de al lado, el cielo y a quien sostiene el móvil. En un coche claro, los reflejos se notan poco; en un coche negro o gris oscuro, pueden ocupar media puerta y esconder la forma de la carrocería. Saber **evitar los reflejos en las fotos de coche** es lo que separa una foto de aficionado de una foto profesional.
@@ -82,7 +82,7 @@ Son los más difíciles: lo reflejan todo y pierden la forma.
 
 Cuando sustituyes el fondo con una herramienta de IA, los reflejos fuertes del entorno original pueden quedar en parte en la carrocería: un edificio reflejado en una puerta se verá raro en un estudio. Por eso, aunque vayas a cambiar el fondo, conviene reducir los reflejos al disparar.
 
-AutoStudio genera reflejos coherentes con el nuevo entorno y una sombra en el suelo. La imagen de arriba es un render real: el SUV negro, fotografiado en una campa bajo un cielo cubierto (foto de ejemplo generada), colocado en el fondo Estudio negro, donde la gran caja de luz del techo dibuja las líneas de la carrocería. El coche se mantiene idéntico. Si quedan reflejos molestos, puedes pedir un retoque en una frase, como "reduce los reflejos en el parabrisas"; una petición que cambiaría el coche no se aplica.
+VirtuAuto genera reflejos coherentes con el nuevo entorno y una sombra en el suelo. La imagen de arriba es un render real: el SUV negro, fotografiado en una campa bajo un cielo cubierto (foto de ejemplo generada), colocado en el fondo Estudio negro, donde la gran caja de luz del techo dibuja las líneas de la carrocería. El coche se mantiene idéntico. Si quedan reflejos molestos, puedes pedir un retoque en una frase, como "reduce los reflejos en el parabrisas"; una petición que cambiaría el coche no se aplica.
 
 Para entender cómo se integran luz y sombra en un nuevo fondo, ver la guía sobre [la sombra realista al cambiar el fondo de un coche](/es/guides/sombra-realista-coche-cambiar-fondo).
 
@@ -102,4 +102,4 @@ Los del entorno se sustituyen en gran parte por reflejos del nuevo fondo, pero u
 
 ---
 
-*Prueba el fondo Estudio negro de AutoStudio con la foto de un coche oscuro de tu stock. Los primeros renders son gratis, sin tarjeta.*
+*Prueba el fondo Estudio negro de VirtuAuto con la foto de un coche oscuro de tu stock. Los primeros renders son gratis, sin tarjeta.*

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-sportive.webp
 image_alt: "Grille de quatre images d'une compacte sportive rouge aux jantes noires : la photo de départ sur un parc, puis la même voiture en studio noir, en studio blanc et dans un showroom lumineux"
-image_legende: "La même compacte sportive : la photo de départ sur un parc (un exemple généré) et trois vrais rendus AutoStudio. Le compartiment moteur, lui, se photographie tel quel."
+image_legende: "La même compacte sportive : la photo de départ sur un parc (un exemple généré) et trois vrais rendus VirtuAuto. Le compartiment moteur, lui, se photographie tel quel."
 ---
 
 Tous les acheteurs n'ouvrent pas le capot. Mais ceux qui le font, mécaniciens amateurs, acheteurs de sportives, acheteurs prudents, regardent avec attention. Une **photo du moteur pour une annonce de voiture** répond à leurs questions avant la visite : le compartiment est-il entretenu, y a-t-il des fuites, des pièces remplacées, des traces de réparation ? Elle montre aussi que le vendeur n'a rien à cacher sous le capot.
@@ -100,4 +100,4 @@ Si elle n'est pas réparée, oui, et mentionnez-la dans le texte. Mieux vaut que
 
 ---
 
-*Pour les vues extérieures, essayez AutoStudio : un décor de studio ou de showroom, la voiture inchangée. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour les vues extérieures, essayez VirtuAuto : un décor de studio ou de showroom, la voiture inchangée. Les premiers rendus sont offerts, sans carte bancaire.*

@@ -6,7 +6,7 @@ ref: aging-stock
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Vente VO
 tags: [stock VO, invendu, relance, annonce]
 targetKeyword: relancer voiture occasion invendue
@@ -46,7 +46,7 @@ Si la réponse à l'une de ces questions est non, refaites cette photo en priori
 
 Une annonce qui reste longtemps en ligne est vue plusieurs fois par les mêmes acheteurs qui surveillent ce modèle. S'ils l'ont écartée une fois, ils l'écartent à nouveau sans la regarder. Une présentation différente leur donne une raison de la rouvrir.
 
-Changer de décor est une manière simple de rafraîchir l'annonce sans refaire toute la séance photo. L'image en tête de cet article montre un rendu AutoStudio d'une citadine dans le Showroom du soir ; la même voiture, déjà en ligne dans un autre décor, peut repartir avec ce fond-là, à partir des mêmes photos de départ. La voiture reste strictement celle des photos. Gardez néanmoins un décor cohérent avec votre vitrine : notre article sur [l'identité visuelle des annonces](/blog/identite-visuelle-annonces-garage) explique comment varier sans perdre la cohérence.
+Changer de décor est une manière simple de rafraîchir l'annonce sans refaire toute la séance photo. L'image en tête de cet article montre un rendu VirtuAuto d'une citadine dans le Showroom du soir ; la même voiture, déjà en ligne dans un autre décor, peut repartir avec ce fond-là, à partir des mêmes photos de départ. La voiture reste strictement celle des photos. Gardez néanmoins un décor cohérent avec votre vitrine : notre article sur [l'identité visuelle des annonces](/blog/identite-visuelle-annonces-garage) explique comment varier sans perdre la cohérence.
 
 ## Étape 3 : une série complète
 
@@ -98,4 +98,4 @@ Certaines plateformes proposent des options de remontée ; d'autres règles s'ap
 
 ---
 
-*Essayez AutoStudio sur une voiture qui stagne : nouveau décor à partir des mêmes photos, en lot pour toutes les vues. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur une voiture qui stagne : nouveau décor à partir des mêmes photos, en lot pour toutes les vues. Les premiers rendus sont offerts, sans carte bancaire.*

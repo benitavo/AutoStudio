@@ -4,16 +4,16 @@ import { SITE_URL } from '@/lib/site-config'
 import { PageIntro } from '@/components/site/PageIntro'
 
 const TITLE = 'Nouveautés'
-const DESCRIPTION = "Les dernières évolutions d'AutoStudio : nouveaux décors, votre fond et votre logo, lots de photos, téléchargement groupé, kit vidéo."
+const DESCRIPTION = "Les dernières évolutions de VirtuAuto : nouveaux décors, votre fond et votre logo, lots de photos, téléchargement groupé, kit vidéo."
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/changelog` },
-  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/changelog`, type: 'website' },
+  openGraph: { title: `${TITLE} | VirtuAuto`, description: DESCRIPTION, url: `${SITE_URL}/changelog`, type: 'website' },
 }
 
-// What changed for the people who use AutoStudio, newest first (internal work is left out).
+// What changed for the people who use VirtuAuto, newest first (internal work is left out).
 const ENTRIES = [
   {
     date: '2026-12-26',
@@ -84,7 +84,7 @@ function formatDate(iso: string) {
 
 export default function ChangelogPage() {
   return (
-    <PageIntro title="Les nouveautés d'AutoStudio." lead="Ce qui a changé dans l'outil, des plus récentes aux plus anciennes.">
+    <PageIntro title="Les nouveautés de VirtuAuto." lead="Ce qui a changé dans l'outil, des plus récentes aux plus anciennes.">
       <ol className="mt-12 flex max-w-3xl flex-col gap-10 border-l border-as-line pb-8 pl-6 sm:pl-8">
         {ENTRIES.map(e => (
           <li key={e.date} className="relative">

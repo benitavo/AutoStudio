@@ -56,9 +56,9 @@ async function sendEmail(opts: {
       if (!user || user.marketingUnsubscribedAt) return false
 
       const links = unsubscribeLinks(user.id)
-      html = html.replace(UNSUBSCRIBE_SLOT, `<br><br>Vous recevez cet email parce que vous avez un compte AutoStudio.<br>
+      html = html.replace(UNSUBSCRIBE_SLOT, `<br><br>Vous recevez cet email parce que vous avez un compte VirtuAuto.<br>
         <a href="${links.page}" style="color:#666;text-decoration:underline">Ne plus recevoir ces emails</a>`)
-      text = `${text}\n\n—\nVous recevez cet email parce que vous avez un compte AutoStudio.\nNe plus recevoir ces emails : ${links.page}`
+      text = `${text}\n\n—\nVous recevez cet email parce que vous avez un compte VirtuAuto.\nNe plus recevoir ces emails : ${links.page}`
       headers = unsubscribeHeaders(links.oneClick)
     } else {
       html = html.replace(UNSUBSCRIBE_SLOT, '')
@@ -103,7 +103,7 @@ function layout(content: string, lang = 'fr'): string {
       <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;table-layout:fixed">
         <!-- Logo -->
         <tr><td style="padding-bottom:24px;text-align:center">
-          <span style="font-size:22px;font-weight:700;color:#14161A;letter-spacing:-0.5px">AutoStudio <span style="color:#10B26F">IA.</span></span>
+          <span style="font-size:22px;font-weight:700;color:#14161A;letter-spacing:-0.5px">VirtuAuto <span style="color:#10B26F">IA.</span></span>
         </td></tr>
         <!-- Card -->
         <tr><td style="background:#ffffff;border-radius:16px;padding:36px 24px;border:1px solid rgba(20,22,26,0.07)">
@@ -111,7 +111,7 @@ function layout(content: string, lang = 'fr'): string {
         </td></tr>
         <!-- Footer -->
         <tr><td style="padding-top:24px;text-align:center;font-size:12px;color:#666">
-          AutoStudio · <a href="${SITE_URL}" style="color:#7A4505;text-decoration:none">${SITE_HOST}</a>${UNSUBSCRIBE_SLOT}
+          VirtuAuto · <a href="${SITE_URL}" style="color:#7A4505;text-decoration:none">${SITE_HOST}</a>${UNSUBSCRIBE_SLOT}
         </td></tr>
       </table>
     </td></tr>
@@ -141,7 +141,7 @@ export async function sendWelcomeEmail(to: string, name: string, imageUrl?: stri
   await sendEmail({
     to,
     subject: 'Votre premier rendu est prêt ✨',
-    text: `Bonjour ${displayName},\n\nVoici votre tout premier rendu AutoStudio — votre véhicule avec un nouvel arrière-plan en quelques secondes.\n\nVoir mon espace → ${SITE_URL}/app\n\nL'équipe AutoStudio`,
+    text: `Bonjour ${displayName},\n\nVoici votre tout premier rendu VirtuAuto — votre véhicule avec un nouvel arrière-plan en quelques secondes.\n\nVoir mon espace → ${SITE_URL}/app\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1(`Bravo, ${displayName} — voici votre premier rendu 👋`)}
       ${imageUrl ? `<div style="text-align:center;margin:0 0 20px"><img src="${imageUrl}" alt="Votre rendu" style="max-width:100%;border-radius:12px;border:1px solid rgba(20,22,26,0.08)"></div>` : ''}
@@ -150,7 +150,7 @@ export async function sendWelcomeEmail(to: string, name: string, imageUrl?: stri
         ${btn(`${SITE_URL}/app/editor`, 'Créer un nouveau rendu →')}
       </div>
       ${p('Si vous avez des questions, répondez simplement à cet email.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -170,8 +170,8 @@ export async function sendInvoiceEmail(to: string, invoice: InvoiceData) {
 
   await sendEmail({
     to,
-    subject: `Votre reçu AutoStudio — ${invoiceNumber}`,
-    text: `Bonjour,\n\nVoici votre reçu pour votre achat du ${date}.\n\nDescription : ${description}\nMontant : ${amountEur}\nNuméro : ${invoiceNumber}\n\n${receiptUrl ? `Télécharger la facture : ${receiptUrl}\n\n` : ''}Merci de votre confiance.\n\nL'équipe AutoStudio`,
+    subject: `Votre reçu VirtuAuto — ${invoiceNumber}`,
+    text: `Bonjour,\n\nVoici votre reçu pour votre achat du ${date}.\n\nDescription : ${description}\nMontant : ${amountEur}\nNuméro : ${invoiceNumber}\n\n${receiptUrl ? `Télécharger la facture : ${receiptUrl}\n\n` : ''}Merci de votre confiance.\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Votre reçu de paiement')}
       ${p(`Merci pour votre achat du <strong>${date}</strong>. Voici le récapitulatif :`)}
@@ -191,7 +191,7 @@ export async function sendInvoiceEmail(to: string, invoice: InvoiceData) {
       </table>
       ${receiptUrl ? `<div style="text-align:center;margin:24px 0">${btn(receiptUrl, 'Télécharger la facture →')}</div>` : ''}
       ${p('Pour toute question sur votre facture, répondez à cet email.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -203,15 +203,15 @@ export async function sendVerificationEmail(to: string, verifyLink: string) {
   const tr = await getTr()
   await sendEmail({
     to,
-    subject: tr('Vérifiez votre adresse email — AutoStudio'),
-    text: `${tr('Cliquez sur le bouton ci-dessous pour activer votre compte. Ce lien est valable 24 heures.')}\n${verifyLink}\n\n${tr('Si vous n\'avez pas créé de compte AutoStudio, ignorez simplement cet email.')}\n\n${tr('L\'équipe AutoStudio')}`,
+    subject: tr('Vérifiez votre adresse email — VirtuAuto'),
+    text: `${tr('Cliquez sur le bouton ci-dessous pour activer votre compte. Ce lien est valable 24 heures.')}\n${verifyLink}\n\n${tr('Si vous n\'avez pas créé de compte VirtuAuto, ignorez simplement cet email.')}\n\n${tr('L\'équipe VirtuAuto')}`,
     html: layout(`
       ${h1(tr('Confirmez votre adresse email'))}
       ${p(tr('Cliquez sur le bouton ci-dessous pour activer votre compte. Ce lien est valable 24 heures.'))}
       <div style="text-align:center;margin:28px 0">
         ${btn(verifyLink, `${tr('Confirmer mon adresse email')} →`)}
       </div>
-      ${p(tr('Si vous n\'avez pas créé de compte AutoStudio, ignorez simplement cet email.'))}
+      ${p(tr('Si vous n\'avez pas créé de compte VirtuAuto, ignorez simplement cet email.'))}
       <p style="margin:24px 0 0;font-size:13px;color:#666">${tr('Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :')}<br><span style="word-break:break-all">${verifyLink}</span></p>
     `, tr.locale),
   })
@@ -223,8 +223,8 @@ export async function sendPasswordResetEmail(to: string, resetLink: string) {
   const tr = await getTr()
   await sendEmail({
     to,
-    subject: tr('Réinitialiser votre mot de passe AutoStudio'),
-    text: `${tr('Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Ce lien est valable 1 heure.')}\n${resetLink}\n\n${tr('Si vous n\'avez pas fait cette demande, ignorez simplement cet email : votre mot de passe ne changera pas.')}\n\n${tr('L\'équipe AutoStudio')}`,
+    subject: tr('Réinitialiser votre mot de passe VirtuAuto'),
+    text: `${tr('Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Ce lien est valable 1 heure.')}\n${resetLink}\n\n${tr('Si vous n\'avez pas fait cette demande, ignorez simplement cet email : votre mot de passe ne changera pas.')}\n\n${tr('L\'équipe VirtuAuto')}`,
     html: layout(`
       ${h1(tr('Réinitialisation du mot de passe'))}
       ${p(tr('Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe. Ce lien est valable 1 heure.'))}
@@ -250,7 +250,7 @@ export async function sendCreditsResetEmail(to: string, opts: { credits: number;
     to,
     marketing: true,
     subject: `Vos ${credits} crédits du mois sont disponibles`,
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos ${credits} crédits gratuits du mois viennent d'être renouvelés.\n\nGénérer un rendu → ${SITE_URL}/app/editor\n\nL'équipe AutoStudio`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos ${credits} crédits gratuits du mois viennent d'être renouvelés.\n\nGénérer un rendu → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1(`${credits} crédits vous attendent`)}
       ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vos crédits gratuits du mois viennent d'être renouvelés.`)}
@@ -258,7 +258,7 @@ export async function sendCreditsResetEmail(to: string, opts: { credits: number;
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Générer un rendu →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -274,15 +274,15 @@ export async function sendReactivationEmail(to: string, opts: { name?: string })
     to,
     marketing: true,
     subject: 'Votre stock mérite de meilleures photos',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nÇa fait un moment que vous n'avez pas généré de rendu sur AutoStudio. Vos crédits du mois sont peut-être encore disponibles.\n\nGénérer un rendu → ${SITE_URL}/app/editor\n\nL'équipe AutoStudio`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nÇa fait un moment que vous n'avez pas généré de rendu sur VirtuAuto. Vos crédits du mois sont peut-être encore disponibles.\n\nGénérer un rendu → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('On ne vous a pas revu récemment')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, ça fait un moment que vous n'avez pas généré de rendu sur AutoStudio.`)}
+      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, ça fait un moment que vous n'avez pas généré de rendu sur VirtuAuto.`)}
       ${p('Si vous avez de nouveaux véhicules à mettre en ligne, vos crédits du mois sont peut-être encore disponibles.')}
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Générer un rendu →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -297,16 +297,16 @@ export async function sendReviewRequestEmail(to: string, opts: { name?: string }
   await sendEmail({
     to,
     marketing: true,
-    subject: 'Un avis sur AutoStudio ?',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous utilisez AutoStudio depuis quelques rendus déjà — votre avis nous aiderait à faire découvrir l'outil à d'autres concessions.\n\nDonner mon avis (2 minutes) → ${SITE_URL}/app/review\n\nL'équipe AutoStudio`,
+    subject: 'Un avis sur VirtuAuto ?',
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous utilisez VirtuAuto depuis quelques rendus déjà — votre avis nous aiderait à faire découvrir l'outil à d'autres concessions.\n\nDonner mon avis (2 minutes) → ${SITE_URL}/app/review\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Votre avis compte')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous utilisez AutoStudio depuis quelques rendus déjà.`)}
+      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous utilisez VirtuAuto depuis quelques rendus déjà.`)}
       ${p('Un avis de votre part — deux minutes, avec possibilité d\'affichage public — aiderait d\'autres concessions à découvrir l\'outil.')}
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/review`, 'Donner mon avis →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -322,15 +322,15 @@ export async function sendFeatureDiscoveryEmail(to: string, opts: { name?: strin
     to,
     marketing: true,
     subject: 'Et si vous transformiez ce rendu en vidéo ?',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez déjà généré 2 rendus — essayez maintenant la vidéo avant/après ou le kit marketing pour publier directement sur vos réseaux.\n\nDécouvrir → ${SITE_URL}/app/editor\n\nL'équipe AutoStudio`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez déjà généré 2 rendus — essayez maintenant la vidéo avant/après ou le kit marketing pour publier directement sur vos réseaux.\n\nDécouvrir → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Deux rendus déjà — allons plus loin')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous commencez à prendre en main AutoStudio.`)}
+      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous commencez à prendre en main VirtuAuto.`)}
       ${p('Saviez-vous que vous pouvez aussi générer une vidéo avant/après, ou transformer un rendu en contenu prêt à publier sur Instagram et Facebook ?')}
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Essayer maintenant →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -347,15 +347,15 @@ export async function sendCreditsExhaustedEmail(to: string, opts: { name?: strin
     to,
     marketing: true,
     subject: 'Vous avez utilisé tous vos crédits',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez utilisé tous vos crédits gratuits ce mois-ci — signe qu'AutoStudio vous est utile. Avec un abonnement, un rendu revient à moins d'1 €, contre 30 à 80€ pour un studio photo mobile ou un photographe automobile.\n\nVoir l'abonnement Essentiel → ${SITE_URL}/app/billing?upgrade=1\n\nL'équipe AutoStudio`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez utilisé tous vos crédits gratuits ce mois-ci — signe que VirtuAuto vous est utile. Avec un abonnement, un rendu revient à moins d'1 €, contre 30 à 80€ pour un studio photo mobile ou un photographe automobile.\n\nVoir l'abonnement Essentiel → ${SITE_URL}/app/billing?upgrade=1\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Vous avez utilisé tous vos crédits')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous avez épuisé vos crédits gratuits de ce mois — c'est plutôt bon signe, ça veut dire qu'AutoStudio vous sert vraiment.`)}
+      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous avez épuisé vos crédits gratuits de ce mois — c'est plutôt bon signe, ça veut dire que VirtuAuto vous sert vraiment.`)}
       ${p("Avec un abonnement, chaque rendu revient à moins d'1 € — contre 30 à 80€ pour un studio photo mobile ou un photographe automobile.")}
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/billing?upgrade=1`, "Voir l'abonnement Essentiel →")}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -369,7 +369,7 @@ export async function sendCreditsExhaustedFollowupEmail(to: string, opts: { name
     to,
     marketing: true,
     subject: 'Votre travail est toujours là',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos rendus précédents sont toujours dans votre espace AutoStudio. Dès que vous êtes prêt, un abonnement débloque de nouveaux crédits immédiatement.\n\nVoir les plans → ${SITE_URL}/app/billing\n\nL'équipe AutoStudio`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos rendus précédents sont toujours dans votre espace VirtuAuto. Dès que vous êtes prêt, un abonnement débloque de nouveaux crédits immédiatement.\n\nVoir les plans → ${SITE_URL}/app/billing\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Votre travail est toujours là')}
       ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vos rendus précédents sont toujours disponibles dans votre espace.`)}
@@ -377,7 +377,7 @@ export async function sendCreditsExhaustedFollowupEmail(to: string, opts: { name
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/billing`, 'Voir les plans →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -393,15 +393,15 @@ export async function sendActivationNudgeEmail(to: string, opts: { name?: string
     to,
     marketing: true,
     subject: 'Une photo suffit pour commencer',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous vous êtes inscrit sur AutoStudio mais n'avez pas encore essayé — une seule photo de véhicule suffit pour voir le résultat en 60 secondes.\n\nEssayer maintenant → ${SITE_URL}/app/editor\n\nL'équipe AutoStudio`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous vous êtes inscrit sur VirtuAuto mais n'avez pas encore essayé — une seule photo de véhicule suffit pour voir le résultat en 60 secondes.\n\nEssayer maintenant → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Une photo suffit pour commencer')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous vous êtes inscrit sur AutoStudio mais n'avez pas encore essayé.`)}
+      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous vous êtes inscrit sur VirtuAuto mais n'avez pas encore essayé.`)}
       ${p('Une seule photo de véhicule suffit pour voir un rendu transformé en 60 secondes — sans engagement, gratuitement.')}
       <div style="text-align:center;margin:28px 0">
         ${btn(`${SITE_URL}/app/editor`, 'Essayer maintenant →')}
       </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -417,7 +417,7 @@ export async function sendFinalActivationNudgeEmail(to: string, opts: { name?: s
     to,
     marketing: true,
     subject: 'Un exemple en 10 secondes, sans importer de photo',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nPas encore essayé AutoStudio ? Voyez un exemple de transformation sans même importer de photo.\n\nVoir un exemple → ${SITE_URL}/#galerie\n\nL'équipe AutoStudio`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nPas encore essayé VirtuAuto ? Voyez un exemple de transformation sans même importer de photo.\n\nVoir un exemple → ${SITE_URL}/#galerie\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Voyez un exemple, sans rien importer')}
       ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, si le temps vous a manqué jusqu'ici, voici un raccourci : quelques exemples de transformations réelles, sans avoir besoin d'importer votre propre photo.`)}
@@ -425,7 +425,7 @@ export async function sendFinalActivationNudgeEmail(to: string, opts: { name?: s
         ${btn(`${SITE_URL}/#galerie`, 'Voir des exemples →')}
       </div>
       ${p('Et si vous préférez essayer directement avec votre propre véhicule, ça reste à un clic.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe AutoStudio</p>
+      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
   })
 }
@@ -445,7 +445,7 @@ export async function sendWebhookFallbackAlert(opts: {
   const minutes = Math.round(opts.secondsSinceCheckout / 60)
   await sendEmail({
     to: process.env.OPS_ALERT_EMAIL || CONTACT_EMAIL,
-    subject: `[AutoStudio] Webhook Stripe en échec — paiement rattrapé automatiquement`,
+    subject: `[VirtuAuto] Webhook Stripe en échec — paiement rattrapé automatiquement`,
     text: `Le filet de sécurité post-paiement a dû créditer un compte lui-même : le webhook Stripe n'était toujours pas passé ${minutes} minute(s) après le paiement.\n\nClient : ${opts.customerEmail ?? 'inconnu'}\nSession : ${opts.sessionId}\nType : ${opts.mode}\nCrédits accordés : ${opts.creditsGranted}\n\nLe client a bien reçu ce qu'il a payé. Vérifie l'endpoint webhook dans Stripe (Developers > Webhooks) : tant qu'il est cassé, les renouvellements et les annulations ne sont rattrapés par rien.`,
     html: layout(`
       ${h1('Webhook Stripe en échec')}

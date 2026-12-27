@@ -6,7 +6,7 @@ ref: facebook-marketplace
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Marketing
 tags: [Facebook Marketplace, redes sociales, anuncios, VO]
 targetKeyword: facebook marketplace coches profesional
@@ -34,7 +34,7 @@ Las reglas de Marketplace para vendedores profesionales y la forma de publicar v
 En el feed de Marketplace, la miniatura es pequeña y a menudo cuadrada. La primera foto tiene que funcionar en ese formato:
 
 - **Tres cuartos delantero**, coche entero, con margen alrededor para que el recorte cuadrado no corte los paragolpes.
-- **Fondo limpio** que haga destacar el coche. Entre fotos de particulares hechas en garajes y calles, un fondo de estudio o de showroom marca la diferencia de un profesional. La imagen de arriba es un render real de AutoStudio en el fondo Estudio blanco, a partir de una foto de ejemplo tomada en una campa.
+- **Fondo limpio** que haga destacar el coche. Entre fotos de particulares hechas en garajes y calles, un fondo de estudio o de showroom marca la diferencia de un profesional. La imagen de arriba es un render real de VirtuAuto en el fondo Estudio blanco, a partir de una foto de ejemplo tomada en una campa.
 - **Sin texto encima**: ni precio, ni "OFERTA". La miniatura ya muestra el precio.
 
 La guía de [formatos de fotos de coche para redes sociales](/es/guides/formato-fotos-coche-redes-sociales) explica cómo recortar sin cortar el coche.
@@ -106,4 +106,4 @@ Sí, una frase en la descripción, como en cualquier otro canal.
 
 ---
 
-*Haz que tu próximo coche destaque en el feed: sube su foto a AutoStudio y elige un fondo. Los primeros renders son gratis, sin tarjeta.*
+*Haz que tu próximo coche destaque en el feed: sube su foto a VirtuAuto y elige un fondo. Los primeros renders son gratis, sin tarjeta.*

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/citadine/showroom-lumiere.webp
 image_alt: "Una piccola berlina grigia in uno showroom luminoso con grandi vetrate, pavimento chiaro lucido e parete rivestita in legno"
-image_legende: "Un rendering AutoStudio nello sfondo Showroom luminoso (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale), in formato orizzontale."
+image_legende: "Un rendering VirtuAuto nello sfondo Showroom luminoso (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale), in formato orizzontale."
 ---
 
 Le foto scattate con un telefono recente sono grandi: molti megapixel, file pesanti. Per un annuncio servono immagini nitide, ma non così pesanti da rallentare il caricamento, superare i limiti della piattaforma o rendere lento il tuo sito. Saper **ridimensionare le foto dell'annuncio auto** e comprimerle correttamente evita sia le immagini sgranate sia quelle che non si caricano.
@@ -47,7 +47,7 @@ Per i social, dove si usano anche formati quadrati e verticali, c'è una guida d
 - **WebP**: formato moderno, leggero, ottimo per i siti web. Verifica se la piattaforma di annunci lo accetta prima di usarlo.
 - **HEIC**: il formato predefinito degli iPhone. Non tutte le piattaforme lo accettano; se serve, imposta il telefono per scattare in JPG o converti i file.
 
-AutoStudio accetta in ingresso JPG, PNG e HEIC dell'iPhone, quindi puoi caricare le foto così come escono dal telefono.
+VirtuAuto accetta in ingresso JPG, PNG e HEIC dell'iPhone, quindi puoi caricare le foto così come escono dal telefono.
 
 ## La dimensione in pixel
 
@@ -80,7 +80,7 @@ Comprimi **una sola volta**, partendo dall'originale. Ricomprimere un JPG già c
 - una cartella con i rendering in alta definizione;
 - una cartella con le versioni ridimensionate per il web e le piattaforme.
 
-Gli originali servono per rigenerare un rendering, per cambiare sfondo, per un uso futuro a una risoluzione diversa. AutoStudio permette di scaricare i rendering in alta definizione: tienili come "master" e ricava da lì le versioni leggere. I rendering mai scaricati vengono cancellati dopo trenta giorni, quindi scarica quelli che ti servono.
+Gli originali servono per rigenerare un rendering, per cambiare sfondo, per un uso futuro a una risoluzione diversa. VirtuAuto permette di scaricare i rendering in alta definizione: tienili come "master" e ricava da lì le versioni leggere. I rendering mai scaricati vengono cancellati dopo trenta giorni, quindi scarica quelli che ti servono.
 
 ## Gli strumenti
 
@@ -112,4 +112,4 @@ Per poter rigenerare un rendering, cambiare sfondo o esportare un giorno a un'al
 
 ---
 
-*Carica su AutoStudio le foto così come escono dal telefono, anche in HEIC, e scarica i rendering in alta definizione: i primi sono gratuiti, senza carta.*
+*Carica su VirtuAuto le foto così come escono dal telefono, anche in HEIC, e scarica i rendering in alta definizione: i primi sono gratuiti, senza carta.*

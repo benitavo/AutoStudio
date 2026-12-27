@@ -6,7 +6,7 @@ ref: team-photo-protocol
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Métier
 tags: [procédure, équipe, photo, concession]
 targetKeyword: protocole photo concession
@@ -91,7 +91,7 @@ Si vous remplacez le décor, le protocole précise :
 - **quelles vues** passent par le remplacement (les vues extérieures) et lesquelles restent telles quelles (intérieur, compteur, détails) ;
 - **le logo**, s'il est apposé, et son emplacement.
 
-Avec AutoStudio, toutes les vues d'une voiture se déposent d'un coup, jusqu'à vingt photos, et reçoivent le même décor ; les photos d'intérieur sont reconnues et conservées telles quelles. Le décor personnel et le logo restent enregistrés, ce qui évite que chacun fasse son propre choix. L'image en tête de cet article montre le type de photo de départ que le protocole doit produire : voiture entière, nette, bien cadrée, même sur un parc par temps gris.
+Avec VirtuAuto, toutes les vues d'une voiture se déposent d'un coup, jusqu'à vingt photos, et reçoivent le même décor ; les photos d'intérieur sont reconnues et conservées telles quelles. Le décor personnel et le logo restent enregistrés, ce qui évite que chacun fasse son propre choix. L'image en tête de cet article montre le type de photo de départ que le protocole doit produire : voiture entière, nette, bien cadrée, même sur un parc par temps gris.
 
 ## Partie 6 : le contrôle avant publication
 
@@ -127,4 +127,4 @@ La rédaction prend peu de temps. Le plus long est de le faire appliquer par tou
 
 ---
 
-*Intégrez le décor et le logo à votre protocole : essayez AutoStudio sur les vues d'une voiture complète, en lot. Les premiers rendus sont offerts, sans carte bancaire.*
+*Intégrez le décor et le logo à votre protocole : essayez VirtuAuto sur les vues d'une voiture complète, en lot. Les premiers rendus sont offerts, sans carte bancaire.*

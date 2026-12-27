@@ -1,7 +1,7 @@
 import { Link } from '@/i18n/routing'
 
 // The call to action inside an article: the article's own sentence, then the trial button.
-export function BlogCTA({ html, label = 'Essayer AutoStudio gratuitement' }: { html: string; label?: string }) {
+export function BlogCTA({ html, label = 'Essayer VirtuAuto gratuitement' }: { html: string; label?: string }) {
   return (
     <div className="not-prose my-10 rounded-card bg-as-surface px-6 py-6">
       <div

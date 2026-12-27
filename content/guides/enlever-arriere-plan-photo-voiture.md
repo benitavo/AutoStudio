@@ -11,7 +11,7 @@ temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/enlever-arriere-plan-photo-voiture.webp
 image_alt: "Un grand SUV noir sur un parc à gauche, le même dans un studio noir à droite"
-image_legende: "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu AutoStudio de cette même photo dans le décor studio noir : l'arrière-plan n'a pas été effacé puis collé, il a été redessiné autour de la voiture."
+image_legende: "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto de cette même photo dans le décor studio noir : l'arrière-plan n'a pas été effacé puis collé, il a été redessiné autour de la voiture."
 ---
 
 Le parking du supermarché, les chariots, le mur de l'atelier : sur une photo d'annonce, l'arrière-plan raconte souvent une histoire qu'on préférerait taire. L'enlever paraît simple. Le faire sans que l'œil devine le montage l'est beaucoup moins. Voici la méthode, étape par étape, et les points où tout se joue.
@@ -58,7 +58,7 @@ La carrosserie reflète l'environnement d'origine. Sur un fond de studio, une vo
 
 Les étapes 3, 4 et 5 sont celles où le détourage atteint ses limites. C'est pour cela que les outils d'IA générative procèdent autrement : au lieu de découper la voiture et de la coller sur un fond, ils **redessinent le décor autour d'elle**, avec la lumière, l'ombre et les reflets du nouvel environnement.
 
-L'image en tête de ce guide montre la différence : à gauche, la photo d'origine ; à droite, le rendu AutoStudio de la même photo. La ligne qui sépare les deux traverse la voiture sans la couper : elle n'a pas bougé. Ce qui a changé, c'est le parking, remplacé par un garage, avec une ombre et un reflet au sol qui correspondent.
+L'image en tête de ce guide montre la différence : à gauche, la photo d'origine ; à droite, le rendu VirtuAuto de la même photo. La ligne qui sépare les deux traverse la voiture sans la couper : elle n'a pas bougé. Ce qui a changé, c'est le parking, remplacé par un garage, avec une ombre et un reflet au sol qui correspondent.
 
 Cette approche a sa propre contrainte : un modèle génératif peut ponctuellement réinterpréter un détail de la voiture. Chaque rendu doit donc être relu avant publication (carrosserie, jantes, logos, plaque). Le guide de la [retouche photo de voiture par IA](/guides/retouche-photo-voiture-ia) détaille ce contrôle.
 
@@ -82,8 +82,8 @@ Le plus souvent à cause de l'ombre manquante, des vitres qui montrent encore l'
 Oui, si elles sont ajourées : on doit voir le nouveau fond entre les branches. C'est une des zones où les outils automatiques se trompent le plus.
 
 **Peut-on enlever l'arrière-plan de plusieurs photos à la fois ?**
-Oui, la plupart des outils traitent des lots. Avec AutoStudio, jusqu'à vingt photos par génération, chacune dans le même décor.
+Oui, la plupart des outils traitent des lots. Avec VirtuAuto, jusqu'à vingt photos par génération, chacune dans le même décor.
 
 ---
 
-*Plutôt que d'enlever l'arrière-plan, remplacez-le : importez une photo dans AutoStudio et comparez avec l'original. Premier rendu offert, sans carte bancaire.*
+*Plutôt que d'enlever l'arrière-plan, remplacez-le : importez une photo dans VirtuAuto et comparez avec l'original. Premier rendu offert, sans carte bancaire.*

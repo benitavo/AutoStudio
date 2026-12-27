@@ -97,7 +97,7 @@ const FEATURE_LABEL: Record<string, string> = {
 
 /** What a payment just did, told after the reload that follows it. */
 type PaidNotice = { ok: true; credits: number } | { ok: false }
-const PAID_KEY = 'autostudio-paid-notice'
+const PAID_KEY = 'virtuauto-paid-notice'
 
 export default function BillingPage() {
   const tr = useTr()

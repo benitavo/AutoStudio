@@ -6,7 +6,7 @@ ref: aging-stock
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Used car sales
 tags: [aged stock, stock turn, pricing, listings]
 targetKeyword: refresh aged used car stock
@@ -59,9 +59,9 @@ If buyers open the listing and leave, the whole gallery may be the problem. Cars
 
 - **Re-valet the car.** Weeks on a forecourt leave dust, bird droppings and water marks.
 - **Reshoot the full set** in the order you use for current stock.
-- **Change the setting.** A car shot on a wet lot in autumn can look very different in a clean studio or showroom. The image at the top of this article is a real AutoStudio render of a grey hatchback in the evening showroom backdrop, a warmer, more inviting setting than the forecourt.
+- **Change the setting.** A car shot on a wet lot in autumn can look very different in a clean studio or showroom. The image at the top of this article is a real VirtuAuto render of a grey hatchback in the evening showroom backdrop, a warmer, more inviting setting than the forecourt.
 
-With AutoStudio, all the exterior views of the car can be processed again in a batch with a new backdrop, while the car is kept as photographed; interior photos stay as they are. If you are reusing the original photos, check first that the car still looks the same: if it has picked up a mark, reshoot. As always, reread the renders and say in the listing that the background was generated.
+With VirtuAuto, all the exterior views of the car can be processed again in a batch with a new backdrop, while the car is kept as photographed; interior photos stay as they are. If you are reusing the original photos, check first that the car still looks the same: if it has picked up a mark, reshoot. As always, reread the renders and say in the listing that the background was generated.
 
 > **From the field** When you refresh an aged car, put the old main image and the new one side by side on a phone screen. If you would not click the new one before the old, keep working on it.
 
@@ -98,4 +98,4 @@ Look at the listing's statistics. Few views suggest the first image, title or he
 
 ---
 
-*Have a car that has been online too long? Try AutoStudio on its photos with a new backdrop: your first renders are free, and no card is needed.*
+*Have a car that has been online too long? Try VirtuAuto on its photos with a new backdrop: your first renders are free, and no card is needed.*

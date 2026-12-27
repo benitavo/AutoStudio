@@ -11,7 +11,7 @@ temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/logiciel-retouche-photo-voiture.webp
 image_alt: "Une berline électrique blanche sur un parc à gauche, la même dans un showroom vitré à droite"
-image_legende: "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu AutoStudio de cette même photo dans le décor showroom lumière."
+image_legende: "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto de cette même photo dans le décor showroom lumière."
 ---
 
 « Quel logiciel pour retoucher mes photos de voitures ? » La question est simple, la réponse dépend de ce qu'on veut faire. Corriger une exposition, détourer une voiture, remplacer un décor, traiter cent photos par semaine : ce ne sont pas les mêmes outils. Plutôt qu'un classement de marques, voici les grandes familles, ce qu'elles font bien, et pour qui.
@@ -50,7 +50,7 @@ Les outils qui suppriment l'arrière-plan en un clic, en ligne ou en application
 
 ## Famille 3 : l'IA générative de décor
 
-Les outils qui redessinent le décor autour de la voiture plutôt que de la découper. C'est la famille d'AutoStudio.
+Les outils qui redessinent le décor autour de la voiture plutôt que de la découper. C'est la famille de VirtuAuto.
 
 **Forces :** l'ombre, les reflets et la lumière sont recalculés pour le nouveau décor ; le résultat paraît photographié. Quelques secondes par photo, ce qui rend le traitement de tout un parc réaliste. Une consigne écrite permet d'ajuster le rendu.
 
@@ -79,7 +79,7 @@ Certaines solutions combinent prise de vue guidée (application qui indique les 
 
 ## Et la vidéo ?
 
-Les réseaux sociaux demandent de plus en plus de vidéos courtes. Certains outils, dont AutoStudio avec son kit marketing, créent des vidéos à partir d'un rendu. Notre article sur [les réseaux sociaux pour une concession](/blog/reseaux-sociaux-concession-automobile) donne le contexte.
+Les réseaux sociaux demandent de plus en plus de vidéos courtes. Certains outils, dont VirtuAuto avec son kit marketing, créent des vidéos à partir d'un rendu. Notre article sur [les réseaux sociaux pour une concession](/blog/reseaux-sociaux-concession-automobile) donne le contexte.
 
 ## Questions fréquentes
 
@@ -97,4 +97,4 @@ Ils ne doivent pas le faire, et un outil sérieux a pour consigne de la garder i
 
 ---
 
-*Le meilleur test reste le vôtre : importez trois photos de votre parc dans AutoStudio et jugez sur pièce. Premier rendu offert, sans carte bancaire.*
+*Le meilleur test reste le vôtre : importez trois photos de votre parc dans VirtuAuto et jugez sur pièce. Premier rendu offert, sans carte bancaire.*

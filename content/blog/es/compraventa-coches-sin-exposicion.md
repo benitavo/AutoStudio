@@ -6,7 +6,7 @@ ref: trader-no-showroom
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Oficio
 tags: [compraventa, fotos, fondo propio, VO]
 targetKeyword: compraventa coches sin exposición
@@ -42,9 +42,9 @@ La guía para elegir [el lugar para hacer fotos de coche en exterior](/es/guides
 
 Si no hay un rincón presentable, o el tiempo no acompaña, el fondo se puede resolver después.
 
-Con AutoStudio, subes una foto de un lugar que te represente (una exposición vacía, un taller limpio, una nave) como **tu propio fondo**. Queda guardado. Luego, cada foto de coche hecha en cualquier rincón del recinto se coloca en ese lugar, con luz, sombra en el suelo y reflejos coherentes. El coche se mantiene idéntico: carrocería, llantas, cristales y matrícula.
+Con VirtuAuto, subes una foto de un lugar que te represente (una exposición vacía, un taller limpio, una nave) como **tu propio fondo**. Queda guardado. Luego, cada foto de coche hecha en cualquier rincón del recinto se coloca en ese lugar, con luz, sombra en el suelo y reflejos coherentes. El coche se mantiene idéntico: carrocería, llantas, cristales y matrícula.
 
-La imagen de arriba lo muestra: un render real de AutoStudio de un coupé gris, fotografiado en una campa mojada (foto de ejemplo generada) y colocado en la foto de un showroom vacío usado como fondo propio.
+La imagen de arriba lo muestra: un render real de VirtuAuto de un coupé gris, fotografiado en una campa mojada (foto de ejemplo generada) y colocado en la foto de un showroom vacío usado como fondo propio.
 
 Un punto de honestidad: si el fondo es un lugar que no es el tuyo, el comprador que venga a ver el coche encontrará otro sitio. Por eso conviene indicar en el anuncio que el fondo es generado, y preferir uno de estudio neutro antes que una exposición que pueda hacer creer que tienes un local que no tienes.
 
@@ -99,8 +99,8 @@ Puede inducir a error sobre tus instalaciones. Un fondo de estudio neutro es má
 Un lugar vacío, fotografiado con un ángulo parecido al de tus coches, de tres cuartos y con el suelo bien visible.
 
 **¿El fondo generado cambia el coche?**
-AutoStudio está configurado para mantener el coche idéntico y cambiar solo el fondo. Revisa siempre cada render antes de publicar.
+VirtuAuto está configurado para mantener el coche idéntico y cambiar solo el fondo. Revisa siempre cada render antes de publicar.
 
 ---
 
-*Sube la foto de un coche hecha en tu campa y pruébala en un estudio o en tu propio fondo con AutoStudio. Los primeros renders son gratis, sin tarjeta.*
+*Sube la foto de un coche hecha en tu campa y pruébala en un estudio o en tu propio fondo con VirtuAuto. Los primeros renders son gratis, sin tarjeta.*

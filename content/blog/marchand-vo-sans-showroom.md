@@ -6,7 +6,7 @@ ref: trader-no-showroom
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Métier
 tags: [marchand VO, indépendant, annonce, décor]
 targetKeyword: marchand VO sans showroom
@@ -39,11 +39,11 @@ La présentation la plus convaincante pour un acheteur reste une voiture dans un
 
 ### Un décor de studio ou de showroom générique
 
-AutoStudio propose quatre décors (Showroom lumière, Studio noir, Studio blanc, Showroom du soir). Vous photographiez la voiture où elle se trouve, et elle ressort dans le décor choisi, avec une ombre au sol et des reflets cohérents. La voiture reste celle de la photo. Appliqué à tout votre stock, un même décor donne une vitrine homogène.
+VirtuAuto propose quatre décors (Showroom lumière, Studio noir, Studio blanc, Showroom du soir). Vous photographiez la voiture où elle se trouve, et elle ressort dans le décor choisi, avec une ombre au sol et des reflets cohérents. La voiture reste celle de la photo. Appliqué à tout votre stock, un même décor donne une vitrine homogène.
 
 ### Un lieu à vous, même modeste
 
-Si vous disposez d'un lieu présentable (un atelier rangé, un hangar propre, l'entrée d'un local), photographiez-le vide une fois, bien éclairé, et utilisez cette photo comme décor personnel. L'image en tête de cet article montre ce principe : un coupé photographié sur un parc, placé par AutoStudio dans la photo d'un showroom vide fournie comme décor. Le décor reste enregistré pour les voitures suivantes.
+Si vous disposez d'un lieu présentable (un atelier rangé, un hangar propre, l'entrée d'un local), photographiez-le vide une fois, bien éclairé, et utilisez cette photo comme décor personnel. L'image en tête de cet article montre ce principe : un coupé photographié sur un parc, placé par VirtuAuto dans la photo d'un showroom vide fournie comme décor. Le décor reste enregistré pour les voitures suivantes.
 
 Attention : n'utilisez pas la photo d'un showroom qui n'est pas le vôtre en laissant croire que vous y recevez les clients. Un acheteur qui se présente à une adresse et ne trouve pas le lieu des photos ne vous fera plus confiance. Un décor de studio neutre ne pose pas ce problème ; un décor qui ressemble à un lieu précis doit être le vôtre. Et dans tous les cas, mentionnez dans l'annonce que le décor a été généré.
 
@@ -94,4 +94,4 @@ Un téléphone récent, un emplacement dégagé et une méthode. Le décor se r�
 
 ---
 
-*Photographiez un lieu à vous, ou choisissez un des quatre décors, et essayez AutoStudio sur une voiture de votre stock. Les premiers rendus sont offerts, sans carte bancaire.*
+*Photographiez un lieu à vous, ou choisissez un des quatre décors, et essayez VirtuAuto sur une voiture de votre stock. Les premiers rendus sont offerts, sans carte bancaire.*

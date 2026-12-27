@@ -85,7 +85,7 @@ Beaucoup de particuliers préfèrent masquer leur plaque sur les photos publique
 
 Parfois, impossible de trouver un endroit dégagé : vous habitez en ville, la seule place disponible est entre deux voitures. C'est le cas de la photo en tête de ce guide : la voiture est entière et nette, mais d'autres voitures et un sol mouillé occupent l'arrière-plan.
 
-Deux options. Soit vous publiez tel quel, si la voiture est propre et bien cadrée : c'est acceptable. Soit vous remplacez le décor des vues extérieures. AutoStudio fonctionne aussi pour les particuliers : vous importez la photo, choisissez un décor de studio ou de showroom, et la voiture ressort telle quelle dans ce nouveau lieu. Relisez le rendu (jantes, logo, plaque) et écrivez dans l'annonce que le décor a été généré, par exemple « décor des photos généré, voiture non modifiée ». Les photos d'intérieur, du compteur et des défauts restent de vraies photos.
+Deux options. Soit vous publiez tel quel, si la voiture est propre et bien cadrée : c'est acceptable. Soit vous remplacez le décor des vues extérieures. VirtuAuto fonctionne aussi pour les particuliers : vous importez la photo, choisissez un décor de studio ou de showroom, et la voiture ressort telle quelle dans ce nouveau lieu. Relisez le rendu (jantes, logo, plaque) et écrivez dans l'annonce que le décor a été généré, par exemple « décor des photos généré, voiture non modifiée ». Les photos d'intérieur, du compteur et des défauts restent de vraies photos.
 
 > **Retour de terrain** Avant de publier, regardez vos photos en petit sur votre téléphone, comme dans une liste de résultats. Si la première photo ne vous donne pas envie de cliquer, refaites-la.
 
@@ -112,4 +112,4 @@ Oui, tant que la voiture n'est pas modifiée et que l'annonce indique que le dé
 
 ---
 
-*Essayez AutoStudio sur la photo de votre voiture : le premier rendu arrive juste après l'inscription, gratuit et sans carte bancaire.*
+*Essayez VirtuAuto sur la photo de votre voiture : le premier rendu arrive juste après l'inscription, gratuit et sans carte bancaire.*

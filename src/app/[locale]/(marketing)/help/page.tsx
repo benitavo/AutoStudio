@@ -9,13 +9,13 @@ import { Faq, type FaqItem } from '@/components/site/Faq'
 export const revalidate = 60
 
 const TITLE = 'Aide'
-const DESCRIPTION = "Réponses aux questions fréquentes sur AutoStudio : crédits, rendus, retouche, facturation, données. Et comment nous écrire."
+const DESCRIPTION = "Réponses aux questions fréquentes sur VirtuAuto : crédits, rendus, retouche, facturation, données. Et comment nous écrire."
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/help` },
-  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/help`, type: 'website' },
+  openGraph: { title: `${TITLE} | VirtuAuto`, description: DESCRIPTION, url: `${SITE_URL}/help`, type: 'website' },
 }
 
 // Each topic leads to the matching section of the user guide (content/guide), rather than to a

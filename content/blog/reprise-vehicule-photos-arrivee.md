@@ -6,7 +6,7 @@ ref: trade-in-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Métier
 tags: [reprise, état des lieux, photo, VO]
 targetKeyword: photos reprise véhicule
@@ -90,7 +90,7 @@ Si votre logiciel de gestion de stock permet d'attacher les photos à la fiche d
 
 Les photos d'arrivée sont prises telles quelles, sans retouche : c'est leur valeur de preuve. Les photos d'annonce viennent après la préparation, et celles-là peuvent être présentées dans un décor propre.
 
-Si la voiture arrive déjà en bon état, comme celle de l'image en tête de cet article (une photo d'exemple prise sur un parc, sol mouillé, autres voitures derrière), les vues extérieures d'arrivée peuvent devenir des vues d'annonce après un simple lavage. AutoStudio replace alors la voiture dans un showroom ou un studio, sans toucher au véhicule. Gardez toujours l'original de l'état des lieux à part.
+Si la voiture arrive déjà en bon état, comme celle de l'image en tête de cet article (une photo d'exemple prise sur un parc, sol mouillé, autres voitures derrière), les vues extérieures d'arrivée peuvent devenir des vues d'annonce après un simple lavage. VirtuAuto replace alors la voiture dans un showroom ou un studio, sans toucher au véhicule. Gardez toujours l'original de l'état des lieux à part.
 
 > **Retour de terrain** Prenez la photo du compteur en premier, avant même de faire le tour de la voiture. C'est celle qu'on oublie le plus souvent quand le client attend, et celle qu'on regrette le plus quand elle manque.
 
@@ -113,4 +113,4 @@ Le temps de faire un tour complet sans précipitation. Avec la liste des vues so
 
 ---
 
-*Quand la voiture est prête, essayez AutoStudio sur ses vues extérieures : le véhicule reste tel quel, seul le décor change. Les premiers rendus sont offerts, sans carte bancaire.*
+*Quand la voiture est prête, essayez VirtuAuto sur ses vues extérieures : le véhicule reste tel quel, seul le décor change. Les premiers rendus sont offerts, sans carte bancaire.*

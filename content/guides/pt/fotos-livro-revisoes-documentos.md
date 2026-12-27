@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/berline/studio-blanc.webp
 image_alt: "Uma berlina elétrica branca de perfil fastback num estúdio branco, com painel de luz no teto e chão claro"
-image_legende: "Uma imagem AutoStudio da berlina branca no cenário estúdio branco (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Os documentos, esses, são sempre fotografias reais."
+image_legende: "Uma imagem VirtuAuto da berlina branca no cenário estúdio branco (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Os documentos, esses, são sempre fotografias reais."
 ---
 
 Para o comprador de um carro usado, o histórico de manutenção vale quase tanto como o estado visível. Um livro de revisões completo, faturas organizadas, um relatório de inspeção recente: são provas de que o carro foi tratado. Mostrá-las no anúncio, ou enviá-las a um comprador interessado, acelera a decisão.
@@ -76,7 +76,7 @@ Se é um profissional, trate estes documentos de acordo com o RGPD e com a polí
 
 ## Os documentos nunca recebem um cenário
 
-As fotografias de documentos são provas. Não se lhes aplica nenhum cenário nem edição para além da ocultação de dados e de um ajuste de contraste para legibilidade. O cenário de estúdio, como na imagem acima, serve apenas as vistas exteriores da viatura; o AutoStudio não trata documentos.
+As fotografias de documentos são provas. Não se lhes aplica nenhum cenário nem edição para além da ocultação de dados e de um ajuste de contraste para legibilidade. O cenário de estúdio, como na imagem acima, serve apenas as vistas exteriores da viatura; o VirtuAuto não trata documentos.
 
 ## Coerência com o anúncio
 
@@ -101,4 +101,4 @@ Não é obrigatório. Muitos vendedores ocultam parte dele nas fotografias públ
 
 ---
 
-*Com os documentos prontos, trate as vistas exteriores com o AutoStudio: um cenário limpo, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Com os documentos prontos, trate as vistas exteriores com o VirtuAuto: um cenário limpo, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

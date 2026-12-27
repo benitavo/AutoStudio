@@ -6,7 +6,7 @@ ref: facebook-marketplace
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Marketing
 tags: [Facebook Marketplace, social, annunci, concessionario]
 targetKeyword: Facebook Marketplace auto professionisti
@@ -39,7 +39,7 @@ Nella miniatura di Marketplace, una foto con l'auto piccola in mezzo a un piazza
 - **uno sfondo semplice**, che non compete con l'auto;
 - **buon contrasto** tra auto e sfondo.
 
-L'immagine in cima all'articolo mostra una piccola berlina grigia nello sfondo Studio bianco di AutoStudio: in miniatura resta leggibile, senza elementi di disturbo. Per i veicoli molto chiari un fondo bianco può mancare di contrasto: in quel caso uno sfondo scuro o grigio è più adatto, come spiegato nella guida sull'[auto su sfondo grigio](/it/guides/foto-auto-sfondo-grigio).
+L'immagine in cima all'articolo mostra una piccola berlina grigia nello sfondo Studio bianco di VirtuAuto: in miniatura resta leggibile, senza elementi di disturbo. Per i veicoli molto chiari un fondo bianco può mancare di contrasto: in quel caso uno sfondo scuro o grigio è più adatto, come spiegato nella guida sull'[auto su sfondo grigio](/it/guides/foto-auto-sfondo-grigio).
 
 Il formato conta: su Marketplace le immagini possono essere ritagliate diversamente da un portale. Tieni margine attorno all'auto, in modo che un ritaglio quadrato non tagli paraurti o specchietti. La guida sui [formati foto per i social](/it/guides/formato-foto-auto-social) spiega come prepararle.
 
@@ -85,7 +85,7 @@ Poi il dettaglio: optional, tagliandi, revisione, difetti. Indica chiaramente ch
 
 ## Il posto di Marketplace nella tua strategia
 
-Marketplace funziona bene come canale complementare, soprattutto per le auto di fascia media e per il pubblico locale. Non sostituisce i portali specializzati, dove l'acquirente cerca con filtri precisi, né il tuo sito. Le foto, però, possono essere le stesse ovunque: una sessione di scatti, un'elaborazione dello sfondo con AutoStudio, un controllo, e le immagini sono pronte per tutti i canali. Per i portali principali, vedi la guida sulle [foto per Subito e AutoScout24](/it/guides/foto-annuncio-auto-subito-autoscout24); per l'impostazione generale dei social, la guida sui [formati foto per i social](/it/guides/formato-foto-auto-social).
+Marketplace funziona bene come canale complementare, soprattutto per le auto di fascia media e per il pubblico locale. Non sostituisce i portali specializzati, dove l'acquirente cerca con filtri precisi, né il tuo sito. Le foto, però, possono essere le stesse ovunque: una sessione di scatti, un'elaborazione dello sfondo con VirtuAuto, un controllo, e le immagini sono pronte per tutti i canali. Per i portali principali, vedi la guida sulle [foto per Subito e AutoScout24](/it/guides/foto-annuncio-auto-subito-autoscout24); per l'impostazione generale dei social, la guida sui [formati foto per i social](/it/guides/formato-foto-auto-social).
 
 ## Domande frequenti
 
@@ -100,4 +100,4 @@ Non condividere codici ricevuti per SMS, non usare link di pagamento sconosciuti
 
 ---
 
-*Vuoi una prima foto che si legga anche in miniatura? Carica una foto della tua auto su AutoStudio e prova lo sfondo che preferisci: i primi rendering sono gratuiti, senza carta.*
+*Vuoi una prima foto che si legga anche in miniatura? Carica una foto della tua auto su VirtuAuto e prova lo sfondo che preferisci: i primi rendering sono gratuiti, senza carta.*

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-noir.webp
 image_alt: "Une compacte sportive rouge aux jantes noires dans un studio noir, grande boîte à lumière au plafond et sol sombre brillant"
-image_legende: "Un rendu AutoStudio de la compacte sportive dans le décor Studio noir (photo de départ : un exemple généré, pris comme sur un parc). Les jantes noires y sont celles de la photo d'origine."
+image_legende: "Un rendu VirtuAuto de la compacte sportive dans le décor Studio noir (photo de départ : un exemple généré, pris comme sur un parc). Les jantes noires y sont celles de la photo d'origine."
 ---
 
 Les jantes et les pneus en disent long sur la vie d'une voiture. Une jante frottée trahit un conducteur pressé en ville, des pneus usés de manière inégale font penser à un problème de géométrie, des pneus neufs de bonne marque rassurent sur l'entretien. La **photo des jantes et des pneus d'une voiture** est donc une vue que les acheteurs attentifs cherchent, et qu'il faut soigner sans la maquiller.
@@ -87,7 +87,7 @@ Notre guide des [photos de détails](/guides/photos-details-voiture-annonce) don
 
 ## Les jantes et le remplacement de décor
 
-Sur les vues extérieures, les jantes font partie de la voiture : un outil de remplacement de décor ne doit pas les modifier. C'est pourtant l'un des détails qu'un modèle génératif peut, ponctuellement, réinterpréter : nombre de branches, dessin, couleur. L'image en tête de ce guide montre un rendu AutoStudio d'une compacte sportive en Studio noir ; ses jantes noires sont celles de la photo d'origine. Après chaque rendu, comparez les jantes avec la photo de départ, et régénérez si un détail a changé. Notre guide pour [vérifier une photo de voiture retouchée par IA](/guides/verifier-photo-voiture-ia) donne la checklist complète.
+Sur les vues extérieures, les jantes font partie de la voiture : un outil de remplacement de décor ne doit pas les modifier. C'est pourtant l'un des détails qu'un modèle génératif peut, ponctuellement, réinterpréter : nombre de branches, dessin, couleur. L'image en tête de ce guide montre un rendu VirtuAuto d'une compacte sportive en Studio noir ; ses jantes noires sont celles de la photo d'origine. Après chaque rendu, comparez les jantes avec la photo de départ, et régénérez si un détail a changé. Notre guide pour [vérifier une photo de voiture retouchée par IA](/guides/verifier-photo-voiture-ia) donne la checklist complète.
 
 Les gros plans de jantes et de pneus, eux, restent des photos réelles, sans remplacement de décor.
 
@@ -106,4 +106,4 @@ Elle donne surtout un argument de négociation à l'acheteur. La montrer franche
 
 ---
 
-*Pour les vues extérieures, essayez AutoStudio et comparez les jantes du rendu avec la photo d'origine : elles doivent être identiques. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour les vues extérieures, essayez VirtuAuto et comparez les jantes du rendu avec la photo d'origine : elles doivent être identiques. Les premiers rendus sont offerts, sans carte bancaire.*

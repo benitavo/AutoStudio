@@ -35,7 +35,7 @@ export function GuideBody({ guide }: { guide: Guide }) {
           {section.id === 'regles-metier' && (
             <div className="not-prose my-8 flex flex-col items-start justify-between gap-4 rounded-card bg-as-surface px-6 py-5 sm:flex-row sm:items-center">
               <p className="text-[15px] font-medium text-as-ink">
-                Ces règles s&apos;appliquent automatiquement à chaque rendu AutoStudio.
+                Ces règles s&apos;appliquent automatiquement à chaque rendu VirtuAuto.
               </p>
               <GuideSignupButton className="shrink-0" />
             </div>

@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-studio-blanc.webp
 image_alt: "Four cars in a white studio with a ceiling light panel and a light floor: a white saloon, a grey hatchback, a red hatchback and a black SUV"
-image_legende: "Four real AutoStudio renders in the white studio backdrop, for comparison with a grey setting: a white saloon, a grey hatchback, a red hatchback and a black SUV (starting photos: generated examples, shot the way a dealer would on the lot)."
+image_legende: "Four real VirtuAuto renders in the white studio backdrop, for comparison with a grey setting: a white saloon, a grey hatchback, a red hatchback and a black SUV (starting photos: generated examples, shot the way a dealer would on the lot)."
 ---
 
 White and black are the classic studio backgrounds for cars. Both have well-known weaknesses: white can wash out light-coloured cars, black can swallow dark ones. A **car photo on a grey background** sits between the two. It is less striking than either, but it flatters a wider range of paint colours and gives a calm, neutral look that suits a mixed stock.
@@ -62,7 +62,7 @@ Many workshops have grey floors and walls already. A clean, uncluttered section,
 
 ### A replaced background
 
-If the car is photographed outdoors, the background can be replaced with a grey setting afterwards. With AutoStudio, the four standard backdrops are the bright showroom, the black studio, the white studio and the evening showroom; for grey, the way to do it is to upload a photo of a grey setting (a clean grey wall with an even floor, for example) as your own backdrop. AutoStudio keeps it for next time and places each car in it with consistent light and a shadow on the floor, keeping the car itself as photographed.
+If the car is photographed outdoors, the background can be replaced with a grey setting afterwards. With VirtuAuto, the four standard backdrops are the bright showroom, the black studio, the white studio and the evening showroom; for grey, the way to do it is to upload a photo of a grey setting (a clean grey wall with an even floor, for example) as your own backdrop. VirtuAuto keeps it for next time and places each car in it with consistent light and a shadow on the floor, keeping the car itself as photographed.
 
 ## Making a grey setting believable
 
@@ -92,4 +92,4 @@ Photograph the car in front of a smooth neutral grey wall with even ground, or r
 
 ---
 
-*Want to try a neutral setting for your stock? Upload a photo of your own grey wall as a backdrop in AutoStudio: your first renders are free, and no card is needed.*
+*Want to try a neutral setting for your stock? Upload a photo of your own grey wall as a backdrop in VirtuAuto: your first renders are free, and no card is needed.*

@@ -6,7 +6,7 @@ ref: trader-no-showroom
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Mestiere
 tags: [commerciante, auto usate, sfondo personale, annunci]
 targetKeyword: commerciante auto senza showroom
@@ -46,11 +46,11 @@ Il limite: dipende dal meteo, dalla luce e dallo spazio libero quel giorno.
 
 ### 2. Uno sfondo standard generato
 
-Fotografi l'auto dove si trova e sostituisci lo sfondo con uno studio o uno showroom. Con AutoStudio scegli tra quattro sfondi (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) e l'auto viene collocata nello sfondo con luce, ombra a terra e riflessi coerenti, senza modificare la carrozzeria, i cerchi, i vetri o la targa.
+Fotografi l'auto dove si trova e sostituisci lo sfondo con uno studio o uno showroom. Con VirtuAuto scegli tra quattro sfondi (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) e l'auto viene collocata nello sfondo con luce, ombra a terra e riflessi coerenti, senza modificare la carrozzeria, i cerchi, i vetri o la targa.
 
 ### 3. Il tuo sfondo personale
 
-È la soluzione più originale. Se hai uno spazio presentabile ma piccolo (un ufficio con vetrata, una parte del capannone sistemata, l'ingresso della tua attività), lo fotografi vuoto e lo carichi su AutoStudio come sfondo personale. Viene conservato per le volte successive: ogni auto fotografata nel cortile viene collocata in quello spazio.
+È la soluzione più originale. Se hai uno spazio presentabile ma piccolo (un ufficio con vetrata, una parte del capannone sistemata, l'ingresso della tua attività), lo fotografi vuoto e lo carichi su VirtuAuto come sfondo personale. Viene conservato per le volte successive: ogni auto fotografata nel cortile viene collocata in quello spazio.
 
 L'immagine in cima all'articolo mostra proprio questo: una coupé grigia fotografata su un piazzale bagnato, collocata in uno showroom vuoto con vetrata sulla strada e pareti in legno. Lo showroom è reale, la scena con l'auto è generata.
 
@@ -67,7 +67,7 @@ Un grande autosalone si riconosce perché tutte le sue auto sono presentate allo
 - **stessa struttura** di titolo e descrizione;
 - **stessi elementi** in ogni annuncio: garanzia, documenti, contatti, orari.
 
-Con l'elaborazione in blocco di AutoStudio, tutte le viste esterne di un'auto ricevono lo stesso sfondo in un solo passaggio, il che aiuta a tenere la regola anche nelle settimane piene. Il tema è sviluppato nell'articolo sull'[identità visiva degli annunci del concessionario](/it/blog/identita-visiva-annunci-concessionario).
+Con l'elaborazione in blocco di VirtuAuto, tutte le viste esterne di un'auto ricevono lo stesso sfondo in un solo passaggio, il che aiuta a tenere la regola anche nelle settimane piene. Il tema è sviluppato nell'articolo sull'[identità visiva degli annunci del concessionario](/it/blog/identita-visiva-annunci-concessionario).
 
 ## La trasparenza compensa l'assenza di salone
 
@@ -98,4 +98,4 @@ Sì. Una breve frase nell'annuncio basta. L'auto deve restare identica a quella 
 
 ---
 
-*Hai un angolo presentabile della tua attività? Fotografalo vuoto, caricalo su AutoStudio come sfondo personale e prova con una delle tue auto: i primi rendering sono gratuiti, senza carta.*
+*Hai un angolo presentabile della tua attività? Fotografalo vuoto, caricalo su VirtuAuto come sfondo personale e prova con una delle tue auto: i primi rendering sono gratuiti, senza carta.*

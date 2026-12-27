@@ -6,7 +6,7 @@ ref: stock-visual-identity
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Marketing
 tags: [marca, anuncios, fotos, concesionario]
 targetKeyword: identidad visual anuncios concesionario
@@ -39,7 +39,7 @@ Es lo que más se ve. Tres opciones:
 - **Un fondo único de estudio o showroom**, aplicado a todas las fotos exteriores.
 - **Un fondo por familia de vehículos**: por ejemplo, uno luminoso para el stock del día a día y otro más oscuro para los premium. Nunca un fondo distinto por coche.
 
-Con AutoStudio puedes usar uno de los cuatro fondos (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno) o subir una foto de tu exposición o de tu taller como fondo propio. Queda guardado, así que el siguiente coche va al mismo sitio. La imagen de arriba es un render real en el fondo Showroom luminoso, a partir de una foto de ejemplo tomada en una campa.
+Con VirtuAuto puedes usar uno de los cuatro fondos (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno) o subir una foto de tu exposición o de tu taller como fondo propio. Queda guardado, así que el siguiente coche va al mismo sitio. La imagen de arriba es un render real en el fondo Showroom luminoso, a partir de una foto de ejemplo tomada en una campa.
 
 ### 2. Los mismos ángulos
 
@@ -62,7 +62,7 @@ La identidad visual no se pierde de golpe, se pierde por excepciones: el día qu
 
 1. **Escríbelo**: una hoja con el fondo, la lista de vistas, el orden y la altura de cámara. El artículo sobre [el protocolo de fotos para todo el equipo](/es/blog/protocolo-fotos-equipo-concesionario) propone una estructura.
 2. **Separa la toma del fondo**: si el fondo se pone después, quien hace las fotos solo tiene que preocuparse del coche y de los ángulos, en cualquier lugar del recinto.
-3. **Procesa por coche completo**: todas las vistas de un coche, con el mismo fondo, en un solo lote. En AutoStudio puedes subir hasta 20 fotos de un coche, que reciben el mismo fondo y se descargan juntas. Ver [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
+3. **Procesa por coche completo**: todas las vistas de un coche, con el mismo fondo, en un solo lote. En VirtuAuto puedes subir hasta 20 fotos de un coche, que reciben el mismo fondo y se descargan juntas. Ver [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
 4. **Revisa el conjunto**: antes de publicar, mira tus anuncios en la lista de resultados de la plataforma, no solo uno a uno.
 
 > **Desde el terreno** Una vez al mes, abre tu página de vendedor en coches.net y mira las miniaturas en bloque. Cualquier coche que rompa el patrón salta a la vista enseguida.
@@ -91,4 +91,4 @@ Decidir el fondo, la lista de vistas y el orden lleva una tarde. Lo que lleva ti
 
 ---
 
-*Prueba en AutoStudio el mismo fondo con tres coches de tu stock y compara el conjunto. Los primeros renders son gratis, sin tarjeta.*
+*Prueba en VirtuAuto el mismo fondo con tres coches de tu stock y compara el conjunto. Los primeros renders son gratis, sin tarjeta.*

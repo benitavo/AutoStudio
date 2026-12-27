@@ -11,7 +11,7 @@ temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/retouche-photo-voiture-ia.webp
 image_alt: "Compacte sportive rouge dans un showroom du soir, béton ciré et bois"
-image_legende: "Un rendu AutoStudio dans le décor showroom du soir. Le décor, l'ombre et le reflet au sol ont été générés, la voiture est celle de la photo (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
+image_legende: "Un rendu VirtuAuto dans le décor showroom du soir. Le décor, l'ombre et le reflet au sol ont été générés, la voiture est celle de la photo (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
 ---
 
 En deux ans, l'intelligence artificielle est passée du gadget à l'outil de production pour les photos de voitures. Elle remplace un décor en quelques secondes, recalcule les ombres et les reflets, applique une consigne écrite en français. Elle peut aussi, si on la laisse faire, inventer ce qui n'existe pas. Voici ce qu'il faut savoir pour l'utiliser sur des annonces, sans mauvaise surprise.
@@ -30,7 +30,7 @@ Toutes les voitures dans le même décor, quelle que soit la météo du jour de 
 
 ### Appliquer une consigne simple
 
-Certains outils, dont AutoStudio, acceptent une consigne en langage libre : « cadrage serré sur l'avant », « lumière plus chaude », « atténuer les reflets sur le pare-brise ». C'est la retouche guidée : une phrase, une nouvelle version, l'ancienne reste disponible.
+Certains outils, dont VirtuAuto, acceptent une consigne en langage libre : « cadrage serré sur l'avant », « lumière plus chaude », « atténuer les reflets sur le pare-brise ». C'est la retouche guidée : une phrase, une nouvelle version, l'ancienne reste disponible.
 
 ## Ce que l'IA ne doit jamais faire
 
@@ -40,7 +40,7 @@ Une règle simple : **l'IA change ce qu'il y a autour de la voiture, jamais la v
 - changer la couleur, les jantes, ou ajouter une option ;
 - « rajeunir » une voiture (phares, plastiques, sellerie).
 
-Ce n'est pas seulement une question d'honnêteté : une photo qui trompe sur l'état ou les caractéristiques du véhicule expose le vendeur à un litige. AutoStudio n'applique pas ce type de demande : la consigne donnée au modèle est de conserver le véhicule à l'identique.
+Ce n'est pas seulement une question d'honnêteté : une photo qui trompe sur l'état ou les caractéristiques du véhicule expose le vendeur à un litige. VirtuAuto n'applique pas ce type de demande : la consigne donnée au modèle est de conserver le véhicule à l'identique.
 
 ## Le vrai risque : la réinterprétation
 
@@ -54,7 +54,7 @@ D'où la règle d'or : **relire chaque rendu avant de le publier.** Contrôlez :
 - **les vitres** : pas de reste de l'ancien décor ;
 - **les proportions** : la voiture n'a pas été étirée ni déplacée.
 
-Si un détail a changé, relancez le rendu plutôt que de corriger à la main. Avec AutoStudio, une génération échouée est remboursée, mais un rendu réussi qui ne vous convient pas compte comme un rendu : c'est le prix de la vérification.
+Si un détail a changé, relancez le rendu plutôt que de corriger à la main. Avec VirtuAuto, une génération échouée est remboursée, mais un rendu réussi qui ne vous convient pas compte comme un rendu : c'est le prix de la vérification.
 
 ## La transparence vis-à-vis de l'acheteur
 
@@ -77,11 +77,11 @@ Techniquement oui, mais elle ne doit pas le faire. Un outil sérieux a pour cons
 Oui, tant qu'elles ne trompent pas sur le véhicule. Signalez dans l'annonce que le décor a été généré par IA.
 
 **Combien de temps prend une retouche par IA ?**
-Avec AutoStudio, de quelques secondes à environ une minute par photo.
+Avec VirtuAuto, de quelques secondes à environ une minute par photo.
 
 **Mes photos servent-elles à entraîner l'IA ?**
-Chez AutoStudio, non : les photos sont transmises au service d'IA uniquement pour produire les rendus demandés. Vérifiez cette clause pour tout outil que vous utilisez.
+Chez VirtuAuto, non : les photos sont transmises au service d'IA uniquement pour produire les rendus demandés. Vérifiez cette clause pour tout outil que vous utilisez.
 
 ---
 
-*Voyez par vous-même ce que l'IA fait d'une de vos photos : importez-la dans AutoStudio et comparez avec l'original. Premier rendu offert, sans carte bancaire.*
+*Voyez par vous-même ce que l'IA fait d'une de vos photos : importez-la dans VirtuAuto et comparez avec l'original. Premier rendu offert, sans carte bancaire.*

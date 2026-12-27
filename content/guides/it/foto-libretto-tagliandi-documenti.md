@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-blanc.webp
 image_alt: "Una berlina elettrica bianca dalla linea fastback in uno studio bianco con pannello luminoso a soffitto e pavimento chiaro"
-image_legende: "Un rendering AutoStudio nello sfondo Studio bianco (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Le foto dei documenti, invece, restano foto reali."
+image_legende: "Un rendering VirtuAuto nello sfondo Studio bianco (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Le foto dei documenti, invece, restano foto reali."
 ---
 
 "Tagliandi certificati" è una delle frasi più lette negli annunci di auto usate, e una di quelle a cui l'acquirente crede meno se non vede la prova. Il libretto dei tagliandi timbrato, le fatture di manutenzione, il certificato di revisione: sono documenti che valgono quanto una bella foto della carrozzeria. Ma contengono dati personali del proprietario. Questa guida spiega come **fotografare libretto dei tagliandi e documenti** in modo leggibile, nascondendo quello che non deve essere pubblicato.
@@ -75,7 +75,7 @@ In fondo alla serie, dopo i dettagli e i difetti. Non devono sostituire le foto 
 
 ## Le foto dei documenti restano reali
 
-I documenti si fotografano dal vero e non si modificano, a parte la copertura dei dati personali. Lo sfondo generato serve per le viste esterne dell'auto, come la berlina bianca in cima a questa guida nello Studio bianco di AutoStudio; i documenti, come gli interni e i difetti, sono la prova dello stato reale del veicolo.
+I documenti si fotografano dal vero e non si modificano, a parte la copertura dei dati personali. Lo sfondo generato serve per le viste esterne dell'auto, come la berlina bianca in cima a questa guida nello Studio bianco di VirtuAuto; i documenti, come gli interni e i difetti, sono la prova dello stato reale del veicolo.
 
 Per gli acquirenti lontani, che non possono sfogliare il libretto di persona, queste foto pesano ancora di più: vedi l'articolo su come [vendere a un acquirente a distanza](/it/blog/vendere-auto-acquirente-a-distanza). E per le auto ritirate in permuta, l'articolo sulle [foto della permuta all'arrivo](/it/blog/permuta-auto-foto-arrivo) spiega come archiviare i documenti ricevuti.
 
@@ -103,4 +103,4 @@ Coprirli prima dello scatto con un foglio, oppure dopo con un rettangolo pieno e
 
 ---
 
-*I documenti restano reali, le viste esterne possono avere uno sfondo pulito. Carica una foto della tua auto su AutoStudio: i primi rendering sono gratuiti, senza carta.*
+*I documenti restano reali, le viste esterne possono avere uno sfondo pulito. Carica una foto della tua auto su VirtuAuto: i primi rendering sono gratuiti, senza carta.*

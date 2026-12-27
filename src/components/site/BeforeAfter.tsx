@@ -148,7 +148,7 @@ export function BeforeAfter({
         className="pointer-events-none absolute right-3 top-3 rounded-img bg-as-action px-2.5 py-1 text-xs font-semibold text-as-ink transition-opacity duration-200"
         style={{ opacity: pos < 0.8 ? 1 : 0 }}
       >
-        {afterLabel ?? tr('Rendu AutoStudio')}
+        {afterLabel ?? tr('Rendu VirtuAuto')}
       </span>
 
       <div className="pointer-events-none absolute inset-y-0 w-0.5 -translate-x-1/2 bg-white shadow-[0_0_10px_rgba(0,0,0,0.45)]" style={{ left: `${pos * 100}%` }} />

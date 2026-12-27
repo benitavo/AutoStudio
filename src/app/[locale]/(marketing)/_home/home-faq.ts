@@ -28,7 +28,7 @@ export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits:
     },
     {
       q: tr('Que deviennent mes photos ?'),
-      a: tr("Elles servent uniquement à produire vos rendus. AutoStudio ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA. Un rendu jamais téléchargé est effacé au bout de 30 jours : téléchargez ceux que vous gardez."),
+      a: tr("Elles servent uniquement à produire vos rendus. VirtuAuto ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA. Un rendu jamais téléchargé est effacé au bout de 30 jours : téléchargez ceux que vous gardez."),
     },
     {
       q: tr('Et si un rendu est raté ?'),

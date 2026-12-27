@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-noir.webp
 image_alt: "A white electric fastback saloon in a black studio with a large ceiling light box and a glossy dark floor"
-image_legende: "An AutoStudio render of a white saloon in the black studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). Dashboard photos, like all interior photos, are kept as taken."
+image_legende: "A VirtuAuto render of a white saloon in the black studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). Dashboard photos, like all interior photos, are kept as taken."
 ---
 
 The odometer photo is one of the most looked-at pictures in any used car listing. It confirms the mileage in the advert, it shows whether any warning lights are on, and it gives a glimpse of the dashboard's condition. Yet it is often the worst photo in the gallery: blurred, full of reflections, or taken with the ignition off so the display is blank. Knowing how to **photograph a car dashboard and mileage** properly takes a minute per car and removes one of the most common reasons buyers message with questions.
@@ -69,9 +69,9 @@ On electric cars, the dashboard shot does double duty: buyers also want to see t
 
 ## Dashboard photos and edited images
 
-Interior photos have no background to replace, so they are not edited the way exterior views are. In AutoStudio, interior photos uploaded with the rest of a car's set are kept exactly as they are and use no credit. That is how it should be: the odometer photo is evidence, and it must show the real reading.
+Interior photos have no background to replace, so they are not edited the way exterior views are. In VirtuAuto, interior photos uploaded with the rest of a car's set are kept exactly as they are and use no credit. That is how it should be: the odometer photo is evidence, and it must show the real reading.
 
-The image at the top of this guide is a real AutoStudio render of a car's exterior in the black studio backdrop. It illustrates how a set's exterior views can be placed in a studio while the dashboard and odometer photos in the same set stay untouched. Never edit the mileage, a warning light or any part of the dashboard.
+The image at the top of this guide is a real VirtuAuto render of a car's exterior in the black studio backdrop. It illustrates how a set's exterior views can be placed in a studio while the dashboard and odometer photos in the same set stay untouched. Never edit the mileage, a warning light or any part of the dashboard.
 
 ## Where these shots go in the listing
 
@@ -105,4 +105,4 @@ Fix the fault before advertising if you can. Otherwise, show the light and expla
 
 ---
 
-*Ready to list the car? Try AutoStudio on the exterior photos of your next car, with the interior shots kept as they are: your first renders are free, and no card is needed.*
+*Ready to list the car? Try VirtuAuto on the exterior photos of your next car, with the interior shots kept as they are: your first renders are free, and no card is needed.*

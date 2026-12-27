@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-blanc.webp
 image_alt: "Un grand SUV de luxe noir dans un studio blanc, panneau lumineux au plafond et sol clair"
-image_legende: "Un rendu AutoStudio du SUV dans le décor Studio blanc (photo de départ : un exemple généré, pris comme sur un parc). Aucune cabine n'a été utilisée."
+image_legende: "Un rendu VirtuAuto du SUV dans le décor Studio blanc (photo de départ : un exemple généré, pris comme sur un parc). Aucune cabine n'a été utilisée."
 ---
 
 Certaines concessions ont fait le choix d'une installation dédiée : une cabine fermée, éclairée, parfois équipée d'un plateau tournant, où chaque voiture passe pour ses photos. Le résultat est régulier, le fond est toujours le même, et le temps par voiture est maîtrisé. Mais une **cabine photo pour voitures en concession** est un investissement lourd, et elle ne convient pas à tous les volumes ni à tous les locaux.
@@ -74,7 +74,7 @@ Pour quelques voitures d'exception, la location ponctuelle d'un studio ou l'appe
 
 ### Le studio virtuel
 
-Les voitures sont photographiées sur le parc, à l'emplacement habituel, puis placées dans un décor de studio ou de showroom par un outil d'IA. C'est ce que fait AutoStudio : quatre décors (dont un Studio blanc et un Studio noir) ou une photo de votre propre lieu, avec une ombre au sol et des reflets cohérents, la voiture restant celle de la photo. L'image en tête de ce guide est un rendu de ce type : un SUV photographié sur un parc, présenté dans le Studio blanc, sans cabine.
+Les voitures sont photographiées sur le parc, à l'emplacement habituel, puis placées dans un décor de studio ou de showroom par un outil d'IA. C'est ce que fait VirtuAuto : quatre décors (dont un Studio blanc et un Studio noir) ou une photo de votre propre lieu, avec une ombre au sol et des reflets cohérents, la voiture restant celle de la photo. L'image en tête de ce guide est un rendu de ce type : un SUV photographié sur un parc, présenté dans le Studio blanc, sans cabine.
 
 Ses limites : la photo de départ doit être bonne (voiture entière, propre, bien éclairée), et chaque rendu se relit avant publication. Notre guide sur [le studio photo voiture](/guides/studio-photo-voiture) compare plus largement les options pour obtenir un rendu de studio.
 
@@ -104,4 +104,4 @@ Oui. Les photos de cabine sont de bonnes photos de départ ; un décor généré
 
 ---
 
-*Avant d'investir dans une cabine, essayez AutoStudio sur quelques voitures photographiées sur votre parc. Les premiers rendus sont offerts, sans carte bancaire.*
+*Avant d'investir dans une cabine, essayez VirtuAuto sur quelques voitures photographiées sur votre parc. Les premiers rendus sont offerts, sans carte bancaire.*

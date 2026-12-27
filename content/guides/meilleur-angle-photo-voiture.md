@@ -86,4 +86,4 @@ Au minimum le 3/4 avant, le 3/4 arrière et les deux profils. Ajoutez l'avant et
 
 ---
 
-*Vos angles sont bons mais le décor ne suit pas ? Importez la photo dans AutoStudio : la voiture reste exactement la même, seul le décor change. Premier rendu offert.*
+*Vos angles sont bons mais le décor ne suit pas ? Importez la photo dans VirtuAuto : la voiture reste exactement la même, seul le décor change. Premier rendu offert.*

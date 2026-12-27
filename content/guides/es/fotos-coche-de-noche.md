@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-showroom-nuit.webp
 image_alt: "Cuadrícula de cuatro coches en un showroom nocturno con paredes de lamas de madera y ventanales al cielo azul del atardecer: una berlina blanca, un coupé gris, un compacto rojo y un SUV negro"
-image_legende: "Cuatro renders reales de AutoStudio en el fondo Showroom nocturno, cada uno a partir de una foto de ejemplo generada, tomada como lo haría un vendedor en la campa."
+image_legende: "Cuatro renders reales de VirtuAuto en el fondo Showroom nocturno, cada uno a partir de una foto de ejemplo generada, tomada como lo haría un vendedor en la campa."
 ---
 
 Las fotos de coches al atardecer o de noche tienen algo especial: luces cálidas, un cielo azul profundo, reflejos que dibujan la carrocería. Por eso aparecen tanto en catálogos y redes sociales. Pero hacer **fotos de coche de noche** con un móvil, en el recinto de un concesionario, es otra historia: ruido, desenfoque, farolas naranjas, zonas negras. Esta guía explica por qué es difícil, cómo hacerlo si quieres intentarlo, y una alternativa más sencilla para los anuncios.
@@ -61,7 +61,7 @@ La hora azul dura poco. Ten la lista de vistas preparada y haz primero la portad
 
 Si lo que buscas es el ambiente (luz cálida, cielo de atardecer, reflejos en el suelo) sin los problemas técnicos, la solución más sencilla es fotografiar el coche de día y colocarlo en un fondo con ese ambiente.
 
-En AutoStudio, el fondo **Showroom nocturno** recrea un showroom de tarde: paredes de lamas de madera, ventanales con el cielo azul del anochecer y reflejos cálidos en el suelo. Subes la foto hecha en tu campa con luz de día, y el coche aparece en ese entorno con luz y sombra coherentes. El coche se mantiene idéntico: color, llantas, cristales, matrícula. La imagen de arriba muestra cuatro renders reales en ese fondo, a partir de fotos de ejemplo tomadas en campas.
+En VirtuAuto, el fondo **Showroom nocturno** recrea un showroom de tarde: paredes de lamas de madera, ventanales con el cielo azul del anochecer y reflejos cálidos en el suelo. Subes la foto hecha en tu campa con luz de día, y el coche aparece en ese entorno con luz y sombra coherentes. El coche se mantiene idéntico: color, llantas, cristales, matrícula. La imagen de arriba muestra cuatro renders reales en ese fondo, a partir de fotos de ejemplo tomadas en campas.
 
 La ventaja frente a una foto nocturna real: la foto de partida se hace de día, con el color real del coche, y el ambiente se aplica de forma igual a todas las vistas y a todos los coches.
 
@@ -90,11 +90,11 @@ Es posible a la hora azul, con trípode y sin farolas de color cerca, pero es di
 La hora azul, justo después de la puesta de sol, cuando el cielo aún tiene luz.
 
 **¿Qué alternativa hay a la foto nocturna real?**
-Fotografiar el coche de día y colocarlo en un fondo de showroom nocturno, como el de AutoStudio. El coche se mantiene idéntico.
+Fotografiar el coche de día y colocarlo en un fondo de showroom nocturno, como el de VirtuAuto. El coche se mantiene idéntico.
 
 **¿Sirven las fotos nocturnas para un anuncio?**
 Como complemento, sí. El comprador necesita también fotos con una luz neutra que muestren el color y el estado reales.
 
 ---
 
-*Sube una foto de día de tu próximo coche a AutoStudio y prueba el fondo Showroom nocturno. Los primeros renders son gratis, sin tarjeta.*
+*Sube una foto de día de tu próximo coche a VirtuAuto y prueba el fondo Showroom nocturno. Los primeros renders son gratis, sin tarjeta.*

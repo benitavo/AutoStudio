@@ -1,7 +1,7 @@
 import { trKey } from '@/i18n/tr-core'
 
 // The editor's four backgrounds. Since 2026-11-24, premium empty showrooms and studios generated
-// for AutoStudio (scripts/marketing/render.ts --scene=fond-*), so their rights are clear; the
+// for VirtuAuto (scripts/marketing/render.ts --scene=fond-*), so their rights are clear; the
 // former ones (neon garage, hangar, car park, empty room) looked cheap.
 //
 // What the model receives (2026-12-25): the model keeps the viewpoint of the room picture it gets,
@@ -16,7 +16,7 @@ export const CAR_BACKGROUNDS = [
     name: 'Showroom lumière',
     desc: 'Showroom vitré, sol de pierre clair, lumière du jour',
     image: '/background/showroom-lumiere.jpg',
-    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    /** What the editor shows: a car already parked in this decor (a VirtuAuto render). */
     example: '/compare/citadine/showroom-lumiere-md.webp',
     seamless: false,
   },
@@ -25,7 +25,7 @@ export const CAR_BACKGROUNDS = [
     name: 'Studio noir',
     desc: 'Studio photo, fond noir infini, grande boîte à lumière',
     image: '/background/studio-noir.jpg',
-    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    /** What the editor shows: a car already parked in this decor (a VirtuAuto render). */
     example: '/compare/citadine/studio-noir-md.webp',
     seamless: true,
   },
@@ -34,7 +34,7 @@ export const CAR_BACKGROUNDS = [
     name: 'Studio blanc',
     desc: 'Cyclorama blanc, lumière douce, rendu catalogue',
     image: '/background/studio-blanc.jpg',
-    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    /** What the editor shows: a car already parked in this decor (a VirtuAuto render). */
     example: '/compare/citadine/studio-blanc-md.webp',
     seamless: true,
   },
@@ -43,7 +43,7 @@ export const CAR_BACKGROUNDS = [
     name: 'Showroom du soir',
     desc: 'Béton ciré, bois et éclairages LED chaleureux',
     image: '/background/showroom-nuit.jpg',
-    /** What the editor shows: a car already parked in this decor (an AutoStudio render). */
+    /** What the editor shows: a car already parked in this decor (a VirtuAuto render). */
     example: '/compare/citadine/showroom-nuit-md.webp',
     seamless: false,
   },

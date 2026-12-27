@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-studio-blanc.webp
 image_alt: "Quattro auto nello stesso studio bianco: una berlina bianca, una piccola berlina grigia, una compatta sportiva rossa e un SUV nero"
-image_legende: "Quattro rendering AutoStudio nello sfondo Studio bianco (foto di partenza: esempi generati, scattati come farebbe un concessionario sul piazzale). Si vede come il bianco funziona bene con il rosso e il nero, meno con il bianco."
+image_legende: "Quattro rendering VirtuAuto nello sfondo Studio bianco (foto di partenza: esempi generati, scattati come farebbe un concessionario sul piazzale). Si vede come il bianco funziona bene con il rosso e il nero, meno con il bianco."
 ---
 
 Bianco o nero? È la domanda che si fanno quasi tutti quando scelgono uno sfondo per le foto dello stock. Il bianco fa catalogo, il nero fa premium. Ma c'è una terza strada, spesso dimenticata: lo sfondo grigio o neutro. Una **foto auto su sfondo grigio** risolve alcuni problemi che il bianco e il nero creano, in particolare con le auto molto chiare o molto scure.
@@ -59,7 +59,7 @@ Uno sfondo grigio medio sta in mezzo: abbastanza scuro da staccare le auto chiar
 
 ## Come ottenerlo con l'IA
 
-AutoStudio propone quattro sfondi standard (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) e non uno studio grigio predefinito. Per ottenere un fondo grigio, la strada è lo **sfondo personale**: carichi la foto di uno spazio reale neutro (un muro grigio, un capannone in cemento, un angolo dell'officina) e AutoStudio colloca l'auto in quello spazio, con luce, ombra a terra e riflessi coerenti. Lo sfondo viene conservato per le auto successive.
+VirtuAuto propone quattro sfondi standard (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) e non uno studio grigio predefinito. Per ottenere un fondo grigio, la strada è lo **sfondo personale**: carichi la foto di uno spazio reale neutro (un muro grigio, un capannone in cemento, un angolo dell'officina) e VirtuAuto colloca l'auto in quello spazio, con luce, ombra a terra e riflessi coerenti. Lo sfondo viene conservato per le auto successive.
 
 L'auto resta identica: cambia solo lo sfondo. Ogni rendering va riletto prima della pubblicazione, come spiegato nella guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia), e l'annuncio deve indicare che lo sfondo è generato.
 
@@ -79,9 +79,9 @@ Va bene per la maggior parte, ed è un buon compromesso per uno stock misto. Per
 **Che sfondo usare per un'auto bianca?**
 Uno sfondo grigio o scuro, o uno showroom, che ne fa risaltare il volume meglio di un fondo bianco.
 
-**AutoStudio ha uno sfondo grigio?**
+**VirtuAuto ha uno sfondo grigio?**
 Non tra i quattro sfondi standard. Puoi ottenerlo caricando come sfondo personale la foto di uno spazio reale neutro, per esempio un muro grigio o un capannone.
 
 ---
 
-*Hai un muro grigio o un capannone neutro? Fotografalo vuoto e caricalo su AutoStudio come sfondo personale: i primi rendering sono gratuiti, senza carta.*
+*Hai un muro grigio o un capannone neutro? Fotografalo vuoto e caricalo su VirtuAuto come sfondo personale: i primi rendering sono gratuiti, senza carta.*

@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-sportive.webp
 image_alt: "Cuadrícula de cuatro imágenes de un compacto deportivo rojo con llantas negras: la foto de partida en una campa, y los renders en estudio negro, estudio blanco y showroom luminoso"
-image_legende: "El mismo compacto rojo: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de AutoStudio en Estudio negro, Estudio blanco y Showroom luminoso. La foto del motor, en cambio, se publica tal como se hace."
+image_legende: "El mismo compacto rojo: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de VirtuAuto en Estudio negro, Estudio blanco y Showroom luminoso. La foto del motor, en cambio, se publica tal como se hace."
 ---
 
 Muchos compradores no saben interpretar un motor, pero casi todos abren el capó en la visita. Y en el anuncio, una **foto del motor del coche** limpia y bien iluminada transmite que el vendedor no tiene nada que esconder. Al contrario, su ausencia hace pensar que hay algo que no se quiere enseñar. Esta guía explica cómo preparar el vano motor y fotografiarlo sin caer en el exceso.
@@ -70,7 +70,7 @@ Después del exterior, el interior y el maletero, normalmente hacia el final de 
 
 ## La foto del motor y el fondo
 
-La foto del motor es una foto de detalle y de prueba: no tiene sentido sustituir su entorno. Publícala tal como es. Las vistas exteriores de presentación, en cambio, pueden recibir un fondo coherente, como en la imagen de arriba, donde el mismo compacto rojo aparece en su foto de partida y en tres fondos de AutoStudio. El coche se mantiene idéntico en cada render.
+La foto del motor es una foto de detalle y de prueba: no tiene sentido sustituir su entorno. Publícala tal como es. Las vistas exteriores de presentación, en cambio, pueden recibir un fondo coherente, como en la imagen de arriba, donde el mismo compacto rojo aparece en su foto de partida y en tres fondos de VirtuAuto. El coche se mantiene idéntico en cada render.
 
 Mezclar en el mismo anuncio vistas exteriores con fondo de estudio y fotos de detalle reales es normal: unas presentan el coche, las otras prueban su estado. Basta con indicar en la descripción que el fondo de las vistas exteriores es generado.
 
@@ -92,4 +92,4 @@ No tiene sentido: es una foto de detalle. Publícala tal cual y reserva el fondo
 
 ---
 
-*Para las vistas exteriores de tu próximo coche, sube las fotos a AutoStudio y elige un fondo. Los primeros renders son gratis, sin tarjeta.*
+*Para las vistas exteriores de tu próximo coche, sube las fotos a VirtuAuto y elige un fondo. Los primeros renders son gratis, sin tarjeta.*

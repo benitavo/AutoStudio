@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-citadine.webp
 image_alt: "Cuadrícula de cuatro imágenes de un compacto gris: la foto de partida en una campa, y los renders en showroom luminoso, estudio blanco y showroom nocturno"
-image_legende: "El mismo compacto gris: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de AutoStudio en Showroom luminoso, Estudio blanco y Showroom nocturno."
+image_legende: "El mismo compacto gris: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de VirtuAuto en Showroom luminoso, Estudio blanco y Showroom nocturno."
 ---
 
 Todo el que ha recortado un coche y lo ha pegado sobre un fondo de estudio conoce el resultado: el coche parece flotar. No sabes exactamente qué falla, pero se nota que es un montaje. Casi siempre, lo que falta es la sombra. Conseguir una **sombra realista al cambiar el fondo de un coche**, junto con reflejos coherentes, es lo que separa un montaje de una foto creíble.
@@ -68,9 +68,9 @@ Los recortes automáticos separan el coche del fondo, a veces añaden una sombra
 
 ### Con un render generativo
 
-En lugar de recortar y pegar, la herramienta redibuja el entorno alrededor del coche y calcula la sombra, los reflejos y la luz para el nuevo lugar. Es lo que hace AutoStudio: el coche se mantiene idéntico (carrocería, pintura, llantas, cristales, matrícula) y el entorno se genera con una sombra en el suelo y reflejos coherentes.
+En lugar de recortar y pegar, la herramienta redibuja el entorno alrededor del coche y calcula la sombra, los reflejos y la luz para el nuevo lugar. Es lo que hace VirtuAuto: el coche se mantiene idéntico (carrocería, pintura, llantas, cristales, matrícula) y el entorno se genera con una sombra en el suelo y reflejos coherentes.
 
-La imagen de arriba muestra el mismo compacto gris en su foto de partida, en una campa mojada, y en tres fondos de AutoStudio. En cada render, el coche tiene su sombra en el suelo y la luz corresponde al nuevo entorno.
+La imagen de arriba muestra el mismo compacto gris en su foto de partida, en una campa mojada, y en tres fondos de VirtuAuto. En cada render, el coche tiene su sombra en el suelo y la luz corresponde al nuevo entorno.
 
 > **Desde el terreno** Para juzgar un render, mira primero los neumáticos donde tocan el suelo. Si ahí hay una sombra oscura y fina, el coche pisa; si no, el resto no convencerá aunque esté perfecto.
 
@@ -107,9 +107,9 @@ Sí, en un programa de retoque, pero lleva tiempo por foto y requiere práctica.
 **¿Un recorte automático añade sombra?**
 A veces una genérica, pero no recalcula reflejos ni luz. Funciona sobre fondo blanco liso; en un entorno con suelo, se nota.
 
-**¿AutoStudio cambia el coche al generar la sombra?**
+**¿VirtuAuto cambia el coche al generar la sombra?**
 No debe: está configurado para mantener el coche idéntico y cambiar solo el entorno. Revisa siempre cada render.
 
 ---
 
-*Sube la foto de un coche hecha en tu campa a AutoStudio y mira la sombra bajo sus ruedas. Los primeros renders son gratis, sin tarjeta.*
+*Sube la foto de un coche hecha en tu campa a VirtuAuto y mira la sombra bajo sus ruedas. Los primeros renders son gratis, sin tarjeta.*

@@ -20,7 +20,7 @@ export function generateMetadata(): Metadata {
       title: frontmatter.title,
       description: frontmatter.ogDescription,
       url,
-      images: [{ url: '/features/generation.webp', alt: 'Moitié photo d’origine sur un parking, moitié rendu AutoStudio du même coupé en showroom' }],
+      images: [{ url: '/features/generation.webp', alt: 'Moitié photo d’origine sur un parking, moitié rendu VirtuAuto du même coupé en showroom' }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -68,7 +68,7 @@ export default function GuidePage() {
   const howToLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'Comment créer un rendu de véhicule avec AutoStudio',
+    name: 'Comment créer un rendu de véhicule avec VirtuAuto',
     description: frontmatter.description,
     step: howToSteps,
   }

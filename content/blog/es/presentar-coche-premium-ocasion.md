@@ -6,7 +6,7 @@ ref: premium-cars
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Venta VO
 tags: [premium, prestigio, fotos, VO]
 targetKeyword: presentar coche premium ocasión
@@ -58,7 +58,7 @@ El error habitual con un coche caro es querer "hacerlo brillar" con un entorno l
 - **Un estudio blanco** funciona para coches de colores vivos, pero puede apagar un gris o un plata.
 - **Ningún decorado excesivo**: ni luces de colores, ni humo, ni paisajes de postal.
 
-La imagen de arriba es un render real de AutoStudio: el coupé gris, fotografiado en una campa (foto de ejemplo generada), colocado en el fondo Showroom nocturno, con paredes de madera y una luz cálida que se refleja en el suelo. El coche, incluidas las llantas oscuras, es el de la foto de partida.
+La imagen de arriba es un render real de VirtuAuto: el coupé gris, fotografiado en una campa (foto de ejemplo generada), colocado en el fondo Showroom nocturno, con paredes de madera y una luz cálida que se refleja en el suelo. El coche, incluidas las llantas oscuras, es el de la foto de partida.
 
 La guía de [fotos de coche de noche](/es/guides/fotos-coche-de-noche) explica por qué este tipo de ambiente es difícil de conseguir con un móvil y cómo obtenerlo de otra forma.
 
@@ -106,4 +106,4 @@ Para el fondo, sí, si el coche queda idéntico y lo indicas en el anuncio. Revi
 
 ---
 
-*Prueba tu próximo coche premium en el fondo Showroom nocturno o Estudio negro de AutoStudio. Los primeros renders son gratis, sin tarjeta.*
+*Prueba tu próximo coche premium en el fondo Showroom nocturno o Estudio negro de VirtuAuto. Los primeros renders son gratis, sin tarjeta.*

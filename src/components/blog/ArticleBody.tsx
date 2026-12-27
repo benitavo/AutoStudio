@@ -22,7 +22,7 @@ export async function ArticleBody({ segments }: { segments: ContentSegment[] }) 
           case 'faq':
             return <FaqSection key={i} heading={FAQ_HEADING[tr.locale]} items={segment.items.map(it => ({ ...it, question: fr(it.question), answerHtml: fr(it.answerHtml) }))} />
           case 'cta':
-            return <BlogCTA key={i} html={fr(segment.html)} label={tr('Essayer AutoStudio gratuitement')} />
+            return <BlogCTA key={i} html={fr(segment.html)} label={tr('Essayer VirtuAuto gratuitement')} />
           default:
             return null
         }

@@ -248,7 +248,7 @@ function FeedbackForm({ workspaceId, onGranted }: { workspaceId: string; onGrant
         ))}
       </div>
       <textarea value={message} onChange={e => setMessage(e.target.value)} rows={3} aria-label={tr('Votre avis')}
-        placeholder={tr('Qu\'est-ce qui vous plaît, ou vous freine, avec AutoStudio ?')}
+        placeholder={tr('Qu\'est-ce qui vous plaît, ou vous freine, avec VirtuAuto ?')}
         className="w-full rounded-xl border border-charcoal/15 px-3 py-2 text-base sm:text-sm focus:outline-none focus:border-accent-400 resize-none" />
       <p className="text-xs text-charcoal/60">{tr('{0}/{1} caractères minimum', [message.trim().length, MIN_FEEDBACK_LENGTH])}</p>
       {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}

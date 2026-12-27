@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-berline.webp
 image_alt: "Grille de quatre images d'une berline électrique blanche : la photo de départ sur un parc, puis la même berline dans un showroom lumineux, en studio noir et dans un showroom du soir"
-image_legende: "La même berline : la photo de départ sur un parc (un exemple généré) et trois vrais rendus AutoStudio, en Showroom lumière, Studio noir et Showroom du soir."
+image_legende: "La même berline : la photo de départ sur un parc (un exemple généré) et trois vrais rendus VirtuAuto, en Showroom lumière, Studio noir et Showroom du soir."
 ---
 
 Un showroom, c'est le lieu où une voiture paraît à sa place : sol brillant, grandes baies, lumière maîtrisée. Peu de garages ont la place ou le temps d'y faire entrer chaque voiture pour la photographier. D'où l'intérêt d'un **fond de showroom pour photo de voiture** : la voiture est photographiée là où elle se trouve, puis présentée dans un showroom virtuel. Encore faut-il que le résultat soit crédible, sinon il fait plus de tort qu'une photo de parc.
@@ -26,7 +26,7 @@ Le terme recouvre deux approches :
 - **le montage** : la voiture est détourée et collée sur une photo ou une image de showroom. C'est rapide, mais la voiture garde la lumière et les reflets de l'endroit où elle a été photographiée ;
 - **le rendu génératif** : un modèle d'IA redessine le décor autour de la voiture, en recalculant la lumière, l'ombre au sol et les reflets en fonction du nouveau lieu. La voiture, elle, doit rester identique.
 
-AutoStudio utilise la seconde approche. Il propose quatre décors, dont deux showrooms (Showroom lumière et Showroom du soir) et deux studios, et permet aussi d'utiliser une photo de votre propre showroom. L'image en tête de ce guide montre une berline photographiée sur un parc, puis rendue dans trois de ces décors.
+VirtuAuto utilise la seconde approche. Il propose quatre décors, dont deux showrooms (Showroom lumière et Showroom du soir) et deux studios, et permet aussi d'utiliser une photo de votre propre showroom. L'image en tête de ce guide montre une berline photographiée sur un parc, puis rendue dans trois de ces décors.
 
 ## Ce qui rend un showroom virtuel crédible
 
@@ -69,7 +69,7 @@ Une photo de votre showroom vide, utilisée comme décor, a un avantage décisif
 - choisissez une lumière douce et homogène, sans soleil direct qui crée des taches sur le sol ;
 - laissez un espace libre suffisant pour une voiture entière, avec de l'air autour.
 
-Dans AutoStudio, ce décor reste enregistré pour les voitures suivantes. Notre article pour les [marchands VO sans showroom](/blog/marchand-vo-sans-showroom) explique comment utiliser un lieu modeste de la même façon.
+Dans VirtuAuto, ce décor reste enregistré pour les voitures suivantes. Notre article pour les [marchands VO sans showroom](/blog/marchand-vo-sans-showroom) explique comment utiliser un lieu modeste de la même façon.
 
 ## La cohérence d'une annonce et d'un stock
 
@@ -98,7 +98,7 @@ Un showroom virtuel est un outil de présentation. Il ne doit pas tromper l'ache
 Oui, si la voiture n'est pas modifiée et que l'annonce indique que le décor a été généré. C'est l'équivalent numérique d'une voiture déplacée dans un showroom pour la photo.
 
 **Peut-on utiliser la photo de son propre showroom comme décor ?**
-Oui. Photographiez-le vide, à hauteur de phare, avec une lumière homogène. AutoStudio garde ce décor pour les voitures suivantes.
+Oui. Photographiez-le vide, à hauteur de phare, avec une lumière homogène. VirtuAuto garde ce décor pour les voitures suivantes.
 
 **Pourquoi un montage de showroom paraît-il souvent faux ?**
 Le plus souvent à cause de l'ombre absente, de la perspective qui ne correspond pas et des reflets de l'ancien décor sur la carrosserie.

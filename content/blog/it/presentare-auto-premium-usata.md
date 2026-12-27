@@ -6,7 +6,7 @@ ref: premium-cars
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Vendita usato
 tags: [premium, auto di prestigio, foto, annuncio]
 targetKeyword: presentare auto premium usata
@@ -58,7 +58,7 @@ Pelle del sedile del guidatore, volante, battistrada, dischi freno, eventuali se
 
 Per un'auto di prestigio, lo sfondo deve valorizzare senza distrarre. Le scelte più adatte:
 
-- **uno showroom serale** con luce calda e materiali nobili, come quello dell'immagine in cima all'articolo, dove una coupé grigia è stata collocata da AutoStudio nello sfondo Showroom serale;
+- **uno showroom serale** con luce calda e materiali nobili, come quello dell'immagine in cima all'articolo, dove una coupé grigia è stata collocata da VirtuAuto nello sfondo Showroom serale;
 - **uno studio nero**, che fa risaltare linee e riflessi;
 - **il tuo showroom reale**, se è all'altezza.
 
@@ -104,4 +104,4 @@ Sì, per le viste esterne, se l'auto resta identica in ogni dettaglio e lo indic
 
 ---
 
-*Hai un'auto premium da presentare? Carica una vista esterna su AutoStudio e provala nello Showroom serale o nello Studio nero: i primi rendering sono gratuiti, senza carta.*
+*Hai un'auto premium da presentare? Carica una vista esterna su VirtuAuto e provala nello Showroom serale o nello Studio nero: i primi rendering sono gratuiti, senza carta.*

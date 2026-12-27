@@ -6,7 +6,7 @@ ref: premium-cars
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Vente VO
 tags: [premium, prestige, présentation, VO]
 targetKeyword: présenter voiture premium occasion
@@ -51,7 +51,7 @@ Jantes sans trace de trottoir, pneus de marque adaptés au véhicule, usure homo
 
 ### Le décor
 
-Un décor haut de gamme convient à ces voitures, à condition de rester sobre. L'image en tête de cet article montre un rendu AutoStudio d'un coupé grand tourisme dans le Showroom du soir : lames de bois, lumière chaude, ciel de crépuscule. C'est une ambiance qui valorise sans en faire trop. Le Studio noir fonctionne aussi pour les voitures claires ou colorées ; il est plus délicat pour une carrosserie très sombre, qui risque de s'y fondre. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) détaille ces arbitrages.
+Un décor haut de gamme convient à ces voitures, à condition de rester sobre. L'image en tête de cet article montre un rendu VirtuAuto d'un coupé grand tourisme dans le Showroom du soir : lames de bois, lumière chaude, ciel de crépuscule. C'est une ambiance qui valorise sans en faire trop. Le Studio noir fonctionne aussi pour les voitures claires ou colorées ; il est plus délicat pour une carrosserie très sombre, qui risque de s'y fondre. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) détaille ces arbitrages.
 
 ### La retenue
 
@@ -103,4 +103,4 @@ En général oui, surtout pour les détails d'options, les matières intérieure
 
 ---
 
-*Essayez AutoStudio sur une voiture premium de votre stock, dans le Showroom du soir ou le Studio noir, et relisez chaque détail du rendu. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur une voiture premium de votre stock, dans le Showroom du soir ou le Studio noir, et relisez chaque détail du rendu. Les premiers rendus sont offerts, sans carte bancaire.*

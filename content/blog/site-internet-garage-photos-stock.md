@@ -6,7 +6,7 @@ ref: dealer-website
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Marketing
 tags: [site internet, stock VO, photos, référencement]
 targetKeyword: site internet garage
@@ -41,7 +41,7 @@ C'est la page la plus visitée. Elle doit permettre de comparer d'un coup d'œil
 - marque, modèle, version, année, kilométrage, prix ;
 - des filtres simples (marque, budget, carburant, boîte).
 
-Une liste où chaque vignette a un fond, un cadrage et une lumière différents ressemble à un vide-grenier. Une liste homogène ressemble à un catalogue. L'image en tête de cet article montre un rendu AutoStudio d'un SUV noir dans le Studio noir ; si tout votre stock premium est présenté ainsi, et le reste dans un autre décor fixe, la page de liste devient lisible. Notre article sur [l'identité visuelle des annonces](/blog/identite-visuelle-annonces-garage) détaille cette logique.
+Une liste où chaque vignette a un fond, un cadrage et une lumière différents ressemble à un vide-grenier. Une liste homogène ressemble à un catalogue. L'image en tête de cet article montre un rendu VirtuAuto d'un SUV noir dans le Studio noir ; si tout votre stock premium est présenté ainsi, et le reste dans un autre décor fixe, la page de liste devient lisible. Notre article sur [l'identité visuelle des annonces](/blog/identite-visuelle-annonces-garage) détaille cette logique.
 
 ### La fiche du véhicule
 
@@ -109,4 +109,4 @@ Oui, à condition que la voiture soit inchangée et que le décor soit signalé.
 
 ---
 
-*Donnez à votre page de stock un décor unique : essayez AutoStudio sur quelques voitures et comparez la liste. Les premiers rendus sont offerts, sans carte bancaire.*
+*Donnez à votre page de stock un décor unique : essayez VirtuAuto sur quelques voitures et comparez la liste. Les premiers rendus sont offerts, sans carte bancaire.*

@@ -6,7 +6,7 @@ ref: listing-checklist
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Used car sales
 tags: [listings, used cars, photos, checklist]
 targetKeyword: used car listing checklist
@@ -92,7 +92,7 @@ A last practical round, on your phone rather than your desktop, because that is 
 
 A checklist only works if it is applied to every car, by whoever is publishing that day. That means agreeing the shot list and the order once, writing them down, and making sure the whole team uses them. Our article on [a written photo procedure for the whole team](/en/blog/dealership-photo-process-team) explains how to set that up.
 
-Photos are usually the slowest part of the checklist to get right, especially the background. If your stock is photographed on a busy forecourt, AutoStudio can place each car in a clean showroom or studio setting, or in a photo of your own premises, while keeping the car itself unchanged. You still reread every render against the car before it goes live, as with any edited image.
+Photos are usually the slowest part of the checklist to get right, especially the background. If your stock is photographed on a busy forecourt, VirtuAuto can place each car in a clean showroom or studio setting, or in a photo of your own premises, while keeping the car itself unchanged. You still reread every render against the car before it goes live, as with any edited image.
 
 ## Frequently asked questions
 
@@ -110,4 +110,4 @@ Ideally someone other than the person who wrote the listing. A second pair of ey
 
 ---
 
-*Want cleaner photos for your next listing? Try AutoStudio on one of your own forecourt photos: your first renders are free, and no card is needed.*
+*Want cleaner photos for your next listing? Try VirtuAuto on one of your own forecourt photos: your first renders are free, and no card is needed.*

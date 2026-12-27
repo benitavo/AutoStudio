@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-citadine.webp
 image_alt: "Four pictures of a grey small hatchback: on an outdoor car lot, in a bright showroom, in a white studio and in an evening showroom"
-image_legende: "A grey hatchback: the starting photo on a lot (a generated example, shot the way a dealer would) and three real AutoStudio renders of it in the bright showroom, white studio and evening showroom."
+image_legende: "A grey hatchback: the starting photo on a lot (a generated example, shot the way a dealer would) and three real VirtuAuto renders of it in the bright showroom, white studio and evening showroom."
 ---
 
 Most people cannot say exactly why a pasted car looks fake, but they see it immediately. The car seems to hover above the floor, its paint reflects a world that is not there, and the light on it does not match the room. The cause is almost always the same: the shadow and the reflections. Getting a **realistic car shadow after a background swap** is what separates a photo that looks taken in a studio from one that looks assembled.
@@ -79,7 +79,7 @@ In image-editing software, a skilled retoucher can paint contact and ambient sha
 
 A generative AI model does not paste the car; it produces a new image of the car in the setting, with the shadow, the floor reflection and the light computed together. That is why the result looks photographed rather than assembled.
 
-This is what AutoStudio does. The image at the top of this guide shows a grey hatchback: the starting photo on a wet lot (a generated example) and three real AutoStudio renders of the same photo in the bright showroom, the white studio and the evening showroom. In each, the car keeps its shape, paint and wheels, and gets a shadow and light consistent with the new setting. If a render needs adjusting, you can retouch it in one sentence, for example to make the light warmer or reduce reflections on the windscreen; a request that would change the car is not applied.
+This is what VirtuAuto does. The image at the top of this guide shows a grey hatchback: the starting photo on a wet lot (a generated example) and three real VirtuAuto renders of the same photo in the bright showroom, the white studio and the evening showroom. In each, the car keeps its shape, paint and wheels, and gets a shadow and light consistent with the new setting. If a render needs adjusting, you can retouch it in one sentence, for example to make the light warmer or reduce reflections on the windscreen; a request that would change the car is not applied.
 
 The car must stay as photographed. A generative model can occasionally reinterpret a detail, so reread every render. See [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing).
 
@@ -104,11 +104,11 @@ Because the cut-out removed the shadows under the car and the reflections that c
 Yes, in image-editing software, by painting a dark contact line and a soft ambient shadow. It takes time to do well and consistently.
 
 **Do AI background tools add realistic shadows?**
-Generative tools like AutoStudio produce the shadow, floor reflection and light together with the new setting. Simple cut-out tools often do not.
+Generative tools like VirtuAuto produce the shadow, floor reflection and light together with the new setting. Simple cut-out tools often do not.
 
 **Why do the reflections look wrong on my edited car photo?**
 The paint still reflects the original surroundings. Simple cut-outs cannot change that; a generative render can adjust reflections to the new setting.
 
 ---
 
-*Want cars that stand on the floor instead of floating? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want cars that stand on the floor instead of floating? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

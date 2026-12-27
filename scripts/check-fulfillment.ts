@@ -38,7 +38,7 @@ async function main() {
   const { getPricingConfig, creditPacks, monthlyCreditsForPlan } = await import('../src/lib/pricing')
 
   const stamp = Date.now()
-  const user = await db.user.create({ data: { email: `check-fulfillment-${stamp}@autostudio.local`, name: 'Check fulfillment' } })
+  const user = await db.user.create({ data: { email: `check-fulfillment-${stamp}@virtuauto.local`, name: 'Check fulfillment' } })
   const { workspaceId } = await provisionWorkspace(user.id, 'Garage du test')
   const balance = async () => {
     const ws = await db.workspace.findUniqueOrThrow({ where: { id: workspaceId }, select: { monthlyCredits: true, bonusCredits: true, plan: true } })

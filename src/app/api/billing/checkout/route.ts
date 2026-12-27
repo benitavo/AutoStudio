@@ -32,7 +32,7 @@ export async function POST(req: NextRequest) {
     workspaceId?: string
     /** 'year' for a yearly subscription (billing-interval.ts); anything else is monthly. */
     interval?: string
-    /** An AutoStudio credit code (credit-codes.ts), for subscriptions only. */
+    /** A VirtuAuto credit code (credit-codes.ts), for subscriptions only. */
     code?: string
     /** 'editor': started from the editor's payment window, which Stripe returns to. */
     returnTo?: string

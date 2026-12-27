@@ -6,7 +6,7 @@ ref: winter-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Foto e annunci
 tags: [foto, inverno, pioggia, piazzale]
 targetKeyword: foto auto inverno pioggia
@@ -52,7 +52,7 @@ Con uno strumento che sostituisce lo sfondo, una parte dei problemi invernali sp
 - **il piazzale bagnato**, le pozzanghere, le altre auto;
 - **la luce piatta** dell'ambiente, che viene sostituita da quella del nuovo sfondo, con ombra a terra e riflessi coerenti.
 
-È il caso tipico di AutoStudio: carichi la foto fatta sul piazzale, scegli uno sfondo (per esempio Showroom luminoso o Studio bianco) e l'auto viene messa in quell'ambiente, identica a com'è. Le guide sulle [ombre realistiche quando si cambia lo sfondo](/it/guides/ombra-realistica-auto-cambiare-sfondo) e sugli [sfondi showroom virtuali](/it/guides/sfondo-showroom-virtuale-foto-auto) spiegano cosa rende credibile il risultato.
+È il caso tipico di VirtuAuto: carichi la foto fatta sul piazzale, scegli uno sfondo (per esempio Showroom luminoso o Studio bianco) e l'auto viene messa in quell'ambiente, identica a com'è. Le guide sulle [ombre realistiche quando si cambia lo sfondo](/it/guides/ombra-realistica-auto-cambiare-sfondo) e sugli [sfondi showroom virtuali](/it/guides/sfondo-showroom-virtuale-foto-auto) spiegano cosa rende credibile il risultato.
 
 ## Cosa non si può correggere dopo
 
@@ -88,7 +88,7 @@ Gli interni soffrono meno del meteo, ma hanno i loro problemi stagionali:
 - **vetri appannati**: accendi il climatizzatore qualche minuto prima;
 - **cruscotto**: accendi il quadro per mostrare il contachilometri e aspetta che le spie dell'avvio si spengano prima dello scatto.
 
-Le foto degli interni non hanno uno sfondo da sostituire: restano quelle che scatti. Su AutoStudio vengono lasciate così come sono, senza usare crediti. Per il cruscotto c'è una guida apposita: [fotografare cruscotto e contachilometri](/it/guides/foto-cruscotto-contachilometri).
+Le foto degli interni non hanno uno sfondo da sostituire: restano quelle che scatti. Su VirtuAuto vengono lasciate così come sono, senza usare crediti. Per il cruscotto c'è una guida apposita: [fotografare cruscotto e contachilometri](/it/guides/foto-cruscotto-contachilometri).
 
 ## E la neve?
 
@@ -107,4 +107,4 @@ Sì, se lo spazio permette di inquadrare l'auto intera. Asciutta e al riparo, l'
 
 ---
 
-*Hai foto fatte su un piazzale bagnato e un cielo grigio? Prova AutoStudio su una di queste: i primi rendering sono gratuiti, senza carta.*
+*Hai foto fatte su un piazzale bagnato e un cielo grigio? Prova VirtuAuto su una di queste: i primi rendering sono gratuiti, senza carta.*

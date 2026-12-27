@@ -79,7 +79,7 @@ O comprador vai querer ver o livro de revisões, as faturas e o último relatór
 
 ## 7. E se o fundo não ajudar?
 
-Se não encontrar um sítio bom (vive num prédio, a rua está cheia, chove há uma semana), tire as fotografias o melhor possível: carro limpo, inteiro, nítido. O fundo pode ser substituído depois. O AutoStudio coloca o carro num cenário de showroom ou de estúdio, com sombra e reflexos coerentes, sem alterar o carro. As fotografias de interior ficam como estão. As primeiras imagens são grátis. Se o fizer, verifique cada imagem antes de publicar (jantes, emblemas, matrícula) e diga no anúncio que o cenário foi gerado.
+Se não encontrar um sítio bom (vive num prédio, a rua está cheia, chove há uma semana), tire as fotografias o melhor possível: carro limpo, inteiro, nítido. O fundo pode ser substituído depois. O VirtuAuto coloca o carro num cenário de showroom ou de estúdio, com sombra e reflexos coerentes, sem alterar o carro. As fotografias de interior ficam como estão. As primeiras imagens são grátis. Se o fizer, verifique cada imagem antes de publicar (jantes, emblemas, matrícula) e diga no anúncio que o cenário foi gerado.
 
 ## 8. Publicar
 
@@ -103,4 +103,4 @@ Não é obrigatório, mas muitos particulares preferem ocultá-la. Se o fizer, o
 
 ---
 
-*Experimente o AutoStudio com a fotografia de capa do seu carro: um cenário limpo, o carro intacto. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com a fotografia de capa do seu carro: um cenário limpo, o carro intacto. As primeiras imagens são grátis, sem cartão bancário.*

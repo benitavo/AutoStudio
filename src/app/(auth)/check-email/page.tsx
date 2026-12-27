@@ -102,7 +102,7 @@ function CheckEmailContent() {
         <p className="mb-2 text-sm font-bold text-as-ink">{tr('À faire')}</p>
         <ol className="list-decimal space-y-2 pl-5 text-sm text-as-muted marker:font-semibold marker:text-as-amber">
           <li>{tr('Ouvrez votre boîte mail')}</li>
-          <li>{tr('Cherchez un email de')}{' '}<strong>{tr('AutoStudio')}</strong>{' '}{tr('(pensez à vérifier vos spams)')}</li>
+          <li>{tr('Cherchez un email de')}{' '}<strong>{tr('VirtuAuto')}</strong>{' '}{tr('(pensez à vérifier vos spams)')}</li>
           <li>{tr('Cliquez sur le bouton de confirmation')}</li>
         </ol>
       </div>

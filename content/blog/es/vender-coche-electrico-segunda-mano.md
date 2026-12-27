@@ -6,7 +6,7 @@ ref: used-ev
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Venta VO
 tags: [eléctrico, VO, batería, anuncio]
 targetKeyword: vender coche eléctrico segunda mano
@@ -77,11 +77,11 @@ Evita frases vagas como "batería perfecta" sin respaldo: el comprador de eléct
 
 ## El fondo de las fotos de un eléctrico
 
-Los eléctricos suelen ser coches recientes, de líneas limpias, y muchos compradores los asocian a una imagen moderna. Un fondo neutro y luminoso, como un estudio blanco o un showroom con luz natural, les sienta bien. La imagen de arriba es un render real de AutoStudio: la berlina eléctrica blanca colocada en el fondo Estudio blanco a partir de una foto de ejemplo tomada en una campa.
+Los eléctricos suelen ser coches recientes, de líneas limpias, y muchos compradores los asocian a una imagen moderna. Un fondo neutro y luminoso, como un estudio blanco o un showroom con luz natural, les sienta bien. La imagen de arriba es un render real de VirtuAuto: la berlina eléctrica blanca colocada en el fondo Estudio blanco a partir de una foto de ejemplo tomada en una campa.
 
 Ojo con un coche blanco sobre fondo blanco: puede perder contraste. Compara con otros fondos antes de decidir; lo comentamos en la guía de [la foto de coche sobre fondo gris](/es/guides/foto-coche-fondo-gris).
 
-Las fotos de pantallas, puerto de carga y cables se quedan como son: son pruebas de estado, no fotos de presentación. En AutoStudio, además, las fotos de interior no tienen fondo que sustituir y se conservan tal cual.
+Las fotos de pantallas, puerto de carga y cables se quedan como son: son pruebas de estado, no fotos de presentación. En VirtuAuto, además, las fotos de interior no tienen fondo que sustituir y se conservan tal cual.
 
 > **Desde el terreno** Carga el coche antes de la sesión de fotos. Una pantalla con la batería casi vacía obliga a explicar, y una autonomía baja en la foto se queda en la memoria del comprador.
 
@@ -105,11 +105,11 @@ No hay un formato obligatorio en el anuncio, pero es lo primero que te preguntar
 Pantalla con nivel de carga y autonomía, puerto de carga abierto, cables incluidos y, si existe, el certificado de batería, además de la serie habitual.
 
 **¿Se puede cambiar el fondo de las fotos de un eléctrico sin modificar el coche?**
-Sí. Una herramienta como AutoStudio cambia solo el entorno y está configurada para mantener el coche idéntico. Revisa cada render antes de publicarlo.
+Sí. Una herramienta como VirtuAuto cambia solo el entorno y está configurada para mantener el coche idéntico. Revisa cada render antes de publicarlo.
 
 **¿Hay que indicar la etiqueta 0 en el anuncio?**
 Conviene. Es un criterio de búsqueda para muchos compradores en España y un argumento de venta concreto.
 
 ---
 
-*Sube a AutoStudio la foto de tu próximo eléctrico, elige un fondo y comprueba el resultado. Los primeros renders son gratis y sin tarjeta.*
+*Sube a VirtuAuto la foto de tu próximo eléctrico, elige un fondo y comprueba el resultado. Los primeros renders son gratis y sin tarjeta.*

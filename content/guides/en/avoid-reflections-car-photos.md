@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-noir.webp
 image_alt: "A black large luxury SUV in a black studio with a large ceiling light box and a glossy dark floor"
-image_legende: "An AutoStudio render of a black SUV in the black studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
+image_legende: "A VirtuAuto render of a black SUV in the black studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
 ---
 
 A car is a mirror on wheels. Its paint, its glass and its chrome reflect everything around it: the sky, buildings, other cars, trees and, very often, the person taking the photo. On a light car the reflections are subtle; on a black or dark metallic car they can take over the whole picture. Learning to **avoid reflections in car photos**, or at least control them, makes the bodywork readable and the photos look professional.
@@ -83,7 +83,7 @@ Black cars are the hardest to photograph. They reflect everything and show every
 
 When you replace the background of a car photo, the old surroundings are still reflected in the paint and glass. A car placed in a white studio that still reflects trees and a car park looks pasted in. This is one of the main reasons simple cut-outs look fake. Our guide on [realistic car shadows when swapping a background](/en/guides/realistic-car-shadow-background-swap) explains the problem in detail.
 
-AutoStudio places the car in the new setting with consistent light, a shadow on the floor and reflections that suit the backdrop, while keeping the car itself as photographed. You can also retouch a render in one sentence, for example to reduce reflections on the windscreen; a request that would change the car is not applied. The image at the top of this guide is a real render of a black SUV in the black studio backdrop.
+VirtuAuto places the car in the new setting with consistent light, a shadow on the floor and reflections that suit the backdrop, while keeping the car itself as photographed. You can also retouch a render in one sentence, for example to reduce reflections on the windscreen; a request that would change the car is not applied. The image at the top of this guide is a real render of a black SUV in the black studio backdrop.
 
 Starting with clean reflections still gives the best result: a photo where the photographer is reflected in the door will carry that into any render. Reread every render before publishing, and say in the listing that the background was generated. See also [virtual showroom backgrounds](/en/guides/virtual-showroom-car-background).
 
@@ -103,4 +103,4 @@ Partly. A good background replacement adjusts reflections to the new setting, an
 
 ---
 
-*Want your cars in a clean setting with matching reflections? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want your cars in a clean setting with matching reflections? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

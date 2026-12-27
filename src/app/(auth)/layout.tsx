@@ -12,7 +12,7 @@ import { getTr } from '@/i18n/tr.server'
 import { localizedPath } from '@/i18n/routing'
 
 // Sign-in, sign-up and password pages, on the site's cream paper: the form on the left, and on the
-// right what the account is for, shown on a real AutoStudio render beside its original photo, with
+// right what the account is for, shown on a real VirtuAuto render beside its original photo, with
 // an italic caption (Florelis' Croquis pages). No invented review: a quote appears only once a
 // real one has been approved.
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
@@ -24,7 +24,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
     <div className={`${note.variable} flex min-h-screen bg-as-cream text-as-ink`}>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center justify-between gap-4 border-b border-as-line px-6 lg:px-10">
-          <Link href={localizedPath('/', tr.locale)} aria-label={tr('AutoStudio, accueil')} className="inline-flex rounded-img">
+          <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, accueil')} className="inline-flex rounded-img">
             <Logo className="h-5" />
           </Link>
           <LanguageSelect />
@@ -37,7 +37,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         </main>
 
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-as-line px-6 py-5 text-sm text-as-muted lg:px-10">
-          <div>{tr('© {0} AutoStudio', [new Date().getFullYear()])}</div>
+          <div>{tr('© {0} VirtuAuto', [new Date().getFullYear()])}</div>
           <nav aria-label={tr('Liens utiles')} className="flex items-center gap-5">
             <Link href="/legal/terms" className="hover:text-as-ink hover:underline">{tr('Conditions')}</Link>
             <Link href="/legal/privacy" className="hover:text-as-ink hover:underline">{tr('Confidentialité')}</Link>
@@ -62,7 +62,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/compare/berline/showroom-nuit-md.webp"
-            alt={tr('Rendu AutoStudio d\'une berline blanche dans le showroom du soir')}
+            alt={tr('Rendu VirtuAuto d\'une berline blanche dans le showroom du soir')}
             width={720}
             height={540}
             className="block aspect-[4/3] w-full rounded-img object-cover"
@@ -73,7 +73,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           </div>
           <figcaption className="ml-[40%] mt-3 flex items-start gap-2 text-as-ink">
             <HandArrow dir="downLeft" className="-mt-1 h-8 w-12 shrink-0 -scale-y-100" />
-            <span className={NOTE}>{tr('la même berline, photographiée sur un parking ; vrai rendu AutoStudio')}</span>
+            <span className={NOTE}>{tr('la même berline, photographiée sur un parking ; vrai rendu VirtuAuto')}</span>
           </figcaption>
         </figure>
 

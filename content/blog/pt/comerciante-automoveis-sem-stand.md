@@ -6,7 +6,7 @@ ref: trader-no-showroom
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [comerciante, usados, anúncios, cenário]
 targetKeyword: comerciante de automóveis sem stand
@@ -14,7 +14,7 @@ secondaryKeywords: [vender carros sem stand, comerciante de usados anúncios, fo
 readingTime: 5
 featured: false
 image: /compare/custom/rendu.webp
-imageAlt: "Um coupé grand turismo cinzento com jantes escuras colocado pelo AutoStudio num showroom de stand com fachada envidraçada e ripas de madeira"
+imageAlt: "Um coupé grand turismo cinzento com jantes escuras colocado pelo VirtuAuto num showroom de stand com fachada envidraçada e ripas de madeira"
 ---
 
 Muitos comerciantes de usados trabalham sem showroom. Compram, preparam e vendem a partir de um armazém, de um parque partilhado, de uma oficina ou até de casa. O negócio pode ser sólido, as viaturas bem escolhidas e bem preparadas. Mas nos anúncios, o comprador vê carros fotografados em sítios diferentes, à frente de portões, em parques de supermercado. E compara com os stands que têm um espaço próprio.
@@ -42,7 +42,7 @@ Escolha um sítio que esteja sempre disponível: uma parede lisa do armazém, um
 
 ### O seu próprio cenário, aplicado depois
 
-A segunda forma é fotografar a viatura onde estiver e aplicar depois um cenário fixo. O AutoStudio permite carregar uma fotografia de um espaço seu (o armazém arrumado, a oficina, um canto do escritório com uma montra) e usá-la como cenário de todas as viaturas. A imagem acima mostra isso: um coupé fotografado num parque molhado, colocado num espaço de stand vazio, com a luz e a sombra no chão coerentes. A viatura não muda; muda apenas o que está à volta.
+A segunda forma é fotografar a viatura onde estiver e aplicar depois um cenário fixo. O VirtuAuto permite carregar uma fotografia de um espaço seu (o armazém arrumado, a oficina, um canto do escritório com uma montra) e usá-la como cenário de todas as viaturas. A imagem acima mostra isso: um coupé fotografado num parque molhado, colocado num espaço de stand vazio, com a luz e a sombra no chão coerentes. A viatura não muda; muda apenas o que está à volta.
 
 Também pode escolher um dos cenários propostos (showroom luminoso, estúdio preto, estúdio branco, showroom noturno). Mas um cenário baseado num espaço real seu tem uma vantagem: se o comprador o visitar, reconhece o sítio. Seja qual for a opção, refira no anúncio que o cenário foi gerado.
 
@@ -102,4 +102,4 @@ Fixar um único cenário para todas as vistas exteriores e uma lista de fotograf
 
 ---
 
-*Fotografe o seu armazém ou a sua oficina, carregue a fotografia no AutoStudio e veja as suas viaturas nesse espaço. As primeiras imagens são grátis, sem cartão bancário.*
+*Fotografe o seu armazém ou a sua oficina, carregue a fotografia no VirtuAuto e veja as suas viaturas nesse espaço. As primeiras imagens são grátis, sem cartão bancário.*

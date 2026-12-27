@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-blanc.webp
 image_alt: "A black large luxury SUV in a white studio with a ceiling light panel and a light floor"
-image_legende: "An AutoStudio render of a black SUV in the white studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). The studio is generated; no physical booth was used."
+image_legende: "A VirtuAuto render of a black SUV in the white studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). The studio is generated; no physical booth was used."
 ---
 
 Some large dealer groups and car supermarkets photograph their stock in a dedicated booth: an enclosed bay with controlled lighting, a uniform background and sometimes a turntable that rotates the car so the photographer does not have to move. The results are consistent and professional. The question for everyone else is whether a **car photo booth for a dealership** is worth the money and space, or whether there are better options.
@@ -72,7 +72,7 @@ Large soft LED panels or reflectors can improve photos in an existing space with
 
 Photograph the car wherever it is, with soft, even light and a consistent shot list, and replace the background afterwards with a studio or showroom setting. This gives the uniform look of a booth without the space, the equipment or the bottleneck.
 
-AutoStudio works this way. The image at the top of this guide is a real render: a black SUV, photographed on a lot, placed in the white studio backdrop with a shadow on the floor. No booth was used; the studio is generated. You can also use a photo of your own premises as the backdrop. The car itself is kept as photographed, every render should be reread before publishing, and the listing should say the background was generated.
+VirtuAuto works this way. The image at the top of this guide is a real render: a black SUV, photographed on a lot, placed in the white studio backdrop with a shadow on the floor. No booth was used; the studio is generated. You can also use a photo of your own premises as the backdrop. The car itself is kept as photographed, every render should be reread before publishing, and the listing should say the background was generated.
 
 What background replacement does not replace is the quality of light on the car. A booth lights the car beautifully; a phone photo in harsh sun stays a phone photo in harsh sun, whatever the background. See [avoiding reflections in car photos](/en/guides/avoid-reflections-car-photos).
 
@@ -102,4 +102,4 @@ A well-lit corner with a neutral background, or photos taken wherever is practic
 
 ---
 
-*Want a studio look without building a booth? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want a studio look without building a booth? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

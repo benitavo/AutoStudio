@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-coupe.webp
 image_alt: "Cuadrícula de cuatro imágenes de un coupé gran turismo gris con llantas oscuras: la foto de partida en una campa, y los renders en estudio blanco, showroom nocturno y el showroom propio de un concesionario"
-image_legende: "El mismo coupé gris: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de AutoStudio en Estudio blanco, Showroom nocturno y un fondo propio (la foto de un showroom vacío)."
+image_legende: "El mismo coupé gris: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de VirtuAuto en Estudio blanco, Showroom nocturno y un fondo propio (la foto de un showroom vacío)."
 ---
 
 Las vistas generales hacen que el comprador se interese por un coche. Las **fotos de detalles del coche** hacen que se decida: muestran el equipamiento que justifica el precio, el estado real de la tapicería y los defectos que encontrará en la visita. Un anuncio sin detalles obliga a preguntar; uno con los detalles bien elegidos responde antes.
@@ -81,9 +81,9 @@ No hay un número ideal: las necesarias para cubrir lo que da valor, lo que mues
 
 ## Detalles y fondo generado
 
-Las fotos de detalle son pruebas: muestran el coche tal como es. No se les cambia el fondo. Las vistas generales de presentación, en cambio, pueden recibir un fondo coherente para todo el anuncio, como en la imagen de arriba, donde el mismo coupé aparece en su foto de partida y en tres fondos de AutoStudio (incluido un fondo propio hecho con la foto de un showroom vacío).
+Las fotos de detalle son pruebas: muestran el coche tal como es. No se les cambia el fondo. Las vistas generales de presentación, en cambio, pueden recibir un fondo coherente para todo el anuncio, como en la imagen de arriba, donde el mismo coupé aparece en su foto de partida y en tres fondos de VirtuAuto (incluido un fondo propio hecho con la foto de un showroom vacío).
 
-En AutoStudio, las fotos de interior no tienen fondo que sustituir y se conservan tal cual, sin gastar crédito. Para las fotos exteriores de detalle (un primer plano de llanta, un arañazo), simplemente no las proceses: publícalas como las hiciste.
+En VirtuAuto, las fotos de interior no tienen fondo que sustituir y se conservan tal cual, sin gastar crédito. Para las fotos exteriores de detalle (un primer plano de llanta, un arañazo), simplemente no las proceses: publícalas como las hiciste.
 
 Si una vista general con fondo generado muestra un detalle que no coincide con su foto de detalle (una insignia distinta, una llanta diferente), repite el render. La guía para [revisar una foto de coche editada con IA](/es/guides/revisar-foto-coche-ia) explica qué comprobar.
 
@@ -109,4 +109,4 @@ Las necesarias para cubrir valor, estado y defectos, dentro del límite de cada 
 
 ---
 
-*Prepara las vistas generales de tu próximo coche con AutoStudio y deja los detalles tal como son. Los primeros renders son gratis, sin tarjeta.*
+*Prepara las vistas generales de tu próximo coche con VirtuAuto y deja los detalles tal como son. Los primeros renders son gratis, sin tarjeta.*

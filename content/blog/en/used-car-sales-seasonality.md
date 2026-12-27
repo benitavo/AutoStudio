@@ -6,7 +6,7 @@ ref: seasonality
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Used car sales
 tags: [seasonality, stock planning, marketing, used cars]
 targetKeyword: used car sales seasonality
@@ -70,7 +70,7 @@ Photos are where seasonality is most visible, and also where it can work against
 
 **The options:**
 
-- **Neutral, timeless settings** for the main photos: a studio or showroom background works in any season and keeps all your listings consistent. The image at the top of this article is a real AutoStudio render of a white saloon in the evening showroom backdrop, a setting that does not date with the weather.
+- **Neutral, timeless settings** for the main photos: a studio or showroom background works in any season and keeps all your listings consistent. The image at the top of this article is a real VirtuAuto render of a white saloon in the evening showroom backdrop, a setting that does not date with the weather.
 - **Reshoot seasonal cars** when their season starts, with a fresh first image.
 - **Seasonal content on social media** rather than in the listing: a convertible on a sunny road, a 4x4 on a snowy track, shot for real, posted on your channels. See [car photo formats for social media](/en/guides/car-photo-sizes-social-media).
 
@@ -104,4 +104,4 @@ Use a neutral, consistent setting for the main photos so they do not date, and r
 
 ---
 
-*Want listing photos that look right whatever the season? Try AutoStudio on one of your forecourt photos: your first renders are free, and no card is needed.*
+*Want listing photos that look right whatever the season? Try VirtuAuto on one of your forecourt photos: your first renders are free, and no card is needed.*

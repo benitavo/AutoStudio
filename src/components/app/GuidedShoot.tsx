@@ -372,7 +372,7 @@ export function GuidedShoot({ initialParts, onDone }: { initialParts: readonly S
                 })}
               </div>
               <button type="button" onClick={begin} disabled={walk.length === 0} className={cn(PRIMARY, 'mt-6 w-full')}><Camera className="w-4 h-4" />{tr('Ouvrir l’appareil photo')}</button>
-              <p className="mt-3 hidden lg:flex items-center justify-center gap-2 text-sm text-white/70"><Smartphone className="w-4 h-4" />{tr('À faire depuis votre téléphone : ouvrez AutoStudio dans son navigateur.')}</p>
+              <p className="mt-3 hidden lg:flex items-center justify-center gap-2 text-sm text-white/70"><Smartphone className="w-4 h-4" />{tr('À faire depuis votre téléphone : ouvrez VirtuAuto dans son navigateur.')}</p>
             </>
           ) : (
             <>

@@ -25,6 +25,7 @@ interface StoredDraft extends Omit<EditorDraft, 'files'> {
   at: number
 }
 
+// Keeps the site's former name: renaming it would lose the work of whoever is paying right then.
 const DB_NAME = 'autostudio-editor'
 const STORE = 'drafts'
 const MAX_AGE_MS = 24 * 60 * 60 * 1000

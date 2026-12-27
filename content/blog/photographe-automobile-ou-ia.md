@@ -6,7 +6,7 @@ ref: photographer-vs-ai
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Photo et annonces
 tags: [photographe, IA, comparatif, VO]
 targetKeyword: photographe automobile ou IA
@@ -36,7 +36,7 @@ Il apporte aussi un regard extérieur : il voit le pare-chocs mal nettoyé ou le
 
 ## Ce qu'apporte l'IA
 
-L'approche IA telle que la pratique AutoStudio ne remplace pas la prise de vue : elle remplace le décor. L'équipe photographie la voiture sur le parc avec un téléphone récent, puis l'outil la place dans un showroom, un studio ou votre propre décor, avec une ombre au sol et des reflets cohérents. La voiture n'est pas modifiée. L'image en tête de cet article est un rendu de ce type : le coupé, photographié sur un parc, ressort dans le Studio blanc.
+L'approche IA telle que la pratique VirtuAuto ne remplace pas la prise de vue : elle remplace le décor. L'équipe photographie la voiture sur le parc avec un téléphone récent, puis l'outil la place dans un showroom, un studio ou votre propre décor, avec une ombre au sol et des reflets cohérents. La voiture n'est pas modifiée. L'image en tête de cet article est un rendu de ce type : le coupé, photographié sur un parc, ressort dans le Studio blanc.
 
 Ses atouts :
 
@@ -86,4 +86,4 @@ Oui. Une bonne photo de départ donne un meilleur rendu, quel que soit son auteu
 
 ---
 
-*Comparez par vous-même : importez une photo prise par votre équipe dans AutoStudio et choisissez un décor. Les premiers rendus sont offerts, sans carte bancaire.*
+*Comparez par vous-même : importez une photo prise par votre équipe dans VirtuAuto et choisissez un décor. Les premiers rendus sont offerts, sans carte bancaire.*

@@ -1,6 +1,6 @@
-# AutoStudio vehicle-protection service
+# VirtuAuto vehicle-protection service
 
-GPU service that puts the dealer's car back, exactly as photographed, into an AutoStudio
+GPU service that puts the dealer's car back, exactly as photographed, into a VirtuAuto
 render: Grounding DINO finds the vehicles, the one being sold is kept (largest and most
 central), SAM 2.1 gives its pixel mask, the glass is left to the render, and `compose.py`
 aligns, matches colours and blends. Deployed separately from Next.js/Vercel. Adapted from the
@@ -41,7 +41,7 @@ Modal prints the HTTPS base URL of the app. On Vercel:
 - `VEHICLE_PROTECTION_URL`: that URL followed by `/segment`.
 - `VEHICLE_PROTECTION_TOKEN`: the same token. Keep it in a password manager; never commit it.
 
-Without `VEHICLE_PROTECTION_URL`, AutoStudio makes no call and renders exactly as before.
+Without `VEHICLE_PROTECTION_URL`, VirtuAuto makes no call and renders exactly as before.
 
 Tunable without a code change (Modal environment): `KEEP_GLASS=1` restores the windows too,
 `VEHICLE_MASK_INSET_PX` (default 2) how far the body mask is pulled in, `SCENE_MIN_CONTAINERS=1`
@@ -54,5 +54,5 @@ python -m pip install "numpy<2" opencv-python-headless pillow pytest
 python -m pytest services/vehicle-protection/tests -q
 ```
 
-The client side (when AutoStudio calls the service, what it keeps on failure) is tested by
+The client side (when VirtuAuto calls the service, what it keeps on failure) is tested by
 `npm run check:vehicle-protection`.

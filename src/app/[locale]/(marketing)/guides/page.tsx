@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const tr = await getTr(locale)
   const alternates = sectionAlternates('/guides', locale)
   return {
-    title: { absolute: `${tr(TITLE)} | AutoStudio` },
+    title: { absolute: `${tr(TITLE)} | VirtuAuto` },
     description: tr(DESCRIPTION),
     alternates,
     openGraph: { title: tr(TITLE), description: tr(DESCRIPTION), url: alternates.canonical as string, type: 'website', locale: OG_LOCALE[locale] },

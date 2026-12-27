@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/citadine/showroom-lumiere.webp
 image_alt: "A grey small hatchback in a bright showroom with large glass windows, a light glossy floor and a wooden wall panel"
-image_legende: "An AutoStudio render of a grey hatchback in the bright showroom backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
+image_legende: "A VirtuAuto render of a grey hatchback in the bright showroom backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
 ---
 
 A modern phone produces large, detailed photos. That is good for the original, but a gallery of twenty full-size phone photos makes a web page slow and uploads tedious, and some platforms reject files above a certain size. Knowing how to **resize car photos for listings** and compress them sensibly keeps pages fast and uploads smooth, without visible loss of quality.
@@ -27,7 +27,7 @@ Every marketplace has its own requirements and recommendations: accepted formats
 
 - **JPEG (JPG)** is the safe choice for listing photos: accepted almost everywhere, good compression for photographs.
 - **PNG** is lossless and much heavier for photos; keep it for logos and graphics.
-- **HEIC**, the default on recent iPhones, is efficient but not accepted everywhere. Convert to JPEG before uploading if a platform refuses it. AutoStudio accepts HEIC uploads directly, alongside JPG and PNG.
+- **HEIC**, the default on recent iPhones, is efficient but not accepted everywhere. Convert to JPEG before uploading if a platform refuses it. VirtuAuto accepts HEIC uploads directly, alongside JPG and PNG.
 - **WebP and AVIF** are modern formats used by many websites; your website platform may convert to them automatically.
 
 ## The shape: landscape 4:3
@@ -71,7 +71,7 @@ Batch processing is best: the same settings for every photo of a car, and for ev
 Always resize a copy, never the original.
 
 - Keep the original phone photos, at full size, at least until the car is sold.
-- Keep the high-definition renders if you replaced the background. AutoStudio renders download in high definition; renders that are never downloaded are deleted after 30 days, so download the ones you need.
+- Keep the high-definition renders if you replaced the background. VirtuAuto renders download in high definition; renders that are never downloaded are deleted after 30 days, so download the ones you need.
 - Create the resized listing versions from those, in a separate folder.
 
 If a platform changes its requirements, or you need a print or a large banner, you can re-export from the originals.
@@ -109,4 +109,4 @@ Yes, always. Resize copies and keep the full-size originals and renders at least
 
 ---
 
-*Need high-definition listing photos to resize from? Try AutoStudio on one of your forecourt photos: your first renders are free, and no card is needed.*
+*Need high-definition listing photos to resize from? Try VirtuAuto on one of your forecourt photos: your first renders are free, and no card is needed.*

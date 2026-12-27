@@ -7,13 +7,13 @@ import { CtaBand } from '@/components/site/CtaBand'
 
 const TITLE = 'À propos'
 const DESCRIPTION =
-  "Pourquoi AutoStudio existe : de bonnes voitures perdent des clics à cause de photos prises sur un parking. Notre parti pris : changer le décor, jamais la voiture."
+  "Pourquoi VirtuAuto existe : de bonnes voitures perdent des clics à cause de photos prises sur un parking. Notre parti pris : changer le décor, jamais la voiture."
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/about` },
-  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/about`, type: 'website' },
+  openGraph: { title: `${TITLE} | VirtuAuto`, description: DESCRIPTION, url: `${SITE_URL}/about`, type: 'website' },
 }
 
 const PRINCIPLES = [
@@ -27,7 +27,7 @@ const PRINCIPLES = [
   },
   {
     title: 'Vos photos restent les vôtres',
-    body: "Elles servent uniquement à produire vos rendus. AutoStudio ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA.",
+    body: "Elles servent uniquement à produire vos rendus. VirtuAuto ne revendique aucun droit sur elles et ne les utilise jamais pour entraîner une IA.",
   },
 ]
 
@@ -36,7 +36,7 @@ export default function AboutPage() {
     <>
       <PageIntro
         title="Chaque voiture mérite une photo de showroom."
-        lead="AutoStudio part d'un constat simple : des voitures en bon état perdent des clics parce que leurs photos sont prises sur un parking, entre deux autres véhicules, sous un ciel gris. La voiture est la bonne ; la photo ne la montre pas."
+        lead="VirtuAuto part d'un constat simple : des voitures en bon état perdent des clics parce que leurs photos sont prises sur un parking, entre deux autres véhicules, sous un ciel gris. La voiture est la bonne ; la photo ne la montre pas."
       />
 
       <Band tone="atelier" labelledBy="principes-title">
@@ -60,7 +60,7 @@ export default function AboutPage() {
           <SectionHeading id="equipe-title" title="Une petite équipe, joignable." />
           <div className="flex flex-col gap-5 text-lg leading-relaxed text-as-muted">
             <p>
-              AutoStudio est édité par une petite équipe qui répond elle-même aux messages. Une question, un rendu qui ne vous
+              VirtuAuto est édité par une petite équipe qui répond elle-même aux messages. Une question, un rendu qui ne vous
               convient pas, une idée pour l&apos;outil : écrivez-nous, c&apos;est ainsi que le produit avance.
             </p>
             <div className="flex flex-wrap gap-3">

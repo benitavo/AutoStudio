@@ -6,7 +6,7 @@ ref: reconditioning-margin
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: The trade
 tags: [reconditioning, prep, smart repair, margin]
 targetKeyword: used car reconditioning
@@ -77,7 +77,7 @@ The work was paid for; the buyer never sees it. Three habits fix that.
 2. **Show the work.** Close-ups of the refurbished wheels, the repaired bumper, the cleaned interior. Our guide on [car detail photos for listings](/en/guides/car-detail-photos-listing) explains how.
 3. **Give it a clean setting.** A freshly prepared car against a cluttered background loses half its impact. Shoot in a clean spot, or replace the background with a consistent studio or showroom setting.
 
-The image at the top of this article is a real AutoStudio render: a red hatchback placed in the white studio backdrop, with the car kept as photographed. That last point is essential. Background replacement shows off reconditioning work; it must never stand in for it. AutoStudio tells its AI to keep the car identical, so a mark on the bumper stays on the bumper, and a retouch request that would change the car is not applied. Reread every render, and say in the listing that the background was generated.
+The image at the top of this article is a real VirtuAuto render: a red hatchback placed in the white studio backdrop, with the car kept as photographed. That last point is essential. Background replacement shows off reconditioning work; it must never stand in for it. VirtuAuto tells its AI to keep the car identical, so a mark on the bumper stays on the bumper, and a retouch request that would change the car is not applied. Reread every render, and say in the listing that the background was generated.
 
 > **From the field** Take a quick photo of each defect before the car goes to smart repair and another after. The pair is useful internally to judge the repairer's work, and the "after" close-up is ready for the listing.
 
@@ -108,4 +108,4 @@ Straight after valeting, before it picks up dust or marks on the forecourt.
 
 ---
 
-*Want your freshly prepared cars to look their best online? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want your freshly prepared cars to look their best online? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

@@ -6,7 +6,7 @@ ref: google-business-profile
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Marketing
 tags: [Google Business Profile, local SEO, dealership, photos]
 targetKeyword: google business profile photos dealership
@@ -81,7 +81,7 @@ Also check photos uploaded by the public. You cannot always remove them, but you
 
 Stock photos on your profile should look like the ones on your website and marketplaces, so a buyer moving from one to the other recognises the same dealer. If you place cars in a generated setting, the same rules apply as anywhere: the car itself must not change, every render is reread before posting, and the generated background is disclosed where you present the car.
 
-If your premises are tidy, a practical approach is to photograph their own empty showroom once and use it as the backdrop for stock photos. AutoStudio lets you upload that photo as your own backdrop and keeps it for next time; each car is then placed in your real showroom with consistent light and a shadow on the floor, while the car stays as photographed. The result matches what a visitor will see when they arrive. Our article on [the car trader without a showroom](/en/blog/car-trader-without-showroom) covers the same idea for smaller sites.
+If your premises are tidy, a practical approach is to photograph their own empty showroom once and use it as the backdrop for stock photos. VirtuAuto lets you upload that photo as your own backdrop and keeps it for next time; each car is then placed in your real showroom with consistent light and a shadow on the floor, while the car stays as photographed. The result matches what a visitor will see when they arrive. Our article on [the car trader without a showroom](/en/blog/car-trader-without-showroom) covers the same idea for smaller sites.
 
 > **From the field** Take the premises photos on a bright, quiet morning before opening: lights on, forecourt tidy, no staff cars by the entrance. It is the one time of day the site looks the way you want buyers to see it.
 
@@ -105,4 +105,4 @@ Not always. You can report photos that break Google's policies, and adding good 
 
 ---
 
-*Want your stock photographed in your own showroom? Try AutoStudio with a photo of your premises as the backdrop: your first renders are free, and no card is needed.*
+*Want your stock photographed in your own showroom? Try VirtuAuto with a photo of your premises as the backdrop: your first renders are free, and no card is needed.*

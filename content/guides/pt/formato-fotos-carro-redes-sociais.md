@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/coupe/showroom-nuit.webp
 image_alt: "Um coupé grand turismo cinzento com jantes escuras num showroom ao fim do dia, paredes de ripas de madeira, janelas com céu azul de crepúsculo e reflexos quentes no chão"
-image_legende: "Uma imagem AutoStudio do coupé cinzento no cenário showroom noturno (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque), em formato horizontal, com margem para recortes."
+image_legende: "Uma imagem VirtuAuto do coupé cinzento no cenário showroom noturno (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque), em formato horizontal, com margem para recortes."
 ---
 
 As fotografias de um anúncio são horizontais. As redes sociais, cada vez mais, não. O Instagram mostra imagens quadradas e verticais, as stories ocupam o ecrã inteiro do telemóvel na vertical, o Facebook aceita vários formatos e recorta conforme o sítio. Uma fotografia de viatura pensada para o Standvirtual, publicada tal como está numa story, fica uma faixa estreita no meio do ecrã, ou é recortada e perde a frente ou a traseira.
@@ -72,9 +72,9 @@ As vistas verticais servem as stories; as vistas de anúncio, as publicações.
 
 ## O cenário nas redes sociais
 
-Nas redes sociais, a imagem compete com tudo o resto no feed. Um cenário limpo e coerente ajuda a reconhecer o stand de publicação para publicação. O AutoStudio coloca a viatura num dos seus cenários (o showroom noturno é muitas vezes escolhido para as redes) ou numa fotografia do seu próprio stand, com a viatura idêntica. As imagens podem ser usadas livremente nos anúncios, no site e nas redes sociais. Mantenha também aqui a transparência: na legenda, uma referência curta ao cenário gerado.
+Nas redes sociais, a imagem compete com tudo o resto no feed. Um cenário limpo e coerente ajuda a reconhecer o stand de publicação para publicação. O VirtuAuto coloca a viatura num dos seus cenários (o showroom noturno é muitas vezes escolhido para as redes) ou numa fotografia do seu próprio stand, com a viatura idêntica. As imagens podem ser usadas livremente nos anúncios, no site e nas redes sociais. Mantenha também aqui a transparência: na legenda, uma referência curta ao cenário gerado.
 
-Para o formato, o AutoStudio devolve a imagem no enquadramento da fotografia de partida: se precisar de um quadrado ou de um vertical, fotografe com margem e recorte depois.
+Para o formato, o VirtuAuto devolve a imagem no enquadramento da fotografia de partida: se precisar de um quadrado ou de um vertical, fotografe com margem e recorte depois.
 
 ## Qualidade
 
@@ -103,4 +103,4 @@ Sim, recortadas para o formato certo. Fotografe a capa com margem extra para que
 
 ---
 
-*Experimente o AutoStudio com a capa da sua próxima viatura no cenário showroom noturno e recorte-a para as suas redes. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com a capa da sua próxima viatura no cenário showroom noturno e recorte-a para as suas redes. As primeiras imagens são grátis, sem cartão bancário.*

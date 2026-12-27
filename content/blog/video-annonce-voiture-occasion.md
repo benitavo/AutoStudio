@@ -6,7 +6,7 @@ ref: listing-video
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Photo et annonces
 tags: [vidéo, annonce, smartphone, VO]
 targetKeyword: vidéo annonce voiture occasion
@@ -83,7 +83,7 @@ Le micro du téléphone capte surtout le vent et les bruits du parc. Si vous com
 
 ## Et les photos dans tout ça ?
 
-La vidéo ne change pas la règle : la vignette et la série de photos restent l'essentiel de l'annonce. AutoStudio ne fait pas de vidéo ; il sert aux photos. Vous importez les vues extérieures prises sur le parc, vous choisissez un décor, par exemple le Showroom du soir de l'image en tête de cet article, et vous relisez chaque rendu. La vidéo, elle, montre la voiture telle qu'elle est sur place, et c'est très bien ainsi : elle confirme que la voiture des photos est la même.
+La vidéo ne change pas la règle : la vignette et la série de photos restent l'essentiel de l'annonce. VirtuAuto ne fait pas de vidéo ; il sert aux photos. Vous importez les vues extérieures prises sur le parc, vous choisissez un décor, par exemple le Showroom du soir de l'image en tête de cet article, et vous relisez chaque rendu. La vidéo, elle, montre la voiture telle qu'elle est sur place, et c'est très bien ainsi : elle confirme que la voiture des photos est la même.
 
 Pour la série de photos elle-même, notre article sur [l'ordre des clichés d'une annonce VO](/blog/photos-annonce-vo-ordre-des-cliches) donne la séquence.
 
@@ -99,8 +99,8 @@ Courte. Une à deux minutes suffisent pour un tour du véhicule, un démarrage e
 Non. Un téléphone récent stabilise déjà l'image. Marcher lentement et garder le téléphone à hauteur constante fait plus que n'importe quel accessoire.
 
 **Peut-on remplacer le décor d'une vidéo ?**
-AutoStudio ne traite pas les vidéos. Choisissez plutôt un lieu de tournage propre et dégagé, et réservez le remplacement de décor aux photos.
+VirtuAuto ne traite pas les vidéos. Choisissez plutôt un lieu de tournage propre et dégagé, et réservez le remplacement de décor aux photos.
 
 ---
 
-*Pour les photos qui accompagnent la vidéo, essayez AutoStudio : importez les vues extérieures prises sur le parc et choisissez un décor. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour les photos qui accompagnent la vidéo, essayez VirtuAuto : importez les vues extérieures prises sur le parc et choisissez un décor. Les premiers rendus sont offerts, sans carte bancaire.*

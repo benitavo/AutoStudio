@@ -9,7 +9,7 @@ import { collectErrors, creditsOf, deleteAccount, query, refuseCookies } from '.
 // ffmpeg, on this machine); only what comes from Gemini is played, the text here and the voice in fake-speech.cjs, so nothing is spent.
 test.describe.configure({ mode: 'serial' })
 
-const email = `video-${Date.now()}@autostudio.local`
+const email = `video-${Date.now()}@virtuauto.local`
 const password = 'Video-2026'
 const id = (name: string) => `e2e-video-${name}-${email}`
 let page: Page
@@ -155,7 +155,7 @@ test('la vidéo est créée, 6 crédits débités une fois, le fichier se télé
 
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Télécharger la vidéo' }).click()
-  expect((await download).suggestedFilename()).toBe('autostudio-video-land-rover-range-rover-2019.mp4')
+  expect((await download).suggestedFilename()).toBe('virtuauto-video-land-rover-range-rover-2019.mp4')
 
   const [row] = await query<{ tools: string[]; input: { text: string; voice: boolean; seconds: number; vehicle: { model: string }; photoIds: string[] } }>(
     `SELECT "toolsUsed" AS tools, "generationInput" AS input FROM "Photo" WHERE "workspaceId" = $1 AND "toolsUsed"::text LIKE '%presentation_video%'`, [workspace])

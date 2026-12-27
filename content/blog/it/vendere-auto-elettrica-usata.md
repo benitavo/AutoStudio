@@ -6,7 +6,7 @@ ref: used-ev
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Vendita usato
 tags: [auto elettrica, usato, batteria, foto]
 targetKeyword: vendere auto elettrica usata
@@ -73,7 +73,7 @@ Per i documenti, la guida su come [fotografare libretto tagliandi e documenti](/
 
 Le auto elettriche hanno spesso linee molto pulite e colori chiari, come la berlina bianca dell'immagine in cima all'articolo. Uno sfondo neutro, uno studio bianco o uno showroom luminoso, ne valorizza le forme senza distrarre. Attenzione però ai veicoli bianchi su fondo bianco: il contrasto viene dato dall'ombra a terra e dai riflessi, che devono essere realistici. La guida sull'[auto su sfondo grigio](/it/guides/foto-auto-sfondo-grigio) è utile se il bianco non convince.
 
-Con AutoStudio puoi caricare le foto esterne fatte sul piazzale e ottenere tutte le viste con lo stesso sfondo. L'auto resta identica, compresi cerchi, vetri e targa; le foto degli interni e del cruscotto restano quelle reali. Come per ogni immagine generata, rileggi il risultato e indica nell'annuncio che lo sfondo è stato generato.
+Con VirtuAuto puoi caricare le foto esterne fatte sul piazzale e ottenere tutte le viste con lo stesso sfondo. L'auto resta identica, compresi cerchi, vetri e targa; le foto degli interni e del cruscotto restano quelle reali. Come per ogni immagine generata, rileggi il risultato e indica nell'annuncio che lo sfondo è stato generato.
 
 > **Dal campo** Fotografa i cavi prima di riporli nella loro borsa: un cavo arrotolato in una sacca chiusa non dimostra niente, uno steso sul pavimento si vede subito.
 
@@ -104,4 +104,4 @@ Sì, per le viste esterne, a condizione che l'auto resti identica. Rileggi ogni 
 
 ---
 
-*Hai un'elettrica da mettere online? Carica una foto su AutoStudio e prova uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*
+*Hai un'elettrica da mettere online? Carica una foto su VirtuAuto e prova uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*

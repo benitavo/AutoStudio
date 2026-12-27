@@ -27,7 +27,7 @@ export async function Hero({ freeRenders }: { freeRenders: number }) {
           <figure className="lg:col-span-6 lg:col-start-7 lg:row-span-5 lg:row-start-1 lg:self-center">
             <BeforeAfter
               before={{ ...comparePicture('sportive', 'before'), alt: tr("Photo d'origine : une compacte rouge sur un parc d'occasion, sol mouillé et ciel gris") }}
-              after={{ ...comparePicture('sportive', 'showroom-lumiere'), alt: tr('Rendu AutoStudio : la même compacte garée le long de la vitrine d’un showroom baigné de lumière') }}
+              after={{ ...comparePicture('sportive', 'showroom-lumiere'), alt: tr('Rendu VirtuAuto : la même compacte garée le long de la vitrine d’un showroom baigné de lumière') }}
               sizes={SIZES}
               priority
               sweep
@@ -53,7 +53,7 @@ export async function Hero({ freeRenders }: { freeRenders: number }) {
             </TrackedLink>
           </div>
           <p className="text-base leading-relaxed text-as-cream/80 md:text-xl lg:col-span-6 lg:col-start-1 lg:row-start-3">
-            {tr('Photographiez la voiture là où elle est garée. AutoStudio remplace le parking, le grillage et le ciel gris par un décor de concession, sans toucher à la voiture, en moins d\'une minute.')}
+            {tr('Photographiez la voiture là où elle est garée. VirtuAuto remplace le parking, le grillage et le ciel gris par un décor de concession, sans toucher à la voiture, en moins d\'une minute.')}
           </p>
         </div>
       </div>

@@ -6,7 +6,7 @@ ref: photographer-vs-ai
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Fotos y anuncios
 tags: [fotógrafo, IA, coste, fotos]
 targetKeyword: fotógrafo coches o IA
@@ -37,14 +37,14 @@ Este artículo compara las opciones con honestidad, sin cifras inventadas: los p
 
 ## Lo que aporta una herramienta de IA
 
-El modo de trabajo es otro: tu equipo fotografía con el móvil en el recinto, y la herramienta sustituye el fondo. Con AutoStudio:
+El modo de trabajo es otro: tu equipo fotografía con el móvil en el recinto, y la herramienta sustituye el fondo. Con VirtuAuto:
 
 - Subes la foto (un móvil reciente basta), eliges un fondo entre cuatro o tu propio fondo, y el coche aparece en él con luz, sombra en el suelo y reflejos coherentes.
 - Suele tardar menos de un minuto por foto, y un coche completo (hasta 20 fotos) se procesa en lote en unos cinco minutos.
 - Todas las fotos reciben el mismo fondo: la coherencia es automática.
 - El coche se mantiene idéntico; solo cambia el entorno.
 
-La imagen de arriba es un render real de AutoStudio: el coupé gris fotografiado en una campa (foto de ejemplo generada) y colocado en el fondo Estudio blanco.
+La imagen de arriba es un render real de VirtuAuto: el coupé gris fotografiado en una campa (foto de ejemplo generada) y colocado en el fondo Estudio blanco.
 
 ## Sus límites
 
@@ -104,4 +104,4 @@ Sí, es habitual: fotógrafo para las fotos de marca y los coches singulares, IA
 
 ---
 
-*Compara por ti mismo: sube a AutoStudio una foto de tu stock hecha con el móvil. Los primeros renders son gratis y sin tarjeta.*
+*Compara por ti mismo: sube a VirtuAuto una foto de tu stock hecha con el móvil. Los primeros renders son gratis y sin tarjeta.*

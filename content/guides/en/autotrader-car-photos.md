@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/showroom-lumiere.webp
 image_alt: "A red sporty compact hatchback with black wheels in a bright showroom with large glass windows, a light glossy floor and a wooden wall panel"
-image_legende: "An AutoStudio render of a red hatchback in the bright showroom backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
+image_legende: "A VirtuAuto render of a red hatchback in the bright showroom backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
 ---
 
 AutoTrader is the UK's best-known car marketplace and, for many dealers, the main place their stock is advertised. Your cars sit in the same results pages as every other dealer's, filtered by make, model, price and distance, and compared at a glance. Price and mileage get the buyer's attention; the photos decide whether they click and whether they call. Getting your **AutoTrader car photos** right is one of the most direct ways to improve how your stock performs there.
@@ -29,7 +29,7 @@ In search results, each car is represented by its main image, alongside the pric
 - **The car's true colour**, in good light. Buyers filter by colour and expect to see it.
 - **No text, prices or stickers** on the image, unless AutoTrader's current rules allow it and you have a good reason.
 
-The image at the top of this guide is a real AutoStudio render: a red hatchback in the bright showroom backdrop. Whatever setting you choose, use it for all your stock so your cars are recognisable in the results.
+The image at the top of this guide is a real VirtuAuto render: a red hatchback in the bright showroom backdrop. Whatever setting you choose, use it for all your stock so your cars are recognisable in the results.
 
 ## The gallery order
 
@@ -79,7 +79,7 @@ A clean studio or showroom setting can make your stock look consistent and profe
 - **Say in the advert that the background was generated.**
 - **Check AutoTrader's current image guidance** for any rules on edited backgrounds, logos or overlays.
 
-With AutoStudio, all the views of a car can be processed together with one backdrop and downloaded in one file, ready to upload in order. Interior photos stay as taken. AutoStudio does not publish to AutoTrader or connect to it: you upload the photos yourself, or through whatever stock feed or system you normally use.
+With VirtuAuto, all the views of a car can be processed together with one backdrop and downloaded in one file, ready to upload in order. Interior photos stay as taken. VirtuAuto does not publish to AutoTrader or connect to it: you upload the photos yourself, or through whatever stock feed or system you normally use.
 
 > **From the field** After uploading, open the advert on the AutoTrader app on a phone and look at your car in the search results next to its competitors. That view, not your desktop editor, is how most buyers will first see it.
 
@@ -98,9 +98,9 @@ It depends on your account and AutoTrader's current rules. Check its help pages 
 **Can I use AI-edited photos on AutoTrader?**
 A replaced background is acceptable if the car itself is unchanged, the advert says the background was generated, and AutoTrader's current image guidance is respected.
 
-**Does AutoStudio upload photos to AutoTrader?**
-No. AutoStudio produces the renders and you download them; you then upload them to AutoTrader yourself or through your usual stock system.
+**Does VirtuAuto upload photos to AutoTrader?**
+No. VirtuAuto produces the renders and you download them; you then upload them to AutoTrader yourself or through your usual stock system.
 
 ---
 
-*Want your cars to stand out in AutoTrader search results? Try AutoStudio on one of your forecourt photos: your first renders are free, and no card is needed.*
+*Want your cars to stand out in AutoTrader search results? Try VirtuAuto on one of your forecourt photos: your first renders are free, and no card is needed.*

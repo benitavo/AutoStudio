@@ -1,6 +1,6 @@
 // Runs a Stripe call for a workspace's customer, creating the customer on the first checkout — and
 // again when Stripe no longer knows the stored one. Customer ids belong to one Stripe account: on
-// 2026-12-11 AutoStudio moved to a new account, where every id saved before answers "No such
+// 2026-12-11 VirtuAuto moved to a new account, where every id saved before answers "No such
 // customer" and would fail that workspace's payments for good.
 
 /** Stripe's answer for a customer id the account has never seen. */

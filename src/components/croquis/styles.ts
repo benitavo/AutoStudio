@@ -1,4 +1,4 @@
-// The class strings of Florelis' "Croquis" pages (HomeCroquis), on AutoStudio's tokens: one place
+// The class strings of Florelis' "Croquis" pages (HomeCroquis), on VirtuAuto's tokens: one place
 // for the home and the other public pages, so a heading or a hand note looks the same everywhere.
 
 /** A note or caption, in Inter's italic: never a paragraph or a button.

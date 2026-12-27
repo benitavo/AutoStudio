@@ -53,7 +53,7 @@ export async function BatchGrid() {
         </div>
       </div>
       <figcaption className="mt-3 text-sm leading-relaxed text-as-muted">
-        {tr('Vrais rendus AutoStudio de quatre photos (exemples générés), traités en un seul lot dans le décor showroom du soir.')}
+        {tr('Vrais rendus VirtuAuto de quatre photos (exemples générés), traités en un seul lot dans le décor showroom du soir.')}
       </figcaption>
     </figure>
   )

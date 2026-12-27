@@ -6,7 +6,7 @@ ref: aging-stock
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [stock, usados, anúncio, preço]
 targetKeyword: relançar carro usado parado
@@ -62,7 +62,7 @@ Se a viatura foi fotografada no parque, entre outras viaturas, ou se o cenário 
 - uma viatura escura que se perde num estúdio preto ganha volume num cenário claro;
 - uma viatura com muitos reflexos do parque fica mais limpa num cenário interior.
 
-O AutoStudio permite gerar a mesma fotografia em vários cenários e comparar, sem voltar a fotografar a viatura. A viatura mantém-se idêntica; muda apenas o fundo. Cada imagem é relida antes de publicar e o anúncio refere que o cenário foi gerado. Se mudar o cenário, mude-o em todas as vistas exteriores, para manter a coerência.
+O VirtuAuto permite gerar a mesma fotografia em vários cenários e comparar, sem voltar a fotografar a viatura. A viatura mantém-se idêntica; muda apenas o fundo. Cada imagem é relida antes de publicar e o anúncio refere que o cenário foi gerado. Se mudar o cenário, mude-o em todas as vistas exteriores, para manter a coerência.
 
 ## Passo 4: rever o título e a descrição
 
@@ -101,4 +101,4 @@ Depende das regras de cada plataforma, que podem limitar ou penalizar as republi
 
 ---
 
-*Tem uma viatura parada? Experimente-a no AutoStudio em vários cenários e escolha a nova capa. As primeiras imagens são grátis, sem cartão bancário.*
+*Tem uma viatura parada? Experimente-a no VirtuAuto em vários cenários e escolha a nova capa. As primeiras imagens são grátis, sem cartão bancário.*

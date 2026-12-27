@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-citadine.webp
 image_alt: "Grelha de quatro imagens do mesmo citadino cinzento: no parque, num showroom luminoso, num estúdio branco e num showroom noturno"
-image_legende: "O citadino cinzento na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens AutoStudio: showroom luminoso, estúdio branco, showroom noturno, cada uma com a sombra e os reflexos do seu cenário."
+image_legende: "O citadino cinzento na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens VirtuAuto: showroom luminoso, estúdio branco, showroom noturno, cada uma com a sombra e os reflexos do seu cenário."
 ---
 
 Toda a gente já viu uma fotografia de carro em que algo não bate certo. O fundo é bonito, a viatura está nítida, mas parece colada, como um recorte de papel em cima de uma imagem. Na maior parte dos casos, o problema não é a viatura nem o fundo: é a ligação entre os dois, ou seja, a sombra e os reflexos.
@@ -72,7 +72,7 @@ Muitas ferramentas acrescentam uma sombra genérica por baixo da viatura. É mel
 
 ### Com geração por IA
 
-A abordagem é diferente: em vez de recortar e colar, a IA produz uma nova imagem em que a viatura está no cenário, com sombra de contacto, sombra projetada e reflexos coerentes com a luz desse cenário. O AutoStudio funciona assim. A imagem acima mostra o mesmo citadino em três cenários: cada um tem a sua luz, e a sombra e os reflexos mudam com ela. A viatura, essa, fica a mesma.
+A abordagem é diferente: em vez de recortar e colar, a IA produz uma nova imagem em que a viatura está no cenário, com sombra de contacto, sombra projetada e reflexos coerentes com a luz desse cenário. O VirtuAuto funciona assim. A imagem acima mostra o mesmo citadino em três cenários: cada um tem a sua luz, e a sombra e os reflexos mudam com ela. A viatura, essa, fica a mesma.
 
 ## O que depende da fotografia de partida
 
@@ -96,7 +96,7 @@ O guia sobre [como evitar reflexos nas fotos de carro](/pt/guides/evitar-reflexo
 5. **Vidros**: não se vê o fundo antigo através deles?
 6. **Viatura**: jantes, emblemas, matrícula e carroçaria idênticos à fotografia original.
 
-Se algo falha, gere de novo ou peça um retoque, por exemplo "reduzir os reflexos no para-brisas". No AutoStudio, um pedido que alteraria a viatura não é aplicado, e cada retoque cria uma nova versão. O guia para [verificar uma foto de carro editada por IA](/pt/guides/verificar-foto-carro-ia) tem a lista completa de controlo.
+Se algo falha, gere de novo ou peça um retoque, por exemplo "reduzir os reflexos no para-brisas". No VirtuAuto, um pedido que alteraria a viatura não é aplicado, e cada retoque cria uma nova versão. O guia para [verificar uma foto de carro editada por IA](/pt/guides/verificar-foto-carro-ia) tem a lista completa de controlo.
 
 ## E a transparência
 
@@ -115,4 +115,4 @@ Melhora o resultado, mas raramente parece natural se não corresponder à luz do
 
 ---
 
-*Experimente o AutoStudio com uma fotografia de parque e veja a sombra e os reflexos no cenário que escolher. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com uma fotografia de parque e veja a sombra e os reflexos no cenário que escolher. As primeiras imagens são grátis, sem cartão bancário.*

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-suv.webp
 image_alt: "Grille de quatre images d'un grand SUV de luxe noir : la photo de départ sur un parc, puis le même SUV en studio noir, en studio blanc et dans un showroom du soir"
-image_legende: "Le même SUV : la photo de départ sur un parc (un exemple généré) et trois vrais rendus AutoStudio, en studio noir, studio blanc et showroom du soir. Le coffre, lui, se photographie tel quel."
+image_legende: "Le même SUV : la photo de départ sur un parc (un exemple généré) et trois vrais rendus VirtuAuto, en studio noir, studio blanc et showroom du soir. Le coffre, lui, se photographie tel quel."
 ---
 
 Pour beaucoup d'acheteurs, en particulier les familles, le coffre est un critère de choix aussi important que la motorisation. Ils veulent savoir si la poussette, les valises ou le matériel de sport y entreront. Une bonne **photo du coffre d'une voiture** répond à cette question sans qu'ils aient à chercher le volume en litres dans une fiche technique ni à se déplacer avec un mètre.
@@ -82,7 +82,7 @@ Le coffre est souvent sombre, surtout sous un hayon. Quelques solutions :
 
 ## Le coffre et le décor
 
-Le coffre se photographie depuis l'extérieur, et l'arrière-plan apparaît parfois autour. Avec AutoStudio, les vues extérieures peuvent changer de décor ; une vue du coffre ouvert est un cas limite : relisez attentivement le rendu, en particulier l'intérieur du coffre, qui doit rester strictement identique. En cas de doute, publiez la vue du coffre telle qu'elle a été prise, dans un endroit dégagé.
+Le coffre se photographie depuis l'extérieur, et l'arrière-plan apparaît parfois autour. Avec VirtuAuto, les vues extérieures peuvent changer de décor ; une vue du coffre ouvert est un cas limite : relisez attentivement le rendu, en particulier l'intérieur du coffre, qui doit rester strictement identique. En cas de doute, publiez la vue du coffre telle qu'elle a été prise, dans un endroit dégagé.
 
 L'image en tête de ce guide montre la logique de présentation d'un SUV : la photo de départ prise sur un parc, puis trois rendus dans des décors différents. Pour une annonce, choisissez un seul décor pour toutes les vues extérieures, et gardez les vues de l'intérieur et du coffre réelles.
 
@@ -109,4 +109,4 @@ Oui, ou le kit anti-crevaison. Sa présence ou son absence est une information u
 
 ---
 
-*Pour les vues extérieures de la voiture, essayez AutoStudio : un décor propre et identique, la voiture inchangée. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour les vues extérieures de la voiture, essayez VirtuAuto : un décor propre et identique, la voiture inchangée. Les premiers rendus sont offerts, sans carte bancaire.*

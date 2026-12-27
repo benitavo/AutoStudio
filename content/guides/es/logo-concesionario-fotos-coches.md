@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-fond-perso.webp
 image_alt: "Cuadrícula de cuatro imágenes: un showroom de concesionario vacío, un coupé gris en una campa mojada, el mismo coupé colocado en ese showroom y el coupé en un estudio blanco"
-image_legende: "Un fondo propio en AutoStudio: la foto de un showroom vacío, la foto de partida del coupé (un ejemplo generado, tomado en la campa), el render real del coupé en ese showroom, y el mismo coupé en el Estudio blanco."
+image_legende: "Un fondo propio en VirtuAuto: la foto de un showroom vacío, la foto de partida del coupé (un ejemplo generado, tomado en la campa), el render real del coupé en ese showroom, y el mismo coupé en el Estudio blanco."
 ---
 
 Un logo discreto en cada foto firma tus anuncios: el comprador que ve tu coche compartido en un grupo o en una captura sabe de dónde viene. Mal colocado, en cambio, tapa el coche, se ve poco profesional o choca con las normas de la plataforma. Esta guía explica cómo **añadir el logo del concesionario a las fotos de coches** con criterio.
@@ -66,11 +66,11 @@ Si usas un fondo homogéneo para todo el stock, una sola versión del logo basta
 
 En un programa de edición, una a una o con una acción automática. Funciona, pero lleva tiempo y es fácil que el tamaño o la posición varíen.
 
-### Con AutoStudio
+### Con VirtuAuto
 
 Añades tu logo una vez en el **kit de marca** y eliges la esquina. Se coloca en cada render, en esa esquina, con el mismo tamaño. Lo coloca el código, no la IA: el logo no se redibuja ni se deforma. Funciona también en los lotes (hasta 20 fotos de un coche), así que todas salen firmadas igual. Ver [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
 
-La imagen de arriba muestra otra forma de firmar las fotos: el fondo propio. La foto de un showroom vacío se convierte en el fondo donde AutoStudio coloca el coupé, con su luz y su sombra. Logo y fondo propio juntos dan una identidad muy reconocible.
+La imagen de arriba muestra otra forma de firmar las fotos: el fondo propio. La foto de un showroom vacío se convierte en el fondo donde VirtuAuto coloca el coupé, con su luz y su sombra. Logo y fondo propio juntos dan una identidad muy reconocible.
 
 ## Logo y fondo propio: dos niveles de marca
 
@@ -98,9 +98,9 @@ En una esquina donde no haya coche, siempre la misma, con margen respecto al bor
 **¿Qué tamaño debe tener el logo?**
 Pequeño y legible en la foto ampliada, sin destacar más que el coche en la miniatura.
 
-**¿AutoStudio dibuja el logo con IA?**
+**¿VirtuAuto dibuja el logo con IA?**
 No. El logo se sube una vez al kit de marca y lo coloca el código en la esquina elegida, sin redibujarlo.
 
 ---
 
-*Añade tu logo al kit de marca de AutoStudio y pruébalo en el render de uno de tus coches. Los primeros renders son gratis, sin tarjeta.*
+*Añade tu logo al kit de marca de VirtuAuto y pruébalo en el render de uno de tus coches. Los primeros renders son gratis, sin tarjeta.*

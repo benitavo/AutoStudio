@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-berline.webp
 image_alt: "Quattro immagini della stessa berlina elettrica bianca: su un piazzale, in uno showroom luminoso, in uno studio nero e in uno showroom serale"
-image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering AutoStudio della stessa berlina: Showroom luminoso, Studio nero, Showroom serale."
+image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering VirtuAuto della stessa berlina: Showroom luminoso, Studio nero, Showroom serale."
 ---
 
 Non tutti i concessionari hanno uno showroom, e chi lo ha raramente può fotografarci ogni auto che entra. Lo **sfondo showroom virtuale per le foto auto** risolve il problema: l'auto viene fotografata dove si trova, poi collocata in un ambiente da showroom. La griglia in cima a questa guida mostra lo stesso esempio in quattro immagini: la berlina bianca sul piazzale, poi nello Showroom luminoso, nello Studio nero e nello Showroom serale.
@@ -34,7 +34,7 @@ Per le foto degli annunci, è il primo che conta: la foto dell'auto con uno show
 
 **Il fotomontaggio manuale.** Un grafico ricrea ombre, riflessi, prospettiva. Il risultato può essere ottimo, ma richiede tempo e competenza per ogni foto.
 
-**Il rendering generativo.** Un modello di IA riceve la foto e ricrea l'ambiente attorno all'auto, con luce, ombra e riflessi coerenti. È il principio di AutoStudio: all'IA viene chiesto di mantenere l'auto identica e di cambiare solo lo sfondo.
+**Il rendering generativo.** Un modello di IA riceve la foto e ricrea l'ambiente attorno all'auto, con luce, ombra e riflessi coerenti. È il principio di VirtuAuto: all'IA viene chiesto di mantenere l'auto identica e di cambiare solo lo sfondo.
 
 ## Cosa rende credibile uno showroom virtuale
 
@@ -62,7 +62,7 @@ Uno showroom virtuale credibile è sobrio: pochi elementi, materiali realistici,
 
 ## Scegliere lo stile di showroom
 
-AutoStudio propone quattro sfondi, più il tuo:
+VirtuAuto propone quattro sfondi, più il tuo:
 
 - **Showroom luminoso**: vetrate, pavimento chiaro lucido, pannello in legno. Adatto alla maggior parte delle auto di uso quotidiano.
 - **Studio nero**: fondo nero, grande pannello luminoso a soffitto, pavimento scuro lucido. Esalta linee e riflessi, adatto a sportive e premium.
@@ -94,8 +94,8 @@ No, se l'auto resta identica e l'annuncio indica che lo sfondo è generato. Camb
 Di solito per l'assenza di un'ombra coerente, per i riflessi del vecchio ambiente sulla carrozzeria o per una prospettiva che non corrisponde.
 
 **Posso usare il mio showroom come sfondo virtuale?**
-Sì. Con AutoStudio carichi una foto del tuo showroom vuoto come sfondo personale, e viene conservata per le auto successive.
+Sì. Con VirtuAuto carichi una foto del tuo showroom vuoto come sfondo personale, e viene conservata per le auto successive.
 
 ---
 
-*Vuoi vedere la tua auto in uno showroom? Carica una foto su AutoStudio e prova i quattro sfondi, o il tuo: i primi rendering sono gratuiti, senza carta.*
+*Vuoi vedere la tua auto in uno showroom? Carica una foto su VirtuAuto e prova i quattro sfondi, o il tuo: i primi rendering sono gratuiti, senza carta.*

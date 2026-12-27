@@ -1,6 +1,6 @@
 """Site pictures on the editor's premium backgrounds (2026-11-24).
 
-Every picture is a real AutoStudio render of a sample "before" photo (generated examples) from
+Every picture is a real VirtuAuto render of a sample "before" photo (generated examples) from
 public/compare (framed on the photo, for before/after splits) or public/renders (whole renders):
   public/features/generation.webp, public/styles/<decor>.jpg (the user guide's background cards),
   public/guides/images/<slug>.webp for the guides showing renders.

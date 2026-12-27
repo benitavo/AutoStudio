@@ -68,7 +68,7 @@ Un simple dépoussiérage suffit. Pas de lavage haute pression sur le moteur, et
 
 Une préparation soignée met en valeur la voiture. Elle ne doit pas cacher ses défauts : une rayure, un impact ou une usure se photographient franchement, en gros plan, et se mentionnent dans l'annonce. L'acheteur les verra à l'essai, et un vendeur qui les a montrés en premier inspire confiance.
 
-C'est la même règle pour le décor : remplacer un arrière-plan, oui ; modifier la voiture, jamais. AutoStudio a pour consigne de garder le véhicule à l'identique, et il faut relire chaque rendu pour s'en assurer. Notre article sur [l'AI Act et les annonces auto](/blog/ai-act-annonces-auto-photo-ia) explique pourquoi.
+C'est la même règle pour le décor : remplacer un arrière-plan, oui ; modifier la voiture, jamais. VirtuAuto a pour consigne de garder le véhicule à l'identique, et il faut relire chaque rendu pour s'en assurer. Notre article sur [l'AI Act et les annonces auto](/blog/ai-act-annonces-auto-photo-ia) explique pourquoi.
 
 ## Combien de temps prévoir
 
@@ -92,4 +92,4 @@ Juste avant, idéalement le jour même. Une voiture lavée la veille et restée 
 
 ---
 
-*Voiture propre, photo prête ? Importez-la dans AutoStudio et donnez-lui un décor à la hauteur de la préparation. Premier rendu offert, sans carte bancaire.*
+*Voiture propre, photo prête ? Importez-la dans VirtuAuto et donnez-lui un décor à la hauteur de la préparation. Premier rendu offert, sans carte bancaire.*

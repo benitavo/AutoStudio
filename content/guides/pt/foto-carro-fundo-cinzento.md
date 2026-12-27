@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-studio-blanc.webp
 image_alt: "Grelha de quatro imagens no mesmo estúdio branco: uma berlina branca, um citadino cinzento, um hatchback vermelho e um SUV preto"
-image_legende: "Quatro imagens AutoStudio no cenário estúdio branco (fotografias de partida: exemplos gerados, tirados num parque como um stand faria)."
+image_legende: "Quatro imagens VirtuAuto no cenário estúdio branco (fotografias de partida: exemplos gerados, tirados num parque como um stand faria)."
 ---
 
 O fundo branco e o fundo preto são os clássicos da fotografia automóvel de estúdio. Mas entre os dois há uma opção menos falada e muitas vezes mais versátil: o fundo cinzento ou neutro. Não tem o lado de catálogo do branco nem o lado dramático do preto, e resolve um problema que ambos têm: certas cores de carroçaria perdem-se neles.
@@ -62,7 +62,7 @@ Uma parede pintada de cinzento neutro, num sítio coberto, com o chão limpo. N�
 
 ### Com um fundo substituído
 
-O AutoStudio propõe quatro cenários (showroom luminoso, estúdio preto, estúdio branco, showroom noturno), sem um estúdio cinzento pronto. Para um fundo cinzento, a solução é usar a opção "o seu próprio fundo": fotografe uma parede ou um espaço cinzento neutro do seu stand, vazio e bem iluminado, e carregue essa fotografia. Ela passa a ser o cenário das suas viaturas, com luz, sombra no chão e reflexos coerentes. A viatura mantém-se idêntica.
+O VirtuAuto propõe quatro cenários (showroom luminoso, estúdio preto, estúdio branco, showroom noturno), sem um estúdio cinzento pronto. Para um fundo cinzento, a solução é usar a opção "o seu próprio fundo": fotografe uma parede ou um espaço cinzento neutro do seu stand, vazio e bem iluminado, e carregue essa fotografia. Ela passa a ser o cenário das suas viaturas, com luz, sombra no chão e reflexos coerentes. A viatura mantém-se idêntica.
 
 > **No terreno** Antes de pintar uma parede de cinzento, teste o tom: fotografe uma viatura branca e uma preta à frente de uma amostra grande. O cinzento que parece neutro a olho nu pode puxar para o azul ou para o bege na fotografia.
 
@@ -92,9 +92,9 @@ Para um stock com viaturas de todas as cores, muitas vezes sim, porque mantém o
 **Que tom de cinzento escolher?**
 Um cinzento médio neutro, nem azulado nem bege, testado em fotografia com uma viatura branca e uma preta.
 
-**O AutoStudio tem um fundo cinzento?**
+**O VirtuAuto tem um fundo cinzento?**
 Os quatro cenários propostos são showroom luminoso, estúdio preto, estúdio branco e showroom noturno. Para um cinzento, carregue a fotografia de uma parede ou espaço neutro como o seu próprio fundo.
 
 ---
 
-*Fotografe um espaço neutro do seu stand, carregue-o no AutoStudio como o seu fundo e experimente-o numa viatura. As primeiras imagens são grátis, sem cartão bancário.*
+*Fotografe um espaço neutro do seu stand, carregue-o no VirtuAuto como o seu fundo e experimente-o numa viatura. As primeiras imagens são grátis, sem cartão bancário.*

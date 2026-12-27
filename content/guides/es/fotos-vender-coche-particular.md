@@ -75,7 +75,7 @@ Usa las mismas fotos y los mismos datos en todos.
 
 ## ¿Y si el fondo no ayuda?
 
-Si no tienes ningún sitio despejado cerca, puedes sustituir el fondo de las vistas exteriores con una herramienta. AutoStudio está pensado sobre todo para profesionales, pero un particular también puede usarlo: los primeros renders son gratis, sin tarjeta. Subes la foto, eliges un fondo (por ejemplo Estudio blanco) y el coche aparece en él con una sombra en el suelo, sin cambios en el coche.
+Si no tienes ningún sitio despejado cerca, puedes sustituir el fondo de las vistas exteriores con una herramienta. VirtuAuto está pensado sobre todo para profesionales, pero un particular también puede usarlo: los primeros renders son gratis, sin tarjeta. Subes la foto, eliges un fondo (por ejemplo Estudio blanco) y el coche aparece en él con una sombra en el suelo, sin cambios en el coche.
 
 Dos condiciones: revisa cada render (llantas, logotipos, matrícula) y di en el anuncio que el fondo es generado. El comprador irá a ver el coche a tu calle; no debe sentirse engañado.
 
@@ -104,4 +104,4 @@ Puedes, tapando tus datos personales. Muchos compradores la pedirán antes de ve
 
 ---
 
-*¿Tu calle no es el mejor fondo? Sube la foto de tu coche a AutoStudio y prueba un fondo de estudio. Los primeros renders son gratis, sin tarjeta.*
+*¿Tu calle no es el mejor fondo? Sube la foto de tu coche a VirtuAuto y prueba un fondo de estudio. Los primeros renders son gratis, sin tarjeta.*

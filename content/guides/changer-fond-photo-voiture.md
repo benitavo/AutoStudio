@@ -11,7 +11,7 @@ temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/changer-fond-photo-voiture.webp
 image_alt: "Une compacte sportive rouge sur un parc à gauche, la même dans un studio noir à droite"
-image_legende: "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu AutoStudio de cette photo dans le décor studio noir."
+image_legende: "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto de cette photo dans le décor studio noir."
 ---
 
 Une voiture bien préparée, photographiée sous le bon angle, et derrière elle : une benne, un mur tagué, trois autres voitures du parc. Le fond ne dit rien de la voiture, mais il dit beaucoup du vendeur. C'est pour cela que la question revient si souvent chez les professionnels : **comment changer le fond d'une photo de voiture ?**
@@ -42,7 +42,7 @@ C'est rapide, souvent gratuit, et parfait pour un fond blanc de catalogue. Mais 
 
 La troisième approche ne découpe pas la voiture : elle **redessine le décor autour d'elle**. Le modèle reçoit la photo et une consigne (garder la voiture à l'identique, remplacer l'environnement par un studio, un hangar, un parking couvert) et produit une nouvelle image où la lumière, l'ombre au sol et les reflets sont cohérents avec le nouveau décor.
 
-C'est ce que fait AutoStudio. Sur l'image en tête de ce guide, la voiture est celle de la photo d'origine : même position, mêmes détails. Ce qui a changé, c'est tout le reste, y compris l'ombre sous la voiture et le reflet sur le sol.
+C'est ce que fait VirtuAuto. Sur l'image en tête de ce guide, la voiture est celle de la photo d'origine : même position, mêmes détails. Ce qui a changé, c'est tout le reste, y compris l'ombre sous la voiture et le reflet sur le sol.
 
 **Ce qui marche bien :** le résultat paraît photographié, pas monté. Et le traitement prend quelques secondes par photo, ce qui le rend utilisable sur tout un parc.
 
@@ -92,8 +92,8 @@ Oui, tant que la voiture elle-même n'est pas modifiée et que l'annonce ne trom
 Non. Un parking ou une rue conviennent, tant que la voiture est entière, nette et bien éclairée. Une bonne prise de vue reste indispensable : voir notre guide pour [photographier une voiture pour la vendre](/guides/photographier-voiture-pour-vendre).
 
 **Combien de temps prend un rendu ?**
-Avec AutoStudio, de quelques secondes à environ une minute par photo, toutes les photos d'un lot étant traitées en même temps.
+Avec VirtuAuto, de quelques secondes à environ une minute par photo, toutes les photos d'un lot étant traitées en même temps.
 
 ---
 
-*Essayez sur une de vos photos : importez-la dans AutoStudio, choisissez un décor et comparez. Le premier rendu est offert, sans carte bancaire.*
+*Essayez sur une de vos photos : importez-la dans VirtuAuto, choisissez un décor et comparez. Le premier rendu est offert, sans carte bancaire.*

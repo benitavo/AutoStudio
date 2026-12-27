@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-fond-perso.webp
 image_alt: "Four pictures: an empty dealership showroom, a grey coupé on an outdoor car lot, the same coupé placed in that showroom, and the coupé in a white studio"
-image_legende: "A dealer's own empty showroom used as a backdrop, the grey coupé on a lot (a generated example, shot the way a dealer would), and two real AutoStudio renders of it: in that showroom and in the white studio."
+image_legende: "A dealer's own empty showroom used as a backdrop, the grey coupé on a lot (a generated example, shot the way a dealer would), and two real VirtuAuto renders of it: in that showroom and in the white studio."
 ---
 
 A logo on your photos does two things. It tells anyone who sees the image where it came from, which matters when photos are shared, screenshotted or reposted. And it reinforces your presentation, so a buyer who has seen a few of your cars recognises the next one. Done badly, it does the opposite: a large, bright watermark across the bodywork looks cheap and hides the car. Here is how to **add a dealer logo to car photos** so that it helps rather than hurts.
@@ -71,9 +71,9 @@ Placing a logo by hand on every photo is slow and inconsistent. There are better
 - **Your website platform** may add it automatically.
 - **Your background tool** may do it during processing.
 
-In AutoStudio, you add the logo once in the brand kit and choose a corner; it is then placed on each render in that corner. It is placed by code, not drawn by the AI, so it is always the exact logo you uploaded, never a reinterpretation. See [batch editing car photos](/en/guides/batch-edit-car-photos).
+In VirtuAuto, you add the logo once in the brand kit and choose a corner; it is then placed on each render in that corner. It is placed by code, not drawn by the AI, so it is always the exact logo you uploaded, never a reinterpretation. See [batch editing car photos](/en/guides/batch-edit-car-photos).
 
-The image at the top of this guide shows another part of a dealer's own branding: an empty showroom photographed once and used as the backdrop, with a grey coupé placed in it by AutoStudio, and the same coupé in the white studio for comparison. A backdrop that is recognisably yours and a discreet logo work together. See [the car trader without a showroom](/en/blog/car-trader-without-showroom).
+The image at the top of this guide shows another part of a dealer's own branding: an empty showroom photographed once and used as the backdrop, with a grey coupé placed in it by VirtuAuto, and the same coupé in the white studio for comparison. A backdrop that is recognisably yours and a discreet logo work together. See [the car trader without a showroom](/en/blog/car-trader-without-showroom).
 
 ## What not to put on photos
 
@@ -98,4 +98,4 @@ It is optional. Choose one approach and apply it to every car for consistency.
 
 ---
 
-*Want your logo placed in the same corner on every render? Try AutoStudio's brand kit on one of your cars: your first renders are free, and no card is needed.*
+*Want your logo placed in the same corner on every render? Try VirtuAuto's brand kit on one of your cars: your first renders are free, and no card is needed.*

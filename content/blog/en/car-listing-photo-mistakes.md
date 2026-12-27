@@ -6,7 +6,7 @@ ref: photo-mistakes
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Photos and listings
 tags: [photos, listings, mistakes, used cars]
 targetKeyword: car listing photo mistakes
@@ -91,7 +91,7 @@ Here they are, roughly in the order a buyer notices them, with the fix for each.
 
 **Why it costs:** this is the one mistake that can turn into a dispute. UK consumer protection law and the advertising rules prohibit misleading adverts, and the car shown must be the car sold.
 
-**The fix:** change the background if you like, but never the car. Reread every edited photo against the original. AutoStudio's instruction to its AI is to keep the car identical (bodywork, paint, wheels, windows, plate) and change only the background, and a retouch request that would alter the car is not applied. A generative model can still occasionally reinterpret a detail, so the reread is not optional; our guide on [checking an AI-edited car photo](/en/guides/check-ai-car-photo-before-publishing) gives the checklist.
+**The fix:** change the background if you like, but never the car. Reread every edited photo against the original. VirtuAuto's instruction to its AI is to keep the car identical (bodywork, paint, wheels, windows, plate) and change only the background, and a retouch request that would alter the car is not applied. A generative model can still occasionally reinterpret a detail, so the reread is not optional; our guide on [checking an AI-edited car photo](/en/guides/check-ai-car-photo-before-publishing) gives the checklist.
 
 > **From the field** Look at your listing on a phone, in the marketplace's own app, before you consider it finished. Mistakes that are invisible on a large monitor jump out at thumbnail size.
 
@@ -119,4 +119,4 @@ Preview the listing on a phone and scroll through the gallery as a buyer would. 
 
 ---
 
-*Want to fix the background without touching the car? Try AutoStudio on one of your forecourt photos: your first renders are free, and no card is needed.*
+*Want to fix the background without touching the car? Try VirtuAuto on one of your forecourt photos: your first renders are free, and no card is needed.*

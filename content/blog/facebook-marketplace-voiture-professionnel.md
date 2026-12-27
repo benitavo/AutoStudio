@@ -6,7 +6,7 @@ ref: facebook-marketplace
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Vente VO
 tags: [Facebook Marketplace, annonce, réseaux sociaux, VO]
 targetKeyword: Facebook Marketplace voiture professionnel
@@ -33,7 +33,7 @@ Voici comment y présenter vos voitures, comment gérer les messages, et les pi�
 Sur Marketplace, la vignette s'affiche souvent en carré, petite, au milieu d'objets de toute sorte. Elle doit être lisible immédiatement :
 
 - **la voiture entière**, en 3/4 avant, centrée, avec assez de marge pour qu'un recadrage carré ne coupe ni le pare-chocs ni le hayon ;
-- **un fond sobre**, qui la détache du reste du fil. Un studio clair, comme sur l'image en tête de cet article (un rendu AutoStudio de la citadine dans le décor Studio blanc), se remarque parmi les photos de parkings et de jardins ;
+- **un fond sobre**, qui la détache du reste du fil. Un studio clair, comme sur l'image en tête de cet article (un rendu VirtuAuto de la citadine dans le décor Studio blanc), se remarque parmi les photos de parkings et de jardins ;
 - **pas de texte incrusté** en gros sur la photo : prix, « garantie », numéro de téléphone. Cela fait affiche, et la plateforme peut limiter ce type de contenu.
 
 Notre guide des [formats de photo pour les réseaux sociaux](/guides/format-photo-voiture-reseaux-sociaux) explique comment recadrer sans couper la voiture.
@@ -98,4 +98,4 @@ Par la présentation (photos propres et homogènes), par les informations (garan
 
 ---
 
-*Essayez AutoStudio sur une de vos voitures et comparez la vignette dans le fil de Marketplace. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur une de vos voitures et comparez la vignette dans le fil de Marketplace. Les premiers rendus sont offerts, sans carte bancaire.*

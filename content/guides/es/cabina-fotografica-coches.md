@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-blanc.webp
 image_alt: "SUV grande de lujo negro en un estudio blanco con panel de luz en el techo y suelo claro"
-image_legende: "Un render de AutoStudio en el fondo Estudio blanco (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). No es una foto hecha en una cabina."
+image_legende: "Un render de VirtuAuto en el fondo Estudio blanco (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). No es una foto hecha en una cabina."
 ---
 
 Algunos grandes grupos de automoción y centros de reacondicionamiento tienen una sala dedicada a la foto: paredes y suelo continuos, iluminación de techo, a veces una plataforma giratoria que hace rotar el coche. El resultado es impecable y homogéneo. La pregunta es si una **cabina fotográfica para coches** compensa en tu caso, o si hay formas más ligeras de obtener un resultado parecido.
@@ -77,13 +77,13 @@ Para volúmenes bajos o coches singulares. Ver [fotógrafo de coches o IA](/es/b
 
 El coche se fotografía donde esté, con el móvil, cuidando la preparación y los ángulos. Luego, una herramienta sustituye el fondo por un entorno de estudio o de showroom.
 
-Con AutoStudio:
+Con VirtuAuto:
 
 - Subes la foto y eliges un fondo: Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno o tu propio fondo.
 - El coche aparece en él con luz, sombra en el suelo y reflejos coherentes, y se mantiene idéntico.
 - Un coche completo (hasta 20 fotos) se procesa en lote, de cuatro en cuatro, en unos cinco minutos.
 
-La imagen de arriba es un render real de AutoStudio en el fondo Estudio blanco, a partir de una foto de ejemplo tomada en una campa: un resultado de tipo estudio sin cabina. Ver [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
+La imagen de arriba es un render real de VirtuAuto en el fondo Estudio blanco, a partir de una foto de ejemplo tomada en una campa: un resultado de tipo estudio sin cabina. Ver [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
 
 ## Comparación resumida
 
@@ -115,4 +115,4 @@ Para quien tiene mucho volumen, espacio bajo techo y personal dedicado a la foto
 
 ---
 
-*Antes de invertir en una cabina, prueba el fondo Estudio blanco de AutoStudio con una foto de tu stock. Los primeros renders son gratis, sin tarjeta.*
+*Antes de invertir en una cabina, prueba el fondo Estudio blanco de VirtuAuto con una foto de tu stock. Los primeros renders son gratis, sin tarjeta.*

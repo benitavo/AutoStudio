@@ -6,7 +6,7 @@ ref: stock-visual-identity
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Marketing
 tags: [marketing, stand, anúncios, identidade visual]
 targetKeyword: identidade visual anúncios stand
@@ -42,7 +42,7 @@ Há também um efeito prático. Quando todas as fotografias seguem o mesmo padr�
 - **um sítio físico**: uma parede, um canto do showroom, uma zona coberta do parque, sempre o mesmo;
 - **um cenário substituído**: o carro é fotografado onde estiver e o fundo é trocado por um cenário fixo.
 
-A segunda opção resolve um problema real: nem todos os stands têm um espaço bonito e disponível a qualquer hora. Com o AutoStudio, pode escolher um dos cenários propostos (showroom luminoso, estúdio preto, estúdio branco, showroom noturno) ou carregar uma fotografia do seu próprio stand, que fica guardada e passa a ser o cenário de todas as viaturas. A viatura mantém-se idêntica; muda apenas o que está à volta.
+A segunda opção resolve um problema real: nem todos os stands têm um espaço bonito e disponível a qualquer hora. Com o VirtuAuto, pode escolher um dos cenários propostos (showroom luminoso, estúdio preto, estúdio branco, showroom noturno) ou carregar uma fotografia do seu próprio stand, que fica guardada e passa a ser o cenário de todas as viaturas. A viatura mantém-se idêntica; muda apenas o que está à volta.
 
 ### 2. Os mesmos ângulos
 
@@ -107,4 +107,4 @@ Um é o ideal para a maioria dos stands. Dois ou três, no máximo, se o stock f
 
 ---
 
-*Escolha o seu cenário com o AutoStudio: experimente-o em três viaturas do seu stock e compare. As primeiras imagens são grátis, sem cartão bancário.*
+*Escolha o seu cenário com o VirtuAuto: experimente-o em três viaturas do seu stock e compare. As primeiras imagens são grátis, sem cartão bancário.*

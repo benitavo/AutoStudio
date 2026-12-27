@@ -64,7 +64,7 @@ export default async function GuidePage({ params }: { params: Params }) {
     datePublished: date,
     dateModified: date,
     author: { '@type': 'Person', name: auteur },
-    publisher: { '@type': 'Organization', name: 'AutoStudio', url: SITE_URL },
+    publisher: { '@type': 'Organization', name: 'VirtuAuto', url: SITE_URL },
     image: `${SITE_URL}${image}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/showroom-lumiere.webp
 image_alt: "Compacto deportivo rojo con llantas negras en un showroom luminoso con grandes ventanales, suelo claro brillante y un panel de madera"
-image_legende: "Un render de AutoStudio en el fondo Showroom luminoso (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa)."
+image_legende: "Un render de VirtuAuto en el fondo Showroom luminoso (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa)."
 ---
 
 El portal coches.net es la referencia para buscar un coche de segunda mano en España, y la mayoría de los concesionarios y compraventas publican allí su stock. En una lista de resultados donde decenas de coches parecidos se suceden, las fotos deciden en qué anuncio se hace clic. Esta guía explica cómo preparar las **fotos de un anuncio en coches.net**, y cómo adaptarlas a Wallapop y Milanuncios, los otros grandes canales.
@@ -36,7 +36,7 @@ En la lista, el comprador ve una miniatura de la primera foto, el título, el pr
 - **Margen alrededor** para que el recorte de la miniatura no corte los paragolpes.
 - **Sin texto, precio ni marcos** sobre la foto.
 
-La imagen de arriba es un render real de AutoStudio del compacto rojo en el fondo Showroom luminoso, a partir de una foto de ejemplo tomada en una campa: el tipo de portada que se lee bien en miniatura.
+La imagen de arriba es un render real de VirtuAuto del compacto rojo en el fondo Showroom luminoso, a partir de una foto de ejemplo tomada en una campa: el tipo de portada que se lee bien en miniatura.
 
 ## El orden de las fotos
 
@@ -69,7 +69,7 @@ Ver [el protocolo de fotos para todo el equipo](/es/blog/protocolo-fotos-equipo-
 
 El comprador que hace clic en tu nombre ve tu stock completo. Si todos los coches tienen la misma portada (ángulo, fondo, encuadre), la página parece la de un profesional organizado. Ver [la identidad visual de los anuncios del concesionario](/es/blog/identidad-visual-anuncios-concesionario).
 
-Con AutoStudio, las vistas exteriores de cada coche se colocan en el mismo fondo (uno de los cuatro o tu propio fondo), con el coche idéntico. Hasta 20 fotos por lote, descargadas en un solo archivo, que subes tú a coches.net y a los demás portales: AutoStudio no publica en ninguna plataforma.
+Con VirtuAuto, las vistas exteriores de cada coche se colocan en el mismo fondo (uno de los cuatro o tu propio fondo), con el coche idéntico. Hasta 20 fotos por lote, descargadas en un solo archivo, que subes tú a coches.net y a los demás portales: VirtuAuto no publica en ninguna plataforma.
 
 > **Desde el terreno** Después de publicar, busca tu coche en coches.net como lo haría un comprador, con sus filtros, desde el móvil. Verás tu miniatura junto a las de la competencia y sabrás enseguida si destaca o se pierde.
 
@@ -102,4 +102,4 @@ Sí, en general. Solo cuida que la portada funcione también en las miniaturas c
 
 ---
 
-*Prepara la portada de tu próximo anuncio en coches.net con AutoStudio: sube una foto y elige un fondo. Los primeros renders son gratis, sin tarjeta.*
+*Prepara la portada de tu próximo anuncio en coches.net con VirtuAuto: sube una foto y elige un fondo. Los primeros renders son gratis, sin tarjeta.*

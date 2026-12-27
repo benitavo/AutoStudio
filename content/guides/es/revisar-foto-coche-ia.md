@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-blanc.webp
 image_alt: "Compacto deportivo rojo con llantas negras en un estudio blanco con panel de luz en el techo y suelo claro"
-image_legende: "Un render de AutoStudio en el fondo Estudio blanco (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). El tipo de imagen que se revisa con esta checklist."
+image_legende: "Un render de VirtuAuto en el fondo Estudio blanco (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). El tipo de imagen que se revisa con esta checklist."
 ---
 
 Una herramienta de IA que cambia el fondo de una foto de coche puede ahorrar mucho tiempo. Pero un modelo generativo no copia la imagen píxel a píxel: la redibuja. Aunque esté configurado para mantener el coche idéntico, puede reinterpretar un detalle de vez en cuando: el dibujo de una llanta, una letra de un logotipo, el contorno de un retrovisor. Por eso hay que **revisar una foto de coche editada con IA** antes de publicarla, siempre, con un método.
@@ -89,15 +89,15 @@ Ver la guía sobre [la sombra realista al cambiar el fondo de un coche](/es/guid
 ## Qué hacer si algo falla
 
 - **Repite el render** de esa foto. Un nuevo intento suele corregir el detalle.
-- **Pide un retoque en una frase** si el problema es de ambiente (luz, reflejos): en AutoStudio, por ejemplo, "reduce los reflejos en el parabrisas". Una petición que cambiaría el coche no se aplica, y cada retoque crea una nueva versión.
+- **Pide un retoque en una frase** si el problema es de ambiente (luz, reflejos): en VirtuAuto, por ejemplo, "reduce los reflejos en el parabrisas". Una petición que cambiaría el coche no se aplica, y cada retoque crea una nueva versión.
 - **No corrijas el coche a mano** para "arreglar" el render: es más seguro regenerar.
 - **Si una foto sigue dando problemas**, usa la foto original o repite la toma.
 
-En AutoStudio, una generación fallida devuelve el crédito automáticamente.
+En VirtuAuto, una generación fallida devuelve el crédito automáticamente.
 
 ## Lo que no se revisa porque no se cambia
 
-En AutoStudio, las fotos de interior no tienen fondo que sustituir y se conservan tal cual, sin gastar crédito. Las fotos de detalle (defectos, cuentakilómetros, documentos) no se procesan: se publican como se hicieron.
+En VirtuAuto, las fotos de interior no tienen fondo que sustituir y se conservan tal cual, sin gastar crédito. Las fotos de detalle (defectos, cuentakilómetros, documentos) no se procesan: se publican como se hicieron.
 
 ## Indicarlo en el anuncio
 
@@ -121,4 +121,4 @@ Sí, una a una. Un lote puede tener un render con un problema entre muchos corre
 
 ---
 
-*Sube una foto a AutoStudio y aplica esta checklist al render. Los primeros renders son gratis, sin tarjeta.*
+*Sube una foto a VirtuAuto y aplica esta checklist al render. Los primeros renders son gratis, sin tarjeta.*

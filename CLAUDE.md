@@ -1,12 +1,18 @@
-# AutoStudio
+# VirtuAuto
 
 SaaS de photos de véhicules par IA pour concessionnaires : la photo d'une voiture du stock reçoit
 l'un des 4 décors de référence (studio, showroom…) sans que le véhicule change, puis retouches et
 vidéos pour les réseaux. Site en français (`/`) et en anglais, espagnol, portugais, italien
 (accueil, tarifs, connexion, application), éditeur basé au Portugal (pages légales). Dépôt :
-`benitavo/AutoStudio` ; sa branche `main` est déployée sur Vercel. Même socle technique que Florelis (`benitavo/Verdia`, rendus de
-jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branche
-`feat/socle-florelis`).
+`benitavo/AutoStudio` ; sa branche `main` est déployée sur Vercel. Même socle technique que Florelis
+(`benitavo/Verdia`, rendus de jardins), dont les correctifs génériques ont été repris le 21/11/2026
+(branche `feat/socle-florelis`).
+
+Appelé AutoStudio jusqu'au 27/12/2026. L'ancien nom ne reste que là où le changer casserait quelque
+chose : dépôt GitHub, domaine et adresse de contact (tant que les nouveaux n'existent pas),
+`PURPOSE` de `unsubscribe.ts` (liens déjà envoyés), application et secret Modal, bases IndexedDB des
+brouillons, base locale ; `BrandStorageMigration` reprend ce que les navigateurs gardaient sous
+l'ancien nom.
 
 ## Règles absolues
 
@@ -61,7 +67,7 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
   FAQ partagés dans `src/components/site/` ; notes en italique, flèches, rendu annoté et zone de
   dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le
-  14/12/2026). Logo « AutoStudio IA. » (`src/components/Logo.tsx`, SVG, 11/12/2026). Règles
+  14/12/2026). Logo « VirtuAuto IA. » (`src/components/Logo.tsx`, SVG, 27/12/2026). Règles
   visuelles : DESIGN.md ; origine des images : ASSETS.md (jamais d'avis, de logo client ni de
   chiffre inventé).
 - `scripts/marketing/` : images du site (`render.ts` avec registre et plafond de dépense Gemini,

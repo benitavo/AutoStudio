@@ -39,7 +39,7 @@ export function ProblemPairs() {
                 src={`/compare/${p.car}/${p.decor}-sm.webp`}
                 srcSet={comparePicture(p.car, p.decor).srcSet}
                 sizes="(min-width: 768px) 33vw, calc(100vw - 32px)"
-                alt={`Rendu AutoStudio dans le décor ${decorName(p.decor)}`}
+                alt={`Rendu VirtuAuto dans le décor ${decorName(p.decor)}`}
                 width={1000}
                 height={750}
                 loading="lazy"

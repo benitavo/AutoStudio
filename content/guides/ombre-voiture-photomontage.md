@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-citadine.webp
 image_alt: "Grille de quatre images d'une citadine grise : la photo de départ sur un parc, puis la même citadine dans un showroom lumineux, en studio blanc et dans un showroom du soir"
-image_legende: "La même citadine : la photo de départ sur un parc (un exemple généré) et trois vrais rendus AutoStudio. Dans chaque décor, l'ombre et les reflets au sol suivent la lumière du lieu."
+image_legende: "La même citadine : la photo de départ sur un parc (un exemple généré) et trois vrais rendus VirtuAuto. Dans chaque décor, l'ombre et les reflets au sol suivent la lumière du lieu."
 ---
 
 On a tous vu ces photos d'annonces où la voiture a été détourée et posée sur un fond blanc ou un décor de showroom, et où quelque chose cloche sans qu'on sache dire quoi. Le plus souvent, c'est l'ombre. Sans **ombre réaliste, une voiture en photomontage** semble flotter quelques centimètres au-dessus du sol, ou paraît collée sur l'image comme un autocollant.
@@ -67,7 +67,7 @@ C'est faisable, mais long, et le résultat dépend beaucoup de l'expérience du 
 
 ## L'approche générative : redessiner le décor, pas découper la voiture
 
-Un modèle d'IA générative peut produire une image où le nouveau décor est dessiné autour de la voiture, avec les ombres et les reflets correspondant à ce décor. C'est l'approche d'AutoStudio : la voiture est conservée, le décor est redessiné, et l'ombre au sol, l'ombre de contact et les reflets suivent la lumière du nouveau lieu.
+Un modèle d'IA générative peut produire une image où le nouveau décor est dessiné autour de la voiture, avec les ombres et les reflets correspondant à ce décor. C'est l'approche de VirtuAuto : la voiture est conservée, le décor est redessiné, et l'ombre au sol, l'ombre de contact et les reflets suivent la lumière du nouveau lieu.
 
 L'image en tête de ce guide montre une citadine photographiée sur un parc, puis rendue dans trois décors : le Showroom lumière, le Studio blanc et le Showroom du soir. Dans chacun, l'ombre et les reflets au sol correspondent à la lumière du décor, et non à celle du parc d'origine.
 
@@ -101,4 +101,4 @@ Oui, c'est l'un des signes les plus fréquents de montage. Un bon rendu doit les
 
 ---
 
-*Comparez par vous-même : importez une photo prise sur votre parc dans AutoStudio et regardez l'ombre sous les roues. Les premiers rendus sont offerts, sans carte bancaire.*
+*Comparez par vous-même : importez une photo prise sur votre parc dans VirtuAuto et regardez l'ombre sous les roues. Les premiers rendus sont offerts, sans carte bancaire.*

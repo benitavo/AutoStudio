@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-studio-blanc.webp
 image_alt: "Grille de quatre voitures dans un studio blanc : une berline blanche, une citadine grise, une compacte sportive rouge et un grand SUV noir, panneau lumineux au plafond et sol clair"
-image_legende: "Quatre vrais rendus AutoStudio dans le décor Studio blanc (photos de départ : des exemples générés, pris comme sur un parc). On y voit comment chaque couleur de carrosserie se détache d'un fond clair."
+image_legende: "Quatre vrais rendus VirtuAuto dans le décor Studio blanc (photos de départ : des exemples générés, pris comme sur un parc). On y voit comment chaque couleur de carrosserie se détache d'un fond clair."
 ---
 
 Entre le fond blanc des catalogues et le fond noir des mises en scène premium, il existe une troisième voie, souvent négligée : le fond gris, ou plus largement le fond neutre. Une **photo de voiture sur fond gris** ne cherche pas l'effet. Elle cherche à laisser toute la place à la voiture, quelle que soit sa couleur, sans les pièges du blanc pur ni ceux du noir.
@@ -65,9 +65,9 @@ Détourer la voiture et la poser sur un aplat gris. C'est simple, mais on retrou
 
 ### Avec un décor généré
 
-Les quatre décors d'AutoStudio sont un showroom lumineux, un studio noir, un studio blanc et un showroom du soir ; il n'y a pas de décor « gris » dédié. Le Studio blanc, avec son fond et son sol gris très clair, est le plus proche d'un fond neutre clair. Pour un gris plus soutenu, deux possibilités :
+Les quatre décors de VirtuAuto sont un showroom lumineux, un studio noir, un studio blanc et un showroom du soir ; il n'y a pas de décor « gris » dédié. Le Studio blanc, avec son fond et son sol gris très clair, est le plus proche d'un fond neutre clair. Pour un gris plus soutenu, deux possibilités :
 
-- **utiliser votre propre décor** : photographiez une fois un mur ou un fond gris neutre, vide, bien éclairé, et utilisez cette photo comme décor personnel. AutoStudio y place chaque voiture avec une ombre au sol et des reflets cohérents, et garde ce décor pour la suite ;
+- **utiliser votre propre décor** : photographiez une fois un mur ou un fond gris neutre, vide, bien éclairé, et utilisez cette photo comme décor personnel. VirtuAuto y place chaque voiture avec une ombre au sol et des reflets cohérents, et garde ce décor pour la suite ;
 - **retoucher un rendu en une phrase**, par exemple pour demander un fond plus sombre ou une lumière plus douce, en vérifiant que la voiture reste inchangée.
 
 Dans tous les cas, relisez chaque rendu : voir notre guide pour [vérifier une photo de voiture retouchée par IA](/guides/verifier-photo-voiture-ia).
@@ -90,9 +90,9 @@ Pas en général, mais il l'est pour les voitures blanches, argent et gris clair
 **Quel gris choisir pour un fond de photo de voiture ?**
 Un gris neutre, moyen ou clair, mat. Évitez les gris colorés et les surfaces brillantes, qui se reflètent dans la carrosserie.
 
-**AutoStudio propose-t-il un fond gris ?**
+**VirtuAuto propose-t-il un fond gris ?**
 Pas comme décor prédéfini. Vous pouvez utiliser une photo de votre propre fond gris comme décor personnel, conservé pour les voitures suivantes.
 
 ---
 
-*Testez votre propre fond neutre comme décor dans AutoStudio, ou comparez les quatre décors proposés sur une de vos voitures. Les premiers rendus sont offerts, sans carte bancaire.*
+*Testez votre propre fond neutre comme décor dans VirtuAuto, ou comparez les quatre décors proposés sur une de vos voitures. Les premiers rendus sont offerts, sans carte bancaire.*

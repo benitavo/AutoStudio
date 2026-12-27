@@ -6,7 +6,7 @@ ref: remote-buyers
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Venta VO
 tags: [venta a distancia, fotos, confianza, VO]
 targetKeyword: vender coche comprador a distancia
@@ -46,7 +46,7 @@ Tres cuartos delantero y trasero, los dos laterales, frontal, trasera, interior 
 
 ### Coherencia y luz
 
-Un comprador a distancia compara mucho y desconfía de lo que no ve bien. Fotos nítidas, luz uniforme y el mismo fondo en todas las vistas exteriores facilitan su lectura. La imagen de arriba es un render real de AutoStudio en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa. El fondo cambia; el coche se mantiene idéntico.
+Un comprador a distancia compara mucho y desconfía de lo que no ve bien. Fotos nítidas, luz uniforme y el mismo fondo en todas las vistas exteriores facilitan su lectura. La imagen de arriba es un render real de VirtuAuto en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa. El fondo cambia; el coche se mantiene idéntico.
 
 Indica en la descripción que el fondo se ha generado: un comprador que va a recibir el coche sin verlo antes necesita saber exactamente qué es real. Y no apliques fondo a las fotos de defectos: deben ser las del coche tal cual.
 
@@ -111,4 +111,4 @@ Lo que acordéis. Lo importante es dejarlo por escrito antes de cerrar la venta.
 
 ---
 
-*Prepara las vistas exteriores de tu próximo coche con AutoStudio y envíalas a tus compradores lejanos. Los primeros renders son gratis, sin tarjeta.*
+*Prepara las vistas exteriores de tu próximo coche con VirtuAuto y envíalas a tus compradores lejanos. Los primeros renders son gratis, sin tarjeta.*

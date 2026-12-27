@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-coupe.webp
 image_alt: "Grelha de quatro imagens do mesmo coupé grand turismo cinzento: no parque, no estúdio branco, no showroom noturno e num showroom de stand real"
-image_legende: "O coupé cinzento na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens AutoStudio: estúdio branco, showroom noturno e o fundo próprio de um stand. As fotografias de detalhe ficam reais."
+image_legende: "O coupé cinzento na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens VirtuAuto: estúdio branco, showroom noturno e o fundo próprio de um stand. As fotografias de detalhe ficam reais."
 ---
 
 As vistas gerais mostram a viatura. As fotografias de detalhe mostram o que a torna diferente das outras do mesmo modelo: o equipamento, o estado dos estofos, os acabamentos, e também os defeitos. São elas que respondem às perguntas que o comprador faria se estivesse à frente da viatura.
@@ -96,7 +96,7 @@ Só com a fotografia de perto, o comprador não sabe se o risco está no para-ch
 
 ## Detalhes e vistas gerais: dois papéis diferentes
 
-As vistas gerais podem receber um cenário uniforme. A imagem acima mostra o mesmo coupé em três cenários, incluindo o fundo próprio de um stand: a viatura fica igual, só muda o que está à volta. O AutoStudio aplica esse cenário às vistas exteriores; as fotografias de interior são mantidas tal como foram tiradas, sem consumir créditos.
+As vistas gerais podem receber um cenário uniforme. A imagem acima mostra o mesmo coupé em três cenários, incluindo o fundo próprio de um stand: a viatura fica igual, só muda o que está à volta. O VirtuAuto aplica esse cenário às vistas exteriores; as fotografias de interior são mantidas tal como foram tiradas, sem consumir créditos.
 
 Mas quando o cenário muda, há detalhes a confirmar nas vistas gerais: emblemas, frisos, jantes, matrícula. Compare-os com a fotografia original antes de publicar. O guia para [verificar uma foto de carro editada por IA](/pt/guides/verificar-foto-carro-ia) tem a lista completa.
 
@@ -117,4 +117,4 @@ Não é necessário nem recomendável. As fotografias de detalhe são provas de 
 
 ---
 
-*Para as vistas gerais da mesma viatura, experimente o AutoStudio, num dos cenários ou no fundo do seu próprio stand. As primeiras imagens são grátis, sem cartão bancário.*
+*Para as vistas gerais da mesma viatura, experimente o VirtuAuto, num dos cenários ou no fundo do seu próprio stand. As primeiras imagens são grátis, sem cartão bancário.*

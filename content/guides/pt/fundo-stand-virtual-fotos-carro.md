@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-berline.webp
 image_alt: "Grelha de quatro imagens da mesma berlina elétrica branca: no parque, num showroom luminoso, num estúdio preto e num showroom noturno"
-image_legende: "A berlina branca na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens AutoStudio: showroom luminoso, estúdio preto, showroom noturno."
+image_legende: "A berlina branca na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens VirtuAuto: showroom luminoso, estúdio preto, showroom noturno."
 ---
 
 Nem todos os stands têm um showroom bonito, e mesmo os que têm raramente conseguem levar todas as viaturas para lá antes de as fotografar. O fundo de stand virtual resolve o problema: a viatura é fotografada onde estiver e depois colocada num showroom ou num estúdio que não precisa de existir fisicamente no stand.
@@ -26,7 +26,7 @@ Este guia explica o que é um **fundo de stand virtual para fotos de carro**, co
 - **recorte e colagem**: a viatura é recortada e colocada sobre uma imagem de fundo. É rápido, mas a viatura parece muitas vezes colada: sem sombra credível, com reflexos do sítio original;
 - **geração por IA**: um modelo recebe a fotografia e produz uma nova imagem em que o cenário, a luz, a sombra no chão e os reflexos são coerentes com a viatura.
 
-O AutoStudio usa a segunda abordagem. A imagem acima mostra a mesma berlina branca, fotografada num parque, colocada em três cenários: um showroom luminoso, um estúdio preto e um showroom noturno. A viatura é a da fotografia original; mudou o que está à volta.
+O VirtuAuto usa a segunda abordagem. A imagem acima mostra a mesma berlina branca, fotografada num parque, colocada em três cenários: um showroom luminoso, um estúdio preto e um showroom noturno. A viatura é a da fotografia original; mudou o que está à volta.
 
 ## O que torna um fundo virtual credível
 
@@ -68,7 +68,7 @@ O guia sobre [o local para fotos de carro no exterior](/pt/guides/local-fotos-ca
 
 Há duas opções:
 
-- **um cenário pronto**: no AutoStudio, showroom luminoso, estúdio preto, estúdio branco, showroom noturno. São neutros e coerentes, e funcionam para a maioria das viaturas;
+- **um cenário pronto**: no VirtuAuto, showroom luminoso, estúdio preto, estúdio branco, showroom noturno. São neutros e coerentes, e funcionam para a maioria das viaturas;
 - **o seu próprio fundo**: uma fotografia do seu showroom, oficina ou parque, carregada uma vez e guardada para as próximas viaturas. A viatura é colocada no seu espaço real, o que tem uma vantagem: o comprador que visita o stand reconhece o sítio.
 
 Para o seu próprio fundo, fotografe o espaço vazio, com boa luz, à altura a que costuma fotografar as viaturas, com espaço livre no chão onde a viatura vai ficar.
@@ -106,4 +106,4 @@ Sim. Fotografe o espaço vazio e carregue a fotografia: passa a ser o cenário d
 
 ---
 
-*Experimente o AutoStudio com uma fotografia de parque: escolha um showroom ou carregue o seu próprio fundo, e compare. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com uma fotografia de parque: escolha um showroom ou carregue o seu próprio fundo, e compare. As primeiras imagens são grátis, sem cartão bancário.*

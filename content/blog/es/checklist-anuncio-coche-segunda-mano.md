@@ -6,7 +6,7 @@ ref: listing-checklist
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Venta VO
 tags: [anuncio, VO, checklist, fotos]
 targetKeyword: checklist anuncio coche segunda mano
@@ -95,9 +95,9 @@ Una sola incoherencia basta para que el comprador dude de todo lo demás.
 
 > **Desde el terreno** Imprime esta lista y pégala donde se preparan los coches. Quien hace las fotos la marca antes de pasar el coche a publicación; así no depende de la memoria de nadie.
 
-## Dónde encaja AutoStudio
+## Dónde encaja VirtuAuto
 
-AutoStudio cubre solo la parte de las fotos: subes la foto hecha en el recinto con el móvil, eliges un fondo (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno o tu propio fondo) y el coche queda en ese entorno con luz y sombra coherentes. El coche no se modifica, solo cambia el fondo. Para un coche completo puedes subir hasta 20 fotos en un lote con el mismo fondo, como explicamos en [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
+VirtuAuto cubre solo la parte de las fotos: subes la foto hecha en el recinto con el móvil, eliges un fondo (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno o tu propio fondo) y el coche queda en ese entorno con luz y sombra coherentes. El coche no se modifica, solo cambia el fondo. Para un coche completo puedes subir hasta 20 fotos en un lote con el mismo fondo, como explicamos en [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
 
 El resto de la lista sigue siendo trabajo tuyo, y es el que de verdad convence. Si un coche publicado no recibe contactos, repasa esta checklist antes de tocar el precio: lo desarrollamos en [cómo relanzar un coche de ocasión sin vender](/es/blog/relanzar-coche-ocasion-sin-vender).
 
@@ -117,4 +117,4 @@ Sí, una frase en la descripción basta. El coche debe ser idéntico al real; so
 
 ---
 
-*Prueba con una foto de tu próximo coche: súbela a AutoStudio, elige un fondo y compara con la original. Los primeros renders son gratis y no piden tarjeta.*
+*Prueba con una foto de tu próximo coche: súbela a VirtuAuto, elige un fondo y compara con la original. Los primeros renders son gratis y no piden tarjeta.*

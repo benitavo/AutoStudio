@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-studio-noir.webp
 image_alt: "Grelha de quatro imagens no mesmo estúdio preto: uma berlina branca, um citadino cinzento, um hatchback vermelho e um SUV preto"
-image_legende: "Quatro imagens AutoStudio no cenário estúdio preto (fotografias de partida: exemplos gerados, tirados num parque como um stand faria). O mesmo cenário para viaturas diferentes."
+image_legende: "Quatro imagens VirtuAuto no cenário estúdio preto (fotografias de partida: exemplos gerados, tirados num parque como um stand faria). O mesmo cenário para viaturas diferentes."
 ---
 
 Uma viatura usada precisa de várias fotografias: vistas exteriores, interior, bagageira, pormenores. Multiplicado pelo número de viaturas que entram no stand todas as semanas, o tratamento das fotografias torna-se um trabalho a sério. Tratá-las uma a uma, com escolhas diferentes a cada vez, é lento e dá resultados desiguais.
@@ -49,7 +49,7 @@ Exemplo: pasta "AA-00-AA", ficheiros "01-tres-quartos-frente.jpg", "02-frente.jp
 
 Escolha o cenário uma vez e aplique-o a todas as vistas exteriores da viatura.
 
-No AutoStudio, carrega todas as vistas de uma viatura de uma vez, até vinte fotografias. Recebem todas o mesmo cenário (um dos cenários propostos ou o seu próprio fundo), são processadas quatro de cada vez, cerca de cinco minutos para vinte, e no fim descarrega tudo num só ficheiro. As fotografias de interior carregadas no mesmo lote são reconhecidas e mantidas tal como foram tiradas, sem consumir créditos. Se tiver um logótipo no kit de marca, é colocado em cada imagem no canto escolhido.
+No VirtuAuto, carrega todas as vistas de uma viatura de uma vez, até vinte fotografias. Recebem todas o mesmo cenário (um dos cenários propostos ou o seu próprio fundo), são processadas quatro de cada vez, cerca de cinco minutos para vinte, e no fim descarrega tudo num só ficheiro. As fotografias de interior carregadas no mesmo lote são reconhecidas e mantidas tal como foram tiradas, sem consumir créditos. Se tiver um logótipo no kit de marca, é colocado em cada imagem no canto escolhido.
 
 A IA recebe a instrução de manter a viatura idêntica em cada vista: carroçaria, pintura, jantes, vidros, matrícula.
 
@@ -68,7 +68,7 @@ Se uma imagem tiver um problema, gere de novo apenas essa, ou peça um retoque. 
 ## 5. Transferir e arquivar
 
 - **Descarregue o lote** para a pasta da viatura, numa subpasta "anúncio", separada das fotografias originais.
-- **Guarde os originais**: são a referência para verificar as imagens e para refazer, se necessário. No AutoStudio, as imagens nunca descarregadas são apagadas ao fim de 30 dias; descarregue o que quer guardar.
+- **Guarde os originais**: são a referência para verificar as imagens e para refazer, se necessário. No VirtuAuto, as imagens nunca descarregadas são apagadas ao fim de 30 dias; descarregue o que quer guardar.
 - **Mantenha a numeração** ao publicar: as plataformas mostram as fotografias pela ordem de carregamento.
 
 ## 6. Publicar em todos os canais
@@ -90,15 +90,15 @@ Os artigos sobre [o protocolo de fotografias para a equipa](/pt/blog/protocolo-f
 
 ## Perguntas frequentes
 
-**Quantas fotografias posso tratar de uma vez no AutoStudio?**
+**Quantas fotografias posso tratar de uma vez no VirtuAuto?**
 Até vinte fotografias por lote, todas com o mesmo cenário, processadas quatro de cada vez, com transferência conjunta no fim.
 
 **As fotografias de interior devem ir no lote?**
-Podem ir: no AutoStudio, são reconhecidas e mantidas tal como estão, sem consumir créditos. Assim fica com todas as fotografias da viatura no mesmo ficheiro.
+Podem ir: no VirtuAuto, são reconhecidas e mantidas tal como estão, sem consumir créditos. Assim fica com todas as fotografias da viatura no mesmo ficheiro.
 
 **Preciso de verificar todas as imagens de um lote?**
 Sim. O tratamento em lote acelera a edição, não dispensa a releitura. Uma imagem com um pormenor alterado pode estar no meio de dezanove perfeitas.
 
 ---
 
-*Carregue as vistas da sua próxima viatura no AutoStudio, escolha o cenário e descarregue tudo num só ficheiro. As primeiras imagens são grátis, sem cartão bancário.*
+*Carregue as vistas da sua próxima viatura no VirtuAuto, escolha o cenário e descarregue tudo num só ficheiro. As primeiras imagens são grátis, sem cartão bancário.*

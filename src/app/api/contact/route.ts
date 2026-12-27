@@ -55,11 +55,11 @@ export async function POST(req: Request) {
       from:    EMAIL_FROM,
       to:      CONTACT_EMAIL,
       replyTo: email,
-      subject: `${prenom} ${nom} via AutoStudio${sujet ? ` — ${sujet}` : ''}`,
+      subject: `${prenom} ${nom} via VirtuAuto${sujet ? ` — ${sujet}` : ''}`,
       text:    `De : ${prenom} ${nom} <${email}>\nSujet : ${sujet}\n\n${message}`,
       html:    `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
-          <h2 style="color:#14161A">Nouveau message via le formulaire de contact AutoStudio</h2>
+          <h2 style="color:#14161A">Nouveau message via le formulaire de contact VirtuAuto</h2>
           <table style="width:100%;border-collapse:collapse;margin-bottom:16px">
             <tr><td style="padding:6px 0;color:#666;width:100px">De</td><td style="padding:6px 0;font-weight:600">${escapeHtml(prenom)} ${escapeHtml(nom)}</td></tr>
             <tr><td style="padding:6px 0;color:#666">Email</td><td style="padding:6px 0">${escapeHtml(email)}</td></tr>

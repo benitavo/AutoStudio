@@ -66,7 +66,7 @@ export function SiteFooter() {
     <footer id="site-footer" className="on-ink bg-as-ink text-as-cream">
       <div className="page-container grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-8">
         <div>
-          <Link href="/" aria-label={tr('AutoStudio, accueil')} className="inline-flex rounded-img">
+          <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="inline-flex rounded-img">
             <Logo tone="light" className="h-6" />
           </Link>
           <p className="mt-4 max-w-[260px] text-sm leading-relaxed text-as-cream/70">
@@ -101,7 +101,7 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-as-cream/10">
         <div className="page-container flex flex-col gap-2 py-5 text-xs text-as-cream/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>{tr('© {0} AutoStudio. Tous droits réservés.', [new Date().getFullYear()])}</p>
+          <p>{tr('© {0} VirtuAuto. Tous droits réservés.', [new Date().getFullYear()])}</p>
           <p>{tr('Vos photos ne servent jamais à entraîner une IA.')}</p>
         </div>
       </div>

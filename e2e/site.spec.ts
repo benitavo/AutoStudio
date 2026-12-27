@@ -70,12 +70,12 @@ test('accueil : la zone de dépôt et l’essai sans photo sont visibles dès l�
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Créer votre compte')
 })
 
-test('accueil : l’encadré « Ce qu’AutoStudio vérifie » ne cite que de vraies vérifications', async ({ page }) => {
+test('accueil : l’encadré « Ce que VirtuAuto vérifie » ne cite que de vraies vérifications', async ({ page }) => {
   await page.goto('/')
   // What the render route really checks before any credit: a car on the photo (photo check),
   // its angle (the same reading), and the file's real image format. The framing is imposed on the
   // render (nearest aspect ratio), not checked.
-  const box = page.getByRole('list', { name: 'Ce qu’AutoStudio vérifie' })
+  const box = page.getByRole('list', { name: 'Ce que VirtuAuto vérifie' })
   await expect(box.getByRole('listitem')).toHaveText([/bien une voiture/, /L’angle de la voiture/, /bien une photo/])
 })
 
@@ -101,7 +101,7 @@ test('les notes sont dans la police du site, en vraie italique, sur le site comm
 test('accueil : le rendu annoté montre le reflet, l’ombre, les vitres et la plaque', async ({ page }) => {
   // Each note was checked against the citadine's photo and render on 14/12/2026: the wheel mirrored
   // in the tiles, the dark line where each tyre meets the floor, the showroom seen through the
-  // windscreen where the photo showed the car park, the plate blank on both. AutoStudio never blurs
+  // windscreen where the photo showed the car park, the plate blank on both. VirtuAuto never blurs
   // a plate itself: the note says the plate was masked on the photo.
   await page.goto('/')
   const legend = page.locator('section[aria-labelledby="annote-title"] figure ol > li')
@@ -178,4 +178,23 @@ test('la langue choisie reste, même quand un lien de la page mène à l’accue
   await page.waitForLoadState('networkidle')
   await page.reload()
   await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+})
+
+test('ancien nom : ce que le navigateur gardait passe sous le nouveau, sans redemander les cookies', async ({ page, baseURL }) => {
+  const consent = encodeURIComponent(JSON.stringify({ version: 'v2', decidedAt: new Date().toISOString(), categories: { necessary: true, marketing: false, analytics: false } }))
+  await page.context().addCookies([{ name: 'autostudio_consent', value: consent, url: baseURL! }])
+  await page.goto('/robots.txt')
+  await page.evaluate(() => {
+    localStorage.setItem('autostudio-custom-background', 'ancien fond')
+    localStorage.setItem('autostudio-tour-seen', 'ancien')
+    localStorage.setItem('virtuauto-tour-seen', 'nouveau')
+  })
+  await page.goto('/')
+  expect(await page.evaluate(() => ({ ...localStorage }))).toMatchObject({ 'virtuauto-custom-background': 'ancien fond', 'virtuauto-tour-seen': 'nouveau' })
+  expect(await page.evaluate(() => Object.keys(localStorage).filter(k => k.startsWith('autostudio')))).toEqual([])
+  const cookies = await page.context().cookies()
+  expect(cookies.find(c => c.name === 'virtuauto_consent')?.value).toBe(consent)
+  expect(cookies.some(c => c.name === 'autostudio_consent')).toBe(false)
+  await page.waitForLoadState('networkidle')
+  await expect(page.getByRole('button', { name: /accepter/i })).toHaveCount(0)
 })

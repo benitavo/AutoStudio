@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-blanc.webp
 image_alt: "Un grande SUV di lusso nero in uno studio bianco con pannello luminoso a soffitto e pavimento chiaro"
-image_legende: "Un rendering AutoStudio nello sfondo Studio bianco (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Nessuna cabina fotografica è stata usata."
+image_legende: "Un rendering VirtuAuto nello sfondo Studio bianco (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Nessuna cabina fotografica è stata usata."
 ---
 
 Nei grandi centri dell'usato si vedono sempre più spesso: box fotografici chiusi, con pareti bianche curve, luci a soffitto e a volte una piattaforma girevole al centro. L'auto entra, viene fotografata in pochi minuti con un'illuminazione sempre identica, ed esce. Una **cabina fotografica per auto** dà risultati costanti e professionali. Ma è un impianto importante, che non conviene a tutti.
@@ -74,7 +74,7 @@ Per volumi bassi o per auto di valore, un fotografo professionista porta qualit�
 
 ### Lo sfondo generato
 
-Si fotografa l'auto sul piazzale, con il telefono, e si sostituisce lo sfondo. AutoStudio colloca l'auto in uno studio bianco, uno studio nero, uno showroom o in una foto del tuo spazio, con luce, ombra a terra e riflessi coerenti. Il SUV nero in cima a questa guida è un rendering nello Studio bianco: nessuna cabina, una foto di piazzale come partenza.
+Si fotografa l'auto sul piazzale, con il telefono, e si sostituisce lo sfondo. VirtuAuto colloca l'auto in uno studio bianco, uno studio nero, uno showroom o in una foto del tuo spazio, con luce, ombra a terra e riflessi coerenti. Il SUV nero in cima a questa guida è un rendering nello Studio bianco: nessuna cabina, una foto di piazzale come partenza.
 
 Rispetto a una cabina:
 
@@ -110,4 +110,4 @@ Per la coerenza dello sfondo delle viste esterne, spesso sì. La luce dello scat
 
 ---
 
-*Vuoi un risultato da studio senza costruire una cabina? Carica una foto del piazzale su AutoStudio e prova lo Studio bianco: i primi rendering sono gratuiti, senza carta.*
+*Vuoi un risultato da studio senza costruire una cabina? Carica una foto del piazzale su VirtuAuto e prova lo Studio bianco: i primi rendering sono gratuiti, senza carta.*

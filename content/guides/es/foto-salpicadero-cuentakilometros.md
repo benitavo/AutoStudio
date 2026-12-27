@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-noir.webp
 image_alt: "Berlina eléctrica blanca de perfil fastback en un estudio negro con una gran caja de luz en el techo y suelo oscuro brillante"
-image_legende: "Un render de AutoStudio en el fondo Estudio negro (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Las fotos de salpicadero, en cambio, se publican tal como se hacen."
+image_legende: "Un render de VirtuAuto en el fondo Estudio negro (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Las fotos de salpicadero, en cambio, se publican tal como se hacen."
 ---
 
 En un anuncio de coche de ocasión, la foto del cuentakilómetros es una prueba. El comprador la mira para confirmar el kilometraje del título, y de paso comprueba si hay algún testigo encendido. La del salpicadero le dice cómo se ha tratado el coche por dentro. Hacer bien la **foto del salpicadero y del cuentakilómetros** es sencillo, pero tiene trampas: reflejos en la pantalla, cifras ilegibles, testigos que asustan.
@@ -80,7 +80,7 @@ La guía para [evitar reflejos en las fotos de coche](/es/guides/evitar-reflejos
 
 - **Ponlas siempre en el mismo lugar** del anuncio, después de las vistas exteriores. Ver [el protocolo de fotos para todo el equipo](/es/blog/protocolo-fotos-equipo-concesionario).
 - **Copia el kilometraje del anuncio desde la foto**, no de memoria.
-- **No cambies el fondo**: son fotos de interior y de prueba. En AutoStudio, las fotos de interior no tienen fondo que sustituir y se conservan tal cual, sin gastar crédito.
+- **No cambies el fondo**: son fotos de interior y de prueba. En VirtuAuto, las fotos de interior no tienen fondo que sustituir y se conservan tal cual, sin gastar crédito.
 - **No las retoques**: ni brillo exagerado, ni cifras corregidas.
 
 ## Lo que el comprador busca en estas fotos
@@ -105,8 +105,8 @@ Soluciona la causa antes de publicar o indícalo en el anuncio. Esconderlo gener
 Fotografía a la sombra, cambia ligeramente el ángulo, viste ropa oscura y no uses flash.
 
 **¿Se puede cambiar el fondo de las fotos de interior?**
-No tiene sentido: el fondo es el propio habitáculo. AutoStudio las conserva tal cual.
+No tiene sentido: el fondo es el propio habitáculo. VirtuAuto las conserva tal cual.
 
 ---
 
-*Para las vistas exteriores, sube tus fotos a AutoStudio y elige un fondo; las de interior se quedan como son. Los primeros renders son gratis, sin tarjeta.*
+*Para las vistas exteriores, sube tus fotos a VirtuAuto y elige un fondo; las de interior se quedan como son. Los primeros renders son gratis, sin tarjeta.*

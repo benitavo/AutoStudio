@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-noir.webp
 image_alt: "Une berline électrique blanche au profil fastback dans un studio noir, grande boîte à lumière au plafond et sol sombre brillant"
-image_legende: "Un rendu AutoStudio de la berline dans le décor Studio noir (photo de départ : un exemple généré, pris comme sur un parc). Les photos d'habitacle, elles, restent telles quelles."
+image_legende: "Un rendu VirtuAuto de la berline dans le décor Studio noir (photo de départ : un exemple généré, pris comme sur un parc). Les photos d'habitacle, elles, restent telles quelles."
 ---
 
 Parmi toutes les photos d'une annonce, celle du compteur est l'une des plus regardées, et l'une des plus souvent ratées. Kilométrage illisible, reflet sur le verre, voyant orange allumé, écran éteint : chacun de ces défauts fait naître une question. Une bonne **photo du tableau de bord d'une voiture** prouve le kilométrage, montre qu'aucun voyant d'alerte ne reste allumé, et présente les écrans qui comptent pour l'acheteur.
@@ -27,7 +27,7 @@ Ce guide détaille comment l'obtenir avec un smartphone, en quelques minutes, sa
 - **l'écran central** et ses fonctions principales, sur les voitures récentes ;
 - l'état général du poste de conduite : volant, commodos, plastiques.
 
-Ce sont des preuves, pas des images de présentation. Elles ne passent pas par un remplacement de décor : avec AutoStudio, les photos d'habitacle sont conservées telles quelles.
+Ce sont des preuves, pas des images de présentation. Elles ne passent pas par un remplacement de décor : avec VirtuAuto, les photos d'habitacle sont conservées telles quelles.
 
 ## Préparer le tableau de bord
 
@@ -111,4 +111,4 @@ Non, au-delà d'un léger recadrage. C'est une preuve : elle doit rester telle q
 
 ---
 
-*Pour les vues extérieures de la même voiture, essayez AutoStudio : les photos d'habitacle sont conservées telles quelles, seuls les extérieurs changent de décor. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour les vues extérieures de la même voiture, essayez VirtuAuto : les photos d'habitacle sont conservées telles quelles, seuls les extérieurs changent de décor. Les premiers rendus sont offerts, sans carte bancaire.*

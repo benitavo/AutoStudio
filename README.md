@@ -1,8 +1,8 @@
-# AutoStudio
+# VirtuAuto
 
 Next.js 15 · React 19 · TypeScript · Tailwind CSS · Prisma 7 (Postgres) · NextAuth v5 · Stripe · Gemini
 
-AutoStudio replaces the background of a dealer's vehicle photos with one of four real background
+VirtuAuto replaces the background of a dealer's vehicle photos with one of four real background
 scenes, without touching the vehicle, and turns a render into short social videos.
 
 ## What's in the app

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-blanc.webp
 image_alt: "Une berline électrique blanche au profil fastback dans un studio blanc, panneau lumineux au plafond et sol clair"
-image_legende: "Un rendu AutoStudio de la berline dans le décor Studio blanc (photo de départ : un exemple généré, pris comme sur un parc). Les documents, eux, se photographient tels quels."
+image_legende: "Un rendu VirtuAuto de la berline dans le décor Studio blanc (photo de départ : un exemple généré, pris comme sur un parc). Les documents, eux, se photographient tels quels."
 ---
 
 « Entretien suivi » : la formule figure dans presque toutes les annonces, et l'acheteur n'y croit plus beaucoup. Ce qui le convainc, c'est la preuve : les tampons du carnet, les factures datées, le procès-verbal de contrôle technique. Une bonne **photo du carnet d'entretien d'une voiture** et des documents qui l'accompagnent transforme une promesse en fait vérifiable. À condition de ne pas publier au passage le nom, l'adresse ou d'autres données personnelles de l'ancien propriétaire.
@@ -93,7 +93,7 @@ Dans le texte, reprenez l'essentiel : « entretien à jour, dernière révision 
 
 ## Les documents et le décor
 
-Les documents sont des preuves : ils se publient tels qu'ils ont été photographiés, masquage mis à part. Le remplacement de décor ne concerne que les vues extérieures de la voiture. Avec AutoStudio, vous traitez ces vues dans un décor comme celui de l'image en tête de ce guide, et vous ajoutez ensuite vos photos de documents à l'annonce, sans les faire passer par l'outil.
+Les documents sont des preuves : ils se publient tels qu'ils ont été photographiés, masquage mis à part. Le remplacement de décor ne concerne que les vues extérieures de la voiture. Avec VirtuAuto, vous traitez ces vues dans un décor comme celui de l'image en tête de ce guide, et vous ajoutez ensuite vos photos de documents à l'annonce, sans les faire passer par l'outil.
 
 > **Retour de terrain** Classez les factures par date avant de les photographier, et posez-les en éventail sur une table pour une photo d'ensemble. L'acheteur voit l'épaisseur du dossier, puis les gros plans montrent le détail.
 
@@ -110,4 +110,4 @@ C'est un choix. Le publier permet aux acheteurs de vérifier l'historique ; le m
 
 ---
 
-*Pour les vues extérieures qui accompagnent vos documents, essayez AutoStudio sur une photo de la voiture. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour les vues extérieures qui accompagnent vos documents, essayez VirtuAuto sur une photo de la voiture. Les premiers rendus sont offerts, sans carte bancaire.*

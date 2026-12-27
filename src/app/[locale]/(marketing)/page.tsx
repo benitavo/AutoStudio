@@ -36,8 +36,8 @@ export const revalidate = 60
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = parseLocale((await params).locale) ?? 'fr'
   const tr = await getTr(locale)
-  const title = tr('AutoStudio : vos photos de voitures en photos de showroom')
-  const description = tr("Prenez la voiture sur votre parc, AutoStudio la place dans un décor de concession en moins d'une minute, sans la modifier. Pour les garages et concessions. Essai gratuit, sans carte bancaire.")
+  const title = tr('VirtuAuto : vos photos de voitures en photos de showroom')
+  const description = tr("Prenez la voiture sur votre parc, VirtuAuto la place dans un décor de concession en moins d'une minute, sans la modifier. Pour les garages et concessions. Essai gratuit, sans carte bancaire.")
   const alternates = localeAlternates('/', locale)
   return {
     title: { absolute: title },

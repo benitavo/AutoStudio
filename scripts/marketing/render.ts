@@ -1,4 +1,4 @@
-// Real AutoStudio renders for the marketing pages and the guides, made the way the product makes
+// Real VirtuAuto renders for the marketing pages and the guides, made the way the product makes
 // them: the car photo + the editor's reference background + the product's own prompt
 // (src/lib/carPrompts.ts), sent to Gemini. Every call is recorded in gemini-ledger.json with a
 // cautious cost estimate, and no call starts once the budget is spent.

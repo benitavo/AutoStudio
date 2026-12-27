@@ -6,7 +6,7 @@ ref: dealer-website
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Marketing
 tags: [site, marketing, fotografia, stand]
 targetKeyword: site stand automóvel
@@ -56,7 +56,7 @@ O mais simples e mais coerente: usar exatamente as mesmas fotografias em todo o 
 
 No site, as viaturas aparecem lado a lado na página de stock. É aqui que a coerência visual mais se nota. Uma grelha de viaturas no mesmo cenário, com o mesmo ângulo de capa, transmite organização. Uma grelha com fundos diferentes parece um anúncio classificado.
 
-O AutoStudio permite aplicar o mesmo cenário a todas as viaturas, seja um dos cenários propostos (como o estúdio preto da imagem acima) seja uma fotografia do seu próprio stand. A viatura mantém-se idêntica e o logótipo pode ser colocado automaticamente no canto escolhido. As imagens são descarregadas em alta definição e podem ser usadas no site, nos anúncios e nas redes sociais. No site, tal como nos anúncios, indique que o cenário foi gerado.
+O VirtuAuto permite aplicar o mesmo cenário a todas as viaturas, seja um dos cenários propostos (como o estúdio preto da imagem acima) seja uma fotografia do seu próprio stand. A viatura mantém-se idêntica e o logótipo pode ser colocado automaticamente no canto escolhido. As imagens são descarregadas em alta definição e podem ser usadas no site, nos anúncios e nas redes sociais. No site, tal como nos anúncios, indique que o cenário foi gerado.
 
 ### Atenção às viaturas escuras
 
@@ -113,4 +113,4 @@ Sim, são muitas vezes a principal causa. Redimensione e comprima as fotografias
 
 ---
 
-*Dê ao site do seu stand uma montra uniforme: experimente o AutoStudio com as viaturas em stock, no mesmo cenário. As primeiras imagens são grátis, sem cartão bancário.*
+*Dê ao site do seu stand uma montra uniforme: experimente o VirtuAuto com as viaturas em stock, no mesmo cenário. As primeiras imagens são grátis, sem cartão bancário.*

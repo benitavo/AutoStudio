@@ -6,7 +6,7 @@ ref: trader-no-showroom
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: The trade
 tags: [independent dealers, car traders, listings, presentation]
 targetKeyword: car trader without a showroom
@@ -72,9 +72,9 @@ Replace the background after the shoot with a clean studio or showroom setting. 
 
 ### Your own premises as the backdrop
 
-The middle ground: photograph a presentable part of your own space once, empty and well lit, and use that photo as the backdrop for every car. The image at the top of this article shows exactly this: a grey coupé, photographed on a wet lot, placed by AutoStudio into a photo of an empty dealership showroom. The setting is real, the car is the real car, and the light and shadow are made consistent.
+The middle ground: photograph a presentable part of your own space once, empty and well lit, and use that photo as the backdrop for every car. The image at the top of this article shows exactly this: a grey coupé, photographed on a wet lot, placed by VirtuAuto into a photo of an empty dealership showroom. The setting is real, the car is the real car, and the light and shadow are made consistent.
 
-With AutoStudio, you upload that photo of your space once and it is kept for next time. Each car is then placed in it, with the car itself unchanged. Buyers who visit see the place they saw in the listings. Our guide on [virtual showroom backgrounds](/en/guides/virtual-showroom-car-background) explains what makes this kind of setting believable.
+With VirtuAuto, you upload that photo of your space once and it is kept for next time. Each car is then placed in it, with the car itself unchanged. Buyers who visit see the place they saw in the listings. Our guide on [virtual showroom backgrounds](/en/guides/virtual-showroom-car-background) explains what makes this kind of setting believable.
 
 Whichever option you choose, reread every edited photo against the car and say in the listing that the background was generated.
 
@@ -101,4 +101,4 @@ Find one clean spot and use it for every car, or photograph wherever is practica
 
 ---
 
-*Got a photo of your own unit or yard? Try it as your AutoStudio backdrop with one of your cars: your first renders are free, and no card is needed.*
+*Got a photo of your own unit or yard? Try it as your VirtuAuto backdrop with one of your cars: your first renders are free, and no card is needed.*

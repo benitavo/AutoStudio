@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/suv/studio-noir.webp
 image_alt: "Um SUV de luxo preto de grandes dimensões num estúdio preto, com grande caixa de luz no teto e chão escuro brilhante"
-image_legende: "Uma imagem AutoStudio do SUV preto no cenário estúdio preto (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Os reflexos na carroçaria são os do novo cenário."
+image_legende: "Uma imagem VirtuAuto do SUV preto no cenário estúdio preto (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Os reflexos na carroçaria são os do novo cenário."
 ---
 
 Uma carroçaria pintada e polida é, na prática, um espelho curvo. Reflete o céu, os edifícios, as árvores, os outros carros e, muitas vezes, a própria pessoa que fotografa. Numa viatura clara, os reflexos são discretos. Numa viatura escura, podem esconder metade da pintura e tornar impossível ver o estado real.
@@ -89,7 +89,7 @@ Os vidros refletem o céu e escondem o interior. Para as vistas exteriores, um r
 
 Quando se substitui o fundo de uma fotografia, os reflexos do sítio original ficam na carroçaria, a menos que a ferramenta os recalcule. Uma viatura num estúdio que reflete árvores e prédios parece colada.
 
-O AutoStudio coloca a viatura no novo cenário com reflexos e sombra coerentes com esse cenário, e mantém a viatura idêntica. Mas o ponto de partida conta: uma fotografia com reflexos fortes e definidos (um prédio inteiro numa porta) é mais difícil de integrar do que uma fotografia com reflexos suaves de céu encoberto. Cada imagem deve ser relida antes de publicar. O guia sobre [sombra e reflexos realistas ao mudar o fundo](/pt/guides/sombra-realista-carro-mudar-fundo) explica o porquê.
+O VirtuAuto coloca a viatura no novo cenário com reflexos e sombra coerentes com esse cenário, e mantém a viatura idêntica. Mas o ponto de partida conta: uma fotografia com reflexos fortes e definidos (um prédio inteiro numa porta) é mais difícil de integrar do que uma fotografia com reflexos suaves de céu encoberto. Cada imagem deve ser relida antes de publicar. O guia sobre [sombra e reflexos realistas ao mudar o fundo](/pt/guides/sombra-realista-carro-mudar-fundo) explica o porquê.
 
 E se o reflexo esconde um defeito na fotografia original, o novo cenário não o vai revelar. Fotografe os defeitos à parte, de perto, como explica o guia de [fotos de detalhes para anúncio](/pt/guides/fotos-detalhes-carro-anuncio).
 
@@ -106,4 +106,4 @@ Lavado e seco, com céu encoberto, longe de objetos coloridos, e num cenário qu
 
 ---
 
-*Experimente o AutoStudio com uma fotografia de uma viatura escura tirada com céu encoberto, e compare os reflexos no novo cenário. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com uma fotografia de uma viatura escura tirada com céu encoberto, e compare os reflexos no novo cenário. As primeiras imagens são grátis, sem cartão bancário.*

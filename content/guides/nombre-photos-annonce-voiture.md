@@ -11,7 +11,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/nombre-photos-annonce-voiture.webp
 image_alt: "Quatre voitures premium, chacune dans un décor : showroom du soir, studio noir, showroom lumière, studio blanc"
-image_legende: "Quatre vrais rendus AutoStudio de quatre photos de départ (des exemples générés), chacun dans un des quatre fonds de l'éditeur."
+image_legende: "Quatre vrais rendus VirtuAuto de quatre photos de départ (des exemples générés), chacun dans un des quatre fonds de l'éditeur."
 ---
 
 Une annonce avec trois photos floues ne fait pas appeler. Une annonce avec quarante photos dont la moitié se ressemblent non plus. Entre les deux, il y a un nombre juste, et surtout un **choix** : quelles photos montrer, dans quel ordre.
@@ -54,13 +54,13 @@ C'est la seule que tout le monde voit. Elle doit être :
 - **nette et lumineuse**, voiture entière ;
 - **sur un fond qui ne distrait pas**.
 
-C'est sur cette photo, et sur les vues extérieures en général, qu'un remplacement de décor apporte le plus : la vignette se détache dans la liste de résultats. L'image en tête de ce guide montre quatre voitures du même type de parc, rendues chacune dans un des quatre décors d'AutoStudio. Notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture) explique comment faire.
+C'est sur cette photo, et sur les vues extérieures en général, qu'un remplacement de décor apporte le plus : la vignette se détache dans la liste de résultats. L'image en tête de ce guide montre quatre voitures du même type de parc, rendues chacune dans un des quatre décors de VirtuAuto. Notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture) explique comment faire.
 
 ## Homogénéité : une série qui se tient
 
 Une série homogène fait professionnel : même lumière, même hauteur de prise de vue, même décor pour les vues extérieures. Mélanger un 3/4 avant en studio et un profil sur le trottoir casse l'effet. Si vous remplacez le décor, faites-le pour toutes les vues extérieures de la voiture.
 
-Avec AutoStudio, vous pouvez importer jusqu'à vingt photos par génération : chacune donne un rendu dans le même décor, ce qui garde la série cohérente.
+Avec VirtuAuto, vous pouvez importer jusqu'à vingt photos par génération : chacune donne un rendu dans le même décor, ce qui garde la série cohérente.
 
 ## Les photos de l'intérieur
 
@@ -82,4 +82,4 @@ Oui, si la voiture elle-même n'est pas modifiée. Signalez-le dans l'annonce : 
 
 ---
 
-*Toutes vos vues extérieures dans le même décor, en une seule fois : importez jusqu'à vingt photos dans AutoStudio. Premier rendu offert, sans carte bancaire.*
+*Toutes vos vues extérieures dans le même décor, en une seule fois : importez jusqu'à vingt photos dans VirtuAuto. Premier rendu offert, sans carte bancaire.*

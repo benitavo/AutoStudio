@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from '@/lib/site-config'
 
 export const metadata: Metadata = {
   title: 'Accord de traitement des données',
-  description: "Accord de traitement des données (DPA) d'AutoStudio.",
+  description: "Accord de traitement des données (DPA) de VirtuAuto.",
 }
 
 export default function DpaPage() {
@@ -13,19 +13,19 @@ export default function DpaPage() {
     <LegalPageLayout title="Accord de traitement des données (DPA)" updated="6 octobre 2026">
       <LegalSection n="1" title="Objet">
         <p>
-          Le présent accord précise les conditions dans lesquelles AutoStudio traite, pour le compte de ses
+          Le présent accord précise les conditions dans lesquelles VirtuAuto traite, pour le compte de ses
           utilisateurs professionnels (« le client »), les données à caractère personnel contenues dans les
           photographies et informations transmises via la plateforme.
         </p>
-        <p>Il complète les <Link href="/legal/terms" className="text-as-amber underline underline-offset-2 hover:text-as-amber">conditions générales</Link> d&apos;AutoStudio et s&apos;applique dès l&apos;utilisation du service.</p>
+        <p>Il complète les <Link href="/legal/terms" className="text-as-amber underline underline-offset-2 hover:text-as-amber">conditions générales</Link> de VirtuAuto et s&apos;applique dès l&apos;utilisation du service.</p>
       </LegalSection>
 
       <LegalSection n="2" title="Qualification des parties">
-        <p>Pour les données que le client soumet à AutoStudio dans le cadre de son activité professionnelle (par exemple des photographies de véhicules de son propre stock), le client agit en tant que responsable de traitement et AutoStudio en tant que sous-traitant, au sens du RGPD.</p>
+        <p>Pour les données que le client soumet à VirtuAuto dans le cadre de son activité professionnelle (par exemple des photographies de véhicules de son propre stock), le client agit en tant que responsable de traitement et VirtuAuto en tant que sous-traitant, au sens du RGPD.</p>
       </LegalSection>
 
       <LegalSection n="3" title="Nature et finalité du traitement">
-        <p>AutoStudio traite les données uniquement afin de :</p>
+        <p>VirtuAuto traite les données uniquement afin de :</p>
         <ul>
           <li>générer les rendus, retouches et vidéos demandés par le client ;</li>
           <li>assurer le fonctionnement, la sécurité et le support du service ;</li>
@@ -40,11 +40,11 @@ export default function DpaPage() {
           <li>les rendus, retouches et vidéos générés ;</li>
           <li>les informations de compte et de facturation du client.</li>
         </ul>
-        <p>AutoStudio n&apos;a pas connaissance de l&apos;identité des personnes éventuellement visibles sur les photographies importées et ne procède à aucune identification.</p>
+        <p>VirtuAuto n&apos;a pas connaissance de l&apos;identité des personnes éventuellement visibles sur les photographies importées et ne procède à aucune identification.</p>
       </LegalSection>
 
       <LegalSection n="5" title="Sous-traitants ultérieurs">
-        <p>Pour l&apos;exécution du service, AutoStudio fait appel aux sous-traitants ultérieurs suivants :</p>
+        <p>Pour l&apos;exécution du service, VirtuAuto fait appel aux sous-traitants ultérieurs suivants :</p>
         <ul>
           <li>Google Gemini, pour la génération de contenus par intelligence artificielle ;</li>
           <li>Stripe, pour le traitement des paiements ;</li>
@@ -57,15 +57,15 @@ export default function DpaPage() {
       </LegalSection>
 
       <LegalSection n="6" title="Sécurité">
-        <p>AutoStudio met en œuvre des mesures techniques et organisationnelles raisonnables pour protéger les données contre la perte, l&apos;accès non autorisé ou la divulgation, notamment le chiffrement des communications et le contrôle d&apos;accès aux données de production.</p>
+        <p>VirtuAuto met en œuvre des mesures techniques et organisationnelles raisonnables pour protéger les données contre la perte, l&apos;accès non autorisé ou la divulgation, notamment le chiffrement des communications et le contrôle d&apos;accès aux données de production.</p>
       </LegalSection>
 
       <LegalSection n="7" title="Assistance au client">
-        <p>AutoStudio assiste le client, dans une mesure raisonnable, dans le respect de ses propres obligations RGPD : réponse aux demandes d&apos;exercice des droits, notification des violations de données, et analyses d&apos;impact le cas échéant.</p>
+        <p>VirtuAuto assiste le client, dans une mesure raisonnable, dans le respect de ses propres obligations RGPD : réponse aux demandes d&apos;exercice des droits, notification des violations de données, et analyses d&apos;impact le cas échéant.</p>
       </LegalSection>
 
       <LegalSection n="8" title="Violation de données">
-        <p>En cas de violation de données à caractère personnel affectant les données du client, AutoStudio en informe le client dans les meilleurs délais après en avoir pris connaissance.</p>
+        <p>En cas de violation de données à caractère personnel affectant les données du client, VirtuAuto en informe le client dans les meilleurs délais après en avoir pris connaissance.</p>
       </LegalSection>
 
       <LegalSection n="9" title="Durée et sort des données">

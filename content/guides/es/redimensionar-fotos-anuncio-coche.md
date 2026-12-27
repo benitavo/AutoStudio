@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/citadine/showroom-lumiere.webp
 image_alt: "Compacto gris en un showroom luminoso con grandes ventanales, suelo claro brillante y un panel de madera"
-image_legende: "Un render de AutoStudio en el fondo Showroom luminoso (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa)."
+image_legende: "Un render de VirtuAuto en el fondo Showroom luminoso (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa)."
 ---
 
 Las fotos de un móvil reciente son grandes: muchos megapíxeles, archivos pesados, a veces en un formato que no todas las plataformas aceptan. Subirlas tal cual puede ralentizar la publicación, la web o el anuncio; comprimirlas mal las llena de artefactos. **Redimensionar y comprimir las fotos del anuncio de un coche** bien es un paso técnico, pero rápido si se hace con un método.
@@ -77,15 +77,15 @@ Abre algunas fotos ampliadas: contornos limpios, sin bloques en el cielo o en el
 
 Al ajustar la proporción, cuidado con cortar los paragolpes o las ruedas. Si tienes que cambiar de proporción (de 4:3 a 16:9, por ejemplo), es mejor dejar margen alrededor del coche al hacer la foto. Para formatos cuadrados o verticales de redes sociales, ver la guía de [formatos de fotos de coche para redes sociales](/es/guides/formato-fotos-coche-redes-sociales).
 
-## Con los renders de AutoStudio
+## Con los renders de VirtuAuto
 
-AutoStudio acepta JPG, PNG y HEIC de iPhone, así que no hace falta convertir antes de subir. Los renders se descargan en alta definición, en un archivo con todo el lote. A partir de ahí:
+VirtuAuto acepta JPG, PNG y HEIC de iPhone, así que no hace falta convertir antes de subir. Los renders se descargan en alta definición, en un archivo con todo el lote. A partir de ahí:
 
 - Guarda los renders en alta definición como "originales".
 - Exporta una versión redimensionada para cada canal que lo necesite.
 - Mantén la misma proporción en todas las vistas del coche.
 
-La imagen de arriba es un render real de AutoStudio en el fondo Showroom luminoso. Ver también [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
+La imagen de arriba es un render real de VirtuAuto en el fondo Showroom luminoso. Ver también [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
 
 ## Preguntas frecuentes
 
@@ -103,4 +103,4 @@ Sí. Una galería con proporciones distintas se ve desordenada.
 
 ---
 
-*Sube tus fotos a AutoStudio en JPG, PNG o HEIC y descarga los renders en alta definición. Los primeros renders son gratis, sin tarjeta.*
+*Sube tus fotos a VirtuAuto en JPG, PNG o HEIC y descarga los renders en alta definición. Los primeros renders son gratis, sin tarjeta.*

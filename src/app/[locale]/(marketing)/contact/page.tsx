@@ -6,13 +6,13 @@ import { PageIntro } from '@/components/site/PageIntro'
 import { ContactForm } from './ContactForm'
 
 const TITLE = 'Contact'
-const DESCRIPTION = "Une question sur AutoStudio, un besoin pour plusieurs sites, un souci technique : écrivez-nous."
+const DESCRIPTION = "Une question sur VirtuAuto, un besoin pour plusieurs sites, un souci technique : écrivez-nous."
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/contact` },
-  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/contact`, type: 'website' },
+  openGraph: { title: `${TITLE} | VirtuAuto`, description: DESCRIPTION, url: `${SITE_URL}/contact`, type: 'website' },
 }
 
 export default function ContactPage() {

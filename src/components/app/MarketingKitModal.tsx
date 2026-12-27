@@ -119,7 +119,7 @@ export function MarketingKitModal({ photoId, onClose, hasVideoAfter = false }: P
 
   const download = () => {
     if (!videoUrl) return
-    downloadUrlAsFile(videoUrl, `autostudio-marketing-${format}-${Date.now()}.mp4`)
+    downloadUrlAsFile(videoUrl, `virtuauto-marketing-${format}-${Date.now()}.mp4`)
       // The file can't be read from here: opened in a tab, from where it can be saved.
       .catch(() => window.open(videoUrl, '_blank', 'noopener'))
   }

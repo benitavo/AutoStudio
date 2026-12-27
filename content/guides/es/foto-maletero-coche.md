@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-suv.webp
 image_alt: "Cuadrícula de cuatro imágenes de un SUV grande de lujo negro: la foto de partida en una campa, y los renders en estudio negro, estudio blanco y showroom nocturno"
-image_legende: "El mismo SUV negro: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de AutoStudio en Estudio negro, Estudio blanco y Showroom nocturno."
+image_legende: "El mismo SUV negro: la foto de partida (un ejemplo generado, tomado como lo haría un vendedor en la campa) y tres renders reales de VirtuAuto en Estudio negro, Estudio blanco y Showroom nocturno."
 ---
 
 Para muchos compradores, el maletero decide: la familia que necesita meter un carrito, el que va al campo con perros, el autónomo que carga herramientas. Sin embargo, en muchos anuncios la **foto del maletero del coche** falta, o muestra un maletero lleno de trastos y en penumbra. Esta guía explica qué fotos hacer y cómo, para que el comprador entienda la capacidad real de un vistazo.
@@ -74,7 +74,7 @@ La foto del maletero abierto desde atrás muestra también una parte del entorno
 - Hacer la foto del maletero bajo techo o en un rincón neutro, para que el entorno no distraiga.
 - Considerarla una foto de detalle, centrada en el interior del maletero, donde el entorno apenas se ve.
 
-La imagen de arriba muestra el mismo SUV en la foto de partida y en tres fondos de AutoStudio. Las vistas exteriores de este tipo reciben el fondo; la foto del maletero abierto es ante todo una foto de detalle, y su función es mostrar el espacio tal como es.
+La imagen de arriba muestra el mismo SUV en la foto de partida y en tres fondos de VirtuAuto. Las vistas exteriores de este tipo reciben el fondo; la foto del maletero abierto es ante todo una foto de detalle, y su función es mostrar el espacio tal como es.
 
 Para el orden en el anuncio, el maletero va normalmente después del interior. Ver [el protocolo de fotos para todo el equipo](/es/blog/protocolo-fotos-equipo-concesionario).
 
@@ -101,4 +101,4 @@ Es recomendable: es una pregunta frecuente y la foto responde antes de que llegu
 
 ---
 
-*Para las vistas exteriores de tu próximo coche, prueba los fondos de AutoStudio. Los primeros renders son gratis, sin tarjeta.*
+*Para las vistas exteriores de tu próximo coche, prueba los fondos de VirtuAuto. Los primeros renders son gratis, sin tarjeta.*

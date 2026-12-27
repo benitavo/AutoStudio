@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils'
 import { Check } from '@/components/site/Section'
 import { fr } from '@/lib/typo'
 
-// What AutoStudio does beyond the background, each shown on a real output of the editor. The
+// What VirtuAuto does beyond the background, each shown on a real output of the editor. The
 // captions say what is real and what was made for the demonstration.
 // flip: start the image left/right alternation on the other side (when a page puts a row before these).
 export function Features({ retouchCost, videoCost, level = 'h3', flip = false, className }: { retouchCost: number; videoCost: number | null; level?: 'h2' | 'h3'; flip?: boolean; className?: string }) {
@@ -14,13 +14,13 @@ export function Features({ retouchCost, videoCost, level = 'h3', flip = false, c
         reverse={flip}
         id="votre-fond"
         title="Votre showroom, votre logo"
-        body="Les quatre décors ne vous ressemblent pas ? Importez une photo de votre showroom, de votre atelier ou de votre cour : AutoStudio y installe chaque voiture, avec la lumière et les ombres du lieu."
+        body="Les quatre décors ne vous ressemblent pas ? Importez une photo de votre showroom, de votre atelier ou de votre cour : VirtuAuto y installe chaque voiture, avec la lumière et les ombres du lieu."
         points={[
           'Votre fond est mémorisé : une fois, puis un clic par voiture',
           "Votre logo, enregistré dans le kit de marque, est posé tel quel dans le coin de votre choix, jamais redessiné par l'IA",
           'Toutes vos annonces portent votre lieu et votre marque',
         ]}
-        caption="Vrai rendu AutoStudio, logo posé par le même code que l'éditeur. Pour la démonstration, le showroom et la photo du coupé ont été générés et le logo « Votre garage » est fictif."
+        caption="Vrai rendu VirtuAuto, logo posé par le même code que l'éditeur. Pour la démonstration, le showroom et la photo du coupé ont été générés et le logo « Votre garage » est fictif."
       >
         <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-sm font-medium text-as-muted">
           <Tile src="/compare/custom/fond-sm.webp" alt="Photo d'un showroom vide, importée comme fond" label="Votre fond" />
