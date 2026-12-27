@@ -133,7 +133,8 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
    `buildBackgroundSwapPrompt(…, 'seamless')`).
    Photo d'intérieur (`decorInside`, 27/12/2026) : consigne à part (`buildInteriorDecorPrompt`,
    `swapOutside`), décor vu dans la direction de la photo (lue sur une photo importée,
-   `outsideFromReading`), ni service GPU ni logo sur le mur ; refusée sans crédit si l'extérieur ne s'y
+   `outsideFromReading`) et recadré pour que son horizon tombe à hauteur des vitres
+   (`outside-view.server.ts`), ni service GPU ni logo sur le mur ; refusée sans crédit si l'extérieur ne s'y
    voit pas. Rien ne remet l'habitacle photographié dans le rendu : chaque rendu est comparé à sa photo
    (`cabin-check.server.ts` : cadrage, puis lecture par le modèle texte) ; habitacle changé = un second
    essai, puis refus et crédit rendu (`npm run check:cabin`).

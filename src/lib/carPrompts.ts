@@ -210,11 +210,12 @@ through an open door or an open boot, and the ground and everything else around 
 Replace all of them, including small areas between the seats, the headrests, the pillars and the
 steering wheel: nothing of the original street, yard, sky, buildings or other cars may remain.
 
-THE PLACE: IMAGE 2 looks in the same direction as IMAGE 1. Show that place as it would appear from
-the camera of IMAGE 1, at a believable distance and scale, slightly out of focus where IMAGE 1
-is. ${room === 'seamless'
+THE PLACE: IMAGE 2 shows that place from the camera of IMAGE 1: same direction, same frame, same
+horizon height. Laid over each other, the two pictures match: what is seen through an opening of the
+vehicle is what IMAGE 2 shows at that same spot of the frame. Do not tilt, raise, lower or recentre
+the place: its horizon is level and stays at its height in IMAGE 2. Slightly out of focus where IMAGE 1 is. ${room === 'seamless'
     ? 'It is a seamless studio: a plain, continuous backdrop and floor, with nothing else in it.'
-    : 'Its floor stays level with the ground the vehicle stands on, and its horizon at the camera\'s eye height.'}
+    : 'Its walls stand upright and meet the floor at the height they do in IMAGE 2; its floor is level with the ground the vehicle stands on.'}
 The cabin hides most of the place: whatever falls behind the dashboard, a door, a pillar or a seat is
 simply not visible. Never draw it over them, even if IMAGE 2 has it at that height.
 Seen through glass, it keeps the tint, the faint reflections and the dirt of that glass.

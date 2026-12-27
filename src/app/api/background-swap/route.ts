@@ -8,6 +8,7 @@ import { chooseView, isCarView } from '@/lib/car-view'
 import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { CABIN_CHANGED, swapOutsideChecked } from '@/lib/cabin-check.server'
+import { DECOR_HORIZON, frameOutside, OWN_HORIZON } from '@/lib/outside-view.server'
 import { protectVehicle, warmVehicleProtection, type VehicleProtectionResult } from '@/lib/vehicle-protection.server'
 import { checkVehiclePhoto } from '@/lib/photo-check.server'
 import { cropLetterbox } from '@/lib/letterbox.server'
@@ -43,11 +44,11 @@ const STORE_MARGIN_MS = 30_000
 // The car photo's own frame, passed to Gemini so the render keeps it (see nearestAspectRatio).
 // Undefined when the photo cannot be read here (HEIC on a sharp build without it): the model
 // then picks the frame itself, as before.
-async function photoAspectRatio(base64: string): Promise<AspectRatio | undefined> {
+async function photoSize(base64: string): Promise<{ width: number; height: number } | undefined> {
   try {
     const { width, height, orientation } = await sharp(Buffer.from(base64, 'base64')).metadata()
     // EXIF orientations 5-8 are rotated a quarter turn: the picture shows height x width.
-    return orientation && orientation >= 5 ? nearestAspectRatio(height, width) : nearestAspectRatio(width, height)
+    return orientation && orientation >= 5 ? { width: height, height: width } : { width, height }
   } catch {
     return undefined
   }
@@ -272,13 +273,17 @@ export async function POST(req: NextRequest) {
       }
 
       const left = WATCHDOG_MS - (Date.now() - requestStart)
-      const aspectRatio = await photoAspectRatio(image.base64)
+      const size = await photoSize(image.base64)
+      const aspectRatio: AspectRatio | undefined = size && nearestAspectRatio(size.width, size.height)
       // A logo on the wall hangs in the room before the model sees it, so that the car, the light and
       // the shadows fall right; a corner logo is added at the end.
       const wallLogo = logoUrl && logoShown && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
       const roomSent = wallLogo && reference
         ? { base64: (await putLogoOnWall(Buffer.from(reference.base64, 'base64'), wallLogo, backgroundSlug, reference.view)).toString('base64'), mimeType: 'image/jpeg' }
-        : background
+        : inside && size
+          // Behind the glass, the decor's horizon at the height of the windows.
+          ? { base64: (await frameOutside(Buffer.from(background.base64, 'base64'), size, photoCheck.band, reference ? DECOR_HORIZON : OWN_HORIZON)).toString('base64'), mimeType: 'image/jpeg' }
+          : background
       const photoSent = { data: image.base64, mimeType: image.mimeType }
       const decorSent = { data: roomSent.base64, mimeType: roomSent.mimeType }
       const callOptions = { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) }
@@ -326,7 +331,7 @@ export async function POST(req: NextRequest) {
             // The side the room was sent from (a preset decor).
             roomView: inside ? null : reference?.view ?? null,
             // A photo of the inside: the view of the decor behind its glass.
-            ...(inside ? { interior: true, outsideView: reference?.view ?? null } : {}),
+            ...(inside ? { interior: true, outsideView: reference?.view ?? null, outsideBand: photoCheck.band ? { ...photoCheck.band } : null } : {}),
             logoCorner: logoShown ? logoPlace : null,
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,

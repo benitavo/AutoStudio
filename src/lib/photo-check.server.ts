@@ -1,5 +1,6 @@
 import sharp from 'sharp'
 import { generateJson } from './gemini'
+import { bandFromReading, type OutsideBand } from './outside-view.server'
 import { outsideFromReading, viewFromReading } from './car-view'
 
 // A photo with no vehicle in it (a document, a screenshot, a picture of the showroom only) used to
@@ -31,6 +32,8 @@ const SCHEMA = {
     inside_view: { type: 'BOOLEAN' },
     outside_visible: { type: 'BOOLEAN' },
     inside_facing: { type: 'STRING', enum: ['front', 'front_left', 'front_right', 'rear', 'side', 'none'] },
+    window_top: { type: 'INTEGER' },
+    window_bottom: { type: 'INTEGER' },
   },
   required: ['vehicle_present', 'is_photograph'],
 }
@@ -59,7 +62,10 @@ Answer in JSON:
   clearly across towards the vehicle's own right side (its left-hand seat is the nearer one),
   "front_left" ahead and clearly across towards its own left side, "rear" towards the rear
   window, "side" across the vehicle from one of its doors; "none" otherwise. For "side", front_side
-  still says towards which side of the picture the front of the vehicle is.`
+  still says towards which side of the picture the front of the vehicle is.
+- window_top, window_bottom: only when outside_visible is true: consider the largest area where the
+  surroundings are seen through glass (windscreen or window). The heights of its top edge and of its
+  bottom edge in the picture, from 0 (top of the picture) to 1000 (bottom of the picture).`
 
 /** Downscaled before sending: the question needs no detail, and a smaller image answers faster. */
 const CHECK_SIDE = 768
@@ -67,7 +73,7 @@ const CHECK_TIMEOUT_MS = 8_000
 
 export type PhotoCheck =
   /** `inside`: a photo of the inside whose outside is to be replaced; `view` is then the decor's. */
-  | { ok: true; checked: boolean; view: string | null; inside?: true }
+  | { ok: true; checked: boolean; view: string | null; inside?: true; band?: OutsideBand }
   | { ok: false; reason: 'no_vehicle' | 'interior'; message: string }
 
 export const NO_VEHICLE_MESSAGE =
@@ -105,7 +111,7 @@ export async function checkVehiclePhoto(apiKey: string, base64: string, { decorI
     [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }],
     SCHEMA,
     { timeoutMs: CHECK_TIMEOUT_MS },
-  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown; outside_visible?: unknown; inside_facing?: unknown } | null
+  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown; outside_visible?: unknown; inside_facing?: unknown; window_top?: unknown; window_bottom?: unknown } | null
 
   if (!answer || typeof answer.vehicle_present !== 'boolean') return unread
   // A seat or an empty boot from the guided shoot may not read as a vehicle: its step says what it is.
@@ -113,7 +119,8 @@ export async function checkVehiclePhoto(apiKey: string, base64: string, { decorI
   if (outside || answer.inside_view === true) {
     if (!decorInside) return { ok: false, reason: 'interior', message: INTERIOR_MESSAGE }
     if (answer.outside_visible === false) return { ok: false, reason: 'interior', message: NO_OUTSIDE_MESSAGE }
-    return { ok: true, checked: true, inside: true, view: outside ?? outsideFromReading({ insideFacing: answer.inside_facing, frontSide: answer.front_side }) }
+    const band = bandFromReading(answer.window_top, answer.window_bottom)
+    return { ok: true, checked: true, ...(band ? { band } : {}), inside: true, view: outside ?? outsideFromReading({ insideFacing: answer.inside_facing, frontSide: answer.front_side }) }
   }
   return { ok: true, checked: true, view: viewFromReading({ nearEndSide: answer.near_end_side, visibleEnd: answer.visible_end, frontSide: answer.front_side }) }
 }
