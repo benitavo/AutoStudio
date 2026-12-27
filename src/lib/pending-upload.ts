@@ -4,6 +4,7 @@
 // and abandoned does not open over a later visit. Browser only: every function resolves and never
 // throws, so private browsing without IndexedDB (or Node) simply stores nothing.
 
+// Keeps the site's former name: renaming it would lose the photos waiting for a sign-up.
 const DB_NAME = 'autostudio'
 const STORE = 'pending'
 const PENDING_KEY = 'landing:upload'

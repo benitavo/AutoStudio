@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from '@/lib/site-config'
 
 export const metadata: Metadata = {
   title: 'Politique de confidentialité',
-  description: 'Comment AutoStudio collecte, utilise et protège vos données personnelles et celles de vos clients.',
+  description: 'Comment VirtuAuto collecte, utilise et protège vos données personnelles et celles de vos clients.',
 }
 
 export default function PrivacyPage() {
@@ -13,7 +13,7 @@ export default function PrivacyPage() {
     <LegalPageLayout title="Politique de confidentialité" updated="10 octobre 2026">
       <LegalSection title="Résumé">
         <p>
-          En utilisant AutoStudio, l&apos;utilisateur accepte que les données strictement nécessaires au
+          En utilisant VirtuAuto, l&apos;utilisateur accepte que les données strictement nécessaires au
           fonctionnement de la plateforme soient traitées afin :
         </p>
         <ul>
@@ -23,11 +23,11 @@ export default function PrivacyPage() {
           <li>d&apos;assurer le support ;</li>
           <li>d&apos;améliorer le service.</li>
         </ul>
-        <p><strong className="text-as-muted font-semibold">AutoStudio ne vend jamais les données personnelles de ses utilisateurs.</strong></p>
+        <p><strong className="text-as-muted font-semibold">VirtuAuto ne vend jamais les données personnelles de ses utilisateurs.</strong></p>
       </LegalSection>
 
       <LegalSection title="Quelles données sont collectées">
-        <p>AutoStudio respecte le Règlement Général sur la Protection des Données (RGPD). Les données traitées peuvent comprendre notamment :</p>
+        <p>VirtuAuto respecte le Règlement Général sur la Protection des Données (RGPD). Les données traitées peuvent comprendre notamment :</p>
         <ul>
           <li>nom ;</li>
           <li>adresse e-mail ;</li>
@@ -37,17 +37,17 @@ export default function PrivacyPage() {
           <li>historique des générations ;</li>
           <li>informations relatives aux abonnements.</li>
         </ul>
-        <p>Les données bancaires sont exclusivement traitées par Stripe — AutoStudio n&apos;y a jamais accès.</p>
+        <p>Les données bancaires sont exclusivement traitées par Stripe — VirtuAuto n&apos;y a jamais accès.</p>
       </LegalSection>
 
       <LegalSection title="Utilisation de vos photos">
         <p>Les images envoyées par l&apos;utilisateur sont utilisées uniquement afin de produire les rendus demandés.</p>
         <p>Selon la fonctionnalité utilisée, elles peuvent être transmises de manière sécurisée à Google Gemini pour permettre la génération des contenus.</p>
-        <p>AutoStudio ne revendique aucun droit de propriété sur les photographies importées, et ne les utilise ni pour entraîner des modèles d&apos;IA, ni pour toute autre finalité que la génération demandée.</p>
+        <p>VirtuAuto ne revendique aucun droit de propriété sur les photographies importées, et ne les utilise ni pour entraîner des modèles d&apos;IA, ni pour toute autre finalité que la génération demandée.</p>
       </LegalSection>
 
       <LegalSection title="Prestataires">
-        <p>AutoStudio utilise différents prestataires techniques, qui ne traitent que les données nécessaires à la fourniture du service :</p>
+        <p>VirtuAuto utilise différents prestataires techniques, qui ne traitent que les données nécessaires à la fourniture du service :</p>
         <ul>
           <li>Google Gemini pour la génération de contenus IA ;</li>
           <li>Stripe pour les paiements ;</li>
@@ -87,7 +87,7 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection title="Sécurité">
-        <p>AutoStudio met en œuvre des mesures techniques et organisationnelles raisonnables afin de protéger les données contre toute perte, accès non autorisé ou divulgation. Aucun système ne pouvant garantir une sécurité absolue, une protection totale contre tous les risques ne peut être garantie.</p>
+        <p>VirtuAuto met en œuvre des mesures techniques et organisationnelles raisonnables afin de protéger les données contre toute perte, accès non autorisé ou divulgation. Aucun système ne pouvant garantir une sécurité absolue, une protection totale contre tous les risques ne peut être garantie.</p>
       </LegalSection>
 
       <LegalSection title="Cookies">

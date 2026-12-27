@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-citadine.webp
 image_alt: "Quattro immagini della stessa piccola berlina grigia: su un piazzale, in uno showroom luminoso, in uno studio bianco e in uno showroom serale"
-image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering AutoStudio della stessa auto: Showroom luminoso, Studio bianco, Showroom serale. Osserva l'ombra sotto l'auto in ciascuno."
+image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering VirtuAuto della stessa auto: Showroom luminoso, Studio bianco, Showroom serale. Osserva l'ombra sotto l'auto in ciascuno."
 ---
 
 Hai scontornato l'auto, l'hai posata su un bel fondo bianco o su uno showroom, e qualcosa non va. L'auto sembra adesiva, sospesa a qualche centimetro da terra, come ritagliata da una rivista. Il problema, quasi sempre, è l'ombra. E subito dopo, i riflessi. Ottenere un'**ombra realistica quando si cambia lo sfondo di un'auto** è ciò che separa un fotomontaggio da una foto credibile.
@@ -55,7 +55,7 @@ Molti strumenti di rimozione dello sfondo aggiungono un'ombra generica sotto l'o
 
 Un modello di IA riceve la foto e ricrea l'ambiente attorno all'auto: l'ombra di contatto, l'ombra della scocca, i riflessi sul pavimento e sulla carrozzeria vengono generati in modo coerente con il nuovo sfondo.
 
-È il principio di AutoStudio. Nella griglia in cima a questa guida, la stessa piccola berlina grigia è collocata in tre ambienti, e il contatto con il suolo cambia con ciascuno: nello showroom luminoso il pavimento lucido riflette ruote e fiancata, nello studio bianco il pavimento opaco mostra solo un'ombra morbida sotto la scocca, nello showroom serale il pavimento riflette l'auto con toni caldi. All'IA viene chiesto di mantenere l'auto identica (carrozzeria, vernice, cerchi, vetri, targa) e di cambiare solo l'ambiente.
+È il principio di VirtuAuto. Nella griglia in cima a questa guida, la stessa piccola berlina grigia è collocata in tre ambienti, e il contatto con il suolo cambia con ciascuno: nello showroom luminoso il pavimento lucido riflette ruote e fiancata, nello studio bianco il pavimento opaco mostra solo un'ombra morbida sotto la scocca, nello showroom serale il pavimento riflette l'auto con toni caldi. All'IA viene chiesto di mantenere l'auto identica (carrozzeria, vernice, cerchi, vetri, targa) e di cambiare solo l'ambiente.
 
 ## Come giudicare un'ombra
 
@@ -82,7 +82,7 @@ La guida sulle [location per le foto auto all'esterno](/it/guides/location-foto-
 
 ## Ritoccare se serve
 
-Se un rendering ha un'ombra che non convince o riflessi troppo forti, su AutoStudio puoi chiedere un ritocco in una frase, per esempio "ombra più morbida sotto l'auto" o "riduci i riflessi sul parabrezza". Ogni ritocco crea una nuova versione; una richiesta che modificherebbe l'auto non viene applicata. Oppure si rigenera.
+Se un rendering ha un'ombra che non convince o riflessi troppo forti, su VirtuAuto puoi chiedere un ritocco in una frase, per esempio "ombra più morbida sotto l'auto" o "riduci i riflessi sul parabrezza". Ogni ritocco crea una nuova versione; una richiesta che modificherebbe l'auto non viene applicata. Oppure si rigenera.
 
 E sempre, prima di pubblicare, si rilegge l'auto: la guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia) contiene la lista completa. Per la scelta dello sfondo, vedi la guida sugli [sfondi showroom virtuali](/it/guides/sfondo-showroom-virtuale-foto-auto) e l'articolo sugli [errori nelle foto degli annunci auto](/it/blog/errori-foto-annuncio-auto).
 
@@ -95,8 +95,8 @@ Perché lo scontorno ha tolto le ombre di contatto e l'ombra della scocca. Senza
 Non sempre. Anche i riflessi della carrozzeria devono corrispondere al nuovo ambiente, e il pavimento lucido deve riflettere l'auto.
 
 **L'IA crea ombre realistiche?**
-Un rendering generativo come quello di AutoStudio ricrea ombre e riflessi coerenti con il nuovo sfondo. Ogni immagine va comunque riletta prima della pubblicazione.
+Un rendering generativo come quello di VirtuAuto ricrea ombre e riflessi coerenti con il nuovo sfondo. Ogni immagine va comunque riletta prima della pubblicazione.
 
 ---
 
-*Stanco delle auto che galleggiano? Carica una foto su AutoStudio e guarda l'ombra sotto l'auto nel rendering: i primi rendering sono gratuiti, senza carta.*
+*Stanco delle auto che galleggiano? Carica una foto su VirtuAuto e guarda l'ombra sotto l'auto nel rendering: i primi rendering sono gratuiti, senza carta.*

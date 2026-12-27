@@ -6,7 +6,7 @@ ref: photo-mistakes
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Photo et annonces
 tags: [photo, erreurs, annonce, VO]
 targetKeyword: erreurs photo annonce voiture
@@ -33,7 +33,7 @@ Un pare-chocs coupé par le bord de l'image, un toit tronqué, une roue qui sort
 
 Une benne, un rideau métallique tagué, une voiture accidentée garée à côté, un collègue qui passe. L'acheteur regarde la voiture, puis le décor, et le décor parle du vendeur.
 
-**La correction :** choisissez un emplacement dégagé, toujours le même. Si votre parc ne le permet pas, remplacez le décor : l'image en tête de cet article montre une photo d'exemple typique d'un parc, avec d'autres voitures derrière ; c'est ce genre d'arrière-plan qu'un rendu AutoStudio remplace par un showroom ou un studio. Voir aussi notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
+**La correction :** choisissez un emplacement dégagé, toujours le même. Si votre parc ne le permet pas, remplacez le décor : l'image en tête de cet article montre une photo d'exemple typique d'un parc, avec d'autres voitures derrière ; c'est ce genre d'arrière-plan qu'un rendu VirtuAuto remplace par un showroom ou un studio. Voir aussi notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
 
 ## 3. Le contre-jour
 
@@ -102,4 +102,4 @@ Il la rend surtout moins fidèle. La vraie couleur de la voiture est une informa
 
 ---
 
-*Essayez AutoStudio sur une photo prise sur votre parc : le décor encombré disparaît, la voiture reste celle de la photo. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur une photo prise sur votre parc : le décor encombré disparaît, la voiture reste celle de la photo. Les premiers rendus sont offerts, sans carte bancaire.*

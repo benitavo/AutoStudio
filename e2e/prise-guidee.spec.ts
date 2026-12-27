@@ -10,7 +10,7 @@ import { collectErrors, creditsOf, deleteAccount, query, refuseCookies, resetSig
 // round when the camera is refused. Local database, no render: no credit is spent.
 test.describe.configure({ mode: 'serial' })
 
-const email = `guidee-${Date.now()}@autostudio.local`
+const email = `guidee-${Date.now()}@virtuauto.local`
 const photo = path.join(__dirname, 'fixtures', 'voiture.jpg')
 const SHOTS = process.env.E2E_SCREENSHOTS // folder for screenshots, none by default
 
@@ -300,7 +300,7 @@ test('intérieur : le décor derrière les vitres de cinq vues, les autres gard�
   const download = page.waitForEvent('download')
   await all.click()
   const zip = readFileSync(await (await download).path()).toString('latin1')
-  for (const [i, s] of INTERIOR_SHOTS.entries()) if (!s.outside) expect(zip).toContain(`autostudio-${interiorFileName(i, 'jpg')}`)
+  for (const [i, s] of INTERIOR_SHOTS.entries()) if (!s.outside) expect(zip).toContain(`virtuauto-${interiorFileName(i, 'jpg')}`)
   expect(await creditsOf(email)).toEqual(before)
   await page.unrouteAll({ behavior: 'wait' })
   // The made-up render has no record to mark as downloaded; nothing else may have gone wrong.
@@ -310,7 +310,7 @@ test('intérieur : le décor derrière les vitres de cinq vues, les autres gard�
 test('photo d’intérieur importée : gardée, puis relancée seule avec le décor derrière les vitres', async () => {
   await page.goto('/app/editor')
   const choice = page.getByRole('checkbox', { name: /Mettre le décor derrière les vitres/ })
-  await page.evaluate(() => localStorage.removeItem('autostudio-decor-inside'))
+  await page.evaluate(() => localStorage.removeItem('virtuauto-decor-inside'))
   await page.reload()
   const asked: boolean[] = []
   await page.route('**/api/background-swap', async route => {
@@ -330,7 +330,7 @@ test('photo d’intérieur importée : gardée, puis relancée seule avec le dé
   await expect(page.getByText('Rendu généré')).toBeVisible()
   expect(asked).toEqual([false, true])
   await page.unrouteAll({ behavior: 'wait' })
-  await page.evaluate(() => localStorage.removeItem('autostudio-decor-inside'))
+  await page.evaluate(() => localStorage.removeItem('virtuauto-decor-inside'))
   errors.splice(0)
 })
 

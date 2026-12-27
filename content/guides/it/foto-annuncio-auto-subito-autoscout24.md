@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/showroom-lumiere.webp
 image_alt: "Una compatta sportiva rossa con cerchi neri in uno showroom luminoso con grandi vetrate, pavimento chiaro lucido e parete rivestita in legno"
-image_legende: "Un rendering AutoStudio nello sfondo Showroom luminoso (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale): un tipico tre quarti anteriore da prima foto."
+image_legende: "Un rendering VirtuAuto nello sfondo Showroom luminoso (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale): un tipico tre quarti anteriore da prima foto."
 ---
 
 In Italia, chi cerca un'auto usata passa quasi sempre da AutoScout24 o da Subito.it, spesso da entrambi. Le due piattaforme hanno pubblici e interfacce diverse, ma su un punto si somigliano: l'acquirente decide se aprire un annuncio guardando una miniatura, e decide se telefonare guardando le foto. Le **foto per l'annuncio auto su Subito e AutoScout24** meritano quindi un metodo preciso.
@@ -82,7 +82,7 @@ Le foto possono essere le stesse sulle due piattaforme: stesso sfondo, stesso or
 
 ## Lo sfondo
 
-Su entrambe le piattaforme, molte prime foto mostrano piazzali, cieli grigi e altre auto. Uno sfondo pulito fa distinguere la tua miniatura. Con AutoStudio, carichi le viste esterne in blocco e ricevi lo stesso sfondo su tutte: Showroom luminoso, Studio nero, Studio bianco, Showroom serale o il tuo sfondo personale. L'auto resta identica; le foto di interni restano reali.
+Su entrambe le piattaforme, molte prime foto mostrano piazzali, cieli grigi e altre auto. Uno sfondo pulito fa distinguere la tua miniatura. Con VirtuAuto, carichi le viste esterne in blocco e ricevi lo stesso sfondo su tutte: Showroom luminoso, Studio nero, Studio bianco, Showroom serale o il tuo sfondo personale. L'auto resta identica; le foto di interni restano reali.
 
 Rileggi ogni rendering prima di pubblicarlo e indica nell'annuncio che lo sfondo è generato. Se aggiungi il logo, verifica prima che le regole della piattaforma lo consentano: la guida per [aggiungere il logo del concessionario](/it/guides/logo-concessionario-foto-auto) ne parla.
 
@@ -103,4 +103,4 @@ Sì, ed è consigliabile: stesso sfondo, stesso ordine, stessa auto. L'acquirent
 
 ---
 
-*Vuoi una prima foto che si distingua nei risultati? Carica il tre quarti anteriore della tua auto su AutoStudio e scegli uno sfondo: i primi rendering sono gratuiti, senza carta.*
+*Vuoi una prima foto che si distingua nei risultati? Carica il tre quarti anteriore della tua auto su VirtuAuto e scegli uno sfondo: i primi rendering sono gratuiti, senza carta.*

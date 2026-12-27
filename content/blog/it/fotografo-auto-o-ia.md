@@ -6,7 +6,7 @@ ref: photographer-vs-ai
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Foto e annunci
 tags: [fotografo, intelligenza artificiale, foto auto, costi]
 targetKeyword: fotografo auto o IA
@@ -39,7 +39,7 @@ Un fotografo specializzato in auto porta competenza e attrezzatura: luci, pannel
 
 ## Cosa fa l'intelligenza artificiale (e cosa no)
 
-Uno strumento come AutoStudio non scatta le foto: parte da una foto fatta da te, con il telefono, e sostituisce lo sfondo. L'auto viene collocata in uno studio o in uno showroom, con luce, ombra a terra e riflessi coerenti. All'IA viene chiesto di mantenere l'auto identica: carrozzeria, vernice, cerchi, vetri, targa.
+Uno strumento come VirtuAuto non scatta le foto: parte da una foto fatta da te, con il telefono, e sostituisce lo sfondo. L'auto viene collocata in uno studio o in uno showroom, con luce, ombra a terra e riflessi coerenti. All'IA viene chiesto di mantenere l'auto identica: carrozzeria, vernice, cerchi, vetri, targa.
 
 **I punti forti:**
 
@@ -55,7 +55,7 @@ Uno strumento come AutoStudio non scatta le foto: parte da una foto fatta da te,
 - **la rilettura è obbligatoria**: un modello generativo può, occasionalmente, reinterpretare un dettaglio. Si rigenera o si ritocca;
 - **la trasparenza**: lo sfondo generato va indicato nell'annuncio.
 
-L'immagine in cima all'articolo è un rendering AutoStudio di una coupé grigia nello sfondo Studio bianco, a partire da una foto scattata su un piazzale (un esempio generato, fotografato come farebbe un concessionario).
+L'immagine in cima all'articolo è un rendering VirtuAuto di una coupé grigia nello sfondo Studio bianco, a partire da una foto scattata su un piazzale (un esempio generato, fotografato come farebbe un concessionario).
 
 ## Il confronto, criterio per criterio
 
@@ -104,4 +104,4 @@ Sì, con una breve frase nell'annuncio. L'auto deve restare identica a quella re
 
 ---
 
-*Vuoi confrontare da solo? Carica una foto di una delle tue auto su AutoStudio e guarda il risultato: i primi rendering sono gratuiti, senza carta.*
+*Vuoi confrontare da solo? Carica una foto di una delle tue auto su VirtuAuto e guarda il risultato: i primi rendering sono gratuiti, senza carta.*

@@ -6,7 +6,7 @@ ref: van-listing
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Photos and listings
 tags: [vans, LCV, commercial vehicles, listings]
 targetKeyword: used van listing photos
@@ -71,7 +71,7 @@ The main image is still the front three-quarter view of the whole vehicle. Vans 
 
 Lettering and signwriting deserve a decision. If the previous owner's livery is still on the van, either remove it before photographing or say clearly that it will be removed. Ghost marks from removed vinyl are part of the condition: show them.
 
-A neutral, consistent background helps vans more than you might think. Commercial stock often sits at the back of the yard, against fences and skips. Placing the van in a clean studio or showroom setting, with the same backdrop for the whole exterior set, makes a fleet of white vans look like a deliberate range rather than a car park. AutoStudio does this from a phone photo, keeping the vehicle itself as photographed. The picture at the top of this article shows the idea on another vehicle, a large SUV in the white studio backdrop. Interior shots, including the load area, are kept exactly as you take them.
+A neutral, consistent background helps vans more than you might think. Commercial stock often sits at the back of the yard, against fences and skips. Placing the van in a clean studio or showroom setting, with the same backdrop for the whole exterior set, makes a fleet of white vans look like a deliberate range rather than a car park. VirtuAuto does this from a phone photo, keeping the vehicle itself as photographed. The picture at the top of this article shows the idea on another vehicle, a large SUV in the white studio backdrop. Interior shots, including the load area, are kept exactly as you take them.
 
 > **From the field** Photograph the load area with the van's interior lights on and the doors fully open. Daylight alone rarely reaches the bulkhead end, and that is the part buyers zoom into.
 
@@ -103,4 +103,4 @@ State it clearly either way. Commercial buyers compare prices excluding VAT, and
 
 ---
 
-*Got a yard full of vans to list? Try AutoStudio on one exterior photo and see it in a clean studio setting: your first renders are free, and no card is needed.*
+*Got a yard full of vans to list? Try VirtuAuto on one exterior photo and see it in a clean studio setting: your first renders are free, and no card is needed.*

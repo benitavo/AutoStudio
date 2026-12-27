@@ -6,7 +6,7 @@ ref: time-to-online
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Oficio
 tags: [stock VO, rotación, organización, anuncios]
 targetKeyword: tiempo publicación vehículo de ocasión
@@ -63,11 +63,11 @@ La redacción del anuncio (equipamiento, versión, historial) no necesita espera
 
 ### 4. Fotografiar en cuanto el coche está listo
 
-No esperes al día perfecto ni al lugar perfecto. Si el coche está limpio, seco y bien encuadrado, el fondo se puede resolver después. Con AutoStudio, las fotos hechas en cualquier rincón del recinto reciben el mismo fondo de presentación, y el coche se mantiene idéntico.
+No esperes al día perfecto ni al lugar perfecto. Si el coche está limpio, seco y bien encuadrado, el fondo se puede resolver después. Con VirtuAuto, las fotos hechas en cualquier rincón del recinto reciben el mismo fondo de presentación, y el coche se mantiene idéntico.
 
 ### 5. Procesar el coche entero de una vez
 
-Todas las vistas exteriores de un coche, en un solo lote. En AutoStudio subes hasta 20 fotos, que se procesan de cuatro en cuatro (unos cinco minutos para veinte) y se descargan en un solo archivo. Las fotos de interior no tienen fondo que cambiar y se quedan como son, sin gastar crédito. Más detalles en [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
+Todas las vistas exteriores de un coche, en un solo lote. En VirtuAuto subes hasta 20 fotos, que se procesan de cuatro en cuatro (unos cinco minutos para veinte) y se descargan en un solo archivo. Las fotos de interior no tienen fondo que cambiar y se quedan como son, sin gastar crédito. Más detalles en [editar fotos de coches por lotes](/es/guides/editar-fotos-coches-por-lotes).
 
 ### 6. Revisar y publicar el mismo día
 
@@ -106,4 +106,4 @@ Fotografía bajo techo con el coche seco. Si no puedes, espera: un coche mojado 
 
 ---
 
-*Sube las fotos de tu próximo coche a AutoStudio y publícalo el mismo día. Los primeros renders son gratis y no piden tarjeta.*
+*Sube las fotos de tu próximo coche a VirtuAuto y publícalo el mismo día. Los primeros renders son gratis y no piden tarjeta.*

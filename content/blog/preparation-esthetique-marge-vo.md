@@ -6,7 +6,7 @@ ref: reconditioning-margin
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Métier
 tags: [préparation esthétique, marge, smart repair, VO]
 targetKeyword: préparation esthétique VO
@@ -72,7 +72,7 @@ Trois points font que la préparation se voit :
 - **une lumière douce**, qui montre la carrosserie sans reflets durs : voir notre guide sur [l'éclairage](/guides/eclairage-photo-voiture) ;
 - **un décor propre**, qui ne détourne pas le regard.
 
-C'est sur ce dernier point qu'AutoStudio intervient : la voiture photographiée sur le parc est placée dans un studio ou un showroom, sans être modifiée. L'image en tête de cet article montre une compacte sportive rendue dans le Studio blanc : sur un fond clair, la teinte de la carrosserie et l'état des jantes se lisent sans distraction. Si la préparation a été faite, elle se voit ; si elle n'a pas été faite, elle se voit aussi. Le décor ne corrige rien sur la voiture, et c'est très bien ainsi.
+C'est sur ce dernier point que VirtuAuto intervient : la voiture photographiée sur le parc est placée dans un studio ou un showroom, sans être modifiée. L'image en tête de cet article montre une compacte sportive rendue dans le Studio blanc : sur un fond clair, la teinte de la carrosserie et l'état des jantes se lisent sans distraction. Si la préparation a été faite, elle se voit ; si elle n'a pas été faite, elle se voit aussi. Le décor ne corrige rien sur la voiture, et c'est très bien ainsi.
 
 ## Suivre le rapport coût de préparation et prix
 
@@ -100,4 +100,4 @@ Non. Le décor change l'environnement, jamais la voiture. Une voiture sale reste
 
 ---
 
-*Faites valoir votre préparation : essayez AutoStudio sur les vues d'une voiture qui sort de l'atelier. Les premiers rendus sont offerts, sans carte bancaire.*
+*Faites valoir votre préparation : essayez VirtuAuto sur les vues d'une voiture qui sort de l'atelier. Les premiers rendus sont offerts, sans carte bancaire.*

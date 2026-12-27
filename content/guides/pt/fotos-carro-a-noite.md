@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-showroom-nuit.webp
 image_alt: "Grelha de quatro imagens no mesmo showroom noturno: uma berlina branca, um coupé cinzento, um hatchback vermelho e um SUV preto"
-image_legende: "Quatro imagens AutoStudio no cenário showroom noturno (fotografias de partida: exemplos gerados, tirados de dia num parque, como um stand faria)."
+image_legende: "Quatro imagens VirtuAuto no cenário showroom noturno (fotografias de partida: exemplos gerados, tirados de dia num parque, como um stand faria)."
 ---
 
 As fotografias de carros ao crepúsculo têm algo de especial: céu azul profundo, luzes quentes, reflexos suaves na carroçaria. São as imagens das campanhas dos construtores. E é natural querer o mesmo efeito nos anúncios. O problema é que, com um telemóvel e sem equipamento, fotografar um carro à noite é difícil, e o resultado é muitas vezes pior do que uma fotografia simples de dia.
@@ -72,7 +72,7 @@ Mesmo bem feita, uma fotografia ao crepúsculo é uma imagem de ambiente. A cor 
 
 Muitas vezes, o que se procura numa fotografia noturna não é a noite: é o ambiente quente, as luzes, o céu de fim de dia. Esse ambiente pode ser obtido sem fotografar à noite.
 
-O AutoStudio propõe um cenário de showroom noturno: paredes de ripas de madeira, janelas com o céu azul do crepúsculo, reflexos quentes no chão. A viatura é fotografada de dia, com boa luz, e colocada nesse cenário com sombra e reflexos coerentes. A imagem acima mostra quatro viaturas diferentes, todas fotografadas de dia num parque, no mesmo showroom noturno.
+O VirtuAuto propõe um cenário de showroom noturno: paredes de ripas de madeira, janelas com o céu azul do crepúsculo, reflexos quentes no chão. A viatura é fotografada de dia, com boa luz, e colocada nesse cenário com sombra e reflexos coerentes. A imagem acima mostra quatro viaturas diferentes, todas fotografadas de dia num parque, no mesmo showroom noturno.
 
 As vantagens:
 
@@ -106,4 +106,4 @@ Sim, desde que a viatura não seja alterada, cada imagem seja relida e o anúnci
 
 ---
 
-*Fotografe uma viatura de dia e experimente-a no cenário showroom noturno do AutoStudio. As primeiras imagens são grátis, sem cartão bancário.*
+*Fotografe uma viatura de dia e experimente-a no cenário showroom noturno do VirtuAuto. As primeiras imagens são grátis, sem cartão bancário.*

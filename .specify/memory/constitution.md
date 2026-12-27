@@ -1,4 +1,4 @@
-# Constitution d'AutoStudio
+# Constitution de VirtuAuto
 
 Règles que toute spécification, tout plan et toute tâche de ce dépôt respectent. CLAUDE.md donne
 le détail technique ; DESIGN.md, les règles visuelles ; ASSETS.md, l'origine des images.
@@ -8,7 +8,7 @@ le détail technique ; DESIGN.md, les règles visuelles ; ASSETS.md, l'origine d
 ### I. La voiture du client ne change pas
 
 Le produit vend une seule chose : la voiture photographiée reste identique, seul le décor change.
-Toute image du site est un vrai rendu AutoStudio, fait avec le prompt et le modèle du produit, et
+Toute image du site est un vrai rendu VirtuAuto, fait avec le prompt et le modèle du produit, et
 contrôlée (voiture superposée à la photo d'origine, aucun logo ajouté). Une image qui ne passe pas
 ce contrôle n'est pas publiée.
 

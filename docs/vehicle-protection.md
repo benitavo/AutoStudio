@@ -1,6 +1,6 @@
 # Protection du véhicule
 
-Après un changement de fond, AutoStudio peut remettre la voiture **exactement comme sur la
+Après un changement de fond, VirtuAuto peut remettre la voiture **exactement comme sur la
 photo du concessionnaire** : Gemini redessine chaque pixel, et même quand on lui demande de ne
 pas toucher au véhicule, un logo, les branches d'une jante, la calandre ou la plaque peuvent
 changer. Le service remplace la voiture du rendu par celle de la photo, et garde du rendu le

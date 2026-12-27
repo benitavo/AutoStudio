@@ -73,6 +73,6 @@ export async function bulkDownload(files: BulkFile[], onProgress?: (done: number
   }
 
   const zip = await downloadZip(zipEntries()).blob()
-  if (failed.length < entries.length) saveBlob(zip, `autostudio-rendus-${new Date().toISOString().slice(0, 10)}.zip`)
+  if (failed.length < entries.length) saveBlob(zip, `virtuauto-rendus-${new Date().toISOString().slice(0, 10)}.zip`)
   return { ok: entries.length - failed.length, failed }
 }

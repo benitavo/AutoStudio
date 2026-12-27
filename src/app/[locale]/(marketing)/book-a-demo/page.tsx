@@ -6,13 +6,13 @@ import { Check } from '@/components/site/Section'
 
 const TITLE = 'Réserver une démo'
 const DESCRIPTION =
-  'Plusieurs sites, un groupe, de gros volumes ? Montrez-nous quelques-unes de vos photos : nous les passons dans AutoStudio avec vous et étudions un tarif adapté.'
+  'Plusieurs sites, un groupe, de gros volumes ? Montrez-nous quelques-unes de vos photos : nous les passons dans VirtuAuto avec vous et étudions un tarif adapté.'
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/book-a-demo` },
-  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/book-a-demo`, type: 'website' },
+  openGraph: { title: `${TITLE} | VirtuAuto`, description: DESCRIPTION, url: `${SITE_URL}/book-a-demo`, type: 'website' },
 }
 
 const POINTS = [
@@ -24,7 +24,7 @@ const POINTS = [
 export default function BookADemoPage() {
   return (
     <PageIntro
-      title="Voyez AutoStudio sur vos propres voitures."
+      title="Voyez VirtuAuto sur vos propres voitures."
       lead="Vous gérez plusieurs sites, un groupe ou de gros volumes ? Décrivez votre besoin : nous vous recontactons pour organiser un appel et traiter quelques-unes de vos photos ensemble."
     >
       <ul className="mt-8 flex max-w-2xl flex-col gap-3 text-as-ink">

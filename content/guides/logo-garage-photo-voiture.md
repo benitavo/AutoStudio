@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-fond-perso.webp
 image_alt: "Grille de quatre images : un showroom de concession vide, un coupé gris sur un parc mouillé, le même coupé placé dans ce showroom, et le même coupé dans un studio blanc"
-image_legende: "La photo d'un showroom vide fournie comme décor, la photo de départ du coupé (un exemple généré), puis deux vrais rendus AutoStudio : dans ce showroom et en Studio blanc."
+image_legende: "La photo d'un showroom vide fournie comme décor, la photo de départ du coupé (un exemple généré), puis deux vrais rendus VirtuAuto : dans ce showroom et en Studio blanc."
 ---
 
 Une photo d'annonce circule bien au-delà de l'annonce : enregistrée, partagée dans une conversation, comparée avec d'autres, parfois reprise sans autorisation. Un **logo de garage sur les photos de voiture** signe l'image, rappelle qui vend, et donne à toute la série une signature commune. Mal placé, trop gros ou mal contrasté, il gâche la photo et peut même poser problème sur certaines plateformes.
@@ -81,7 +81,7 @@ Dans un logiciel de retouche ou une application mobile, on importe le logo et on
 
 Certains logiciels permettent d'apposer un logo sur une série d'images avec les mêmes réglages. C'est plus régulier.
 
-### Dans AutoStudio
+### Dans VirtuAuto
 
 Le logo s'ajoute une fois dans le kit de marque, et il est placé sur chaque rendu au coin que vous choisissez. Il est placé par le code, pas dessiné par l'IA : il est donc identique sur toutes les photos, sans déformation. Il s'applique aussi aux lots, ce qui donne la même signature à toutes les vues d'un véhicule. Notre guide du [traitement des photos en lot](/guides/traitement-photos-voiture-en-lot) détaille ce fonctionnement.
 
@@ -106,4 +106,4 @@ Oui, avec un fond transparent, pour qu'il s'intègre à n'importe quel décor sa
 
 ---
 
-*Ajoutez votre logo une fois dans le kit de marque d'AutoStudio et retrouvez-le, toujours au même coin, sur chaque rendu. Les premiers rendus sont offerts, sans carte bancaire.*
+*Ajoutez votre logo une fois dans le kit de marque de VirtuAuto et retrouvez-le, toujours au même coin, sur chaque rendu. Les premiers rendus sont offerts, sans carte bancaire.*

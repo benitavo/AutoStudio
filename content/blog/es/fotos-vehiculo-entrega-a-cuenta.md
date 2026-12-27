@@ -6,7 +6,7 @@ ref: trade-in-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Oficio
 tags: [entrega a cuenta, tasación, fotos, VO]
 targetKeyword: fotos vehículo entrega a cuenta
@@ -81,7 +81,7 @@ Las fotos de documentos con datos del anterior propietario no deben salir nunca 
 
 Después de la revisión mecánica y la preparación estética, el coche ha cambiado: las fotos del anuncio se repiten con el mismo recorrido. Como el orden y la lista ya existen, la segunda sesión es rápida.
 
-Para el fondo, no hace falta esperar a tener el coche en el mejor rincón del recinto. Con AutoStudio subes las vistas exteriores (hasta 20 fotos por lote), eliges un fondo o el de tu propia exposición, y todas reciben el mismo. El coche se mantiene idéntico: carrocería, llantas, cristales, matrícula. La imagen de arriba es una foto de ejemplo generada, tomada como la haría un vendedor en su campa, del tipo que AutoStudio transforma.
+Para el fondo, no hace falta esperar a tener el coche en el mejor rincón del recinto. Con VirtuAuto subes las vistas exteriores (hasta 20 fotos por lote), eliges un fondo o el de tu propia exposición, y todas reciben el mismo. El coche se mantiene idéntico: carrocería, llantas, cristales, matrícula. La imagen de arriba es una foto de ejemplo generada, tomada como la haría un vendedor en su campa, del tipo que VirtuAuto transforma.
 
 Las fotos de daños se quedan como son: son pruebas de estado. Si un defecto se mantiene en el coche vendido, su foto real va en el anuncio.
 
@@ -109,4 +109,4 @@ Al menos hasta que acabe cualquier posible reclamación sobre la venta. Para pla
 
 ---
 
-*Sube a AutoStudio las vistas exteriores de tu próxima entrega a cuenta ya preparada y elige un fondo. Los primeros renders son gratis, sin tarjeta.*
+*Sube a VirtuAuto las vistas exteriores de tu próxima entrega a cuenta ya preparada y elige un fondo. Los primeros renders son gratis, sin tarjeta.*

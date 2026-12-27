@@ -78,7 +78,7 @@ Mesmo com um fundo mau, uma fotografia bem feita (viatura limpa, inteira, nítid
 
 ### Substituir o fundo
 
-O AutoStudio coloca a viatura num dos cenários propostos (showroom luminoso, estúdio preto, estúdio branco, showroom noturno) ou numa fotografia do seu próprio stand, com luz, sombra no chão e reflexos coerentes. A viatura mantém-se idêntica. O local deixa de ser o fator limitante: só tem de permitir uma boa captação da viatura.
+O VirtuAuto coloca a viatura num dos cenários propostos (showroom luminoso, estúdio preto, estúdio branco, showroom noturno) ou numa fotografia do seu próprio stand, com luz, sombra no chão e reflexos coerentes. A viatura mantém-se idêntica. O local deixa de ser o fator limitante: só tem de permitir uma boa captação da viatura.
 
 Mesmo assim, o local conta. Uma fotografia de partida com reflexos fortes de prédios, ou com um carro vizinho a tocar na viatura, é mais difícil de integrar num novo cenário. Afastar a viatura dos outros carros e fotografar com céu encoberto continua a fazer diferença. O guia sobre [fundo de stand virtual para fotos de carro](/pt/guides/fundo-stand-virtual-fotos-carro) explica como tornar o resultado credível.
 
@@ -105,4 +105,4 @@ Depende do local e do uso. Em geral, fotografar na via pública é possível, ma
 
 ---
 
-*Fotografe a sua próxima viatura onde estiver e experimente o AutoStudio para lhe dar um cenário limpo. As primeiras imagens são grátis, sem cartão bancário.*
+*Fotografe a sua próxima viatura onde estiver e experimente o VirtuAuto para lhe dar um cenário limpo. As primeiras imagens são grátis, sem cartão bancário.*

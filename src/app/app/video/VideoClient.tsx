@@ -38,7 +38,7 @@ interface Car { make: string; model: string; otherMake: string; otherModel: stri
 const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '' }
 
 /** The work in progress, kept for the tab: buying credits leaves the page. */
-const DRAFT_KEY = 'autostudio-video-draft'
+const DRAFT_KEY = 'virtuauto-video-draft'
 interface Draft { userId: string; selected: string[]; format: VideoFormat; withText: boolean; car: Car; text: string; music?: boolean; voice?: boolean }
 
 type Result = { photoId?: string; enhancedUrl?: string; error?: string }
@@ -209,7 +209,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   const download = () => {
     if (!video) return
     const name = withText && hasVehicle ? slugForFile(`${vehicle.make} ${vehicle.model} ${vehicle.year}`) : 'presentation'
-    void downloadRender({ id: video.id, url: video.url, filename: `autostudio-video-${name}.mp4` }).catch(() => setError(tr('Le téléchargement a échoué. Réessayez.')))
+    void downloadRender({ id: video.id, url: video.url, filename: `virtuauto-video-${name}.mp4` }).catch(() => setError(tr('Le téléchargement a échoué. Réessayez.')))
   }
 
   if (photos.length === 0 || !enabled) {

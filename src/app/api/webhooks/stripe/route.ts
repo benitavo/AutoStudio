@@ -117,7 +117,7 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
     after(() => sendInvoiceEmail(email, {
       invoiceNumber: invoice.number ?? `INV-${Date.now()}`,
       date: today(),
-      description: `Abonnement ${outcome.plan ?? 'AutoStudio'} — renouvellement ${outcome.interval === 'year' ? 'annuel' : 'mensuel'}`,
+      description: `Abonnement ${outcome.plan ?? 'VirtuAuto'} — renouvellement ${outcome.interval === 'year' ? 'annuel' : 'mensuel'}`,
       amountEur: euros(invoice.amount_paid),
       receiptUrl: invoice.hosted_invoice_url ?? undefined,
     }))

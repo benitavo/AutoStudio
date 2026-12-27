@@ -6,7 +6,7 @@ ref: listing-checklist
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Vendita usato
 tags: [annuncio, auto usata, checklist, foto]
 targetKeyword: checklist annuncio auto usata
@@ -133,4 +133,4 @@ Idealmente una persona diversa da chi l'ha scritto, con la stessa checklist. Due
 
 ---
 
-*Vuoi foto pulite e coerenti per i tuoi annunci? Carica la foto di un'auto su AutoStudio e scegli uno sfondo: i primi rendering sono gratuiti e non serve la carta.*
+*Vuoi foto pulite e coerenti per i tuoi annunci? Carica la foto di un'auto su VirtuAuto e scegli uno sfondo: i primi rendering sono gratuiti e non serve la carta.*

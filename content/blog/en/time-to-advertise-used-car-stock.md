@@ -6,7 +6,7 @@ ref: time-to-online
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Used car sales
 tags: [stock turn, prep, workflow, dealership]
 targetKeyword: time to advertise used car stock
@@ -77,7 +77,7 @@ A listing with a complete exterior set and the key interior shots can go live wh
 
 Photography itself takes minutes per car when there is a shot list and a routine. What takes days is the waiting around it, and the editing afterwards when someone tries to make forecourt photos look presentable.
 
-This is where AutoStudio fits. The photos are taken wherever the car is, with the usual angles. All the views of one car are uploaded together as a batch, up to twenty photos with the same backdrop, processed four at a time; twenty photos take about five minutes, and everything downloads in one file. Interior photos are kept as they are. The image at the top of this article shows a typical starting point: a red hatchback on a wet lot, a generated example of the kind of photo a dealer takes on arrival.
+This is where VirtuAuto fits. The photos are taken wherever the car is, with the usual angles. All the views of one car are uploaded together as a batch, up to twenty photos with the same backdrop, processed four at a time; twenty photos take about five minutes, and everything downloads in one file. Interior photos are kept as they are. The image at the top of this article shows a typical starting point: a red hatchback on a wet lot, a generated example of the kind of photo a dealer takes on arrival.
 
 As with any edited photo, reread every render before publishing and say in the listing that the background was generated. Our guide on [batch editing car photos](/en/guides/batch-edit-car-photos) covers naming, order and download.
 
@@ -111,4 +111,4 @@ Yes. Spec, history, equipment and price can all be prepared while the car is in 
 
 ---
 
-*Want photos ready the day the car is? Try AutoStudio on one of your arrival photos: your first renders are free, and no card is needed.*
+*Want photos ready the day the car is? Try VirtuAuto on one of your arrival photos: your first renders are free, and no card is needed.*

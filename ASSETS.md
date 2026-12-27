@@ -1,7 +1,7 @@
 # Origine des images du site
 
 Mis à jour le 14/12/2026, après la correction de la perspective des rendus. Chaque image de voiture est soit une
-photo de départ, soit un **vrai rendu AutoStudio** de cette photo. Un rendu est fait avec le prompt
+photo de départ, soit un **vrai rendu VirtuAuto** de cette photo. Un rendu est fait avec le prompt
 et le modèle du produit (`scripts/marketing/render.ts`, `gemini-nano-banana-2.1`) et n'est jamais
 un montage présenté comme un rendu. Aucune image n'est achetée ni tirée d'une banque d'images.
 

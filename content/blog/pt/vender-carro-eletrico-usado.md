@@ -6,7 +6,7 @@ ref: used-ev
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [elétrico, usados, bateria, anúncio]
 targetKeyword: vender carro elétrico usado
@@ -68,7 +68,7 @@ As regras gerais de uma boa fotografia de anúncio aplicam-se. Algumas fotografi
 7. **Compartimento dianteiro**, se o modelo o tiver: é uma vantagem de espaço que muitos compradores desconhecem.
 8. **Bagageira**, vazia, com o piso levantado se houver arrumação por baixo.
 
-Para as vistas exteriores, um cenário limpo ajuda: um elétrico com linhas tensas, como a berlina branca da imagem acima, ganha num fundo claro e uniforme. O AutoStudio coloca a viatura num estúdio ou num showroom a partir de uma fotografia tirada no parque, sem mexer na carroçaria, nas jantes ou na matrícula. As fotografias técnicas (porta, cabos, ecrã, relatório) ficam como foram tiradas: são provas, não decoração.
+Para as vistas exteriores, um cenário limpo ajuda: um elétrico com linhas tensas, como a berlina branca da imagem acima, ganha num fundo claro e uniforme. O VirtuAuto coloca a viatura num estúdio ou num showroom a partir de uma fotografia tirada no parque, sem mexer na carroçaria, nas jantes ou na matrícula. As fotografias técnicas (porta, cabos, ecrã, relatório) ficam como foram tiradas: são provas, não decoração.
 
 ## Na descrição: o que nunca pode faltar
 
@@ -99,4 +99,4 @@ Sim, para as vistas exteriores, desde que a viatura fique idêntica e o anúncio
 
 ---
 
-*Experimente o AutoStudio com a fotografia de três quartos do seu elétrico: escolha um estúdio ou um showroom e compare. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com a fotografia de três quartos do seu elétrico: escolha um estúdio ou um showroom e compare. As primeiras imagens são grátis, sem cartão bancário.*

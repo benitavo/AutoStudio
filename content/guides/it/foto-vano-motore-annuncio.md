@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-sportive.webp
 image_alt: "Quattro immagini della stessa compatta sportiva rossa: su un piazzale, in uno studio nero, in uno studio bianco e in uno showroom luminoso"
-image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering AutoStudio della stessa auto: Studio nero, Studio bianco, Showroom luminoso."
+image_legende: "In alto a sinistra la foto di partenza (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi tre rendering VirtuAuto della stessa auto: Studio nero, Studio bianco, Showroom luminoso."
 ---
 
 Molti venditori saltano la foto del vano motore: "tanto l'acquirente non ci capisce niente". In realtà una parte degli acquirenti la cerca, e chi non la trova si chiede perché manca. Le **foto del vano motore nell'annuncio** non servono a fare una perizia: servono a mostrare che non c'è niente da nascondere.
@@ -83,7 +83,7 @@ Quello che si vede nel vano motore deve essere coerente con l'annuncio. Se scriv
 
 ## Sostituire lo sfondo della foto motore?
 
-La foto d'insieme del vano motore mostra poco sfondo: è essenzialmente un dettaglio dell'auto. Non serve cambiare lo sfondo, e un rendering potrebbe solo aggiungere rischi su componenti fitti di dettagli. Su AutoStudio, gli sfondi si usano per le viste esterne complete, come nella griglia in cima a questa guida.
+La foto d'insieme del vano motore mostra poco sfondo: è essenzialmente un dettaglio dell'auto. Non serve cambiare lo sfondo, e un rendering potrebbe solo aggiungere rischi su componenti fitti di dettagli. Su VirtuAuto, gli sfondi si usano per le viste esterne complete, come nella griglia in cima a questa guida.
 
 Il vano motore, come gli interni, resta una foto reale, nell'ordine dell'annuncio dopo gli interni e il bagagliaio. L'ordine completo è nella guida sulle [foto per Subito e AutoScout24](/it/guides/foto-annuncio-auto-subito-autoscout24).
 
@@ -104,4 +104,4 @@ Non sempre: un aspetto troppo lucido può far sospettare che si sia voluto nasco
 
 ---
 
-*Il vano motore resta reale, le viste esterne possono avere uno sfondo pulito. Caricale su AutoStudio: i primi rendering sono gratuiti, senza carta.*
+*Il vano motore resta reale, le viste esterne possono avere uno sfondo pulito. Caricale su VirtuAuto: i primi rendering sono gratuiti, senza carta.*

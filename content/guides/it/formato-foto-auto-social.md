@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/coupe/showroom-nuit.webp
 image_alt: "Una coupé gran turismo grigia con cerchi scuri in uno showroom serale con pareti a listelli di legno e vetrate sul cielo blu del tramonto"
-image_legende: "Un rendering AutoStudio nello sfondo Showroom serale (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale), in formato orizzontale: da ritagliare con margine per i social."
+image_legende: "Un rendering VirtuAuto nello sfondo Showroom serale (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale), in formato orizzontale: da ritagliare con margine per i social."
 ---
 
 Le foto di un annuncio sono pensate in orizzontale. I social, invece, privilegiano il quadrato e soprattutto il verticale: post nel feed, storie, reel. Chi prende una foto orizzontale di un'auto e la pubblica così com'è ottiene una striscia sottile in mezzo allo schermo; chi la ritaglia senza attenzione taglia paraurti e specchietti. Scegliere il giusto **formato delle foto auto per i social** è quindi un passaggio a sé, non un dettaglio.
@@ -56,7 +56,7 @@ Per questo è utile scattare le foto dell'annuncio con un po' di margine attorno
 
 In un formato verticale lo sfondo occupa più spazio: sopra e sotto l'auto si vede molto ambiente. Un piazzale disordinato diventa più visibile, uno sfondo curato lavora per te.
 
-Con AutoStudio, puoi caricare una foto verticale come qualsiasi altra e ricevere lo stesso sfondo degli annunci: Showroom serale, come la coupé in cima a questa guida, Studio nero, Studio bianco, Showroom luminoso o il tuo sfondo personale. L'auto resta identica. Rileggi il rendering, come spiega la guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia), e indica nel post che lo sfondo è generato.
+Con VirtuAuto, puoi caricare una foto verticale come qualsiasi altra e ricevere lo stesso sfondo degli annunci: Showroom serale, come la coupé in cima a questa guida, Studio nero, Studio bianco, Showroom luminoso o il tuo sfondo personale. L'auto resta identica. Rileggi il rendering, come spiega la guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia), e indica nel post che lo sfondo è generato.
 
 Se hai aggiunto il logo nel kit del marchio, controlla che l'angolo scelto non finisca sotto le scritte delle storie. La guida per [aggiungere il logo del concessionario](/it/guides/logo-concessionario-foto-auto) dà indicazioni sulla posizione.
 
@@ -97,4 +97,4 @@ Sì, purché il ritaglio non tagli l'auto. Mantenere lo stesso sfondo rende l'au
 
 ---
 
-*Vuoi foto pronte per annunci e social con lo stesso sfondo? Carica una foto della tua auto su AutoStudio: i primi rendering sono gratuiti, senza carta.*
+*Vuoi foto pronte per annunci e social con lo stesso sfondo? Carica una foto della tua auto su VirtuAuto: i primi rendering sono gratuiti, senza carta.*

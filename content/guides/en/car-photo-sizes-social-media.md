@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/coupe/showroom-nuit.webp
 image_alt: "A grey grand-tourer coupé with dark wheels in an evening showroom with wooden slat walls, windows onto a blue dusk sky and warm floor reflections"
-image_legende: "An AutoStudio render of a grey coupé in the evening showroom backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
+image_legende: "A VirtuAuto render of a grey coupé in the evening showroom backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
 ---
 
 A car is long and low. Social media feeds, increasingly, are square or tall. That mismatch is why so many dealership posts show a car with its bumpers cut off, or a tiny car in the middle of a big empty frame. Knowing the **car photo sizes for social media** and how to crop for each one means your stock looks as good in a feed or a story as it does in a listing.
@@ -51,7 +51,7 @@ The format of stories, reels and short videos. It fills a phone screen.
 
 Cropping works best when the original has space around the car. When you photograph for listings, leave a margin: step back a little and keep the whole car well inside the frame. It costs nothing in the listing, and it gives room to crop to square or portrait later.
 
-A setting that extends naturally around the car helps too. The image at the top of this guide is a real AutoStudio render: a grey coupé in the evening showroom, with wooden slats around it and reflections on the floor below. That kind of setting can be cropped to square or portrait and still look complete, because there is something worth showing above and below the car.
+A setting that extends naturally around the car helps too. The image at the top of this guide is a real VirtuAuto render: a grey coupé in the evening showroom, with wooden slats around it and reflections on the floor below. That kind of setting can be cropped to square or portrait and still look complete, because there is something worth showing above and below the car.
 
 ## What to post
 
@@ -71,7 +71,7 @@ The honesty rules still apply. A car presented with a generated background on so
 
 Use the same renders on social media as in your listings and on your website, cropped as needed. The buyer who sees a car on Instagram and then finds it on AutoTrader should recognise the same images. See [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity) and [Facebook Marketplace for car dealers](/en/blog/facebook-marketplace-car-dealers).
 
-AutoStudio renders download in high definition, which leaves room to crop. Interior photos are kept as they are, and your logo can be placed in the corner you choose; check it is not lost in the crop. See [adding a dealer logo to car photos](/en/guides/add-dealer-logo-car-photos).
+VirtuAuto renders download in high definition, which leaves room to crop. Interior photos are kept as they are, and your logo can be placed in the corner you choose; check it is not lost in the crop. See [adding a dealer logo to car photos](/en/guides/add-dealer-logo-car-photos).
 
 ## A quick checklist
 
@@ -95,4 +95,4 @@ For close-ups and interior details, yes. For the whole car, a landscape photo pl
 
 ---
 
-*Want renders with room to crop for every format? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want renders with room to crop for every format? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

@@ -6,7 +6,7 @@ ref: reconditioning-margin
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Oficio
 tags: [preparación estética, margen, VO, fotos]
 targetKeyword: preparación estética margen coche ocasión
@@ -75,7 +75,7 @@ Un coche perfectamente preparado, fotografiado delante de un contenedor y con el
 - **Ángulos correctos y serie completa**.
 - **Un entorno que no reste**: un rincón despejado o un fondo sustituido.
 
-Con AutoStudio, las vistas exteriores del coche recién preparado se colocan en un fondo de estudio o de showroom, con luz y reflejos coherentes. El coche se mantiene idéntico, con su brillo real y sus defectos reales si quedan: la herramienta no "repara" nada. La imagen de arriba es un render real de AutoStudio del compacto rojo en el fondo Estudio blanco, a partir de una foto de ejemplo tomada en una campa.
+Con VirtuAuto, las vistas exteriores del coche recién preparado se colocan en un fondo de estudio o de showroom, con luz y reflejos coherentes. El coche se mantiene idéntico, con su brillo real y sus defectos reales si quedan: la herramienta no "repara" nada. La imagen de arriba es un render real de VirtuAuto del compacto rojo en el fondo Estudio blanco, a partir de una foto de ejemplo tomada en una campa.
 
 Por eso el orden importa: primero preparar, luego fotografiar, luego cambiar el fondo. Nunca al revés.
 
@@ -102,11 +102,11 @@ La limpieza a fondo, casi siempre. Las intervenciones más costosas, cuando su c
 Reparaciones localizadas de pequeños daños (arañazos, rozaduras, llantas, tapicería) sin pintar o cambiar la pieza completa.
 
 **¿Una herramienta de IA puede ocultar los defectos en las fotos?**
-No debe. AutoStudio cambia solo el fondo y está configurado para mantener el coche idéntico, defectos incluidos.
+No debe. VirtuAuto cambia solo el fondo y está configurado para mantener el coche idéntico, defectos incluidos.
 
 **¿Cuándo hay que hacer las fotos?**
 Justo después de la preparación, antes de que el coche vuelva a ensuciarse en la campa.
 
 ---
 
-*Termina el trabajo de tu preparación: sube las fotos del coche recién preparado a AutoStudio y elige un fondo. Los primeros renders son gratis, sin tarjeta.*
+*Termina el trabajo de tu preparación: sube las fotos del coche recién preparado a VirtuAuto y elige un fondo. Los primeros renders son gratis, sin tarjeta.*

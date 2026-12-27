@@ -6,10 +6,10 @@ import { NOTE } from '@/components/croquis/styles'
 import { fr } from '@/lib/typo'
 import { useTr } from '@/i18n/tr'
 
-// The time AutoStudio gives back, on the visitor's own numbers: the calculator only multiplies
+// The time VirtuAuto gives back, on the visitor's own numbers: the calculator only multiplies
 // them, its assumption shown under the result.
-/** The dealer's own time per vehicle with AutoStudio: import the photos, check the renders. */
-const AUTOSTUDIO_MIN_PER_VEHICLE = 2
+/** The dealer's own time per vehicle with VirtuAuto: import the photos, check the renders. */
+const VIRTUAUTO_MIN_PER_VEHICLE = 2
 
 function Slider({ label, value, min, max, unit, onChange }: { label: string; value: number; min: number; max: number; unit: string; onChange: (v: number) => void }) {
   const id = useId()
@@ -45,7 +45,7 @@ export function TimeCalculator() {
   const [minutes, setMinutes] = useState(5)
 
   const today = (vehicles * photos * minutes) / 60
-  const withUs = (vehicles * AUTOSTUDIO_MIN_PER_VEHICLE) / 60
+  const withUs = (vehicles * VIRTUAUTO_MIN_PER_VEHICLE) / 60
   const saved = Math.max(0, today - withUs)
 
   return (
@@ -53,7 +53,7 @@ export function TimeCalculator() {
       <div>
         <h3 className="font-display text-[28px] font-extrabold leading-tight text-as-ink">{tr('Votre temps gagné')}</h3>
         <p className="mt-2 leading-relaxed text-as-muted">
-          {fr(tr('Entrez vos chiffres : le calcul compare le temps passé aujourd\'hui sur vos photos (déplacer la voiture, détourer, retoucher) à celui d\'un lot AutoStudio.'))}
+          {fr(tr('Entrez vos chiffres : le calcul compare le temps passé aujourd\'hui sur vos photos (déplacer la voiture, détourer, retoucher) à celui d\'un lot VirtuAuto.'))}
         </p>
         <div className="mt-6 flex flex-col gap-5">
           <Slider label={tr('Véhicules photographiés')} value={vehicles} min={1} max={150} unit={tr('par mois')} onChange={setVehicles} />
@@ -64,13 +64,13 @@ export function TimeCalculator() {
       <div className="on-ink flex flex-col justify-center rounded-card bg-as-ink p-6 text-as-cream sm:p-8">
         <dl className="flex flex-col gap-2 text-sm text-as-cream/80">
           <div className="flex justify-between gap-4"><dt>{tr('Aujourd\'hui')}</dt><dd className="tabular-nums">{tr('{0} h par mois', [hours(today, tr.intl)])}</dd></div>
-          <div className="flex justify-between gap-4"><dt>{tr('Avec AutoStudio')}</dt><dd className="tabular-nums">{tr('{0} h par mois', [hours(withUs, tr.intl)])}</dd></div>
+          <div className="flex justify-between gap-4"><dt>{tr('Avec VirtuAuto')}</dt><dd className="tabular-nums">{tr('{0} h par mois', [hours(withUs, tr.intl)])}</dd></div>
         </dl>
         <div className="mt-8 border-t border-as-cream/15 pt-6">
           <p className={cn(NOTE, 'text-as-sand')}>{tr('Temps gagné chaque mois')}</p>
           <p aria-live="polite" className="font-display mt-1 text-[clamp(3rem,6vw,4.5rem)] font-extrabold leading-none tabular-nums">{tr('{0} h', [hours(saved, tr.intl)])}</p>
           <p className="mt-3 text-xs leading-relaxed text-as-cream/70">
-            {fr(tr('Hypothèse : {0} minutes de votre temps par véhicule avec AutoStudio (importer le lot, relire les rendus). Un calcul indicatif sur vos chiffres, pas une promesse.', [AUTOSTUDIO_MIN_PER_VEHICLE]))}
+            {fr(tr('Hypothèse : {0} minutes de votre temps par véhicule avec VirtuAuto (importer le lot, relire les rendus). Un calcul indicatif sur vos chiffres, pas une promesse.', [VIRTUAUTO_MIN_PER_VEHICLE]))}
           </p>
         </div>
       </div>

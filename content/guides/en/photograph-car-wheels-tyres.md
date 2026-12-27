@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-noir.webp
 image_alt: "A red sporty compact hatchback with black wheels in a black studio with a large ceiling light box and a glossy dark floor"
-image_legende: "An AutoStudio render of a red hatchback in the black studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). The wheels are kept exactly as photographed."
+image_legende: "A VirtuAuto render of a red hatchback in the black studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). The wheels are kept exactly as photographed."
 ---
 
 Wheels and tyres are where buyers look for signs of how a car has been treated. Kerbed alloys suggest careless parking; mismatched budget tyres suggest corners cut on maintenance; a nearly bald tyre is an immediate cost. Buyers know this, so they zoom into those photos. Learning to **photograph car wheels and tyres** clearly, including the flaws, answers their questions and saves a lot of back-and-forth.
@@ -84,7 +84,7 @@ Kerbed alloys are very common and buyers expect some wear on used cars. What the
 
 When the background of an exterior photo is replaced, the wheels are among the details to check most carefully. Spokes, the gaps between them and the brake calipers behind are fine details where image tools can make mistakes: a cut-out may fill the gaps with the old background, and a generative model may occasionally redraw a spoke.
 
-AutoStudio tells its AI to keep the car identical, wheels included, and change only the background. The image at the top of this guide is a real render: a red hatchback in the black studio, with its black wheels as photographed. Still, reread every render: count the spokes, compare the design to the original, check the centre caps and the calipers. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) gives the full checklist, and the guide on [realistic car shadows when swapping a background](/en/guides/realistic-car-shadow-background-swap) explains why the area under the wheels matters.
+VirtuAuto tells its AI to keep the car identical, wheels included, and change only the background. The image at the top of this guide is a real render: a red hatchback in the black studio, with its black wheels as photographed. Still, reread every render: count the spokes, compare the design to the original, check the centre caps and the calipers. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) gives the full checklist, and the guide on [realistic car shadows when swapping a background](/en/guides/realistic-car-shadow-background-swap) explains why the area under the wheels matters.
 
 Wheel and tyre close-ups themselves should stay as taken: they are condition evidence.
 
@@ -108,4 +108,4 @@ No. The car shown must be the car sold. Repair the wheel if it is worth it, then
 
 ---
 
-*Want your exterior shots in a clean studio with the wheels kept as they are? Try AutoStudio on one photo: your first renders are free, and no card is needed.*
+*Want your exterior shots in a clean studio with the wheels kept as they are? Try VirtuAuto on one photo: your first renders are free, and no card is needed.*

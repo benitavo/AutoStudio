@@ -7,7 +7,7 @@ import { deleteAccount, refuseCookies, resetSignupLimit } from './helpers'
 // page. Local database, no render. The account is deleted at the end.
 test.describe.configure({ mode: 'serial' })
 
-const email = `depot-${Date.now()}@autostudio.local`
+const email = `depot-${Date.now()}@virtuauto.local`
 const password = 'Depot-photo-2026'
 const photo = path.join(__dirname, 'fixtures', 'voiture.jpg')
 

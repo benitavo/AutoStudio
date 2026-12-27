@@ -6,7 +6,7 @@ ref: team-photo-protocol
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: The trade
 tags: [process, team, shot list, dealership]
 targetKeyword: dealership photo process
@@ -94,7 +94,7 @@ Keep this short and specific to the phones your team uses.
 ## 5. After the shoot
 
 - Photos moved to the right folder, named with the stock number or registration.
-- Background replacement applied, if you use it, with the same backdrop for every car of that family. With AutoStudio, all the photos of one car are uploaded together, up to twenty, and processed with the same backdrop; interior photos are kept as they are.
+- Background replacement applied, if you use it, with the same backdrop for every car of that family. With VirtuAuto, all the photos of one car are uploaded together, up to twenty, and processed with the same backdrop; interior photos are kept as they are.
 - Every edited image reread against the original: wheels, badges, windows, outline.
 - Listing published with the photos in the agreed order and a note that the background was generated, if it was.
 
@@ -124,4 +124,4 @@ Make it short and visual, train everyone once with a real car, and review the fi
 
 ---
 
-*Want every car to come out the same whoever took the photos? Try AutoStudio on one of your team's shots: your first renders are free, and no card is needed.*
+*Want every car to come out the same whoever took the photos? Try VirtuAuto on one of your team's shots: your first renders are free, and no card is needed.*

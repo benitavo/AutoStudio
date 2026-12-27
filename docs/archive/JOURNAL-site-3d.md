@@ -30,7 +30,7 @@ Mission autonome du 21/11/2026. Chaque décision, problème et tour de boucle es
     modèle source est un sosie) et elle porte les logos Khronos et 3D Commerce. **Refusé**
     (règle « aucune silhouette reconnaissable d'une marque réelle »).
   - Sketchfab et autres : téléchargement derrière un compte, exclu par la mission.
-- Donc, comme prévu par la mission : **approche 2.5D avec les vrais rendus d'AutoStudio**, en
+- Donc, comme prévu par la mission : **approche 2.5D avec les vrais rendus de VirtuAuto**, en
   couches, profondeur et lumière animée. C'est aussi la démonstration la plus honnête de la
   promesse : les pixels de la voiture sont ceux de la vraie photo du client, seul le décor change.
 - Voiture retenue : le SUV blanc de `voiture-01` (avant sur parking gris, après en garage néon,
@@ -50,7 +50,7 @@ Voir DESIGN.md.
 |---|---|---|
 | La voiture | Vraie photo du client (`voiture-01`), détourée, en couche | Aucun modèle libre propre ; c'est aussi la preuve du produit : ses pixels ne changent jamais |
 | Le parking (chap. 1) | Vraie photo d'origine, alignée sur le rendu | Le « avant » réel |
-| Le studio (chap. 2) | Vrai rendu AutoStudio (garage néon), éclairé par shader | Les lampes du rendu (repérées automatiquement) s'allument une par une |
+| Le studio (chap. 2) | Vrai rendu VirtuAuto (garage néon), éclairé par shader | Les lampes du rendu (repérées automatiquement) s'allument une par une |
 | Les 4 fonds (chap. 3) | Garage néon = vrai rendu ; les 3 autres = fonds de l'éditeur ajustés au cadre (ligne sol/mur derrière la voiture), voiture posée dessus avec ombre | Dit sur la page : « rendu réel » / « illustration » |
 | Ombre de contact | Carte d'ombre calculée : empreinte entre les 4 roues + taches sous les pneus + halo | La voiture ne flotte jamais |
 | Caméra, lumière, décor | Un seul fragment shader WebGL 1 (`_studio/StudioCanvas.tsx`), sans three.js | Une photo n'a rien à modéliser : un quad plein écran suffit, ~10 Ko au lieu de ~150 Ko gzip pour three + fiber |
@@ -76,7 +76,7 @@ Voir DESIGN.md.
      plan dans la zone libre à droite de la colonne de texte.
   4. Stries en bas de l'image : fondu de bord recalé pour ne jamais montrer les pixels de bord étirés.
 - Un ancien serveur Next resté vivant tenait le port 3000 (TaskStop ne tue pas les petits-enfants) :
-  arrêt de tous les processus `node … AutoStudio … next` avant chaque relance.
+  arrêt de tous les processus `node … VirtuAuto … next` avant chaque relance.
 
 ## Phase 3 — boucle d'amélioration par chapitre
 
@@ -87,7 +87,7 @@ neuf à chaque tour, sans mémoire, qui note composition /3, lumière /3, matér
 
 **Contrainte d'honnêteté décidée au tour 2 du chapitre 2** : le juge demandait de « rééclairer »
 la voiture (reflets bleus des néons sur la carrosserie). Refusé : la voiture affichée est la sortie
-réelle d'AutoStudio ; l'embellir sur la page montrerait un résultat que le produit ne livre pas.
+réelle de VirtuAuto ; l'embellir sur la page montrerait un résultat que le produit ne livre pas.
 Seul le décor est étalonné (contraste, jaunes calmés) ; la voiture n'est jamais retouchée. Les
 juges suivants reçoivent cette contrainte. La note « lumière » du chapitre 2 en est plafonnée.
 
@@ -140,7 +140,7 @@ et composition du rendu inchangées).
 | 4 Tarifs | 2 | 4/10 | Plafond assombri, colonnes à filets, « 0 € » aligné | Voiture encore sous les colonnes (contrainte « plein cadre »), colonnes non fermées |
 
 Corrections faites après ces tours, non re-notées ici (notes finales en phase 5) : pied de page
-de l'accueil avec le mot-symbole AutoStudio en texte (le logo image reste à remplacer sur le
+de l'accueil avec le mot-symbole VirtuAuto en texte (le logo image reste à remplacer sur le
 reste du site, hors périmètre), bouton d'en-tête masqué au chapitre 5, tarifs cadrés plus haut
 sans « plein cadre » et avec fondus doux, colonnes fermées, « Le plus choisi » au-dessus du nom,
 recul du contact modéré (l'image n'existe pas au-delà de ses bords), ombre de contact plus

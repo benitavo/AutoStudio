@@ -10,7 +10,7 @@ import { BatchGrid } from '../_home/BatchGrid'
 import { ProblemPairs } from '../_home/ProblemPairs'
 import { Showcase } from '../_home/Showcase'
 
-// What AutoStudio does, feature by feature, each shown on a real output of the editor; the
+// What VirtuAuto does, feature by feature, each shown on a real output of the editor; the
 // captions say what is real and what was made for the demonstration. Costs come from AiFeature.
 // Since the home of 14/12/2026 shows two examples only, the faults of a lot photo and the gallery
 // of every car in every background live here (#exemples, linked from the home).
@@ -18,13 +18,13 @@ export const revalidate = 60
 
 const TITLE = 'Fonctionnalités'
 const DESCRIPTION =
-  "Rendu de showroom à partir d'une photo de parc, votre propre fond et votre logo, retouche en une phrase, lots de vingt photos : tout ce que fait AutoStudio pour vos annonces."
+  "Rendu de showroom à partir d'une photo de parc, votre propre fond et votre logo, retouche en une phrase, lots de vingt photos : tout ce que fait VirtuAuto pour vos annonces."
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/features` },
-  openGraph: { title: `${TITLE} | AutoStudio`, description: DESCRIPTION, url: `${SITE_URL}/features`, type: 'website', images: [{ url: '/features/generation.webp' }] },
+  openGraph: { title: `${TITLE} | VirtuAuto`, description: DESCRIPTION, url: `${SITE_URL}/features`, type: 'website', images: [{ url: '/features/generation.webp' }] },
 }
 
 const SECTIONS = [
@@ -44,7 +44,7 @@ export default async function FeaturesPage() {
     <>
       <PageIntro
         title="Une photo de parc. Une annonce de concession."
-        lead="Tout ce que fait AutoStudio pour vos annonces, montré sur de vrais rendus."
+        lead="Tout ce que fait VirtuAuto pour vos annonces, montré sur de vrais rendus."
       >
         <nav aria-label="Sur cette page" className="mt-8 flex flex-wrap gap-2">
           {SECTIONS.filter(s => !s.video || videoCost != null).map(s => (
@@ -65,18 +65,18 @@ export default async function FeaturesPage() {
             level="h2"
             id="rendu"
             title="Le décor change, la voiture reste."
-            body="Importez la photo prise sur le parc, choisissez un décor : AutoStudio remplace l'arrière-plan en moins d'une minute, avec les ombres et les reflets du nouveau lieu. La carrosserie, les jantes, les vitres et la plaque restent ceux de la photo."
+            body="Importez la photo prise sur le parc, choisissez un décor : VirtuAuto remplace l'arrière-plan en moins d'une minute, avec les ombres et les reflets du nouveau lieu. La carrosserie, les jantes, les vitres et la plaque restent ceux de la photo."
             points={[
               `Quatre décors : ${DECORS.map(d => d.name.toLowerCase()).join(', ')}`,
               'Le cadrage de votre photo est conservé',
               `${renderCost} crédit${renderCost > 1 ? 's' : ''} par rendu, rendu automatiquement si la génération échoue`,
             ]}
-            caption="À gauche, la photo de départ (un exemple généré, pris comme un garagiste le ferait). À droite, le vrai rendu AutoStudio de cette photo, en haute définition."
+            caption="À gauche, la photo de départ (un exemple généré, pris comme un garagiste le ferait). À droite, le vrai rendu VirtuAuto de cette photo, en haute définition."
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/features/generation.webp"
-              alt="Un coupé gris : à gauche la photo prise sur un parc, à droite le rendu AutoStudio dans le showroom du soir"
+              alt="Un coupé gris : à gauche la photo prise sur un parc, à droite le rendu VirtuAuto dans le showroom du soir"
               width={1600}
               height={1200}
               decoding="async"

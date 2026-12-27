@@ -6,7 +6,7 @@ ref: time-to-online
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [stock, usados, organização, stand]
 targetKeyword: tempo de publicação viatura usada
@@ -64,7 +64,7 @@ A preparação estética e as fotografias devem estar ligadas: a viatura sai da 
 
 É aqui que muitos stands perdem dias. "Hoje está a chover", "o showroom está cheio", "não há luz". Com a substituição de fundo, a viatura pode ser fotografada onde estiver, desde que esteja seca, limpa e bem enquadrada: o cenário final é o mesmo para todas.
 
-O AutoStudio trata as vistas exteriores de uma viatura de uma só vez: carrega até vinte fotografias, recebem todas o mesmo cenário (são processadas quatro de cada vez, cerca de cinco minutos para vinte) e faz a transferência de tudo num só ficheiro. As fotografias de interior não têm fundo a substituir e ficam como estão. Antes de publicar, cada imagem é relida para confirmar que a viatura não mudou.
+O VirtuAuto trata as vistas exteriores de uma viatura de uma só vez: carrega até vinte fotografias, recebem todas o mesmo cenário (são processadas quatro de cada vez, cerca de cinco minutos para vinte) e faz a transferência de tudo num só ficheiro. As fotografias de interior não têm fundo a substituir e ficam como estão. Antes de publicar, cada imagem é relida para confirmar que a viatura não mudou.
 
 ### 5. Ter um modelo de anúncio
 
@@ -95,4 +95,4 @@ Pode publicar com as fotografias essenciais e completar no dia seguinte. O que n
 
 ---
 
-*Experimente o AutoStudio com as fotografias de uma viatura que chegou hoje: escolha o cenário e trate todas as vistas exteriores de uma vez. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com as fotografias de uma viatura que chegou hoje: escolha o cenário e trate todas as vistas exteriores de uma vez. As primeiras imagens são grátis, sem cartão bancário.*

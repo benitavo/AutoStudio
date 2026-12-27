@@ -7,7 +7,7 @@
 // origin and still starts with a single "/".
 export function safeCallback(raw: string | null | undefined): string {
   if (!raw || !raw.startsWith('/') || /[\u0000-\u001f\u007f\\]/.test(raw)) return '/app'
-  const base = 'https://autostudio.invalid'
+  const base = 'https://virtuauto.invalid'
   try {
     const url = new URL(raw, base)
     const path = url.pathname + url.search + url.hash

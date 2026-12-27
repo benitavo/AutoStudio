@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-berline.webp
 image_alt: "Four pictures of a white electric fastback saloon: on an outdoor car lot, in a bright showroom, in a black studio and in an evening showroom"
-image_legende: "A white saloon: the starting photo on a lot (a generated example, shot the way a dealer would) and three real AutoStudio renders of it in the bright showroom, black studio and evening showroom."
+image_legende: "A white saloon: the starting photo on a lot (a generated example, shot the way a dealer would) and three real VirtuAuto renders of it in the bright showroom, black studio and evening showroom."
 ---
 
 A virtual showroom is a showroom setting placed around a car after it has been photographed. The car is shot wherever it happens to be, on the forecourt, in the yard, by the workshop, and the background is replaced with a showroom or studio. Done well, the result looks like the car was photographed indoors. Done badly, it looks like a sticker on a poster. A **virtual showroom car background** is only useful if it is believable, and if it is used honestly.
@@ -26,9 +26,9 @@ There are two broad ways to put a car in a new setting:
 1. **Cut-out and paste**: the car is cut out of the original photo and placed on top of a background image. This is quick, but the car often floats, the light does not match and the old reflections remain.
 2. **Generative rendering**: an AI model receives the photo and an instruction to keep the car and replace the environment. It produces a new image where the light, the shadow on the floor and the reflections are consistent with the new setting.
 
-The second approach is what makes a virtual showroom believable at scale. It is what AutoStudio does: the car is kept as photographed, and only the background changes.
+The second approach is what makes a virtual showroom believable at scale. It is what VirtuAuto does: the car is kept as photographed, and only the background changes.
 
-The image at the top of this guide shows the idea: a white saloon photographed on a wet lot (a generated example photo), and three real AutoStudio renders of that same photo in the bright showroom, the black studio and the evening showroom.
+The image at the top of this guide shows the idea: a white saloon photographed on a wet lot (a generated example photo), and three real VirtuAuto renders of that same photo in the bright showroom, the black studio and the evening showroom.
 
 ## What makes it believable
 
@@ -60,7 +60,7 @@ Around the mirrors, antennas, spoilers and through the wheels and windows, the e
 - **An evening showroom** brings warmth and suits premium cars.
 - **Your own showroom**, photographed once, is the most credible of all: buyers who visit see the place they saw in the listing.
 
-AutoStudio offers four backdrops and lets you upload a photo of your own showroom, workshop or yard as the backdrop, kept for next time. Whatever you choose, use one setting consistently. See [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity).
+VirtuAuto offers four backdrops and lets you upload a photo of your own showroom, workshop or yard as the backdrop, kept for next time. Whatever you choose, use one setting consistently. See [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity).
 
 ## Using it honestly
 
@@ -69,7 +69,7 @@ A virtual showroom changes the setting, not the car.
 - **The car must stay exactly as it is**: same paint, wheels, badges, bodywork, defects. The car shown must be the car sold, and misleading images are not allowed in adverts.
 - **Reread every render** against the original photo. A generative model can occasionally reinterpret a detail, such as a badge, a wheel design or a window line. If it does, regenerate or retouch. See [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing).
 - **Say that the background was generated** in the listing.
-- **Keep interior and detail photos real.** In AutoStudio, interior photos are kept as they are.
+- **Keep interior and detail photos real.** In VirtuAuto, interior photos are kept as they are.
 - **Do not suggest premises you do not have.** If you sell from a small yard, using a photo of your own space as the backdrop avoids the question.
 
 > **From the field** Before choosing a house setting, place one light-coloured car and one dark car in each option. A setting that suits both is the one to keep; one that only flatters a single colour will cause problems later.
@@ -98,8 +98,8 @@ Usually because there is no shadow under the car, the light does not match the s
 Yes, as long as the car itself is not changed and the advert is not misleading. Say in the listing that the background was generated.
 
 **Can I use a photo of my own showroom as the background?**
-With AutoStudio, yes: upload a photo of your showroom, workshop or yard once and use it as the backdrop for your cars.
+With VirtuAuto, yes: upload a photo of your showroom, workshop or yard once and use it as the backdrop for your cars.
 
 ---
 
-*Want to see your cars in a virtual showroom? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want to see your cars in a virtual showroom? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

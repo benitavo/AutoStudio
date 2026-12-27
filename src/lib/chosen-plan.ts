@@ -1,5 +1,5 @@
 // The plan a visitor picked on the pricing page, kept in this browser until the account can pay.
-const KEY = 'autostudio-chosen-plan'
+const KEY = 'virtuauto-chosen-plan'
 
 /** The names of ?plan= on /signup (the pricing cards' links). */
 export const PLAN_NAMES: Record<string, string> = { mini: 'Mini', essential: 'Essentiel', pro: 'Pro', business: 'Business' }

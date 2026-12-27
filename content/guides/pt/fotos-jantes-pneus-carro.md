@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/sportive/studio-noir.webp
 image_alt: "Um hatchback desportivo compacto vermelho com jantes pretas num estúdio preto, com grande caixa de luz no teto e chão escuro brilhante"
-image_legende: "Uma imagem AutoStudio do hatchback vermelho no cenário estúdio preto (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). As jantes pretas são as da fotografia de origem."
+image_legende: "Uma imagem VirtuAuto do hatchback vermelho no cenário estúdio preto (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). As jantes pretas são as da fotografia de origem."
 ---
 
 As jantes e os pneus dizem muito sobre uma viatura usada. As jantes dão o carácter: o desenho, a medida, o acabamento. Os pneus dão uma informação prática: quanto tempo até ser preciso trocá-los, e se a viatura foi mantida com cuidado. O comprador olha para os dois, e o vendedor que não os mostra parece ter alguma coisa a esconder.
@@ -77,7 +77,7 @@ O que não se deve fazer é escolher um ângulo que esconde o dano. O comprador 
 
 ## E o novo cenário?
 
-Nas vistas exteriores, as jantes fazem parte da viatura. Se substituir o fundo dessas vistas, a jante tem de ficar exatamente igual: mesmo desenho, mesmo número de raios, mesma cor, mesmos danos. O AutoStudio recebe a instrução de manter a viatura idêntica, jantes incluídas, como as jantes pretas do hatchback da imagem acima. Mas um modelo generativo pode, pontualmente, reinterpretar um pormenor, e as jantes com raios finos são dos elementos mais delicados. Compare sempre as jantes da imagem gerada com as da fotografia original antes de publicar, e gere de novo se algo mudou. O guia para [verificar uma foto de carro editada por IA](/pt/guides/verificar-foto-carro-ia) detalha este controlo.
+Nas vistas exteriores, as jantes fazem parte da viatura. Se substituir o fundo dessas vistas, a jante tem de ficar exatamente igual: mesmo desenho, mesmo número de raios, mesma cor, mesmos danos. O VirtuAuto recebe a instrução de manter a viatura idêntica, jantes incluídas, como as jantes pretas do hatchback da imagem acima. Mas um modelo generativo pode, pontualmente, reinterpretar um pormenor, e as jantes com raios finos são dos elementos mais delicados. Compare sempre as jantes da imagem gerada com as da fotografia original antes de publicar, e gere de novo se algo mudou. O guia para [verificar uma foto de carro editada por IA](/pt/guides/verificar-foto-carro-ia) detalha este controlo.
 
 As fotografias de pormenor das jantes e dos pneus, tiradas de perto, não precisam de novo cenário: ficam como foram tiradas.
 
@@ -98,4 +98,4 @@ Luz lateral, flanco limpo e foco na inscrição. Um pano húmido passado na borr
 
 ---
 
-*Experimente o AutoStudio na fotografia de capa de uma das suas viaturas e compare as jantes com a original: só o fundo muda. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto na fotografia de capa de uma das suas viaturas e compare as jantes com a original: só o fundo muda. As primeiras imagens são grátis, sem cartão bancário.*

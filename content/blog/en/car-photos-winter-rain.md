@@ -6,7 +6,7 @@ ref: winter-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Photos and listings
 tags: [winter, photography, weather, forecourt]
 targetKeyword: car photos in winter
@@ -76,7 +76,7 @@ This is where expectations need to be precise. Replacing the background with a s
 - **a blurred or noisy photo**: a new background around a soft car still looks soft;
 - **reflections of the forecourt** in the paint, which a good renderer will soften to match the new setting but which come from the original photo.
 
-So the rule is simple: get the car clean, dry and sharp, then let the background be changed. AutoStudio works exactly in that order: you upload the forecourt photo, choose a backdrop (or a photo of your own showroom), and only the background changes. If droplets were on the bonnet, they will still be on the bonnet. Our article on [the listing photo mistakes that drive buyers away](/en/blog/car-listing-photo-mistakes) explains why that honesty is in your interest as well as the buyer's.
+So the rule is simple: get the car clean, dry and sharp, then let the background be changed. VirtuAuto works exactly in that order: you upload the forecourt photo, choose a backdrop (or a photo of your own showroom), and only the background changes. If droplets were on the bonnet, they will still be on the bonnet. Our article on [the listing photo mistakes that drive buyers away](/en/blog/car-listing-photo-mistakes) explains why that honesty is in your interest as well as the buyer's.
 
 > **From the field** Keep a dry microfibre and a drying towel in a sealed box by the photo spot. In winter, the last wipe just before the shot is the one that makes the difference.
 
@@ -107,4 +107,4 @@ No. Overcast light is soft and even, which suits cars well. The problem is usual
 
 ---
 
-*Stuck with grey forecourt photos this winter? Try AutoStudio on one of them: your first renders are free, and no card is needed.*
+*Stuck with grey forecourt photos this winter? Try VirtuAuto on one of them: your first renders are free, and no card is needed.*

@@ -6,7 +6,7 @@ ref: photo-mistakes
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Fotografia e anúncios
 tags: [fotografia, anúncio, erros, usados]
 targetKeyword: erros fotos anúncio carro
@@ -25,7 +25,7 @@ A boa notícia é que os **erros nas fotos de anúncio de carro** são quase sem
 
 **O erro:** a viatura está no parque, com outros carros atrás, um contentor, uma vedação, uma obra. O olhar do comprador vai para tudo menos para o carro.
 
-**A solução:** afaste a viatura dos outros veículos e procure um fundo simples (uma parede, um espaço aberto). Se não for possível, substitua o fundo depois. A fotografia acima, um coupé fotografado no parque com outros carros atrás e o chão molhado, é exatamente o caso em que um novo cenário muda tudo. O AutoStudio coloca a viatura num showroom ou num estúdio sem a alterar.
+**A solução:** afaste a viatura dos outros veículos e procure um fundo simples (uma parede, um espaço aberto). Se não for possível, substitua o fundo depois. A fotografia acima, um coupé fotografado no parque com outros carros atrás e o chão molhado, é exatamente o caso em que um novo cenário muda tudo. O VirtuAuto coloca a viatura num showroom ou num estúdio sem a alterar.
 
 ## 2. A viatura cortada
 
@@ -112,4 +112,4 @@ Não. Os filtros alteram as cores e o comprador quer ver a cor real da viatura. 
 
 ---
 
-*Pegue numa das suas fotografias de parque e experimente o AutoStudio: o fundo muda, a viatura não. As primeiras imagens são grátis, sem cartão bancário.*
+*Pegue numa das suas fotografias de parque e experimente o VirtuAuto: o fundo muda, a viatura não. As primeiras imagens são grátis, sem cartão bancário.*

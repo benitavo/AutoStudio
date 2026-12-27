@@ -29,7 +29,7 @@ export function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>AutoStudio — Blog</title>
+    <title>VirtuAuto — Blog</title>
     <description>Conseils terrain pour concessions automobiles.</description>
     <link>${SITE_URL}/blog</link>${items}
   </channel>

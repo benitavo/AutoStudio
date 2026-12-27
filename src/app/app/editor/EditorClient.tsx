@@ -132,11 +132,11 @@ function splitDataUrl(dataUrl: string): { base64: string; mimeType: string } {
 // The dealer's own background (showroom, workshop) is kept on this device so it is there at the
 // next visit. A downscaled JPEG data URI fits easily in localStorage; if the browser refuses
 // (private window, full storage) the background simply lasts for the session.
-const CUSTOM_BG_KEY = 'autostudio-custom-background'
-const LOGO_PREF_KEY = 'autostudio-logo-on-renders'
+const CUSTOM_BG_KEY = 'virtuauto-custom-background'
+const LOGO_PREF_KEY = 'virtuauto-logo-on-renders'
 /** « on » once the dealer asks for the decor behind the glass of his photos of the inside. */
-const INSIDE_PREF_KEY = 'autostudio-decor-inside'
-const TOUR_KEY = 'autostudio-tour-seen'
+const INSIDE_PREF_KEY = 'virtuauto-decor-inside'
+const TOUR_KEY = 'virtuauto-tour-seen'
 // The tour opens by itself only if a first visit is still waiting for its photo after this long:
 // someone who starts at once needs no showing around.
 const TOUR_DELAY_MS = 20_000
@@ -291,7 +291,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setBackgroundSlug('custom')
     try { localStorage.setItem(CUSTOM_BG_KEY, dataUrl) } catch { /* too big or blocked: session only */ }
   }, [tr])
-  useEffect(() => { setMarketingKitSeen(localStorage.getItem('autostudio-marketing-kit-seen') === '1') }, [])
+  useEffect(() => { setMarketingKitSeen(localStorage.getItem('virtuauto-marketing-kit-seen') === '1') }, [])
 
   const selected = selectedIdx !== null ? versions[selectedIdx] : null
 
@@ -633,12 +633,12 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           ...versions.map((v, i) => ({
             id: v.id,
             url: v.url,
-            filename: `autostudio-${v.photo ? `photo-${v.photo}` : `rendu-${i + 1}`}${v.kind === 'retouch' ? '-retouche' : ''}.png`,
+            filename: `virtuauto-${v.photo ? `photo-${v.photo}` : `rendu-${i + 1}`}${v.kind === 'retouch' ? '-retouche' : ''}.png`,
           })),
           ...interiorPhotos.map(p => ({
             id: p.url,
             url: p.url,
-            filename: `autostudio-${isInteriorFileName(p.file.name) ? p.file.name : `interieur-photo-${p.number}${/\.[a-z]+$/i.exec(p.file.name)?.[0] ?? '.jpg'}`}`,
+            filename: `virtuauto-${isInteriorFileName(p.file.name) ? p.file.name : `interieur-photo-${p.number}${/\.[a-z]+$/i.exec(p.file.name)?.[0] ?? '.jpg'}`}`,
           })),
         ],
         (done, total) => setZipProgress({ done, total }),
@@ -801,7 +801,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     if (!url) return
     setZipMessage(null)
     try {
-      await downloadRender({ id: selected.id, url, filename: `autostudio-${backgroundSlug}-${Date.now()}.png` })
+      await downloadRender({ id: selected.id, url, filename: `virtuauto-${backgroundSlug}-${Date.now()}.png` })
     } catch {
       setZipMessage(tr('Le téléchargement a échoué. Réessayez.'))
     }
@@ -838,7 +838,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           <span className="hidden sm:inline">{tr('Tableau de bord')}</span>
         </Link>
         {/* The sidebar carries the logo on a computer; the phone, without sidebar, shows it here. */}
-        <Link href={localizedPath('/', tr.locale)} aria-label={tr('AutoStudio, site public')} className="shrink-0 lg:hidden">
+        <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, site public')} className="shrink-0 lg:hidden">
           <Logo className="h-4 sm:h-5" />
         </Link>
         {/* Turns into a standing "recharge" prompt at 0 rather than a passive "0 crédits" —
@@ -1098,7 +1098,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                     <button
                       onClick={() => {
                         setShowMarketingKit(true)
-                        localStorage.setItem('autostudio-marketing-kit-seen', '1')
+                        localStorage.setItem('virtuauto-marketing-kit-seen', '1')
                         setMarketingKitSeen(true)
                       }}
                       className="relative flex items-center gap-1.5 px-4 py-2 rounded-xl border border-as-line text-as-amber hover:bg-as-cream text-xs font-semibold transition-all"

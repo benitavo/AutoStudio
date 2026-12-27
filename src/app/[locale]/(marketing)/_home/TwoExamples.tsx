@@ -15,7 +15,7 @@ const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string;
     decor: 'showroom-nuit',
     note: trKey('Berline électrique · showroom du soir'),
     beforeAlt: trKey("Photo d'origine : une berline blanche sur un parc d'occasion mouillé"),
-    afterAlt: trKey('Rendu AutoStudio : la même berline dans un showroom du soir, sol brillant, mur de lattes de bois et baies vitrées'),
+    afterAlt: trKey('Rendu VirtuAuto : la même berline dans un showroom du soir, sol brillant, mur de lattes de bois et baies vitrées'),
     sizes: '(min-width: 1280px) 670px, (min-width: 768px) 56vw, calc(100vw - 40px)',
   },
   {
@@ -23,7 +23,7 @@ const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string;
     decor: 'studio-blanc',
     note: trKey('SUV · studio blanc'),
     beforeAlt: trKey("Photo d'origine : un SUV noir sur un parc mouillé, à côté d'un grillage"),
-    afterAlt: trKey('Rendu AutoStudio : le même SUV dans un studio blanc, sol clair'),
+    afterAlt: trKey('Rendu VirtuAuto : le même SUV dans un studio blanc, sol clair'),
     sizes: '(min-width: 1280px) 500px, (min-width: 768px) 42vw, calc(100vw - 40px)',
   },
 ]

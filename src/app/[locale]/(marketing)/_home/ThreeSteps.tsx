@@ -58,7 +58,7 @@ export async function ThreeSteps() {
                   <img key={d.slug} src={`/background/thumb-${d.slug}.webp`} alt="" width={480} height={360} loading="lazy" decoding="async" className="block aspect-[4/3] w-full rounded-img object-cover" />
                 ))}
               </div>
-              <p id="verifications" className={cn(NOTE, 'mt-3')}>{tr('Ce qu’AutoStudio vérifie')}</p>
+              <p id="verifications" className={cn(NOTE, 'mt-3')}>{tr('Ce que VirtuAuto vérifie')}</p>
               <ul aria-labelledby="verifications" className="mt-1.5 space-y-1.5 text-sm">
                 {CHECKS.map(c => (
                   <li key={c} className="flex gap-2"><span className="font-bold text-as-amber" aria-hidden>✓</span>{fr(tr(c))}</li>
@@ -78,7 +78,7 @@ export async function ThreeSteps() {
                 src="/compare/citadine/studio-noir-sm.webp"
                 srcSet="/compare/citadine/studio-noir-md.webp 720w, /compare/citadine/studio-noir-sm.webp 1000w"
                 sizes={SIZES}
-                alt={tr('Rendu AutoStudio de la même citadine dans le décor studio noir')}
+                alt={tr('Rendu VirtuAuto de la même citadine dans le décor studio noir')}
                 width={1000}
                 height={750}
                 loading="lazy"

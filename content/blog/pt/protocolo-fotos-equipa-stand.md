@@ -6,7 +6,7 @@ ref: team-photo-protocol
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Gestão do stand
 tags: [equipa, processo, fotografia, stand]
 targetKeyword: protocolo fotos equipa stand
@@ -90,9 +90,9 @@ O guia sobre [fotografar o tablier e o conta-quilómetros](/pt/guides/foto-tabli
 Indique o que acontece às fotografias depois:
 
 - onde são guardadas (uma pasta por viatura, com a matrícula no nome);
-- que cenário se aplica e a que vistas. Com o AutoStudio, carregam-se todas as vistas de uma viatura de uma vez (até vinte), recebem o mesmo cenário e são transferidas num só ficheiro. As fotografias de interior ficam como estão;
+- que cenário se aplica e a que vistas. Com o VirtuAuto, carregam-se todas as vistas de uma viatura de uma vez (até vinte), recebem o mesmo cenário e são transferidas num só ficheiro. As fotografias de interior ficam como estão;
 - quem relê as imagens antes de publicar, e o que verifica;
-- onde se acrescenta o logótipo (no AutoStudio, fica no kit de marca e é colocado automaticamente no canto escolhido).
+- onde se acrescenta o logótipo (no VirtuAuto, fica no kit de marca e é colocado automaticamente no canto escolhido).
 
 ## 7. A verificação final
 
@@ -128,4 +128,4 @@ Idealmente, uma pessoa diferente de quem fotografou. Um segundo olhar deteta mai
 
 ---
 
-*Integre o AutoStudio no seu protocolo: um cenário fixo para todas as vistas exteriores, aplicado por qualquer pessoa da equipa. As primeiras imagens são grátis, sem cartão bancário.*
+*Integre o VirtuAuto no seu protocolo: um cenário fixo para todas as vistas exteriores, aplicado por qualquer pessoa da equipa. As primeiras imagens são grátis, sem cartão bancário.*

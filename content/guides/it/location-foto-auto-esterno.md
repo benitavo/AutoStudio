@@ -79,7 +79,7 @@ Le soluzioni:
 - **un angolo fisso** del piazzale o del capannone, sempre lo stesso, anche se imperfetto: la coerenza conta più della perfezione;
 - **la sostituzione dello sfondo dopo lo scatto**: fotografi l'auto dove si trova, con cura per l'inquadratura e la luce, e sostituisci lo sfondo.
 
-Con AutoStudio, la seconda soluzione funziona con quattro sfondi (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) o con una foto del tuo spazio come sfondo personale. L'auto resta identica; luce, ombra a terra e riflessi vengono adattati. Le foto di partenza come quelle in cima a questa guida sono esattamente il tipo di immagine da cui si parte. Gli sfondi disponibili sono descritti nella guida sugli [sfondi showroom virtuali](/it/guides/sfondo-showroom-virtuale-foto-auto).
+Con VirtuAuto, la seconda soluzione funziona con quattro sfondi (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) o con una foto del tuo spazio come sfondo personale. L'auto resta identica; luce, ombra a terra e riflessi vengono adattati. Le foto di partenza come quelle in cima a questa guida sono esattamente il tipo di immagine da cui si parte. Gli sfondi disponibili sono descritti nella guida sugli [sfondi showroom virtuali](/it/guides/sfondo-showroom-virtuale-foto-auto).
 
 Anche in questo caso il posto conta: un'auto fotografata in controluce o con un riflesso del fotografo resterà così. Lo sfondo cambia, lo scatto no.
 
@@ -100,4 +100,4 @@ Sì, per la luce, i riflessi e l'inquadratura, che restano quelli dello scatto. 
 
 ---
 
-*Il tuo piazzale non è il posto ideale? Carica una foto scattata lì su AutoStudio e scegli uno sfondo: i primi rendering sono gratuiti, senza carta.*
+*Il tuo piazzale non è il posto ideale? Carica una foto scattata lì su VirtuAuto e scegli uno sfondo: i primi rendering sono gratuiti, senza carta.*

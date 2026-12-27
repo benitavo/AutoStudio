@@ -6,7 +6,7 @@ ref: van-listing
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Fotos y anuncios
 tags: [furgoneta, vehículo comercial, fotos, anuncio]
 targetKeyword: fotos anuncio furgoneta segunda mano
@@ -85,9 +85,9 @@ Golpes en el piso, arañazos laterales, una puerta que roza: fotografíalos. En 
 
 ## El fondo: sobrio y coherente
 
-Para un vehículo comercial, un fondo neutro funciona mejor que un showroom de lujo: un estudio blanco o una nave limpia. La imagen de arriba muestra un render real de AutoStudio de un SUV negro grande en el fondo Estudio blanco (a partir de una foto de ejemplo generada en una campa); el mismo tipo de fondo da un aspecto ordenado y profesional a una furgoneta.
+Para un vehículo comercial, un fondo neutro funciona mejor que un showroom de lujo: un estudio blanco o una nave limpia. La imagen de arriba muestra un render real de VirtuAuto de un SUV negro grande en el fondo Estudio blanco (a partir de una foto de ejemplo generada en una campa); el mismo tipo de fondo da un aspecto ordenado y profesional a una furgoneta.
 
-Si tienes una nave o un taller donde trabajas los vehículos comerciales, también puedes usar una foto de ese lugar como fondo propio. AutoStudio coloca el vehículo en él con luz y sombras coherentes, sin tocar la carrocería. Solo las vistas exteriores llevan nuevo fondo: las fotos de la zona de carga y de la cabina son fotos de interior y se conservan tal cual.
+Si tienes una nave o un taller donde trabajas los vehículos comerciales, también puedes usar una foto de ese lugar como fondo propio. VirtuAuto coloca el vehículo en él con luz y sombras coherentes, sin tocar la carrocería. Solo las vistas exteriores llevan nuevo fondo: las fotos de la zona de carga y de la cabina son fotos de interior y se conservan tal cual.
 
 Lo importante es la coherencia: si vendes varias furgonetas, usa el mismo fondo y el mismo orden en todas. Lo explicamos en [la identidad visual de los anuncios del concesionario](/es/blog/identidad-visual-anuncios-concesionario).
 
@@ -113,4 +113,4 @@ Sí, para las vistas exteriores. Un fondo neutro o tu propia nave da coherencia 
 
 ---
 
-*Sube la foto de tu próxima furgoneta a AutoStudio y prueba un fondo neutro o el de tu propia nave. Los primeros renders son gratis, sin tarjeta.*
+*Sube la foto de tu próxima furgoneta a VirtuAuto y prueba un fondo neutro o el de tu propia nave. Los primeros renders son gratis, sin tarjeta.*

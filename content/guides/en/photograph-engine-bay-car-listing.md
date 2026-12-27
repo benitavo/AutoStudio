@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-sportive.webp
 image_alt: "Four pictures of a red sporty compact hatchback with black wheels: on an outdoor car lot, in a black studio, in a white studio and in a bright showroom"
-image_legende: "A red hatchback: the starting photo on a lot (a generated example, shot the way a dealer would) and three real AutoStudio renders of it in the black studio, white studio and bright showroom."
+image_legende: "A red hatchback: the starting photo on a lot (a generated example, shot the way a dealer would) and three real VirtuAuto renders of it in the black studio, white studio and bright showroom."
 ---
 
 Many listings skip the engine bay altogether. Others include one dark, blurred photo taken from standing height. Yet for a good share of buyers, especially those buying older cars, performance models or anything with a known weak point, the view under the bonnet is one of the first things they want to see. Knowing how to **photograph the engine bay for a car listing** properly means showing a clean, well-lit, honest picture that answers their questions.
@@ -75,7 +75,7 @@ On many electric cars, the front compartment holds storage, the charging cables 
 
 The engine bay photo is condition evidence, like the interior and the odometer. It should stay exactly as taken. No tool should be used to clean up, recolour or tidy an engine bay in a photo.
 
-The exterior views can be presented differently. The image at the top of this guide shows a red hatchback: the starting photo on a lot and three real AutoStudio renders of the same photo in the black studio, the white studio and the bright showroom. The car is unchanged; only the setting differs. If you replace the background of the exterior views, reread every render and say in the listing that the background was generated. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) covers what to look at.
+The exterior views can be presented differently. The image at the top of this guide shows a red hatchback: the starting photo on a lot and three real VirtuAuto renders of the same photo in the black studio, the white studio and the bright showroom. The car is unchanged; only the setting differs. If you replace the background of the exterior views, reread every render and say in the listing that the background was generated. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) covers what to look at.
 
 ## Where the engine photo goes
 
@@ -103,4 +103,4 @@ Shoot in even daylight, avoid flash, raise the exposure slightly and use a small
 
 ---
 
-*Want the exterior views of your next car in a clean studio? Try AutoStudio on one photo: your first renders are free, and no card is needed.*
+*Want the exterior views of your next car in a clean studio? Try VirtuAuto on one photo: your first renders are free, and no card is needed.*

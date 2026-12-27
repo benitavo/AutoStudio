@@ -6,7 +6,7 @@ ref: photo-mistakes
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Fotos y anuncios
 tags: [fotos, anuncio, errores, VO]
 targetKeyword: errores fotos anuncio coche
@@ -27,7 +27,7 @@ La imagen de arriba es una foto de ejemplo generada, tomada como la haría un ve
 
 **Por qué espanta:** el ojo se va al entorno y el coche parece uno más de un recinto desordenado.
 
-**Cómo corregirlo:** elige un rincón despejado, con espacio detrás del coche, o cambia el fondo después. Una herramienta como AutoStudio sustituye solo el entorno (estudio, showroom o una foto de tu propia exposición) y mantiene el coche idéntico.
+**Cómo corregirlo:** elige un rincón despejado, con espacio detrás del coche, o cambia el fondo después. Una herramienta como VirtuAuto sustituye solo el entorno (estudio, showroom o una foto de tu propia exposición) y mantiene el coche idéntico.
 
 ## 2. El coche sin preparar
 
@@ -125,4 +125,4 @@ La de los faros, más o menos a la altura de la cintura. Evita fotografiar desde
 
 ---
 
-*Sube a AutoStudio una foto que hayas hecho en la campa y compara con el render. Los primeros renders son gratis y sin tarjeta.*
+*Sube a VirtuAuto una foto que hayas hecho en la campa y compara con el render. Los primeros renders son gratis y sin tarjeta.*

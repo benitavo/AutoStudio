@@ -6,7 +6,7 @@ ref: used-ev
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Used car sales
 tags: [electric cars, EV, listings, battery]
 targetKeyword: selling a used electric car
@@ -64,7 +64,7 @@ Electric cars are often bought by people who research online for a long time bef
 
 **The cables and port shots** come after the interior, before the documents.
 
-The image at the top of this article is a real AutoStudio render: a white electric saloon placed in the white studio backdrop, with a shadow on the floor and the car itself kept as photographed. A light, clean setting suits the minimalist look of many EVs, but it is a matter of taste. Whichever backdrop you choose, use the same one for the whole exterior set and reread every render against the original before publishing.
+The image at the top of this article is a real VirtuAuto render: a white electric saloon placed in the white studio backdrop, with a shadow on the floor and the car itself kept as photographed. A light, clean setting suits the minimalist look of many EVs, but it is a matter of taste. Whichever backdrop you choose, use the same one for the whole exterior set and reread every render against the original before publishing.
 
 > **From the field** Charge the car before the photo session. A range display showing a high state of charge answers the buyer's first question in one picture, and a nearly flat battery invites the wrong one.
 
@@ -103,4 +103,4 @@ The exterior and interior sets are the same. Add the charging port, the cables, 
 
 ---
 
-*Selling EVs from a busy forecourt? Try AutoStudio on one of your photos to place the car in a clean studio or showroom: your first renders are free, and no card is needed.*
+*Selling EVs from a busy forecourt? Try VirtuAuto on one of your photos to place the car in a clean studio or showroom: your first renders are free, and no card is needed.*

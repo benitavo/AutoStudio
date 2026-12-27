@@ -6,7 +6,7 @@ ref: stock-visual-identity
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Marketing
 tags: [branding, listings, consistency, dealership]
 targetKeyword: dealership listing visual identity
@@ -63,7 +63,7 @@ Consistency usually breaks down in busy weeks, when someone new or someone in a 
 3. **One person who checks** listings before they go live, at least for the first weeks.
 4. **A shared backdrop**: if the background is replaced after the shoot, the same setting is applied to every car whoever took the photos.
 
-That last point is where a tool helps. With AutoStudio, the team chooses one of the four backdrops or uploads a photo of your own showroom once, and every car gets the same setting with consistent light and a shadow on the floor. All the views of one car can be processed as a batch with the same backdrop, so a set of photos taken by any salesperson ends up looking like the work of one. The image at the top of this article is an example: a grey hatchback placed in the bright showroom backdrop.
+That last point is where a tool helps. With VirtuAuto, the team chooses one of the four backdrops or uploads a photo of your own showroom once, and every car gets the same setting with consistent light and a shadow on the floor. All the views of one car can be processed as a batch with the same backdrop, so a set of photos taken by any salesperson ends up looking like the work of one. The image at the top of this article is an example: a grey hatchback placed in the bright showroom backdrop.
 
 > **From the field** Before deciding on a house backdrop, render three very different cars from your stock in each option and put the images side by side. The right choice is usually obvious once you see your own cars in it.
 
@@ -90,4 +90,4 @@ Write down the shot list and the order, mark the parking spot, and apply the sam
 
 ---
 
-*Want one look for all your stock? Try AutoStudio on a few of your cars in the same backdrop: your first renders are free, and no card is needed.*
+*Want one look for all your stock? Try VirtuAuto on a few of your cars in the same backdrop: your first renders are free, and no card is needed.*

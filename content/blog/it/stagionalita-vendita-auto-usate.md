@@ -6,7 +6,7 @@ ref: seasonality
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Marketing
 tags: [stagionalità, usato, stock, marketing]
 targetKeyword: stagionalità vendita auto usate
@@ -72,7 +72,7 @@ Anche le immagini possono seguire la stagione, senza esagerare.
 
 **La luce.** In inverno le giornate corte e il cielo grigio complicano gli scatti all'aperto. L'articolo sulle [foto auto in inverno e con la pioggia](/it/blog/foto-auto-inverno-pioggia) spiega cosa si può correggere dopo e cosa no.
 
-Con AutoStudio puoi scegliere lo sfondo per ogni auto o per ogni serie, o usare il tuo sfondo personale. L'auto resta identica in ogni rendering, e ogni immagine va riletta prima di pubblicarla.
+Con VirtuAuto puoi scegliere lo sfondo per ogni auto o per ogni serie, o usare il tuo sfondo personale. L'auto resta identica in ogni rendering, e ogni immagine va riletta prima di pubblicarla.
 
 > **Dal campo** Due volte all'anno, in primavera e in autunno, guarda il tuo stock con un solo criterio: quali auto entrano nella loro stagione? Sono quelle da fotografare di nuovo, se le foto sono vecchie, e da mettere in evidenza.
 
@@ -93,4 +93,4 @@ Annota per ogni auto venduta il tipo, la data di pubblicazione e la data di vend
 
 ---
 
-*Hai un'auto che entra nella sua stagione? Carica una vista esterna su AutoStudio e provala in uno sfondo nuovo: i primi rendering sono gratuiti, senza carta.*
+*Hai un'auto che entra nella sua stagione? Carica una vista esterna su VirtuAuto e provala in uno sfondo nuovo: i primi rendering sono gratuiti, senza carta.*

@@ -83,7 +83,7 @@ Hide personal details: your name, address and phone number on invoices, and the 
 
 ## A tidier background, if you want one
 
-If your only available spot is a busy street or a cluttered driveway, you can replace the background of the outside photos with a clean studio or showroom setting. AutoStudio does this from a phone photo, keeps the car itself exactly as photographed and only changes what is around it; the free Discovery offer gives free credits every month, with no card needed. Interior photos stay as they are.
+If your only available spot is a busy street or a cluttered driveway, you can replace the background of the outside photos with a clean studio or showroom setting. VirtuAuto does this from a phone photo, keeps the car itself exactly as photographed and only changes what is around it; the free Discovery offer gives free credits every month, with no card needed. Interior photos stay as they are.
 
 Two rules if you do: check every edited photo against the original (wheels, badges, outline), and say in your advert that the background was generated. The car in the photos must be the car the buyer finds when they arrive. See [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing).
 
@@ -111,4 +111,4 @@ It is your choice. Leaving it visible lets buyers check the MOT history; hiding 
 
 ---
 
-*Selling your own car? Try AutoStudio on one of your outside photos for a cleaner background: your first renders are free, and no card is needed.*
+*Selling your own car? Try VirtuAuto on one of your outside photos for a cleaner background: your first renders are free, and no card is needed.*

@@ -83,7 +83,7 @@ In that case, two approaches work:
 1. **Use the best available spot and make it consistent**, accepting some imperfection.
 2. **Shoot wherever is practical and replace the background** with a consistent studio or showroom setting. The location then only needs even light and a clean car; the background and ground are replaced.
 
-AutoStudio does the second: you upload the photo, choose one of the four backdrops or a photo of your own premises, and the car is placed in it with consistent light and a shadow on the floor, while the vehicle itself is kept as photographed. Reread every render and say in the listing that the background was generated. See [virtual showroom backgrounds](/en/guides/virtual-showroom-car-background) and [the car trader without a showroom](/en/blog/car-trader-without-showroom).
+VirtuAuto does the second: you upload the photo, choose one of the four backdrops or a photo of your own premises, and the car is placed in it with consistent light and a shadow on the floor, while the vehicle itself is kept as photographed. Reread every render and say in the listing that the background was generated. See [virtual showroom backgrounds](/en/guides/virtual-showroom-car-background) and [the car trader without a showroom](/en/blog/car-trader-without-showroom).
 
 Even with a replaced background, a good location still helps: even light on the car, no harsh shadows, no strong reflections of clutter in the paint.
 
@@ -109,4 +109,4 @@ Use the best available spot consistently, or photograph wherever is practical an
 
 ---
 
-*No good photo spot on your site? Try AutoStudio on one of your forecourt photos: your first renders are free, and no card is needed.*
+*No good photo spot on your site? Try VirtuAuto on one of your forecourt photos: your first renders are free, and no card is needed.*

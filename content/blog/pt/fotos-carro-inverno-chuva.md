@@ -6,7 +6,7 @@ ref: winter-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Fotografia e anúncios
 tags: [fotografia, inverno, chuva, stand]
 targetKeyword: fotos carro inverno chuva
@@ -54,7 +54,7 @@ Entre as onze e as três, mesmo num dia cinzento, a luz é suficiente para um te
 
 ## O que um novo fundo resolve (e o que não resolve)
 
-Substituir o fundo de uma fotografia tirada num parque molhado é uma das utilizações mais úteis da IA no inverno. O AutoStudio, por exemplo, coloca o carro num showroom ou num estúdio, com uma sombra no chão e reflexos coerentes com o novo cenário. O céu cinzento, o chão encharcado e os carros vizinhos desaparecem.
+Substituir o fundo de uma fotografia tirada num parque molhado é uma das utilizações mais úteis da IA no inverno. O VirtuAuto, por exemplo, coloca o carro num showroom ou num estúdio, com uma sombra no chão e reflexos coerentes com o novo cenário. O céu cinzento, o chão encharcado e os carros vizinhos desaparecem.
 
 **O que um novo fundo resolve:**
 
@@ -101,4 +101,4 @@ Um cenário interior, como um showroom ou um estúdio, apaga completamente a est
 
 ---
 
-*Tem fotografias tiradas no parque à chuva? Experimente o AutoStudio numa delas e veja o resultado num cenário de showroom. As primeiras imagens são grátis, sem cartão bancário.*
+*Tem fotografias tiradas no parque à chuva? Experimente o VirtuAuto numa delas e veja o resultado num cenário de showroom. As primeiras imagens são grátis, sem cartão bancário.*

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-blanc.webp
 image_alt: "A white electric fastback saloon in a white studio with a ceiling light panel and a light floor"
-image_legende: "An AutoStudio render of a white saloon in the white studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). Document photos are not edited this way: they stay as taken, with personal data covered."
+image_legende: "A VirtuAuto render of a white saloon in the white studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot). Document photos are not edited this way: they stay as taken, with personal data covered."
 ---
 
 "Full service history" is one of the most common phrases in used car adverts, and one of the least trusted on its own. Buyers want to see the stamps, the dates, the mileages and the invoices. Photographing them takes a few minutes and turns a claim into evidence. The catch is that these documents are full of personal data: previous owners' names, addresses, phone numbers. Knowing how to **photograph service history documents** means making them readable for the buyer while keeping that data private.
@@ -69,7 +69,7 @@ At the end of the gallery, after the defects. Buyers who get that far are seriou
 
 Document photos are evidence. They should not be edited beyond hiding personal data. Background replacement does not apply to them.
 
-The image at the top of this guide is a real AutoStudio render of a car's exterior: a white saloon in the white studio backdrop. It illustrates the part of a listing that can be presented in a studio setting. The documents for that same car would be photographed as described above and published as taken, with only the personal data covered.
+The image at the top of this guide is a real VirtuAuto render of a car's exterior: a white saloon in the white studio backdrop. It illustrates the part of a listing that can be presented in a studio setting. The documents for that same car would be photographed as described above and published as taken, with only the personal data covered.
 
 ## Special cases
 
@@ -93,4 +93,4 @@ Lay them flat, hold the phone parallel above the page, use daylight without flas
 
 ---
 
-*Documents done, now the exterior? Try AutoStudio on one of your car's outside photos: your first renders are free, and no card is needed.*
+*Documents done, now the exterior? Try VirtuAuto on one of your car's outside photos: your first renders are free, and no card is needed.*

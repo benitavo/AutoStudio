@@ -6,7 +6,7 @@ ref: remote-buyers
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Vente VO
 tags: [vente à distance, livraison, annonce, VO]
 targetKeyword: vendre voiture acheteur à distance
@@ -46,7 +46,7 @@ L'acheteur local se dira « je verrai sur place ». L'acheteur à distance, non.
 
 ### Des photos fidèles avant tout
 
-La présentation compte, mais la fidélité compte plus. Si vous remplacez le décor des vues extérieures, comme dans l'image en tête de cet article (un rendu AutoStudio du SUV dans le Showroom du soir), la voiture doit rester strictement celle de la photo. Relisez chaque rendu et mentionnez le décor généré dans l'annonce : l'acheteur à distance, plus que tout autre, doit pouvoir faire confiance aux images.
+La présentation compte, mais la fidélité compte plus. Si vous remplacez le décor des vues extérieures, comme dans l'image en tête de cet article (un rendu VirtuAuto du SUV dans le Showroom du soir), la voiture doit rester strictement celle de la photo. Relisez chaque rendu et mentionnez le décor généré dans l'annonce : l'acheteur à distance, plus que tout autre, doit pouvoir faire confiance aux images.
 
 ### Des preuves documentaires
 
@@ -94,4 +94,4 @@ Oui, pour un acheteur qui hésite. Il voit la voiture en direct, peut demander d
 
 ---
 
-*Pour des vues extérieures nettes et homogènes qui donnent confiance à distance, essayez AutoStudio sur une de vos photos. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour des vues extérieures nettes et homogènes qui donnent confiance à distance, essayez VirtuAuto sur une de vos photos. Les premiers rendus sont offerts, sans carte bancaire.*

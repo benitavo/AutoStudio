@@ -6,7 +6,7 @@ ref: trade-in-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: The trade
 tags: [part-exchange, trade-in, check-in, workflow]
 targetKeyword: part-exchange photos
@@ -64,7 +64,7 @@ Two things stand between an arrival photo and a listing photo: the state of the 
 
 **The state of the car** is fixed by preparation, not by editing. Dirt, dust, a missing hubcap, wet panels: these are the car, and the photo must show the car as it will be sold. If preparation changes how the car looks, reshoot after it.
 
-**The setting** is a different matter. If the car is clean but the background is a crowded lot, a replaced background is a legitimate fix. AutoStudio places the car in a studio, a showroom or a photo of your own premises and keeps the vehicle as photographed. All the exterior views of one car can be processed together with the same backdrop, and interior photos are left untouched. Reread every render against the car, and say in the advert that the background was generated.
+**The setting** is a different matter. If the car is clean but the background is a crowded lot, a replaced background is a legitimate fix. VirtuAuto places the car in a studio, a showroom or a photo of your own premises and keeps the vehicle as photographed. All the exterior views of one car can be processed together with the same backdrop, and interior photos are left untouched. Reread every render against the car, and say in the advert that the background was generated.
 
 Never use a background change to make a check-in photo look better. The check-in record stays exactly as taken.
 
@@ -97,4 +97,4 @@ Not on the check-in record, which must stay as taken. On listing photos, a repla
 
 ---
 
-*Want your arrival photos ready for the advert? Try AutoStudio on one of them: your first renders are free, and no card is needed.*
+*Want your arrival photos ready for the advert? Try VirtuAuto on one of them: your first renders are free, and no card is needed.*

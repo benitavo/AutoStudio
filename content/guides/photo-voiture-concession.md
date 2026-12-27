@@ -11,7 +11,7 @@ temps_lecture: 7
 auteur: Antoine R.
 image: /guides/images/photo-voiture-concession.webp
 image_alt: "Citadine grise garée le long de la vitrine d’un showroom, sol de pierre clair"
-image_legende: "Un rendu AutoStudio dans le décor showroom lumière (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
+image_legende: "Un rendu VirtuAuto dans le décor showroom lumière (photo de départ : un exemple généré, prise comme un garagiste le ferait sur son parc)."
 ---
 
 Pour un particulier, photographier une voiture est un événement. Pour une concession, c'est une production : chaque véhicule qui entre doit être photographié, et chaque jour sans annonce est un jour de stock qui coûte. La qualité des photos compte, mais la **régularité** compte autant. Voici comment organiser cette production.
@@ -46,7 +46,7 @@ Pour les structures qui en ont un : un résultat constant, mais une manutention 
 
 ### Sur place, puis décor remplacé
 
-La troisième voie : photographier la voiture là où elle est, puis remplacer le décor par un décor unique pour tout le parc. Pas de manutention, pas de local immobilisé, une vitrine homogène quelle que soit la météo. C'est ce que fait AutoStudio, et c'est ce que montre l'image en tête de ce guide. Voir notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
+La troisième voie : photographier la voiture là où elle est, puis remplacer le décor par un décor unique pour tout le parc. Pas de manutention, pas de local immobilisé, une vitrine homogène quelle que soit la météo. C'est ce que fait VirtuAuto, et c'est ce que montre l'image en tête de ce guide. Voir notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
 
 ## La méthode écrite
 
@@ -89,4 +89,4 @@ Si la voiture est nette et la lumière uniforme, le décor peut être remplacé.
 
 ---
 
-*Tout votre parc dans le même décor, quelle que soit la météo : importez une photo dans AutoStudio et voyez le résultat. Premier rendu offert, sans carte bancaire.*
+*Tout votre parc dans le même décor, quelle que soit la météo : importez une photo dans VirtuAuto et voyez le résultat. Premier rendu offert, sans carte bancaire.*

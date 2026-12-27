@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/berline/studio-noir.webp
 image_alt: "Uma berlina elétrica branca de perfil fastback num estúdio preto, com grande caixa de luz no teto e chão escuro brilhante"
-image_legende: "Uma imagem AutoStudio da berlina elétrica branca no cenário estúdio preto (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). O tablier, como todo o interior, fica sempre em fotografia real."
+image_legende: "Uma imagem VirtuAuto da berlina elétrica branca no cenário estúdio preto (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). O tablier, como todo o interior, fica sempre em fotografia real."
 ---
 
 Num anúncio de carro usado, há uma fotografia que o comprador procura quase sempre: a dos quilómetros. Quer confirmar o número que está no texto, e aproveita para ver se há avisos acesos no tablier. Uma fotografia ilegível, tremida ou com um reflexo em cima do número levanta dúvidas que nenhuma descrição apaga.
@@ -83,7 +83,7 @@ O guia sobre [evitar reflexos nas fotos de carros](/pt/guides/evitar-reflexos-fo
 
 ## E o cenário?
 
-As fotografias de interior não têm fundo a substituir: o tablier é fotografado como está. No AutoStudio, as fotografias de interior carregadas num lote são reconhecidas e mantidas tal como foram tiradas, sem consumir créditos. Só as vistas exteriores recebem o novo cenário, como a berlina da imagem acima.
+As fotografias de interior não têm fundo a substituir: o tablier é fotografado como está. No VirtuAuto, as fotografias de interior carregadas num lote são reconhecidas e mantidas tal como foram tiradas, sem consumir créditos. Só as vistas exteriores recebem o novo cenário, como a berlina da imagem acima.
 
 E é bom que seja assim: o conta-quilómetros e o tablier são provas de estado. Devem ficar fotografias reais, nunca editadas para além de um ligeiro ajuste de luz.
 
@@ -107,4 +107,4 @@ Não há fundo a mudar numa fotografia de interior. O tablier fica como foi foto
 
 ---
 
-*Para as vistas exteriores da mesma viatura, experimente o AutoStudio: um cenário limpo, a viatura intacta, o interior mantido tal como está. As primeiras imagens são grátis, sem cartão bancário.*
+*Para as vistas exteriores da mesma viatura, experimente o VirtuAuto: um cenário limpo, a viatura intacta, o interior mantido tal como está. As primeiras imagens são grátis, sem cartão bancário.*

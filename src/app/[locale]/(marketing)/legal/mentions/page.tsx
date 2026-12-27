@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/site-config'
 
 export const metadata: Metadata = {
   title: 'Mentions légales',
-  description: "Mentions légales de l'éditeur du site AutoStudio.",
+  description: "Mentions légales de l'éditeur du site VirtuAuto.",
 }
 
 export default function MentionsLegalesPage() {

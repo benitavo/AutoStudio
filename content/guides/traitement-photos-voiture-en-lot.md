@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-studio-noir.webp
 image_alt: "Grille de quatre voitures dans un studio noir : une berline blanche, une citadine grise, une compacte sportive rouge et un grand SUV noir, grande boîte à lumière au plafond et sol sombre brillant"
-image_legende: "Quatre vrais rendus AutoStudio dans le décor Studio noir (photos de départ : des exemples générés, pris comme sur un parc). Un même décor appliqué à tout le stock donne une vitrine homogène."
+image_legende: "Quatre vrais rendus VirtuAuto dans le décor Studio noir (photos de départ : des exemples générés, pris comme sur un parc). Un même décor appliqué à tout le stock donne une vitrine homogène."
 ---
 
 Une annonce complète compte souvent une quinzaine de photos ou plus. Multipliée par le nombre de voitures qui arrivent chaque semaine, cela représente des centaines d'images à trier, traiter, nommer et publier. Traitées une par une, elles prennent un temps considérable, et les écarts s'accumulent : un décor différent ici, une vue oubliée là. Le **traitement des photos de voiture en lot** consiste à traiter d'un coup toutes les vues d'un véhicule, avec les mêmes réglages.
@@ -57,7 +57,7 @@ Un lot propre au départ évite de payer ou d'attendre pour des images qu'on ne 
 
 Choisissez le décor une fois, pour toutes les vues extérieures de la voiture, et idéalement pour toute la famille de véhicules. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) aide à décider.
 
-Avec AutoStudio, vous déposez toutes les vues d'un véhicule d'un coup, jusqu'à vingt photos. Elles reçoivent le même décor (l'un des quatre proposés, ou votre propre décor) et sont traitées quatre par quatre, soit environ cinq minutes pour vingt photos. Les photos d'intérieur n'ont pas d'arrière-plan à remplacer : elles sont conservées telles quelles, sans crédit utilisé. Si vous avez enregistré un logo, il est placé sur chaque rendu au coin choisi.
+Avec VirtuAuto, vous déposez toutes les vues d'un véhicule d'un coup, jusqu'à vingt photos. Elles reçoivent le même décor (l'un des quatre proposés, ou votre propre décor) et sont traitées quatre par quatre, soit environ cinq minutes pour vingt photos. Les photos d'intérieur n'ont pas d'arrière-plan à remplacer : elles sont conservées telles quelles, sans crédit utilisé. Si vous avez enregistré un logo, il est placé sur chaque rendu au coin choisi.
 
 L'image en tête de ce guide montre le résultat d'un même décor, le Studio noir, appliqué à quatre voitures différentes : la logique est la même à l'échelle d'un stock.
 
@@ -82,7 +82,7 @@ Sur la plupart des plateformes, l'ordre d'import détermine l'ordre d'affichage,
 
 ## Étape 6 : télécharger et archiver
 
-- **téléchargez le lot complet** en une fois : AutoStudio regroupe les rendus dans un seul fichier ;
+- **téléchargez le lot complet** en une fois : VirtuAuto regroupe les rendus dans un seul fichier ;
 - **rangez-les** dans le dossier du véhicule, à côté des photos d'origine ;
 - **gardez les originaux** : ils servent à vérifier, à refaire un rendu dans un autre décor plus tard, ou à répondre à un acheteur.
 
@@ -99,7 +99,7 @@ Si vos plateformes demandent des formats ou des poids particuliers, préparez un
 
 ## Questions fréquentes
 
-**Combien de photos peut-on traiter en lot avec AutoStudio ?**
+**Combien de photos peut-on traiter en lot avec VirtuAuto ?**
 Jusqu'à vingt photos par lot, soit toutes les vues d'un véhicule. Elles reçoivent le même décor et se téléchargent en un seul fichier.
 
 **Les photos d'intérieur sont-elles traitées dans le lot ?**
@@ -110,4 +110,4 @@ Oui. Le traitement est collectif, la relecture est individuelle.
 
 ---
 
-*Déposez toutes les vues de votre prochaine voiture dans AutoStudio, en un seul lot, et récupérez la série complète. Les premiers rendus sont offerts, sans carte bancaire.*
+*Déposez toutes les vues de votre prochaine voiture dans VirtuAuto, en un seul lot, et récupérez la série complète. Les premiers rendus sont offerts, sans carte bancaire.*

@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Fix the render prompt so the car sits square in the room, regenerate every site picture with it, and rebuild the public site and the auth pages on Florelis' "Croquis" layout in AutoStudio's colours.
+**Goal:** Fix the render prompt so the car sits square in the room, regenerate every site picture with it, and rebuild the public site and the auth pages on Florelis' "Croquis" layout in VirtuAuto's colours.
 
 **Architecture:** The perspective fix lives in the product prompt (`buildBackgroundSwapPrompt`), so the site pictures, made by `scripts/marketing/render.ts` with that same prompt, show what customers get. The design is a port of Florelis' croquis components (`Verdia`, `git show origin/main:<path>`) re-tokened `as-*`; the hero drop zone keeps the photo in IndexedDB through sign-up and the editor opens it.
 

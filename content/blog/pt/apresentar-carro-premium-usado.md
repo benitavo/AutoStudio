@@ -6,7 +6,7 @@ ref: premium-cars
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Fotografia e anúncios
 tags: [premium, usados, fotografia, anúncio]
 targetKeyword: apresentar carro premium usado
@@ -56,7 +56,7 @@ O que funciona:
 
 Atenção às viaturas pretas ou muito escuras: num estúdio escuro, a carroçaria funde-se com o fundo. Um cenário mais claro ou mais quente devolve-lhes o volume.
 
-O AutoStudio coloca a viatura num destes cenários a partir de uma fotografia tirada no parque, com sombra e reflexos coerentes, sem alterar a carroçaria, as jantes nem os emblemas. Em viaturas deste valor, a releitura de cada imagem antes de publicar é ainda mais importante: um emblema, um friso ou o desenho de uma jante são pormenores que o comprador vai comparar com a viatura real.
+O VirtuAuto coloca a viatura num destes cenários a partir de uma fotografia tirada no parque, com sombra e reflexos coerentes, sem alterar a carroçaria, as jantes nem os emblemas. Em viaturas deste valor, a releitura de cada imagem antes de publicar é ainda mais importante: um emblema, um friso ou o desenho de uma jante são pormenores que o comprador vai comparar com a viatura real.
 
 ## A sobriedade no texto
 
@@ -106,4 +106,4 @@ Sim, para as vistas exteriores, desde que a viatura fique estritamente idêntica
 
 ---
 
-*Experimente o AutoStudio com uma das suas viaturas premium no cenário showroom noturno e compare com a fotografia original. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com uma das suas viaturas premium no cenário showroom noturno e compare com a fotografia original. As primeiras imagens são grátis, sem cartão bancário.*

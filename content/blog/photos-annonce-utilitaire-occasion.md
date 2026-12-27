@@ -6,7 +6,7 @@ ref: van-listing
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Photo et annonces
 tags: [utilitaire, VUL, annonce, photo]
 targetKeyword: photos annonce utilitaire occasion
@@ -28,7 +28,7 @@ Comme pour toute annonce, la vignette reste un 3/4 avant, véhicule entier, net.
 - **la longueur et la hauteur doivent se lire** : un fourgon court et un fourgon long se ressemblent sur une vignette mal cadrée. Reculez assez pour que tout le gabarit soit visible, sans couper le toit ni l'arrière ;
 - **le marquage** : si l'ancien propriétaire a laissé un lettrage ou des traces d'adhésif, l'acheteur le verra. Retirez-le avant les photos si c'est prévu, sinon montrez-le honnêtement.
 
-Un décor neutre aide un utilitaire blanc à ne pas se perdre dans un parc rempli d'autres utilitaires blancs. L'image en tête de cet article est un rendu AutoStudio d'un véhicule sombre en studio blanc ; pour un fourgon blanc, un décor plus contrasté, comme un studio noir, le détache mieux. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) explique ces arbitrages.
+Un décor neutre aide un utilitaire blanc à ne pas se perdre dans un parc rempli d'autres utilitaires blancs. L'image en tête de cet article est un rendu VirtuAuto d'un véhicule sombre en studio blanc ; pour un fourgon blanc, un décor plus contrasté, comme un studio noir, le détache mieux. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) explique ces arbitrages.
 
 ## Le volume de chargement : la photo qui décide
 
@@ -115,4 +115,4 @@ Oui. Un acheteur professionnel s'y attend, et il préfère les voir en photo plu
 
 ---
 
-*Testez AutoStudio sur les vues extérieures de votre prochain utilitaire : importez la photo prise dans la cour, choisissez un décor et relisez le rendu. Les premiers rendus sont offerts, sans carte bancaire.*
+*Testez VirtuAuto sur les vues extérieures de votre prochain utilitaire : importez la photo prise dans la cour, choisissez un décor et relisez le rendu. Les premiers rendus sont offerts, sans carte bancaire.*

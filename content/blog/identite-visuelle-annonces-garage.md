@@ -6,7 +6,7 @@ ref: stock-visual-identity
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Marketing
 tags: [identité visuelle, annonce, garage, cohérence]
 targetKeyword: identité visuelle annonces garage
@@ -36,7 +36,7 @@ Quand ces quatre éléments sont tenus, l'acheteur qui a vu une de vos annonces 
 
 C'est l'élément le plus visible, et celui où l'on se trompe le plus souvent en voulant varier. Changer de décor à chaque voiture donne une impression de bricolage. La règle qui fonctionne : un décor principal pour l'essentiel du stock, éventuellement un second réservé à une gamme précise (le premium, les utilitaires).
 
-Pour un garage qui photographie sur son parc, le décor de fond change en réalité tous les jours : voitures voisines, météo, heure. C'est là qu'un décor remplacé apporte une cohérence qu'aucune organisation de parc ne garantit. L'image en tête de cet article est un rendu AutoStudio dans le décor Showroom lumière ; appliqué à tout un stock, ce même décor donne une page de résultats homogène.
+Pour un garage qui photographie sur son parc, le décor de fond change en réalité tous les jours : voitures voisines, météo, heure. C'est là qu'un décor remplacé apporte une cohérence qu'aucune organisation de parc ne garantit. L'image en tête de cet article est un rendu VirtuAuto dans le décor Showroom lumière ; appliqué à tout un stock, ce même décor donne une page de résultats homogène.
 
 Vous pouvez aussi utiliser **votre propre décor** : une photo de votre showroom ou de votre atelier, vide, qui sert de fond à toutes les voitures. L'acheteur qui vient sur place reconnaît alors le lieu qu'il a vu en ligne. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) aide à trancher, et notre guide du [fond de showroom pour photo de voiture](/guides/fond-showroom-photo-voiture) explique comment le rendre crédible.
 
@@ -76,7 +76,7 @@ Un logo apposé dans un coin de chaque photo signe l'annonce, surtout quand une 
 Le plus difficile n'est pas de définir une identité visuelle, c'est de la tenir quand trois personnes photographient, que le stock tourne et qu'un vendeur remplace un collègue en congé. Trois outils aident :
 
 - **une procédure écrite**, une page, avec la liste des vues et leur ordre. Notre article sur [le protocole photo d'une équipe de concession](/blog/protocole-photo-equipe-concession) propose une trame ;
-- **un décor enregistré**, qu'on ne choisit pas à chaque fois mais qu'on réutilise. Dans AutoStudio, votre décor personnel et votre logo restent enregistrés pour les voitures suivantes ;
+- **un décor enregistré**, qu'on ne choisit pas à chaque fois mais qu'on réutilise. Dans VirtuAuto, votre décor personnel et votre logo restent enregistrés pour les voitures suivantes ;
 - **un contrôle régulier** de la page de stock : une fois par semaine, regardez vos annonces comme un acheteur. Les écarts sautent aux yeux quand on voit tout ensemble.
 
 > **Retour de terrain** Faites une capture d'écran de votre page de résultats sur la plateforme principale, chaque mois. Posées côte à côte, ces captures montrent si l'identité tient ou si elle se délite.
@@ -102,4 +102,4 @@ Le choix du décor, de l'angle et de l'ordre se fait en une réunion. Le plus lo
 
 ---
 
-*Essayez AutoStudio sur trois voitures de votre stock avec le même décor, ou avec une photo de votre showroom, et regardez-les côte à côte. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur trois voitures de votre stock avec le même décor, ou avec une photo de votre showroom, et regardez-les côte à côte. Les premiers rendus sont offerts, sans carte bancaire.*

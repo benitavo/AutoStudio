@@ -20,7 +20,7 @@ import { localizedPath } from '@/i18n/routing'
 import { LanguageSelect } from '@/components/LanguageSelect'
 import { ADMIN_NAV, PLAN_LABELS, useSignOut } from '@/components/app/account'
 
-const VERIFY_DISMISS_KEY = 'autostudio-verify-reminder-dismissed'
+const VERIFY_DISMISS_KEY = 'virtuauto-verify-reminder-dismissed'
 
 // Non-blocking reminder for accounts that used their one free unverified generation
 // (see /api/background-swap) — everything past that (second render, video, retouch, kit
@@ -188,7 +188,7 @@ export default function AppLayoutClient({
     <div className="min-h-screen bg-as-cream text-as-ink flex">
       {/* Sidebar */}
       <aside className="hidden lg:flex w-[210px] shrink-0 flex-col border-r border-as-line bg-white">
-        <Link href={localizedPath('/', tr.locale)} aria-label={tr('AutoStudio, site public')} className="flex items-center h-16 px-5 border-b border-as-line">
+        <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, site public')} className="flex items-center h-16 px-5 border-b border-as-line">
           <Logo className="h-5" />
         </Link>
 

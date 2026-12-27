@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/suv/studio-noir.webp
 image_alt: "Un grand SUV de luxe noir dans un studio noir, grande boîte à lumière au plafond et sol sombre brillant"
-image_legende: "Un rendu AutoStudio du SUV noir dans le décor Studio noir (photo de départ : un exemple généré, pris comme sur un parc). Les reflets de la carrosserie y suivent la lumière du nouveau décor."
+image_legende: "Un rendu VirtuAuto du SUV noir dans le décor Studio noir (photo de départ : un exemple généré, pris comme sur un parc). Les reflets de la carrosserie y suivent la lumière du nouveau décor."
 ---
 
 Une carrosserie bien lustrée est un miroir. C'est ce qui la rend belle en vrai, et ce qui la rend difficile à photographier : elle renvoie le ciel, les immeubles, les autres voitures du parc et, très souvent, le photographe lui-même. Pour **éviter les reflets sur une photo de voiture**, il ne s'agit pas de les supprimer tous (une carrosserie sans aucun reflet paraît mate et plate), mais de choisir ceux qu'on garde.
@@ -80,7 +80,7 @@ Notre guide de la [photo de voiture sur fond noir](/guides/photo-voiture-fond-no
 
 Quand on change le décor d'une photo, les reflets posent un problème particulier : la carrosserie continue de refléter l'ancien environnement. Une voiture placée dans un studio, mais dont les portières reflètent un parking et des arbres, paraît collée. C'est l'une des raisons pour lesquelles les montages par simple détourage se trahissent, comme l'explique notre article sur [les limites du détourage IA gratuit](/blog/detourage-ia-gratuit-voiture-limites).
 
-AutoStudio recalcule la lumière, l'ombre au sol et les reflets en fonction du nouveau décor. L'image en tête de ce guide montre un SUV noir, photographié sur un parc, rendu dans le Studio noir : les reflets suivent la lumière du studio. Un reflet très marqué sur la photo de départ (un immeuble dans une portière, par exemple) reste plus difficile à traiter qu'un reflet diffus ; c'est pourquoi les techniques de prise de vue ci-dessus gardent tout leur intérêt. Si un reflet gêne sur un rendu, une retouche en une phrase, comme « réduire les reflets sur le pare-brise », peut l'atténuer, sans jamais modifier la voiture.
+VirtuAuto recalcule la lumière, l'ombre au sol et les reflets en fonction du nouveau décor. L'image en tête de ce guide montre un SUV noir, photographié sur un parc, rendu dans le Studio noir : les reflets suivent la lumière du studio. Un reflet très marqué sur la photo de départ (un immeuble dans une portière, par exemple) reste plus difficile à traiter qu'un reflet diffus ; c'est pourquoi les techniques de prise de vue ci-dessus gardent tout leur intérêt. Si un reflet gêne sur un rendu, une retouche en une phrase, comme « réduire les reflets sur le pare-brise », peut l'atténuer, sans jamais modifier la voiture.
 
 > **Retour de terrain** Avant chaque photo, regardez la carrosserie de l'endroit où vous allez vous placer, pas l'écran du téléphone. On voit tout de suite ce qui va se refléter, et il suffit souvent de déplacer la voiture d'un mètre.
 
@@ -97,4 +97,4 @@ Décalez-vous de l'axe du flanc, reculez en utilisant le 2x, et portez des vête
 
 ---
 
-*Essayez AutoStudio sur une photo de voiture sombre : le décor change, et la lumière et les reflets suivent le nouveau décor. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur une photo de voiture sombre : le décor change, et la lumière et les reflets suivent le nouveau décor. Les premiers rendus sont offerts, sans carte bancaire.*

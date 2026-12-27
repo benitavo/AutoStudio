@@ -6,7 +6,7 @@ ref: listing-video
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Photos and listings
 tags: [video, walkaround, listings, smartphone]
 targetKeyword: used car listing video
@@ -75,7 +75,7 @@ The same honesty rule applies as for photos: the video shows the car as it will 
 
 A video does not replace the photo set. Marketplaces display photos in search results, and buyers scroll through galleries far more often than they press play. The photos carry the first impression; the video supports a buyer who is already interested.
 
-That also means the photos need to be right first. AutoStudio does not make videos: it works on still photos, placing the car in a clean studio or showroom setting while keeping the vehicle as photographed. The image at the top of this article is a real AutoStudio render of that kind, a red hatchback in the evening showroom backdrop. For the video itself, a real location filmed honestly is what buyers expect, and there is no need to make it look like a studio. Our guides on [car photography at night](/en/guides/car-photography-at-night) and on [car photo formats for social media](/en/guides/car-photo-sizes-social-media) cover the related photo questions.
+That also means the photos need to be right first. VirtuAuto does not make videos: it works on still photos, placing the car in a clean studio or showroom setting while keeping the vehicle as photographed. The image at the top of this article is a real VirtuAuto render of that kind, a red hatchback in the evening showroom backdrop. For the video itself, a real location filmed honestly is what buyers expect, and there is no need to make it look like a studio. Our guides on [car photography at night](/en/guides/car-photography-at-night) and on [car photo formats for social media](/en/guides/car-photo-sizes-social-media) cover the related photo questions.
 
 ## Frequently asked questions
 
@@ -88,9 +88,9 @@ Long enough to go round the car, show the interior and start the engine, usually
 **Should I talk in the video?**
 If you can do it calmly and factually, yes. Naming the version, the history and any defects in your own voice builds trust.
 
-**Can AutoStudio make the video for me?**
-No. AutoStudio works on photos only: it replaces the background of your still photos and keeps the car unchanged.
+**Can VirtuAuto make the video for me?**
+No. VirtuAuto works on photos only: it replaces the background of your still photos and keeps the car unchanged.
 
 ---
 
-*Before the video, get the photos right. Try AutoStudio on one of your forecourt photos: your first renders are free, and no card is needed.*
+*Before the video, get the photos right. Try VirtuAuto on one of your forecourt photos: your first renders are free, and no card is needed.*

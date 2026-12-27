@@ -6,7 +6,7 @@ ref: facebook-marketplace
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Marketing
 tags: [Facebook, Marketplace, anúncios, stand]
 targetKeyword: facebook marketplace carros profissional
@@ -40,7 +40,7 @@ No Marketplace, a primeira fotografia é praticamente tudo. Aparece num quadrado
 - **um fundo limpo e claro**, que faça a viatura sobressair entre as fotografias de particulares tiradas na garagem ou na rua;
 - **um ângulo de três quartos frontal**, que mostra a frente e o lado ao mesmo tempo.
 
-Um cenário uniforme, como o estúdio branco da imagem acima, destaca-se bem numa grelha cheia de fotografias de rua. O AutoStudio coloca a viatura nesse cenário a partir de uma fotografia de parque, sem alterar a viatura. O guia sobre [formatos de fotos para redes sociais](/pt/guides/formato-fotos-carro-redes-sociais) explica como preparar um enquadramento que resiste ao recorte.
+Um cenário uniforme, como o estúdio branco da imagem acima, destaca-se bem numa grelha cheia de fotografias de rua. O VirtuAuto coloca a viatura nesse cenário a partir de uma fotografia de parque, sem alterar a viatura. O guia sobre [formatos de fotos para redes sociais](/pt/guides/formato-fotos-carro-redes-sociais) explica como preparar um enquadramento que resiste ao recorte.
 
 ## As outras fotografias
 
@@ -104,4 +104,4 @@ Sim, o preço real da viatura, coerente com os outros canais. Preços chamariz g
 
 ---
 
-*Prepare a capa do seu próximo anúncio no Marketplace com o AutoStudio: um fundo limpo que sobressai na grelha, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Prepare a capa do seu próximo anúncio no Marketplace com o VirtuAuto: um fundo limpo que sobressai na grelha, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

@@ -24,13 +24,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = parseLocale((await params).locale) ?? 'fr'
   const tr = await getTr(locale)
   const title = tr('Tarifs')
-  const description = tr("Les prix d'AutoStudio : une offre gratuite chaque mois, des abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo.")
+  const description = tr("Les prix de VirtuAuto : une offre gratuite chaque mois, des abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo.")
   const alternates = localeAlternates('/pricing', locale)
   return {
     title,
     description,
     alternates,
-    openGraph: { title: `${title} | AutoStudio`, description, url: alternates.canonical, type: 'website' },
+    openGraph: { title: `${title} | VirtuAuto`, description, url: alternates.canonical, type: 'website' },
   }
 }
 
@@ -56,8 +56,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     {
       q: tr("Qu'est-ce qu'un crédit ?"),
       a: (videoCost != null
-        ? tr("L'unité de compte d'AutoStudio. Un rendu coûte {0}, une retouche {1}, une vidéo {2} par format. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost), credits(videoCost)])
-        : tr("L'unité de compte d'AutoStudio. Un rendu coûte {0}, une retouche {1}. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost)]))
+        ? tr("L'unité de compte de VirtuAuto. Un rendu coûte {0}, une retouche {1}, une vidéo {2} par format. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost), credits(videoCost)])
+        : tr("L'unité de compte de VirtuAuto. Un rendu coûte {0}, une retouche {1}. Si un rendu échoue, son crédit vous est rendu automatiquement.", [credits(renderCost), credits(retouchCost)]))
         + (presentationCost != null ? ` ${tr('Une vidéo de présentation coûte {0}.', [credits(presentationCost)])}` : '')
         + (presentationCost != null && presentationTextCost != null ? ` ${tr('Le texte affiché sur la vidéo est en option : {0} de plus.', [credits(presentationTextCost)])}` : ''),
     },
@@ -83,7 +83,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     },
     {
       q: tr('Comment se fait le paiement ?'),
-      a: tr("Par carte bancaire, sur la page de paiement sécurisée de Stripe. AutoStudio ne voit ni ne conserve vos numéros de carte. Les factures de votre abonnement sont accessibles depuis la page Facturation de votre espace."),
+      a: tr("Par carte bancaire, sur la page de paiement sécurisée de Stripe. VirtuAuto ne voit ni ne conserve vos numéros de carte. Les factures de votre abonnement sont accessibles depuis la page Facturation de votre espace."),
     },
     {
       q: tr('Vous avez plus de volume ou plusieurs sites ?'),
@@ -146,9 +146,9 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         <SectionHeading id="compare-title" title={tr('Ce que contient chaque forfait.')} />
         {/* relative: the cells' sr-only labels are absolutely positioned and would otherwise escape
             this scroller and widen the whole page on a phone. */}
-        <div role="region" aria-label={tr('Comparatif des forfaits AutoStudio')} tabIndex={0} className="relative mt-10 overflow-x-auto rounded-card border border-as-line">
+        <div role="region" aria-label={tr('Comparatif des forfaits VirtuAuto')} tabIndex={0} className="relative mt-10 overflow-x-auto rounded-card border border-as-line">
           <table className="w-full min-w-[720px] border-collapse text-left text-sm">
-            <caption className="sr-only">{tr('Comparatif des forfaits AutoStudio')}</caption>
+            <caption className="sr-only">{tr('Comparatif des forfaits VirtuAuto')}</caption>
             <thead>
               <tr className="border-b border-as-line bg-as-surface">
                 <th scope="col" className="w-[30%] px-5 py-4 font-semibold text-as-muted">{tr('Forfait')}</th>

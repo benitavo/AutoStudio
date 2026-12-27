@@ -51,7 +51,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-as-line bg-as-cream">
       <PromoBanner ctaHref="/pricing" />
       <div className="page-container flex h-16 items-center justify-between gap-6">
-        <Link href="/" aria-label={tr('AutoStudio, accueil')} className="shrink-0">
+        <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="shrink-0">
           <Logo className="h-5 sm:h-6" />
         </Link>
 

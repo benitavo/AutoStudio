@@ -1,4 +1,4 @@
-# Mise en ligne d'AutoStudio
+# Mise en ligne de VirtuAuto
 
 Ce document dit tout ce qu'il faut régler pour que le site soit entièrement opérationnel, et
 comment le vérifier. Tout se fait dans les tableaux de bord de Vercel, Prisma, Resend, Google Cloud
@@ -63,7 +63,7 @@ la base de test et contient `DEV_AUTH_BYPASS`.
 | `NEXT_PUBLIC_SITE_URL` | La même adresse : liens des emails, sitemap, adresses canoniques. |
 | `GEMINI_API_KEY` | Google AI Studio, aistudio.google.com/apikey, sur un projet avec facturation. |
 | `RESEND_API_KEY` | Resend, API Keys, clé du **même compte** que celui où le domaine est ajouté. |
-| `EMAIL_FROM` | `AutoStudio <noreply@<domaine>>`, une adresse du domaine vérifié dans Resend. Sans elle, les emails ne partent que vers le propriétaire du compte Resend. |
+| `EMAIL_FROM` | `VirtuAuto <noreply@<domaine>>`, une adresse du domaine vérifié dans Resend. Sans elle, les emails ne partent que vers le propriétaire du compte Resend. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Adresse de contact affichée sur les pages légales, réponse des emails, boîte du formulaire. |
 | `STRIPE_SECRET_KEY` | Stripe, mode production, Développeurs, Clés API : `sk_live_…`. |
 | `STRIPE_WEBHOOK_SECRET` | Stripe, Développeurs, Webhooks, l'endpoint du site : `whsec_…` (section 5). |
@@ -71,7 +71,7 @@ la base de test et contient `DEV_AUTH_BYPASS`.
 | `STRIPE_PRICE_PACK_50`, `STRIPE_PRICE_PACK_150`, `STRIPE_PRICE_PACK_400` | Identifiant du prix unique de chaque pack de crédits. |
 | `CRON_SECRET` | Valeur aléatoire longue (`openssl rand -hex 32`). Vercel l'envoie aux tâches planifiées, qui refusent de tourner sans elle. |
 | `SUPERUSER_EMAILS` | Adresses des administrateurs (crédits illimités, pages admin), séparées par des virgules. Comptent seulement une fois l'email vérifié. |
-| `LEGAL_OWNER_NAME` | Nom et prénom de l'entrepreneur individuel qui exploite AutoStudio (mentions légales, CGU). |
+| `LEGAL_OWNER_NAME` | Nom et prénom de l'entrepreneur individuel qui exploite VirtuAuto (mentions légales, CGU). |
 | `LEGAL_TAX_ID` | Son NIF. |
 | `LEGAL_VAT` | Numéro de TVA intracommunautaire, ou la mention d'exonération qui s'applique (art. 53.º CIVA). |
 
@@ -125,7 +125,7 @@ compte à l'équipe Vercel.
    « Application Web ».
    - Origines JavaScript autorisées : `https://<domaine>`
    - URI de redirection autorisés : `https://<domaine>/api/auth/callback/google`
-2. Google Auth Platform, Branding : nom AutoStudio, page d'accueil `https://<domaine>`,
+2. Google Auth Platform, Branding : nom VirtuAuto, page d'accueil `https://<domaine>`,
    confidentialité `https://<domaine>/legal/privacy`, conditions `https://<domaine>/legal/terms`,
    domaine autorisé `<domaine>`. Pas de logo au début : il impose une vérification par Google.
 3. Audience : statut de publication **En production** (en mode Test, seuls les testeurs listés
@@ -148,7 +148,7 @@ En **mode production** :
 3. **Portail client** : Paramètres, Facturation, Portail client : activer le changement de moyen de
    paiement et l'historique des factures. L'annulation se fait aussi depuis l'application
    (`/api/billing/cancel`), quel que soit ce réglage.
-4. **Informations publiques** : nom AutoStudio, adresse de contact, adresse du site, libellé de
+4. **Informations publiques** : nom VirtuAuto, adresse de contact, adresse du site, libellé de
    relevé bancaire.
 
 Si le webhook est cassé, les clients sont quand même crédités au retour du paiement

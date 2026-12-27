@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/showroom-lumiere.webp
 image_alt: "Une compacte sportive rouge aux jantes noires dans un showroom lumineux, grandes baies vitrées, sol clair brillant et panneau mural en bois"
-image_legende: "Un rendu AutoStudio de la compacte sportive dans le décor Showroom lumière (photo de départ : un exemple généré, pris comme sur un parc)."
+image_legende: "Un rendu VirtuAuto de la compacte sportive dans le décor Showroom lumière (photo de départ : un exemple généré, pris comme sur un parc)."
 ---
 
 Leboncoin est l'un des premiers endroits où les acheteurs français cherchent une voiture d'occasion, qu'ils achètent à un particulier ou à un professionnel. La Centrale est l'autre grande référence, plus spécialisée dans l'automobile. Sur l'une comme sur l'autre, les **photos d'une annonce de voiture sur Leboncoin** décident de ce qui compte d'abord : le clic. Une annonce qui n'est pas ouverte ne sera jamais lue, quelle que soit la qualité de son texte et de son prix.
@@ -41,7 +41,7 @@ En petit format, les détails disparaissent. Ce qui reste : la silhouette, la co
 - **un contraste suffisant** entre la voiture et le fond ;
 - **une voiture qui occupe l'essentiel du cadre**, sans être coupée.
 
-L'image en tête de ce guide montre un rendu AutoStudio d'une compacte sportive rouge dans le Showroom lumière : en vignette, la voiture se lit immédiatement. Sur une page de résultats remplie de voitures photographiées sur des parkings, ce type de présentation se remarque.
+L'image en tête de ce guide montre un rendu VirtuAuto d'une compacte sportive rouge dans le Showroom lumière : en vignette, la voiture se lit immédiatement. Sur une page de résultats remplie de voitures photographiées sur des parkings, ce type de présentation se remarque.
 
 ### La marge pour le recadrage
 
@@ -87,7 +87,7 @@ Les principes sont les mêmes : vignette en 3/4 avant, série complète, ordre l
 
 ## Décor remplacé : les règles à suivre
 
-Si vous remplacez le décor de vos photos, comme avec AutoStudio :
+Si vous remplacez le décor de vos photos, comme avec VirtuAuto :
 
 - **la voiture reste strictement identique** : chaque rendu se compare à la photo d'origine (voir notre guide pour [vérifier une photo de voiture retouchée par IA](/guides/verifier-photo-voiture-ia)) ;
 - **le même décor pour toutes les vues extérieures** de l'annonce ;
@@ -109,4 +109,4 @@ Rien n'oblige à photographier la voiture devant un décor réel, mais la voitur
 
 ---
 
-*Préparez la vignette de votre prochaine annonce Leboncoin : importez la photo dans AutoStudio, choisissez un décor et comparez. Les premiers rendus sont offerts, sans carte bancaire.*
+*Préparez la vignette de votre prochaine annonce Leboncoin : importez la photo dans VirtuAuto, choisissez un décor et comparez. Les premiers rendus sont offerts, sans carte bancaire.*

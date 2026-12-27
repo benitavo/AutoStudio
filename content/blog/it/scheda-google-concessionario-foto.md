@@ -6,7 +6,7 @@ ref: google-business-profile
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Marketing
 tags: [Google, scheda attività, concessionario, foto]
 targetKeyword: scheda Google concessionario foto
@@ -55,7 +55,7 @@ Qui la coerenza visiva aiuta molto: se le auto della scheda hanno lo stesso sfon
 
 ## Lo sfondo personale: il tuo showroom dietro ogni auto
 
-Una foto del tuo showroom vuoto, come quella in cima all'articolo, ha un secondo uso. Con AutoStudio puoi caricarla come **sfondo personale**: le auto fotografate sul piazzale vengono collocate in quello spazio, con luce, ombra e riflessi coerenti, e l'auto resta identica. Lo sfondo viene conservato per le volte successive.
+Una foto del tuo showroom vuoto, come quella in cima all'articolo, ha un secondo uso. Con VirtuAuto puoi caricarla come **sfondo personale**: le auto fotografate sul piazzale vengono collocate in quello spazio, con luce, ombra e riflessi coerenti, e l'auto resta identica. Lo sfondo viene conservato per le volte successive.
 
 Il risultato: le foto delle auto sulla scheda Google, sul sito e negli annunci mostrano il tuo vero salone, quello che l'acquirente troverà venendo da te. Dato che lo sfondo è generato a partire da una foto reale, indicalo comunque nelle didascalie o negli annunci. La guida sugli [sfondi showroom virtuali](/it/guides/sfondo-showroom-virtuale-foto-auto) spiega come rendere credibile il risultato.
 
@@ -98,4 +98,4 @@ Sì, ed è una buona idea per la riconoscibilità. Se lo sfondo è generato, ind
 
 ---
 
-*Hai una foto del tuo showroom vuoto? Caricala su AutoStudio come sfondo personale e prova a collocarci una delle tue auto: i primi rendering sono gratuiti, senza carta.*
+*Hai una foto del tuo showroom vuoto? Caricala su VirtuAuto come sfondo personale e prova a collocarci una delle tue auto: i primi rendering sono gratuiti, senza carta.*

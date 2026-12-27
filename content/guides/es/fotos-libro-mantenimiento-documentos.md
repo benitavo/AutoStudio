@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-blanc.webp
 image_alt: "Berlina eléctrica blanca de perfil fastback en un estudio blanco con un panel de luz en el techo y suelo claro"
-image_legende: "Un render de AutoStudio en el fondo Estudio blanco (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Las fotos de documentos, en cambio, no se procesan."
+image_legende: "Un render de VirtuAuto en el fondo Estudio blanco (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Las fotos de documentos, en cambio, no se procesan."
 ---
 
 Un libro de mantenimiento sellado y una carpeta de facturas valen tanto como una buena foto del coche: demuestran que se ha cuidado. Muchos compradores preguntan por ellos antes de desplazarse. Publicar **fotos del libro de mantenimiento y los documentos** en el anuncio responde a esa pregunta de antemano, siempre que sean legibles y que no muestren datos personales que no deben circular.
@@ -86,9 +86,9 @@ Si el comprador vive lejos, prepara también un documento con todas las fotos de
 
 ## Lo que no se procesa
 
-Las fotos de documentos no se suben a una herramienta de cambio de fondo: son pruebas y deben quedarse como son. En AutoStudio, solo las vistas exteriores del coche reciben un nuevo fondo, como en la imagen de arriba, un render de la berlina blanca en el Estudio blanco. Los documentos se fotografían, se ocultan los datos personales y se publican tal cual.
+Las fotos de documentos no se suben a una herramienta de cambio de fondo: son pruebas y deben quedarse como son. En VirtuAuto, solo las vistas exteriores del coche reciben un nuevo fondo, como en la imagen de arriba, un render de la berlina blanca en el Estudio blanco. Los documentos se fotografían, se ocultan los datos personales y se publican tal cual.
 
-Las fotos que subes a AutoStudio solo se usan para hacer tus renders, nunca para entrenar una IA, y los renders que no descargas se borran a los 30 días. Aun así, no hay motivo para subir documentos: no tienen fondo que cambiar.
+Las fotos que subes a VirtuAuto solo se usan para hacer tus renders, nunca para entrenar una IA, y los renders que no descargas se borran a los 30 días. Aun así, no hay motivo para subir documentos: no tienen fondo que cambiar.
 
 ## Preguntas frecuentes
 
@@ -106,4 +106,4 @@ Luz natural indirecta, sin flash, y el móvil paralelo al documento.
 
 ---
 
-*Para las vistas exteriores de tu próximo coche, prueba los fondos de AutoStudio; los documentos se quedan como son. Los primeros renders son gratis, sin tarjeta.*
+*Para las vistas exteriores de tu próximo coche, prueba los fondos de VirtuAuto; los documentos se quedan como son. Los primeros renders son gratis, sin tarjeta.*

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-showroom-nuit.webp
 image_alt: "Grille de quatre voitures dans un showroom du soir : une berline blanche, un coupé gris, une compacte sportive rouge et un grand SUV noir, murs à lames de bois et baies sur un ciel de crépuscule"
-image_legende: "Quatre vrais rendus AutoStudio dans le décor Showroom du soir, chacun à partir d'une photo d'exemple générée prise de jour sur un parc."
+image_legende: "Quatre vrais rendus VirtuAuto dans le décor Showroom du soir, chacun à partir d'une photo d'exemple générée prise de jour sur un parc."
 ---
 
 Une voiture photographiée à la tombée de la nuit, phares allumés, ciel bleu profond derrière elle : c'est l'image des catalogues et des publicités. Sur un téléphone, sur un parc de concession, à 17 h 30 en décembre, le résultat ressemble rarement à cela. La **photo de voiture de nuit** est l'une des plus difficiles à réussir, et pour une annonce, ce n'est pas toujours la bonne idée.
@@ -75,7 +75,7 @@ Elle a sa place sur les réseaux sociaux, pour une publication d'ambiance, plus 
 
 ## L'alternative : le décor Showroom du soir
 
-Si c'est l'ambiance du soir qui vous intéresse, pas la nuit elle-même, il existe une solution plus simple : photographier la voiture de jour, avec une bonne lumière, puis la placer dans un décor de soirée. AutoStudio propose le décor Showroom du soir : lames de bois, lumière chaude, baies vitrées sur un ciel de crépuscule, reflets au sol. L'image en tête de ce guide montre quatre voitures dans ce décor, chacune rendue à partir d'une photo de jour sur un parc (des photos d'exemple générées).
+Si c'est l'ambiance du soir qui vous intéresse, pas la nuit elle-même, il existe une solution plus simple : photographier la voiture de jour, avec une bonne lumière, puis la placer dans un décor de soirée. VirtuAuto propose le décor Showroom du soir : lames de bois, lumière chaude, baies vitrées sur un ciel de crépuscule, reflets au sol. L'image en tête de ce guide montre quatre voitures dans ce décor, chacune rendue à partir d'une photo de jour sur un parc (des photos d'exemple générées).
 
 Les avantages pour une annonce :
 
@@ -101,4 +101,4 @@ Il valorise surtout les véhicules premium, les SUV et les voitures « coup de c
 
 ---
 
-*Obtenez l'ambiance du soir sans attendre la nuit : essayez le décor Showroom du soir d'AutoStudio sur une photo prise de jour. Les premiers rendus sont offerts, sans carte bancaire.*
+*Obtenez l'ambiance du soir sans attendre la nuit : essayez le décor Showroom du soir de VirtuAuto sur une photo prise de jour. Les premiers rendus sont offerts, sans carte bancaire.*

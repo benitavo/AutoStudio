@@ -14,7 +14,7 @@ interface Promo {
   endDate: string
 }
 
-const DISMISS_KEY = 'autostudio-promo-dismissed'
+const DISMISS_KEY = 'virtuauto-promo-dismissed'
 
 // Single source of truth for whether a promo is live is activePromo() in src/lib/pricing.ts —
 // this just renders whatever /api/pricing already decided. Dismissing hides it for the

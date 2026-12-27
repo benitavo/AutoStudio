@@ -6,7 +6,7 @@ ref: trade-in-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [retoma, usados, fotografia, stand]
 targetKeyword: retoma viatura fotos
@@ -79,7 +79,7 @@ Depois da avaliação, a viatura segue o circuito normal: oficina, se necessári
 - **o interior** é refeito, depois da limpeza;
 - **o conta-quilómetros, os pneus e os defeitos não reparados** podem reaproveitar as fotografias de chegada, se forem nítidas e se nada mudou.
 
-Para as vistas exteriores, o sítio importa menos do que se pensa. Uma viatura limpa fotografada no parque, como o SUV da imagem acima, pode ser colocada num cenário uniforme. O AutoStudio substitui o fundo sem mexer na viatura: carroçaria, jantes e matrícula ficam iguais. As imagens são relidas antes de publicar, uma a uma.
+Para as vistas exteriores, o sítio importa menos do que se pensa. Uma viatura limpa fotografada no parque, como o SUV da imagem acima, pode ser colocada num cenário uniforme. O VirtuAuto substitui o fundo sem mexer na viatura: carroçaria, jantes e matrícula ficam iguais. As imagens são relidas antes de publicar, uma a uma.
 
 Uma regra importante: **as fotografias de chegada nunca recebem um novo fundo**. São um registo de estado; alterar o que as rodeia, mesmo só o cenário, retira-lhes valor como prova.
 
@@ -113,4 +113,4 @@ Não é obrigatório, mas é recomendável: torna a avaliação mais transparent
 
 ---
 
-*Quando a retoma estiver preparada, experimente o AutoStudio nas suas vistas exteriores: o mesmo cenário para todas, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Quando a retoma estiver preparada, experimente o VirtuAuto nas suas vistas exteriores: o mesmo cenário para todas, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

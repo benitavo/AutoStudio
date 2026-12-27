@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/coupe/showroom-nuit.webp
 image_alt: "Coupé gran turismo gris con llantas oscuras en un showroom nocturno con paredes de lamas de madera, ventanales con cielo azul de atardecer y reflejos cálidos en el suelo"
-image_legende: "Un render de AutoStudio en el fondo Showroom nocturno (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa)."
+image_legende: "Un render de VirtuAuto en el fondo Showroom nocturno (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa)."
 ---
 
 Las fotos de un anuncio de coche son horizontales. Las redes sociales, cada vez más, son cuadradas o verticales. Al publicar el mismo coche en Instagram, Facebook o TikTok, el recorte automático corta el morro, la trasera o las ruedas. Adaptar el **formato de las fotos de coche para redes sociales** exige pensarlo desde la toma, o al menos al recortar.
@@ -68,10 +68,10 @@ En las historias y los vídeos verticales, la interfaz ocupa la parte superior (
 
 En redes sociales, el coche compite con todo lo que pasa por el feed. Un fondo cuidado marca la diferencia:
 
-- **Showroom nocturno o Estudio negro** para destacar en el feed. La imagen de arriba es un render real de AutoStudio del coupé gris en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa.
+- **Showroom nocturno o Estudio negro** para destacar en el feed. La imagen de arriba es un render real de VirtuAuto del coupé gris en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa.
 - **Estudio blanco o Showroom luminoso** para un estilo más limpio y coherente con los anuncios.
 
-AutoStudio genera los renders en horizontal, como la foto de partida, y en alta definición: hay margen para recortar en cuadrado o en vertical a partir de ellos con tu editor habitual. El coche se mantiene idéntico; solo cambia el fondo.
+VirtuAuto genera los renders en horizontal, como la foto de partida, y en alta definición: hay margen para recortar en cuadrado o en vertical a partir de ellos con tu editor habitual. El coche se mantiene idéntico; solo cambia el fondo.
 
 Indica en la publicación, como en el anuncio, que el fondo es generado.
 
@@ -99,4 +99,4 @@ Un fondo oscuro y cálido o un estudio negro suelen llamar la atención en el fe
 
 ---
 
-*Prepara las fotos de tu próximo coche para redes con un fondo de AutoStudio. Los primeros renders son gratis, sin tarjeta.*
+*Prepara las fotos de tu próximo coche para redes con un fondo de VirtuAuto. Los primeros renders son gratis, sin tarjeta.*

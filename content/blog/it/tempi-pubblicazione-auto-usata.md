@@ -6,7 +6,7 @@ ref: time-to-online
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Vendita usato
 tags: [stock, usato, organizzazione, annunci]
 targetKeyword: tempi pubblicazione auto usata
@@ -63,7 +63,7 @@ Le foto si fanno appena la preparazione è finita, non quando capita. Se il prep
 
 Qui si guadagna molto tempo. Se le foto devono essere perfette al momento dello scatto (luce, sfondo, nessuna auto dietro), si aspetta la giornata giusta e il posto libero. Se invece lo sfondo si sostituisce dopo, le foto si possono fare sul piazzale, subito, anche con il cielo grigio.
 
-Con AutoStudio, carichi tutte le viste esterne dell'auto in una volta sola (fino a venti foto), ricevono lo stesso sfondo e le scarichi in un unico file. Le foto degli interni restano quelle reali. Il procedimento è descritto nella guida per [modificare le foto auto in blocco](/it/guides/modificare-foto-auto-in-blocco). Come sempre, si rilegge ogni immagine prima di pubblicarla.
+Con VirtuAuto, carichi tutte le viste esterne dell'auto in una volta sola (fino a venti foto), ricevono lo stesso sfondo e le scarichi in un unico file. Le foto degli interni restano quelle reali. Il procedimento è descritto nella guida per [modificare le foto auto in blocco](/it/guides/modificare-foto-auto-in-blocco). Come sempre, si rilegge ogni immagine prima di pubblicarla.
 
 ### 5. Scrivere l'annuncio con un modello
 
@@ -106,4 +106,4 @@ Sì, perché elimina l'attesa del posto libero e della luce giusta. L'auto deve 
 
 ---
 
-*Vuoi accorciare il passaggio tra le foto e l'annuncio? Carica le viste di un'auto su AutoStudio e ricevile tutte con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*
+*Vuoi accorciare il passaggio tra le foto e l'annuncio? Carica le viste di un'auto su VirtuAuto e ricevile tutte con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*

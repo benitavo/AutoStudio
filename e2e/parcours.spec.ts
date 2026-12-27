@@ -9,7 +9,7 @@ import { creditsOf, deleteAccount, query, refuseCookies, resetSignupLimit, token
 test.describe.configure({ mode: 'serial' })
 
 const RENDER = process.env.E2E_RENDER === '1'
-const email = `parcours-${Date.now()}@autostudio.local`
+const email = `parcours-${Date.now()}@virtuauto.local`
 const password = 'Parcours-2026'
 const newPassword = 'Nouveau-mdp-2026'
 const fixture = (name: string) => path.join(__dirname, 'fixtures', name)
@@ -69,7 +69,7 @@ test('éditeur : un vrai rendu, un crédit débité, le rendu se télécharge', 
 
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Télécharger' }).first().click()
-  expect((await download).suggestedFilename()).toMatch(/^autostudio-.*\.png$/)
+  expect((await download).suggestedFilename()).toMatch(/^virtuauto-.*\.png$/)
 })
 
 test('email confirmé par le lien reçu', async () => {
@@ -103,12 +103,12 @@ test('bibliothèque : le rendu s’y trouve et se télécharge, ou l’invitatio
   }
   await page.locator('main button img').first().click()
   const link = page.getByRole('link', { name: 'Télécharger' })
-  await expect(link).toHaveAttribute('download', /^autostudio-.*\.png$/)
+  await expect(link).toHaveAttribute('download', /^virtuauto-.*\.png$/)
   // The renders live on another site, where a browser ignores `download`: the click must save the
   // file, not open the picture.
   const saved = page.waitForEvent('download')
   await link.click()
-  expect((await saved).suggestedFilename()).toMatch(/^autostudio-.*\.png$/)
+  expect((await saved).suggestedFilename()).toMatch(/^virtuauto-.*\.png$/)
 })
 
 test('éditeur : les textes d’aide en gris atteignent le contraste AA sur leur fond', async () => {

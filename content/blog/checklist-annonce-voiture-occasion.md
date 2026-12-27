@@ -6,7 +6,7 @@ ref: listing-checklist
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Vente VO
 tags: [annonce, VO, checklist, photo]
 targetKeyword: checklist annonce voiture occasion
@@ -124,4 +124,4 @@ Oui. Une phrase courte dans la description suffit, par exemple « décor des pho
 
 ---
 
-*Pour le bloc photos, essayez AutoStudio sur une de vos voitures : importez la photo prise sur le parc, choisissez un décor, relisez le rendu. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour le bloc photos, essayez VirtuAuto sur une de vos voitures : importez la photo prise sur le parc, choisissez un décor, relisez le rendu. Les premiers rendus sont offerts, sans carte bancaire.*

@@ -6,7 +6,7 @@ ref: dealer-website
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Marketing
 tags: [sito web, concessionario, stock, foto]
 targetKeyword: sito concessionario foto stock
@@ -46,7 +46,7 @@ La [checklist dell'annuncio auto usata](/it/blog/checklist-annuncio-auto-usata) 
 
 ## Le foto: stesse degli annunci, stessa qualità
 
-**Coerenza.** Le foto sul sito devono essere le stesse delle piattaforme: stessa auto, stesso stato, stesso sfondo. Un acquirente che passa dall'annuncio al sito deve riconoscere l'auto al primo sguardo. Se hai scelto uno sfondo unico per lo stock, come lo Studio nero dell'immagine in cima all'articolo (il rendering AutoStudio di un SUV nero), il sito ne beneficia ancora di più: la pagina dello stock sembra un catalogo.
+**Coerenza.** Le foto sul sito devono essere le stesse delle piattaforme: stessa auto, stesso stato, stesso sfondo. Un acquirente che passa dall'annuncio al sito deve riconoscere l'auto al primo sguardo. Se hai scelto uno sfondo unico per lo stock, come lo Studio nero dell'immagine in cima all'articolo (il rendering VirtuAuto di un SUV nero), il sito ne beneficia ancora di più: la pagina dello stock sembra un catalogo.
 
 **Prima foto.** Nella lista dello stock, la prima foto di ogni auto si vede in miniatura, accanto alle altre. Lo stesso tre quarti anteriore, alla stessa distanza, sullo stesso sfondo, rende la pagina ordinata e leggibile. È il principio dell'[identità visiva degli annunci del concessionario](/it/blog/identita-visiva-annunci-concessionario).
 
@@ -82,7 +82,7 @@ Lo stesso vale per i prezzi: un prezzo diverso tra sito e piattaforma genera tel
 
 Il sito è il posto naturale per il tuo marchio. Se aggiungi il logo sulle foto, fallo in modo discreto, sempre nello stesso angolo, e verifica che sia compatibile con le regole delle piattaforme dove usi le stesse immagini. La guida per [aggiungere il logo del concessionario alle foto](/it/guides/logo-concessionario-foto-auto) dà indicazioni su dimensione, posizione e contrasto.
 
-Con AutoStudio il logo si aggiunge una volta nel kit del marchio e viene posizionato su ogni rendering nell'angolo scelto, dal codice e non dall'IA.
+Con VirtuAuto il logo si aggiunge una volta nel kit del marchio e viene posizionato su ogni rendering nell'angolo scelto, dal codice e non dall'IA.
 
 ## Trasparenza sulle immagini
 
@@ -105,4 +105,4 @@ Con un gestionale che sincronizza sito e piattaforme, o con una procedura sempli
 
 ---
 
-*Vuoi uno stock coerente sul sito e sugli annunci? Carica le foto di un'auto su AutoStudio e scegli lo sfondo per tutto lo stock: i primi rendering sono gratuiti, senza carta.*
+*Vuoi uno stock coerente sul sito e sugli annunci? Carica le foto di un'auto su VirtuAuto e scegli lo sfondo per tutto lo stock: i primi rendering sono gratuiti, senza carta.*

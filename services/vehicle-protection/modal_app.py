@@ -1,4 +1,4 @@
-"""AutoStudio vehicle protection: the car comes back exactly as photographed.
+"""VirtuAuto vehicle protection: the car comes back exactly as photographed.
 
 A background swap asks Gemini to leave the vehicle untouched, and it mostly does — but a
 generator redraws every pixel, so badges, wheel spokes, the grille or the plate can drift.
@@ -291,13 +291,13 @@ def web():
         except ValueError as exc:
             raise HTTPException(status_code=400, detail=str(exc)) from exc
         except Exception as exc:
-            # Reason in the body: the AutoStudio route records why nothing was restored.
+            # Reason in the body: the VirtuAuto route records why nothing was restored.
             print(f"[vehicle-protection] skipped: {type(exc).__name__}: {exc}")
             raise HTTPException(status_code=422, detail=str(exc)[:200]) from exc
 
     @api.post("/warmup")
     async def warmup(request: Request):
-        """Loads the models; called by AutoStudio when a render starts, to hide the cold start."""
+        """Loads the models; called by VirtuAuto when a render starts, to hide the cold start."""
         if not _authorized(request):
             raise HTTPException(status_code=401, detail="Unauthorized")
         load_models()

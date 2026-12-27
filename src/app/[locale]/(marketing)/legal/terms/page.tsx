@@ -5,7 +5,7 @@ import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/site-config'
 
 export const metadata: Metadata = {
   title: 'Conditions générales',
-  description: "Conditions générales d'utilisation et de vente d'AutoStudio.",
+  description: "Conditions générales d'utilisation et de vente de VirtuAuto.",
 }
 
 export default function TermsPage() {
@@ -13,7 +13,7 @@ export default function TermsPage() {
     <LegalPageLayout title="Conditions générales d'utilisation et de vente" updated="10 octobre 2026">
       <LegalSection n="1" title="Éditeur">
         <p>
-          AutoStudio est exploité par une entreprise individuelle
+          VirtuAuto est exploité par une entreprise individuelle
           {LEGAL_ENTITY.ownerName && <> ({LEGAL_ENTITY.ownerName})</>}.
         </p>
         {LEGAL_ENTITY.taxId && <p>NIF : {LEGAL_ENTITY.taxId}</p>}
@@ -30,7 +30,7 @@ export default function TermsPage() {
 
       <LegalSection n="2" title="Objet du service">
         <p>
-          AutoStudio est une plateforme SaaS destinée aux professionnels de l&apos;automobile permettant, grâce à
+          VirtuAuto est une plateforme SaaS destinée aux professionnels de l&apos;automobile permettant, grâce à
           l&apos;intelligence artificielle, de remplacer l&apos;arrière-plan de photographies de véhicules fournies par
           l&apos;utilisateur, de retoucher ces rendus et d&apos;en tirer des contenus marketing (vidéos courtes, textes
           pour les réseaux sociaux).
@@ -38,7 +38,7 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection n="3" title="Acceptation">
-        <p>L&apos;utilisation d&apos;AutoStudio implique l&apos;acceptation sans réserve des présentes conditions.</p>
+        <p>L&apos;utilisation de VirtuAuto implique l&apos;acceptation sans réserve des présentes conditions.</p>
         <p>Si l&apos;utilisateur n&apos;accepte pas ces conditions, il ne doit pas utiliser le service.</p>
       </LegalSection>
 
@@ -50,7 +50,7 @@ export default function TermsPage() {
           <li>de toute activité réalisée depuis son compte.</li>
         </ul>
         <p>
-          AutoStudio peut suspendre ou supprimer un compte en cas de fraude, d&apos;utilisation abusive, de tentative
+          VirtuAuto peut suspendre ou supprimer un compte en cas de fraude, d&apos;utilisation abusive, de tentative
           de piratage ou de violation des présentes conditions.
         </p>
       </LegalSection>
@@ -60,13 +60,13 @@ export default function TermsPage() {
         <ul>
           <li>disposer des droits nécessaires sur les photographies importées ;</li>
           <li>ne pas importer de contenus illicites, diffamatoires, haineux ou portant atteinte aux droits de tiers ;</li>
-          <li>utiliser AutoStudio uniquement dans un cadre légal.</li>
+          <li>utiliser VirtuAuto uniquement dans un cadre légal.</li>
         </ul>
         <p>Il est interdit de tenter de contourner les limitations techniques ou de perturber le fonctionnement du service.</p>
       </LegalSection>
 
       <LegalSection n="6" title="Intelligence artificielle">
-        <p>AutoStudio utilise notamment les modèles d&apos;intelligence artificielle de Google Gemini afin de générer les contenus demandés.</p>
+        <p>VirtuAuto utilise notamment les modèles d&apos;intelligence artificielle de Google Gemini afin de générer les contenus demandés.</p>
         <p>Les résultats produits sont générés automatiquement et peuvent contenir des erreurs, imprécisions ou différences par rapport aux attentes.</p>
         <p>
           Avant toute publication, l&apos;utilisateur vérifie que chaque rendu représente fidèlement le véhicule
@@ -77,7 +77,7 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection n="7" title="Propriété intellectuelle">
-        <p>AutoStudio demeure propriétaire :</p>
+        <p>VirtuAuto demeure propriétaire :</p>
         <ul>
           <li>du logiciel ;</li>
           <li>du site internet ;</li>
@@ -102,12 +102,12 @@ export default function TermsPage() {
 
       <LegalSection n="9" title="Paiement">
         <p>Les paiements sont traités exclusivement par Stripe.</p>
-        <p>AutoStudio n&apos;a jamais accès aux numéros de cartes bancaires.</p>
+        <p>VirtuAuto n&apos;a jamais accès aux numéros de cartes bancaires.</p>
         <p>En cas d&apos;échec de paiement, l&apos;accès aux fonctionnalités payantes peut être suspendu.</p>
       </LegalSection>
 
       <LegalSection n="10" title="Disponibilité">
-        <p>AutoStudio s&apos;efforce d&apos;assurer une disponibilité maximale.</p>
+        <p>VirtuAuto s&apos;efforce d&apos;assurer une disponibilité maximale.</p>
         <p>Toutefois, aucune disponibilité permanente n&apos;est garantie.</p>
         <p>Des interruptions peuvent intervenir pour :</p>
         <ul>
@@ -119,7 +119,7 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection n="11" title="Limitation de responsabilité">
-        <p>Dans les limites autorisées par la loi, AutoStudio ne pourra être tenu responsable notamment :</p>
+        <p>Dans les limites autorisées par la loi, VirtuAuto ne pourra être tenu responsable notamment :</p>
         <ul>
           <li>des pertes d&apos;exploitation ;</li>
           <li>de la perte de clientèle ;</li>
@@ -127,11 +127,11 @@ export default function TermsPage() {
           <li>de l&apos;usage des rendus par l&apos;utilisateur, notamment dans ses annonces ;</li>
           <li>de pertes indirectes ou immatérielles.</li>
         </ul>
-        <p>La responsabilité maximale d&apos;AutoStudio est limitée au montant effectivement payé par l&apos;utilisateur au cours des douze derniers mois.</p>
+        <p>La responsabilité maximale de VirtuAuto est limitée au montant effectivement payé par l&apos;utilisateur au cours des douze derniers mois.</p>
       </LegalSection>
 
       <LegalSection n="12" title="Protection des données">
-        <p>AutoStudio respecte le Règlement Général sur la Protection des Données (RGPD).</p>
+        <p>VirtuAuto respecte le Règlement Général sur la Protection des Données (RGPD).</p>
         <p>Les données peuvent comprendre notamment :</p>
         <ul>
           <li>nom ;</li>
@@ -148,11 +148,11 @@ export default function TermsPage() {
       <LegalSection n="13" title="Utilisation des images">
         <p>Les images envoyées par l&apos;utilisateur sont utilisées uniquement afin de produire les rendus demandés.</p>
         <p>Selon la fonctionnalité utilisée, elles peuvent être transmises de manière sécurisée à Google Gemini pour permettre la génération des contenus.</p>
-        <p>AutoStudio ne revendique aucun droit de propriété sur les photographies importées.</p>
+        <p>VirtuAuto ne revendique aucun droit de propriété sur les photographies importées.</p>
       </LegalSection>
 
       <LegalSection n="14" title="Prestataires">
-        <p>AutoStudio utilise différents prestataires techniques, notamment :</p>
+        <p>VirtuAuto utilise différents prestataires techniques, notamment :</p>
         <ul>
           <li>Google Gemini pour la génération de contenus IA ;</li>
           <li>Stripe pour les paiements ;</li>
@@ -184,7 +184,7 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection n="17" title="Cookies">
-        <p>AutoStudio utilise des cookies afin :</p>
+        <p>VirtuAuto utilise des cookies afin :</p>
         <ul>
           <li>d&apos;assurer le fonctionnement du site ;</li>
           <li>de maintenir la session utilisateur ;</li>
@@ -198,12 +198,12 @@ export default function TermsPage() {
       </LegalSection>
 
       <LegalSection n="18" title="Sécurité">
-        <p>AutoStudio met en œuvre des mesures techniques et organisationnelles raisonnables afin de protéger les données contre toute perte, accès non autorisé ou divulgation.</p>
-        <p>Aucun système informatique ne pouvant garantir une sécurité absolue, AutoStudio ne peut toutefois garantir une protection totale contre tous les risques.</p>
+        <p>VirtuAuto met en œuvre des mesures techniques et organisationnelles raisonnables afin de protéger les données contre toute perte, accès non autorisé ou divulgation.</p>
+        <p>Aucun système informatique ne pouvant garantir une sécurité absolue, VirtuAuto ne peut toutefois garantir une protection totale contre tous les risques.</p>
       </LegalSection>
 
       <LegalSection n="19" title="Suspension ou résiliation">
-        <p>AutoStudio peut suspendre immédiatement un compte en cas :</p>
+        <p>VirtuAuto peut suspendre immédiatement un compte en cas :</p>
         <ul>
           <li>d&apos;utilisation frauduleuse ;</li>
           <li>de tentative de piratage ;</li>

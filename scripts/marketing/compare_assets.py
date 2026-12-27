@@ -1,6 +1,6 @@
 """Pictures of the home page's before/after comparator (chapter 3), public/compare/.
 
-For each sample car: the "before" photo, and AutoStudio's real render of it on each of the
+For each sample car: the "before" photo, and VirtuAuto's real render of it on each of the
 editor's four backgrounds (render.ts, the product's prompt and model, 2K), warped onto the photo's
 frame (same similarity fit as prepare_v2.py). The comparator slides one over the other, so a
 render is only kept if the car did not move: the fit must be a pure downscale by the photo/render

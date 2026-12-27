@@ -96,7 +96,7 @@ Beaucoup de garages n'ont ni la place ni l'arrière-plan pour un emplacement id�
 - une lumière correcte sur la carrosserie ;
 - une voiture propre et sèche.
 
-L'arrière-plan et le sol, eux, peuvent être remplacés. Avec AutoStudio, la voiture photographiée sur le parc est placée dans un showroom, un studio ou une photo de votre propre lieu, avec une ombre au sol et des reflets cohérents. Les quatre photos de l'image en tête de ce guide sont justement le type de photo de départ que l'outil transforme. Notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture) compare les méthodes, et notre article pour les [marchands VO sans showroom](/blog/marchand-vo-sans-showroom) traite du cas des petites structures.
+L'arrière-plan et le sol, eux, peuvent être remplacés. Avec VirtuAuto, la voiture photographiée sur le parc est placée dans un showroom, un studio ou une photo de votre propre lieu, avec une ombre au sol et des reflets cohérents. Les quatre photos de l'image en tête de ce guide sont justement le type de photo de départ que l'outil transforme. Notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture) compare les méthodes, et notre article pour les [marchands VO sans showroom](/blog/marchand-vo-sans-showroom) traite du cas des petites structures.
 
 > **Retour de terrain** Avant de choisir un emplacement, photographiez une même voiture à trois endroits différents du parc, à la même heure. Comparez les trois photos sur un écran : le bon emplacement est souvent évident, et rarement celui qu'on utilisait.
 
@@ -113,4 +113,4 @@ Oui, autant que possible. Un lieu fixe donne des photos cohérentes et simplifie
 
 ---
 
-*Votre parc n'a pas d'emplacement idéal ? Essayez AutoStudio sur une photo prise là où la voiture se trouve, et choisissez un décor. Les premiers rendus sont offerts, sans carte bancaire.*
+*Votre parc n'a pas d'emplacement idéal ? Essayez VirtuAuto sur une photo prise là où la voiture se trouve, et choisissez un décor. Les premiers rendus sont offerts, sans carte bancaire.*

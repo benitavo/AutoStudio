@@ -11,7 +11,7 @@
 // otherwise reload forever. One attempt per minute, and none at all if storage is unavailable to
 // record the attempt — a stuck page is bad, an endlessly reloading one is worse.
 const SCRIPT = `(function(){
-  var KEY = 'autostudio_chunk_reload_at', MIN = 60000;
+  var KEY = 'virtuauto_chunk_reload_at', MIN = 60000;
   var RE = /ChunkLoadError|Loading chunk [\\w-]+ failed|Loading CSS chunk|Failed to fetch dynamically imported module/i;
   function recover(reason) {
     var text = reason && reason.name ? reason.name + ' ' + reason.message : String(reason || '');

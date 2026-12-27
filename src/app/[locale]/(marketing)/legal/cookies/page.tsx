@@ -5,7 +5,7 @@ import { CONTACT_EMAIL } from '@/lib/site-config'
 
 export const metadata: Metadata = {
   title: 'Politique de cookies',
-  description: 'Quels cookies AutoStudio utilise et pourquoi.',
+  description: 'Quels cookies VirtuAuto utilise et pourquoi.',
 }
 
 export default function CookiesPage() {
@@ -22,7 +22,7 @@ export default function CookiesPage() {
         <ul>
           <li>
             <strong>Nécessaires</strong> (toujours actifs) : session de connexion et sécurité (Auth.js), et
-            mémorisation de vos choix de cookies (<code>autostudio_consent</code>, 6 mois).
+            mémorisation de vos choix de cookies (<code>virtuauto_consent</code>, 6 mois).
           </li>
           <li>
             <strong>Mesure d&apos;audience</strong> (avec consentement) : PostHog, pour les statistiques de visite et
@@ -36,7 +36,7 @@ export default function CookiesPage() {
       </LegalSection>
 
       <LegalSection title="Pourquoi nous utilisons des cookies">
-        <p>AutoStudio utilise des cookies afin :</p>
+        <p>VirtuAuto utilise des cookies afin :</p>
         <ul>
           <li>d&apos;assurer le fonctionnement du site ;</li>
           <li>de maintenir la session utilisateur ;</li>

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-noir.webp
 image_alt: "Compacto deportivo rojo con llantas negras en un estudio negro con una gran caja de luz en el techo y suelo oscuro brillante"
-image_legende: "Un render de AutoStudio en el fondo Estudio negro (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Las llantas negras son las de la foto original."
+image_legende: "Un render de VirtuAuto en el fondo Estudio negro (foto de partida: un ejemplo generado, tomado como lo haría un vendedor en la campa). Las llantas negras son las de la foto original."
 ---
 
 Las llantas son uno de los primeros detalles que mira un comprador, y los neumáticos uno de los primeros gastos que calcula. Una llanta rozada o un neumático gastado se descuentan del precio; uno nuevo de buena marca es un argumento. Hacer bien las **fotos de las llantas y los neumáticos del coche** permite mostrar lo bueno y lo menos bueno con claridad, y evitar discusiones en la visita.
@@ -82,7 +82,7 @@ En las fotos de tres cuartos y de perfil, las llantas son muy visibles. Algunos 
 - **Coche bien aparcado**, sin la rueda contra un bordillo.
 - **Mismo giro de ruedas** en todos los coches del stock, para la coherencia.
 
-Si cambias el fondo de las vistas exteriores con una herramienta de IA, revisa las llantas en cada render: dibujo, número de radios, color, logotipo central. AutoStudio está configurado para mantener el coche idéntico, llantas incluidas, pero cualquier modelo generativo puede reinterpretar un detalle de vez en cuando. Si una llanta no coincide, repite el render. La guía para [revisar una foto de coche editada con IA](/es/guides/revisar-foto-coche-ia) da la lista completa.
+Si cambias el fondo de las vistas exteriores con una herramienta de IA, revisa las llantas en cada render: dibujo, número de radios, color, logotipo central. VirtuAuto está configurado para mantener el coche idéntico, llantas incluidas, pero cualquier modelo generativo puede reinterpretar un detalle de vez en cuando. Si una llanta no coincide, repite el render. La guía para [revisar una foto de coche editada con IA](/es/guides/revisar-foto-coche-ia) da la lista completa.
 
 Las fotos de detalle de llantas y neumáticos son pruebas de estado: publícalas tal como son, sin fondo cambiado.
 
@@ -109,4 +109,4 @@ No debería. Revisa siempre las llantas en cada render y repítelo si algo no co
 
 ---
 
-*Sube a AutoStudio una vista exterior de tu próximo coche y comprueba que las llantas quedan idénticas. Los primeros renders son gratis, sin tarjeta.*
+*Sube a VirtuAuto una vista exterior de tu próximo coche y comprueba que las llantas quedan idénticas. Los primeros renders son gratis, sin tarjeta.*

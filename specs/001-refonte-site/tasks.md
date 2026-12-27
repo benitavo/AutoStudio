@@ -5,7 +5,7 @@
 ## Préparation
 
 - [x] T001 Branche locale `refonte/site-vendeur` depuis `main`
-- [x] T002 Base Postgres locale `autostudio`, `.env.local` (base locale, emails journalisés, pas de contournement d'authentification), migrations et compte de démonstration
+- [x] T002 Base Postgres locale `virtuauto`, `.env.local` (base locale, emails journalisés, pas de contournement d'authentification), migrations et compte de démonstration
 - [x] T003 Captures de référence du site actuel et des sites concurrents, 1440 et 390 px
 
 ## Système visuel et site public

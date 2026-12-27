@@ -6,7 +6,7 @@ ref: aging-stock
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Venta VO
 tags: [stock VO, rotación, anuncios, precio]
 targetKeyword: relanzar coche ocasión sin vender
@@ -50,7 +50,7 @@ Es el cambio más barato y a menudo el más eficaz. El comprador que ha visto la
 
 ## Paso 4: un nuevo fondo
 
-Cambiar el entorno de las fotos exteriores da al anuncio un aspecto nuevo sin repetir toda la sesión. Con AutoStudio subes las fotos existentes, eliges otro fondo (por ejemplo Showroom nocturno en lugar de Estudio blanco) y todas las vistas exteriores lo reciben juntas. El coche se mantiene idéntico. La imagen de arriba es un render real de AutoStudio: el compacto gris en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa.
+Cambiar el entorno de las fotos exteriores da al anuncio un aspecto nuevo sin repetir toda la sesión. Con VirtuAuto subes las fotos existentes, eliges otro fondo (por ejemplo Showroom nocturno en lugar de Estudio blanco) y todas las vistas exteriores lo reciben juntas. El coche se mantiene idéntico. La imagen de arriba es un render real de VirtuAuto: el compacto gris en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa.
 
 Un matiz: si toda tu gama usa el mismo fondo, cambiarlo para un solo coche rompe la coherencia. En ese caso, cambia la primera foto y el ángulo, o reserva un segundo fondo para los relanzamientos. Ver [la identidad visual de los anuncios del concesionario](/es/blog/identidad-visual-anuncios-concesionario).
 
@@ -92,4 +92,4 @@ Depende de las normas de cada plataforma; algunas lo consideran duplicado. Consu
 
 ---
 
-*Sube a AutoStudio las fotos de ese coche que no se mueve y pruébalo en otro fondo. Los primeros renders son gratis, sin tarjeta.*
+*Sube a VirtuAuto las fotos de ese coche que no se mueve y pruébalo en otro fondo. Los primeros renders son gratis, sin tarjeta.*

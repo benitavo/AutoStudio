@@ -6,7 +6,7 @@ ref: google-business-profile
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Marketing
 tags: [Google, perfil de empresa, fotos, concesionario]
 targetKeyword: perfil google concesionario fotos
@@ -38,7 +38,7 @@ Desde la calle, de día, con el rótulo legible. Es la foto que ayuda a reconoce
 
 Una vista general de la zona donde están los coches: ordenada, con los coches limpios y bien alineados. Si tienes una exposición cubierta, también vacía o con pocos coches, para que se vea el espacio.
 
-La imagen de arriba es precisamente ese tipo de foto: un showroom de concesionario vacío, con su fachada acristalada y sus lamas de madera. Una foto así sirve dos veces: en el perfil de Google, y como fondo propio en AutoStudio para colocar en ella las fotos de tus coches.
+La imagen de arriba es precisamente ese tipo de foto: un showroom de concesionario vacío, con su fachada acristalada y sus lamas de madera. Una foto así sirve dos veces: en el perfil de Google, y como fondo propio en VirtuAuto para colocar en ella las fotos de tus coches.
 
 ### El interior: recepción y zona de atención
 
@@ -98,4 +98,4 @@ No hay una frecuencia oficial. Una revisión mensual y fotos nuevas cuando algo 
 
 ---
 
-*Fotografía tu exposición vacía, súbela a AutoStudio como fondo propio y coloca en ella tu próximo coche. Los primeros renders son gratis, sin tarjeta.*
+*Fotografía tu exposición vacía, súbela a VirtuAuto como fondo propio y coloca en ella tu próximo coche. Los primeros renders son gratis, sin tarjeta.*

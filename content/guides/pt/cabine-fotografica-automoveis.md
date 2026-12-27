@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/suv/studio-blanc.webp
 image_alt: "Um SUV de luxo preto de grandes dimensões num estúdio branco, com painel de luz no teto e chão claro"
-image_legende: "Uma imagem AutoStudio do SUV preto no cenário estúdio branco (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Não é uma fotografia tirada numa cabine física."
+image_legende: "Uma imagem VirtuAuto do SUV preto no cenário estúdio branco (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Não é uma fotografia tirada numa cabine física."
 ---
 
 Alguns grandes concessionários e centros de usados têm uma sala dedicada à fotografia: paredes e chão contínuos, iluminação fixa, por vezes uma plataforma giratória onde a viatura roda enquanto é fotografada. O resultado é uniforme, rápido para quem tem volume e muito profissional. Para outros stands, a pergunta é se vale a pena.
@@ -79,7 +79,7 @@ Uma parede lisa num sítio coberto, um chão limpo, posições marcadas. Não é
 
 ### Um fundo substituído por IA
 
-A viatura é fotografada onde estiver, com o telemóvel, e colocada depois num cenário de estúdio ou de showroom. O AutoStudio propõe um estúdio branco, como na imagem acima, um estúdio preto, um showroom luminoso e um showroom noturno, ou usa uma fotografia do seu próprio espaço como cenário. A luz, a sombra no chão e os reflexos são coerentes com o cenário, e a viatura mantém-se idêntica.
+A viatura é fotografada onde estiver, com o telemóvel, e colocada depois num cenário de estúdio ou de showroom. O VirtuAuto propõe um estúdio branco, como na imagem acima, um estúdio preto, um showroom luminoso e um showroom noturno, ou usa uma fotografia do seu próprio espaço como cenário. A luz, a sombra no chão e os reflexos são coerentes com o cenário, e a viatura mantém-se idêntica.
 
 A diferença em relação a uma cabine física: a qualidade da captação depende de quem fotografa e das condições. Uma cabine controla os reflexos na própria carroçaria; com a IA, os reflexos fortes do sítio original podem ser mais difíceis de integrar. Fotografar com céu encoberto, à altura dos faróis e com a viatura afastada de outros carros reduz este limite. Cada imagem deve ser relida antes de publicar, e o anúncio deve referir que o cenário foi gerado.
 
@@ -87,7 +87,7 @@ A diferença em relação a uma cabine física: a qualidade da captação depend
 
 ## Plataforma giratória: precisa mesmo?
 
-A plataforma giratória acelera a captação de várias vistas e é necessária para certos formatos interativos de 360 graus. Para um anúncio clássico com vistas fixas, não é indispensável: dar a volta à viatura a pé, com posições marcadas no chão, dá o mesmo resultado, mais devagar. O AutoStudio trata fotografias fixas, não vistas de 360 graus.
+A plataforma giratória acelera a captação de várias vistas e é necessária para certos formatos interativos de 360 graus. Para um anúncio clássico com vistas fixas, não é indispensável: dar a volta à viatura a pé, com posições marcadas no chão, dá o mesmo resultado, mais devagar. O VirtuAuto trata fotografias fixas, não vistas de 360 graus.
 
 ## Como decidir
 
@@ -107,9 +107,9 @@ Não. Dá um controlo total da luz e do fundo, mas um canto fixo bem escolhido o
 **Quanto custa uma cabine fotográfica para automóveis?**
 Depende muito do espaço, da iluminação e da solução escolhida. Peça orçamentos concretos e compare com o volume de viaturas que fotografa.
 
-**O AutoStudio substitui uma cabine fotográfica?**
+**O VirtuAuto substitui uma cabine fotográfica?**
 Para a uniformidade do fundo, em muitos casos sim: aplica o mesmo cenário de estúdio ou de showroom a todas as viaturas. Não controla a luz na captação, por isso a fotografia de partida deve ser feita com cuidado.
 
 ---
 
-*Antes de investir numa cabine, experimente o AutoStudio com algumas viaturas do seu stock no cenário estúdio branco. As primeiras imagens são grátis, sem cartão bancário.*
+*Antes de investir numa cabine, experimente o VirtuAuto com algumas viaturas do seu stock no cenário estúdio branco. As primeiras imagens são grátis, sem cartão bancário.*

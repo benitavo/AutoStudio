@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-blanc.webp
 image_alt: "Une compacte sportive rouge aux jantes noires dans un studio blanc, panneau lumineux au plafond et sol clair"
-image_legende: "Un rendu AutoStudio de la compacte sportive dans le décor Studio blanc (photo de départ : un exemple généré, pris comme sur un parc). C'est ce type d'image qu'on compare point par point à la photo d'origine."
+image_legende: "Un rendu VirtuAuto de la compacte sportive dans le décor Studio blanc (photo de départ : un exemple généré, pris comme sur un parc). C'est ce type d'image qu'on compare point par point à la photo d'origine."
 ---
 
 Un outil d'IA qui change le décor d'une photo de voiture fait gagner un temps considérable. Mais un modèle génératif ne copie pas l'image pixel par pixel : il la redessine. Dans la grande majorité des cas, la voiture ressort identique. Ponctuellement, un détail peut être réinterprété : une jante qui gagne une branche, un logo déformé, une plaque modifiée. Avant de publier, il faut donc **vérifier chaque photo de voiture retouchée par IA**, en la comparant à la photo d'origine.
@@ -89,7 +89,7 @@ Notre guide sur [l'ombre d'une voiture en photomontage](/guides/ombre-voiture-ph
 ## Que faire si un détail a changé
 
 - **Ne corrigez pas à la main** le rendu : vous risquez d'ajouter une autre erreur.
-- **Régénérez le rendu** : un nouveau rendu à partir de la même photo corrige souvent le problème. Dans AutoStudio, une génération qui échoue rembourse automatiquement le crédit.
+- **Régénérez le rendu** : un nouveau rendu à partir de la même photo corrige souvent le problème. Dans VirtuAuto, une génération qui échoue rembourse automatiquement le crédit.
 - **Utilisez une retouche ciblée** si le problème concerne le décor ou la lumière (« lumière plus chaude », « moins de reflets sur le pare-brise »). Une demande qui modifierait la voiture elle-même n'est pas appliquée, et chaque retouche crée une nouvelle version : vous gardez les précédentes.
 - **En dernier recours, publiez la photo d'origine** pour cette vue.
 
@@ -114,8 +114,8 @@ Oui. Un modèle génératif peut réinterpréter un détail de façon ponctuelle
 Les jantes, les logos, la plaque et la carrosserie sur la photo principale. C'est celle que tout le monde voit.
 
 **Peut-on demander à l'outil de réparer une rayure ?**
-Non. Une demande qui modifierait la voiture n'est pas appliquée par AutoStudio, et ne doit pas l'être : la voiture doit rester telle qu'elle est.
+Non. Une demande qui modifierait la voiture n'est pas appliquée par VirtuAuto, et ne doit pas l'être : la voiture doit rester telle qu'elle est.
 
 ---
 
-*Essayez AutoStudio sur une de vos photos, puis passez le rendu à cette checklist. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur une de vos photos, puis passez le rendu à cette checklist. Les premiers rendus sont offerts, sans carte bancaire.*

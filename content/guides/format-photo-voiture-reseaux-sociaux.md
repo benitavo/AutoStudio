@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/coupe/showroom-nuit.webp
 image_alt: "Un coupé grand tourisme gris aux jantes sombres dans un showroom du soir, murs à lames de bois, baies sur un ciel bleu de crépuscule et reflets chauds au sol"
-image_legende: "Un rendu AutoStudio du coupé dans le décor Showroom du soir (photo de départ : un exemple généré, pris comme sur un parc), en paysage, à recadrer selon le réseau."
+image_legende: "Un rendu VirtuAuto du coupé dans le décor Showroom du soir (photo de départ : un exemple généré, pris comme sur un parc), en paysage, à recadrer selon le réseau."
 ---
 
 Les photos d'annonces sont prises en paysage, pour les plateformes et les sites de garage. Les réseaux sociaux, eux, privilégient souvent le carré, le portrait et le plein écran vertical. Le problème est connu : on recadre une belle photo de 3/4 avant en carré ou en story, et on coupe le pare-chocs, le hayon ou les roues. Choisir le bon **format de photo de voiture pour les réseaux sociaux**, et savoir recadrer sans abîmer, fait la différence entre une publication soignée et une publication bâclée.
@@ -68,7 +68,7 @@ Notre guide du [meilleur angle photo](/guides/meilleur-angle-photo-voiture) donn
 
 ## Le décor sur les réseaux sociaux
 
-Sur les réseaux, le décor prend plus de place qu'en annonce, surtout en carré et en vertical. Un parc encombré y saute aux yeux. Un décor de studio ou de showroom, au contraire, remplit proprement l'espace. L'image en tête de cet article est un rendu AutoStudio d'un coupé dans le Showroom du soir, un décor qui convient bien aux publications d'ambiance. Le rendu est en paysage : recadrez-le ensuite selon le réseau, à partir du fichier en haute définition.
+Sur les réseaux, le décor prend plus de place qu'en annonce, surtout en carré et en vertical. Un parc encombré y saute aux yeux. Un décor de studio ou de showroom, au contraire, remplit proprement l'espace. L'image en tête de cet article est un rendu VirtuAuto d'un coupé dans le Showroom du soir, un décor qui convient bien aux publications d'ambiance. Le rendu est en paysage : recadrez-le ensuite selon le réseau, à partir du fichier en haute définition.
 
 Un logo placé dans un coin du rendu peut disparaître au recadrage : vérifiez qu'il reste visible dans le format final, ou placez-le dans un coin qui résiste au recadrage choisi. Notre guide pour [ajouter le logo du garage](/guides/logo-garage-photo-voiture) traite de cette question.
 
@@ -96,4 +96,4 @@ C'est préférable pour les voitures que vous mettez en avant : une face avant, 
 
 ---
 
-*Partez d'un rendu propre en haute définition : essayez AutoStudio sur une de vos voitures, puis recadrez-le pour vos réseaux. Les premiers rendus sont offerts, sans carte bancaire.*
+*Partez d'un rendu propre en haute définition : essayez VirtuAuto sur une de vos voitures, puis recadrez-le pour vos réseaux. Les premiers rendus sont offerts, sans carte bancaire.*

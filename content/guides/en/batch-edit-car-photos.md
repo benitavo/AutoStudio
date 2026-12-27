@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-studio-noir.webp
 image_alt: "Four cars in a black studio with a large ceiling light box and a glossy dark floor: a white saloon, a grey hatchback, a red hatchback and a black SUV"
-image_legende: "Four real AutoStudio renders in the black studio backdrop: a white saloon, a grey hatchback, a red hatchback and a black SUV (starting photos: generated examples, shot the way a dealer would on the lot)."
+image_legende: "Four real VirtuAuto renders in the black studio backdrop: a white saloon, a grey hatchback, a red hatchback and a black SUV (starting photos: generated examples, shot the way a dealer would on the lot)."
 ---
 
 Editing one car photo is easy. Editing the fifteen or twenty photos of a car, then doing it again for the next car, and the next, is where time disappears and consistency breaks down. One view ends up with a slightly different background, another is missing, the files have camera names nobody can match to a car. Learning to **batch edit car photos** is about treating each car's set as one job: the same backdrop for every view, a clear order, names that make sense, and one download at the end.
@@ -52,7 +52,7 @@ Decide which backdrop the car gets before uploading. For most stock, that is you
 
 Upload the full set in one go, with one backdrop for all of it.
 
-With AutoStudio, you drop all the views of a vehicle at once, up to twenty photos. They get the same backdrop and are processed four at a time; twenty photos take about five minutes. Interior photos, which have no background to replace, are kept as they are and use no credit. Then you download everything in one file. The image at the top of this guide shows four different cars rendered in the same black studio backdrop; within one car's set, the same applies to every exterior view.
+With VirtuAuto, you drop all the views of a vehicle at once, up to twenty photos. They get the same backdrop and are processed four at a time; twenty photos take about five minutes. Interior photos, which have no background to replace, are kept as they are and use no credit. Then you download everything in one file. The image at the top of this guide shows four different cars rendered in the same black studio backdrop; within one car's set, the same applies to every exterior view.
 
 If your logo is in the brand kit, it is placed on each render in the corner you choose. See [adding a dealer logo to car photos](/en/guides/add-dealer-logo-car-photos).
 
@@ -90,10 +90,10 @@ Say in each listing that the background was generated.
 ## Frequently asked questions
 
 **How do I edit all the photos of a car at once?**
-Shoot in listing order, put the set in one folder, choose one backdrop, and upload the whole set together. With AutoStudio, up to twenty photos of a vehicle are processed with the same backdrop and downloaded in one file.
+Shoot in listing order, put the set in one folder, choose one backdrop, and upload the whole set together. With VirtuAuto, up to twenty photos of a vehicle are processed with the same backdrop and downloaded in one file.
 
 **Do interior photos need editing in a batch?**
-No. Interior photos have no background to replace. In AutoStudio they are kept as they are and use no credit.
+No. Interior photos have no background to replace. In VirtuAuto they are kept as they are and use no credit.
 
 **How should I name car photo files?**
 With the car's reference and a number for the order, for example the stock number followed by 01, 02 and so on, so the sequence is kept when uploading.
@@ -103,4 +103,4 @@ Yes, at least until the car is sold. You need them to check renders and to redo 
 
 ---
 
-*Got a full set of photos for one car? Try AutoStudio on the whole set with one backdrop: your first renders are free, and no card is needed.*
+*Got a full set of photos for one car? Try VirtuAuto on the whole set with one backdrop: your first renders are free, and no card is needed.*

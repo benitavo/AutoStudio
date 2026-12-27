@@ -1,7 +1,7 @@
 import { CAR_BACKGROUNDS } from './carBackgrounds'
 import { trKey } from '@/i18n/tr-core'
 
-// The examples the marketing pages show: real AutoStudio renders of sample "before" photos
+// The examples the marketing pages show: real VirtuAuto renders of sample "before" photos
 // (public/compare/<car>/), made with the product's prompt and model, each checked to keep the car
 // exactly where it was photographed (scripts/marketing/compare_assets.py). The "before" photos
 // were generated for the demonstration (a city car and premium cars), shot the way a dealer would on the lot, without any brand
@@ -52,4 +52,4 @@ export function compareThumb(car: CarId, name: 'before' | DecorSlug) {
 }
 
 export const EXAMPLES_NOTE = trKey(
-  "Vrais rendus AutoStudio, montrés entiers et sans retouche. Les photos de départ sont des exemples générés pour la démonstration, prises comme un garagiste le ferait sur son parc ; les voitures ne portent aucune marque.")
+  "Vrais rendus VirtuAuto, montrés entiers et sans retouche. Les photos de départ sont des exemples générés pour la démonstration, prises comme un garagiste le ferait sur son parc ; les voitures ne portent aucune marque.")

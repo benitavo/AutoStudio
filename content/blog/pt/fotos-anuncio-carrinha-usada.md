@@ -6,7 +6,7 @@ ref: van-listing
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Fotografia e anúncios
 tags: [comerciais, carrinha, fotografia, anúncio]
 targetKeyword: fotos anúncio carrinha usada
@@ -74,7 +74,7 @@ Um comercial trabalha. Os compradores sabem disso e desconfiam de um anúncio qu
 
 Uma carrinha fotografada no parque, entre outros veículos, com o céu cinzento atrás, perde-se no meio dos outros anúncios. Para a fotografia de capa e para as vistas exteriores, um cenário limpo ajuda: um estúdio claro mostra bem a forma e a cor da carroçaria, e um cenário com o seu próprio armazém ou oficina dá um ar profissional coerente com o tipo de viatura.
 
-O AutoStudio permite as duas coisas: escolher um dos cenários propostos ou carregar uma fotografia do seu próprio espaço (stand, oficina, parque coberto), que passa a ser o cenário de todas as viaturas. A carrinha mantém-se idêntica, incluindo as marcas de uso e a matrícula.
+O VirtuAuto permite as duas coisas: escolher um dos cenários propostos ou carregar uma fotografia do seu próprio espaço (stand, oficina, parque coberto), que passa a ser o cenário de todas as viaturas. A carrinha mantém-se idêntica, incluindo as marcas de uso e a matrícula.
 
 As fotografias do espaço de carga, da cabine e do equipamento são tiradas por dentro: não há fundo a substituir. Ficam como estão.
 
@@ -109,4 +109,4 @@ Pode, para as vistas exteriores. Um cenário com o seu próprio armazém ou ofic
 
 ---
 
-*Experimente o AutoStudio com a fotografia de capa de uma das suas carrinhas, num cenário proposto ou numa fotografia do seu próprio espaço. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto com a fotografia de capa de uma das suas carrinhas, num cenário proposto ou numa fotografia do seu próprio espaço. As primeiras imagens são grátis, sem cartão bancário.*

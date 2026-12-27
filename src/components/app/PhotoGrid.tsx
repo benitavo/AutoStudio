@@ -65,7 +65,7 @@ function styleName(p: Photo, tr: Tr) {
   return tr(backgroundName(p.styleUsed) ?? p.styleUsed ?? 'Personnalisé')
 }
 
-const fileName = (p: Photo) => `autostudio-${slugForFile(p.vehicleName ?? backgroundName(p.styleUsed) ?? 'rendu')}.${p.isVideo ? 'mp4' : 'png'}`
+const fileName = (p: Photo) => `virtuauto-${slugForFile(p.vehicleName ?? backgroundName(p.styleUsed) ?? 'rendu')}.${p.isVideo ? 'mp4' : 'png'}`
 
 export default function PhotoGrid({ photos }: { photos: Photo[] }) {
   const tr = useTr()
@@ -160,7 +160,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
           <ImageIcon className="w-7 h-7 text-as-amber" strokeWidth={1.5} />
         </div>
         <h2 className="font-display font-semibold text-lg text-as-ink mb-2">{tr('Aucun rendu encore')}</h2>
-        <p className="text-as-muted text-sm mb-6">{tr('Importez une photo de votre véhicule : AutoStudio en fait un rendu photoréaliste en une minute environ.')}</p>
+        <p className="text-as-muted text-sm mb-6">{tr('Importez une photo de votre véhicule : VirtuAuto en fait un rendu photoréaliste en une minute environ.')}</p>
         <Link
           href="/app/editor"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all shadow-sm shadow-accent-500/20"

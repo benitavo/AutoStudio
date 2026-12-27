@@ -11,7 +11,7 @@ import { trKey } from '@/i18n/tr-core'
 // (public/compare/citadine/showroom-lumiere, 4:3), compared with its photo on 14/12/2026:
 // 1. the rear wheel mirrored in the tiles; 2. the dark line where the front tyre meets the floor
 // (the rear one has it too); 3. the windscreen, where the showroom now shows through instead of the
-// car park; 4. the plate, already blank on the photo and blank on the render. AutoStudio never
+// car park; 4. the plate, already blank on the photo and blank on the render. VirtuAuto never
 // blurs a plate itself (the prompt keeps it as photographed), so the note says where it was masked.
 const NOTES: Note[] = [
   { x: 86, y: 77, label: trKey('Reflet de la voiture dans le carrelage'), labelAt: [68, 92] },
@@ -42,7 +42,7 @@ export async function AnnotatedRender() {
         <Annotated
           {...comparePicture('citadine', 'showroom-lumiere')}
           before={comparePicture('citadine', 'before')}
-          alt={tr("Rendu AutoStudio : citadine grise garée le long de la vitrine d'un showroom, sol de pierre clair")}
+          alt={tr("Rendu VirtuAuto : citadine grise garée le long de la vitrine d'un showroom, sol de pierre clair")}
           beforeAlt={tr("Photo d'origine : la même citadine sur un parc d'occasion, devant un grillage")}
           notes={notes}
           sizes="(min-width: 1280px) 1184px, calc(100vw - 40px)"

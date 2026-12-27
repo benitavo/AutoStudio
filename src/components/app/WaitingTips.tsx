@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { BadgeCheck, ImagePlus, Images, Mic, Wand2 } from 'lucide-react'
 import { useTr } from '@/i18n/tr'
 
-// What AutoStudio can do, shown in turn while a render is being made, as on Florelis: the wait is
+// What VirtuAuto can do, shown in turn while a render is being made, as on Florelis: the wait is
 // the moment people read. Each tip names something the dealer can find in the editor.
 const EVERY_MS = 7000
 

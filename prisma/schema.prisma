@@ -1,5 +1,5 @@
 // =============================================================================
-// AutoStudio — Prisma schema
+// VirtuAuto — Prisma schema
 // =============================================================================
 // Postgres + Prisma. Designed for multi-tenant SaaS with workspaces.
 // Schema changes: `npx prisma migrate dev --name <change>` (see README, "Database changes").

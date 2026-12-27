@@ -68,7 +68,7 @@ Une tache sur un siège, un plastique rayé, un ciel de toit qui tombe : photogr
 
 ## L'intérieur et le décor
 
-Les outils de remplacement de décor comme AutoStudio travaillent sur les vues extérieures : on change ce qu'il y a autour de la voiture. L'intérieur, lui, se montre tel qu'il est, et c'est très bien ainsi. Dans une annonce, une série extérieure dans un décor propre et une série intérieure prise sur place cohabitent sans problème.
+Les outils de remplacement de décor comme VirtuAuto travaillent sur les vues extérieures : on change ce qu'il y a autour de la voiture. L'intérieur, lui, se montre tel qu'il est, et c'est très bien ainsi. Dans une annonce, une série extérieure dans un décor propre et une série intérieure prise sur place cohabitent sans problème.
 
 ## Dans quel ordre publier
 
@@ -90,4 +90,4 @@ Oui, pour que le kilométrage soit lisible. Vérifiez qu'aucun voyant d'alerte n
 
 ---
 
-*Vos vues intérieures sont prêtes ? Donnez à vos vues extérieures un décor à la hauteur avec AutoStudio. Premier rendu offert, sans carte bancaire.*
+*Vos vues intérieures sont prêtes ? Donnez à vos vues extérieures un décor à la hauteur avec VirtuAuto. Premier rendu offert, sans carte bancaire.*

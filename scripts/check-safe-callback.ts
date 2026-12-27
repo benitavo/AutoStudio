@@ -22,6 +22,6 @@ const refused = [
 for (const raw of refused) assert.equal(safeCallback(raw), '/app', JSON.stringify(raw))
 
 // What the browser itself does with the refused values: the reason for the check.
-assert.equal(new URL('/\t/evil.example', 'https://autostudio.test').host, 'evil.example')
+assert.equal(new URL('/\t/evil.example', 'https://virtuauto.test').host, 'evil.example')
 
 console.log(`safe-callback: ${kept.length} kept, ${refused.length} refused, OK`)

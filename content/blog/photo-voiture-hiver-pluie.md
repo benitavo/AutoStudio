@@ -6,7 +6,7 @@ ref: winter-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Photo et annonces
 tags: [photo, hiver, météo, VO]
 targetKeyword: photo voiture hiver
@@ -74,7 +74,7 @@ En hiver, ce sont eux qui se salissent le plus vite. Un coup d'éponge juste ava
 
 Rarement. Une voiture qui attend ses photos ne se vend pas, et le coût de l'attente dépasse vite le gain d'une meilleure lumière. Notre article sur [le délai de mise en ligne d'un véhicule d'occasion](/blog/delai-mise-en-ligne-vehicule-occasion) détaille ce que coûte chaque jour hors ligne.
 
-La bonne approche consiste plutôt à séparer les deux problèmes : préparer et sécher la voiture, la photographier à l'abri ou dans le meilleur créneau du jour, puis régler le décor après coup. C'est ce que permet AutoStudio : la photo prise sur le parc mouillé ressort dans un showroom ou un studio, la voiture restant celle de la photo. Relisez quand même chaque rendu, et refaites la photo si une goutte ou une trace de boue saute aux yeux.
+La bonne approche consiste plutôt à séparer les deux problèmes : préparer et sécher la voiture, la photographier à l'abri ou dans le meilleur créneau du jour, puis régler le décor après coup. C'est ce que permet VirtuAuto : la photo prise sur le parc mouillé ressort dans un showroom ou un studio, la voiture restant celle de la photo. Relisez quand même chaque rendu, et refaites la photo si une goutte ou une trace de boue saute aux yeux.
 
 Pour les photos de nuit, c'est un sujet à part : voir notre guide de la [photo de voiture la nuit](/guides/photo-voiture-nuit).
 
@@ -94,4 +94,4 @@ Si vous remplacez le décor, il disparaît avec le reste de l'arrière-plan. Si 
 
 ---
 
-*Essayez AutoStudio sur une photo prise par temps gris : importez-la, choisissez un décor de showroom ou de studio et comparez. Les premiers rendus sont offerts, sans carte bancaire.*
+*Essayez VirtuAuto sur une photo prise par temps gris : importez-la, choisissez un décor de showroom ou de studio et comparez. Les premiers rendus sont offerts, sans carte bancaire.*

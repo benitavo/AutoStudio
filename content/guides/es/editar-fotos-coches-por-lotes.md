@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-studio-noir.webp
 image_alt: "Cuadrícula de cuatro coches en un estudio negro con una gran caja de luz en el techo y suelo oscuro brillante: una berlina blanca, un compacto gris, un compacto rojo y un SUV negro"
-image_legende: "Cuatro renders reales de AutoStudio en el fondo Estudio negro, cada uno a partir de una foto de ejemplo generada, tomada como lo haría un vendedor en la campa."
+image_legende: "Cuatro renders reales de VirtuAuto en el fondo Estudio negro, cada uno a partir de una foto de ejemplo generada, tomada como lo haría un vendedor en la campa."
 ---
 
 Un buen anuncio de coche de ocasión lleva muchas fotos, y un concesionario publica varios coches por semana. Editar foto a foto no escala: se pierde tiempo y se pierde coherencia. **Editar las fotos de coches por lotes** significa tratar todas las vistas de un coche de una vez, con el mismo fondo y los mismos ajustes, y descargarlas listas para publicar.
@@ -48,7 +48,7 @@ Un sistema simple y constante ayuda a ordenar y a encontrar:
 
 Las vistas exteriores reciben el nuevo fondo. Las fotos de interior y de detalle se quedan como son.
 
-## El lote en AutoStudio
+## El lote en VirtuAuto
 
 1. **Elige el fondo** una vez para todo el lote: Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno o tu propio fondo guardado.
 2. **Sube todas las vistas** del coche, hasta 20 fotos. Formatos admitidos: JPG, PNG y HEIC de iPhone.
@@ -78,7 +78,7 @@ Si una foto falla, repite solo esa. Una generación fallida devuelve el crédito
 - **Guarda los originales** junto a los renders: los necesitarás si hay que repetir un render o si un comprador pide la foto sin fondo cambiado.
 - **Exporta para cada canal** si hace falta un tamaño distinto. Ver [redimensionar las fotos del anuncio de coche](/es/guides/redimensionar-fotos-anuncio-coche).
 
-AutoStudio no publica en los portales: descargas los renders y los subes a coches.net, AutoScout24, tu web o tus redes. Los renders que nunca descargas se borran a los 30 días, así que descarga cada lote cuando lo revises.
+VirtuAuto no publica en los portales: descargas los renders y los subes a coches.net, AutoScout24, tu web o tus redes. Los renders que nunca descargas se borran a los 30 días, así que descarga cada lote cuando lo revises.
 
 ## Un flujo semanal posible
 
@@ -91,7 +91,7 @@ Así se reduce el [tiempo de publicación de un vehículo de ocasión](/es/blog/
 
 ## Preguntas frecuentes
 
-**¿Cuántas fotos puedo procesar a la vez en AutoStudio?**
+**¿Cuántas fotos puedo procesar a la vez en VirtuAuto?**
 Hasta 20 fotos por lote, que reciben el mismo fondo y se descargan en un solo archivo.
 
 **¿Cuánto tarda un lote de fotos?**
@@ -105,4 +105,4 @@ Sí. Un lote puede tener un render con un detalle reinterpretado entre muchos co
 
 ---
 
-*Sube todas las vistas de tu próximo coche a AutoStudio en un solo lote. Los primeros renders son gratis, sin tarjeta.*
+*Sube todas las vistas de tu próximo coche a VirtuAuto en un solo lote. Los primeros renders son gratis, sin tarjeta.*

@@ -91,7 +91,7 @@ export function CookieBanner() {
             <p className="sm:hidden text-sm text-as-muted leading-relaxed mb-3">{tr('Avec votre accord, nous utilisons des cookies de mesure d\'audience (PostHog) et marketing (Meta, avec transfert de données à Meta). Les cookies nécessaires restent toujours actifs.')}{' '}
               <Link href="/legal/cookies" className="underline hover:text-as-ink">{tr('En savoir plus')}</Link>
             </p>
-            <p className="hidden sm:block text-sm text-as-muted leading-relaxed mb-4">{tr('Nous utilisons des cookies nécessaires au fonctionnement d\'AutoStudio et, avec votre consentement, des cookies de mesure d\'audience (PostHog) pour améliorer le site et des cookies marketing (Meta/Facebook) pour mesurer l\'efficacité de nos publicités ; ces derniers impliquent un transfert de données à Meta. Voir notre')}{' '}
+            <p className="hidden sm:block text-sm text-as-muted leading-relaxed mb-4">{tr('Nous utilisons des cookies nécessaires au fonctionnement de VirtuAuto et, avec votre consentement, des cookies de mesure d\'audience (PostHog) pour améliorer le site et des cookies marketing (Meta/Facebook) pour mesurer l\'efficacité de nos publicités ; ces derniers impliquent un transfert de données à Meta. Voir notre')}{' '}
               <Link href="/legal/cookies" className="underline hover:text-as-ink">{tr('politique de cookies')}</Link>{' '}{tr('et notre')}{' '}
               <Link href="/legal/privacy" className="underline hover:text-as-ink">{tr('politique de confidentialité')}</Link>
               .

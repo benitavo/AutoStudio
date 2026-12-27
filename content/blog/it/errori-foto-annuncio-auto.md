@@ -6,7 +6,7 @@ ref: photo-mistakes
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Foto e annunci
 tags: [foto, annuncio, errori, auto usata]
 targetKeyword: errori foto annuncio auto
@@ -25,7 +25,7 @@ Ecco i più frequenti, con il rimedio per ciascuno.
 
 Bidoni, cantieri, altre auto del piazzale, un furgone parcheggiato a metà, la facciata di un capannone con l'intonaco scrostato. L'auto può essere perfetta, ma l'occhio va su ciò che c'è dietro. E lo sfondo dice qualcosa sul venditore: ordinato o improvvisato.
 
-**Come correggerlo:** scegli un punto del piazzale con lo sfondo più pulito possibile, oppure sostituisci lo sfondo dopo lo scatto. L'immagine in cima all'articolo è un caso tipico: una coupé grigia su un piazzale bagnato, altre auto dietro (un esempio generato, scattato come lo farebbe un concessionario). Con uno strumento come AutoStudio, la stessa foto diventa una coupé in studio o in showroom, identica. La guida sulle [location per le foto auto all'esterno](/it/guides/location-foto-auto-esterno) aiuta a scegliere il posto quando vuoi fotografare dal vero.
+**Come correggerlo:** scegli un punto del piazzale con lo sfondo più pulito possibile, oppure sostituisci lo sfondo dopo lo scatto. L'immagine in cima all'articolo è un caso tipico: una coupé grigia su un piazzale bagnato, altre auto dietro (un esempio generato, scattato come lo farebbe un concessionario). Con uno strumento come VirtuAuto, la stessa foto diventa una coupé in studio o in showroom, identica. La guida sulle [location per le foto auto all'esterno](/it/guides/location-foto-auto-esterno) aiuta a scegliere il posto quando vuoi fotografare dal vero.
 
 ## 2. L'auto tagliata o troppo piccola
 
@@ -102,4 +102,4 @@ No. Quasi tutti si evitano con un telefono recente, un'auto pulita, un metodo e 
 
 ---
 
-*Hai una foto scattata su un piazzale disordinato? Caricala su AutoStudio e scegli uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*
+*Hai una foto scattata su un piazzale disordinato? Caricala su VirtuAuto e scegli uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*

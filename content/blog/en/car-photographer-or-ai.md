@@ -6,7 +6,7 @@ ref: photographer-vs-ai
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Photos and listings
 tags: [photography, AI, costs, dealership]
 targetKeyword: car photographer or ai
@@ -47,7 +47,7 @@ DIY costs nothing beyond staff time, but the cost shows elsewhere: in listings t
 
 This is often the decisive factor. A photographer works to a schedule: the car has to wait for the next visit, and the edited photos come back later. For a dealer trying to get cars online quickly, that waiting time counts. See our article on [the time to advertise used car stock](/en/blog/time-to-advertise-used-car-stock).
 
-With AI, the car is photographed when it is ready, and the renders take minutes. AutoStudio, for example, usually takes under a minute per photo, and a batch of up to twenty views of a car takes about five minutes.
+With AI, the car is photographed when it is ready, and the renders take minutes. VirtuAuto, for example, usually takes under a minute per photo, and a batch of up to twenty views of a car takes about five minutes.
 
 ## Consistency
 
@@ -63,7 +63,7 @@ Here a skilled photographer keeps an edge in some situations:
 - **Editorial and marketing images**: a hero shot for the website, a social campaign, a brochure.
 - **Difficult paint**, such as dark metallic or matt finishes, where controlling reflections on the car itself takes skill and equipment.
 
-AI does well on the everyday task of making a car look clean and professional in a consistent setting. The image at the top of this article is a real AutoStudio render: a grey coupé, photographed on a lot, placed in the white studio backdrop with a shadow on the floor. What AI cannot do is improve the original shot: a blurred, badly framed or poorly lit phone photo stays that way.
+AI does well on the everyday task of making a car look clean and professional in a consistent setting. The image at the top of this article is a real VirtuAuto render: a grey coupé, photographed on a lot, placed in the white studio backdrop with a shadow on the floor. What AI cannot do is improve the original shot: a blurred, badly framed or poorly lit phone photo stays that way.
 
 There is also a point specific to AI: a generative model can occasionally reinterpret a detail of the car. Every render must be reread against the original before publishing, and the listing should say the background was generated. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) gives the checklist.
 
@@ -105,4 +105,4 @@ Yes, and it is often a sensible split: AI for everyday listings, a photographer 
 
 ---
 
-*Curious how AI compares on your own stock? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Curious how AI compares on your own stock? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

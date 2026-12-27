@@ -1,4 +1,4 @@
-# Direction artistique : « Croquis », aux couleurs d'AutoStudio
+# Direction artistique : « Croquis », aux couleurs de VirtuAuto
 
 Refonte du 14/12/2026, reprise de la mise en forme du site de Florelis (`HomeCroquis`). Elle
 remplace « Clair, photos en vedette » (13/12), jugée trop générique. Le site garde son contenu ;
@@ -67,7 +67,7 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 - `Annotated` : un rendu avec des notes numérotées.
   - Chaque note nomme ce qu'un acheteur regarde sur un rendu et qui se voit vraiment sur l'image
     (accueil : reflet dans le carrelage, ombre de contact, showroom vu à travers les vitres,
-    plaque). Une note se vérifie en comparant le rendu à sa photo d'origine ; AutoStudio ne
+    plaque). Une note se vérifie en comparant le rendu à sa photo d'origine ; VirtuAuto ne
     floute jamais une plaque lui-même, aucune note ne le laisse croire.
   - Sur grand écran, chaque note est un libellé relié à un point par un trait.
   - Ailleurs, les notes forment une liste numérotée.
@@ -106,7 +106,7 @@ coupé en `prefers-reduced-motion`. Le reste répond à une action du visiteur.
 
 ## Images
 
-- Chaque image de voiture est un vrai rendu AutoStudio, fait avec le prompt et le modèle du
+- Chaque image de voiture est un vrai rendu VirtuAuto, fait avec le prompt et le modèle du
   produit (`scripts/marketing/render.ts`). Un rendu n'est retenu que si la voiture n'a pas bougé
   (`compare_assets.py`). Origine de chaque fichier : ASSETS.md.
 - La voiture est posée droite dans la pièce : ses flancs sont parallèles ou perpendiculaires aux

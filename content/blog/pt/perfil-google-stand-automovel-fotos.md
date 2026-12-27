@@ -6,7 +6,7 @@ ref: google-business-profile
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Marketing
 tags: [Google, marketing local, stand, fotografia]
 targetKeyword: perfil google stand automóvel fotos
@@ -48,7 +48,7 @@ Uma ou duas fotografias da equipa no local de trabalho tornam o stand mais próx
 
 Algumas fotografias de viaturas dão uma ideia da gama. Não é o sítio para publicar o stock inteiro: o perfil não é um catálogo e as viaturas vendem-se. Escolha fotografias que representem o tipo de viatura que o stand vende habitualmente.
 
-Para estas fotografias, a coerência com os anúncios ajuda: o comprador reconhece o mesmo cenário no Standvirtual, no site e no Google. Se usa o AutoStudio com uma fotografia do seu próprio showroom como cenário, as viaturas aparecem no espaço real do stand, o que reforça essa ligação. Nesse caso, a legenda ou a descrição deve dizer que a imagem foi composta.
+Para estas fotografias, a coerência com os anúncios ajuda: o comprador reconhece o mesmo cenário no Standvirtual, no site e no Google. Se usa o VirtuAuto com uma fotografia do seu próprio showroom como cenário, as viaturas aparecem no espaço real do stand, o que reforça essa ligação. Nesse caso, a legenda ou a descrição deve dizer que a imagem foi composta.
 
 ## Com que frequência publicar
 
@@ -100,4 +100,4 @@ Não é necessário. Se publicar, deixe claro que são exemplos do tipo de viatu
 
 ---
 
-*Carregue a fotografia do seu showroom no AutoStudio e veja as suas viaturas nesse espaço, com a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Carregue a fotografia do seu showroom no VirtuAuto e veja as suas viaturas nesse espaço, com a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

@@ -25,7 +25,7 @@ export async function OwnBackground() {
           <div className="lg:order-2 lg:col-span-5">
             <h2 id="votre-fond-title" className={H2}>{tr('Votre showroom, votre logo.')}</h2>
             <p className={cn('mt-4 text-base md:text-xl', SOFT)}>
-              {fr(tr('Les quatre décors ne vous ressemblent pas ? Importez une photo de votre showroom, de votre atelier ou de votre cour : AutoStudio y installe chaque voiture, avec la lumière et les ombres du lieu.'))}
+              {fr(tr('Les quatre décors ne vous ressemblent pas ? Importez une photo de votre showroom, de votre atelier ou de votre cour : VirtuAuto y installe chaque voiture, avec la lumière et les ombres du lieu.'))}
             </p>
             <ul className="mt-5 space-y-2 text-base">
               {POINTS.map(p => (
@@ -54,7 +54,7 @@ export async function OwnBackground() {
               className="mt-3 block aspect-[4/3] w-full rounded-img object-cover"
             />
             <figcaption className={cn('mt-2 text-sm', SOFT)}>
-              {fr(tr('Vrai rendu AutoStudio, logo posé par le même code que l’éditeur. Pour la démonstration, le showroom et la photo du coupé ont été générés et le logo « Votre garage » est fictif.'))}
+              {fr(tr('Vrai rendu VirtuAuto, logo posé par le même code que l’éditeur. Pour la démonstration, le showroom et la photo du coupé ont été générés et le logo « Votre garage » est fictif.'))}
             </figcaption>
           </figure>
         </div>

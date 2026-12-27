@@ -6,7 +6,7 @@ ref: google-business-profile
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Marketing
 tags: [Google, fiche d'établissement, référencement local, garage]
 targetKeyword: fiche Google garage photos
@@ -35,7 +35,7 @@ La photo qui sert le plus : celle qui permet de trouver le garage depuis la rue.
 
 ### L'accueil et le showroom
 
-Le lieu où le client sera reçu : comptoir, bureau, espace d'attente, showroom. Photographiez-le rangé, éclairé, sans personne ou avec l'équipe consentante. L'image en tête de cet article montre ce type de photo : un showroom vide, vitrine sur la rue, bureau et lames de bois. Une photo comme celle-ci sert d'ailleurs deux fois : sur la fiche Google, et comme décor personnel pour vos photos de véhicules dans AutoStudio (voir plus bas).
+Le lieu où le client sera reçu : comptoir, bureau, espace d'attente, showroom. Photographiez-le rangé, éclairé, sans personne ou avec l'équipe consentante. L'image en tête de cet article montre ce type de photo : un showroom vide, vitrine sur la rue, bureau et lames de bois. Une photo comme celle-ci sert d'ailleurs deux fois : sur la fiche Google, et comme décor personnel pour vos photos de véhicules dans VirtuAuto (voir plus bas).
 
 ### L'équipe
 
@@ -71,7 +71,7 @@ Profitez de ces mises à jour pour vérifier le reste de la fiche : horaires, nu
 
 Pour les voitures que vous publiez sur la fiche, les mêmes règles que pour vos annonces s'appliquent : véhicule propre, entier, net, sur un fond qui ne distrait pas. Une photo de VO prise devant une benne fait plus de tort sur une fiche Google que sur une annonce, parce qu'elle est associée à votre établissement.
 
-Une solution cohérente consiste à photographier votre propre showroom vide, puis à l'utiliser comme décor : AutoStudio place chaque voiture dans cette photo, avec une lumière, une ombre et des reflets cohérents. Le client qui voit la voiture sur la fiche reconnaît ensuite le lieu quand il arrive. Les photos du lieu lui-même (façade, accueil, atelier), en revanche, restent de vraies photos sans retouche. Notre guide du [fond de showroom pour photo de voiture](/guides/fond-showroom-photo-voiture) explique comment réussir la photo du showroom vide.
+Une solution cohérente consiste à photographier votre propre showroom vide, puis à l'utiliser comme décor : VirtuAuto place chaque voiture dans cette photo, avec une lumière, une ombre et des reflets cohérents. Le client qui voit la voiture sur la fiche reconnaît ensuite le lieu quand il arrive. Les photos du lieu lui-même (façade, accueil, atelier), en revanche, restent de vraies photos sans retouche. Notre guide du [fond de showroom pour photo de voiture](/guides/fond-showroom-photo-voiture) explique comment réussir la photo du showroom vide.
 
 Pour l'ensemble de vos canaux, notre article sur [l'identité visuelle des annonces d'un garage](/blog/identite-visuelle-annonces-garage) explique comment garder la même présentation partout, et celui sur [le site internet du garage](/blog/site-internet-garage-photos-stock) traite de la page de stock.
 
@@ -94,4 +94,4 @@ Non. La fiche sert à présenter l'établissement. Quelques véhicules représen
 
 ---
 
-*Photographiez votre showroom vide, puis essayez-le comme décor personnel dans AutoStudio sur une de vos voitures. Les premiers rendus sont offerts, sans carte bancaire.*
+*Photographiez votre showroom vide, puis essayez-le comme décor personnel dans VirtuAuto sur une de vos voitures. Les premiers rendus sont offerts, sans carte bancaire.*

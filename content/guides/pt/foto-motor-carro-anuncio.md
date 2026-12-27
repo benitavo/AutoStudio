@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-sportive.webp
 image_alt: "Grelha de quatro imagens do mesmo hatchback desportivo vermelho: no parque, no estúdio preto, no estúdio branco e no showroom luminoso"
-image_legende: "O hatchback vermelho na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens AutoStudio: estúdio preto, estúdio branco, showroom luminoso. O compartimento do motor fica em fotografia real."
+image_legende: "O hatchback vermelho na fotografia de partida (um exemplo gerado, tirado como um stand faria no parque) e em três imagens VirtuAuto: estúdio preto, estúdio branco, showroom luminoso. O compartimento do motor fica em fotografia real."
 ---
 
 A fotografia do motor é a mais ignorada nos anúncios de carros usados, e uma das que mais dividem os compradores. Uns não a olham. Outros, os mais atentos, procuram nela sinais: fugas de óleo, tubos remendados, peças novas que não deviam estar lá, ou um motor tão brilhante que parece esconder alguma coisa.
@@ -108,4 +108,4 @@ Repará-la antes de vender ou mencioná-la no anúncio. Limpar a mancha para a f
 
 ---
 
-*Para as vistas exteriores da mesma viatura, experimente o AutoStudio: um cenário limpo, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Para as vistas exteriores da mesma viatura, experimente o VirtuAuto: um cenário limpo, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

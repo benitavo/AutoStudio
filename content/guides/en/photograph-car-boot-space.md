@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /guides/images/grille-suv.webp
 image_alt: "Four pictures of a black large luxury SUV: on an outdoor car lot, in a black studio, in a white studio and in an evening showroom"
-image_legende: "A black SUV: the starting photo on a lot (a generated example, shot the way a dealer would) and three real AutoStudio renders of it in the black studio, white studio and evening showroom."
+image_legende: "A black SUV: the starting photo on a lot (a generated example, shot the way a dealer would) and three real VirtuAuto renders of it in the black studio, white studio and evening showroom."
 ---
 
 For many buyers, the boot is a deciding factor. Families want to know whether the pushchair fits, dog owners look at the floor height and shape, cyclists want to see the space with the seats folded. A single dark photo of a cluttered boot answers none of those questions. Knowing how to **photograph a car's boot space** properly takes a couple of minutes and gives the buyer a clear picture of what the car can carry.
@@ -65,7 +65,7 @@ For vans and pickups, the load area deserves a dedicated sequence: from the rear
 
 The boot shot is part of the condition evidence, like the interior. It should stay as taken. Some tools treat the boot as an exterior view because the rear of the car is visible around the opening; check what any tool does with these photos before using it on them.
 
-The exterior views are a different matter. The image at the top of this guide shows a black SUV: the starting photo on a wet lot, and three real AutoStudio renders of the same photo in the black studio, the white studio and the evening showroom. The car is unchanged; only the setting differs. If you use a replaced background for the exterior views of a car, use the same one for all of them, and reread each render. Our guide on [batch editing car photos](/en/guides/batch-edit-car-photos) explains how to keep a whole set consistent.
+The exterior views are a different matter. The image at the top of this guide shows a black SUV: the starting photo on a wet lot, and three real VirtuAuto renders of the same photo in the black studio, the white studio and the evening showroom. The car is unchanged; only the setting differs. If you use a replaced background for the exterior views of a car, use the same one for all of them, and reread each render. Our guide on [batch editing car photos](/en/guides/batch-edit-car-photos) explains how to keep a whole set consistent.
 
 ## Where the boot photos go
 
@@ -96,4 +96,4 @@ The boot is condition evidence and is best kept as taken. Replaced backgrounds a
 
 ---
 
-*Want the exterior views of your next car in a consistent studio setting? Try AutoStudio on one photo: your first renders are free, and no card is needed.*
+*Want the exterior views of your next car in a consistent studio setting? Try VirtuAuto on one photo: your first renders are free, and no card is needed.*

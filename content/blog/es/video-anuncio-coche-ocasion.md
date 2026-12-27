@@ -6,7 +6,7 @@ ref: listing-video
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Fotos y anuncios
 tags: [vídeo, anuncio, móvil, VO]
 targetKeyword: vídeo anuncio coche ocasión
@@ -19,7 +19,7 @@ imageAlt: "Compacto deportivo rojo con llantas negras en un showroom nocturno co
 
 Las fotos dicen cómo es un coche. Un vídeo dice algo más: cómo suena el motor al arrancar, cómo se abren las puertas, si el salpicadero se enciende sin testigos. Por eso la pregunta vuelve a menudo: **¿un vídeo en el anuncio de un coche de ocasión** merece el tiempo que cuesta? La respuesta depende del coche, del comprador y de dónde publiques.
 
-Una aclaración antes de empezar: AutoStudio trabaja con fotos, no hace vídeos. Lo que sigue son consejos para grabarlos tú con el móvil.
+Una aclaración antes de empezar: VirtuAuto trabaja con fotos, no hace vídeos. Lo que sigue son consejos para grabarlos tú con el móvil.
 
 ## Lo que un vídeo aporta que las fotos no
 
@@ -95,7 +95,7 @@ Si añades texto en pantalla, que sea mínimo: modelo, año, kilometraje.
 
 Las fotos siguen siendo la puerta de entrada: la primera foto decide el clic en la lista de resultados. El vídeo llega después, para quien ya está interesado.
 
-Por eso no conviene sacrificar la calidad de las fotos por grabar un vídeo. Una buena serie de fotos con un fondo coherente (la imagen de arriba es un render real de AutoStudio en el fondo Showroom nocturno) más un vídeo sencillo del coche real es una combinación completa: la presentación y la prueba.
+Por eso no conviene sacrificar la calidad de las fotos por grabar un vídeo. Una buena serie de fotos con un fondo coherente (la imagen de arriba es un render real de VirtuAuto en el fondo Showroom nocturno) más un vídeo sencillo del coche real es una combinación completa: la presentación y la prueba.
 
 Si el fondo de las fotos es generado, el vídeo grabado en tu recinto mostrará otro entorno. Es normal y hasta útil: el comprador ve el coche real en su contexto. Basta con indicar en la descripción que el fondo de las fotos se ha generado.
 
@@ -107,12 +107,12 @@ Lo justo para dar la vuelta al coche, mostrar el interior y oír el motor. Un v�
 **¿Puedo grabar el vídeo con el móvil?**
 Sí. Un móvil reciente, en horizontal, con luz de día y caminando despacio, basta para un vídeo útil.
 
-**¿AutoStudio puede hacer el vídeo del coche?**
-No. AutoStudio trabaja con fotos: cambia el fondo de las vistas exteriores y mantiene el coche idéntico.
+**¿VirtuAuto puede hacer el vídeo del coche?**
+No. VirtuAuto trabaja con fotos: cambia el fondo de las vistas exteriores y mantiene el coche idéntico.
 
 **¿Es mejor un vídeo o más fotos?**
 Primero, una serie de fotos completa. El vídeo es un complemento útil para coches de más valor o compradores a distancia.
 
 ---
 
-*Para las fotos del anuncio, sube tus vistas exteriores a AutoStudio y prueba un fondo. Los primeros renders son gratis, sin tarjeta.*
+*Para las fotos del anuncio, sube tus vistas exteriores a VirtuAuto y prueba un fondo. Los primeros renders son gratis, sin tarjeta.*

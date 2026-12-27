@@ -6,7 +6,7 @@ ref: photographer-vs-ai
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Fotografia e anúncios
 tags: [fotografia, IA, stand, custos]
 targetKeyword: fotógrafo automóvel ou IA
@@ -44,7 +44,7 @@ Para um stand que recebe várias viaturas por semana, estes limites pesam mais d
 
 ## O que a IA traz
 
-Com a substituição de fundo por IA, a equipa fotografa a viatura com o telemóvel, onde estiver, e a IA coloca-a num cenário. O AutoStudio, por exemplo, coloca a viatura num dos cenários propostos ou numa fotografia do seu próprio stand, com luz, sombra no chão e reflexos coerentes. A IA recebe a instrução de manter a viatura idêntica: carroçaria, pintura, jantes, vidros, matrícula.
+Com a substituição de fundo por IA, a equipa fotografa a viatura com o telemóvel, onde estiver, e a IA coloca-a num cenário. O VirtuAuto, por exemplo, coloca a viatura num dos cenários propostos ou numa fotografia do seu próprio stand, com luz, sombra no chão e reflexos coerentes. A IA recebe a instrução de manter a viatura idêntica: carroçaria, pintura, jantes, vidros, matrícula.
 
 - **tempo**: geralmente menos de um minuto por fotografia; as vistas de uma viatura podem ser tratadas em lote;
 - **coerência**: o mesmo cenário em todas as viaturas, todos os dias, independentemente de quem fotografou;
@@ -58,7 +58,7 @@ A IA não faz tudo, e convém sabê-lo:
 - **não corrige a captação**: uma fotografia desfocada, mal enquadrada ou com reflexos fortes continua a sê-lo, só muda o fundo;
 - **não substitui a preparação**: uma viatura suja continua suja;
 - **pode reinterpretar um pormenor**: um modelo generativo pode, pontualmente, alterar um elemento (o desenho de uma jante, um emblema). Cada imagem tem de ser relida antes de publicar e, se necessário, gerada de novo ou retocada. O guia para [verificar uma foto de carro editada por IA](/pt/guides/verificar-foto-carro-ia) detalha o que verificar;
-- **não serve para o interior**: as fotografias de interior não têm fundo a substituir. No AutoStudio, ficam como estão e não consomem créditos;
+- **não serve para o interior**: as fotografias de interior não têm fundo a substituir. No VirtuAuto, ficam como estão e não consomem créditos;
 - **exige transparência**: o anúncio deve referir que o cenário foi gerado.
 
 ## A comparação resumida
@@ -107,4 +107,4 @@ Não. Um smartphone recente chega, desde que a fotografia seja nítida, bem enqu
 
 ---
 
-*Compare por si: fotografe uma viatura com o telemóvel e experimente o AutoStudio. As primeiras imagens são grátis, sem cartão bancário.*
+*Compare por si: fotografe uma viatura com o telemóvel e experimente o VirtuAuto. As primeiras imagens são grátis, sem cartão bancário.*

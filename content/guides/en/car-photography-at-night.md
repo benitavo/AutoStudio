@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-showroom-nuit.webp
 image_alt: "Four cars in an evening showroom with wooden slat walls and windows onto a blue dusk sky: a white saloon, a grey coupé, a red hatchback and a black SUV"
-image_legende: "Four real AutoStudio renders in the evening showroom backdrop: a white saloon, a grey coupé, a red hatchback and a black SUV (starting photos: generated examples, shot the way a dealer would on the lot)."
+image_legende: "Four real VirtuAuto renders in the evening showroom backdrop: a white saloon, a grey coupé, a red hatchback and a black SUV (starting photos: generated examples, shot the way a dealer would on the lot)."
 ---
 
 Cars look spectacular at dusk: the sky turns deep blue, the lights come on, the paint glows. It is no surprise that car adverts and brochures use that time of day so often. For a dealer with a phone, though, **car photography at night** is one of the hardest things to get right. The results are often grainy, blurred or full of orange street-light casts. It can be done, with the right timing and technique; and in many cases, a believable evening setting added afterwards does the job better.
@@ -69,7 +69,7 @@ A night shot works best as a **mood image** on social media or on your website's
 
 If the aim is the atmosphere of an evening setting, without the noise, the colour shifts and the tripod, an evening backdrop added afterwards is a practical option. The car is photographed in normal daylight, so it is sharp and its colour is correct, and the setting around it is replaced.
 
-The image at the top of this guide shows four real AutoStudio renders in its evening showroom backdrop: wooden slat walls, windows onto a blue dusk sky and warm reflections on the floor. The four cars (a white saloon, a grey coupé, a red hatchback and a black SUV) were each photographed on a lot in daylight, and only the background was changed; the car keeps its real colour and details. The setting gives the warmth of an evening scene without the technical problems.
+The image at the top of this guide shows four real VirtuAuto renders in its evening showroom backdrop: wooden slat walls, windows onto a blue dusk sky and warm reflections on the floor. The four cars (a white saloon, a grey coupé, a red hatchback and a black SUV) were each photographed on a lot in daylight, and only the background was changed; the car keeps its real colour and details. The setting gives the warmth of an evening scene without the technical problems.
 
 The usual rules apply: reread every render against the original, and say in the listing that the background was generated. This setting suits premium and sporting cars particularly well. See [presenting prestige used cars](/en/blog/presenting-prestige-used-cars) and [virtual showroom backgrounds](/en/guides/virtual-showroom-car-background).
 
@@ -95,4 +95,4 @@ Photograph the car in daylight and place it in an evening showroom backdrop. The
 
 ---
 
-*Want the evening showroom look without the tripod? Try AutoStudio on one of your daylight photos: your first renders are free, and no card is needed.*
+*Want the evening showroom look without the tripod? Try VirtuAuto on one of your daylight photos: your first renders are free, and no card is needed.*

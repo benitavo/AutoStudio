@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-noir.webp
 image_alt: "Una compatta sportiva rossa con cerchi neri in uno studio nero con un grande pannello luminoso a soffitto e pavimento scuro lucido"
-image_legende: "Un rendering AutoStudio nello sfondo Studio nero (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Cerchi e pneumatici sono quelli della foto di partenza."
+image_legende: "Un rendering VirtuAuto nello sfondo Studio nero (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Cerchi e pneumatici sono quelli della foto di partenza."
 ---
 
 L'acquirente esperto guarda i cerchi e i pneumatici prima ancora degli interni. I cerchi dicono molto sulla cura del precedente proprietario (un cerchio rigato dal marciapiede è un indizio), i pneumatici dicono se ci sarà una spesa a breve. Le **foto di cerchi e pneumatici** in un annuncio rispondono a due domande: che cerchi ha l'auto, e in che stato sono le gomme.
@@ -81,7 +81,7 @@ In nessun caso va nascosto con l'inquadratura, né "ripulito" con un ritocco dig
 
 ## Cerchi e sfondi generati
 
-Quando si sostituisce lo sfondo delle viste esterne con l'IA, i cerchi sono uno dei punti più delicati: disegno delle razze, colore, logo centrale. Un modello generativo può, occasionalmente, reinterpretarli. AutoStudio chiede all'IA di mantenere l'auto identica, cerchi compresi, ma ogni rendering va riletto con attenzione proprio su questo punto. La guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia) spiega come.
+Quando si sostituisce lo sfondo delle viste esterne con l'IA, i cerchi sono uno dei punti più delicati: disegno delle razze, colore, logo centrale. Un modello generativo può, occasionalmente, reinterpretarli. VirtuAuto chiede all'IA di mantenere l'auto identica, cerchi compresi, ma ogni rendering va riletto con attenzione proprio su questo punto. La guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia) spiega come.
 
 Le foto ravvicinate di cerchi e battistrada, invece, sono foto di dettaglio: restano reali, senza sostituzione dello sfondo.
 
@@ -102,4 +102,4 @@ Sì, se non li ripari. Un segno dichiarato e fotografato si discute con calma; s
 
 ---
 
-*Hai fotografato le viste esterne della tua auto? Caricale su AutoStudio e controlla i cerchi nel rendering: i primi rendering sono gratuiti, senza carta.*
+*Hai fotografato le viste esterne della tua auto? Caricale su VirtuAuto e controlla i cerchi nel rendering: i primi rendering sono gratuiti, senza carta.*

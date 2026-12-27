@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/sportive/studio-blanc.webp
 image_alt: "Um hatchback desportivo compacto vermelho com jantes pretas num estúdio branco, com painel de luz no teto e chão claro"
-image_legende: "Uma imagem AutoStudio do hatchback vermelho no cenário estúdio branco (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). O tipo de imagem que esta checklist ajuda a controlar."
+image_legende: "Uma imagem VirtuAuto do hatchback vermelho no cenário estúdio branco (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). O tipo de imagem que esta checklist ajuda a controlar."
 ---
 
 As ferramentas de IA que mudam o fundo de uma fotografia de carro poupam muito tempo. Mas têm uma característica que convém conhecer: um modelo generativo não recorta a viatura, redesenha a imagem. Mesmo quando recebe a instrução de manter a viatura idêntica, pode, pontualmente, reinterpretar um pormenor: o desenho de uma jante, um emblema, um friso.
@@ -78,11 +78,11 @@ O guia sobre [sombra e reflexos realistas ao mudar o fundo](/pt/guides/sombra-re
 ## O que fazer se algo mudou
 
 - **Gere de novo**: muitas vezes, uma nova geração resolve o problema.
-- **Peça um retoque numa frase**: no AutoStudio, pode pedir, por exemplo, "reduzir os reflexos no para-brisas" ou "luz mais quente". Um pedido que alteraria a viatura não é aplicado, e cada retoque cria uma nova versão, sem apagar a anterior.
+- **Peça um retoque numa frase**: no VirtuAuto, pode pedir, por exemplo, "reduzir os reflexos no para-brisas" ou "luz mais quente". Um pedido que alteraria a viatura não é aplicado, e cada retoque cria uma nova versão, sem apagar a anterior.
 - **Não corrija à mão a viatura** num software de edição: arrisca introduzir uma nova diferença.
 - **Se o problema persistir**, use outra fotografia de partida (outro ângulo, melhor luz).
 
-No AutoStudio, uma geração falhada devolve o crédito automaticamente.
+No VirtuAuto, uma geração falhada devolve o crédito automaticamente.
 
 ## Porque a fotografia de partida conta
 
@@ -132,4 +132,4 @@ Gerar de novo ou pedir um retoque. Não corrija a viatura à mão, e nunca publi
 
 ---
 
-*Experimente o AutoStudio numa das suas fotografias e faça você mesmo a verificação lado a lado com a original. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto numa das suas fotografias e faça você mesmo a verificação lado a lado com a original. As primeiras imagens são grátis, sem cartão bancário.*

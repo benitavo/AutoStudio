@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/sportive/showroom-lumiere.webp
 image_alt: "Um hatchback desportivo compacto vermelho com jantes pretas num showroom luminoso, com grandes janelas de vidro, chão claro brilhante e painel de madeira na parede"
-image_legende: "Uma imagem AutoStudio do hatchback vermelho no cenário showroom luminoso (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Um exemplo de primeira fotografia: viatura inteira, três quartos frontal, fundo limpo."
+image_legende: "Uma imagem VirtuAuto do hatchback vermelho no cenário showroom luminoso (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque). Um exemplo de primeira fotografia: viatura inteira, três quartos frontal, fundo limpo."
 ---
 
 O Standvirtual é a principal plataforma de anúncios de automóveis em Portugal, onde stands, concessionários e particulares publicam lado a lado. Para o comprador, a experiência começa numa lista de resultados: uma fotografia, um título, um preço, alguns dados. É nessa lista que o anúncio ganha ou perde o clique.
@@ -39,7 +39,7 @@ Na lista de resultados, a primeira fotografia é a única que o comprador vê. D
 - **com um fundo limpo**, que não distraia nem confunda a silhueta;
 - **à altura dos faróis**, para proporções naturais.
 
-Numa lista em que a maioria das fotografias foi tirada em parques e ruas, uma capa com um fundo limpo, como a imagem acima, distingue-se. O AutoStudio coloca a viatura num cenário de showroom ou de estúdio, ou numa fotografia do seu próprio stand, sem alterar a viatura. Confirme na ajuda do Standvirtual as regras atuais sobre fotografias editadas e refira no anúncio que o cenário foi gerado.
+Numa lista em que a maioria das fotografias foi tirada em parques e ruas, uma capa com um fundo limpo, como a imagem acima, distingue-se. O VirtuAuto coloca a viatura num cenário de showroom ou de estúdio, ou numa fotografia do seu próprio stand, sem alterar a viatura. Confirme na ajuda do Standvirtual as regras atuais sobre fotografias editadas e refira no anúncio que o cenário foi gerado.
 
 ## A ordem das fotografias
 
@@ -110,4 +110,4 @@ Confirme as regras atuais da plataforma sobre imagens editadas. Em qualquer caso
 
 ---
 
-*Prepare a capa do seu próximo anúncio no Standvirtual com o AutoStudio: um fundo limpo, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Prepare a capa do seu próximo anúncio no Standvirtual com o VirtuAuto: um fundo limpo, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

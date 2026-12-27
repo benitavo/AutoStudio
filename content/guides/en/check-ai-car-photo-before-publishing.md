@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-blanc.webp
 image_alt: "A red sporty compact hatchback with black wheels in a white studio with a ceiling light panel and a light floor"
-image_legende: "An AutoStudio render of a red hatchback in the white studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
+image_legende: "A VirtuAuto render of a red hatchback in the white studio backdrop (starting photo: a generated example, shot the way a dealer would on the lot)."
 ---
 
 AI background replacement can turn a forecourt photo into a studio shot in under a minute. It is told to keep the car identical and change only what is around it. Most of the time, it does. But a generative model creates a new image, and it can occasionally reinterpret a detail: a badge, the spokes of a wheel, a window line. On a car advert, that is not a cosmetic issue. The car shown must be the car sold. Knowing how to **check an AI car photo before publishing** takes a minute per image and protects you from the one mistake that matters.
@@ -93,7 +93,7 @@ Wheels deserve the closest look, because spokes are fine, repetitive detail that
 - **Use the original photo** for that view if neither works.
 - **Never publish** a render where the car differs from reality, even slightly.
 
-In AutoStudio, each render can be regenerated, and retouches are requested in one sentence ("reduce reflections on the windscreen", "make the light warmer"); a request that would change the car is not applied, and each retouch makes a new version, so the previous one is kept. If a generation fails, the credit is refunded automatically. The image at the top of this guide is a real AutoStudio render of a red hatchback in the white studio, the kind of image to compare against its original before it goes online.
+In VirtuAuto, each render can be regenerated, and retouches are requested in one sentence ("reduce reflections on the windscreen", "make the light warmer"); a request that would change the car is not applied, and each retouch makes a new version, so the previous one is kept. If a generation fails, the credit is refunded automatically. The image at the top of this guide is a real VirtuAuto render of a red hatchback in the white studio, the kind of image to compare against its original before it goes online.
 
 ## Organising the check
 
@@ -121,4 +121,4 @@ Yes, say so in the listing. It is honest and it avoids disputes.
 
 ---
 
-*Want renders you can check side by side with your originals? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want renders you can check side by side with your originals? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

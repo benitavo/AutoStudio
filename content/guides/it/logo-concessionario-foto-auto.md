@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-fond-perso.webp
 image_alt: "Quattro immagini: uno showroom vuoto con vetrata e listelli di legno, una coupé grigia su un piazzale bagnato, la stessa coupé collocata nello showroom e la stessa coupé in uno studio bianco"
-image_legende: "La foto di uno showroom vuoto usata come sfondo personale, la foto di partenza della coupé (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi due rendering AutoStudio: nello showroom e nello Studio bianco."
+image_legende: "La foto di uno showroom vuoto usata come sfondo personale, la foto di partenza della coupé (un esempio generato, scattato come farebbe un concessionario sul piazzale), poi due rendering VirtuAuto: nello showroom e nello Studio bianco."
 ---
 
 Un logo sulle foto delle auto ha due funzioni: firmare le immagini (chi le vede sui social o in una ricerca sa da dove vengono) e scoraggiare chi vorrebbe riutilizzarle senza permesso. Fatto bene, rafforza il riconoscimento; fatto male, copre l'auto e sembra pubblicità invadente. Questa guida spiega come **aggiungere il logo del concessionario alle foto auto**: dimensione, posizione, contrasto e regole delle piattaforme.
@@ -66,9 +66,9 @@ Prima di pubblicare foto con il logo su AutoScout24, Subito.it, Automobile.it o 
 
 Sul tuo sito, sulla scheda Google e sui social le regole sono generalmente più libere: il logo è al suo posto.
 
-## Aggiungere il logo con AutoStudio
+## Aggiungere il logo con VirtuAuto
 
-In AutoStudio, il logo si carica una volta nel **kit del marchio** e scegli in quale angolo posizionarlo. Viene poi applicato su ogni rendering, compresi quelli elaborati in blocco.
+In VirtuAuto, il logo si carica una volta nel **kit del marchio** e scegli in quale angolo posizionarlo. Viene poi applicato su ogni rendering, compresi quelli elaborati in blocco.
 
 Un dettaglio importante: il logo viene **posizionato dal codice, non disegnato dall'IA**. Resta quindi identico al tuo file, nitido, senza le deformazioni che un modello generativo potrebbe introdurre nelle scritte.
 
@@ -101,8 +101,8 @@ In un angolo libero, di solito in basso a destra, sempre nello stesso punto e se
 Dipende dalle regole attuali di ciascuna piattaforma, che possono cambiare. Verifica la loro pagina di aiuto prima di pubblicare e prepara una versione senza logo se necessario.
 
 **L'IA può deformare il mio logo?**
-Su AutoStudio no: il logo del kit del marchio viene posizionato dal codice, non disegnato dall'IA, e resta identico al tuo file.
+Su VirtuAuto no: il logo del kit del marchio viene posizionato dal codice, non disegnato dall'IA, e resta identico al tuo file.
 
 ---
 
-*Vuoi il tuo logo su tutti i rendering? Caricalo una volta nel kit del marchio di AutoStudio e prova su una foto: i primi rendering sono gratuiti, senza carta.*
+*Vuoi il tuo logo su tutti i rendering? Caricalo una volta nel kit del marchio di VirtuAuto e prova su una foto: i primi rendering sono gratuiti, senza carta.*

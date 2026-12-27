@@ -12,7 +12,7 @@ temps_lecture: 5
 auteur: Antoine R.
 image: /compare/citadine/showroom-lumiere.webp
 image_alt: "Um citadino cinzento num showroom luminoso, com grandes janelas de vidro, chão claro brilhante e painel de madeira na parede"
-image_legende: "Uma imagem AutoStudio do citadino cinzento no cenário showroom luminoso (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque), em formato horizontal."
+image_legende: "Uma imagem VirtuAuto do citadino cinzento no cenário showroom luminoso (fotografia de partida: um exemplo gerado, tirado como um stand faria no parque), em formato horizontal."
 ---
 
 Um telemóvel recente produz fotografias grandes e pesadas. Para um anúncio, é mais do que o necessário: as plataformas mostram as imagens a um tamanho menor, e algumas recomprimem tudo o que recebem. No site do stand, fotografias demasiado pesadas tornam as páginas lentas. Ao contrário, fotografias demasiado comprimidas ficam com blocos e cores manchadas.
@@ -53,7 +53,7 @@ Algumas regras gerais:
 - **JPG**: o formato universal para fotografias. Aceite em todo o lado.
 - **WebP**: mais leve com qualidade equivalente, muito usado em sites. Verifique se a sua plataforma ou o seu site o aceitam.
 - **PNG**: para logótipos e gráficos com transparência, não para fotografias (ficheiros muito pesados).
-- **HEIC**: o formato por defeito dos iPhone. Nem todas as plataformas o aceitam; converta para JPG se necessário. O AutoStudio aceita fotografias HEIC, JPG e PNG à entrada.
+- **HEIC**: o formato por defeito dos iPhone. Nem todas as plataformas o aceitam; converta para JPG se necessário. O VirtuAuto aceita fotografias HEIC, JPG e PNG à entrada.
 
 ## A qualidade e o peso
 
@@ -77,7 +77,7 @@ Cada compressão JPG perde um pouco de qualidade. Redimensionar uma imagem já r
 
 ## As imagens com cenário
 
-Se usar o AutoStudio para colocar a viatura num cenário, as imagens são descarregadas em alta definição. Trate-as como originais: guarde-as e prepare a partir delas as versões para cada canal. As imagens nunca descarregadas são apagadas ao fim de 30 dias. Para tratar várias viaturas, veja o guia sobre [editar fotos de carros em lote](/pt/guides/editar-fotos-carros-em-lote).
+Se usar o VirtuAuto para colocar a viatura num cenário, as imagens são descarregadas em alta definição. Trate-as como originais: guarde-as e prepare a partir delas as versões para cada canal. As imagens nunca descarregadas são apagadas ao fim de 30 dias. Para tratar várias viaturas, veja o guia sobre [editar fotos de carros em lote](/pt/guides/editar-fotos-carros-em-lote).
 
 ## O resumo
 
@@ -103,4 +103,4 @@ Uma compressão moderada não se nota à vista. Uma compressão forte cria bloco
 
 ---
 
-*Experimente o AutoStudio numa das suas fotografias e descarregue a imagem em alta definição, pronta para preparar as versões de cada canal. As primeiras imagens são grátis, sem cartão bancário.*
+*Experimente o VirtuAuto numa das suas fotografias e descarregue a imagem em alta definição, pronta para preparar as versões de cada canal. As primeiras imagens são grátis, sem cartão bancário.*

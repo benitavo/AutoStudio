@@ -6,7 +6,7 @@ ref: seasonality
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Venda de usados
 tags: [sazonalidade, stock, marketing, usados]
 targetKeyword: sazonalidade venda carros usados
@@ -77,7 +77,7 @@ A sazonalidade também muda o que o comprador quer ver.
 
 O cenário das fotografias pode acompanhar a época sem perder a coerência. Um showroom com luz quente, como na imagem acima, funciona bem nos meses de dias curtos; um showroom luminoso ou um estúdio claro transmitem a ideia de verão. A regra é não mudar o cenário a cada viatura: escolha o cenário principal do stand e, se quiser variar com a época, faça-o para todo o stock ao mesmo tempo. O artigo sobre [a identidade visual dos anúncios do stand](/pt/blog/identidade-visual-anuncios-stand) explica porque esta coerência conta.
 
-Com o AutoStudio, a mesma fotografia pode ser gerada noutro cenário sem voltar a fotografar a viatura. A viatura mantém-se idêntica; muda apenas o fundo.
+Com o VirtuAuto, a mesma fotografia pode ser gerada noutro cenário sem voltar a fotografar a viatura. A viatura mantém-se idêntica; muda apenas o fundo.
 
 > **No terreno** No inverno, fotografe os descapotáveis com a capota fechada e aberta num dia seco, mesmo que a venda seja só na primavera. Quando a procura chegar, o anúncio já está pronto.
 
@@ -102,4 +102,4 @@ Não. O clima, o tipo de região e o público mudam a procura. Os seus próprios
 
 ---
 
-*Prepare os anúncios da próxima época com o AutoStudio: a mesma viatura, o cenário que escolher, sem nova sessão de fotografias. As primeiras imagens são grátis, sem cartão bancário.*
+*Prepare os anúncios da próxima época com o VirtuAuto: a mesma viatura, o cenário que escolher, sem nova sessão de fotografias. As primeiras imagens são grátis, sem cartão bancário.*

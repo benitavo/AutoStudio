@@ -6,7 +6,7 @@ import { Check, ChevronRight, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTr } from '@/i18n/tr'
 
-const DISMISS_KEY = 'autostudio-onboarding-dismissed'
+const DISMISS_KEY = 'virtuauto-onboarding-dismissed'
 
 interface Props {
   photoCount: number

@@ -6,7 +6,7 @@ ref: trade-in-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Mestiere
 tags: [permuta, ritiro usato, foto, concessionario]
 targetKeyword: permuta auto foto
@@ -67,7 +67,7 @@ Quando l'auto torna dalla preparazione estetica, la seconda sessione è rapida p
 - il contachilometri (aggiornato, se l'auto si è mossa);
 - i difetti rimasti, gli stessi della scheda.
 
-Lo sfondo del piazzale può essere un problema, come nell'immagine in cima all'articolo: un SUV nero tra altre auto, cielo grigio, asfalto bagnato (un esempio generato, scattato come lo farebbe un concessionario). Con AutoStudio carichi le viste esterne in blocco e ricevi lo stesso sfondo su tutte, senza cambiare l'auto. Per i veicoli scuri, la guida su come [evitare i riflessi nelle foto auto](/it/guides/evitare-riflessi-foto-auto) è utile prima dello scatto.
+Lo sfondo del piazzale può essere un problema, come nell'immagine in cima all'articolo: un SUV nero tra altre auto, cielo grigio, asfalto bagnato (un esempio generato, scattato come lo farebbe un concessionario). Con VirtuAuto carichi le viste esterne in blocco e ricevi lo stesso sfondo su tutte, senza cambiare l'auto. Per i veicoli scuri, la guida su come [evitare i riflessi nelle foto auto](/it/guides/evitare-riflessi-foto-auto) è utile prima dello scatto.
 
 ## Confrontare arrivo e vendita
 
@@ -96,4 +96,4 @@ Abbastanza per coprire i quattro lati, i tre quarti, il contachilometri, ogni da
 
 ---
 
-*Hai un'auto in permuta appena preparata? Carica le sue viste esterne su AutoStudio e ricevile con lo stesso sfondo pulito: i primi rendering sono gratuiti, senza carta.*
+*Hai un'auto in permuta appena preparata? Carica le sue viste esterne su VirtuAuto e ricevile con lo stesso sfondo pulito: i primi rendering sono gratuiti, senza carta.*

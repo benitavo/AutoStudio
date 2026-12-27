@@ -6,7 +6,7 @@ ref: team-photo-protocol
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Mestiere
 tags: [procedura, team, foto, concessionario]
 targetKeyword: protocollo foto concessionario
@@ -98,7 +98,7 @@ Se il concessionario ha un telefono di servizio dedicato alle foto, tanto meglio
 Il protocollo copre anche quello che succede dopo:
 
 - **nome dei file o della cartella**: targa o numero interno del veicolo, data;
-- **elaborazione**: se usi AutoStudio, carica tutte le viste esterne in blocco con lo sfondo scelto per lo stock; le foto degli interni restano reali e non usano crediti. Il procedimento è nella guida per [modificare le foto auto in blocco](/it/guides/modificare-foto-auto-in-blocco);
+- **elaborazione**: se usi VirtuAuto, carica tutte le viste esterne in blocco con lo sfondo scelto per lo stock; le foto degli interni restano reali e non usano crediti. Il procedimento è nella guida per [modificare le foto auto in blocco](/it/guides/modificare-foto-auto-in-blocco);
 - **rilettura**: ogni immagine controllata prima della pubblicazione (cerchi, loghi, targa, vetri, profilo);
 - **conservazione degli originali**: le foto di partenza restano in archivio.
 
@@ -127,4 +127,4 @@ Sì. Lo sfondo cambia, ma inquadratura, ordine, preparazione e impostazioni rest
 
 ---
 
-*Hai già un protocollo di scatto? Prova a caricare una serie completa su AutoStudio e ricevi tutte le viste esterne con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*
+*Hai già un protocollo di scatto? Prova a caricare una serie completa su VirtuAuto e ricevi tutte le viste esterne con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*

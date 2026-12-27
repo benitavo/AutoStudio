@@ -34,7 +34,10 @@ export const SITE_URL = (
 
 // Resend only sends from a domain verified in its dashboard. Its shared onboarding@resend.dev
 // sender works without one, but only delivers to the Resend account owner's own address.
-export const EMAIL_FROM = process.env.EMAIL_FROM || 'AutoStudio <onboarding@resend.dev>'
+// Only the address comes from the environment: the name customers see is always the brand's, even
+// where EMAIL_FROM was typed with an older one.
+const senderAddress = process.env.EMAIL_FROM?.match(/<([^<>]+)>/)?.[1] ?? process.env.EMAIL_FROM
+export const EMAIL_FROM = `VirtuAuto <${senderAddress?.trim() || 'onboarding@resend.dev'}>`
 
 // Shown on the legal pages, used as the reply-to of every email, and the contact form's inbox.
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'autostudioia@gmail.com'
@@ -55,7 +58,7 @@ export const GOOGLE_SIGN_IN_ENABLED = !!process.env.GOOGLE_CLIENT_ID && !!proces
 const ownerName = process.env.LEGAL_OWNER_NAME?.trim() || '' // nom et prénom de l'entrepreneur individuel
 
 export const LEGAL_ENTITY = {
-  tradeName:           'AutoStudio',
+  tradeName:           'VirtuAuto',
   ownerName,
   taxId:               process.env.LEGAL_TAX_ID?.trim() || '', // NIF
   vat:                 process.env.LEGAL_VAT?.trim() || '', // n° de TVA intracommunautaire, ou mention d'exonération (art. 53.º CIVA)

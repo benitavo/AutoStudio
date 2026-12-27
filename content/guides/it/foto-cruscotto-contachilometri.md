@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/berline/studio-noir.webp
 image_alt: "Una berlina elettrica bianca dalla linea fastback in uno studio nero con un grande pannello luminoso a soffitto e pavimento scuro lucido"
-image_legende: "Un rendering AutoStudio nello sfondo Studio nero (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Il cruscotto, come tutti gli interni, resta invece una foto reale."
+image_legende: "Un rendering VirtuAuto nello sfondo Studio nero (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Il cruscotto, come tutti gli interni, resta invece una foto reale."
 ---
 
 Il chilometraggio è uno dei primi dati che l'acquirente controlla, e uno di quelli di cui si fida meno se non lo vede. Una cifra scritta nel testo non basta: vuole la prova. Le **foto del cruscotto e del contachilometri** sono quella prova, a condizione che siano leggibili, nitide e senza spie accese da spiegare.
@@ -78,7 +78,7 @@ Per un'elettrica, la foto del cruscotto ha un valore in più: mostra la carica e
 
 ## E lo sfondo?
 
-Le foto del cruscotto sono foto di interni: non c'è uno sfondo da sostituire e devono restare reali. Su AutoStudio, se carichi una foto di interni insieme alle viste esterne, viene lasciata com'è e non consuma crediti. Gli sfondi si applicano solo alle viste esterne, come quella in cima a questa guida.
+Le foto del cruscotto sono foto di interni: non c'è uno sfondo da sostituire e devono restare reali. Su VirtuAuto, se carichi una foto di interni insieme alle viste esterne, viene lasciata com'è e non consuma crediti. Gli sfondi si applicano solo alle viste esterne, come quella in cima a questa guida.
 
 ## Coerenza con l'annuncio
 
@@ -96,8 +96,8 @@ Spostati leggermente, riduci la luce che entra dal parabrezza, non usare il flas
 Fotografala e spiegala nell'annuncio: di cosa si tratta e cosa è stato fatto. Nasconderla fa perdere fiducia alla visita.
 
 **Si può cambiare lo sfondo di una foto del cruscotto?**
-No, e non serve: le foto degli interni restano reali. AutoStudio le lascia invariate senza usare crediti.
+No, e non serve: le foto degli interni restano reali. VirtuAuto le lascia invariate senza usare crediti.
 
 ---
 
-*Le viste esterne della tua auto meritano lo stesso rigore del cruscotto. Caricale su AutoStudio e scegli uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*
+*Le viste esterne della tua auto meritano lo stesso rigore del cruscotto. Caricale su VirtuAuto e scegli uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*

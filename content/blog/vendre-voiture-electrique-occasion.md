@@ -6,7 +6,7 @@ ref: used-ev
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondateur d'AutoStudio
+authorRole: Fondateur de VirtuAuto
 category: Vente VO
 tags: [électrique, VO, batterie, annonce]
 targetKeyword: vendre voiture électrique occasion
@@ -65,7 +65,7 @@ Quelques points méritent plus d'attention sur un VE :
 
 ## Le décor : sobre, pour un produit technique
 
-Les acheteurs de VE comparent beaucoup, souvent en ligne, souvent à distance. Une présentation propre et homogène aide à se démarquer d'annonces prises sur un parking mal éclairé. Un studio clair ou un showroom lumineux conviennent bien à ces voitures, qui jouent souvent la carte du design épuré. L'image en tête de cet article montre un rendu AutoStudio d'une berline électrique dans le décor Studio blanc, à partir d'une photo d'exemple prise sur un parc.
+Les acheteurs de VE comparent beaucoup, souvent en ligne, souvent à distance. Une présentation propre et homogène aide à se démarquer d'annonces prises sur un parking mal éclairé. Un studio clair ou un showroom lumineux conviennent bien à ces voitures, qui jouent souvent la carte du design épuré. L'image en tête de cet article montre un rendu VirtuAuto d'une berline électrique dans le décor Studio blanc, à partir d'une photo d'exemple prise sur un parc.
 
 Gardez en tête que les photos de détail (prise, câbles, écrans, rapport batterie) ne passent pas par un remplacement de décor : ce sont des preuves, elles restent telles quelles.
 
@@ -100,4 +100,4 @@ Oui, pour les vues extérieures, comme pour tout véhicule, en relisant chaque r
 
 ---
 
-*Testez AutoStudio sur les vues extérieures de votre prochain VE : importez la photo prise sur le parc, choisissez un décor, relisez le rendu. Les premiers rendus sont offerts, sans carte bancaire.*
+*Testez VirtuAuto sur les vues extérieures de votre prochain VE : importez la photo prise sur le parc, choisissez un décor, relisez le rendu. Les premiers rendus sont offerts, sans carte bancaire.*

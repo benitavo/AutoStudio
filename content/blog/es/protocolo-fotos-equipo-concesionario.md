@@ -6,7 +6,7 @@ ref: team-photo-protocol
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Oficio
 tags: [equipo, procedimiento, fotos, concesionario]
 targetKeyword: protocolo fotos equipo concesionario
@@ -89,11 +89,11 @@ Adapta la lista a tu stock, pero que sea la misma para todos. Las guías de [fot
 - Revisar cada render.
 - Publicar.
 
-## El papel de AutoStudio en el protocolo
+## El papel de VirtuAuto en el protocolo
 
 Si el fondo se cambia después, el protocolo se simplifica: el lugar de la toma deja de ser crítico. Quien hace las fotos se concentra en el coche y en los ángulos.
 
-Con AutoStudio, el paso 5 es: subir todas las vistas del coche (hasta 20 fotos) en un lote, con el fondo definido para el concesionario (uno de los cuatro, o tu propio fondo guardado), descargar todo en un archivo. Las fotos de interior no tienen fondo que cambiar y se quedan como son, sin gastar crédito. El logo del concesionario, si lo usas, se coloca en la esquina elegida en todas las fotos.
+Con VirtuAuto, el paso 5 es: subir todas las vistas del coche (hasta 20 fotos) en un lote, con el fondo definido para el concesionario (uno de los cuatro, o tu propio fondo guardado), descargar todo en un archivo. Las fotos de interior no tienen fondo que cambiar y se quedan como son, sin gastar crédito. El logo del concesionario, si lo usas, se coloca en la esquina elegida en todas las fotos.
 
 La imagen de arriba es una foto de ejemplo generada, tomada como la haría un vendedor en la campa: es el tipo de foto que el protocolo produce y que la herramienta transforma.
 
@@ -132,4 +132,4 @@ Una persona designada, sobre todo al principio. Luego la revisión puede formar 
 
 ---
 
-*Añade AutoStudio a tu protocolo: sube las fotos de un coche y comprueba el resultado en un lote. Los primeros renders son gratis, sin tarjeta.*
+*Añade VirtuAuto a tu protocolo: sube las fotos de un coche y comprueba el resultado en un lote. Los primeros renders son gratis, sin tarjeta.*

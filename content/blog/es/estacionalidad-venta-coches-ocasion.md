@@ -6,7 +6,7 @@ ref: seasonality
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Venta VO
 tags: [temporada, stock VO, marketing, fotos]
 targetKeyword: estacionalidad venta coches ocasión
@@ -72,7 +72,7 @@ Añade las vistas que responden a la pregunta de la temporada: la capota abierta
 
 ### El fondo
 
-Cambiar el fondo según la temporada puede refrescar un anuncio, pero con medida: si tu identidad visual se basa en un fondo fijo, mantenlo y juega con la primera foto y los detalles. Si usas varios fondos, un ambiente más cálido como el Showroom nocturno de AutoStudio puede encajar con los meses de invierno, y uno luminoso con la primavera. La imagen de arriba es un render real de AutoStudio de la berlina blanca en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa.
+Cambiar el fondo según la temporada puede refrescar un anuncio, pero con medida: si tu identidad visual se basa en un fondo fijo, mantenlo y juega con la primera foto y los detalles. Si usas varios fondos, un ambiente más cálido como el Showroom nocturno de VirtuAuto puede encajar con los meses de invierno, y uno luminoso con la primavera. La imagen de arriba es un render real de VirtuAuto de la berlina blanca en el fondo Showroom nocturno, a partir de una foto de ejemplo tomada en una campa.
 
 No pongas un paisaje de nieve detrás de un 4x4 que se ha fotografiado en una campa seca: el fondo generado debe ser un entorno de presentación, no una escena que haga creer algo sobre el uso del coche. Y, como siempre, indica en el anuncio que el fondo es generado.
 
@@ -104,4 +104,4 @@ Es mejor evitarlo: un fondo de presentación neutro no hace creer nada sobre el 
 
 ---
 
-*Prepara tus coches de temporada con AutoStudio: sube una foto y prueba los fondos. Los primeros renders son gratis, sin tarjeta.*
+*Prepara tus coches de temporada con VirtuAuto: sube una foto y prueba los fondos. Los primeros renders son gratis, sin tarjeta.*

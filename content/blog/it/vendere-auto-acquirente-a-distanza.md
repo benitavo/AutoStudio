@@ -6,7 +6,7 @@ ref: remote-buyers
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Vendita usato
 tags: [vendita a distanza, auto usata, foto, fiducia]
 targetKeyword: vendere auto acquirente a distanza
@@ -37,7 +37,7 @@ L'obiettivo è che a queste domande risponda l'annuncio, prima ancora della tele
 
 Un acquirente vicino può venire a vedere quello che la foto non mostra. Uno lontano no. Quindi:
 
-**Esterni completi.** Le quattro viste e i quattro tre quarti, con uno sfondo pulito e lo stesso per tutte. L'immagine in cima all'articolo mostra un SUV nero nello sfondo Showroom serale di AutoStudio: la carrozzeria scura resta leggibile, i riflessi sono coerenti.
+**Esterni completi.** Le quattro viste e i quattro tre quarti, con uno sfondo pulito e lo stesso per tutte. L'immagine in cima all'articolo mostra un SUV nero nello sfondo Showroom serale di VirtuAuto: la carrozzeria scura resta leggibile, i riflessi sono coerenti.
 
 **Dettagli ravvicinati.** Cerchi uno per uno, battistrada, fari, parabrezza, soglie, sedile del guidatore. La guida sulle [foto dei dettagli](/it/guides/foto-dettagli-auto-annuncio) indica quali scatti fare.
 
@@ -114,4 +114,4 @@ Sì, per le viste esterne, a condizione che l'auto resti identica e che l'annunc
 
 ---
 
-*Vuoi foto esterne pulite e coerenti per i tuoi acquirenti lontani? Carica le viste di un'auto su AutoStudio: i primi rendering sono gratuiti, senza carta.*
+*Vuoi foto esterne pulite e coerenti per i tuoi acquirenti lontani? Carica le viste di un'auto su VirtuAuto: i primi rendering sono gratuiti, senza carta.*

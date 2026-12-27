@@ -74,13 +74,13 @@ Le foto del libretto dei tagliandi o delle fatture di manutenzione sono un ottim
 
 ## E lo sfondo?
 
-Se non trovi un posto ordinato, puoi fotografare l'auto dove si trova e sostituire lo sfondo dopo. Con AutoStudio carichi la foto, come quella della coupé grigia sul piazzale bagnato in cima a questa guida, e scegli uno sfondo da studio o da showroom: l'auto resta identica, cambia solo quello che c'è dietro. Anche per un privato il piano gratuito offre crediti ogni mese, senza carta.
+Se non trovi un posto ordinato, puoi fotografare l'auto dove si trova e sostituire lo sfondo dopo. Con VirtuAuto carichi la foto, come quella della coupé grigia sul piazzale bagnato in cima a questa guida, e scegli uno sfondo da studio o da showroom: l'auto resta identica, cambia solo quello che c'è dietro. Anche per un privato il piano gratuito offre crediti ogni mese, senza carta.
 
 Due avvertenze. La pulizia resta indispensabile: lo sfondo cambia, l'auto no. E, poiché l'acquirente vedrà l'auto in un posto diverso, indica nell'annuncio che lo sfondo è generato. Rileggi l'immagine prima di pubblicarla: cerchi, loghi, targa devono essere quelli della tua auto.
 
 ## La targa
 
-Molti privati preferiscono coprire la targa nelle foto. È una scelta personale: valuta tu. Se la copri, fallo in modo pulito e su tutte le foto. AutoStudio non copre la targa automaticamente: lo sfondo cambia e la targa resta com'era nella foto di partenza.
+Molti privati preferiscono coprire la targa nelle foto. È una scelta personale: valuta tu. Se la copri, fallo in modo pulito e su tutte le foto. VirtuAuto non copre la targa automaticamente: lo sfondo cambia e la targa resta com'era nella foto di partenza.
 
 ## Prima di pubblicare: il controllo
 
@@ -102,8 +102,8 @@ Sì. Un telefono recente, un'auto pulita, un posto ordinato e una luce morbida b
 Abbastanza per mostrare l'esterno da tutti i lati, gli interni, il cruscotto, il bagagliaio e i difetti. Il limite dipende dalla piattaforma: verifica la sua pagina di aiuto.
 
 **Posso cambiare lo sfondo della foto della mia auto?**
-Sì, con uno strumento come AutoStudio, a condizione che l'auto resti identica e che l'annuncio indichi che lo sfondo è generato.
+Sì, con uno strumento come VirtuAuto, a condizione che l'auto resti identica e che l'annuncio indichi che lo sfondo è generato.
 
 ---
 
-*Hai fotografato la tua auto in un posto poco adatto? Caricala su AutoStudio e prova uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*
+*Hai fotografato la tua auto in un posto poco adatto? Caricala su VirtuAuto e prova uno sfondo pulito: i primi rendering sono gratuiti, senza carta.*

@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-studio-noir.webp
 image_alt: "Quattro auto nello stesso studio nero: una berlina bianca, una piccola berlina grigia, una compatta sportiva rossa e un SUV nero"
-image_legende: "Quattro rendering AutoStudio nello sfondo Studio nero (foto di partenza: esempi generati, scattati come farebbe un concessionario sul piazzale). Lo stesso sfondo su auto diverse dà uno stock coerente."
+image_legende: "Quattro rendering VirtuAuto nello sfondo Studio nero (foto di partenza: esempi generati, scattati come farebbe un concessionario sul piazzale). Lo stesso sfondo su auto diverse dà uno stock coerente."
 ---
 
 Un annuncio di auto usata ha molte foto, e un concessionario ha molte auto. Modificare le foto una per una, scegliendo lo sfondo ogni volta, scaricandole una alla volta, rinominandole a mano, porta via ore ogni settimana. **Modificare le foto auto in blocco** significa trattare tutte le viste di un'auto in un solo passaggio, con lo stesso sfondo, e ritrovarle pronte e in ordine.
@@ -53,7 +53,7 @@ Così, dopo l'elaborazione, ritrovi ogni auto senza cercare.
 
 > **Dal campo** Scatta come prima foto di ogni serie un cartellino con il numero di stock dell'auto, scritto a mano. Sul telefono, sai sempre dove comincia una nuova auto. Ricorda solo di non caricarla insieme alle altre.
 
-## Il caricamento in blocco su AutoStudio
+## Il caricamento in blocco su VirtuAuto
 
 Il funzionamento è questo:
 
@@ -100,7 +100,7 @@ L'obiettivo è che nessuna auto aspetti le foto e nessuna foto aspetti l'annunci
 
 ## Domande frequenti
 
-**Quante foto posso caricare in blocco su AutoStudio?**
+**Quante foto posso caricare in blocco su VirtuAuto?**
 Fino a venti foto per volta, tutte con lo stesso sfondo. Vengono elaborate quattro alla volta: per venti foto servono circa cinque minuti.
 
 **Le foto degli interni vengono modificate?**
@@ -111,4 +111,4 @@ Sì, ognuna, confrontandola con la foto di partenza. Il blocco fa risparmiare te
 
 ---
 
-*Hai una serie di foto di un'auto appena scattata? Caricale tutte su AutoStudio e ricevile con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*
+*Hai una serie di foto di un'auto appena scattata? Caricale tutte su VirtuAuto e ricevile con lo stesso sfondo: i primi rendering sono gratuiti, senza carta.*

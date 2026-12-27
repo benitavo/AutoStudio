@@ -6,7 +6,7 @@ ref: reconditioning-margin
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Gestão do stand
 tags: [preparação estética, margem, usados, stand]
 targetKeyword: preparação estética margem usados
@@ -70,7 +70,7 @@ Uma viatura bem preparada e mal fotografada perde uma parte do trabalho feito. O
 - **mostre o resultado**: o banco do condutor limpo, as jantes reparadas, os faróis renovados, o brilho da pintura;
 - **use um cenário que valorize sem distrair**. Uma viatura recém-polida fotografada num parque reflete tudo à sua volta; num cenário limpo, como o estúdio branco da imagem acima, a pintura e as linhas sobressaem.
 
-O AutoStudio coloca a viatura preparada num cenário a partir de uma fotografia tirada no parque. A viatura mantém-se idêntica, incluindo os defeitos que ficaram: só o fundo muda. Cada imagem é relida antes de publicar e o anúncio refere que o cenário foi gerado.
+O VirtuAuto coloca a viatura preparada num cenário a partir de uma fotografia tirada no parque. A viatura mantém-se idêntica, incluindo os defeitos que ficaram: só o fundo muda. Cada imagem é relida antes de publicar e o anúncio refere que o cenário foi gerado.
 
 > **No terreno** Combine com quem prepara as viaturas que a última etapa é levá-las diretamente ao sítio das fotografias. Uma viatura que espera um dia no parque depois da lavagem volta a ter pó, folhas e marcas de água.
 
@@ -102,4 +102,4 @@ Não deve, e não consegue: a viatura fica idêntica, com o mesmo estado. O cen�
 
 ---
 
-*Depois da preparação, experimente o AutoStudio nas vistas exteriores: um cenário limpo que mostra o trabalho feito, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Depois da preparação, experimente o VirtuAuto nas vistas exteriores: um cenário limpo que mostra o trabalho feito, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

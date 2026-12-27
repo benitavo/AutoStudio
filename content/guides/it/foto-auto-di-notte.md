@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-showroom-nuit.webp
 image_alt: "Quattro auto nello stesso showroom serale con pareti a listelli di legno: una berlina bianca, una coupé grigia, una compatta sportiva rossa e un SUV nero"
-image_legende: "Quattro rendering AutoStudio nello sfondo Showroom serale (foto di partenza: esempi generati, scattati di giorno come farebbe un concessionario sul piazzale)."
+image_legende: "Quattro rendering VirtuAuto nello sfondo Showroom serale (foto di partenza: esempi generati, scattati di giorno come farebbe un concessionario sul piazzale)."
 ---
 
 Le foto di auto al tramonto o di notte hanno un fascino evidente: luci calde, cielo blu profondo, riflessi sulla carrozzeria. Sui social funzionano, e per un'auto sportiva o premium danno un'atmosfera che una foto di mezzogiorno non ha. Ma le **foto auto di notte** sono anche le più difficili da riuscire con un telefono, e spesso il risultato è granuloso, mosso, con colori sbagliati.
@@ -62,7 +62,7 @@ Per questo, negli annunci, le foto notturne dal vero sono meglio come complement
 
 Se vuoi l'atmosfera serale senza i problemi tecnici, c'è un'altra strada: fotografare l'auto di giorno, con una buona luce, e collocarla in uno sfondo serale.
 
-Con AutoStudio, lo sfondo **Showroom serale** colloca l'auto in uno showroom con pareti a listelli di legno, vetrate su un cielo blu del crepuscolo e riflessi caldi sul pavimento. La griglia in cima a questa guida mostra quattro auto molto diverse (una berlina bianca, una coupé grigia, una compatta rossa, un SUV nero) in questo sfondo, tutte fotografate di giorno sul piazzale. L'auto resta identica: luce e riflessi vengono adattati al nuovo ambiente.
+Con VirtuAuto, lo sfondo **Showroom serale** colloca l'auto in uno showroom con pareti a listelli di legno, vetrate su un cielo blu del crepuscolo e riflessi caldi sul pavimento. La griglia in cima a questa guida mostra quattro auto molto diverse (una berlina bianca, una coupé grigia, una compatta rossa, un SUV nero) in questo sfondo, tutte fotografate di giorno sul piazzale. L'auto resta identica: luce e riflessi vengono adattati al nuovo ambiente.
 
 I vantaggi:
 
@@ -102,8 +102,8 @@ Sì, ma serve un appoggio stabile, il momento giusto (il crepuscolo più che la 
 Può aiutare, ma sulle superfici lucide può creare riflessi doppi o colori irreali. Controlla sempre il risultato ingrandito.
 
 **Come avere un'atmosfera serale senza fotografare di notte?**
-Fotografando l'auto di giorno e usando uno sfondo di showroom serale, come quello di AutoStudio. L'auto resta identica e i dettagli restano leggibili.
+Fotografando l'auto di giorno e usando uno sfondo di showroom serale, come quello di VirtuAuto. L'auto resta identica e i dettagli restano leggibili.
 
 ---
 
-*Vuoi l'atmosfera serale senza aspettare il tramonto? Carica una foto diurna della tua auto su AutoStudio e prova lo Showroom serale: i primi rendering sono gratuiti, senza carta.*
+*Vuoi l'atmosfera serale senza aspettare il tramonto? Carica una foto diurna della tua auto su VirtuAuto e prova lo Showroom serale: i primi rendering sono gratuiti, senza carta.*

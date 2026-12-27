@@ -46,7 +46,7 @@ export function Showcase({ note }: { note: string }) {
       <div>
       <BeforeAfter
         before={{ ...comparePicture(car, 'before'), alt: `Photo d'origine : ${carName(car).toLowerCase()} sur un parc de véhicules d'occasion` }}
-        after={{ ...comparePicture(car, decor), alt: `Rendu AutoStudio : ${carName(car).toLowerCase()} dans le décor ${decorName(decor)}` }}
+        after={{ ...comparePicture(car, decor), alt: `Rendu VirtuAuto : ${carName(car).toLowerCase()} dans le décor ${decorName(decor)}` }}
         sizes="(min-width: 1024px) 66vw, calc(100vw - 32px)"
         className="ring-1 ring-as-cream/15"
       />

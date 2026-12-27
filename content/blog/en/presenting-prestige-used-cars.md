@@ -6,7 +6,7 @@ ref: premium-cars
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Founder of AutoStudio
+authorRole: Founder of VirtuAuto
 category: Photos and listings
 tags: [prestige, premium cars, presentation, listings]
 targetKeyword: presenting prestige used cars
@@ -53,7 +53,7 @@ Our guide on [car detail photos for listings](/en/guides/car-detail-photos-listi
 
 The setting should feel like it belongs to the car, without competing with it.
 
-- **A darker, warmer setting** suits grand tourers, sports cars and high-end saloons: it brings out shape and paint depth. The image at the top of this article is a real AutoStudio render of this kind, a grey coupé placed in the evening showroom backdrop with wooden slats and a dusk sky.
+- **A darker, warmer setting** suits grand tourers, sports cars and high-end saloons: it brings out shape and paint depth. The image at the top of this article is a real VirtuAuto render of this kind, a grey coupé placed in the evening showroom backdrop with wooden slats and a dusk sky.
 - **A black studio** gives a dramatic but clean look that works well for bright colours.
 - **A light studio or bright showroom** suits modern luxury SUVs and electric cars, and dark paint that would disappear against black.
 - **Your own premises**, if they are presentable, are the most credible of all.
@@ -69,7 +69,7 @@ The temptation with premium cars is to add drama. It usually backfires.
 - **No edited paint, wheels or bodywork.** At this level, buyers compare photos against the car in detail on the day. A smoothed panel or a different wheel finish destroys the sale and invites a complaint.
 - **No superlatives in the text.** "Exceptional" means nothing; "full main dealer history, both keys, no paintwork" means a lot.
 
-If the background is generated, the car must be exactly as photographed, every render reread, and the listing should say the background was generated. AutoStudio tells its AI to keep the car identical and change only the background; a generative model can still occasionally reinterpret a detail, which matters even more on a car where a buyer will compare the wheel design or the badge to the brochure. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) lists what to check.
+If the background is generated, the car must be exactly as photographed, every render reread, and the listing should say the background was generated. VirtuAuto tells its AI to keep the car identical and change only the background; a generative model can still occasionally reinterpret a detail, which matters even more on a car where a buyer will compare the wheel design or the badge to the brochure. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) lists what to check.
 
 > **From the field** Photograph the paint with the car in soft, even light and take one shot along each side at a low angle. It is the picture premium buyers zoom into first, and it shows you care about the paint as much as they do.
 
@@ -100,4 +100,4 @@ No. Filters change the paint colour and buyers check it closely. Keep the car tr
 
 ---
 
-*Want your premium stock in a setting that matches it? Try AutoStudio on one of your photos: your first renders are free, and no card is needed.*
+*Want your premium stock in a setting that matches it? Try VirtuAuto on one of your photos: your first renders are free, and no card is needed.*

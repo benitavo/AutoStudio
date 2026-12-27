@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /compare/sportive/studio-blanc.webp
 image_alt: "Una compatta sportiva rossa con cerchi neri in uno studio bianco con pannello luminoso a soffitto e pavimento chiaro"
-image_legende: "Un rendering AutoStudio nello sfondo Studio bianco (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Prima di pubblicarlo, va confrontato con la foto di partenza."
+image_legende: "Un rendering VirtuAuto nello sfondo Studio bianco (foto di partenza: un esempio generato, scattato come farebbe un concessionario sul piazzale). Prima di pubblicarlo, va confrontato con la foto di partenza."
 ---
 
 Uno strumento di intelligenza artificiale che cambia lo sfondo di una foto auto fa risparmiare molto tempo. Ma un modello generativo non copia l'auto pixel per pixel: la ricrea all'interno di una nuova immagine. Nella grande maggioranza dei casi l'auto resta fedele; occasionalmente un dettaglio viene reinterpretato. Per questo **verificare una foto auto modificata con l'IA** prima di pubblicarla non è un'opzione: fa parte del lavoro.
@@ -23,7 +23,7 @@ Questa guida dà una checklist concreta, punto per punto, e cosa fare se qualcos
 
 L'auto in foto è il prodotto che vendi. Se il rendering mostra un cerchio diverso, un logo deformato, un fanale con un disegno che non esiste, l'acquirente lo scoprirà alla visita. Nel migliore dei casi perde fiducia; nel peggiore, si sente ingannato.
 
-Su AutoStudio, all'IA viene chiesto esplicitamente di mantenere l'auto identica (carrozzeria, vernice, cerchi, vetri, targa) e di cambiare solo lo sfondo. È una consegna forte, ma la rilettura umana resta l'ultima garanzia.
+Su VirtuAuto, all'IA viene chiesto esplicitamente di mantenere l'auto identica (carrozzeria, vernice, cerchi, vetri, targa) e di cambiare solo lo sfondo. È una consegna forte, ma la rilettura umana resta l'ultima garanzia.
 
 ## Il metodo: confronto fianco a fianco
 
@@ -84,7 +84,7 @@ Controlla che sia nella stessa posizione e nello stesso stato della foto di part
 
 **Rigenerare.** Spesso un nuovo rendering della stessa foto corregge il dettaglio.
 
-**Ritoccare.** Su AutoStudio si può chiedere un ritocco in una frase. Un ritocco serve per lo sfondo e la luce ("luce più calda", "riduci i riflessi sul parabrezza"); una richiesta che modificherebbe l'auto non viene applicata. Ogni ritocco crea una nuova versione, quindi l'originale resta disponibile.
+**Ritoccare.** Su VirtuAuto si può chiedere un ritocco in una frase. Un ritocco serve per lo sfondo e la luce ("luce più calda", "riduci i riflessi sul parabrezza"); una richiesta che modificherebbe l'auto non viene applicata. Ogni ritocco crea una nuova versione, quindi l'originale resta disponibile.
 
 **Cambiare la foto di partenza.** Se lo stesso dettaglio viene reinterpretato più volte, lo scatto originale può essere il problema: auto troppo piccola nell'inquadratura, cerchio in ombra, foto mossa. Rifai lo scatto.
 
@@ -107,7 +107,7 @@ Anche con un rendering perfetto, l'annuncio deve indicare che lo sfondo è gener
 ## Domande frequenti
 
 **L'IA può modificare la mia auto quando cambia lo sfondo?**
-Uno strumento come AutoStudio chiede all'IA di mantenere l'auto identica, ma un modello generativo può occasionalmente reinterpretare un dettaglio. Per questo ogni rendering va riletto.
+Uno strumento come VirtuAuto chiede all'IA di mantenere l'auto identica, ma un modello generativo può occasionalmente reinterpretare un dettaglio. Per questo ogni rendering va riletto.
 
 **Quali sono i punti più delicati da controllare?**
 Cerchi, loghi e scritte, targa, vetri e contorni (specchietti, antenna). Poi il colore e la presenza dei difetti visibili nella foto di partenza.
@@ -117,4 +117,4 @@ Rigenera il rendering o chiedi un ritocco dello sfondo. Se il problema si ripete
 
 ---
 
-*Vuoi vedere come se la cava l'IA con la tua auto? Carica una foto su AutoStudio e confronta il rendering con l'originale: i primi rendering sono gratuiti, senza carta.*
+*Vuoi vedere come se la cava l'IA con la tua auto? Carica una foto su VirtuAuto e confronta il rendering con l'originale: i primi rendering sono gratuiti, senza carta.*

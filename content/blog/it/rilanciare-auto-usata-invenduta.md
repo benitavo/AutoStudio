@@ -6,7 +6,7 @@ ref: aging-stock
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Vendita usato
 tags: [stock fermo, usato, annunci, prezzo]
 targetKeyword: rilanciare auto usata invenduta
@@ -55,7 +55,7 @@ Un esempio: una piccola berlina grigia su un piazzale grigio sotto un cielo grig
 
 ## Passo 3: cambiare lo sfondo
 
-Qui entra in gioco uno strumento come AutoStudio. Senza rifare tutte le foto, puoi ricaricare le viste esterne esistenti, se sono di buona qualità, e dare loro un nuovo sfondo coerente: Showroom luminoso, Studio nero, Studio bianco, Showroom serale o il tuo sfondo personale. Con l'elaborazione in blocco tutte le viste ricevono lo stesso sfondo, e l'auto resta identica.
+Qui entra in gioco uno strumento come VirtuAuto. Senza rifare tutte le foto, puoi ricaricare le viste esterne esistenti, se sono di buona qualità, e dare loro un nuovo sfondo coerente: Showroom luminoso, Studio nero, Studio bianco, Showroom serale o il tuo sfondo personale. Con l'elaborazione in blocco tutte le viste ricevono lo stesso sfondo, e l'auto resta identica.
 
 Due avvertenze. Lo sfondo non cambia lo stato dell'auto: se l'auto in foto era sporca, lo resta, ed è giusto così. E ogni immagine va riletta prima di ripubblicarla, come spiegato nella guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia).
 
@@ -100,4 +100,4 @@ Sì, se le foto sono nitide e l'auto era pulita. Se lo stato dell'auto in foto n
 
 ---
 
-*Hai un'auto ferma da troppo tempo? Ricarica le sue foto esterne su AutoStudio e prova un nuovo sfondo: i primi rendering sono gratuiti, senza carta.*
+*Hai un'auto ferma da troppo tempo? Ricarica le sue foto esterne su VirtuAuto e prova un nuovo sfondo: i primi rendering sono gratuiti, senza carta.*

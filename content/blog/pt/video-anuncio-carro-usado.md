@@ -6,7 +6,7 @@ ref: listing-video
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador da AutoStudio
+authorRole: Fundador da VirtuAuto
 category: Fotografia e anúncios
 tags: [vídeo, anúncio, telemóvel, usados]
 targetKeyword: vídeo anúncio carro usado
@@ -79,7 +79,7 @@ Um comentário curto e factual pode ajudar ("aqui o livro de revisões, aqui os 
 
 Se as fotografias do anúncio foram colocadas num cenário de showroom, e o vídeo foi gravado no parque, o comprador vê dois sítios diferentes. Não é um problema, desde que a viatura seja a mesma e o anúncio diga que o cenário das fotografias foi gerado. O vídeo funciona até como confirmação: mostra a viatura real, no sítio real.
 
-O AutoStudio trata fotografias, não vídeos: substitui o fundo das vistas exteriores e mantém a viatura idêntica. O vídeo fica como foi gravado.
+O VirtuAuto trata fotografias, não vídeos: substitui o fundo das vistas exteriores e mantém a viatura idêntica. O vídeo fica como foi gravado.
 
 ## Onde publicar o vídeo
 
@@ -98,12 +98,12 @@ Não. As fotografias são o que o comprador vê primeiro e o que permite compara
 **Preciso de um estabilizador para gravar a volta à viatura?**
 Não é indispensável. Com movimentos lentos, braços junto ao corpo e a estabilização do telemóvel ativada, o resultado é suficiente para um anúncio.
 
-**O AutoStudio faz vídeos?**
-Não. O AutoStudio trata fotografias: substitui o fundo das vistas exteriores e mantém a viatura idêntica. O vídeo grava-se à parte, com o telemóvel.
+**O VirtuAuto faz vídeos?**
+Não. O VirtuAuto trata fotografias: substitui o fundo das vistas exteriores e mantém a viatura idêntica. O vídeo grava-se à parte, com o telemóvel.
 
 **Devo mostrar o motor a trabalhar?**
 Se for possível em segurança, sim: o arranque e o tablier com os avisos a apagarem-se respondem a perguntas frequentes dos compradores.
 
 ---
 
-*Para as fotografias do mesmo anúncio, experimente o AutoStudio: um cenário limpo para as vistas exteriores, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*
+*Para as fotografias do mesmo anúncio, experimente o VirtuAuto: um cenário limpo para as vistas exteriores, a viatura intacta. As primeiras imagens são grátis, sem cartão bancário.*

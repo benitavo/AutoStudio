@@ -80,7 +80,7 @@ Lo que debe cuidarse siempre:
 - **Una luz suficiente** para que la foto sea nítida.
 - **La altura de los faros** y el móvil recto.
 
-Con AutoStudio, subes esas fotos y eliges uno de los cuatro fondos o tu propio fondo: el coche se coloca en él con una sombra en el suelo y reflejos coherentes, y se mantiene idéntico. Un coche con espacio libre a su alrededor y sin otros coches pegados da el resultado más limpio. Ver la guía sobre [la sombra realista al cambiar el fondo de un coche](/es/guides/sombra-realista-coche-cambiar-fondo).
+Con VirtuAuto, subes esas fotos y eliges uno de los cuatro fondos o tu propio fondo: el coche se coloca en él con una sombra en el suelo y reflejos coherentes, y se mantiene idéntico. Un coche con espacio libre a su alrededor y sin otros coches pegados da el resultado más limpio. Ver la guía sobre [la sombra realista al cambiar el fondo de un coche](/es/guides/sombra-realista-coche-cambiar-fondo).
 
 ## Preguntas frecuentes
 
@@ -98,4 +98,4 @@ Sí. Charcos, manchas y líneas pintadas se ven bajo el coche y distraen.
 
 ---
 
-*¿Tu campa no ayuda? Sube una foto hecha allí a AutoStudio y elige un fondo. Los primeros renders son gratis, sin tarjeta.*
+*¿Tu campa no ayuda? Sube una foto hecha allí a VirtuAuto y elige un fondo. Los primeros renders son gratis, sin tarjeta.*

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { getLocale } from 'next-intl/server'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Providers } from '@/components/Providers'
+import { BrandStorageMigration } from '@/components/BrandStorageMigration'
 import { ChunkReloadGuard } from '@/components/ChunkReloadGuard'
 import { TranslationGuard } from '@/components/TranslationGuard'
 import { ConsentEarlyMark } from '@/components/consent/ConsentEarlyMark'
@@ -15,11 +16,11 @@ import './globals.css'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'AutoStudio : vos photos de voitures en photos de showroom',
-    template: '%s | AutoStudio',
+    default: 'VirtuAuto : vos photos de voitures en photos de showroom',
+    template: '%s | VirtuAuto',
   },
   description:
-    "AutoStudio remplace l'arrière-plan des photos de votre stock véhicules par un décor professionnel en quelques secondes, et en tire des vidéos prêtes à publier pour vos annonces et vos réseaux.",
+    "VirtuAuto remplace l'arrière-plan des photos de votre stock véhicules par un décor professionnel en quelques secondes, et en tire des vidéos prêtes à publier pour vos annonces et vos réseaux.",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   // Meta Business domain verification — rendered server-side via Next's Metadata API,
   // so it's present in the initial HTML <head> rather than injected by client JS
@@ -40,6 +41,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             a browser translator no longer crashes React (see each component). */}
         <ChunkReloadGuard />
         <TranslationGuard />
+        {/* Before the consent is read. */}
+        <BrandStorageMigration />
         <ConsentEarlyMark />
         {/* Warms up the TCP+TLS handshake ahead of time for third-party origins the site
             actually loads (PostHog, Meta Pixel, Calendly) — each is still deferred/lazy on

@@ -6,7 +6,7 @@ ref: stock-visual-identity
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fondatore di AutoStudio
+authorRole: Fondatore di VirtuAuto
 category: Marketing
 tags: [identità visiva, concessionario, annunci, sfondo]
 targetKeyword: identità visiva annunci concessionario
@@ -60,7 +60,7 @@ L'identità visiva non si rompe per una decisione, ma per piccole eccezioni: un 
 
 L'identità più forte è quella che nessun altro può copiare: il tuo salone, la tua officina, il tuo piazzale. Se hai uno spazio presentabile ma non abbastanza grande per fotografarci ogni auto, c'è una soluzione intermedia.
 
-Con AutoStudio puoi caricare una foto del tuo showroom o del tuo piazzale vuoto come **sfondo personale**. Viene conservato per le volte successive, e ogni auto fotografata sul piazzale viene collocata in quello spazio, con luce, ombra a terra e riflessi coerenti. Il veicolo resta identico: cambia solo lo sfondo. Con l'elaborazione in blocco, tutte le viste di un'auto ricevono lo stesso sfondo in un solo passaggio.
+Con VirtuAuto puoi caricare una foto del tuo showroom o del tuo piazzale vuoto come **sfondo personale**. Viene conservato per le volte successive, e ogni auto fotografata sul piazzale viene collocata in quello spazio, con luce, ombra a terra e riflessi coerenti. Il veicolo resta identico: cambia solo lo sfondo. Con l'elaborazione in blocco, tutte le viste di un'auto ricevono lo stesso sfondo in un solo passaggio.
 
 Se preferisci uno sfondo standard, i quattro disponibili (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) servono allo stesso scopo: l'importante è sceglierne uno e tenerlo. L'immagine in cima all'articolo mostra una piccola berlina grigia nello sfondo Showroom luminoso.
 
@@ -91,4 +91,4 @@ Almeno le prime foto degli annunci attivi, per evitare due stili mescolati nei r
 
 ---
 
-*Vuoi provare uno sfondo unico per tutto il tuo stock? Carica una foto su AutoStudio, anche del tuo showroom vuoto: i primi rendering sono gratuiti, senza carta.*
+*Vuoi provare uno sfondo unico per tutto il tuo stock? Carica una foto su VirtuAuto, anche del tuo showroom vuoto: i primi rendering sono gratuiti, senza carta.*

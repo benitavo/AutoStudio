@@ -11,12 +11,12 @@ temps_lecture: 8
 auteur: Antoine R.
 image: /guides/images/photographier-voiture-pour-vendre.webp
 image_alt: "Un coupé GT gris : à gauche sur un parc de véhicules, à droite dans un showroom du soir"
-image_legende: "À gauche, la photo de départ prise sur le parc (un exemple généré). À droite, le vrai rendu AutoStudio de cette même photo dans le décor showroom du soir : la voiture n'est pas retouchée, seul le décor change."
+image_legende: "À gauche, la photo de départ prise sur le parc (un exemple généré). À droite, le vrai rendu VirtuAuto de cette même photo dans le décor showroom du soir : la voiture n'est pas retouchée, seul le décor change."
 ---
 
 Sur une annonce de voiture d'occasion, la photo fait le premier tri. L'acheteur fait défiler des dizaines de vignettes, et il ne s'arrête que sur celles qui lui donnent envie d'en savoir plus. Une voiture propre, entière, bien éclairée, prise sous un angle flatteur : c'est ce qui déclenche le clic, puis l'appel.
 
-Bonne nouvelle : il n'y a besoin ni d'un reflex ni d'un studio. Un smartphone récent et une méthode suffisent. Voici celle que nous recommandons aux concessions et aux vendeurs qui utilisent AutoStudio, étape par étape.
+Bonne nouvelle : il n'y a besoin ni d'un reflex ni d'un studio. Un smartphone récent et une méthode suffisent. Voici celle que nous recommandons aux concessions et aux vendeurs qui utilisent VirtuAuto, étape par étape.
 
 ## 1. Préparer la voiture avant de sortir le téléphone
 
@@ -80,7 +80,7 @@ Prenez large : au moins une quinzaine de vues, extérieur, intérieur et détail
 C'est souvent là que tout se joue pour un professionnel. La voiture est propre, la photo est bonne, mais derrière il y a un parking de supermarché, une benne ou l'atelier. Deux solutions :
 
 - **la déplacer** devant un mur propre ou dans un studio, ce qui prend du temps à chaque véhicule ;
-- **remplacer l'arrière-plan** après coup, avec un outil comme AutoStudio : la voiture reste celle de la photo, au pixel près, et seul le décor autour change.
+- **remplacer l'arrière-plan** après coup, avec un outil comme VirtuAuto : la voiture reste celle de la photo, au pixel près, et seul le décor autour change.
 
 C'est ce que montre l'image en tête de ce guide : la même photo, prise au téléphone sur un parking, puis rendue dans un garage éclairé. Pour comprendre comment ça marche et ce qu'il faut vérifier, lisez notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
 
@@ -111,4 +111,4 @@ Ce n'est pas obligatoire, mais beaucoup de vendeurs le font. Notre article sur l
 
 ---
 
-*Vous avez déjà les photos ? Importez-en une dans AutoStudio et voyez votre voiture dans un décor de studio en quelques secondes. Le premier rendu est offert, sans carte bancaire.*
+*Vous avez déjà les photos ? Importez-en une dans VirtuAuto et voyez votre voiture dans un décor de studio en quelques secondes. Le premier rendu est offert, sans carte bancaire.*

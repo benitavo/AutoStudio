@@ -6,7 +6,7 @@ ref: winter-photos
 date: 2026-12-17
 updated: 2026-12-17
 author: Antoine R.
-authorRole: Fundador de AutoStudio
+authorRole: Fundador de VirtuAuto
 category: Fotos y anuncios
 tags: [fotos, invierno, lluvia, VO]
 targetKeyword: fotos coche invierno lluvia
@@ -64,7 +64,7 @@ Si el coche está limpio, seco y bien encuadrado, el entorno invernal deja de se
 - **El suelo mojado** y sus reflejos de otros coches.
 - **Los coches de alrededor**, las vallas, los contenedores.
 
-Con AutoStudio subes la foto, eliges un fondo (por ejemplo Estudio blanco o Showroom luminoso) y el coche aparece en ese entorno con una sombra en el suelo y reflejos coherentes con el nuevo lugar. El coche se mantiene idéntico: carrocería, pintura, llantas, cristales y matrícula.
+Con VirtuAuto subes la foto, eliges un fondo (por ejemplo Estudio blanco o Showroom luminoso) y el coche aparece en ese entorno con una sombra en el suelo y reflejos coherentes con el nuevo lugar. El coche se mantiene idéntico: carrocería, pintura, llantas, cristales y matrícula.
 
 ## Lo que no se puede arreglar (y no se debe)
 
@@ -107,4 +107,4 @@ Sí. Una frase basta para que el comprador sepa que el entorno es generado y que
 
 ---
 
-*¿Tienes coches fotografiados en una campa gris y mojada? Sube una de esas fotos a AutoStudio y elige un fondo: los primeros renders son gratis, sin tarjeta.*
+*¿Tienes coches fotografiados en una campa gris y mojada? Sube una de esas fotos a VirtuAuto y elige un fondo: los primeros renders son gratis, sin tarjeta.*

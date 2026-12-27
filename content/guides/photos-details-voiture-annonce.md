@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/grille-coupe.webp
 image_alt: "Grille de quatre images d'un coupé grand tourisme gris aux jantes sombres : la photo de départ sur un parc, puis le même coupé en studio blanc, dans un showroom du soir et dans un showroom de concession fourni comme décor"
-image_legende: "Le même coupé : la photo de départ sur un parc (un exemple généré) et trois vrais rendus AutoStudio, dont un dans la photo d'un showroom fournie comme décor. Les gros plans de détails, eux, restent réels."
+image_legende: "Le même coupé : la photo de départ sur un parc (un exemple généré) et trois vrais rendus VirtuAuto, dont un dans la photo d'un showroom fournie comme décor. Les gros plans de détails, eux, restent réels."
 ---
 
 Les vues d'ensemble montrent la voiture ; les détails la prouvent. Un toit panoramique, une sellerie cuir, un badge de finition, une rayure sur le pare-chocs arrière : ce sont souvent ces images-là qui font la différence entre un acheteur qui appelle et un acheteur qui hésite. Les **photos de détails d'une voiture dans une annonce** répondent aux questions précises, celles qu'on ne pose pas au téléphone parce qu'on a peur de paraître méfiant.
@@ -98,7 +98,7 @@ Notre guide sur [l'intérieur d'une voiture](/guides/photo-interieur-voiture) tr
 
 ## Les détails et le décor
 
-Les photos de détails sont des preuves : elles ne passent pas par un remplacement de décor. Avec AutoStudio, seules les vues extérieures d'ensemble changent de fond ; les gros plans restent tels qu'ils ont été pris. L'image en tête de ce guide montre un coupé : sa photo de départ sur un parc, puis trois rendus, dont un dans un showroom de concession fourni comme décor. Les badges et les jantes visibles sur ces rendus doivent rester identiques à la photo de départ : notre guide pour [vérifier une photo de voiture retouchée par IA](/guides/verifier-photo-voiture-ia) explique ce contrôle.
+Les photos de détails sont des preuves : elles ne passent pas par un remplacement de décor. Avec VirtuAuto, seules les vues extérieures d'ensemble changent de fond ; les gros plans restent tels qu'ils ont été pris. L'image en tête de ce guide montre un coupé : sa photo de départ sur un parc, puis trois rendus, dont un dans un showroom de concession fourni comme décor. Les badges et les jantes visibles sur ces rendus doivent rester identiques à la photo de départ : notre guide pour [vérifier une photo de voiture retouchée par IA](/guides/verifier-photo-voiture-ia) explique ce contrôle.
 
 > **Retour de terrain** Faites le tour de la voiture avec un rouleau de ruban de masquage avant la séance, et posez un petit morceau à côté de chaque défaut. Vous n'en oubliez aucun pendant les photos, et vous retirez le ruban juste avant chaque gros plan.
 
@@ -119,4 +119,4 @@ Celles qui couvrent les options recherchées et chaque défaut visible. Notre gu
 
 ---
 
-*Pour les vues d'ensemble qui accompagnent vos détails, essayez AutoStudio : un décor propre et identique, la voiture inchangée. Les premiers rendus sont offerts, sans carte bancaire.*
+*Pour les vues d'ensemble qui accompagnent vos détails, essayez VirtuAuto : un décor propre et identique, la voiture inchangée. Les premiers rendus sont offerts, sans carte bancaire.*

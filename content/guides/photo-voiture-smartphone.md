@@ -11,7 +11,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/photo-voiture-smartphone.webp
 image_alt: "SUV noir photographié sur un parc d'occasion, en trois quarts avant"
-image_legende: "Le point de départ de tous les rendus AutoStudio : une photo prise sur le parc où la voiture se trouve. Celle-ci est un exemple généré pour la démonstration."
+image_legende: "Le point de départ de tous les rendus VirtuAuto : une photo prise sur le parc où la voiture se trouve. Celle-ci est un exemple généré pour la démonstration."
 ---
 
 La plupart des photos d'annonces de voitures d'occasion sont prises au téléphone, et c'est très bien ainsi. Les smartphones récents ont des capteurs largement suffisants pour une annonce. Ce qui fait la différence, ce sont quelques réglages et quelques réflexes.
@@ -54,7 +54,7 @@ Une annonce doit montrer la vraie couleur de la voiture. Les filtres modifient l
 
 ## iPhone : le format HEIC
 
-Les iPhone enregistrent par défaut en HEIC, un format plus léger que le JPG. Certains sites d'annonces ne l'acceptent pas. Deux solutions : régler l'iPhone en « Le plus compatible » dans les réglages de l'appareil photo, ou utiliser un outil qui accepte le HEIC directement. AutoStudio l'accepte, comme le JPG, le PNG et le WebP.
+Les iPhone enregistrent par défaut en HEIC, un format plus léger que le JPG. Certains sites d'annonces ne l'acceptent pas. Deux solutions : régler l'iPhone en « Le plus compatible » dans les réglages de l'appareil photo, ou utiliser un outil qui accepte le HEIC directement. VirtuAuto l'accepte, comme le JPG, le PNG et le WebP.
 
 ## Tenir le téléphone
 
@@ -83,4 +83,4 @@ Réglez l'iPhone en format « Le plus compatible » pour enregistrer en JPG, ou 
 
 ---
 
-*Vos photos de téléphone méritent mieux qu'un parking en arrière-plan. Importez-en une dans AutoStudio, HEIC compris, et recevez un rendu de studio. Premier rendu offert.*
+*Vos photos de téléphone méritent mieux qu'un parking en arrière-plan. Importez-en une dans VirtuAuto, HEIC compris, et recevez un rendu de studio. Premier rendu offert.*
