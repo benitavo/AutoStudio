@@ -58,6 +58,10 @@ export function outsideOfFileName(name: string): string | undefined {
  *  front of the car tells the side, as for its profile; ahead over the bonnet otherwise. */
 export function outsideFromReading(reading: { insideFacing?: unknown; frontSide?: unknown }): string {
   if (reading.insideFacing === 'rear') return 'avant'
+  // Ahead and across, the usual shot from a door or a front seat: what the camera behind the car,
+  // on the other side, sees.
+  if (reading.insideFacing === 'front_right') return 'trois-quarts-arriere-gauche'
+  if (reading.insideFacing === 'front_left') return 'trois-quarts-arriere-droit'
   if (reading.insideFacing === 'side') {
     if (reading.frontSide === 'left') return 'profil-gauche'
     if (reading.frontSide === 'right') return 'profil-droit'

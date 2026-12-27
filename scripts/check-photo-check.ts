@@ -57,7 +57,8 @@ async function main() {
   // Unless the dealer asks for the decor behind the glass (2026-12-27).
   const inside = { vehicle_present: true, is_photograph: true, near_end_side: 'none', inside_view: true }
   for (const [facing, front, view] of [
-    ['front', 'none', 'arriere'], ['rear', 'none', 'avant'], ['side', 'left', 'profil-gauche'], ['side', 'right', 'profil-droit'], [undefined, undefined, 'arriere'],
+    ['front', 'none', 'arriere'], ['front_right', 'left', 'trois-quarts-arriere-gauche'], ['front_left', 'right', 'trois-quarts-arriere-droit'],
+    ['rear', 'none', 'avant'], ['side', 'left', 'profil-gauche'], ['side', 'right', 'profil-droit'], [undefined, undefined, 'arriere'],
   ] as const) {
     await check(`asked for, an interior shot facing "${facing}", front "${front}", gets the decor seen from "${view}"`, async () => {
       globalThis.fetch = answer({ ...inside, outside_visible: true, inside_facing: facing, front_side: front }) as typeof fetch

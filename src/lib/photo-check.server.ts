@@ -30,7 +30,7 @@ const SCHEMA = {
     front_side: { type: 'STRING', enum: ['left', 'right', 'none'] },
     inside_view: { type: 'BOOLEAN' },
     outside_visible: { type: 'BOOLEAN' },
-    inside_facing: { type: 'STRING', enum: ['front', 'rear', 'side', 'none'] },
+    inside_facing: { type: 'STRING', enum: ['front', 'front_left', 'front_right', 'rear', 'side', 'none'] },
   },
   required: ['vehicle_present', 'is_photograph'],
 }
@@ -38,7 +38,8 @@ const SCHEMA = {
 const PROMPT = `You check a picture uploaded to a tool that replaces the background behind a vehicle.
 Answer in JSON:
 - vehicle_present: true if at least one road vehicle (car, SUV, van, pickup, truck, motorcycle)
-  is clearly visible as a main subject, even partly or only its inside (seats, dashboard, boot); false only if there is clearly none.
+  is clearly visible as a main subject, even partly or only its inside (seats, dashboard,
+  boot); false only if there is clearly none.
 - is_photograph: true for a real photograph, false for a drawing, a document or a screenshot of text.
 - near_end_side: the main vehicle is usually seen in three-quarter view: one of its ends (its
   front or its back) is nearer the camera and looks bigger than the other. On which side of the
@@ -54,7 +55,9 @@ Answer in JSON:
 - outside_visible: only when inside_view is true: true if some of the surroundings of the vehicle can
   be seen, through a window, the windscreen, an open door or an open boot; false if there is none.
 - inside_facing: only when inside_view is true: which way the camera looks: "front" towards the
-  windscreen or the front of the vehicle (an open boot seen from behind too), "rear" towards the rear
+  windscreen or the front of the vehicle (an open boot seen from behind too), "front_right" ahead and
+  clearly across towards the vehicle's own right side (its left-hand seat is the nearer one),
+  "front_left" ahead and clearly across towards its own left side, "rear" towards the rear
   window, "side" across the vehicle from one of its doors; "none" otherwise. For "side", front_side
   still says towards which side of the picture the front of the vehicle is.`
 
