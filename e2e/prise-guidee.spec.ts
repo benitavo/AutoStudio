@@ -269,10 +269,9 @@ test('intérieur : le décor derrière les vitres de cinq vues, les autres gard�
   await page.keyboard.press('Escape')
 
   await expect(page.getByRole('img', { name: 'Photo 8', exact: true })).toBeVisible()
-  // Five of the seven show the outside; the dealer may keep them all as they are.
+  // Five of the seven show the outside; they all stay as they are until the dealer asks.
   const choice = page.getByRole('checkbox', { name: /Mettre le décor derrière les vitres/ })
-  await expect(choice).toBeChecked()
-  await choice.uncheck()
+  await expect(choice).not.toBeChecked()
   await expect(page.getByRole('button', { name: /Générer mon rendu/ })).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Télécharger l’intérieur (7)' })).toBeVisible()
   await choice.check()

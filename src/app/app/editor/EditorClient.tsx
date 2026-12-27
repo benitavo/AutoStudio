@@ -130,7 +130,7 @@ function splitDataUrl(dataUrl: string): { base64: string; mimeType: string } {
 // (private window, full storage) the background simply lasts for the session.
 const CUSTOM_BG_KEY = 'autostudio-custom-background'
 const LOGO_PREF_KEY = 'autostudio-logo-on-renders'
-/** « off » once the dealer prefers his photos of the inside untouched. */
+/** « on » once the dealer asks for the decor behind the glass of his photos of the inside. */
 const INSIDE_PREF_KEY = 'autostudio-decor-inside'
 const TOUR_KEY = 'autostudio-tour-seen'
 // The tour opens by itself only if a first visit is still waiting for its photo after this long:
@@ -337,10 +337,10 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setGen({ status: 'idle' })
   }, [files.length, tr])
 
-  // Photos of the inside: the decor behind their glass (a render each), unless the dealer declines.
-  const [decorInside, setDecorInside] = useState(true)
+  // Photos of the inside: the decor behind their glass (a render each), only if the dealer asks for it.
+  const [decorInside, setDecorInside] = useState(false)
   useEffect(() => {
-    try { setDecorInside(localStorage.getItem(INSIDE_PREF_KEY) !== 'off') } catch { /* session only */ }
+    try { setDecorInside(localStorage.getItem(INSIDE_PREF_KEY) === 'on') } catch { /* session only */ }
   }, [])
   const chooseDecorInside = (on: boolean) => {
     setDecorInside(on)
@@ -424,7 +424,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   }, [])
 
   // A photo of the inside is rendered for what it shows of the outside. The others (dials, console,
-  // or all of them when the dealer declines) are never sent, free, and joined as they are to the
+  // or all of them unless the dealer asks) are never sent, free, and joined as they are to the
   // download. Those of the guided shoot say so by their name; the check of an imported photo finds
   // the others (unsuitable_photo, reason « interior »).
   const toRender = useMemo(() => files.filter(f => !isInteriorFileName(f.name) || (decorInside && !!outsideOfFileName(f.name))), [files, decorInside])

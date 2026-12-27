@@ -81,8 +81,8 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
   - `guided-shots.ts` : photos guidées de l'éditeur (`src/components/app/GuidedShoot.tsx`), 7 de
     l'extérieur puis 7 de l'intérieur, chaque partie au choix. Une photo d'intérieur se reconnaît à
     son nom (`isInteriorFileName`, `car-view.ts`). Cinq des sept montrent l'extérieur (`outside`) :
-    le décor y remplace ce qu'on voit par les vitres ou la portière ouverte, un crédit chacune, sauf si le
-    client décoche la case ; compteur et console restent telles quelles, sans crédit, jointes au
+    le décor y remplace ce qu'on voit par les vitres ou la portière ouverte, un crédit chacune, seulement si le
+    client coche la case ; les autres restent telles quelles, sans crédit, jointes au
     téléchargement ; elles n'existent que dans la page. Extérieur : la
     hauteur se déduit de l'inclinaison du téléphone (aucun capteur ne la donne) ; sans caméra dans
     la page, l'application photo du téléphone prend le relais. Gabarits écrits par

@@ -1081,6 +1081,6 @@
   "Sur vos photos d’intérieur, le décor choisi remplace ce qu’on voit dehors, l’habitacle est conservé. Chaque photo compte comme un rendu.": "On your interior photos, the chosen background replaces what is seen outside and the cabin is kept. Each photo counts as one render.",
   "{0} photo{1} d’intérieur sans décor à changer : gardée{1} telle{1} quelle{1}, sans crédit. À télécharger avant de quitter la page.": "Interior photos kept as they are, with no credit used: {0}. Download them before leaving the page.",
   "Aucune de ces photos n’a de fond à changer : ajoutez-en une autre.": "None of these photos is to be rendered: add another one to change its background.",
-  "7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi remplace ce qu’on voit par les vitres.": "7 views: cockpit, dials, console, rear seats, boot. The chosen background replaces what is seen through the windows.",
-  "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Interior photo: nothing of the outside is visible, so it is kept as it is and no credit was used."
+  "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Interior photo: nothing of the outside is visible, so it is kept as it is and no credit was used.",
+  "7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi peut remplacer ce qu’on voit par les vitres.": "7 views: cockpit, dials, console, rear seats, boot. The chosen background can replace what is seen through the windows."
 }
