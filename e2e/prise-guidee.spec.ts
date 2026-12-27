@@ -307,6 +307,33 @@ test('intérieur : le décor derrière les vitres de cinq vues, les autres gard�
   expect(errors.splice(0).filter(e => !/404|403/.test(e))).toEqual([])
 })
 
+test('photo d’intérieur importée : gardée, puis relancée seule avec le décor derrière les vitres', async () => {
+  await page.goto('/app/editor')
+  const choice = page.getByRole('checkbox', { name: /Mettre le décor derrière les vitres/ })
+  await page.evaluate(() => localStorage.removeItem('autostudio-decor-inside'))
+  await page.reload()
+  const asked: boolean[] = []
+  await page.route('**/api/background-swap', async route => {
+    const { decorInside } = route.request().postDataJSON()
+    asked.push(decorInside)
+    await route.fulfill({ json: { results: [decorInside
+      ? { index: 0, photoId: 'faux-importee', enhancedUrl: '/compare/citadine/showroom-nuit.webp' }
+      : { index: 0, error: 'Photo d’intérieur', code: 'unsuitable_photo', reason: 'interior', status: 422 }] } })
+  })
+  await page.locator('input[type=file][multiple]').setInputFiles('e2e/fixtures/voiture.jpg')
+  await expect(choice).toHaveCount(0)
+  await page.getByRole('button', { name: /Générer mon rendu/ }).click()
+  await expect(choice).toBeVisible()
+  await expect(page.getByRole('button', { name: /Relancer/ })).toHaveCount(0)
+  await choice.check()
+  await page.getByRole('button', { name: /Relancer · 1 crédit/ }).click()
+  await expect(page.getByText('Rendu généré')).toBeVisible()
+  expect(asked).toEqual([false, true])
+  await page.unrouteAll({ behavior: 'wait' })
+  await page.evaluate(() => localStorage.removeItem('autostudio-decor-inside'))
+  errors.splice(0)
+})
+
 test('appareil photo refusé : la photo passe par l’application du téléphone', async () => {
   await page.addInitScript(() => {
     navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('refusé', 'NotAllowedError'))

@@ -66,7 +66,11 @@ interface Version {
 interface BatchFailures {
   total: number
   /** `retry`: worth sending again (false for a photo without a car: it must be replaced). */
-  failures: { file: File; error: string; retry: boolean; interior?: boolean }[]
+  failures: {
+    file: File; error: string; retry: boolean; interior?: boolean
+    /** A photo of the inside set aside only because the dealer had not asked for the decor behind its glass. */
+    offered?: boolean
+  }[]
 }
 
 function readFileAsDataUrl(file: File | Blob): Promise<string> {
@@ -570,14 +574,16 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       const outOfCredits = results.find(r => r.code === 'insufficient_credits')
       const needsVerification = results.some(r => r.code === 'email_not_verified')
 
-      if (made === 0 && batch.length === 1 && !outOfCredits && !needsVerification) {
+      // A photo of the inside is no failure: it is kept, with the choice of the decor beside it.
+      const inside = failures.some(f => f.reason === 'interior')
+      if (made === 0 && batch.length === 1 && !outOfCredits && !needsVerification && !inside) {
         throw new Error(failures[0]?.error ?? tr('La génération a échoué.'))
       }
       // What is left after the automatic retry is marked on its thumbnail; credits and e-mail
       // have their own window.
       const marked = failures.filter(f => f.code !== 'insufficient_credits' && f.code !== 'email_not_verified')
       if (marked.length > 0) {
-        const fresh = marked.map(({ file, error, code, reason }) => ({ file, error, retry: code !== 'unsuitable_photo', interior: reason === 'interior' }))
+        const fresh = marked.map(({ file, error, code, reason }) => ({ file, error, retry: code !== 'unsuitable_photo', interior: reason === 'interior', offered: reason === 'interior' && !decorInside }))
         setBatchFailures(prev => (prev ? { ...prev, failures: [...prev.failures, ...fresh] } : { total: batch.length, failures: fresh }))
       }
       if (outOfCredits) {
@@ -590,6 +596,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         setShowVerifyModal(true)
       }
       setGen({ status: made > 0 ? 'done' : 'idle' })
+      if (made === 0 && inside) focusAndScroll(uploadSectionRef)
       if (made > 0) {
         setRendered({ files, backgroundSlug })
         // On a phone the button is a screen and a half below the result.
@@ -1039,7 +1046,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           {/* Left after the automatic retry (rare): one line and one button, which sends those photos
               alone, never the renders already made. The reason stays on the thumbnail's tooltip. */}
           {batchFailures && (() => {
-            const retry = batchFailures.failures.filter(f => f.retry && files.includes(f.file)).map(f => f.file)
+            const retry = batchFailures.failures.filter(f => (f.retry || (f.offered && decorInside)) && files.includes(f.file)).map(f => f.file)
             if (retry.length === 0) return null
             const cost = retry.length * (featureCosts.imageGeneration ?? 1)
             return (
