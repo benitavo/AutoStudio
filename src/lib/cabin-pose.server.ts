@@ -143,22 +143,31 @@ Answer in JSON:
   in a corner. As box_2d = [ymin, xmin, ymax, xmax], normalized to 0-1000. At most 4, largest first.`
 
 const SIDE = 1024
-const TIMEOUT_MS = 20_000
+/** The better reader thinks for a while; the quick one, asked at the same time, stands in for it. */
+const TIMEOUT_MS = 45_000
+const QUICK_TIMEOUT_MS = 25_000
 
 const pair = (v: unknown): v is [number, number] => Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number' && n >= 0 && n <= 1000)
 
-/** `clear`: where only the outside shows, 0 to 1 from the left and the top. */
-export interface PoseReading { yaw: number; edges: CabinEdge[]; clear: Opening[] }
+/** `clear`: where only the outside shows, 0 to 1 from the left and the top. `careful`: by the better reader. */
+export interface PoseReading { yaw: number; edges: CabinEdge[]; clear: Opening[]; careful: boolean }
 
 /** Null when the reading did not answer. */
-export async function readCabinPose(apiKey: string, photo: Buffer, model = KNOWLEDGE_MODEL): Promise<PoseReading | null> {
+export async function readCabinPose(apiKey: string, photo: Buffer): Promise<PoseReading | null> {
   let small: Buffer
   try {
     small = await sharp(photo).rotate().resize({ width: SIDE, height: SIDE, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 85 }).toBuffer()
   } catch {
     return null
   }
-  const answer = await generateJson(apiKey, [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }], SCHEMA, { timeoutMs: TIMEOUT_MS, model }) as { yaw?: unknown; edges?: unknown; clear?: unknown } | null
+  const parts = [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }]
+  const quick = generateJson(apiKey, parts, SCHEMA, { timeoutMs: QUICK_TIMEOUT_MS })
+  const careful = parseReading(await generateJson(apiKey, parts, SCHEMA, { timeoutMs: TIMEOUT_MS, model: KNOWLEDGE_MODEL }), true)
+  return careful ?? parseReading(await quick, false)
+}
+
+function parseReading(json: unknown, careful: boolean): PoseReading | null {
+  const answer = json as { yaw?: unknown; edges?: unknown; clear?: unknown } | null
   if (typeof answer?.yaw !== 'number' || Math.abs(answer.yaw) > 360) return null
   const edges = (Array.isArray(answer.edges) ? answer.edges : []).flatMap((e: { axis?: unknown; from?: unknown; to?: unknown } | null) =>
     e && (e.axis === 'along' || e.axis === 'across' || e.axis === 'up') && pair(e.from) && pair(e.to)
@@ -170,5 +179,5 @@ export async function readCabinPose(apiKey: string, photo: Buffer, model = KNOWL
     const [top, left, bottom, right] = box.map(n => n / 1000)
     return right > left && bottom > top ? [{ left, top, right, bottom }] : []
   })
-  return { yaw: answer.yaw, edges, clear }
+  return { yaw: answer.yaw, edges, clear, careful }
 }

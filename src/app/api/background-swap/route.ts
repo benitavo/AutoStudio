@@ -78,6 +78,8 @@ interface SwapResult {
   originalUrl?: string
   enhancedUrl?: string
   processingMs?: number
+  /** For our own trials: the camera's angle measured on a photo of the inside (superusers only). */
+  cabinPose?: object | null
   error?: string
   /** This very render is already under way, from a first request whose connection was lost. */
   pending?: boolean
@@ -284,6 +286,7 @@ export async function POST(req: NextRequest) {
       const wallLogo = logoUrl && logoShown && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
       const reading = await poseReading
       const { pose, misfit } = solvePose(reading?.edges ?? [], reading?.yaw ?? yawOfView(view), horizonOf(photoCheck.band), size ?? { width: 4, height: 3 })
+      const cabinPose = inside && reference ? { ...pose, read: reading?.yaw ?? null, careful: reading?.careful ?? null, edges: reading?.edges.length ?? 0, clear: reading?.clear.map(c => ({ ...c })) ?? [], misfit } : null
       // The decor as this very camera would see it through the glass, the car parked square in it.
       const outside = inside && reference && size ? await decorFromCabin(backgroundSlug, pose, size) : null
       const signed = outside && size && wallLogo ? await putLogoOutside(outside, wallLogo, backgroundSlug, pose, size, reading?.clear ?? []) : null
@@ -340,7 +343,7 @@ export async function POST(req: NextRequest) {
             // The side the room was sent from (a preset decor).
             roomView: inside ? null : reference?.view ?? null,
             // A photo of the inside: the view of the decor behind its glass.
-            ...(inside ? { interior: true, outsideView: reference?.view ?? null, cabinPose: reference ? { ...pose, read: reading?.yaw ?? null, edges: reading?.edges.length ?? 0, misfit } : null, outsideBand: photoCheck.band ? { ...photoCheck.band } : null } : {}),
+            ...(inside ? { interior: true, outsideView: reference?.view ?? null, cabinPose, outsideBand: photoCheck.band ? { ...photoCheck.band } : null } : {}),
             logoCorner: logoShown ? logoPlace : null,
             // Null when a wall logo found no wall in sight through the glass.
             ...(inside && wallLogo ? { logoOutside: !!signed } : {}),
@@ -353,7 +356,7 @@ export async function POST(req: NextRequest) {
           },
         },
       })
-      return { index, photoId: photo.id, originalUrl, enhancedUrl, processingMs }
+      return { index, photoId: photo.id, originalUrl, enhancedUrl, processingMs, ...(isSuperuser && cabinPose ? { cabinPose } : {}) }
     }
 
     const fail = async (err: unknown, message: string, status: number, reason: 'refused' | 'unavailable' | 'timeout' | 'error'): Promise<SwapResult> => {
