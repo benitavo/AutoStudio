@@ -9,10 +9,11 @@ vidéos pour les réseaux. Site en français (`/`) et en anglais, espagnol, port
 (branche `feat/socle-florelis`).
 
 Appelé AutoStudio jusqu'au 27/12/2026. L'ancien nom ne reste que là où le changer casserait quelque
-chose : dépôt GitHub, domaine et adresse de contact (tant que les nouveaux n'existent pas),
+chose : dépôt GitHub, adresse de contact (tant que la nouvelle n'existe pas),
 `PURPOSE` de `unsubscribe.ts` (liens déjà envoyés), application et secret Modal, bases IndexedDB des
 brouillons, base locale ; `BrandStorageMigration` reprend ce que les navigateurs gardaient sous
-l'ancien nom.
+l'ancien nom. Domaine du site : `www.myvirtuauto.com` (réglé sur Vercel) ; `www.autostudio-app.com`
+répond encore.
 
 ## Règles absolues
 
