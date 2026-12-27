@@ -1,6 +1,7 @@
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { GUIDED_SHOTS } from '../src/lib/guided-shots'
+import { interiorFileName } from '../src/lib/car-view'
+import { GUIDED_SHOTS, INTERIOR_SHOTS } from '../src/lib/guided-shots'
 import { readFileSync } from 'node:fs'
 import { collectErrors, creditsOf, deleteAccount, query, refuseCookies, resetSignupLimit } from './helpers'
 
@@ -14,7 +15,7 @@ const photo = path.join(__dirname, 'fixtures', 'voiture.jpg')
 const SHOTS = process.env.E2E_SCREENSHOTS // folder for screenshots, none by default
 
 let page: Page
-let errors: string[]
+let errors: string[] = []
 
 /** Holds the phone upright, its camera looking down by `down` degrees; eased by the page, so repeated. */
 async function tilt(p: Page, down: number, sideways = false) {
@@ -24,6 +25,11 @@ async function tilt(p: Page, down: number, sideways = false) {
       await new Promise(r => setTimeout(r, 15))
     }
   }, [down, sideways] as const)
+}
+/** Opens the shoot with the outside only, or with both parts. */
+async function open(p: Page, inside = false) {
+  await p.getByRole('button', { name: 'Commencer', exact: true }).click()
+  if (!inside) await p.getByRole('checkbox', { name: 'Intérieur' }).click()
 }
 const shoot = (p: Page) => p.getByRole('button', { name: 'Prendre la photo' }).click()
 const snap = async (p: Page, name: string) => { if (SHOTS) await p.screenshot({ path: path.join(SHOTS, `${name}.png`), caret: 'initial' }) }
@@ -55,7 +61,7 @@ test('hauteur : trop haut, trop bas, puis bonne hauteur', async () => {
   await page.goto('/app/editor')
   await refuseCookies(page)
   await snap(page, '01-editeur')
-  await page.getByRole('button', { name: 'Commencer', exact: true }).click()
+  await open(page)
   await snap(page, '02-introduction')
   await page.getByRole('button', { name: 'Ouvrir l’appareil photo' }).click()
   await expect(page.getByRole('button', { name: 'Prendre la photo' })).toBeEnabled()
@@ -203,7 +209,7 @@ test('connexion coupée pendant le rendu : le rendu est retrouvé, pas redemand�
 test('téléphone à l’horizontale : tout tient à l’écran ; fermer garde les photos prises', async () => {
   await page.goto('/app/editor')
   await page.setViewportSize({ width: 844, height: 390 })
-  await page.getByRole('button', { name: 'Commencer', exact: true }).click()
+  await open(page)
   await page.getByRole('button', { name: 'Ouvrir l’appareil photo' }).click()
   await expect(page.getByRole('button', { name: 'Prendre la photo' })).toBeEnabled()
   await tilt(page, 6, true)
@@ -228,12 +234,72 @@ test('téléphone à l’horizontale : tout tient à l’écran ; fermer garde l
   await page.setViewportSize({ width: 390, height: 844 })
 })
 
+test('intérieur : sept vues gardées telles quelles, sans rendu ni crédit, jointes au téléchargement', async () => {
+  test.setTimeout(120_000)
+  await page.goto('/app/editor')
+  const before = await creditsOf(email)
+  await open(page, true)
+  await snap(page, '20-choix-des-parties')
+  await page.getByRole('checkbox', { name: 'Extérieur' }).click()
+  await page.getByRole('checkbox', { name: 'Intérieur' }).click()
+  await expect(page.getByRole('button', { name: 'Ouvrir l’appareil photo' })).toBeDisabled()
+  await page.getByRole('checkbox', { name: 'Intérieur' }).click()
+  await page.getByRole('button', { name: 'Ouvrir l’appareil photo' }).click()
+  for (const [i, s] of INTERIOR_SHOTS.entries()) {
+    await expect(page.getByText(`Photo ${i + 1} sur 7`)).toBeVisible()
+    await expect(page.getByRole('heading', { name: s.label })).toBeVisible()
+    await expect(page.getByRole('button', { name: 'Prendre la photo' })).toBeEnabled()
+    if (i === 0) {
+      await tilt(page, 35)
+      await expect(page.locator('[data-advice]')).toContainText('Trop plongeant')
+    }
+    await tilt(page, 15)
+    await expect(page.locator('[data-advice]')).toHaveAttribute('data-advice', 'good')
+    await snap(page, `21-interieur-${i + 1}`)
+    await shoot(page)
+    await page.getByRole('button', { name: 'Garder' }).click()
+  }
+  await expect(page.getByRole('heading', { name: '7 photos sur 7' })).toBeVisible()
+
+  // The outside is added from the summary: one photo of it, the others left out.
+  await page.getByRole('button', { name: 'Ajouter l’extérieur (7 photos)' }).click()
+  await expect(page.getByRole('heading', { name: 'Face avant' })).toBeVisible()
+  await shoot(page)
+  await page.getByRole('button', { name: 'Garder' }).click()
+  await page.keyboard.press('Escape')
+
+  await expect(page.getByRole('img', { name: 'Photo 8', exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Générer mon rendu/ })).toBeEnabled()
+  await page.locator('[data-interior]').scrollIntoViewIfNeeded()
+  await page.waitForTimeout(600)
+  await snap(page, '22-editeur')
+
+  // Only the outside goes to a render (answered here: nothing reaches the server).
+  const asked: string[] = []
+  await page.route('**/api/background-swap', async route => {
+    asked.push(route.request().postDataJSON().images[0].view)
+    await route.fulfill({ json: { results: [{ index: 0, photoId: 'faux-interieur', enhancedUrl: '/compare/citadine/showroom-nuit.webp' }] } })
+  })
+  await page.getByRole('button', { name: /Générer mon rendu/ }).click()
+  const all = page.getByRole('button', { name: 'Tout télécharger (8)' }).first()
+  await expect(all).toBeVisible()
+  expect(asked).toEqual(['avant'])
+  const download = page.waitForEvent('download')
+  await all.click()
+  const zip = readFileSync(await (await download).path()).toString('latin1')
+  for (const [i] of INTERIOR_SHOTS.entries()) expect(zip).toContain(`autostudio-${interiorFileName(i, 'jpg')}`)
+  expect(await creditsOf(email)).toEqual(before)
+  await page.unrouteAll({ behavior: 'wait' })
+  // The made-up render has no record to mark as downloaded; nothing else may have gone wrong.
+  expect(errors.splice(0).filter(e => !/404|403/.test(e))).toEqual([])
+})
+
 test('appareil photo refusé : la photo passe par l’application du téléphone', async () => {
   await page.addInitScript(() => {
     navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('refusé', 'NotAllowedError'))
   })
   await page.goto('/app/editor')
-  await page.getByRole('button', { name: 'Commencer', exact: true }).click()
+  await open(page)
   await page.getByRole('button', { name: 'Ouvrir l’appareil photo' }).click()
   await expect(page.getByText(/n’est pas accessible/)).toBeVisible()
   await snap(page, '11-camera-refusee')

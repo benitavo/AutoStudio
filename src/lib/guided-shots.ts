@@ -1,5 +1,5 @@
-// The guided shoot (GuidedShoot.tsx): the seven photos of a car, in the order of a walk around it,
-// and what the phone's sensors say about how it is held. Pure functions, checked offline by
+// The guided shoot (GuidedShoot.tsx): the seven photos of a car's outside, in the order of a walk
+// around it, the seven of its inside, and what the phone's sensors say about how it is held. Pure functions, checked offline by
 // scripts/check-guided-shots.ts.
 import { trKey } from '@/i18n/tr-core'
 
@@ -24,6 +24,32 @@ export const GUIDED_SHOTS: readonly GuidedShot[] = [
   { id: 'arriere', view: 'rear', mirrored: false, azimuth: 180, label: trKey('Face arrière'), hint: trKey('Placez-vous face au coffre, bien au centre de la voiture.') },
   { id: 'trois-quarts-arriere-droit', view: 'rear34', mirrored: true, azimuth: 222, label: trKey('3/4 arrière droit'), hint: trKey('Passez du côté droit : le coffre et tout le flanc doivent être visibles.') },
   { id: 'trois-quarts-avant-droit', view: 'front34', mirrored: true, azimuth: 318, label: trKey('3/4 avant droit'), hint: trKey('Revenez vers l’avant : l’avant et tout le flanc doivent être visibles.') },
+]
+
+// ── The inside ──────────────────────────────────────────────────────────────
+// Taken after the walk, from the driver's door to the passenger's. These photos get no render: there
+// is no background behind the car to replace, and a cabin has to be shown as it is.
+export interface InteriorShot {
+  id: string
+  label: string
+  hint: string
+  view: 'driver' | 'dials' | 'console' | 'rearSeats' | 'dashboard' | 'boot' | 'passenger'
+  mirrored: boolean
+  /** Where the phone is and what it looks at, on the plan of the car (100 × 100, front at the top). */
+  from: readonly [number, number]
+  to: readonly [number, number]
+  /** How far down the phone may look, in degrees: a seat is seen from above, a dashboard is not. */
+  tilt: readonly [number, number]
+}
+
+export const INTERIOR_SHOTS: readonly InteriorShot[] = [
+  { id: 'cockpit-conducteur', view: 'driver', mirrored: false, from: [14, 46], to: [48, 44], tilt: [0, 25], label: trKey('Cockpit, côté conducteur'), hint: trKey('Ouvrez grand la portière conducteur. À un mètre, téléphone à hauteur du volant : le volant et le siège entiers.') },
+  { id: 'compteur', view: 'dials', mirrored: false, from: [42, 50], to: [42, 32], tilt: [0, 40], label: trKey('Compteur'), hint: trKey('Assis au volant, contact mis : le kilométrage doit être lisible, sans reflet.') },
+  { id: 'console-centrale', view: 'console', mirrored: false, from: [50, 54], to: [50, 34], tilt: [0, 50], label: trKey('Écran et console centrale'), hint: trKey('Depuis le milieu des sièges avant, écran allumé : de l’écran au levier de vitesses.') },
+  { id: 'places-arriere', view: 'rearSeats', mirrored: false, from: [14, 64], to: [48, 64], tilt: [0, 30], label: trKey('Places arrière'), hint: trKey('Ouvrez la portière arrière : la banquette entière et la place pour les jambes.') },
+  { id: 'planche-de-bord', view: 'dashboard', mirrored: false, from: [50, 70], to: [50, 34], tilt: [0, 25], label: trKey('Planche de bord'), hint: trKey('Depuis le milieu de la banquette arrière, téléphone entre les deux sièges avant.') },
+  { id: 'coffre', view: 'boot', mirrored: false, from: [50, 94], to: [50, 78], tilt: [5, 45], label: trKey('Coffre ouvert'), hint: trKey('Coffre vide et grand ouvert, face à vous : le plancher et les deux côtés visibles.') },
+  { id: 'cockpit-passager', view: 'passenger', mirrored: true, from: [86, 46], to: [52, 44], tilt: [0, 25], label: trKey('Cockpit, côté passager'), hint: trKey('Ouvrez grand la portière passager. À un mètre : le siège et la planche de bord entiers.') },
 ]
 
 // ── How the phone is held ───────────────────────────────────────────────────
@@ -63,11 +89,11 @@ export function readHold(beta: number, gamma: number): Hold {
   }
 }
 
-export function adviseHold(hold: Hold, screenIsLandscape: boolean): HoldAdvice {
+export function adviseHold(hold: Hold, screenIsLandscape: boolean, [min, max]: readonly [number, number] = [TILT_MIN, TILT_MAX]): HoldAdvice {
   // The phone is on its side but the page did not turn: the photo would come out lying down.
   if (hold.sideways && !screenIsLandscape && Math.abs(hold.down) < 45) return 'rotation-locked'
-  if (hold.down > TILT_MAX) return 'too-high'
-  if (hold.down < TILT_MIN) return 'too-low'
+  if (hold.down > max) return 'too-high'
+  if (hold.down < min) return 'too-low'
   if (Math.abs(hold.roll) > ROLL_MAX) return 'crooked'
   return 'good'
 }

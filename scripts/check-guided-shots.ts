@@ -1,13 +1,16 @@
 /**
  * Offline checks of the guided shoot (src/lib/guided-shots.ts): seven angles once around the car,
+ * seven views of its inside,
  * the advice given for the way the phone is held, upright or on its side, and the 4:3 photo cut
  * from the camera's picture.
  *
  *   npx tsx scripts/check-guided-shots.ts   (npm run check:guided-shots)
  */
 import assert from 'node:assert/strict'
-import { GUIDED_SHOTS, adviseHold, frameCrop, nextMissing, readHold } from '../src/lib/guided-shots'
+import { GUIDED_SHOTS, INTERIOR_SHOTS, adviseHold, frameCrop, nextMissing, readHold } from '../src/lib/guided-shots'
+import { guidedFileName, interiorFileName, isInteriorFileName, viewOfFileName } from '../src/lib/car-view'
 import { OUTLINES } from '../src/components/app/guided-shoot-outlines'
+import { INTERIOR_OUTLINES } from '../src/components/app/interior-outlines'
 
 assert.equal(GUIDED_SHOTS.length, 7)
 assert.equal(new Set(GUIDED_SHOTS.map(s => s.id)).size, 7)
@@ -17,12 +20,31 @@ GUIDED_SHOTS.forEach((s, i) => {
   if (i) assert.ok(s.azimuth > GUIDED_SHOTS[i - 1].azimuth, `${s.id} : dans l'ordre du tour`)
 })
 
+// The inside: seven views, known by the name of their file, never taken for a view of the outside
+// (which would send them to a render), and the other way round.
+assert.equal(INTERIOR_SHOTS.length, 7)
+INTERIOR_SHOTS.forEach((s, i) => {
+  assert.ok(INTERIOR_OUTLINES[s.view].body.startsWith('M'), `${s.id} : gabarit`)
+  assert.ok(isInteriorFileName(interiorFileName(i, 'jpg')), s.id)
+  assert.equal(viewOfFileName(interiorFileName(i, 'jpg')), undefined, s.id)
+})
+GUIDED_SHOTS.forEach((s, i) => {
+  assert.equal(viewOfFileName(guidedFileName(i, 'jpg')), s.id)
+  assert.ok(!isInteriorFileName(guidedFileName(i, 'jpg')), s.id)
+})
+assert.ok(!isInteriorFileName('interieur-voiture.jpg'))
+
 // Upright phone: beta 90 is vertical, less than 90 leans it back so that the camera looks down.
 const upright = (down: number) => readHold(90 - down, 0)
 assert.ok(Math.abs(upright(6).down - 6) < 1e-6)
 assert.equal(adviseHold(upright(6), false), 'good')
 assert.equal(adviseHold(upright(15), false), 'too-high')
 assert.equal(adviseHold(upright(-5), false), 'too-low')
+
+// A cabin is seen from above: its own range, the chest height of the outside does not apply.
+assert.equal(adviseHold(upright(20), false, [0, 25]), 'good')
+assert.equal(adviseHold(upright(30), false, [0, 25]), 'too-high')
+assert.equal(adviseHold(upright(2), false, [5, 45]), 'too-low')
 
 // On its side, either way round: gamma near ±90, the same advice.
 for (const side of [1, -1]) {

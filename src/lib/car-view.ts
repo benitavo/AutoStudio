@@ -3,7 +3,7 @@
 // The guided shoot gives the view of its photos; an imported photo's is read on the picture
 // (photo-check.server.ts). Pure functions, checked offline by scripts/check-background-reference.ts.
 import { trKey } from '@/i18n/tr-core'
-import { GUIDED_SHOTS } from './guided-shots'
+import { GUIDED_SHOTS, INTERIOR_SHOTS } from './guided-shots'
 
 /** The seven guided shots, and the right side, which only an imported photo shows. */
 export const CAR_VIEWS: readonly { id: string; label: string }[] = [
@@ -34,6 +34,16 @@ export function guidedFileName(index: number, extension: string): string {
 export function viewOfFileName(name: string): string | undefined {
   const id = /^[1-7]-([a-z-]+)\.[a-z]+$/i.exec(name)?.[1]
   return isCarView(id) ? id : undefined
+}
+
+/** The photos of the inside carry their name too: the editor keeps them as they are, without a
+ *  render or a credit (« interieur-3-console-centrale.jpg »). */
+export function interiorFileName(index: number, extension: string): string {
+  return `interieur-${index + 1}-${INTERIOR_SHOTS[index].id}.${extension}`
+}
+export function isInteriorFileName(name: string): boolean {
+  const id = /^interieur-[1-7]-([a-z-]+)\.[a-z]+$/i.exec(name)?.[1]
+  return INTERIOR_SHOTS.some(s => s.id === id)
 }
 
 /** The view, from what is seen on a photo (the questions of photo-check.server.ts). Null when the

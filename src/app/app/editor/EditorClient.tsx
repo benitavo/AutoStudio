@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useCallback, useEffect } from 'react'
+import { useState, useRef, useCallback, useEffect, useMemo } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -17,7 +17,7 @@ import { MarketingKitModal } from '@/components/app/MarketingKitModal'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { DictationButton, appendDictation } from '@/components/app/Dictation'
 import { EditorTour } from '@/components/app/EditorTour'
-import { GuidedShoot } from '@/components/app/GuidedShoot'
+import { GuidedShoot, type ShootPart } from '@/components/app/GuidedShoot'
 import { WaitingTips } from '@/components/app/WaitingTips'
 import { PaywallModal, type PaywallCheckout } from '@/components/app/PaywallModal'
 import { saveDraft, takeDraft, type PendingAction } from '@/lib/editor-draft'
@@ -26,7 +26,7 @@ import { announceCredits } from '@/lib/credits-events'
 import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
 import { takePendingUpload } from '@/lib/pending-upload'
 import { newRenderId, requestRender } from '@/lib/render-request'
-import { CAR_VIEWS, viewOfFileName } from '@/lib/car-view'
+import { CAR_VIEWS, isInteriorFileName, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
 import { localizedPath } from '@/i18n/routing'
@@ -340,9 +340,21 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setShootOpen(false)
     if (taken.length === 0) return
     addFiles(taken)
-    // Once the page behind the shoot has made room for the photos: the backgrounds, from their top.
-    window.setTimeout(() => styleSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
+    // Once the page behind the shoot has made room for the photos: the backgrounds, from their top
+    // (or the photos themselves, when they are all of the inside: no background to choose).
+    const next = taken.every(f => isInteriorFileName(f.name)) ? uploadSectionRef : styleSectionRef
+    window.setTimeout(() => next.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
   }, [addFiles])
+
+  // Reopened with photos already there: the part still missing is ticked, both otherwise.
+  const [shootParts, setShootParts] = useState<ShootPart[]>(['exterior', 'interior'])
+  const openShoot = () => {
+    const missing: ShootPart[] = []
+    if (!files.some(f => viewOfFileName(f.name))) missing.push('exterior')
+    if (!files.some(f => isInteriorFileName(f.name))) missing.push('interior')
+    setShootParts(missing.length ? missing : ['exterior', 'interior'])
+    setShootOpen(true)
+  }
 
   const tryExample = async () => {
     setLoadingExample(true)
@@ -399,13 +411,21 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     }
   }, [])
 
+  // Photos of the inside have no background to replace: never sent to a render, free, and joined as
+  // they are to the download. Those of the guided shoot say so by their name; the check of an
+  // imported photo finds the others (unsuitable_photo, reason « interior »).
+  const toRender = useMemo(() => files.filter(f => !isInteriorFileName(f.name)), [files])
+  const interiorPhotos = files.flatMap((file, i) =>
+    isInteriorFileName(file.name) || batchFailures?.failures.some(f => f.file === file && f.interior) ? [{ file, url: previews[i], number: i + 1 }] : [])
+  const downloadCount = versions.length + interiorPhotos.length
+
   // `only`: a part of the batch (the photos still missing, or the one photo behind « Régénérer »);
   // by default every uploaded photo.
   const handleGenerate = useCallback(async (only?: File[]) => {
     // One batch at a time: each request is a debited render, so a double click must not send
     // the photos twice, even while the workspace is still being fetched below.
     if (generating.current) return
-    const batch = only?.length ? only : files
+    const batch = only?.length ? only : toRender
     if (batch.length === 0) {
       setGen({ status: 'error', error: tr('Ajoutez au moins une photo de votre véhicule avant de générer.') })
       focusAndScroll(uploadSectionRef)
@@ -570,7 +590,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       generating.current = false
       setProgress(null)
     }
-  }, [files, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoPlace, featureCosts.imageGeneration, tr])
+  }, [files, toRender, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoPlace, featureCosts.imageGeneration, tr])
 
   // « Régénérer » under a render: that render's photo only, 1 credit, not the whole batch again.
   const regenerateSelected = useCallback(() => {
@@ -585,14 +605,21 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   const downloadAll = useCallback(async () => {
     if (zipProgress) return
     setZipMessage(null)
-    setZipProgress({ done: 0, total: versions.length })
+    setZipProgress({ done: 0, total: downloadCount })
     try {
       const { ok, failed } = await bulkDownload(
-        versions.map((v, i) => ({
-          id: v.id,
-          url: v.url,
-          filename: `autostudio-${v.photo ? `photo-${v.photo}` : `rendu-${i + 1}`}${v.kind === 'retouch' ? '-retouche' : ''}.png`,
-        })),
+        [
+          ...versions.map((v, i) => ({
+            id: v.id,
+            url: v.url,
+            filename: `autostudio-${v.photo ? `photo-${v.photo}` : `rendu-${i + 1}`}${v.kind === 'retouch' ? '-retouche' : ''}.png`,
+          })),
+          ...interiorPhotos.map(p => ({
+            id: p.url,
+            url: p.url,
+            filename: `autostudio-${isInteriorFileName(p.file.name) ? p.file.name : `interieur-photo-${p.number}${/\.[a-z]+$/i.exec(p.file.name)?.[0] ?? '.jpg'}`}`,
+          })),
+        ],
         (done, total) => setZipProgress({ done, total }),
       )
       versions.filter(v => !failed.includes(v.id)).forEach(v => markDownloaded(v.id))
@@ -604,7 +631,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     } finally {
       setZipProgress(null)
     }
-  }, [versions, zipProgress, tr])
+  }, [versions, interiorPhotos, downloadCount, zipProgress, tr])
 
   const handleRetouch = useCallback(async () => {
     if (!retouchText.trim() || !selected || retouching.current) return
@@ -684,7 +711,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       // then bills those alone.
       const reduced = creditError.action === 'generate' && !!creditError.files?.length
       await saveDraft(userId, {
-        files: reduced ? creditError.files! : files,
+        // The photos of the inside, never billed, come back with them.
+        files: reduced ? [...creditError.files!, ...files.filter(f => isInteriorFileName(f.name) && !creditError.files!.includes(f))] : files,
         backgroundSlug, characteristics, retouchText,
         // Photo numbers point into the upload grid: once the grid is cut down they no longer would.
         versions: reduced ? versions.map(v => ({ ...v, photo: undefined })) : versions,
@@ -762,6 +790,8 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
   // no photo yet still reaches handleGenerate(), which shows a clear "add a photo" message and
   // scrolls to the upload zone, instead of silently doing nothing (a real bug report: a user
   // clicked a disabled-looking button repeatedly and assumed the site was broken).
+  // Only photos of the inside: nothing to render, the button waits for a photo of the car.
+  const nothingToRender = files.length > 0 && toRender.length === 0
   const canGenerate = gen.status !== 'loading'
   const canRetouch  = !!selected && retouchStatus !== 'loading'
 
@@ -856,10 +886,10 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             <div className="order-1 lg:order-none rounded-2xl border border-as-line bg-white p-4 sm:p-5 flex flex-wrap items-center gap-x-4 gap-y-3 shadow-sm">
               <div className="flex-1 min-w-[14rem]">
                 <h2 className="font-display font-semibold text-[15px] text-as-ink">{tr('Prendre les photos, guidé pas à pas')}</h2>
-                <p className="mt-0.5 text-sm text-as-muted">{tr('7 angles autour de la voiture, à la bonne hauteur, directement depuis votre téléphone.')}</p>
+                <p className="mt-0.5 text-sm text-as-muted">{tr('7 photos de l’extérieur, 7 de l’intérieur : le bon cadrage à chaque étape, directement depuis votre téléphone.')}</p>
               </div>
               <button
-                onClick={() => setShootOpen(true)}
+                onClick={openShoot}
                 className="w-full sm:w-auto min-h-11 inline-flex items-center justify-center gap-2 px-5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink text-sm font-semibold transition-all"
               ><Camera className="w-4 h-4" />{tr('Commencer')}</button>
             </div>
@@ -909,13 +939,14 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               <div className="p-4 grid grid-cols-4 sm:grid-cols-5 gap-2">
                 {previews.map((src, i) => {
                   const failure = batchFailures?.failures.find(f => f.file === files[i])
+                  const interior = interiorPhotos.some(p => p.file === files[i])
                   return (
                   <div key={src} data-failed={failure ? '' : undefined} title={failure?.error} className={cn('relative aspect-square rounded-xl overflow-hidden border bg-white', failure?.retry ? 'border-rose-400 ring-2 ring-rose-300' : 'border-as-line')}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={`Photo ${i + 1}`} className={cn('w-full h-full object-cover', failure && !failure.retry && 'opacity-50')} />
+                    <img src={src} alt={`Photo ${i + 1}`} className={cn('w-full h-full object-cover', failure && !failure.retry && !interior && 'opacity-50')} />
                     {/* A photo without a car is simply left out (not charged): a quiet tag, no alarm. */}
-                    <span className={cn('absolute bottom-1 left-1 rounded-md px-1.5 py-0.5 text-[10px] leading-tight font-semibold text-white', failure?.retry ? 'bg-rose-600' : 'bg-charcoal/60', failure && !failure.retry && 'right-1 text-center')}>
-                      {failure && !failure.retry ? (failure.interior ? tr('Intérieur') : tr('Pas de voiture')) : i + 1}
+                    <span className={cn('absolute bottom-1 left-1 rounded-md px-1.5 py-0.5 text-[10px] leading-tight font-semibold text-white', failure?.retry ? 'bg-rose-600' : 'bg-charcoal/60', (interior || (failure && !failure.retry)) && 'right-1 text-center')}>
+                      {interior ? tr('Intérieur') : failure && !failure.retry ? tr('Pas de voiture') : i + 1}
                     </span>
                     <button
                       onClick={e => { e.stopPropagation(); removeFile(i) }}
@@ -936,6 +967,16 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                     <span className="text-[11px] font-medium">{tr('Ajouter')}</span>
                   </button>
                 )}
+                {files.length < MAX_PHOTOS && (
+                  <button
+                    onClick={e => { e.stopPropagation(); openShoot() }}
+                    aria-label={tr('Prendre d’autres photos, guidé')}
+                    className="aspect-square rounded-xl border-2 border-dashed border-as-line hover:border-accent-400 hover:bg-as-cream flex flex-col items-center justify-center gap-1 text-as-amber hover:text-as-ink transition-all"
+                  >
+                    <Camera className="w-5 h-5" />
+                    <span className="text-[11px] font-medium">{tr('Guidé')}</span>
+                  </button>
+                )}
               </div>
             )}
           </div>
@@ -947,6 +988,22 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             <p role="alert" className="order-1 lg:order-none -mt-3 text-sm text-rose-600 text-center">
               {uploadError ?? gen.error}
             </p>
+          )}
+
+          {/* They live in this page only: said, with the way to keep them. */}
+          {interiorPhotos.length > 0 && (
+            <div data-interior className="order-1 lg:order-none -mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white border border-as-line px-4 py-3 text-sm text-as-muted">
+              <p className="flex-1 min-w-[14rem] leading-snug">{tr('Les photos d’intérieur restent telles quelles, sans crédit. Téléchargez-les avant de quitter la page : elles ne sont pas gardées dans vos rendus.')}</p>
+              <button
+                onClick={() => void downloadAll()}
+                disabled={!!zipProgress}
+                className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream disabled:opacity-60"
+              >
+                {zipProgress ? <Loader2 className="w-4 h-4 animate-spin" /> : <FolderDown className="w-4 h-4" />}
+                {versions.length > 0 ? tr('Tout télécharger ({0})', [downloadCount]) : tr('Télécharger l’intérieur ({0})', [interiorPhotos.length])}
+              </button>
+              {zipMessage && !selected && <p role="status" className="w-full text-xs text-amber-800">{zipMessage}</p>}
+            </div>
           )}
 
           {/* Left after the automatic retry (rare): one line and one button, which sends those photos
@@ -1023,7 +1080,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                       <Film className="w-3.5 h-3.5" />{tr('Créer une vidéo')}</Link>
                   )}
                   {/* The whole batch in one zip: a dealer publishes every photo of the car. */}
-                  {versions.length > 1 && (
+                  {downloadCount > 1 && (
                     <button
                       onClick={() => void downloadAll()}
                       disabled={!!zipProgress}
@@ -1032,7 +1089,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                       {zipProgress ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <FolderDown className="w-3.5 h-3.5" />}
                       {zipProgress
                         ? tr('Préparation {0}/{1}', [zipProgress.done, zipProgress.total])
-                        : tr('Tout télécharger ({0})', [versions.length])}
+                        : tr('Tout télécharger ({0})', [downloadCount])}
                     </button>
                   )}
                   <button
@@ -1440,15 +1497,15 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
           <button
             data-tour="generate"
             onClick={() => void handleGenerate()}
-            disabled={!canGenerate}
+            disabled={!canGenerate || nothingToRender}
             className={cn(
               'order-7 lg:order-none w-full flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-sm transition-all',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
               // On a phone the button sits below the five backgrounds and the logo card, about
               // one and a half screens down: once a photo is chosen it sticks just above the
               // bottom tab bar (h-16) so it stays in reach while the dealer picks a background.
-              files.length > 0 && !alreadyRendered && 'max-lg:sticky max-lg:bottom-[calc(4rem+0.75rem)] max-lg:z-10 max-lg:shadow-lg',
-              canGenerate
+              files.length > 0 && !nothingToRender && !alreadyRendered && 'max-lg:sticky max-lg:bottom-[calc(4rem+0.75rem)] max-lg:z-10 max-lg:shadow-lg',
+              canGenerate && !nothingToRender
                 ? 'bg-as-action hover:bg-as-action-hover text-as-ink shadow-sm hover:shadow-md cursor-pointer'
                 : 'bg-as-line text-as-muted cursor-not-allowed border border-as-line',
             )}
@@ -1459,14 +1516,18 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
             ) : (
               <>
                 <Sparkles className="w-4 h-4" />
-                {files.length > 1 ? tr('Générer mes {0} rendus', [files.length]) : tr('Générer mon rendu')}
+                {toRender.length > 1 ? tr('Générer mes {0} rendus', [toRender.length]) : tr('Générer mon rendu')}
                 {featureCosts.imageGeneration != null ? tr(' · {0} crédit{1}/photo', [featureCosts.imageGeneration, featureCosts.imageGeneration === 1 ? '' : 's']) : ''}
               </>
             )}
           </button>
 
           {gen.status === 'loading' && (
-            <p className="order-8 lg:order-none text-xs text-center text-as-muted leading-relaxed">{tr('L\'IA remplace l\'arrière-plan de vos photos, la voiture reste inchangée.')}{files.length <= PARALLEL_RENDERS && <><br />{tr('Comptez 30 à 90 secondes selon le nombre de photos.')}</>}</p>
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted leading-relaxed">{tr('L\'IA remplace l\'arrière-plan de vos photos, la voiture reste inchangée.')}{toRender.length <= PARALLEL_RENDERS && <><br />{tr('Comptez 30 à 90 secondes selon le nombre de photos.')}</>}</p>
+          )}
+
+          {nothingToRender && (
+            <p className="order-8 lg:order-none text-xs text-center text-as-muted">{tr('Ajoutez des photos de l’extérieur pour changer leur fond.')}</p>
           )}
 
           {files.length === 0 && gen.status !== 'loading' && (
@@ -1495,7 +1556,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         />
       )}
 
-      {shootOpen && <GuidedShoot onDone={endShoot} />}
+      {shootOpen && <GuidedShoot initialParts={shootParts} onDone={endShoot} />}
 
       {tourOpen && gen.status !== 'loading' && <EditorTour onEnd={endTour} />}
 
