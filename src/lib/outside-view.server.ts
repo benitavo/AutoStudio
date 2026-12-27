@@ -16,8 +16,6 @@ export const OWN_HORIZON = 0.45
 /** Where the outside is seen in the photo, 0 to 1 from the top: the usual height of the openings,
  *  the larger ones counting more, and the bottom of the lowest one. */
 export interface OutsideBand { top: number; bottom: number; lowest: number }
-/** Part of the photo, 0 to 1 from the left and the top. */
-export interface Opening { left: number; top: number; right: number; bottom: number }
 
 /** When the photo's reading did not say. */
 const USUAL_BAND: OutsideBand = { top: 0.08, bottom: 0.38, lowest: 1 }

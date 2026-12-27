@@ -1,6 +1,5 @@
 import sharp from 'sharp'
 import { generateJson, KNOWLEDGE_MODEL } from './gemini'
-import type { Opening } from './outside-view.server'
 
 // Which way the camera looks inside the car, for a photo of the inside whose outside becomes the
 // decor. The decor was first sent from one of eight sides; a photo taken half across a cabin got a
@@ -117,9 +116,8 @@ const SCHEMA = {
         required: ['part', 'axis', 'from', 'to'],
       },
     },
-    clear: { type: 'ARRAY', items: { type: 'OBJECT', properties: { box_2d: { type: 'ARRAY', items: { type: 'INTEGER' } } } } },
   },
-  required: ['yaw', 'edges', 'clear'],
+  required: ['yaw', 'edges'],
 }
 
 const PROMPT = `This photo was taken inside a vehicle, or into it through an open door or boot. Work out which way
@@ -140,10 +138,7 @@ Answer in JSON:
   "across" when it runs from one side to the other (base or top of the windscreen, dashboard top edge or
   trim line, row of vents, top of a bench, edge of the boot floor across the car);
   "up" when it is vertical in the vehicle (side of a centre screen or stack that stands upright).
-  Leave out curved or slanted parts, such as windscreen pillars, seat backs and the steering wheel.
-- clear: for each large window or opening, the largest upright rectangle through which only the outside
-  is seen: no pillar, mirror, headrest, wiper, sticker, steering wheel or dashboard inside it, not even
-  in a corner. As box_2d = [ymin, xmin, ymax, xmax], normalized to 0-1000. At most 4, largest first.`
+  Leave out curved or slanted parts, such as windscreen pillars, seat backs and the steering wheel.`
 
 const SIDE = 1024
 /** The better reader, left to think at length, had not answered after 45 s: it is asked to think
@@ -153,8 +148,8 @@ const QUICK_TIMEOUT_MS = 25_000
 
 const pair = (v: unknown): v is [number, number] => Array.isArray(v) && v.length === 2 && v.every(n => typeof n === 'number' && n >= 0 && n <= 1000)
 
-/** `clear`: where only the outside shows, 0 to 1 from the left and the top. `careful`: by the better reader. */
-export interface PoseReading { yaw: number; edges: CabinEdge[]; clear: Opening[]; careful: boolean }
+/** `careful`: by the better reader. */
+export interface PoseReading { yaw: number; edges: CabinEdge[]; careful: boolean }
 
 /** Null when the reading did not answer. */
 export async function readCabinPose(apiKey: string, photo: Buffer): Promise<PoseReading | null> {
@@ -171,17 +166,11 @@ export async function readCabinPose(apiKey: string, photo: Buffer): Promise<Pose
 }
 
 function parseReading(json: unknown, careful: boolean): PoseReading | null {
-  const answer = json as { yaw?: unknown; edges?: unknown; clear?: unknown } | null
+  const answer = json as { yaw?: unknown; edges?: unknown } | null
   if (typeof answer?.yaw !== 'number' || Math.abs(answer.yaw) > 360) return null
   const edges = (Array.isArray(answer.edges) ? answer.edges : []).flatMap((e: { axis?: unknown; from?: unknown; to?: unknown } | null) =>
     e && (e.axis === 'along' || e.axis === 'across' || e.axis === 'up') && pair(e.from) && pair(e.to)
       ? [{ axis: e.axis as CabinAxis, y0: e.from[0], x0: e.from[1], y1: e.to[0], x1: e.to[1] }]
       : [])
-  const clear = (Array.isArray(answer.clear) ? answer.clear : []).flatMap((c: { box_2d?: unknown } | null) => {
-    const box = c?.box_2d
-    if (!Array.isArray(box) || box.length !== 4 || !box.every(n => typeof n === 'number' && n >= 0 && n <= 1000)) return []
-    const [top, left, bottom, right] = box.map(n => n / 1000)
-    return right > left && bottom > top ? [{ left, top, right, bottom }] : []
-  })
-  return { yaw: answer.yaw, edges, clear, careful }
+  return { yaw: answer.yaw, edges, careful }
 }

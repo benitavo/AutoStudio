@@ -1084,5 +1084,5 @@
   "Photo d'intérieur : on n'y voit pas l'extérieur, elle est gardée telle quelle et aucun crédit n'a été consommé.": "Foto degli interni: l'esterno non si vede, resta com'è e non è stato consumato alcun credito.",
   "7 vues : cockpit, compteur, console, places arrière, coffre. Le décor choisi peut remplacer ce qu’on voit par les vitres.": "7 viste: posto di guida, contachilometri, console, sedili posteriori, bagagliaio. Lo sfondo scelto può sostituire ciò che si vede dai finestrini.",
   "L'IA a modifié l'habitacle sur cette photo : le rendu a été écarté et votre crédit restitué. Réessayez, ou gardez la photo telle quelle.": "L'IA ha modificato l'abitacolo in questa foto: il render è stato scartato e il credito restituito. Riprova o tieni la foto così com'è.",
-  "Photos d’intérieur : le logo apparaît seulement si un mur se voit en entier par une vitre. Sinon, le rendu est fait sans logo.": "Foto degli interni: il logo appare solo se una parete si vede per intero da un vetro. Altrimenti, l’immagine è realizzata senza logo."
+  "Le logo est mis seulement sur les photos prises de l’extérieur, pas sur celles de l’habitacle.": "Il logo viene aggiunto solo alle foto scattate dall’esterno, non a quelle dell’abitacolo."
 }

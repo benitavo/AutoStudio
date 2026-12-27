@@ -25,7 +25,7 @@ import { getDefaultBrandKit } from '@/lib/brand-kit'
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
 import { applyLogo, isLogoPlace, loadLogo, type LogoPlace } from '@/lib/logo-overlay.server'
-import { logoPicture, putLogoOnWall, putLogoOutside } from '@/lib/logo-wall.server'
+import { logoPicture, putLogoOnWall } from '@/lib/logo-wall.server'
 
 export const maxDuration = 300
 
@@ -244,8 +244,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // Behind the glass of a cabin, a sign hangs only on our own decors, whose walls are known.
-    const logoShown = logoUrl && !(inside && logoPlace === 'wall' && !reference)
+    // Only on the car seen from outside: on a wall behind the glass of a cabin it looked badly set in
+    // (Antoine, 2026-12-27).
+    const logoShown = !!logoUrl && !inside
 
     const startMs = Date.now()
     let photoId: string | null = null
@@ -286,7 +287,7 @@ export async function POST(req: NextRequest) {
       const wallLogo = logoUrl && logoShown && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
       const reading = await poseReading
       const { pose, misfit } = solvePose(reading?.edges ?? [], reading?.yaw ?? yawOfView(view), horizonOf(photoCheck.band), size ?? { width: 4, height: 3 })
-      const cabinPose = inside && reference ? { ...pose, read: reading?.yaw ?? null, careful: reading?.careful ?? null, edges: reading?.edges.length ?? 0, clear: reading?.clear.map(c => ({ ...c })) ?? [], misfit } : null
+      const cabinPose = inside && reference ? { ...pose, read: reading?.yaw ?? null, careful: reading?.careful ?? null, edges: reading?.edges.length ?? 0, misfit } : null
       // The decor as this very camera would see it through the glass, the car parked square in it.
       const outside = inside && reference && size ? await decorFromCabin(backgroundSlug, pose, size) : null
       const roomSent = outside ? { base64: outside.toString('base64'), mimeType: 'image/jpeg' } : wallLogo && reference
@@ -325,13 +326,9 @@ export async function POST(req: NextRequest) {
 
       // A logo in a corner goes on last, over the protected render, exactly as uploaded. A logo that
       // cannot be placed fails the render (and refunds it): the dealer asked for it.
-      // On a wall seen through the glass, it goes on now too, whole or not at all.
-      const signed = inside && reference && wallLogo
-        ? await putLogoOutside(protection.image, Buffer.from(image.base64, 'base64'), wallLogo, backgroundSlug, pose, reading?.clear ?? [])
-        : null
-      const final = logoUrl && logoPlace && logoPlace !== 'wall'
+      const final = logoUrl && logoShown && logoPlace && logoPlace !== 'wall'
         ? await applyLogo(protection.image.toString('base64'), logoUrl, logoPlace)
-        : signed ? { base64: signed.toString('base64'), mimeType: 'image/jpeg' } : { base64: protection.image.toString('base64'), mimeType: protection.mimeType }
+        : { base64: protection.image.toString('base64'), mimeType: protection.mimeType }
       const enhancedUrl = await uploadBase64WithFallback(final.base64, final.mimeType, `enhanced-${photo.id}.png`)
       const processingMs = Date.now() - startMs
       await db.photo.update({
@@ -348,8 +345,6 @@ export async function POST(req: NextRequest) {
             // A photo of the inside: the view of the decor behind its glass.
             ...(inside ? { interior: true, outsideView: reference?.view ?? null, cabinPose, outsideBand: photoCheck.band ? { ...photoCheck.band } : null } : {}),
             logoCorner: logoShown ? logoPlace : null,
-            // Null when a wall logo found no wall in sight through the glass.
-            ...(inside && wallLogo ? { logoOutside: !!signed } : {}),
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,
             characteristics: characteristics?.trim() || null,

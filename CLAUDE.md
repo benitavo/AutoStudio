@@ -138,8 +138,8 @@ jardins), dont les correctifs génériques ont été repris le 21/11/2026 (branc
    garée droite. L'angle se calcule sur les lignes de l'habitacle lues par le modèle texte
    (`cabin-pose.server.ts`, points de fuite) ; à défaut, sur la direction de la photo
    (`outsideFromReading`). Un fond importé n'a qu'un côté : juste recadré, horizon à hauteur des vitres
-   (`outside-view.server.ts`). Le logo « sur le mur » y est posé après le rendu, tel quel, sur un mur
-   plein visible en entier par une vitre (`putLogoOutside`) ; sinon il est laissé de côté. Rien ne remet l'habitacle photographié dans le rendu : chaque rendu est comparé à sa photo
+   (`outside-view.server.ts`). Aucun logo sur ces photos, ni au mur ni dans un
+   coin : il se pose seulement sur la voiture vue de dehors. Rien ne remet l'habitacle photographié dans le rendu : chaque rendu est comparé à sa photo
    (`cabin-check.server.ts` : cadrage, changement sous les vitres, puis lecture par le modèle
    texte) ; habitacle changé = un second
    essai, puis refus et crédit rendu (`npm run check:cabin`).
