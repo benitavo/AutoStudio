@@ -69,6 +69,8 @@ Quelques conseils d'écriture pour l'oreille :
 - une idée par phrase, avec un point à la fin ;
 - des chiffres plutôt que des adjectifs : « 130 chevaux » en dit plus que « puissante ».
 
+Pour partir d'un texte déjà structuré, voir nos [modèles de script](/guides/script-video-voiture).
+
 ## Étape 4 : choisir le format et le son
 
 - **Vertical**, pour les Reels, TikTok et les Stories. La voiture y est réduite plutôt que coupée, et le texte reste à l'écart des boutons des applications.

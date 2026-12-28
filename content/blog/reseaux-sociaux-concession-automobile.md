@@ -32,7 +32,7 @@ Les plateformes captent une demande qui existe déjà : quelqu'un cherche un SUV
 
 ### L'arrivage en vidéo courte
 
-Le format roi. Quelques secondes, le véhicule sous plusieurs angles, les informations essentielles en surimpression (modèle, année, kilométrage, prix). Format vertical pour les Reels et Stories, carré ou paysage pour le fil.
+Le format roi. Quelques secondes, le véhicule sous plusieurs angles, les informations essentielles en surimpression (modèle, année, kilométrage, prix). Format vertical pour les Reels et Stories, carré ou paysage pour le fil. Voir la méthode pour [les Reels d'un garage](/blog/reels-instagram-garage-automobile) et nos [20 idées de vidéos](/guides/idees-video-garage-automobile).
 
 ### L'avant/après de préparation
 

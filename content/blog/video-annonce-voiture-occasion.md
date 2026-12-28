@@ -41,7 +41,7 @@ Une vidéo commentée par un vendeur qui présente la voiture, calmement et sans
 - **Les photos de détail.** Un acheteur qui veut vérifier le kilométrage, l'usure d'un pneu ou une rayure veut une image nette qu'il peut agrandir, pas une image extraite d'une vidéo.
 - **Le texte.** Kilométrage, historique, équipements et conditions de vente restent dans la description.
 
-La vidéo est donc un complément de la série de photos, pas une alternative. Une annonce avec une bonne vidéo et des photos médiocres reste une annonce médiocre.
+Les études disponibles sur [l'effet de la vidéo sur les ventes](/blog/video-fait-elle-vendre-plus-de-voitures) vont dans ce sens. La vidéo est donc un complément de la série de photos, pas une alternative. Une annonce avec une bonne vidéo et des photos médiocres reste une annonce médiocre.
 
 ## Faut-il en faire une pour chaque voiture ?
 
