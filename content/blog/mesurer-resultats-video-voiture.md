@@ -2,6 +2,7 @@
 title: "Mesurer l'effet de la vidéo sur vos ventes de voitures"
 description: "Un test simple pour savoir si la vidéo vous fait vraiment vendre : deux groupes de voitures, cinq chiffres à noter, et les pièges qui faussent la conclusion."
 slug: mesurer-resultats-video-voiture
+ref: video-measure
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -27,6 +28,8 @@ La meilleure étude sur la vidéo automobile, c'est la vôtre. Vos clients, vos 
 
 Pourquoi une sur deux, et non « les plus belles » ? Parce que les plus belles se vendraient mieux de toute façon. C'est l'erreur qui rend tant de témoignages inutilisables.
 
+![Avant et après : un grand SUV noir photographié sur un parc, puis dans un décor soigné](/blog/video/avant-apres-suv.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
+
 ## Les cinq chiffres à noter
 
 | Chiffre | Ce qu'il dit |
@@ -38,6 +41,8 @@ Pourquoi une sur deux, et non « les plus belles » ? Parce que les plus belles 
 | Écart entre prix affiché et prix vendu | La négociation |
 
 Le plus utile est le **taux de contact** : contacts ÷ vues. Il compare des voitures plus ou moins regardées.
+
+***Il vous manque le groupe « avec » ?** Préparez les images de votre première voiture maintenant, avec une photo de votre téléphone. Les premiers rendus sont offerts.*
 
 ## Lire le résultat honnêtement
 
@@ -57,6 +62,8 @@ Pour comparaison, un test pilote de carsales, qui comparait des véhicules simil
 - **Une saison différente.** Comparez les deux groupes sur la même période, jamais décembre avec mars : voir [la saisonnalité](/blog/saisonnalite-vente-voiture-occasion).
 - **Des contacts mal comptés.** Appels, messages et formulaires doivent tous entrer dans le tableau.
 - **L'arrêt au premier bon résultat.** Fixez la durée avant de commencer.
+
+![Trois images d'une vidéo de présentation : une compacte sportive rouge, avec ses caractéristiques affichées à l'écran](/blog/video/film-sportive-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## La question à poser à chaque client
 

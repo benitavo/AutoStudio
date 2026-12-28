@@ -2,6 +2,7 @@
 title: "Quelle musique sur une vidéo de voiture, sans risque ?"
 meta_title: "Musique pour vidéo de voiture : les droits d'un garage"
 slug: musique-video-voiture
+ref: video-music
 description: "Un garage ne peut pas utiliser n'importe quel tube sur ses vidéos. Bibliothèques commerciales, licences, volume, style : choisir une musique sans risque."
 keyword: musique vidéo voiture
 keywords_secondaires: [musique libre de droits voiture, musique Reels garage, droits musique vidéo entreprise, musique TikTok compte entreprise]
@@ -34,9 +35,13 @@ Des catalogues vendent des musiques pour un usage professionnel. Vérifiez quatr
 
 Certains outils de création incluent leur propre musique. Lisez ce que la licence couvre. Dans VirtuAuto, la musique est comprise et libre de droits, et vous pouvez la retirer.
 
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+
 ## « Libre de droits » ne veut pas dire « gratuit »
 
 L'expression signifie en général que vous payez une fois, ou pas du tout, sans redevance à chaque diffusion. Des conditions existent souvent : mention de l'auteur, interdiction en publicité, durée limitée. Lisez-les à chaque fois.
+
+***La musique est comprise, il ne manque que votre voiture.** Importez une photo et choisissez l'ambiance : showroom ou studio. Les premiers rendus sont offerts, sans carte bancaire.*
 
 ## Choisir un style qui sert la voiture
 
@@ -56,6 +61,8 @@ Gardez deux ou trois morceaux pour tout le stock. Vos vidéos deviennent reconna
 - Évitez les paroles chantées sous une voix.
 - Terminez par une baisse progressive, pas par une coupure nette.
 - Écoutez sur le haut-parleur d'un téléphone : c'est là que vos clients écouteront.
+
+![Trois voitures dans le même showroom du soir : une berline blanche, un coupé gris et un SUV noir](/blog/video/vitrine.webp "Trois vrais rendus VirtuAuto dans le même décor (photos de départ : des exemples générés). Un stock présenté ainsi se reconnaît d'un coup d'œil.")
 
 ## Et le son du moteur ?
 

@@ -2,6 +2,7 @@
 title: "20 idées de vidéos pour un garage ou une concession"
 meta_title: "20 idées de vidéos pour un garage automobile"
 slug: idees-video-garage-automobile
+ref: video-ideas
 description: "Arrivages, conseils, coulisses, livraisons : 20 idées de vidéos pour un garage, classées par objectif, avec un planning de quatre semaines facile à tenir."
 keyword: idées vidéo garage automobile
 keywords_secondaires: [idée contenu concession automobile, vidéo garage réseaux sociaux, que publier garage Instagram, planning vidéo concession]
@@ -25,6 +26,8 @@ La panne d'idées arrête plus de garages que le manque de matériel. Voici **20
 5. **Le démarrage à froid** : sans musique, compteur à l'image.
 6. **La baisse de prix** : la voiture et le nouveau montant, avec honnêteté.
 
+![Trois voitures dans le même showroom du soir : une berline blanche, un coupé gris et un SUV noir](/blog/video/vitrine.webp "Trois vrais rendus VirtuAuto dans le même décor (photos de départ : des exemples générés). Un stock présenté ainsi se reconnaît d'un coup d'œil.")
+
 ## Pour rassurer
 
 7. **Les contrôles avant la vente** : ce que votre atelier vérifie, point par point.
@@ -32,6 +35,8 @@ La panne d'idées arrête plus de garages que le manque de matériel. Voici **20
 9. **La garantie en 30 secondes** : ce qu'elle couvre, et ce qu'elle ne couvre pas.
 10. **La reprise expliquée** : comment vous estimez la voiture d'un client.
 11. **Le témoignage** : un client répond à une seule question, avec son accord écrit.
+
+***L'idée numéro 20 est à votre portée.** Prenez une photo sur votre parc, faites le rendu en showroom et publiez les deux. Les premiers rendus sont offerts, sans carte bancaire.*
 
 ## Pour aider
 
@@ -47,6 +52,8 @@ La panne d'idées arrête plus de garages que le manque de matériel. Voici **20
 18. **La livraison** : les clés et le départ, avec l'accord du client.
 19. **Le quartier** : un partenaire local, un événement, un club.
 20. **Les coulisses du décor** : la photo sur le parc, puis le rendu en showroom, en précisant que le décor est généré.
+
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
 
 ## Le planning de quatre semaines
 

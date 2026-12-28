@@ -132,6 +132,17 @@ function isCtaParagraph(node: RootContent): node is Paragraph {
   )
 }
 
+/** « ![alt](/blog/video/x.webp "caption") » alone in its paragraph. */
+function mediaOf(node: RootContent, file: string): Extract<BlogSegment, { type: 'media' }> | null {
+  if (node.type !== 'paragraph' || node.children.length !== 1 || node.children[0].type !== 'image') return null
+  const { url, alt, title } = node.children[0]
+  if (!alt) throw new Error(`[content] ${file}: image sans texte alternatif (${url})`)
+  for (const needed of url.endsWith('.mp4') ? [url, url.replace(/\.mp4$/, '.webp')] : [url]) {
+    if (!fs.existsSync(path.join(process.cwd(), 'public', needed))) throw new Error(`[content] ${file}: image introuvable public${needed}`)
+  }
+  return { type: 'media', src: url, alt, caption: title ?? '' }
+}
+
 function ctaBodyHtml(node: Paragraph): string {
   const emphasis = node.children[0] as { children: PhrasingContent[] }
   return inlineToHtml(emphasis.children)
@@ -163,7 +174,8 @@ function assertInternalLinksResolve(nodes: RootContent[], file: string, targets:
 
 /**
  * Long-form Markdown → segments for <ArticleBody>: HTML runs, "Retour de terrain" callouts, the
- * "Questions fréquentes" block (also returned as FAQ items for the JSON-LD) and the closing CTA.
+ * "Questions fréquentes" block (also returned as FAQ items for the JSON-LD), pictures and films, and
+ * the calls to action.
  * Shared by the blog and the guides (src/lib/guides.ts).
  */
 export function parseArticleBody(body: string, file: string, targets: LinkTargets, locale: Locale = 'fr'): { segments: BlogSegment[]; faqItems: FaqItem[] } {
@@ -221,7 +233,15 @@ export function parseArticleBody(body: string, file: string, targets: LinkTarget
       continue
     }
 
-    if (isCtaParagraph(node) && i === nodes.length - 1) {
+    const media = mediaOf(node, file)
+    if (media) {
+      flush()
+      segments.push(media)
+      continue
+    }
+
+    // A paragraph all in italics is an invitation to try, in the course of the page or at its end.
+    if (isCtaParagraph(node)) {
       flush()
       segments.push({ type: 'cta', html: ctaBodyHtml(node) })
       continue

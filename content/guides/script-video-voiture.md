@@ -2,6 +2,7 @@
 title: "Script de vidéo de voiture : 4 modèles prêts à remplir"
 meta_title: "Script vidéo voiture : 4 modèles à copier pour vendre"
 slug: script-video-voiture
+ref: video-script
 description: "Quatre scripts de vidéo pour présenter une voiture d'occasion : citadine, familiale, premium et utilitaire. À copier, à remplir et à lire à voix haute."
 keyword: script vidéo voiture
 keywords_secondaires: [texte présentation voiture vidéo, voix off voiture, script vente voiture, que dire vidéo voiture à vendre]
@@ -22,6 +23,8 @@ Un bon **script de vidéo de voiture** tient en six phrases : de quelle voiture 
 2. **L'identité** : modèle, année, motorisation, kilométrage.
 3. **Les preuves** : entretien, options utiles, état.
 4. **L'invitation** : où la voir et comment vous joindre.
+
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
 
 ## Quatre modèles à remplir
 
@@ -45,6 +48,8 @@ Restez sobre : un acheteur premium se méfie de l'enthousiasme. Voir [présenter
 
 Gardez seulement ce qui est vrai pour votre véhicule, la TVA comprise.
 
+***Le texte est prêt ? Il ne manque que l'image.** Importez une photo de la voiture et choisissez son décor. Les premiers rendus sont offerts.*
+
 ## Écrire pour l'oreille
 
 - **Une idée par phrase.** Si vous manquez d'air en lisant, coupez.
@@ -62,6 +67,8 @@ Les émissions automobiles donnent envie parce qu'elles parlent d'usage et de se
 - **Vivant :** « 130 chevaux : de quoi doubler l'esprit tranquille. »
 
 Inspirez-vous du rythme, jamais du nom, du générique ou de la voix d'une émission existante.
+
+![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Les phrases à supprimer
 

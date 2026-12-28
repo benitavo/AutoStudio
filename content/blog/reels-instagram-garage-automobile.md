@@ -2,6 +2,7 @@
 title: "Reels Instagram pour un garage : la méthode pour vendre"
 description: "Première image, texte à l'écran, appel à l'action : comment faire des Reels Instagram qui amènent des acheteurs au garage, et pas seulement des likes."
 slug: reels-instagram-garage-automobile
+ref: video-reels
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -38,6 +39,8 @@ Première main, sept places, petite consommation, coffre immense : choisissez-en
 
 « Écrivez CAPTUR en message, je vous envoie la fiche. » Une consigne précise reçoit plus de réponses qu'un vague « contactez-nous ».
 
+![Trois images d'une vidéo de présentation : une compacte sportive rouge, avec ses caractéristiques affichées à l'écran](/blog/video/film-sportive-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+
 ## Cinq Reels à tourner cette semaine
 
 1. **L'arrivage du jour** : la voiture, quatre informations, l'invitation.
@@ -47,6 +50,8 @@ Première main, sept places, petite consommation, coffre immense : choisissez-en
 5. **La livraison** : les clés, le sourire, avec l'accord écrit du client.
 
 D'autres pistes dans notre guide [20 idées de vidéos pour un garage](/guides/idees-video-garage-automobile).
+
+***Il vous faut une première image qui arrête le pouce ?** Transformez une photo de votre parc en photo de showroom, puis animez-la. Premiers rendus offerts, sans carte bancaire.*
 
 ## La légende
 
@@ -63,6 +68,8 @@ Notez chaque semaine :
 - les ventes où le client dit vous avoir vu sur Instagram.
 
 Les vues sont un moyen. Une vidéo locale vue 800 fois qui amène deux visites bat une vidéo drôle vue partout qui n'en amène aucune.
+
+![Avant et après : un coupé gris photographié sur un parc, puis dans un décor soigné](/blog/video/avant-apres-coupe.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
 
 ## Tenir le rythme
 

@@ -2,6 +2,7 @@
 title: "Vidéo de voiture verticale ou horizontale : que choisir ?"
 meta_title: "Vidéo de voiture : verticale, carrée ou horizontale ?"
 slug: video-verticale-horizontale-voiture
+ref: video-orientation
 description: "Vertical pour les réseaux, paysage pour le site et YouTube, carré entre les deux : choisir le format d'une vidéo de voiture et cadrer sans couper les roues."
 keyword: vidéo voiture verticale ou horizontale
 keywords_secondaires: [format vidéo voiture, vidéo verticale voiture, cadrer voiture en vertical, format vidéo Reels voiture]
@@ -26,6 +27,8 @@ La raison tient à l'appareil : en France, le mobile représentait [80 % du tem
 | Carré (1:1) | 1080 × 1080 | Fil Facebook et Instagram |
 | Horizontal (16:9) | 1920 × 1080 | YouTube, site, écran du showroom |
 
+![Le même SUV noir en format vertical, carré et horizontal](/blog/video/formats.webp "Un même rendu VirtuAuto dans les trois formats : vertical, carré, horizontal. La place laissée à la voiture change beaucoup.")
+
 ## Le problème : une voiture est large
 
 Une voiture de profil est environ trois fois plus longue que haute. Dans un cadre vertical, soit elle devient petite, soit on la coupe. Les deux se gèrent.
@@ -42,6 +45,8 @@ Au-dessus et au-dessous de la voiture, l'espace n'est pas perdu : il accueille l
 
 Un phare, une jante, une calandre : un détail coupé exprès est beau. Une voiture amputée de son pare-chocs par accident ne l'est pas. Montrez toujours la voiture entière au moins une fois.
 
+***Faites l'essai avec une de vos photos.** VirtuAuto garde la voiture et change le décor, puis vous choisissez le format de la vidéo. Les premiers rendus sont offerts.*
+
 ## Attention aux boutons des applications
 
 Sur les réseaux, le nom du compte, la légende et les boutons recouvrent une partie de l'image, surtout en bas et à droite. N'y placez ni prix, ni téléphone. Publiez d'abord un essai et regardez-le dans l'application, sur un vrai téléphone.
@@ -53,6 +58,8 @@ Sur les réseaux, le nom du compte, la légende et les boutons recouvrent une pa
 - **Pour les deux** : deux prises courtes, plutôt qu'un recadrage qui coupera les roues.
 
 Restez à hauteur de phare et avancez lentement. Les conseils complets sont dans [filmer le tour d'un véhicule](/blog/video-annonce-voiture-occasion).
+
+![Trois images d'une vidéo de présentation : une compacte sportive rouge, avec ses caractéristiques affichées à l'écran](/blog/video/film-sportive-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Partir des photos
 

@@ -2,6 +2,7 @@
 title: "Quelle durée pour une vidéo de voiture à vendre ?"
 meta_title: "Durée d'une vidéo de voiture : 20 secondes ou 2 minutes ?"
 slug: duree-video-voiture
+ref: video-length
 description: "15 à 25 secondes pour attirer, une à deux minutes pour convaincre : la bonne durée d'une vidéo de voiture selon l'endroit où l'acheteur la regarde."
 keyword: durée vidéo voiture
 keywords_secondaires: [durée idéale vidéo annonce, longueur vidéo voiture réseaux sociaux, vidéo courte voiture, durée Reel voiture]
@@ -22,6 +23,8 @@ Une étude menée auprès de 100 concessions américaines a observé la façon d
 
 L'étude date de 2021 et vient d'un fournisseur de vidéos. Elle confirme pourtant une réalité du commerce : il y a les curieux et les acheteurs. Les premières secondes doivent servir les deux.
 
+![Trois images d'une vidéo de présentation : un grand SUV noir, avec ses caractéristiques affichées à l'écran](/blog/video/film-suv-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+
 ## La durée selon l'endroit
 
 | Où | Durée conseillée | But |
@@ -33,6 +36,8 @@ L'étude date de 2021 et vient d'un fournisseur de vidéos. Elle confirme pourta
 | Conseil sur YouTube | Le temps du sujet | Installer la confiance |
 
 Ce sont des repères pratiques. Vos statistiques auront toujours raison contre un tableau.
+
+***En vingt secondes, chaque image compte.** Voyez ce que donne votre voiture dans un showroom ou un studio. Les premiers rendus sont offerts, sans carte bancaire.*
 
 ## Que faire des premières secondes
 
@@ -51,6 +56,8 @@ Votre logo a sa place, mais à la fin ou dans un coin.
 Laissez à l'œil le temps de lire une image. Pour une présentation d'une vingtaine de secondes, sept angles donnent environ trois secondes chacun, un rythme confortable. Avec une seule photo, un mouvement lent suffit, à condition de rester vers 15 secondes.
 
 Si vous ajoutez une voix, c'est elle qui fixe la durée. Un script d'une cinquantaine de mots occupe environ 20 secondes : voir nos [modèles de script](/guides/script-video-voiture).
+
+![La même compacte rouge dans un showroom lumineux, un showroom du soir et un studio noir](/blog/video/decors-sportive.webp "Une seule voiture, trois vrais rendus VirtuAuto : showroom lumière, showroom du soir et studio noir (photo de départ : un exemple généré).")
 
 ## Trop long ? Coupez dans cet ordre
 

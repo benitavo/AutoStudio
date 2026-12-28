@@ -2,6 +2,7 @@
 title: "Texte et sous-titres d'une vidéo de voiture : vendre sans le son"
 meta_title: "Sous-titres et texte sur une vidéo de voiture : les règles"
 slug: sous-titres-video-voiture
+ref: video-subtitles
 description: "Taille, contraste, emplacement, nombre de mots : placer du texte sur une vidéo de voiture pour que l'acheteur comprenne l'offre même sans le son."
 keyword: sous-titres vidéo voiture
 keywords_secondaires: [texte sur vidéo voiture, vidéo voiture sans son, sous-titrer vidéo garage, incrustation texte vidéo annonce]
@@ -22,6 +23,8 @@ Dans le train, au bureau, à côté d'un enfant qui dort : une partie de vos ach
 - **Le texte à l'écran** résume : « 42 000 km », « Première main ». Il suffit pour une présentation musicale.
 
 Quand une voix lit un texte écrit pour la vidéo, les deux se confondent, et c'est l'idéal : on lit ce que l'on entend.
+
+![Trois images d'une vidéo de présentation : une citadine grise, avec ses caractéristiques affichées à l'écran](/blog/video/film-citadine-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Les cinq règles de lisibilité
 
@@ -45,6 +48,8 @@ Le texte ne doit cacher ni la calandre, ni les roues, ni un défaut. Placez-le a
 
 En vertical, les boutons et la légende des applications couvrent le bas et la droite de l'image. Remontez le texte. Voir [vertical ou horizontal](/guides/video-verticale-horizontale-voiture).
 
+***Un texte lisible commence par un fond propre.** Remplacez l'arrière-plan chargé de votre photo par un studio et jugez la différence. Les premiers rendus sont offerts.*
+
 ## Quoi écrire, dans quel ordre
 
 1. **Le modèle et l'année**
@@ -63,6 +68,8 @@ Les sous-titres automatiques malmènent les noms de modèles et les chiffres. «
 - la puissance et le kilométrage ;
 - les accents et l'orthographe, car une faute fait douter du sérieux ;
 - qu'aucun mot ne reste seul sur une ligne.
+
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
 
 ## Un bénéfice souvent oublié
 

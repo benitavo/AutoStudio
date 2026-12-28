@@ -2,6 +2,7 @@
 title: "La vidéo fait-elle vendre plus de voitures ? Les chiffres"
 description: "Contacts, rendez-vous, visites : ce que les études disent de l'effet de la vidéo sur les ventes de voitures, et pourquoi de petits gains se multiplient."
 slug: video-fait-elle-vendre-plus-de-voitures
+ref: video-sales-figures
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -31,6 +32,8 @@ Voici les chiffres, leur source, et ce qu'ils valent.
 
 Les résultats vont tous dans le même sens, à chaque étape du parcours.
 
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+
 ## Comment lire ces chiffres sans se tromper
 
 Un vendeur averti pose trois questions avant de croire une statistique.
@@ -40,6 +43,8 @@ Un vendeur averti pose trois questions avant de croire une statistique.
 - **Comparé à quoi ?** Une concession qui se met à la vidéo améliore souvent ses photos et ses réponses au même moment. La vidéo n'explique pas tout.
 
 Le test de carsales est le plus parlant sur ce point : les véhicules avec et sans vidéo étaient comparés à type d'annonce, âge et marque équivalents. Le chiffre de 19 % reste un maximum, obtenu par un distributeur pilote.
+
+***Le meilleur test, c'est votre stock.** Prenez une voiture photographiée ce matin, placez-la dans un showroom et voyez si vous auriez envie de cliquer. Vos premiers rendus sont offerts, sans carte bancaire.*
 
 ## Pourquoi les gains se multiplient
 
@@ -62,6 +67,8 @@ Volume, habitabilité, allure générale : une vidéo donne en quelques secondes
 ### Elle donne envie de se déplacer
 
 Dans la même étude, plus de 60 % des acheteurs disaient avoir visité une concession ou son site après avoir vu la vidéo d'un véhicule qu'ils envisageaient.
+
+![Avant et après : une compacte sportive rouge photographiée sur un parc, puis dans un décor soigné](/blog/video/avant-apres-sportive.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
 
 ## Les conditions pour que cela marche
 

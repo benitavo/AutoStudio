@@ -2,6 +2,7 @@
 title: "Vidéo de voiture : 10 erreurs qui font perdre des ventes"
 meta_title: "Vidéo de voiture : 10 erreurs qui font fuir l'acheteur"
 slug: erreurs-video-voiture
+ref: video-mistakes
 description: "Introduction trop longue, voiture coupée, chiffres faux, musique trop forte : dix erreurs fréquentes sur une vidéo de voiture, et la correction de chacune."
 keyword: erreurs vidéo voiture
 keywords_secondaires: [vidéo voiture ratée, améliorer vidéo annonce auto, conseils vidéo voiture à vendre, vidéo garage professionnelle]
@@ -26,6 +27,8 @@ Logo animé, écran noir, « bonjour à tous » : le spectateur est déjà parti
 
 Certaines vidéos sont superbes et muettes sur l'essentiel. **Correction :** modèle et année à l'écran tout de suite.
 
+![Avant et après : un grand SUV noir photographié sur un parc, puis dans un décor soigné](/blog/video/avant-apres-suv.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
+
 ## Les erreurs d'image
 
 ### 3. Couper la voiture
@@ -43,6 +46,8 @@ Poubelles, autres voitures, clients qui passent. **Correction :** un lieu dégag
 ### 6. Filmer une voiture sale
 
 La vidéo révèle encore mieux les traces que la photo. **Correction :** la [préparation avant vente](/guides/nettoyage-voiture-avant-vente), toujours.
+
+***Corrigez l'erreur du décor en quelques minutes.** Importez une photo prise sur votre parc et comparez l'avant et l'après. Les premiers rendus sont offerts.*
 
 ## Les erreurs de son et de texte
 
@@ -63,6 +68,8 @@ Une mauvaise puissance ou un kilométrage arrondi vers le bas, et la confiance t
 ### 10. Ne pas dire quoi faire ensuite
 
 L'acheteur est convaincu, et la vidéo s'arrête. Pas de ville, pas de numéro, pas de lien. **Correction :** une phrase, une action : « Visible à Tours, écrivez-nous pour l'essayer. »
+
+![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Le contrôle en 30 secondes
 

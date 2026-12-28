@@ -2,6 +2,7 @@
 title: "Photo, vidéo ou vue 360° : que choisir pour vendre une voiture ?"
 description: "Photos, vidéo de présentation, tour filmé, vue à 360° : ce que chaque format apporte à l'acheteur, et la combinaison la plus efficace pour vendre un VO."
 slug: photo-video-ou-360-voiture
+ref: photo-video-360
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -30,9 +31,13 @@ Ces formats ne sont pas concurrents. Chacun répond à une question différente.
 | Est-ce qu'elle démarre bien ? | Tour filmé avec le son |
 | Puis-je l'examiner librement ? | Vue à 360° |
 
+![La même compacte rouge dans un showroom lumineux, un showroom du soir et un studio noir](/blog/video/decors-sportive.webp "Une seule voiture, trois vrais rendus VirtuAuto : showroom lumière, showroom du soir et studio noir (photo de départ : un exemple généré).")
+
 ## Les photos : la base
 
 Une photo se charge vite, s'agrandit et se compare. Dans une liste de résultats, c'est elle qui obtient le clic. Sans une série complète, aucun autre format ne sauvera l'annonce. L'ordre conseillé est dans [les clichés qui font vendre](/blog/photos-annonce-vo-ordre-des-cliches).
+
+***Une seule photo suffit pour juger.** Importez-la, choisissez un des quatre décors et voyez votre voiture autrement. Les premiers rendus sont offerts.*
 
 ## La vidéo : l'émotion et le rythme
 
@@ -50,6 +55,8 @@ L'intérêt des acheteurs est mesurable. Dans un sondage de carsales auprès de 
 L'acheteur fait tourner la voiture ou regarde autour de lui dans l'habitacle. C'est agréable, et rassurant pour une vente à distance.
 
 Les limites sont pratiques : il faut du recul, un protocole strict, parfois un plateau tournant, et un site capable de l'afficher. Une vue 360° se partage mal sur les réseaux, où il faut en tirer une vidéo.
+
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
 
 ## La bonne combinaison selon votre garage
 

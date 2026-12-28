@@ -2,6 +2,7 @@
 title: "Ajouter une vidéo à une annonce de voiture sur Leboncoin"
 meta_title: "Vidéo sur une annonce Leboncoin voiture : la méthode pro"
 slug: video-annonce-leboncoin-voiture
+ref: video-marketplace
 description: "Les professionnels peuvent ajouter une vidéo YouTube à leurs annonces de voitures sur Leboncoin : préparation, mise en ligne, réglages et vérifications à faire."
 keyword: vidéo annonce Leboncoin voiture
 keywords_secondaires: [ajouter vidéo Leboncoin, Leboncoin pro vidéo véhicule, lien YouTube annonce Leboncoin, vidéo annonce auto professionnel]
@@ -27,6 +28,8 @@ Visez une vidéo courte, où la voiture apparaît dès la première seconde. Deu
 
 Choisissez plutôt le format paysage si l'annonce est la destination principale. Une vidéo verticale fonctionne aussi, mais YouTube la classe en Short si elle dure trois minutes au plus.
 
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+
 ## Étape 2 : la mettre sur YouTube
 
 1. Créez une chaîne au nom du garage.
@@ -35,6 +38,8 @@ Choisissez plutôt le format paysage si l'annonce est la destination principale.
 4. Dans la description, indiquez la ville, le téléphone et la référence de l'annonce.
 5. Choisissez la visibilité : **publique** pour être trouvé sur YouTube, **non répertoriée** pour la réserver à ceux qui ont le lien. Vérifiez que le lecteur de Leboncoin l'accepte.
 6. Autorisez l'intégration sur d'autres sites, sans quoi le lecteur peut refuser la vidéo.
+
+***Votre annonce mérite mieux qu'un fond de parking.** Importez la photo principale dans VirtuAuto et comparez avant de publier. Les premiers rendus sont offerts, sans carte bancaire.*
 
 ## Étape 3 : ajouter le lien à l'annonce
 
@@ -52,6 +57,8 @@ Ouvrez l'annonce sur un téléphone qui n'est pas connecté à votre compte :
 - la photo principale reste la plus belle image de l'annonce.
 
 Ce dernier point est essentiel : la vidéo est vue après le clic, et le clic vient de la photo. Voir [les photos d'une annonce Leboncoin](/guides/photos-annonce-leboncoin-voiture).
+
+![Avant et après : une citadine grise photographiée sur un parc, puis dans un décor soigné](/blog/video/avant-apres-citadine.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
 
 ## Quand la voiture est vendue
 

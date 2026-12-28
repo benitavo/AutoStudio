@@ -2,6 +2,7 @@
 title: "Vidéo sur la fiche véhicule de votre site : garder l'acheteur"
 description: "Où placer la vidéo sur une fiche véhicule, comment ne pas ralentir la page et ce que Google attend vraiment : la méthode pour un site de garage."
 slug: video-fiche-vehicule-site-garage
+ref: video-dealer-site
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -27,6 +28,8 @@ Un acheteur qui arrive sur votre site a quitté les plateformes, et donc vos con
 
 Ne lancez pas la lecture avec le son. Un visiteur au bureau ferme la page.
 
+![Trois images d'une vidéo de présentation : une berline électrique blanche, avec ses caractéristiques affichées à l'écran](/blog/video/film-berline-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+
 ## Ne pas ralentir la page
 
 Une vidéo mal intégrée coûte plus de clients qu'elle n'en gagne. Trois règles :
@@ -36,6 +39,8 @@ Une vidéo mal intégrée coûte plus de clients qu'elle n'en gagne. Trois règl
 3. **Réserver la place** du lecteur pour que la page ne saute pas pendant le chargement.
 
 Testez sur votre téléphone, en 4G, loin du wifi du garage. Pour les images, voir [le site internet d'un garage](/blog/site-internet-garage-photos-stock).
+
+***Regardez votre fiche véhicule la plus visitée.** Refaites sa photo principale avec VirtuAuto et comparez les deux côte à côte. Les premiers rendus sont offerts, sans carte bancaire.*
 
 ## Ce que Google attend
 
@@ -53,6 +58,8 @@ Dans les deux cas, demandez à votre prestataire d'ajouter les données structur
 ## Ne pas oublier le texte
 
 Google et l'acheteur ont besoin de mots. Reprenez sous la vidéo ce qu'elle dit : motorisation, kilométrage, équipements, garantie. Une personne sourde, un visiteur sans le son ou un acheteur pressé y gagne aussi.
+
+![Avant et après : une berline électrique blanche photographiée sur un parc, puis dans un décor soigné](/blog/video/avant-apres-berline.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
 
 ## La fiche complète, dans l'ordre
 

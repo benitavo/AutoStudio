@@ -2,6 +2,7 @@
 title: "Une vidéo pour chaque voiture du stock : l'organisation"
 description: "Passer d'une vidéo de temps en temps à une vidéo par véhicule : qui fait quoi, à quel moment, avec quelle liste de contrôle, sans retarder les annonces."
 slug: video-pour-tout-le-stock-vo
+ref: video-whole-stock
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -26,6 +27,8 @@ La vidéo doit être une case de la préparation, au même titre que le nettoyag
 
 Placez-la **juste après les photos** : la voiture est propre, les images sont prêtes, les informations sont sous la main.
 
+![Trois voitures dans le même showroom du soir : une berline blanche, un coupé gris et un SUV noir](/blog/video/vitrine.webp "Trois vrais rendus VirtuAuto dans le même décor (photos de départ : des exemples générés). Un stock présenté ainsi se reconnaît d'un coup d'œil.")
+
 ## La chaîne, étape par étape
 
 1. **Photos** : les mêmes angles pour chaque voiture, voir les [7 photos guidées](/guides/angles-photo-voiture-photos-guidees).
@@ -36,6 +39,8 @@ Placez-la **juste après les photos** : la voiture est propre, les images sont p
 6. **Publication** : annonce, site, puis réseaux.
 
 Une vidéo ne doit pas retarder l'annonce. Si elle n'est pas prête, publiez les photos et ajoutez-la ensuite : [chaque jour hors ligne coûte](/blog/delai-mise-en-ligne-vehicule-occasion).
+
+***Commencez par la prochaine voiture qui arrive.** Photographiez-la, placez-la dans un décor, et mesurez le temps passé. Les premiers rendus sont offerts, sans carte bancaire.*
 
 ## Un responsable, un remplaçant
 
@@ -51,6 +56,8 @@ Nommez une personne, et une autre pour ses absences. « Tout le monde s'en occup
 - La ville et la façon de vous joindre apparaissent dans la publication
 
 Imprimez-la. Les erreurs classiques sont détaillées dans [les erreurs qui font fuir](/guides/erreurs-video-voiture).
+
+![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Par où commencer
 

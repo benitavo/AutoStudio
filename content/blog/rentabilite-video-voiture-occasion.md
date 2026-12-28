@@ -2,6 +2,7 @@
 title: "Rentabilité de la vidéo pour vendre des VO : le calcul"
 description: "Combien de ventes une vidéo doit-elle apporter pour être rentable ? Coût, marge, jours de stock : la formule à remplir avec les chiffres de votre garage."
 slug: rentabilite-video-voiture-occasion
+ref: video-roi
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -36,6 +37,8 @@ Imaginons 30 voitures par mois, 10 minutes chacune à 30 € de l'heure, soit 1
 
 Ces montants sont inventés pour la démonstration. Le raisonnement, lui, tient avec les vôtres.
 
+![Avant et après : une citadine grise photographiée sur un parc, puis dans un décor soigné](/blog/video/avant-apres-citadine.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
+
 ## Le gain que l'on oublie : les jours de stock
 
 Une voiture qui part plus tôt libère de la trésorerie et une place. Le patron de Phyron, un fournisseur de vidéos automobiles, évoque [20 à 25 % de contacts en plus](https://www.autocar.co.uk/car-news/business-dealership%2C-sales-and-marketing/video-adverts-net-uptick-used-car-retailers) et des ventes plus rapides de 3 à 5 jours sur les sites d'un de ses partenaires. C'est la parole d'un vendeur de vidéos : prenez-la comme une hypothèse à vérifier.
@@ -45,6 +48,8 @@ Pour la chiffrer chez vous :
 > Gain de stock = jours gagnés × coût d'un jour de stock × voitures vendues
 
 Notre article sur [la rotation du stock VO](/blog/rotation-stock-vo-vendre-plus-vite) explique comment estimer ce coût journalier.
+
+***Chronométrez-vous sur une voiture.** Importez une photo, choisissez un décor, regardez le résultat : vous saurez combien de minutes compter dans votre calcul. Les premiers rendus sont offerts.*
 
 ## Trois façons de produire, trois structures de coût
 
@@ -61,6 +66,8 @@ Le piège classique est de comparer seulement les tarifs. Une méthode gratuite 
 - **Le prix est hors marché.** Plus de vues sur une voiture trop chère donnent surtout plus de refus.
 - **Personne ne répond.** Sur les deux premiers mois de son suivi des appels, Leboncoin constatait que [40 % des sollicitations téléphoniques](https://journalauto.com/services/leboncoin-des-nouveautes-pour-booster-les-annonces-automobiles/) n'étaient pas prises en charge. Corrigez cela avant d'acheter de l'audience.
 - **Les photos sont mauvaises.** L'acheteur ne clique pas, donc il ne voit jamais la vidéo.
+
+![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Décider en un mois
 

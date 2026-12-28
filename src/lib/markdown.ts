@@ -74,3 +74,5 @@ export type ContentSegment =
   | { type: 'callout'; label: string; html: string }
   | { type: 'faq'; items: FaqItem[] }
   | { type: 'cta'; html: string }
+  /** A picture or a film (.mp4, with a .webp of the same name as its still) between two paragraphs. */
+  | { type: 'media'; src: string; alt: string; caption: string }

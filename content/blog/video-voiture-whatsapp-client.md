@@ -2,6 +2,7 @@
 title: "Envoyer une vidéo de la voiture au client : obtenir la visite"
 description: "Quand envoyer une vidéo de la voiture à un acheteur, quoi montrer, quoi écrire : la méthode et trois messages à copier pour obtenir la visite."
 slug: video-voiture-whatsapp-client
+ref: video-messages
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -30,6 +31,8 @@ Une vidéo courte, prête à l'avance, avec les angles et les caractéristiques.
 
 Vous filmez au téléphone, en disant son prénom : « Bonjour Karim, voici la voiture. Vous me demandiez l'état du siège conducteur, le voici de près. » Trente secondes suffisent. C'est cette vidéo qui distingue votre garage des cinq autres contactés.
 
+![Trois images d'une vidéo de présentation : une citadine grise, avec ses caractéristiques affichées à l'écran](/blog/video/film-citadine-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+
 ## Que montrer dans la vidéo personnelle
 
 1. La voiture entière, sur votre parc : elle existe, elle est là.
@@ -37,6 +40,8 @@ Vous filmez au téléphone, en disant son prénom : « Bonjour Karim, voici la v
 3. Un défaut, s'il y en a un. Le montrer maintenant évite une négociation tendue sur place.
 4. Le compteur allumé, si l'acheteur vient de loin.
 5. Votre visage ou votre voix, pour finir : « Je vous propose samedi à 10 h ou à 14 h. »
+
+***Et si votre prochaine réponse partait avec une image de showroom ?** Essayez avec la voiture que l'on vous demande le plus. Les premiers rendus sont offerts, sans carte bancaire.*
 
 ## Trois messages prêts à copier
 
@@ -60,6 +65,8 @@ Notre article [répondre aux demandes d'acheteurs](/blog/repondre-demandes-achet
 - **N'ajoutez personne à une liste de diffusion** sans son accord.
 - **Ne filmez pas** les plaques des autres voitures, ni des clients en arrière-plan.
 - **Dites la vérité.** La vidéo sera comparée à la voiture le jour de la visite.
+
+![Avant et après : une citadine grise photographiée sur un parc, puis dans un décor soigné](/blog/video/avant-apres-citadine.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
 
 ## Mesurer sans logiciel
 

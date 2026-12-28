@@ -2,6 +2,7 @@
 title: "TikTok pour un garage automobile : faut-il y aller ?"
 description: "Pour quels garages TikTok vaut-il le temps passé ? Formats adaptés, compte entreprise, musique, erreurs à éviter et test de 30 jours pour décider."
 slug: tiktok-garage-automobile
+ref: video-tiktok
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -28,6 +29,8 @@ Trois réflexes aident :
 - parlez de vos prix et de vos modèles réels ;
 - répondez aux commentaires par une nouvelle vidéo quand la question est bonne.
 
+![Avant et après : une compacte sportive rouge photographiée sur un parc, puis dans un décor soigné](/blog/video/avant-apres-sportive.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
+
 ## Les formats adaptés à un garage
 
 ### La visite en mouvement
@@ -46,6 +49,8 @@ Une remise en état, un nettoyage, l'arrivée d'un camion. Montrez le vrai trava
 
 Une vidéo propre, avec angles, texte et voix, convient aux arrivages. Alternez-la avec du contenu filmé pour garder un compte vivant.
 
+***Pas envie de vous filmer ?** Commencez par une voiture bien présentée : importez une photo dans VirtuAuto et choisissez son décor. Les premiers rendus sont offerts.*
+
 ## Compte entreprise et musique
 
 Avec un compte entreprise, TikTok ne propose que les sons de sa [Bibliothèque de musique commerciale](https://ads.tiktok.com/resources/help/article/how-to-use-the-commercial-music-library?lang=fr), environ un million de titres. Les tubes du moment n'y sont pas forcément.
@@ -60,6 +65,8 @@ Ne contournez pas la règle avec un compte personnel : TikTok prévient qu'utili
 4. **Semaine 4** : comptez les messages, les appels et les visites.
 
 Décidez alors avec une règle simple : si TikTok n'a produit aucune conversation avec un acheteur de votre zone, réduisez à la simple republication.
+
+![Trois images d'une vidéo de présentation : une citadine grise, avec ses caractéristiques affichées à l'écran](/blog/video/film-citadine-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Les erreurs fréquentes
 

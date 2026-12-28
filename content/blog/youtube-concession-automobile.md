@@ -2,6 +2,7 @@
 title: "YouTube pour un garage : transformer les vues en visites"
 description: "Chaîne, titres, Shorts, présentations : comment un garage ou une concession utilise YouTube pour être trouvé par les acheteurs qui cherchent un modèle."
 slug: youtube-concession-automobile
+ref: video-youtube
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -32,6 +33,8 @@ Courte, précise, elle sert à vendre une voiture donnée. Elle vit le temps de 
 
 Un bon équilibre : beaucoup de présentations, faciles à produire, et une vidéo de fond par mois.
 
+![Trois images d'une vidéo de présentation : un grand SUV noir, avec ses caractéristiques affichées à l'écran](/blog/video/film-suv-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+
 ## Écrire un titre que l'on trouve
 
 Le titre doit contenir ce que l'acheteur tape :
@@ -40,6 +43,8 @@ Le titre doit contenir ce que l'acheteur tape :
 - **À éviter :** « Nouvel arrivage au garage !!! »
 
 Placez le modèle au début, puis l'année et l'énergie. Ajoutez votre ville si votre clientèle est locale. Dans la description, reprenez les informations clés dès la première ligne, puis l'adresse, le téléphone et le lien de l'annonce.
+
+***Votre première vidéo commence par une belle image.** Essayez avec une voiture de votre parc : une photo prise au téléphone suffit, et les premiers rendus sont offerts.*
 
 ## Shorts ou vidéo classique ?
 
@@ -58,6 +63,8 @@ Pour une même voiture, publier les deux formats a du sens. Notre guide [vertica
 4. Un lien vers votre site et votre numéro dans chaque description.
 
 Une chaîne rangée rassure l'acheteur qui vérifie que vous existez vraiment.
+
+![Trois voitures dans le même showroom du soir : une berline blanche, un coupé gris et un SUV noir](/blog/video/vitrine.webp "Trois vrais rendus VirtuAuto dans le même décor (photos de départ : des exemples générés). Un stock présenté ainsi se reconnaît d'un coup d'œil.")
 
 ## Faire venir au garage
 

@@ -2,6 +2,7 @@ import type { ContentSegment } from '@/lib/markdown'
 import { Callout } from './Callout'
 import { FaqSection } from './FaqSection'
 import { BlogCTA } from './BlogCTA'
+import { ArticleMedia } from './ArticleMedia'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { FAQ_HEADING } from '@/lib/blog'
@@ -23,6 +24,8 @@ export async function ArticleBody({ segments }: { segments: ContentSegment[] }) 
             return <FaqSection key={i} heading={FAQ_HEADING[tr.locale]} items={segment.items.map(it => ({ ...it, question: fr(it.question), answerHtml: fr(it.answerHtml) }))} />
           case 'cta':
             return <BlogCTA key={i} html={fr(segment.html)} label={tr('Essayer VirtuAuto gratuitement')} />
+          case 'media':
+            return <ArticleMedia key={i} src={segment.src} alt={segment.alt} caption={fr(segment.caption)} />
           default:
             return null
         }

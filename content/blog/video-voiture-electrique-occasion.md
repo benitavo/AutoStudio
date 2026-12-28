@@ -2,6 +2,7 @@
 title: "Vidéo d'une voiture électrique d'occasion : lever les doutes"
 description: "Batterie, autonomie, recharge : les questions qui bloquent l'achat d'une électrique d'occasion, et comment une courte vidéo y répond avant même la visite."
 slug: video-voiture-electrique-occasion
+ref: video-used-ev
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -36,6 +37,8 @@ Un plan sur la prise, un plan sur les câbles fournis, un plan sur la trappe ouv
 
 Montrez l'écran, le sélecteur de conduite, le réglage du freinage récupératif. Le démarrage sans bruit surprend toujours : filmez-le.
 
+![Trois images d'une vidéo de présentation : une berline électrique blanche, avec ses caractéristiques affichées à l'écran](/blog/video/film-berline-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+
 ## Le plan de la vidéo, en une minute
 
 1. La voiture entière, avec modèle, année et kilométrage
@@ -46,6 +49,8 @@ Montrez l'écran, le sélecteur de conduite, le réglage du freinage récupérat
 6. L'invitation à l'essai : « Venez la conduire, on vous montre la recharge »
 
 Pour les réseaux, faites une version de 15 à 25 secondes avec les vues extérieures et les chiffres principaux. Notre guide [script de vidéo](/guides/script-video-voiture) propose un modèle à adapter.
+
+***Une électrique attend sur votre parc ?** Donnez-lui une présentation à la hauteur de sa technologie. Essayez avec une photo : les premiers rendus sont offerts.*
 
 ## Les phrases qui rassurent
 
@@ -60,6 +65,8 @@ Chaque promesse vague crée une question. Chaque preuve en retire une.
 ## Après la vidéo : l'essai
 
 La vidéo fait venir, l'essai fait acheter. Prévoyez un parcours avec un peu de voie rapide et une démonstration de recharge. Voir [bien préparer l'essai](/blog/essai-routier-client-voiture-occasion) et [vendre une électrique d'occasion](/blog/vendre-voiture-electrique-occasion).
+
+![Avant et après : une berline électrique blanche photographiée sur un parc, puis dans un décor soigné](/blog/video/avant-apres-berline.webp "À gauche, la photo de départ (un exemple généré). À droite, le vrai rendu VirtuAuto, prêt à devenir une vidéo.")
 
 ## Questions fréquentes
 

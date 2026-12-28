@@ -26,6 +26,14 @@ son marché (plateformes, vocabulaire, règles locales) : ce ne sont pas des tra
   `From the field`, `Desde el terreno`, `No terreno`, `Dal campo`.
 - Pas de tiret cadratin, pas de chiffre ni de témoignage inventé, pas de prix.
 
+## Images, vidéos et invitations à essayer dans le texte
+
+- Image ou vidéo : seule dans son paragraphe, `![texte alternatif](/blog/video/x.webp "légende")`.
+  Un `.mp4` s'affiche avec lecteur ; son image d'attente est le `.webp` du même nom. Fichier absent
+  ou texte alternatif vide : le build échoue.
+- Un paragraphe entièrement en italique devient une invitation avec le bouton d'essai, au milieu du
+  texte comme à la fin. Ne pas y promettre une vidéo offerte : l'offre porte sur les premiers rendus.
+
 ## Contrôle
 
 `npm run check:content` (ou `CONTENT_LOCALES=en npx tsx scripts/check-content.ts` pour une langue) :

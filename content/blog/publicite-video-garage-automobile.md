@@ -2,6 +2,7 @@
 title: "Publicité vidéo pour un garage : vendre avec un petit budget"
 description: "Comment un garage lance une publicité vidéo locale sur Facebook, Instagram ou YouTube : quelle voiture choisir, quoi mesurer, quelles mentions obligatoires."
 slug: publicite-video-garage-automobile
+ref: video-ads
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.
@@ -30,6 +31,8 @@ Toutes les voitures ne méritent pas un budget. Les meilleures candidates :
 
 Évitez la voiture invendue depuis six mois. Si le prix ou la présentation bloque, la publicité fera seulement constater le problème à plus de monde. Commencez par [la relancer](/blog/relancer-voiture-occasion-invendue).
 
+![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+
 ## Construire la vidéo
 
 | Moment | Contenu |
@@ -39,6 +42,8 @@ Toutes les voitures ne méritent pas un budget. Les meilleures candidates :
 | Fin | Prix, ville, une seule action |
 
 Prévoyez une version verticale et une version carrée. Le message doit être compris sans le son : le [texte à l'écran](/guides/sous-titres-video-voiture) porte la vente, la voix la renforce.
+
+***Avant de payer de la publicité, soignez l'image.** Testez deux décors sur la même voiture et gardez le meilleur. Les premiers rendus sont offerts.*
 
 ## Régler la campagne
 
@@ -53,6 +58,8 @@ Prévoyez une version verticale et une version carrée. Le message doit être co
 Un seul chiffre compte au début : le **coût par contact sérieux**, c'est-à-dire le budget divisé par le nombre de personnes ayant posé une vraie question. Ensuite, le coût par visite, puis par vente.
 
 Comparez ces coûts à ceux de vos autres canaux, et à votre marge. La méthode complète est dans [rentabilité de la vidéo](/blog/rentabilite-video-voiture-occasion).
+
+![La même compacte rouge dans un showroom lumineux, un showroom du soir et un studio noir](/blog/video/decors-sportive.webp "Une seule voiture, trois vrais rendus VirtuAuto : showroom lumière, showroom du soir et studio noir (photo de départ : un exemple généré).")
 
 ## Les mentions obligatoires en France
 
