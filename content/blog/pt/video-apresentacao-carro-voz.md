@@ -14,7 +14,7 @@ secondaryKeywords: [criar vídeo carro com fotos, vídeo carro com voz, vídeo r
 readingTime: 6
 featured: false
 image: /blog/images/video-presentation-pt.webp
-imageAlt: "Três momentos de um vídeo vertical: um compacto vermelho num showroom, com as características no ecrã"
+imageAlt: "Três momentos de um vídeo vertical: um Nissan X-Trail num estúdio preto, a três quartos e de perfil, e a sua consola central, com uma frase por baixo de cada imagem"
 ---
 
 Poucos stands têm tempo para filmar um vídeo de cada viatura em stock. É preciso tirar o carro, encontrar um sítio limpo, filmar, montar e acrescentar o texto. O resultado costuma ser um bom vídeo no primeiro mês e nenhum depois.
@@ -30,7 +30,7 @@ Dura de 20 a 35 segundos. As imagens da viatura sucedem-se como num ensaio: o 3/
 - **Uma voz de reportagem**, que diz as frases por cima da música.
 - **O seu logótipo** e o nome do seu stand no fim, se estiverem no seu kit de marca.
 
-O movimento é calculado a partir das suas imagens. Nenhuma IA de vídeo inventa o carro entre duas fotografias, e a sua cor nunca é retocada: o que se vê são as suas imagens. A ilustração deste artigo mostra três momentos de um vídeo real, feito com uma única imagem de um carro de exemplo.
+O movimento é calculado a partir das suas imagens. Nenhuma IA de vídeo inventa o carro entre duas fotografias, e a sua cor nunca é retocada: o que se vê são as suas imagens. A ilustração deste artigo mostra três momentos de um vídeo real, feito com cinco imagens do exterior e uma fotografia do interior de um Nissan X-Trail; a quilometragem e os pontos fortes são de exemplo.
 
 ## Passo 1: escolher as imagens
 

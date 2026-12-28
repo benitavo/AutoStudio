@@ -14,7 +14,7 @@ secondaryKeywords: [créer vidéo voiture avec photos, vidéo voiture voix off, 
 readingTime: 7
 featured: true
 image: /blog/images/video-presentation-fr.webp
-imageAlt: "Trois moments d'une vidéo verticale : une compacte rouge en showroom, avec ses caractéristiques affichées à l'écran"
+imageAlt: "Trois moments d'une vidéo verticale : un Nissan X-Trail en studio noir, de trois quarts puis de profil, et sa console centrale, avec une phrase sous chaque image"
 ---
 
 Tourner une vidéo pour chaque voiture du stock, peu de garages en ont le temps. Il faut sortir la voiture, trouver un lieu propre, filmer, monter, ajouter du texte. Résultat : une vidéo le premier mois, puis plus rien.
@@ -30,7 +30,7 @@ Elle dure de 20 à 35 secondes. Les images de la voiture se suivent comme dans u
 - **Une voix de reportage**, qui dit les phrases au-dessus de la musique.
 - **Votre logo** et le nom de votre garage à la fin, s'ils sont dans votre kit de marque.
 
-Le mouvement est calculé à partir de vos images. Aucune IA vidéo n'invente la voiture entre deux photos, et sa couleur n'est jamais retouchée : ce que l'on voit, ce sont vos images. L'illustration de cet article montre trois moments d'une vraie vidéo, faite d'un seul rendu d'une voiture d'exemple.
+Le mouvement est calculé à partir de vos images. Aucune IA vidéo n'invente la voiture entre deux photos, et sa couleur n'est jamais retouchée : ce que l'on voit, ce sont vos images. L'illustration de cet article montre trois moments d'une vraie vidéo, faite de cinq rendus et d'une photo de l'intérieur d'un Nissan X-Trail ; son kilométrage et ses points forts sont des exemples.
 
 ## Étape 1 : choisir les images
 

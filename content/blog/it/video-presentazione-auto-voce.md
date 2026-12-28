@@ -14,7 +14,7 @@ secondaryKeywords: [creare video auto con foto, video auto con voce, video socia
 readingTime: 6
 featured: false
 image: /blog/images/video-presentation-it.webp
-imageAlt: "Tre momenti di un video verticale: una compatta rossa in uno showroom, con le caratteristiche sullo schermo"
+imageAlt: "Tre momenti di un video verticale: una Nissan X-Trail in uno studio nero, di tre quarti e di profilo, e la sua console centrale, con una frase sotto ogni immagine"
 ---
 
 Girare un video per ogni auto in stock: pochi concessionari ne hanno il tempo. Bisogna spostare l'auto, trovare un posto pulito, filmare, montare, aggiungere il testo. Il risultato è spesso un buon video il primo mese e poi più niente.
@@ -30,7 +30,7 @@ Dura da 20 a 35 secondi. Le immagini dell'auto si susseguono come in una prova s
 - **Una voce narrante**, che dice le frasi sopra la musica.
 - **Il tuo logo** e il nome della tua concessionaria alla fine, se sono nel tuo kit del marchio.
 
-Il movimento è calcolato a partire dalle tue immagini. Nessuna IA video inventa l'auto tra due foto, e il suo colore non viene mai ritoccato: quello che si vede sono le tue immagini. L'illustrazione di questo articolo mostra tre momenti di un video vero, fatto con un solo rendering di un'auto di esempio.
+Il movimento è calcolato a partire dalle tue immagini. Nessuna IA video inventa l'auto tra due foto, e il suo colore non viene mai ritoccato: quello che si vede sono le tue immagini. L'illustrazione di questo articolo mostra tre momenti di un video vero, fatto con cinque rendering e una foto dell'interno di una Nissan X-Trail; il chilometraggio e i punti di forza sono di esempio.
 
 ## Passo 1: scegliere le immagini
 

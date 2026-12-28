@@ -14,7 +14,7 @@ secondaryKeywords: [make car video from photos, car video voiceover, dealership 
 readingTime: 6
 featured: false
 image: /blog/images/video-presentation-en.webp
-imageAlt: "Three moments of a vertical video: a red hatchback in a showroom with its specifications shown on screen"
+imageAlt: "Three moments of a vertical video: a Nissan X-Trail in a black studio, from the front three-quarter and in profile, then its centre console, with one sentence under each picture"
 ---
 
 Few dealers have time to film a video for every car in stock. The car has to be moved, a clean spot found, the footage shot, edited and captioned. The usual result is one good video in the first month, then nothing.
@@ -30,7 +30,7 @@ It lasts 20 to 35 seconds. The pictures follow one another as in a road test: th
 - **A narrator's voice** that says the sentences over the music.
 - **Your logo** and your dealership's name at the end, if they are in your brand kit.
 
-The movement is calculated from your pictures. No video AI invents the car between two photos, and its colour is never touched: what viewers see is your own images. The picture above shows three moments of a real video, made from a single render of an example car.
+The movement is calculated from your pictures. No video AI invents the car between two photos, and its colour is never touched: what viewers see is your own images. The picture above shows three moments of a real video, made from five renders and one photo of the inside of a Nissan X-Trail; its mileage and strong points are examples.
 
 ## Step 1: choose the pictures
 
