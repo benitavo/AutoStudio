@@ -4,7 +4,7 @@ description: "Cuándo un vídeo ayuda a vender un coche de ocasión, cómo graba
 slug: video-anuncio-coche-ocasion
 ref: listing-video
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-28
 author: Antoine R.
 authorRole: Fundador de VirtuAuto
 category: Fotos y anuncios
@@ -19,7 +19,7 @@ imageAlt: "Compacto deportivo rojo con llantas negras en un showroom nocturno co
 
 Las fotos dicen cómo es un coche. Un vídeo dice algo más: cómo suena el motor al arrancar, cómo se abren las puertas, si el salpicadero se enciende sin testigos. Por eso la pregunta vuelve a menudo: **¿un vídeo en el anuncio de un coche de ocasión** merece el tiempo que cuesta? La respuesta depende del coche, del comprador y de dónde publiques.
 
-Una aclaración antes de empezar: VirtuAuto trabaja con fotos, no hace vídeos. Lo que sigue son consejos para grabarlos tú con el móvil.
+Una aclaración antes de empezar: lo que sigue son consejos para grabar tú el coche con el móvil. Si prefieres partir de tus fotos, VirtuAuto crea un [vídeo de presentación](/es/blog/video-presentacion-coche-voz) de 15 a 25 segundos, con las características en pantalla y una voz si quieres.
 
 ## Lo que un vídeo aporta que las fotos no
 
@@ -108,7 +108,7 @@ Lo justo para dar la vuelta al coche, mostrar el interior y oír el motor. Un v�
 Sí. Un móvil reciente, en horizontal, con luz de día y caminando despacio, basta para un vídeo útil.
 
 **¿VirtuAuto puede hacer el vídeo del coche?**
-No. VirtuAuto trabaja con fotos: cambia el fondo de las vistas exteriores y mantiene el coche idéntico.
+Un recorrido alrededor del coche, no: hay que grabarlo. Sí puede crear un vídeo corto de presentación a partir de tus renders, con música y, como opción, las características leídas por una voz.
 
 **¿Es mejor un vídeo o más fotos?**
 Primero, una serie de fotos completa. El vídeo es un complemento útil para coches de más valor o compradores a distancia.

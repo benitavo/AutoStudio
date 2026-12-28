@@ -65,6 +65,9 @@ y redirige.
   qu'en français et y redirige, `/de` est retiré (`middleware.ts`, `TRANSLATED_PATHS` dans
   `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
   vers les pages françaises, l'accueil les guides et les avis.
+  Photos guidées et vidéo de présentation : sections partagées par l'accueil et les fonctionnalités
+  (`GuidedPhotos`, `PresentationVideo` ; gabarits de l'éditeur, vidéos d'exemple par langue écrites par
+  `scripts/marketing/guided_and_video_assets.ts`).
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
   FAQ partagés dans `src/components/site/` ; notes en italique, flèches, rendu annoté et zone de
   dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le

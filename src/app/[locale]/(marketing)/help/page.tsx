@@ -22,7 +22,8 @@ export const metadata: Metadata = {
 // card that goes nowhere.
 const TOPICS = [
   { href: '/guide#premiers-pas', title: 'Bien démarrer', body: 'Créer son compte, confirmer son email, découvrir son espace.' },
-  { href: '/guide#photographier', title: 'Bien photographier', body: 'Cadrage, lumière et angles pour un rendu réussi.' },
+  { href: '/guide#photographier', title: 'Bien photographier', body: 'Photos guidées, cadrage et lumière pour un rendu réussi.' },
+  { href: '/guide#video-presentation', title: 'Vidéo de présentation', body: 'Les angles, les caractéristiques du véhicule et la voix.' },
   { href: '/guide#generation', title: 'Rendus et retouche', body: 'Choisir un décor, vérifier le rendu, le corriger en une phrase.' },
   { href: '/guide#brand-kit', title: 'Votre marque', body: 'Votre fond, votre logo, le kit marketing.' },
   { href: '/guide#credits', title: 'Crédits et abonnement', body: 'Ce que coûte chaque action, changer de forfait, résilier.' },

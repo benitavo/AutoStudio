@@ -15,6 +15,8 @@ import { LandingViewedTracker } from './_components/LandingViewedTracker'
 import { TrackedLink } from './_components/TrackedLink'
 import { Hero } from './_home/Hero'
 import { ThreeSteps } from './_home/ThreeSteps'
+import { GuidedPhotos } from './_home/GuidedPhotos'
+import { PresentationVideo } from './_home/PresentationVideo'
 import { AnnotatedRender } from './_home/AnnotatedRender'
 import { TargetedRetouch } from './_home/TargetedRetouch'
 import { TwoExamples } from './_home/TwoExamples'
@@ -25,8 +27,8 @@ import { homeFaq } from './_home/home-faq'
 import { fr } from '@/lib/typo'
 
 // The home on Florelis' "Croquis" model (14/12/2026): the ink hero where the photo of a car is
-// dropped, three steps drawn with pen arrows, one render annotated like a plan, the retouch, two
-// more cars, the dealer's own showroom and the batch, then prices, questions, guides and a last
+// dropped, three steps drawn with pen arrows, the guided shoot's fourteen views, one render annotated like a plan, the retouch, two
+// more cars, the presentation video, the dealer's own showroom and the batch, then prices, questions, guides and a last
 // call over a showroom. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
 // every language (/en, /es, /pt, /it): its texts go through tr(), and the blocks about pages
@@ -52,7 +54,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
   const tr = await getTr(locale)
   const [pricing, testimonials] = await Promise.all([getPublicPricing(), getPublicTestimonials()])
-  const { plans, packs, freeCredits, renderCost, retouchCost } = pricing
+  const { plans, packs, freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost } = pricing
   const cheapestPack = packs.reduce((a, b) => (b.price < a.price ? b : a), packs[0])
   const freeRenders = Math.floor(freeCredits / renderCost)
 
@@ -61,9 +63,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <LandingViewedTracker />
       <Hero freeRenders={freeRenders} />
       <ThreeSteps />
+      <GuidedPhotos />
       <AnnotatedRender />
       <TargetedRetouch retouchCost={retouchCost} />
       <TwoExamples />
+      {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} />}
       <OwnBackground />
 
       <section id="tarifs" aria-labelledby="tarifs-title" className={cn('section-y', RULE)}>
@@ -97,7 +101,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {fr(tr('Une autre question ?'))} <Link href="/contact" className={TEXT_LINK}>{tr('Écrivez-nous')}</Link>.
             </p>
           </div>
-          <Faq items={homeFaq({ freeCredits, renderCost, retouchCost }, tr)} columns={2} />
+          <Faq items={homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost }, tr)} columns={2} />
         </div>
       </section>
 

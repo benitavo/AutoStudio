@@ -4,7 +4,7 @@ description: "Faut-il une vidéo dans une annonce de voiture d'occasion ? Ce qu'
 slug: video-annonce-voiture-occasion
 ref: listing-video
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-28
 author: Antoine R.
 authorRole: Fondateur de VirtuAuto
 category: Photo et annonces
@@ -83,7 +83,11 @@ Le micro du téléphone capte surtout le vent et les bruits du parc. Si vous com
 
 ## Et les photos dans tout ça ?
 
-La vidéo ne change pas la règle : la vignette et la série de photos restent l'essentiel de l'annonce. VirtuAuto ne fait pas de vidéo ; il sert aux photos. Vous importez les vues extérieures prises sur le parc, vous choisissez un décor, par exemple le Showroom du soir de l'image en tête de cet article, et vous relisez chaque rendu. La vidéo, elle, montre la voiture telle qu'elle est sur place, et c'est très bien ainsi : elle confirme que la voiture des photos est la même.
+La vidéo ne change pas la règle : la vignette et la série de photos restent l'essentiel de l'annonce. Avec VirtuAuto, vous importez les vues extérieures prises sur le parc, vous choisissez un décor, par exemple le Showroom du soir de l'image en tête de cet article, et vous relisez chaque rendu. La vidéo filmée, elle, montre la voiture telle qu'elle est sur place : elle confirme que la voiture des photos est la même.
+
+## Une vidéo sans tourner : partir des photos
+
+Pour les réseaux sociaux, ou quand le temps manque, VirtuAuto crée aussi une vidéo de présentation à partir de vos rendus : de 15 à 25 secondes, jusqu'à 7 angles enchaînés en fondu. En option, les caractéristiques du modèle s'affichent à l'écran, lues par une voix de synthèse. Elle présente la voiture ; elle ne remplace pas un démarrage filmé. Tout est expliqué dans notre article sur [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
 
 Pour la série de photos elle-même, notre article sur [l'ordre des clichés d'une annonce VO](/blog/photos-annonce-vo-ordre-des-cliches) donne la séquence.
 
@@ -99,7 +103,7 @@ Courte. Une à deux minutes suffisent pour un tour du véhicule, un démarrage e
 Non. Un téléphone récent stabilise déjà l'image. Marcher lentement et garder le téléphone à hauteur constante fait plus que n'importe quel accessoire.
 
 **Peut-on remplacer le décor d'une vidéo ?**
-VirtuAuto ne traite pas les vidéos. Choisissez plutôt un lieu de tournage propre et dégagé, et réservez le remplacement de décor aux photos.
+Pas celui d'une vidéo filmée : choisissez un lieu de tournage propre et dégagé. En revanche, VirtuAuto peut créer une vidéo à partir de photos dont le décor a déjà été remplacé.
 
 ---
 

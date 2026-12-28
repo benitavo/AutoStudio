@@ -3,7 +3,7 @@ import type { Tr } from '@/i18n/tr-core'
 
 // The objections a dealer raises before trying, answered with what the product really does
 // (credits and costs read from PricingConfig and AiFeature by the page).
-export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits: number; renderCost: number; retouchCost: number }, tr: Tr): FaqItem[] {
+export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost }: { freeCredits: number; renderCost: number; retouchCost: number; presentationCost: number | null; presentationTextCost: number | null }, tr: Tr): FaqItem[] {
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
     {
@@ -18,6 +18,14 @@ export function homeFaq({ freeCredits, renderCost, retouchCost }: { freeCredits:
       q: tr('Quelle photo faut-il prendre ?'),
       a: tr("Une photo de smartphone récent suffit. Photographiez de jour, de trois quarts avant, avec la voiture entière dans le cadre. Les formats JPG, PNG et HEIC d'iPhone sont acceptés."),
     },
+    {
+      q: tr('Comment fonctionnent les photos guidées ?'),
+      a: tr('Dans l’éditeur, sur votre téléphone, ouvrez les photos guidées et choisissez l’extérieur, l’intérieur ou les deux. Pour chaque vue, un gabarit s’affiche sur l’image de l’appareil photo. Quand le téléphone donne son inclinaison, un message dit s’il est trop haut, trop bas ou penché. Vous pouvez passer une vue ou la reprendre.'),
+    },
+    ...(presentationCost != null && presentationTextCost != null ? [{
+      q: tr('La vidéo peut-elle présenter les caractéristiques du véhicule ?'),
+      a: tr('Oui, en option. Vous choisissez la marque, le modèle et l’année, VirtuAuto propose un texte que vous relisez et corrigez, puis une voix de synthèse le lit. Le texte décrit le modèle en général : vérifiez les chiffres pour votre version, et ajoutez vous-même le kilométrage ou les options.'),
+    }] : []),
     {
       q: tr('Puis-je utiliser mon propre fond et mon logo ?'),
       a: tr("Oui. Dans l'éditeur, choisissez « Votre propre fond » et importez une photo de votre showroom ou de votre atelier : elle reste mémorisée. Votre logo, ajouté une fois dans le kit de marque, peut être posé sur chaque rendu, dans le coin de votre choix."),

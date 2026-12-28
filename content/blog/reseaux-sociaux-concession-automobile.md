@@ -3,7 +3,7 @@ title: "Réseaux sociaux pour une concession automobile : quoi publier, et à qu
 description: "Instagram, Facebook, TikTok, LinkedIn : les formats qui fonctionnent pour un garage ou une concession, un calendrier réaliste, et comment produire du contenu régulier sans y passer ses journées."
 slug: reseaux-sociaux-concession-automobile
 date: 2026-08-18
-updated: 2026-08-18
+updated: 2026-12-28
 author: Antoine R.
 authorRole: Fondateur de VirtuAuto
 category: Vendre plus vite
@@ -86,4 +86,4 @@ Uniquement avec son accord explicite, idéalement écrit. Sans accord, photograp
 
 ---
 
-*Avec le kit marketing de VirtuAuto, un rendu se décline en vidéos aux formats Reel, Story, paysage ou carré, avec une proposition de texte de publication à votre nom.*
+*Avec VirtuAuto, les rendus d'une voiture deviennent une [vidéo de présentation](/blog/video-presentation-voiture-voix) verticale, carrée ou paysage, avec les caractéristiques du véhicule lues par une voix si vous le souhaitez.*

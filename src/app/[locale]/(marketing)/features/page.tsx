@@ -7,6 +7,8 @@ import { Band, SectionHeading } from '@/components/site/Section'
 import { CtaBand } from '@/components/site/CtaBand'
 import { Features, Row } from '../_home/Features'
 import { BatchGrid } from '../_home/BatchGrid'
+import { GuidedPhotos } from '../_home/GuidedPhotos'
+import { PresentationVideo } from '../_home/PresentationVideo'
 import { ProblemPairs } from '../_home/ProblemPairs'
 import { Showcase } from '../_home/Showcase'
 
@@ -18,7 +20,7 @@ export const revalidate = 60
 
 const TITLE = 'Fonctionnalités'
 const DESCRIPTION =
-  "Rendu de showroom à partir d'une photo de parc, votre propre fond et votre logo, retouche en une phrase, lots de vingt photos : tout ce que fait VirtuAuto pour vos annonces."
+  "Rendu de showroom à partir d'une photo de parc, photos guidées, votre fond et votre logo, retouche en une phrase, vidéo avec voix : tout ce que fait VirtuAuto pour vos annonces."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -29,15 +31,17 @@ export const metadata: Metadata = {
 
 const SECTIONS = [
   { id: 'rendu', label: 'Le rendu' },
+  { id: 'photos-guidees', label: 'Les photos guidées' },
   { id: 'exemples', label: 'Les exemples' },
   { id: 'votre-fond', label: 'Votre fond et votre logo' },
   { id: 'retouche', label: 'La retouche' },
-  { id: 'reseaux', label: 'Les vidéos', video: true },
+  { id: 'video', label: 'La vidéo avec voix', video: 'presentation' },
+  { id: 'reseaux', label: 'Les vidéos courtes', video: 'marketing' },
   { id: 'lot', label: 'Les lots' },
 ]
 
 export default async function FeaturesPage() {
-  const { renderCost, retouchCost, videoCost, freeCredits } = await getPublicPricing()
+  const { renderCost, retouchCost, videoCost, presentationCost, presentationTextCost, freeCredits } = await getPublicPricing()
   const freeRenders = Math.floor(freeCredits / renderCost)
 
   return (
@@ -47,7 +51,7 @@ export default async function FeaturesPage() {
         lead="Tout ce que fait VirtuAuto pour vos annonces, montré sur de vrais rendus."
       >
         <nav aria-label="Sur cette page" className="mt-8 flex flex-wrap gap-2">
-          {SECTIONS.filter(s => !s.video || videoCost != null).map(s => (
+          {SECTIONS.filter(s => !s.video || (s.video === 'marketing' ? videoCost : presentationCost) != null).map(s => (
             <a
               key={s.id}
               href={`#${s.id}`}
@@ -86,6 +90,8 @@ export default async function FeaturesPage() {
         </div>
       </Band>
 
+      <GuidedPhotos />
+
       <Band id="problemes" labelledBy="problemes-title">
         <SectionHeading
           id="problemes-title"
@@ -109,6 +115,8 @@ export default async function FeaturesPage() {
         <SectionHeading id="fonctions-title" title="Plus qu'un changement de fond." lead="Ce qu'il faut pour des annonces homogènes, à votre marque, et prêtes pour vos réseaux." />
         <Features retouchCost={retouchCost} videoCost={videoCost} level="h3" />
       </Band>
+
+      {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} />}
 
       <Band id="lot" tone="atelier" labelledBy="lot-title">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">

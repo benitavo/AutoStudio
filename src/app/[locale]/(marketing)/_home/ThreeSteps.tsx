@@ -46,7 +46,7 @@ export async function ThreeSteps() {
             />
             <h3 className={cn(H3, 'mt-6')}><span className="text-as-amber">1</span> {tr('Photographiez la voiture sur le parc')}</h3>
             <p className={cn('mt-2 text-base', SOFT)}>
-              {fr(tr('Au smartphone, de trois quarts avant, la voiture entière dans le cadre. Inutile de la déplacer ni d’attendre le beau temps.'))}
+              {fr(tr('Au smartphone, la voiture entière dans le cadre. Les photos guidées vous montrent où vous placer, dehors comme dedans. Inutile de déplacer la voiture ni d’attendre le beau temps.'))}
             </p>
             <HandArrow dir="right" className="absolute -right-9 top-24 hidden h-6 w-16 text-as-ink lg:block" />
           </li>
