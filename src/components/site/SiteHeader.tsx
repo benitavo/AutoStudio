@@ -23,9 +23,10 @@ export const NAV_LINKS = [
   { href: '/pricing', label: trKey('Tarifs') },
   { href: '/guides', label: trKey('Guides photo') },
   { href: '/#faq', label: trKey('FAQ') },
+  { href: '/book-a-demo', label: trKey('Démo'), frOnly: true },
 ] as const
 
-const LINK = 'rounded-img px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:bg-as-ink/[0.05] hover:text-as-ink'
+const LINK = 'rounded-img whitespace-nowrap px-2 py-2 xl:px-3 text-[0.9375rem] font-medium transition-colors hover:bg-as-ink/[0.05] hover:text-as-ink'
 
 export function SiteHeader() {
   const tr = useTr()
@@ -50,15 +51,16 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-as-line bg-as-cream">
       <PromoBanner ctaHref="/pricing" />
-      <div className="page-container flex h-16 items-center justify-between gap-6">
+      <div className="page-container flex h-16 items-center justify-between gap-6 lg:gap-3 xl:gap-6">
         <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="shrink-0">
           <Logo className="h-5 sm:h-6" />
         </Link>
 
         <nav aria-label={tr('Navigation principale')} className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center xl:gap-1">
             {links.map(item => (
-              <li key={item.href}>
+              // Six links and the buttons don't fit between lg and xl: the demo and the FAQ are left out.
+              <li key={item.href} className={item.href === '/book-a-demo' || item.href === '/#faq' ? 'hidden xl:block' : undefined}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}

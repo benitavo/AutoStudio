@@ -21,6 +21,7 @@ import { AnnotatedRender } from './_home/AnnotatedRender'
 import { TargetedRetouch } from './_home/TargetedRetouch'
 import { TwoExamples } from './_home/TwoExamples'
 import { OwnBackground } from './_home/OwnBackground'
+import { BookDemo } from './_home/BookDemo'
 import { GuidesTeaser } from './_home/GuidesTeaser'
 import { FinalCall } from './_home/FinalCall'
 import { homeFaq } from './_home/home-faq'
@@ -28,7 +29,7 @@ import { fr } from '@/lib/typo'
 
 // The home on Florelis' "Croquis" model (14/12/2026): the ink hero where the photo of a car is
 // dropped, three steps drawn with pen arrows, the guided shoot's fourteen views, one render annotated like a plan, the retouch, two
-// more cars, the presentation video, the dealer's own showroom and the batch, then prices, questions, guides and a last
+// more cars, the presentation video, the dealer's own showroom and the batch, then a slot to book, prices, questions, guides and a last
 // call over a showroom. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
 // every language (/en, /es, /pt, /it): its texts go through tr(), and the blocks about pages
@@ -69,6 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <TwoExamples />
       {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} />}
       <OwnBackground />
+      <BookDemo />
 
       <section id="tarifs" aria-labelledby="tarifs-title" className={cn('section-y', RULE)}>
         <div className="page-container">

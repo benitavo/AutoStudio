@@ -1113,5 +1113,14 @@
   "Vraie vidéo VirtuAuto de 15 secondes, faite d’un seul rendu, avec la musique mais sans la voix. Voiture et caractéristiques d’exemple.": "A real 15-second VirtuAuto video, made from a single render, with the music but without the voice. Example car and specifications.",
   "Coût en crédits : {0} par vidéo, {1} de plus avec le texte et la voix. La musique est comprise.": "Cost in credits: {0} per video, {1} more with the text and voice. Music is included.",
   "Coût en crédits : {0} par vidéo. La musique est comprise.": "Cost in credits: {0} per video. Music is included.",
-  "Oui, en option. Vous choisissez la marque, le modèle et l’année, VirtuAuto propose un texte que vous relisez et corrigez, puis une voix de synthèse le lit. Le texte décrit le modèle en général : vérifiez les chiffres pour votre version, et ajoutez vous-même le kilométrage ou les options.": "Yes, as an option. You choose the make, model and year, VirtuAuto suggests a text for you to check and correct, then a synthetic voice reads it. The text describes the model in general: check the figures for your version, and add the mileage or options yourself."
+  "Oui, en option. Vous choisissez la marque, le modèle et l’année, VirtuAuto propose un texte que vous relisez et corrigez, puis une voix de synthèse le lit. Le texte décrit le modèle en général : vérifiez les chiffres pour votre version, et ajoutez vous-même le kilométrage ou les options.": "Yes, as an option. You choose the make, model and year, VirtuAuto suggests a text for you to check and correct, then a synthetic voice reads it. The text describes the model in general: check the figures for your version, and add the mileage or options yourself.",
+  "Voyez VirtuAuto sur vos propres voitures.": "See VirtuAuto on your own cars.",
+  "Réservez un échange de 30 minutes : vous choisissez le jour et l’heure, nous traitons quelques-unes de vos photos avec vous.": "Book a 30-minute call: you choose the day and time, and we process a few of your photos with you.",
+  "Une démonstration sur vos propres photos, en direct": "A live demo on your own photos",
+  "Un tarif sur mesure au-delà du forfait Business": "Custom pricing beyond the Business plan",
+  "Une prise en main pour vos équipes, sur un ou plusieurs sites": "Onboarding for your teams, at one or several sites",
+  "Choisir un créneau": "Pick a time",
+  "(nouvel onglet)": "(new tab)",
+  "En savoir plus sur la démo": "More about the demo",
+  "Démo": "Demo"
 }

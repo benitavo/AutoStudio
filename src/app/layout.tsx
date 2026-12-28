@@ -6,7 +6,7 @@ import { BrandStorageMigration } from '@/components/BrandStorageMigration'
 import { ChunkReloadGuard } from '@/components/ChunkReloadGuard'
 import { TranslationGuard } from '@/components/TranslationGuard'
 import { ConsentEarlyMark } from '@/components/consent/ConsentEarlyMark'
-import { SITE_URL, CALENDLY_URL } from '@/lib/site-config'
+import { SITE_URL } from '@/lib/site-config'
 import { archivo, inter } from '@/lib/fonts'
 import { TrProvider } from '@/i18n/tr'
 import { loadUiMessages } from '@/i18n/ui-messages'
@@ -45,14 +45,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <BrandStorageMigration />
         <ConsentEarlyMark />
         {/* Warms up the TCP+TLS handshake ahead of time for third-party origins the site
-            actually loads (PostHog, Meta Pixel, Calendly) — each is still deferred/lazy on
+            actually loads (PostHog, Meta Pixel) — each is still deferred/lazy on
             its own terms, this just means the connection is already half-open by the time
             they're needed instead of paying that cost cold. */}
         {process.env.NEXT_PUBLIC_POSTHOG_KEY && (
           <link rel="preconnect" href={process.env.NEXT_PUBLIC_POSTHOG_HOST || 'https://us.i.posthog.com'} />
         )}
         {process.env.NEXT_PUBLIC_META_PIXEL_ID && <link rel="preconnect" href="https://connect.facebook.net" />}
-        {CALENDLY_URL && <link rel="preconnect" href="https://calendly.com" />}
       </head>
       <body className="bg-as-cream text-as-ink antialiased">
         <TrProvider locale={locale} messages={messages}>
