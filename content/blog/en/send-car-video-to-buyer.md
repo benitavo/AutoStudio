@@ -27,7 +27,7 @@ In December 2026 Cox Automotive reported a clear gap: [26.9% of leads](https://w
 
 **The personal video, for the serious buyer.** Filmed on your phone, using their name: "Hello Karim, here is the car. You asked about the driver's seat, here it is close up." Thirty seconds is enough, and it sets you apart from the five other dealers they contacted.
 
-![Three stills from a presentation video: a grey city car with its specifications on screen](/blog/video/film-citadine-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a grey city car with a sentence under each picture](/blog/video/film-citadine-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## What to show in the personal video
 

@@ -69,7 +69,7 @@ Une mauvaise puissance ou un kilométrage arrondi vers le bas, et la confiance t
 
 L'acheteur est convaincu, et la vidéo s'arrête. Pas de ville, pas de numéro, pas de lien. **Correction :** une phrase, une action : « Visible à Tours, écrivez-nous pour l'essayer. »
 
-![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : un coupé gris, avec une phrase sous chaque image](/blog/video/film-coupe-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Le contrôle en 30 secondes
 

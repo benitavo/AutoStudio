@@ -67,7 +67,7 @@ Le piège classique est de comparer seulement les tarifs. Une méthode gratuite 
 - **Personne ne répond.** Sur les deux premiers mois de son suivi des appels, Leboncoin constatait que [40 % des sollicitations téléphoniques](https://journalauto.com/services/leboncoin-des-nouveautes-pour-booster-les-annonces-automobiles/) n'étaient pas prises en charge. Corrigez cela avant d'acheter de l'audience.
 - **Les photos sont mauvaises.** L'acheteur ne clique pas, donc il ne voit jamais la vidéo.
 
-![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : un coupé gris, avec une phrase sous chaque image](/blog/video/film-coupe-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Décider en un mois
 

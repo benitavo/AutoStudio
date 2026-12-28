@@ -28,7 +28,7 @@ A buyer on your website has left the marketplaces, and so your competitors. A **
 
 Never start it with sound. Someone at work will close the page.
 
-![Three stills from a presentation video: a white electric saloon with its specifications on screen](/blog/video/film-berline-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a white electric saloon with a sentence under each picture](/blog/video/film-berline-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Keep the page fast
 

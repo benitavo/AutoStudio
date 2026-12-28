@@ -57,7 +57,7 @@ Nommez une personne, et une autre pour ses absences. « Tout le monde s'en occup
 
 Imprimez-la. Les erreurs classiques sont détaillées dans [les erreurs qui font fuir](/guides/erreurs-video-voiture).
 
-![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Six images d'une vidéo de présentation d'un Nissan X-Trail : avant, profil, arrière et console centrale, avec une phrase sous chacune](/blog/video/film-x-trail-fr.webp "Un reportage VirtuAuto image par image : cinq rendus et une photo de l'intérieur d'un Nissan X-Trail, une phrase pour chacun.")
 
 ## Par où commencer
 

@@ -66,7 +66,7 @@ Ne contournez pas la règle avec un compte personnel : TikTok prévient qu'utili
 
 Décidez alors avec une règle simple : si TikTok n'a produit aucune conversation avec un acheteur de votre zone, réduisez à la simple republication.
 
-![Trois images d'une vidéo de présentation : une citadine grise, avec ses caractéristiques affichées à l'écran](/blog/video/film-citadine-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une citadine grise, avec une phrase sous chaque image](/blog/video/film-citadine-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Les erreurs fréquentes
 
@@ -84,7 +84,7 @@ Il peut amener des contacts, surtout sur des modèles accessibles. L'effet varie
 Oui, en exportant une version sans filigrane et sans musique réservée à l'autre plateforme.
 
 **Quelle durée viser ?**
-Aussi courte que le sujet le permet. Une présentation tient en 15 à 25 secondes, une leçon en moins d'une minute. Voir [quelle durée pour une vidéo de voiture](/guides/duree-video-voiture).
+Aussi courte que le sujet le permet. Une présentation tient en 20 à 35 secondes, une leçon en moins d'une minute. Voir [quelle durée pour une vidéo de voiture](/guides/duree-video-voiture).
 
 ---
 

@@ -31,7 +31,7 @@ Good candidates:
 
 Avoid the car that has sat for six months. If price or presentation is the problem, ads only show it to more people. [Relaunch it first](/en/blog/refresh-aged-used-car-stock).
 
-![Presentation video of a large black SUV in an evening showroom, with its specifications on screen](/blog/video/film-en.mp4 "Press play: a real 15-second VirtuAuto video, made from a single render, with music and no voice. Example car and figures.")
+![Presentation video of a Nissan X-Trail in a black studio, one sentence per picture, read by a voice](/features/video/presentation-en.mp4 "Press play, with the sound on: a real VirtuAuto video of about thirty seconds, made from five renders and one photo of the interior. Mileage and strong points are examples.")
 
 ## Build the video
 

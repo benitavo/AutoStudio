@@ -25,7 +25,7 @@ The simple rule: **vertical** for Reels, TikTok, Shorts and Stories, **horizonta
 | Square (1:1) | 1080 × 1080 | Facebook and Instagram feeds |
 | Horizontal (16:9) | 1920 × 1080 | YouTube, website, showroom screen |
 
-![The same black SUV in vertical, square and horizontal format](/blog/video/formats.webp "One VirtuAuto render in the three formats: vertical, square and horizontal. The space left for the car changes a great deal.")
+![The same black SUV in vertical, square and horizontal format](/blog/video/formats.webp "One VirtuAuto render in the three formats: the car stays whole, the room left for text changes.")
 
 ## The problem: a car is wide
 
@@ -57,7 +57,7 @@ On social media, the account name, caption and buttons cover part of the picture
 
 Stay at headlight height and move slowly. Full advice in [used car listing video](/en/blog/used-car-listing-video).
 
-![Three stills from a presentation video: a red sporty hatchback with its specifications on screen](/blog/video/film-sportive-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a red sporty hatchback with a sentence under each picture](/blog/video/film-sportive-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Starting from photos
 

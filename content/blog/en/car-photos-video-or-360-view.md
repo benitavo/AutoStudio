@@ -51,7 +51,7 @@ In a carsales survey of 854 people in Australia in 2019, [49% found an advert wi
 
 The buyer spins the car or looks around the cabin. Pleasant, and reassuring for a remote sale. The limits are practical: space, a strict routine, sometimes a turntable, and a website that can display it.
 
-![Presentation video of a large black SUV in an evening showroom, with its specifications on screen](/blog/video/film-en.mp4 "Press play: a real 15-second VirtuAuto video, made from a single render, with music and no voice. Example car and figures.")
+![Presentation video of a Nissan X-Trail in a black studio, one sentence per picture, read by a voice](/features/video/presentation-en.mp4 "Press play, with the sound on: a real VirtuAuto video of about thirty seconds, made from five renders and one photo of the interior. Mileage and strong points are examples.")
 
 ## The right mix for your business
 

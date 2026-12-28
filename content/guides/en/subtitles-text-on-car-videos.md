@@ -11,8 +11,8 @@ date: 2026-12-28
 temps_lecture: 4
 auteur: Antoine R.
 image: /blog/images/video-presentation-en.webp
-image_alt: "Three moments of a vertical video: a red hatchback in a showroom with its specifications shown on screen"
-image_legende: "Three moments of a real VirtuAuto video. The car and its figures are examples."
+image_alt: "Three moments of a vertical video: a Nissan X-Trail in a black studio, from the front three-quarter and in profile, then its centre console, with one sentence under each picture"
+image_legende: "Three moments of a real VirtuAuto video, made from photos of a Nissan X-Trail."
 ---
 
 On the train, at work, next to a sleeping child: some of your buyers will watch without sound. The **on-screen text** must be enough to understand the offer. Try it: mute the video and ask a colleague which car it is, and why they would go and see it.
@@ -24,7 +24,7 @@ On the train, at work, next to a sleeping child: some of your buyers will watch 
 
 When a voice reads a text written for the video, the two become one, and that is ideal: people read what they hear.
 
-![Three stills from a presentation video: a grey city car with its specifications on screen](/blog/video/film-citadine-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a grey city car with a sentence under each picture](/blog/video/film-citadine-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Five rules for readable text
 
@@ -69,7 +69,7 @@ Automatic subtitles mangle model names and figures. Check:
 - spelling, because a mistake casts doubt on the rest;
 - that no word sits alone on a line.
 
-![Presentation video of a large black SUV in an evening showroom, with its specifications on screen](/blog/video/film-en.mp4 "Press play: a real 15-second VirtuAuto video, made from a single render, with music and no voice. Example car and figures.")
+![Presentation video of a Nissan X-Trail in a black studio, one sentence per picture, read by a voice](/features/video/presentation-en.mp4 "Press play, with the sound on: a real VirtuAuto video of about thirty seconds, made from five renders and one photo of the interior. Mileage and strong points are examples.")
 
 ## A benefit people forget
 

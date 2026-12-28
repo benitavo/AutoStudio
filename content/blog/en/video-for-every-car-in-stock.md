@@ -57,7 +57,7 @@ Name one person, and another for absences. "Everyone does it" means nobody does.
 
 Print it. The classic errors are in [10 mistakes that lose sales](/en/guides/car-video-mistakes).
 
-![Three stills from a presentation video: a grey grand tourer with its specifications on screen](/blog/video/film-coupe-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Six stills from a presentation video of a Nissan X-Trail: front, side, rear and centre console, with a sentence under each](/blog/video/film-x-trail-en.webp "A VirtuAuto feature, picture by picture: five renders and one interior photo of a Nissan X-Trail, with a sentence for each.")
 
 ## Where to begin
 

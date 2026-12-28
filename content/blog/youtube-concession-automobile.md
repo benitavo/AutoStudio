@@ -33,7 +33,7 @@ Courte, précise, elle sert à vendre une voiture donnée. Elle vit le temps de 
 
 Un bon équilibre : beaucoup de présentations, faciles à produire, et une vidéo de fond par mois.
 
-![Trois images d'une vidéo de présentation : un grand SUV noir, avec ses caractéristiques affichées à l'écran](/blog/video/film-suv-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Six images d'une vidéo de présentation d'un Nissan X-Trail : avant, profil, arrière et console centrale, avec une phrase sous chacune](/blog/video/film-x-trail-fr.webp "Un reportage VirtuAuto image par image : cinq rendus et une photo de l'intérieur d'un Nissan X-Trail, une phrase pour chacun.")
 
 ## Écrire un titre que l'on trouve
 

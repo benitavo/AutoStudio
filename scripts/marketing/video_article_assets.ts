@@ -1,9 +1,10 @@
 // The pictures of the articles about video (content/blog, content/guides). No image or voice model
-// is called: the film stills and the film come from the product's own code
+// is called: the film stills come from the product's own code
 // (src/lib/presentation-video/render.server.ts) run on renders already on the site, one per language
 // because their text is in the picture; the others are laid out from the site's photos and renders.
-// The cars are examples without any make, and so are their figures: the captions say so.
-//   npx tsx scripts/marketing/video_article_assets.ts films [fr en …]   public/blog/video/film-<car>-<lang>.webp, film-<lang>.mp4
+// But for the Nissan X-Trail (x_trail.ts), the cars are examples without any make, and so are their
+// figures: the captions say so.
+//   npx tsx scripts/marketing/video_article_assets.ts films [fr en …]   public/blog/video/film-<car>-<lang>.webp
 //   npx tsx scripts/marketing/video_article_assets.ts layouts            public/blog/video/{avant-apres-<car>,formats,decors-<car>,vitrine}.webp
 import { spawnSync } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
@@ -11,20 +12,32 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import sharp, { type OverlayOptions } from 'sharp'
-import { renderPresentationVideo } from '../../src/lib/presentation-video/render.server'
+import type { Box, VideoFormat } from '../../src/lib/presentation-video/plan'
+import { renderPresentationVideo, type VideoPicture } from '../../src/lib/presentation-video/render.server'
+import { sceneOf } from '../../src/lib/presentation-video/scenario'
+import { CAR, EXAMPLES, PICTURES, TITLE } from './x_trail'
 
 const OUT = 'public/blog/video'
 const INK = '#15171A'
+/** The page's own ground: the dark frame of each format shows on it. */
+const CREAM = '#F2EFE6'
 const AMBER = '#F2A93B'
 const W = 1600
 const H = 900
 const GAP = 12
 
 type Film = { title: string; text: [string, string, string] }
-const RENDERS: Record<string, string> = {
-  berline: 'berline/studio-noir', suv: 'suv/showroom-nuit', citadine: 'citadine/showroom-lumiere',
-  coupe: 'coupe/studio-blanc', sportive: 'sportive/showroom-nuit',
+// Each render, and where its car is (read by eye: the product asks a model, car-box.server.ts).
+const RENDERS: Record<string, { file: string; view: string; box: Box }> = {
+  berline: { file: 'berline/studio-noir', view: 'trois-quarts-avant-droit', box: { x0: 0.15, y0: 0.38, x1: 0.83, y1: 0.82 } },
+  suv: { file: 'suv/showroom-nuit', view: 'trois-quarts-avant-gauche', box: { x0: 0.27, y0: 0.23, x1: 0.87, y1: 0.81 } },
+  citadine: { file: 'citadine/showroom-lumiere', view: 'trois-quarts-avant-gauche', box: { x0: 0.1, y0: 0.27, x1: 0.92, y1: 0.91 } },
+  coupe: { file: 'coupe/studio-blanc', view: 'trois-quarts-avant-droit', box: { x0: 0.05, y0: 0.17, x1: 0.95, y1: 0.84 } },
+  sportive: { file: 'sportive/showroom-nuit', view: 'trois-quarts-avant-gauche', box: { x0: 0.2, y0: 0.3, x1: 0.81, y1: 0.79 } },
 }
+const picture = (image: Buffer, view: string, kind: VideoPicture['scene']['kind'], box: Box | null): VideoPicture =>
+  ({ image, scene: { ...sceneOf({ view, kind }), kind }, box })
+const example = (car: string) => { const r = RENDERS[car]; return picture(readFileSync(`public/renders/${r.file}.webp`), r.view, 'exterior', r.box) }
 const FILMS: Record<string, Record<string, Film>> = {
   fr: {
     berline: { title: 'Berline électrique · 2023', text: ['Berline électrique à cinq places.', 'Batterie contrôlée, rapport disponible.', 'Recharge rapide et câbles fournis.'] },
@@ -62,44 +75,50 @@ const FILMS: Record<string, Record<string, Film>> = {
     sportive: { title: 'Compatta sportiva · 2022', text: ['Compatta sportiva a cinque porte.', 'Motore a benzina, 200 cavalli.', 'Cambio manuale a sei marce.'] },
   },
 }
-/** The film shown whole in the articles, with its music. */
-const PLAYED = 'suv'
 
 function run(...args: string[]) {
   const { status, stderr } = spawnSync(ffmpeg.path, ['-loglevel', 'error', '-y', ...args], { encoding: 'utf8' })
   if (status !== 0) throw new Error(stderr)
 }
-const board = (layers: OverlayOptions[], file: string, height = H) =>
-  sharp({ create: { width: W, height, channels: 3, background: INK } }).composite(layers).webp({ quality: 86 }).toFile(`${OUT}/${file}.webp`)
+const board = (layers: OverlayOptions[], file: string, height = H, background = INK) =>
+  sharp({ create: { width: W, height, channels: 3, background } }).composite(layers).webp({ quality: 86 }).toFile(`${OUT}/${file}.webp`)
 const cut = (file: string, width: number, height: number, position = 'centre') => sharp(file).resize(width, height, { fit: 'cover', position }).png().toBuffer()
 
-async function films(languages: string[]) {
+/** A silent film, and the picture at the given moments. */
+async function stills(name: string, pictures: VideoPicture[], lines: string[][], title: string | undefined, format: VideoFormat, at: (t: Awaited<ReturnType<typeof renderPresentationVideo>>['timeline']) => number[]) {
   const dir = mkdtempSync(path.join(tmpdir(), 'films-'))
-  for (const lang of languages) for (const [car, { title, text }] of Object.entries(FILMS[lang])) {
-    const { video, timeline } = await renderPresentationVideo({
-      photos: [readFileSync(`public/renders/${RENDERS[car]}.webp`)], format: 'landscape', title, text: text.join('\n'), music: car === PLAYED,
-    })
-    const full = path.join(dir, `${car}-${lang}.mp4`)
-    writeFileSync(full, video)
-    // One still in the middle of each text: a large one, then two under it.
-    const stills = timeline.screens.map((s, i) => {
-      const still = path.join(dir, `${car}-${lang}-${i}.png`)
-      run('-ss', ((s.start + s.end) / 2).toFixed(2), '-i', full, '-frames:v', '1', '-vf', 'scale=in_color_matrix=bt709,format=rgb24', still)
-      return still
-    })
-    // Every still whole, 16:9 like the film: the car is never cut by the layout.
-    const w = (W - GAP) / 2
-    const h = Math.round(w * 9 / 16)
-    await board([
-      { input: await cut(stills[0], W, H), left: 0, top: 0 },
-      { input: await cut(stills[1], w, h), left: 0, top: H + GAP },
-      { input: await cut(stills[2], w, h), left: w + GAP, top: H + GAP },
-    ], `film-${car}-${lang}`, H + GAP + h)
-    if (car === PLAYED) {
-      run('-i', full, '-vf', 'scale=1280:720', '-c:v', 'libx264', '-crf', '25', '-preset', 'slow', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', `${OUT}/film-${lang}.mp4`)
-      await sharp(stills[0]).resize(1280).webp({ quality: 84 }).toFile(`${OUT}/film-${lang}.webp`)
+  const { video, timeline } = await renderPresentationVideo({ pictures, lines, title, names: ['Nissan', 'X-Trail'], format })
+  const full = path.join(dir, 'full.mp4')
+  writeFileSync(full, video)
+  console.log(name)
+  return at(timeline).map((t, i) => {
+    const still = path.join(dir, `${i}.png`)
+    run('-ss', t.toFixed(2), '-i', full, '-frames:v', '1', '-vf', 'scale=in_color_matrix=bt709,format=rgb24', still)
+    return still
+  })
+}
+
+async function films(languages: string[]) {
+  // The middle of each still, where the picture and its sentence are: the film's plain margins
+  // would make them too small to read on a phone.
+  const tile = async (file: string, width: number) => sharp(await sharp(file).extract({ left: 360, top: 0, width: 1200, height: 1040 }).toBuffer()).resize(width).png().toBuffer()
+  const heightOf = (width: number) => Math.round(width * 1040 / 1200)
+  const half = (W - GAP) / 2
+  const third = Math.floor((W - 2 * GAP) / 3)
+  const boxes = JSON.parse(readFileSync(path.join(CAR, 'boxes.json'), 'utf8')) as (Box | null)[]
+  const XTRAIL = PICTURES.map((p, i) => picture(readFileSync(path.join(CAR, p.file)), p.view, p.kind, boxes[i]))
+  for (const lang of languages) {
+    for (const [car, { title, text }] of Object.entries(FILMS[lang])) {
+      const s = await stills(`${car} ${lang}`, [example(car)], [[...text]], title, 'landscape', t => t.screens.map(x => (x.start + x.end) / 2))
+      await board([
+        { input: await tile(s[0], half), left: 0, top: 0 },
+        { input: await tile(s[1], half), left: half + GAP, top: 0 },
+      ], `film-${car}-${lang}`, heightOf(half))
     }
-    console.log(car, lang)
+    // The six pictures of a report, each with its sentence, in the order of the film.
+    const lines = EXAMPLES[lang].lines.map(l => [l[0]])
+    const s = await stills(`x-trail ${lang}`, XTRAIL, lines, TITLE, 'landscape', t => t.screens.map(x => (x.start + x.end) / 2))
+    await board(await Promise.all(s.map(async (file, i) => ({ input: await tile(file, third), left: (i % 3) * (third + GAP), top: Math.floor(i / 3) * (heightOf(third) + GAP) }))), `film-x-trail-${lang}`, 2 * heightOf(third) + GAP)
   }
 }
 
@@ -115,17 +134,15 @@ async function layouts() {
       { ...line(w), input: { create: { width: 6, height: 620, channels: 3, background: AMBER } } },
     ], `avant-apres-${car}`, 620)
   }
-  // The same render at the three sizes a video is published in.
-  const h = 820
-  const top = (H - h) / 2
-  const v = Math.round(h * 9 / 16)
-  const sq = 440
-  const wide = W - 80 - v - sq - 2 * 40
+  // The same car in the three formats the product makes.
+  const [v, q, l] = await Promise.all((['vertical', 'square', 'landscape'] as const).map(async f => (await stills(f, [example('suv')], [[]], undefined, f, t => [t.seconds / 2]))[0]))
+  const top = (size: number) => Math.round((H - size) / 2)
+  const wide = W - 80 - 461 - 440 - 2 * 40
   await board([
-    { input: await cut('public/renders/suv/showroom-nuit.webp', v, h), left: 40, top },
-    { input: await cut('public/renders/suv/showroom-nuit.webp', sq, sq), left: 40 + v + 40, top: (H - sq) / 2 },
-    { input: await cut('public/renders/suv/showroom-nuit.webp', wide, Math.round(wide * 9 / 16)), left: 40 + v + 40 + sq + 40, top: Math.round((H - wide * 9 / 16) / 2) },
-  ], 'formats')
+    { input: await cut(v, 461, 820), left: 40, top: top(820) },
+    { input: await cut(q, 440, 440), left: 541, top: top(440) },
+    { input: await cut(l, wide, Math.round(wide * 9 / 16)), left: 1021, top: top(wide * 9 / 16) },
+  ], 'formats', H, CREAM)
   const three = (W - 2 * GAP) / 3
   const row = async (files: string[], name: string) => {
     const w = Math.floor(three)

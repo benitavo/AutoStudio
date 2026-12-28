@@ -3,7 +3,7 @@ title: "How long should a car sales video be?"
 meta_title: "How long should a car video be: 20 seconds or 2 minutes?"
 slug: how-long-should-a-car-video-be
 ref: video-length
-description: "15 to 25 seconds to attract, one to two minutes to convince: the right length for a car video depending on where the buyer watches it."
+description: "20 to 35 seconds to attract, one to two minutes to convince: the right length for a car video depending on where the buyer watches it."
 keyword: how long should a car video be
 keywords_secondaires: [car video length, best video length car advert, short car video, Reel length car]
 categorie: Annonces et diffusion
@@ -15,7 +15,7 @@ image_alt: "A red sporty compact hatchback with black wheels in a white studio w
 image_legende: "A real VirtuAuto render (original photo: a generated example, taken as if on a forecourt)."
 ---
 
-The right **length for a car video** depends on the viewer's intention: **15 to 25 seconds** for someone scrolling, **one to two minutes** for someone already thinking of buying. One video cannot do both well.
+The right **length for a car video** depends on the viewer's intention: **20 to 35 seconds** for someone scrolling, **one to two minutes** for someone already thinking of buying. One video cannot do both well.
 
 ## What the data shows
 
@@ -23,13 +23,13 @@ A study of 100 American dealerships looked at how visitors watched two-minute vi
 
 It dates from 2021 and comes from a video supplier. Still, it matches what every salesperson knows: there are browsers and there are buyers. The first seconds must serve both.
 
-![Three stills from a presentation video: a large black SUV with its specifications on screen](/blog/video/film-suv-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Six stills from a presentation video of a Nissan X-Trail: front, side, rear and centre console, with a sentence under each](/blog/video/film-x-trail-en.webp "A VirtuAuto feature, picture by picture: five renders and one interior photo of a Nissan X-Trail, with a sentence for each.")
 
 ## Length by place
 
 | Where | Suggested length | Aim |
 |---|---|---|
-| Reels, TikTok, Shorts, Stories | 15 to 25 seconds | Attract |
+| Reels, TikTok, Shorts, Stories | 20 to 35 seconds | Attract |
 | Advert | 20 seconds to 1 minute | Make them call |
 | Vehicle page on your site | 1 to 2 minutes | Answer questions |
 | Message to a buyer | 30 seconds | Get the viewing |
@@ -51,7 +51,7 @@ Your logo belongs at the end or in a corner.
 
 ## How many shots?
 
-Give the eye time to read a picture. In a presentation of about twenty seconds, seven angles get roughly three seconds each, a comfortable pace. With a single photo, one slow movement is enough, if you stay near 15 seconds.
+Give the eye time to read a picture. In a presentation of about twenty seconds, seven pictures get roughly three seconds each, a comfortable pace. With a single photo, one slow movement is enough, if you stay near 20 seconds.
 
 If you add a voice, it sets the length. Fifty words take about 20 seconds: see our [script templates](/en/guides/car-sales-video-script).
 
@@ -72,7 +72,7 @@ Look at the retention curve on YouTube or Instagram. A sudden drop marks the pas
 
 ## Frequently asked questions
 
-**Can a 15-second video sell a car?**
+**Can a 20-second video sell a car?**
 It can trigger a message or a call. The sale follows, with photos, answers and a test drive.
 
 **Can I cut a long video into short ones?**
@@ -83,4 +83,4 @@ Three minutes, for a vertical or square video. That is no reason to fill them.
 
 ---
 
-*[VirtuAuto presentation videos](/en/blog/car-presentation-video-with-voice) last 15 to 25 seconds, the right format to attract. Your first photo renders are free, and no card is needed.*
+*[VirtuAuto presentation videos](/en/blog/car-presentation-video-with-voice) last 20 to 35 seconds, the right format to attract. Your first photo renders are free, and no card is needed.*

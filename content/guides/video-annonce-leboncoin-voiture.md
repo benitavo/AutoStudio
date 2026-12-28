@@ -28,7 +28,7 @@ Visez une vidéo courte, où la voiture apparaît dès la première seconde. Deu
 
 Choisissez plutôt le format paysage si l'annonce est la destination principale. Une vidéo verticale fonctionne aussi, mais YouTube la classe en Short si elle dure trois minutes au plus.
 
-![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+![Vidéo de présentation d'un Nissan X-Trail en studio noir, une phrase par image, dite par une voix](/features/video/presentation-fr.mp4 "Lancez la lecture, avec le son : une vraie vidéo VirtuAuto d'une trentaine de secondes, faite de cinq rendus et d'une photo de l'intérieur. Kilométrage et points forts d'exemple.")
 
 ## Étape 2 : la mettre sur YouTube
 

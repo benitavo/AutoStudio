@@ -63,7 +63,7 @@ Pour comparaison, un test pilote de carsales, qui comparait des véhicules simil
 - **Des contacts mal comptés.** Appels, messages et formulaires doivent tous entrer dans le tableau.
 - **L'arrêt au premier bon résultat.** Fixez la durée avant de commencer.
 
-![Trois images d'une vidéo de présentation : une compacte sportive rouge, avec ses caractéristiques affichées à l'écran](/blog/video/film-sportive-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une compacte sportive rouge, avec une phrase sous chaque image](/blog/video/film-sportive-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## La question à poser à chaque client
 

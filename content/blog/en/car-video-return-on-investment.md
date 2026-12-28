@@ -61,7 +61,7 @@ A free method that takes an hour per car stops after two weeks. The most profita
 - **Nobody answers.** Fix the phone before buying attention.
 - **The photos are poor.** The buyer never clicks, so never sees the video. Start with [the common photo mistakes](/en/blog/car-listing-photo-mistakes).
 
-![Three stills from a presentation video: a grey grand tourer with its specifications on screen](/blog/video/film-coupe-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a grey grand tourer with a sentence under each picture](/blog/video/film-coupe-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Decide within a month
 

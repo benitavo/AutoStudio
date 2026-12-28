@@ -35,7 +35,7 @@ Des catalogues vendent des musiques pour un usage professionnel. Vérifiez quatr
 
 Certains outils de création incluent leur propre musique. Lisez ce que la licence couvre. Dans VirtuAuto, la musique est comprise et libre de droits, et vous pouvez la retirer.
 
-![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+![Vidéo de présentation d'un Nissan X-Trail en studio noir, une phrase par image, dite par une voix](/features/video/presentation-fr.mp4 "Lancez la lecture, avec le son : une vraie vidéo VirtuAuto d'une trentaine de secondes, faite de cinq rendus et d'une photo de l'intérieur. Kilométrage et points forts d'exemple.")
 
 ## « Libre de droits » ne veut pas dire « gratuit »
 

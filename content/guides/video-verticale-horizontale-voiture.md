@@ -27,7 +27,7 @@ La raison tient à l'appareil : en France, le mobile représentait [80 % du tem
 | Carré (1:1) | 1080 × 1080 | Fil Facebook et Instagram |
 | Horizontal (16:9) | 1920 × 1080 | YouTube, site, écran du showroom |
 
-![Le même SUV noir en format vertical, carré et horizontal](/blog/video/formats.webp "Un même rendu VirtuAuto dans les trois formats : vertical, carré, horizontal. La place laissée à la voiture change beaucoup.")
+![Le même SUV noir en format vertical, carré et horizontal](/blog/video/formats.webp "Un même rendu VirtuAuto dans les trois formats : la voiture reste entière, la place laissée au texte change.")
 
 ## Le problème : une voiture est large
 
@@ -59,7 +59,7 @@ Sur les réseaux, le nom du compte, la légende et les boutons recouvrent une pa
 
 Restez à hauteur de phare et avancez lentement. Les conseils complets sont dans [filmer le tour d'un véhicule](/blog/video-annonce-voiture-occasion).
 
-![Trois images d'une vidéo de présentation : une compacte sportive rouge, avec ses caractéristiques affichées à l'écran](/blog/video/film-sportive-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une compacte sportive rouge, avec une phrase sous chaque image](/blog/video/film-sportive-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Partir des photos
 

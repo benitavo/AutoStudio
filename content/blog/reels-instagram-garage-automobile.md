@@ -39,7 +39,7 @@ Première main, sept places, petite consommation, coffre immense : choisissez-en
 
 « Écrivez CAPTUR en message, je vous envoie la fiche. » Une consigne précise reçoit plus de réponses qu'un vague « contactez-nous ».
 
-![Trois images d'une vidéo de présentation : une compacte sportive rouge, avec ses caractéristiques affichées à l'écran](/blog/video/film-sportive-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une compacte sportive rouge, avec une phrase sous chaque image](/blog/video/film-sportive-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Cinq Reels à tourner cette semaine
 

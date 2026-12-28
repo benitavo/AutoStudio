@@ -37,7 +37,7 @@ One owner, seven seats, low running costs, a huge boot: pick one. A Reel that sa
 
 "Message CAPTUR and I'll send you the details." A precise instruction gets more replies than "contact us".
 
-![Three stills from a presentation video: a red sporty hatchback with its specifications on screen](/blog/video/film-sportive-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a red sporty hatchback with a sentence under each picture](/blog/video/film-sportive-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Five Reels to make this week
 

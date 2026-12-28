@@ -63,7 +63,7 @@ For comparison, a carsales pilot on matched vehicles found [up to 19% better con
 - **Badly counted enquiries.** Calls, messages and forms all count.
 - **Stopping at the first good result.** Fix the length before you start.
 
-![Three stills from a presentation video: a red sporty hatchback with its specifications on screen](/blog/video/film-sportive-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a red sporty hatchback with a sentence under each picture](/blog/video/film-sportive-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Ask every customer
 

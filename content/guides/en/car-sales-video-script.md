@@ -11,8 +11,8 @@ date: 2026-12-28
 temps_lecture: 4
 auteur: Antoine R.
 image: /blog/images/video-presentation-en.webp
-image_alt: "Three moments of a vertical video: a red hatchback in a showroom with its specifications shown on screen"
-image_legende: "Three moments of a real VirtuAuto video. The car and its figures are examples."
+image_alt: "Three moments of a vertical video: a Nissan X-Trail in a black studio, from the front three-quarter and in profile, then its centre console, with one sentence under each picture"
+image_legende: "Three moments of a real VirtuAuto video, made from photos of a Nissan X-Trail."
 ---
 
 A good **car sales video script** fits in six sentences: which car it is, what makes it interesting, three facts that can be checked, and what to do next. Here is the structure, then four templates.
@@ -24,7 +24,7 @@ A good **car sales video script** fits in six sentences: which car it is, what m
 3. **The proof**: history, useful options, condition.
 4. **The invitation**: where to see it and how to reach you.
 
-![Presentation video of a large black SUV in an evening showroom, with its specifications on screen](/blog/video/film-en.mp4 "Press play: a real 15-second VirtuAuto video, made from a single render, with music and no voice. Example car and figures.")
+![Presentation video of a Nissan X-Trail in a black studio, one sentence per picture, read by a voice](/features/video/presentation-en.mp4 "Press play, with the sound on: a real VirtuAuto video of about thirty seconds, made from five renders and one photo of the interior. Mileage and strong points are examples.")
 
 ## Four templates to fill in
 
@@ -68,7 +68,7 @@ Car programmes work because they talk about use and feeling, then give the numbe
 
 Borrow the rhythm, never the name, theme tune or voice of an existing show.
 
-![Three stills from a presentation video: a grey grand tourer with its specifications on screen](/blog/video/film-coupe-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a grey grand tourer with a sentence under each picture](/blog/video/film-coupe-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Phrases to delete
 
@@ -94,4 +94,4 @@ It changes often. Put it in the advert or caption, which are easier to correct.
 
 ---
 
-*VirtuAuto suggests a text from the make, model and year, which you correct before making the [video with voice](/en/blog/car-presentation-video-with-voice). Your first photo renders are free, and no card is needed.*
+*VirtuAuto suggests one sentence per picture from the make, model, year and engine, which you correct before making the [video with voice](/en/blog/car-presentation-video-with-voice). Your first photo renders are free, and no card is needed.*

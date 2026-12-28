@@ -11,8 +11,8 @@ date: 2026-12-28
 temps_lecture: 6
 auteur: Antoine R.
 image: /blog/images/video-presentation-fr.webp
-image_alt: "Trois moments d'une vidéo verticale : une compacte rouge en showroom, avec ses caractéristiques affichées à l'écran"
-image_legende: "Trois moments d'une vidéo VirtuAuto. La voiture est un exemple sans marque, ses caractéristiques aussi."
+image_alt: "Trois moments d'une vidéo verticale : un Nissan X-Trail en studio noir, de trois quarts puis de profil, et sa console centrale, avec une phrase sous chaque image"
+image_legende: "Trois moments d'une vraie vidéo VirtuAuto, faite à partir des photos d'un Nissan X-Trail."
 ---
 
 Un bon **script de vidéo de voiture** tient en six phrases : de quelle voiture il s'agit, ce qui la rend intéressante, trois faits vérifiables, et quoi faire ensuite. Voici la structure, puis quatre modèles à copier.
@@ -24,7 +24,7 @@ Un bon **script de vidéo de voiture** tient en six phrases : de quelle voiture 
 3. **Les preuves** : entretien, options utiles, état.
 4. **L'invitation** : où la voir et comment vous joindre.
 
-![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+![Vidéo de présentation d'un Nissan X-Trail en studio noir, une phrase par image, dite par une voix](/features/video/presentation-fr.mp4 "Lancez la lecture, avec le son : une vraie vidéo VirtuAuto d'une trentaine de secondes, faite de cinq rendus et d'une photo de l'intérieur. Kilométrage et points forts d'exemple.")
 
 ## Quatre modèles à remplir
 
@@ -68,7 +68,7 @@ Les émissions automobiles donnent envie parce qu'elles parlent d'usage et de se
 
 Inspirez-vous du rythme, jamais du nom, du générique ou de la voix d'une émission existante.
 
-![Trois images d'une vidéo de présentation : un coupé gris, avec ses caractéristiques affichées à l'écran](/blog/video/film-coupe-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : un coupé gris, avec une phrase sous chaque image](/blog/video/film-coupe-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Les phrases à supprimer
 
@@ -94,4 +94,4 @@ Il change souvent. Affichez-le dans l'annonce ou la légende, plus faciles à co
 
 ---
 
-*VirtuAuto propose un texte d'après la marque, le modèle et l'année, que vous corrigez avant de créer la [vidéo avec voix](/blog/video-presentation-voiture-voix). Les premiers rendus photo sont offerts, sans carte bancaire.*
+*VirtuAuto propose une phrase par image d'après la marque, le modèle, l'année et la motorisation, que vous corrigez avant de créer la [vidéo avec voix](/blog/video-presentation-voiture-voix). Les premiers rendus photo sont offerts, sans carte bancaire.*

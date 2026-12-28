@@ -28,7 +28,7 @@ Un acheteur qui arrive sur votre site a quitté les plateformes, et donc vos con
 
 Ne lancez pas la lecture avec le son. Un visiteur au bureau ferme la page.
 
-![Trois images d'une vidéo de présentation : une berline électrique blanche, avec ses caractéristiques affichées à l'écran](/blog/video/film-berline-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une berline électrique blanche, avec une phrase sous chaque image](/blog/video/film-berline-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Ne pas ralentir la page
 

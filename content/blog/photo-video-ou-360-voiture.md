@@ -56,7 +56,7 @@ L'acheteur fait tourner la voiture ou regarde autour de lui dans l'habitacle. C'
 
 Les limites sont pratiques : il faut du recul, un protocole strict, parfois un plateau tournant, et un site capable de l'afficher. Une vue 360° se partage mal sur les réseaux, où il faut en tirer une vidéo.
 
-![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+![Vidéo de présentation d'un Nissan X-Trail en studio noir, une phrase par image, dite par une voix](/features/video/presentation-fr.mp4 "Lancez la lecture, avec le son : une vraie vidéo VirtuAuto d'une trentaine de secondes, faite de cinq rendus et d'une photo de l'intérieur. Kilométrage et points forts d'exemple.")
 
 ## La bonne combinaison selon votre garage
 

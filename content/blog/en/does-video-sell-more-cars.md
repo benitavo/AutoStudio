@@ -30,7 +30,7 @@ Here are the figures, where they come from, and what they are worth.
 | Enquiry | Up to 19% better view-to-enquiry conversion | [carsales, 2019](https://business.carsales.com.au/archive/video-listings-on-carsales-improve-conversion/) |
 | Appointment | 26.9% of leads with video, 20.6% without | [Cox Automotive, 2026](https://www.autoremarketing.com/ar/technology/cox-automotive-dealers-seeing-double-digit-jumps-in-appointment-sold-rates-with-vinsolutions-video/) |
 
-![Presentation video of a large black SUV in an evening showroom, with its specifications on screen](/blog/video/film-en.mp4 "Press play: a real 15-second VirtuAuto video, made from a single render, with music and no voice. Example car and figures.")
+![Presentation video of a Nissan X-Trail in a black studio, one sentence per picture, read by a voice](/features/video/presentation-en.mp4 "Press play, with the sound on: a real VirtuAuto video of about thirty seconds, made from five renders and one photo of the interior. Mileage and strong points are examples.")
 
 ## How to read these figures
 
@@ -80,4 +80,4 @@ No. The main photo still wins the click. Video convinces the person who clicked.
 
 ---
 
-*Your photos are enough to begin: VirtuAuto turns them into a [presentation video](/en/blog/car-presentation-video-with-voice) of 15 to 25 seconds, with text and voice if you want them. Your first photo renders are free, and no card is needed.*
+*Your photos are enough to begin: VirtuAuto turns them into a [presentation video](/en/blog/car-presentation-video-with-voice) of 20 to 35 seconds, with text and voice if you want them. Your first photo renders are free, and no card is needed.*

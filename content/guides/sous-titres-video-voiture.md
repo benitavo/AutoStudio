@@ -11,8 +11,8 @@ date: 2026-12-28
 temps_lecture: 5
 auteur: Antoine R.
 image: /blog/images/video-presentation-fr.webp
-image_alt: "Trois moments d'une vidéo verticale : une compacte rouge en showroom, avec ses caractéristiques affichées à l'écran"
-image_legende: "Trois moments d'une vidéo VirtuAuto : le texte est sur un fond plein, sous la voiture. La voiture est un exemple sans marque, ses caractéristiques aussi."
+image_alt: "Trois moments d'une vidéo verticale : un Nissan X-Trail en studio noir, de trois quarts puis de profil, et sa console centrale, avec une phrase sous chaque image"
+image_legende: "Trois moments d'une vraie vidéo VirtuAuto, faite à partir des photos d'un Nissan X-Trail."
 ---
 
 Dans le train, au bureau, à côté d'un enfant qui dort : une partie de vos acheteurs regardera votre vidéo sans le son. Le **texte à l'écran** doit donc suffire à comprendre l'offre. Faites le test : coupez le son et demandez à un collègue de quelle voiture il s'agit, et pourquoi il irait la voir.
@@ -24,7 +24,7 @@ Dans le train, au bureau, à côté d'un enfant qui dort : une partie de vos ach
 
 Quand une voix lit un texte écrit pour la vidéo, les deux se confondent, et c'est l'idéal : on lit ce que l'on entend.
 
-![Trois images d'une vidéo de présentation : une citadine grise, avec ses caractéristiques affichées à l'écran](/blog/video/film-citadine-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une citadine grise, avec une phrase sous chaque image](/blog/video/film-citadine-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Les cinq règles de lisibilité
 
@@ -69,7 +69,7 @@ Les sous-titres automatiques malmènent les noms de modèles et les chiffres. «
 - les accents et l'orthographe, car une faute fait douter du sérieux ;
 - qu'aucun mot ne reste seul sur une ligne.
 
-![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+![Vidéo de présentation d'un Nissan X-Trail en studio noir, une phrase par image, dite par une voix](/features/video/presentation-fr.mp4 "Lancez la lecture, avec le son : une vraie vidéo VirtuAuto d'une trentaine de secondes, faite de cinq rendus et d'une photo de l'intérieur. Kilométrage et points forts d'exemple.")
 
 ## Un bénéfice souvent oublié
 

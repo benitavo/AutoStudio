@@ -53,7 +53,7 @@ La panne d'idées arrête plus de garages que le manque de matériel. Voici **20
 19. **Le quartier** : un partenaire local, un événement, un club.
 20. **Les coulisses du décor** : la photo sur le parc, puis le rendu en showroom, en précisant que le décor est généré.
 
-![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+![Vidéo de présentation d'un Nissan X-Trail en studio noir, une phrase par image, dite par une voix](/features/video/presentation-fr.mp4 "Lancez la lecture, avec le son : une vraie vidéo VirtuAuto d'une trentaine de secondes, faite de cinq rendus et d'une photo de l'intérieur. Kilométrage et points forts d'exemple.")
 
 ## Le planning de quatre semaines
 

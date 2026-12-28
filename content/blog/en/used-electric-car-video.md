@@ -37,7 +37,7 @@ One shot of the port, one of the cables supplied, one of the open flap. Many buy
 
 Show the screen, the drive selector, the regenerative braking setting. A silent start always surprises: film it.
 
-![Three stills from a presentation video: a white electric saloon with its specifications on screen](/blog/video/film-berline-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a white electric saloon with a sentence under each picture](/blog/video/film-berline-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## The one-minute plan
 
@@ -48,7 +48,7 @@ Show the screen, the drive selector, the regenerative braking setting. A silent 
 5. The cabin and the boot
 6. The invitation: "Come and drive it, we'll show you how to charge"
 
-For social media, make a 15 to 25 second version. Our [video scripts](/en/guides/car-sales-video-script) can be adapted.
+For social media, make a 20 to 35 second version. Our [video scripts](/en/guides/car-sales-video-script) can be adapted.
 
 ***An EV waiting on your forecourt?** Give it a presentation that matches its technology. Try with one photo: your first renders are free.*
 

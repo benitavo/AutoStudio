@@ -69,7 +69,7 @@ Wrong power or a mileage rounded down, and trust collapses at the viewing. Misle
 
 The buyer is convinced, and the video stops. No town, no number, no link. **Fix:** one sentence, one action: "See it in York, message us to book a drive."
 
-![Three stills from a presentation video: a grey grand tourer with its specifications on screen](/blog/video/film-coupe-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a grey grand tourer with a sentence under each picture](/blog/video/film-coupe-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## The 30-second check
 

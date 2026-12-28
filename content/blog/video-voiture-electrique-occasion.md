@@ -37,7 +37,7 @@ Un plan sur la prise, un plan sur les câbles fournis, un plan sur la trappe ouv
 
 Montrez l'écran, le sélecteur de conduite, le réglage du freinage récupératif. Le démarrage sans bruit surprend toujours : filmez-le.
 
-![Trois images d'une vidéo de présentation : une berline électrique blanche, avec ses caractéristiques affichées à l'écran](/blog/video/film-berline-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une berline électrique blanche, avec une phrase sous chaque image](/blog/video/film-berline-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Le plan de la vidéo, en une minute
 
@@ -48,7 +48,7 @@ Montrez l'écran, le sélecteur de conduite, le réglage du freinage récupérat
 5. L'habitacle et le coffre, parfois surprenant sur une électrique
 6. L'invitation à l'essai : « Venez la conduire, on vous montre la recharge »
 
-Pour les réseaux, faites une version de 15 à 25 secondes avec les vues extérieures et les chiffres principaux. Notre guide [script de vidéo](/guides/script-video-voiture) propose un modèle à adapter.
+Pour les réseaux, faites une version de 20 à 35 secondes avec les vues extérieures et les chiffres principaux. Notre guide [script de vidéo](/guides/script-video-voiture) propose un modèle à adapter.
 
 ***Une électrique attend sur votre parc ?** Donnez-lui une présentation à la hauteur de sa technologie. Essayez avec une photo : les premiers rendus sont offerts.*
 

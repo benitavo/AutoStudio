@@ -31,7 +31,7 @@ Une vidéo courte, prête à l'avance, avec les angles et les caractéristiques.
 
 Vous filmez au téléphone, en disant son prénom : « Bonjour Karim, voici la voiture. Vous me demandiez l'état du siège conducteur, le voici de près. » Trente secondes suffisent. C'est cette vidéo qui distingue votre garage des cinq autres contactés.
 
-![Trois images d'une vidéo de présentation : une citadine grise, avec ses caractéristiques affichées à l'écran](/blog/video/film-citadine-fr.webp "Trois images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
+![Deux images d'une vidéo de présentation : une citadine grise, avec une phrase sous chaque image](/blog/video/film-citadine-fr.webp "Deux images d'une vraie vidéo VirtuAuto, faite à partir d'un seul rendu. Voiture et caractéristiques d'exemple.")
 
 ## Que montrer dans la vidéo personnelle
 

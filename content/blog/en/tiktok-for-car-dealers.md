@@ -56,7 +56,7 @@ Do not get round it with a personal account: TikTok warns that promoting a busin
 
 If TikTok started no conversation with a local buyer, cut back to simple reposting.
 
-![Three stills from a presentation video: a grey city car with its specifications on screen](/blog/video/film-citadine-en.webp "Three stills from a real VirtuAuto video, made from a single render. Example car and figures.")
+![Two stills from a presentation video: a grey city car with a sentence under each picture](/blog/video/film-citadine-en.webp "Two stills from a real VirtuAuto video, made from a single render. Example car and figures.")
 
 ## Common mistakes
 
@@ -74,7 +74,7 @@ It can bring enquiries, mostly on affordable models. Results vary widely, which 
 Yes, if you export it without a watermark and without music licensed for the other platform only.
 
 **How long should it be?**
-As short as the subject allows: 15 to 25 seconds for a presentation, under a minute for a lesson. See [how long a car video should be](/en/guides/how-long-should-a-car-video-be).
+As short as the subject allows: 20 to 35 seconds for a presentation, under a minute for a lesson. See [how long a car video should be](/en/guides/how-long-should-a-car-video-be).
 
 ---
 

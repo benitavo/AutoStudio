@@ -32,7 +32,7 @@ Voici les chiffres, leur source, et ce qu'ils valent.
 
 Les résultats vont tous dans le même sens, à chaque étape du parcours.
 
-![Vidéo de présentation d'un grand SUV noir dans un showroom du soir, avec ses caractéristiques à l'écran](/blog/video/film-fr.mp4 "Lancez la lecture : une vraie vidéo VirtuAuto de 15 secondes, faite d'un seul rendu, avec la musique et sans la voix. Voiture et caractéristiques d'exemple.")
+![Vidéo de présentation d'un Nissan X-Trail en studio noir, une phrase par image, dite par une voix](/features/video/presentation-fr.mp4 "Lancez la lecture, avec le son : une vraie vidéo VirtuAuto d'une trentaine de secondes, faite de cinq rendus et d'une photo de l'intérieur. Kilométrage et points forts d'exemple.")
 
 ## Comment lire ces chiffres sans se tromper
 
@@ -90,4 +90,4 @@ Non. La photo principale décide encore du clic. La vidéo convainc celui qui a 
 
 ---
 
-*Vos photos suffisent pour commencer : VirtuAuto en fait une [vidéo de présentation](/blog/video-presentation-voiture-voix) de 15 à 25 secondes, avec texte et voix si vous le souhaitez. Les premiers rendus photo sont offerts, sans carte bancaire.*
+*Vos photos suffisent pour commencer : VirtuAuto en fait une [vidéo de présentation](/blog/video-presentation-voiture-voix) de 20 à 35 secondes, avec texte et voix si vous le souhaitez. Les premiers rendus photo sont offerts, sans carte bancaire.*
