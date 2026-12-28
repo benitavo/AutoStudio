@@ -5,6 +5,7 @@ import { db } from '@/lib/db'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { loadBackgroundReference } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
+import { INTERIOR_SHOTS } from '@/lib/guided-shots'
 import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { CABIN_CHANGED, swapOutsideChecked } from '@/lib/cabin-check.server'
@@ -68,6 +69,8 @@ interface ImagePayload {
   view?: string
   /** For a guided photo of the inside: the view of the decor behind its glass (guided-shots.ts). */
   outside?: string
+  /** For a guided photo of the inside: its step (« cockpit-conducteur »), kept for the video. */
+  shot?: string
   /** The name the browser gave this render, so as to find it again (render-request.ts). */
   renderId?: string
 }
@@ -342,8 +345,12 @@ export async function POST(req: NextRequest) {
             customBackground: isCustom,
             // The side the room was sent from (a preset decor).
             roomView: inside ? null : reference?.view ?? null,
-            // A photo of the inside: the view of the decor behind its glass.
-            ...(inside ? { interior: true, outsideView: reference?.view ?? null, cabinPose, outsideBand: photoCheck.band ? { ...photoCheck.band } : null } : {}),
+            // A photo of the inside: the view of the decor behind its glass, and what the photo shows
+            // (the step of the guided shoot), which the presentation video speaks of.
+            ...(inside ? {
+              interior: true, outsideView: reference?.view ?? null, cabinPose, outsideBand: photoCheck.band ? { ...photoCheck.band } : null,
+              shot: INTERIOR_SHOTS.find(s => s.id === images[index]?.shot)?.id ?? null,
+            } : {}),
             logoCorner: logoShown ? logoPlace : null,
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,

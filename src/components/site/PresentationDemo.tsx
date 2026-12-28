@@ -25,7 +25,7 @@ export async function PresentationDemo({ className }: { className?: string }) {
         <source src={`${file}.mp4`} type="video/mp4" />
       </video>
       <figcaption className={cn('mt-2 text-sm', SOFT)}>
-        {fr(tr('Vraie vidéo VirtuAuto de 15 secondes, faite d’un seul rendu, avec la musique mais sans la voix. Voiture et caractéristiques d’exemple.'))}
+        {fr(tr('Vraie vidéo VirtuAuto de 20 secondes, faite d’un seul rendu, avec la musique mais sans la voix. Voiture et caractéristiques d’exemple.'))}
       </figcaption>
     </figure>
   )

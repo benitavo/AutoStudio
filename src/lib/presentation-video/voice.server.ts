@@ -1,8 +1,9 @@
 import { generateSpeech } from '@/lib/gemini'
-import { MAX_SECONDS, screenSeconds, TEXT_LEAD, TEXT_TAIL, textScreens, type SpokenText } from './plan'
+import { sentenceSeconds, type SpokenText } from './plan'
 
-// The voice that reads the text over the music. The model speaks at its own pace, so the recording
-// decides when each screen of text is shown, not the other way round.
+// The voice-over of the presentation video. The whole scenario is read in one go, so that it
+// sounds like one commentary; the recording then says where each sentence ends, and the pictures
+// change on those pauses (plan.ts, buildTimeline).
 
 export interface Voice extends SpokenText {
   /** Mono 16-bit samples, silence at both ends removed, at an even level. */
@@ -10,25 +11,18 @@ export interface Voice extends SpokenText {
   rate: number
 }
 
-/** The voice needs more time than a video lasts, even read a little faster. */
-export class VoiceTooLongError extends Error {
-  constructor(seconds: number) { super(`voice too long: ${seconds.toFixed(1)} s`) }
-}
-
 /** The voice did not come: the dealer is told, and can make the video without it. */
 export class VoiceFailedError extends Error {}
 
-const STYLE = 'Warm, confident car presenter. Natural, lively pace, clear articulation, no long pauses.'
+const STYLE = 'Voice-over of a television car programme: warm, confident, enthusiastic about the car. Lively, natural pace with energy on the key figures, clear articulation, no long pauses.'
 const VOICE = 'Charon'
-/** Beyond this, a voice sped up sounds hurried. */
-const MAX_TEMPO = 1.3
 const WINDOW_SECONDS = 0.02
 /** Average level of the voice, out of 1: well above the music under it. */
 const LEVEL = 0.16
 
-/** A line without a full stop would run into the next one. */
-export function spokenText(text: string): string {
-  return text.split(/\n+/).map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).map(l => (/[.!?…:;,]$/.test(l) ? l : `${l}.`)).join(' ')
+/** The sentences as one text to read: a sentence without a full stop would run into the next one. */
+export function spokenText(sentences: readonly string[]): string {
+  return sentences.map(l => l.replace(/\s+/g, ' ').trim()).filter(Boolean).map(l => (/[.!?…:;,]$/.test(l) ? l : `${l}.`)).join(' ')
 }
 
 /** The samples of a WAV file (or of bare 16-bit samples, which older models send). */
@@ -54,35 +48,76 @@ export function readWav(file: Buffer): { samples: Int16Array; rate: number } {
 }
 
 /**
- * Where each screen of text ends in the recording. Reading time gives a first guess; the voice pauses
- * between two sentences, so the end is moved to the pause nearby when there is one.
+ * Where each sentence ends in the recording, in windows. Reading time gives a first guess; the voice
+ * pauses between two sentences, so each end goes to a pause. The pauses are chosen all together, in
+ * order, close to the guesses and the longer the better: with ten sentences, a pause chosen alone
+ * could be the neighbouring sentence's. A sentence with no pause near its end keeps the guess.
  */
 export function alignScreens(quiet: readonly boolean[], weights: readonly number[]): number[] {
-  const total = weights.reduce((a, b) => a + b, 0)
+  const length = quiet.length
+  const count = weights.length
+  if (count <= 1) return [length]
   const pauses: { middle: number; length: number }[] = []
-  for (let i = 0; i < quiet.length; i++) {
+  for (let i = 0; i < length; i++) {
     if (!quiet[i]) continue
     let end = i
-    while (end < quiet.length && quiet[end]) end++
+    while (end < length && quiet[end]) end++
     if (end - i >= 5) pauses.push({ middle: (i + end) / 2, length: end - i })
     i = end
   }
-  const near = quiet.length * 0.12
-  let done = 0
-  let previous = 0
-  return weights.map((w, i) => {
-    done += w
-    if (i === weights.length - 1) return quiet.length
-    const guess = (done / total) * quiet.length
-    const score = (p: { middle: number; length: number }) => p.length - (Math.abs(p.middle - guess) / near) * 15
-    const pause = pauses.filter(p => Math.abs(p.middle - guess) < near && p.middle > previous + 25).sort((a, b) => score(b) - score(a))[0]
-    previous = Math.max(previous + 1, pause?.middle ?? guess)
-    return previous
-  })
+  // The voice stops between two sentences about as long each time, whatever their length: that time
+  // is left out of the reading time rather than shared out by length, which put every end before a
+  // short last sentence too early (a second with ten sentences).
+  const longest = pauses.map(p => p.length).sort((a, b) => b - a)
+  const between = longest.slice(0, count - 1).reduce((a, b) => a + b, 0) / (count - 1)
+  const total = weights.reduce((a, b) => a + b, 0)
+  const scale = Math.max(0, length - between * (count - 1)) / total
+  const guesses: number[] = []
+  for (let i = 0, done = 0; i < count - 1; i++) { done += weights[i]; guesses.push(done * scale + (i + 0.5) * between) }
+
+  // The pauses between sentences are the longest of the recording: a pause as long as the
+  // count - 1 longest is worth what a pause almost a sentence away from its guess costs; a breath
+  // inside a sentence, a third as long, a ninth of that. Worth more, a long breath would win over a
+  // short pause at the right place.
+  const reference = longest[Math.min(longest.length, count - 1) - 1] ?? 1
+  const unit = length / count
+  const cost = (k: number, j: number) => ((pauses[j].middle - guesses[k]) / unit) ** 2 * 8 - Math.min(1, pauses[j].length / reference) ** 2 * 6
+  const SKIP = 1.5
+  // State s: the last pause used is s - 1 (0: none yet).
+  const states = pauses.length + 1
+  let costs = Array.from({ length: states }, (_, s) => (s === 0 ? 0 : Infinity))
+  const steps: { from: number[]; skipped: boolean[] }[] = []
+  for (let k = 0; k < count - 1; k++) {
+    const next = Array<number>(states).fill(Infinity)
+    const from = Array<number>(states).fill(-1)
+    const skipped = Array<boolean>(states).fill(false)
+    for (let s = 0; s < states; s++) {
+      if (costs[s] + SKIP < next[s]) { next[s] = costs[s] + SKIP; from[s] = s; skipped[s] = true }
+    }
+    let cheapest = Infinity
+    let cheapestState = -1
+    for (let j = 0; j < pauses.length; j++) {
+      if (costs[j] < cheapest) { cheapest = costs[j]; cheapestState = j }
+      const c = cheapest + cost(k, j)
+      if (c < next[j + 1]) { next[j + 1] = c; from[j + 1] = cheapestState; skipped[j + 1] = false }
+    }
+    steps.push({ from, skipped })
+    costs = next
+  }
+  let state = costs.indexOf(Math.min(...costs))
+  const ends = Array<number>(count - 1)
+  for (let k = count - 2; k >= 0; k--) {
+    const { from, skipped } = steps[k]
+    ends[k] = skipped[state] ? guesses[k] : pauses[state - 1].middle
+    state = from[state]
+  }
+  // Each sentence lasts a moment at least, and they keep their order.
+  for (let k = 0; k < ends.length; k++) ends[k] = Math.min(length - 10 * (ends.length - k), Math.max(ends[k], (k ? ends[k - 1] : 0) + 10))
+  return [...ends, length]
 }
 
-/** The recording made ready for the video: silences trimmed, level set, screens placed. */
-export function prepareVoice(wav: Buffer, text: string): Voice & { tempo: number } {
+/** The recording made ready for the video: silences trimmed, level set, sentences placed. */
+export function prepareVoice(wav: Buffer, sentences: readonly string[]): Voice {
   const { samples, rate } = readWav(wav)
   const size = Math.round(rate * WINDOW_SECONDS)
   const levels = Array.from({ length: Math.floor(samples.length / size) }, (_, i) => {
@@ -105,19 +140,14 @@ export function prepareVoice(wav: Buffer, text: string): Voice & { tempo: number
   // Rounded off near the top rather than clipped.
   for (let i = 0; i < kept.length; i++) kept[i] = Math.round(Math.tanh((kept[i] / 32768) * gain) * 32000)
 
-  const recorded = spoken.length * WINDOW_SECONDS
-  const room = MAX_SECONDS - TEXT_LEAD - TEXT_TAIL
-  const tempo = Math.max(1, recorded / room)
-  if (tempo > MAX_TEMPO) throw new VoiceTooLongError(recorded)
-  const ends = alignScreens(spoken.map(l => l <= threshold), textScreens(text).map(screenSeconds)).map(e => (e * WINDOW_SECONDS) / tempo)
-  return { samples: kept, rate, tempo, seconds: recorded / tempo, ends }
+  const ends = alignScreens(spoken.map(l => l <= threshold), sentences.map(sentenceSeconds)).map(e => e * WINDOW_SECONDS)
+  return { samples: kept, rate, seconds: spoken.length * WINDOW_SECONDS, ends }
 }
 
-export async function readAloud(apiKey: string, text: string): Promise<Voice & { tempo: number }> {
+export async function readAloud(apiKey: string, sentences: readonly string[]): Promise<Voice> {
   try {
-    return prepareVoice(await generateSpeech(apiKey, spokenText(text), { voice: VOICE, style: STYLE, timeoutMs: 60_000 }), text)
+    return prepareVoice(await generateSpeech(apiKey, spokenText(sentences), { voice: VOICE, style: STYLE, timeoutMs: 60_000 }), sentences)
   } catch (err) {
-    if (err instanceof VoiceTooLongError) throw err
     throw new VoiceFailedError(err instanceof Error ? err.message : String(err))
   }
 }

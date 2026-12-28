@@ -26,6 +26,8 @@ interface Photo {
   isRetouch:    boolean
   /** Travelling video (/app/video): several renders, so no before/after kit. */
   isPresentation: boolean
+  /** A photo of the inside kept as it is for the video: nothing was rendered, so no kit either. */
+  isKept?: boolean
 }
 
 const STATUS_CLS: Record<string, string> = {
@@ -336,7 +338,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0 max-sm:w-full">
-                {preview.status === 'ENHANCED' && !preview.isRetouch && !preview.isPresentation && (
+                {preview.status === 'ENHANCED' && !preview.isRetouch && !preview.isPresentation && !preview.isKept && (
                   <button
                     onClick={() => setShowMarketingKit(true)}
                     className="inline-flex max-sm:flex-1 justify-center whitespace-nowrap items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all"

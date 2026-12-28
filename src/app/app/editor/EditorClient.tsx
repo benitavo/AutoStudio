@@ -26,7 +26,7 @@ import { announceCredits } from '@/lib/credits-events'
 import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
 import { takePendingUpload } from '@/lib/pending-upload'
 import { newRenderId, requestRender } from '@/lib/render-request'
-import { CAR_VIEWS, isInteriorFileName, outsideOfFileName, viewOfFileName } from '@/lib/car-view'
+import { CAR_VIEWS, interiorShotOfFileName, isInteriorFileName, outsideOfFileName, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
 import { localizedPath } from '@/i18n/routing'
@@ -436,6 +436,40 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     !toRender.includes(file) || batchFailures?.failures.some(f => f.file === file && f.interior) ? [{ file, url: previews[i], number: i + 1 }] : [])
   const downloadCount = versions.length + interiorPhotos.length
 
+  // Photos of the inside kept for the video (dials, console), only once the dealer agrees: each is
+  // stored as it is, without a credit, and erased after 30 days like a render (api/photos/interior).
+  const [keptInside, setKeptInside] = useState<ReadonlyMap<File, string>>(new Map())
+  const [keeping, setKeeping] = useState<'idle' | 'saving' | 'error'>('idle')
+  const keepIds = useRef(new Map<File, string>())
+  const toKeep = interiorPhotos.filter(p => !keptInside.has(p.file))
+  const keepInside = useCallback(async () => {
+    if (keeping === 'saving' || toKeep.length === 0) return
+    setKeeping('saving')
+    const wsId = await ensureWorkspaceId()
+    let failed = !wsId
+    const kept = new Map(keptInside)
+    for (const { file } of wsId ? toKeep : []) {
+      // Sent again after a lost answer, a photo keeps its name: it is never stored twice.
+      const renderId = keepIds.current.get(file) ?? newRenderId()
+      keepIds.current.set(file, renderId)
+      try {
+        const image = await prepareImageForUpload(file)
+        const res = await fetch('/api/photos/interior', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ workspaceId: wsId, image, shot: interiorShotOfFileName(file.name), renderId }),
+        })
+        const data = await res.json().catch(() => null)
+        if (res.ok && typeof data?.photoId === 'string') kept.set(file, data.photoId)
+        else failed = true
+      } catch {
+        failed = true
+      }
+    }
+    setKeptInside(kept)
+    setKeeping(failed ? 'error' : 'idle')
+  }, [keeping, toKeep, keptInside, ensureWorkspaceId])
+
   // `only`: a part of the batch (the photos still missing, or the one photo behind « Régénérer »);
   // by default every uploaded photo.
   const handleGenerate = useCallback(async (only?: File[]) => {
@@ -502,7 +536,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
-                images: [{ base64: p.base64, mimeType: p.mimeType, view: viewOfFileName(file.name), outside: outsideOfFileName(file.name), renderId }],
+                images: [{ base64: p.base64, mimeType: p.mimeType, view: viewOfFileName(file.name), outside: outsideOfFileName(file.name), shot: interiorShotOfFileName(file.name), renderId }],
                 decorInside,
                 backgroundSlug,
                 characteristics: characteristics.trim() || undefined,
@@ -822,7 +856,11 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     .map((v, i) => ({ v, i }))
     .sort((a, b) => (a.v.photo ?? Infinity) === (b.v.photo ?? Infinity) ? a.i - b.i : (a.v.photo ?? Infinity) - (b.v.photo ?? Infinity))
   // The presentation video starts from the latest version of each photo, in the photos' order.
-  const videoPhotos = [...new Map(shownVersions.map(({ v }) => [v.photo ?? v.id, v.id])).values()].slice(0, MAX_VIDEO_PHOTOS)
+  // The photos of the inside kept for it come after, in the order of the photos.
+  const videoPhotos = [
+    ...new Map(shownVersions.map(({ v }) => [v.photo ?? v.id, v.id])).values(),
+    ...files.flatMap(f => keptInside.get(f) ?? []),
+  ].slice(0, MAX_VIDEO_PHOTOS)
   // On a phone the Generate button floats over the page until these photos have this background:
   // past that it would only cover the result.
   const alreadyRendered = versions.length > 0 && rendered?.files === files && rendered.backgroundSlug === backgroundSlug
@@ -1030,15 +1068,43 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 </span>
               </label>
               {interiorPhotos.length > 0 && <>
-              <p className="flex-1 min-w-[14rem] leading-snug">{tr('{0} photo{1} d’intérieur sans décor à changer : gardée{1} telle{1} quelle{1}, sans crédit. À télécharger avant de quitter la page.', [interiorPhotos.length, interiorPhotos.length > 1 ? 's' : ''])}</p>
-              <button
-                onClick={() => void downloadAll()}
-                disabled={!!zipProgress}
-                className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream disabled:opacity-60"
-              >
-                {zipProgress ? <Loader2 className="w-4 h-4 animate-spin" /> : <FolderDown className="w-4 h-4" />}
-                {versions.length > 0 ? tr('Tout télécharger ({0})', [downloadCount]) : tr('Télécharger l’intérieur ({0})', [interiorPhotos.length])}
-              </button>
+              <p className="flex-1 min-w-[14rem] leading-snug">
+                {toKeep.length === 0
+                  ? tr('{0} photo{1} d’intérieur gardée{1} pour la vidéo, telle{1} quelle{1}, dans Mes rendus : effacée{1} au bout de 30 jours.', [interiorPhotos.length, interiorPhotos.length > 1 ? 's' : ''])
+                  : tr('{0} photo{1} d’intérieur sans décor à changer : gardée{1} telle{1} quelle{1}, sans crédit. À télécharger avant de quitter la page.', [interiorPhotos.length, interiorPhotos.length > 1 ? 's' : ''])}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {/* Asked, never done on its own: the photos leave the page only on this click. */}
+                {toKeep.length > 0 ? (
+                  <button
+                    onClick={() => void keepInside()}
+                    disabled={keeping === 'saving'}
+                    className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream disabled:opacity-60"
+                  >
+                    {keeping === 'saving' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Film className="w-4 h-4" />}
+                    {tr('Garder pour la vidéo')}
+                  </button>
+                ) : videoPhotos.length >= MIN_VIDEO_PHOTOS && (
+                  <Link
+                    href={`/app/video?photos=${videoPhotos.join(',')}`}
+                    className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream"
+                  >
+                    <Film className="w-4 h-4" />{tr('Créer la vidéo')}
+                  </Link>
+                )}
+                <button
+                  onClick={() => void downloadAll()}
+                  disabled={!!zipProgress}
+                  className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream disabled:opacity-60"
+                >
+                  {zipProgress ? <Loader2 className="w-4 h-4 animate-spin" /> : <FolderDown className="w-4 h-4" />}
+                  {versions.length > 0 ? tr('Tout télécharger ({0})', [downloadCount]) : tr('Télécharger l’intérieur ({0})', [interiorPhotos.length])}
+                </button>
+              </div>
+              {toKeep.length > 0 && (
+                <p className="w-full text-xs leading-snug">{tr('« Garder pour la vidéo » les enregistre dans Mes rendus pour les montrer dans votre vidéo : sans crédit, effacées au bout de 30 jours comme vos rendus.')}</p>
+              )}
+              {keeping === 'error' && <p role="alert" className="w-full text-xs text-rose-600">{tr('Une photo n’a pas pu être gardée. Réessayez.')}</p>}
               </>}
               {zipMessage && !selected && <p role="status" className="w-full text-xs text-amber-800">{zipMessage}</p>}
             </div>

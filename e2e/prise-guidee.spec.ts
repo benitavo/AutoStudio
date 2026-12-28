@@ -302,6 +302,18 @@ test('intérieur : le décor derrière les vitres de cinq vues, les autres gard�
   const zip = readFileSync(await (await download).path()).toString('latin1')
   for (const [i, s] of INTERIOR_SHOTS.entries()) if (!s.outside) expect(zip).toContain(`virtuauto-${interiorFileName(i, 'jpg')}`)
   expect(await creditsOf(email)).toEqual(before)
+
+  // The two left as they are (dials, console) go to « Mes rendus » for the video only on a click,
+  // as they are and without a credit, each saying what it shows.
+  await page.getByRole('button', { name: 'Garder pour la vidéo' }).click()
+  await expect(page.getByText('2 photos d’intérieur gardées pour la vidéo, telles quelles, dans Mes rendus : effacées au bout de 30 jours.')).toBeVisible()
+  const kept = await query<{ shot: string; tools: string; status: string }>(
+    `SELECT p."generationInput"->>'shot' AS shot, p."toolsUsed"::text AS tools, p.status
+       FROM "Photo" p JOIN "WorkspaceMember" m ON m."workspaceId" = p."workspaceId" JOIN "User" u ON u.id = m."userId"
+      WHERE u.email = $1 AND p."toolsUsed"::text LIKE '%interior_photo%' ORDER BY 1`, [email])
+  expect(kept).toEqual(['compteur', 'console-centrale'].map(shot => ({ shot, tools: '["interior_photo"]', status: 'ENHANCED' })))
+  expect(await creditsOf(email)).toEqual(before)
+  await expect(page.getByRole('link', { name: 'Créer la vidéo' })).toBeVisible()
   await page.unrouteAll({ behavior: 'wait' })
   // The made-up render has no record to mark as downloaded; nothing else may have gone wrong.
   expect(errors.splice(0).filter(e => !/404|403/.test(e))).toEqual([])

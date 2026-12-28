@@ -16,6 +16,17 @@ export const metadata: Metadata = {
 // What changed for the people who use VirtuAuto, newest first (internal work is left out).
 const ENTRIES = [
   {
+    date: '2026-12-28',
+    title: 'La vidéo de présentation devient un reportage',
+    items: [
+      'Jusqu’à 10 images de la même voiture : l’extérieur dans un seul décor, l’intérieur et le coffre tels que vous les avez photographiés. Elles passent dans l’ordre d’un essai, du 3/4 avant à l’habitacle.',
+      'Une phrase par image, sur ce qu’elle montre, dite par une voix de reportage. L’image change quand la phrase se termine. La vidéo dure de 20 à 35 secondes et se termine sur votre logo.',
+      'En option, la motorisation, le kilométrage et les points forts de la voiture : les chiffres suivent la motorisation indiquée, et la voix ne dit du kilométrage et des points forts que ce que vous avez écrit.',
+      'Le scénario se relit image par image : changez l’ordre, retirez une image ou réécrivez sa phrase, sur ordinateur comme sur téléphone.',
+      'Dans l’éditeur, « Garder pour la vidéo » enregistre vos photos de l’intérieur telles quelles, sans crédit.',
+    ],
+  },
+  {
     date: '2026-12-27',
     title: 'Photos guidées, dehors et dedans',
     items: [

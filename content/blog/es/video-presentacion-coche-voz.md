@@ -1,6 +1,6 @@
 ---
-title: "Vídeo de presentación de un coche: ángulos, texto y voz"
-description: "Convierte las fotos de un coche en un vídeo de 15 a 25 segundos: elección de los ángulos, características en pantalla, voz sintética y formato."
+title: "Vídeo de presentación de un coche: imágenes, guion y voz"
+description: "Convierte las fotos de un coche en un reportaje de 20 a 35 segundos: una frase por imagen, dicha por una voz, exterior e interior, vertical, cuadrado u horizontal."
 slug: video-presentacion-coche-voz
 ref: presentation-video
 date: 2026-12-28
@@ -19,68 +19,65 @@ imageAlt: "Tres momentos de un vídeo vertical: un compacto rojo en un showroom,
 
 Grabar un vídeo de cada coche en stock: pocos concesionarios tienen tiempo. Hay que sacar el coche, buscar un sitio limpio, grabar, montar y añadir el texto. El resultado suele ser un buen vídeo el primer mes y ninguno después.
 
-Hay otro camino: partir de las fotos que ya has hecho. Es lo que hace el **vídeo de presentación** de VirtuAuto. Así funciona, así se eligen los ángulos y esto es lo que conviene comprobar antes de publicar.
+Hay otro camino: partir de las fotos que ya has hecho. Es lo que hace el **vídeo de presentación** de VirtuAuto, un pequeño reportaje en el que cada imagen pasa con su frase. Así funciona, y esto es lo que conviene revisar antes de publicar.
 
 ## Qué contiene el vídeo
 
-Dura de 15 a 25 segundos. La cámara se desliza despacio por el coche y pasa de un ángulo a otro fundiendo, siempre con el mismo fondo. Puedes añadir:
+Dura de 20 a 35 segundos. Las imágenes del coche se suceden como en una prueba: el 3/4 delantero para presentarlo, el frontal, el perfil, la trasera y después el habitáculo. Sobre cada imagen aparece una frase y una voz la dice; la imagen cambia cuando termina la frase.
 
-- **música**, incluida y libre de derechos, que puedes quitar para poner la tuya;
-- **un texto** en pantalla que presenta el vehículo;
-- **una voz sintética** que lee ese texto sobre la música.
+- **La cámara** se acerca al frontal, se desliza a lo largo del perfil, entra en el habitáculo y retrocede un poco en el maletero. El coche siempre se ve entero.
+- **Música** incluida y libre de derechos, que puedes quitar para poner la tuya.
+- **Una voz de reportaje** que dice las frases sobre la música.
+- **Tu logotipo** y el nombre de tu concesionario al final, si están en tu kit de marca.
 
-El movimiento se calcula a partir de tus renders. Ninguna IA de vídeo inventa el coche entre dos fotos: lo que se ve son tus imágenes. La ilustración de este artículo muestra tres momentos de un vídeo real, hecho con un solo render de un coche de ejemplo.
+El movimiento se calcula a partir de tus imágenes. Ninguna IA de vídeo inventa el coche entre dos fotos, y su color nunca se retoca: lo que se ve son tus imágenes. La ilustración de este artículo muestra tres momentos de un vídeo real, hecho con un solo render de un coche de ejemplo.
 
-## Paso 1: elegir los ángulos
+## Paso 1: elegir las imágenes
 
-Selecciona de 1 a 7 renders del mismo coche, en el orden en que aparecerán. Todos deben tener el mismo fondo: el coche se ve desde otro ángulo, no cambia de lugar.
+Selecciona de 1 a 10 imágenes del mismo coche.
 
-Un orden que funciona:
+- **El exterior** mantiene un solo fondo: el coche se ve desde otro ángulo, no cambia de lugar.
+- **El interior** puede salir de tus fotos tal cual. En el editor, el botón «Guardar para el vídeo» las guarda en Mis imágenes, sin gastar créditos.
 
-1. el 3/4 delantero, para reconocer el modelo;
-2. el perfil;
-3. el 3/4 trasero;
-4. la parte trasera o la delantera de frente;
-5. el otro lado, si lo has fotografiado.
+Cada imagen conserva la vista de la foto guiada con la que se hizo: 3/4 delantero izquierdo, puesto de conducción, maletero… Para otra foto, eliges la vista en una lista. VirtuAuto ordena después las imágenes como en una prueba de coche, y puedes cambiar el orden.
 
-Los 7 ángulos de las [fotos guiadas](/es/guides/angulos-fotos-coche-guiadas) están pensados para esto: misma altura, misma distancia y transiciones regulares. Con una sola foto también se puede: la cámara la recorre despacio.
+Las [fotos guiadas](/es/guides/angulos-fotos-coche-guiadas) están pensadas para esto: misma altura, misma distancia, así que las imágenes se encadenan bien. Con una sola imagen también se puede: la voz la comenta de principio a fin.
 
 ## Paso 2: indicar el vehículo
 
-Si añades texto, elige **la marca, el modelo y el año** en las listas. Si falta un modelo, se puede escribir a mano.
+Elige **la marca, el modelo y el año** en las listas. Si falta un modelo, puedes escribirlo. Tres campos son opcionales, pero cambian mucho el texto:
 
-VirtuAuto propone entonces un texto corto sobre ese modelo: carrocería y generación, motores, potencia, cambio, consumo o autonomía, maletero, dimensiones. Nunca habla de tu unidad en concreto, porque no la conoce.
+- **Motor** («1.5 BlueHDi 130»): las cifras son entonces las de ese motor y su cambio. Sin él, el texto habla de toda la gama («de 75 a 130 caballos»).
+- **Kilometraje**: la voz lo dice tal como lo escribiste.
+- **Puntos fuertes de este coche** («Un solo dueño, revisiones al día»): la voz solo dice lo que escribiste, sin añadir nada.
 
-Esa parte te toca a ti:
+VirtuAuto escribe entonces **una frase por imagen**, sobre lo que muestra: la parrilla en el frontal, el volante y el cuadro en el puesto de conducción, el volumen en el maletero. El motor y el cambio pueden decirse sobre una imagen del exterior. La última imagen invita a venir a ver el coche.
 
-- **Comprueba las cifras.** Describen la gama de ese año y varían según la versión. Mandan el permiso de circulación y la ficha técnica.
-- **Cambia lo general por lo exacto.** «Motores de 75 a 130 caballos» pasa a ser «Motor de gasolina, 130 caballos».
-- **Añade lo que marca la diferencia**: kilometraje, único propietario, revisiones al día, garantía.
+## Paso 3: revisar el guion
 
-También puedes escribir todo el texto. Una frase corta por pantalla se lee mejor que un párrafo, y un contador indica la duración, con un máximo de 25 segundos.
+El guion muestra las imágenes en su orden, cada una con su vista y su frase. Puedes:
 
-## Paso 3: añadir la voz
+- **cambiar el orden** o quitar una imagen;
+- **reescribir una frase**, o escribir todas las tuyas;
+- **volver al orden recomendado** con un toque.
 
-La voz lee el texto mientras aparece, en el idioma en que está escrito: español, francés, inglés, portugués o italiano. Un mismo coche puede tener un vídeo por idioma.
+Revisa cada cifra: varían según la versión, y manda el permiso de circulación. Una frase corta se lee mejor en un móvil; la pantalla avisa de las que no cabrían en dos líneas y muestra la duración del vídeo.
 
-Consejos para escribir un texto que se va a escuchar:
+Algunos consejos para un texto que se va a oír:
 
 - escribe «caballos» y «kilómetros», no «CV» y «km»;
 - una idea por frase, con punto final;
-- ninguna sigla que el comprador no diría en voz alta;
-- léelo en voz alta una vez antes de crear el vídeo.
+- cifras mejor que adjetivos: «130 caballos» dice más que «potente».
 
-Muchos vídeos se ven sin sonido en las redes. Por eso el texto sigue en pantalla aunque la voz esté activada.
+## Paso 4: elegir el formato y el sonido
 
-## Paso 4: elegir el formato
+- **Vertical**, para Reels, TikTok y Stories. El coche se reduce en lugar de recortarse, y el texto queda lejos de los botones de las aplicaciones.
+- **Cuadrado**, para el feed de Instagram y Facebook.
+- **Horizontal**, para YouTube, Facebook o tu web.
 
-- **Vertical** para Reels, TikTok y Stories.
-- **Cuadrado** para el muro de Instagram y Facebook.
-- **Horizontal** para YouTube, Facebook o tu web.
+La voz habla el idioma de tu texto: español, francés, inglés, portugués o italiano. Muchos vídeos se ven sin sonido en las redes: por eso la frase sigue en pantalla mientras la voz la dice. La guía de [formatos de fotos para redes sociales](/es/guides/formato-fotos-coche-redes-sociales) completa el tema.
 
-En caso de duda, empieza por el vertical. La guía de [formatos de fotos para redes sociales](/es/guides/formato-fotos-coche-redes-sociales) completa el tema.
-
-> **Desde el terreno** Escucha el vídeo entero antes de publicarlo, con el texto delante. Una potencia equivocada pasa desapercibida al leer, mucho menos cuando una voz la pronuncia.
+> **Desde el terreno** Escucha el vídeo entero antes de publicarlo. Una potencia equivocada pasa desapercibida al leer, mucho menos cuando una voz la pronuncia.
 
 ## Lo que este vídeo no sustituye
 
@@ -91,13 +88,13 @@ Y, como con las fotos, indica en el anuncio que el fondo se ha generado con IA.
 ## Preguntas frecuentes
 
 **¿Hay que grabar el coche?**
-No. El vídeo se hace con tus renders, es decir, con fotos. Una basta, siete dan la vuelta completa.
+No. El vídeo se hace con tus renders y tus fotos del interior. Basta una imagen; diez dan la vuelta completa, habitáculo incluido.
 
 **¿Se puede elegir la voz?**
-Hoy hay una sola voz sintética. Tú decides si la usas, y sigue el idioma de tu texto.
+Hoy hay una sola voz, con el tono de un reportaje de coches. Tú decides si la usas, y sigue el idioma de tu texto.
 
 **¿Son exactas las características propuestas?**
-Describen el modelo en general y hay que revisarlas. Corrígelas para tu versión antes de crear el vídeo.
+Siguen el motor que indicas, o toda la gama si no indicas ninguno, y hay que revisarlas. Corrígelas en el guion antes de crear el vídeo: cada frase se puede cambiar hasta entonces.
 
 **¿Cuánto cuesta un vídeo?**
 Se paga con créditos, con un pequeño suplemento por el texto y la voz. El coste exacto aparece en el botón antes de empezar y en la página de [precios](/es/pricing).

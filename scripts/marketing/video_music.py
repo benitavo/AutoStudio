@@ -3,7 +3,7 @@
 An original piece written and synthesised here, note by note: no sample, no library, no AI, so a
 dealer can publish it on Instagram, TikTok or YouTube without owing anyone anything.
 A soft one, without drums: a felt piano over held chords, that leaves room for the voice.
-80 BPM, 27 s: longer than the longest video, which fades it out where it ends (render.server.ts).
+80 BPM, 39 s: longer than the longest video (35 s), which fades it out where it ends (render.server.ts).
 
     python scripts/marketing/video_music.py <ffmpeg>
 """
@@ -17,7 +17,7 @@ import numpy as np
 
 SR = 48_000
 BEAT = 0.75
-SECONDS = 27
+SECONDS = 39
 OUT = Path(__file__).resolve().parents[2] / 'src/lib/presentation-video/musique.m4a'
 N = SR * SECONDS
 rng = np.random.default_rng(7)
@@ -25,6 +25,7 @@ rng = np.random.default_rng(7)
 # One chord per bar of three seconds. Bass note, then the chord (MIDI).
 CHORDS = [
     (41, [57, 60, 64, 67]), (45, [60, 64, 67, 71]), (43, [59, 62, 64, 67]), (40, [59, 62, 64, 67]),
+    (41, [57, 60, 64, 67]), (45, [60, 64, 67, 71]), (38, [57, 60, 65, 69]), (43, [59, 62, 67, 69]),
     (41, [57, 60, 64, 67]), (45, [60, 64, 67, 71]), (38, [57, 60, 65, 69]), (43, [59, 62, 67, 69]),
     (41, [57, 60, 64, 67]),
 ]

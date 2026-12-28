@@ -5,17 +5,20 @@ import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { decorName } from '@/lib/carBackgrounds'
 import { isEmailVerified } from '@/lib/auth-guards'
 import { uploadBuffer } from '@/lib/blob-storage'
+import { getDefaultBrandKit } from '@/lib/brand-kit'
 import { deductCredits, FeatureDisabledError, getAvailableCredits, InsufficientCreditsError, refundCredits, type DeductResult } from '@/lib/credits'
 import { db } from '@/lib/db'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { isOwnBlobUrl, PRESENTATION_ORIGINAL } from '@/lib/photo-url'
+import { readCarBox } from '@/lib/presentation-video/car-box.server'
 import {
-  isVideoFormat, isVideoRender, MAX_PHOTOS, MAX_SECONDS, MAX_TEXT_CHARS, MIN_PHOTOS,
-  PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE, PRESENTATION_TOOL, textSeconds,
+  isInsidePicture, isTooLong, isVideoFormat, isVideoRender, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, MIN_PHOTOS,
+  PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE, PRESENTATION_TOOL, splitSentences, TimelineTooLongError,
 } from '@/lib/presentation-video/plan'
-import { renderPresentationVideo } from '@/lib/presentation-video/render.server'
+import { renderPresentationVideo, type Brand } from '@/lib/presentation-video/render.server'
+import { isVideoView, sceneOf, type ViewKind } from '@/lib/presentation-video/scenario'
 import { readVehicle } from '@/lib/presentation-video/vehicle-text.server'
-import { readAloud, VoiceFailedError, VoiceTooLongError } from '@/lib/presentation-video/voice.server'
+import { readAloud, VoiceFailedError } from '@/lib/presentation-video/voice.server'
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
 import { isSuperuserAccount } from '@/lib/superusers'
@@ -23,20 +26,21 @@ import { endWithin, type WatchedRun } from '@/lib/watchdog'
 
 export const maxDuration = 300
 
-// Under maxDuration, with the time left to refund (watchdog.ts). A video takes about half a minute.
+// Under maxDuration, with the time left to refund (watchdog.ts). A video of ten pictures takes about
+// a minute and a half: the voice and the car's place on each picture are asked for at the same time.
 const WATCHDOG_MS = 270_000
 const FAILED_MESSAGE = trKey('La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.')
-const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 25 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
+const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 35 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
 const NO_VOICE_MESSAGE = trKey('La voix n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez, ou décochez « Voix ».')
 /** What the library shows as the video's style. */
 const STYLE_LABEL = trKey('Vidéo de présentation')
 
 /** A render's file, from its row, never from the request: Blob, or the data URI kept without it. */
-async function loadRender(url: string): Promise<Buffer> {
+async function loadFile(url: string): Promise<Buffer> {
   if (url.startsWith('data:image/')) return Buffer.from(url.slice(url.indexOf(',') + 1), 'base64')
-  if (!isOwnBlobUrl(url)) throw new Error('render not on our storage')
+  if (!isOwnBlobUrl(url)) throw new Error('file not on our storage')
   const res = await fetch(url, { signal: AbortSignal.timeout(20_000) })
-  if (!res.ok) throw new Error(`render unreachable (${res.status})`)
+  if (!res.ok) throw new Error(`file unreachable (${res.status})`)
   return Buffer.from(await res.arrayBuffer())
 }
 
@@ -45,6 +49,33 @@ async function loadRender(url: string): Promise<Buffer> {
 async function store(file: Buffer, mimeType: string, name: string): Promise<string> {
   if (!process.env.BLOB_READ_WRITE_TOKEN && process.env.NODE_ENV !== 'production') return `data:${mimeType};base64,${file.toString('base64')}`
   return uploadBuffer(file, mimeType, name)
+}
+
+/** A line of the scenario as the form sends it: the picture, the view the dealer gave it, its sentences. */
+interface AskedLine { photoId: string; view: string | null; text: string }
+
+/**
+ * The scenario of a request. The form sends one line per picture; a page opened before it did sends
+ * the pictures and one text, whose sentences are then shared out over the pictures in order.
+ */
+function readLines(body: Record<string, unknown> | null): AskedLine[] | null {
+  if (Array.isArray(body?.lines)) {
+    const lines = body.lines.map((l: unknown) => {
+      const { photoId, view, text } = (l ?? {}) as Record<string, unknown>
+      return typeof photoId === 'string' && (text === undefined || typeof text === 'string')
+        ? { photoId, view: typeof view === 'string' ? view : null, text: (text as string | undefined)?.trim() ?? '' }
+        : null
+    })
+    return lines.every(Boolean) ? lines as AskedLine[] : null
+  }
+  if (!Array.isArray(body?.photoIds) || !body.photoIds.every(id => typeof id === 'string')) return null
+  const ids = body.photoIds as string[]
+  const sentences = typeof body.text === 'string' ? splitSentences(body.text) : []
+  return ids.map((photoId, i) => ({
+    photoId,
+    view: null,
+    text: sentences.slice(Math.floor((i * sentences.length) / ids.length), Math.floor(((i + 1) * sentences.length) / ids.length)).join(' '),
+  }))
 }
 
 // Answers in the shape of /api/background-swap ({ results: [one] }), so that a phone whose
@@ -56,32 +87,43 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null
   const refuse = (error: string) => NextResponse.json({ error }, { status: 400 })
-  const { photoIds, format, renderId } = body ?? {}
-  if (!Array.isArray(photoIds) || !photoIds.every(id => typeof id === 'string') || new Set(photoIds).size !== photoIds.length
-    || photoIds.length < MIN_PHOTOS || photoIds.length > MAX_PHOTOS) {
-    return refuse(trKey('Choisissez entre 1 et 7 photos.'))
+  const { format, renderId } = body ?? {}
+  const asked = readLines(body)
+  if (!asked || new Set(asked.map(l => l.photoId)).size !== asked.length || asked.length < MIN_PHOTOS || asked.length > MAX_PHOTOS) {
+    return refuse(trKey('Choisissez entre 1 et 10 photos.'))
   }
   if (!isVideoFormat(format)) return refuse(trKey('Format de vidéo invalide.'))
   if (!isRenderId(renderId)) return refuse(trKey('Demande invalide. Rechargez la page.'))
-  const withText = body?.text !== undefined
-  const text = typeof body?.text === 'string' ? body.text.trim() : ''
-  if (withText && !text) return refuse(trKey('Écrivez le texte de la vidéo, ou retirez cette option.'))
-  if (text.length > MAX_TEXT_CHARS || textSeconds(text) > MAX_SECONDS) return refuse(trKey('Ce texte dure plus de 25 secondes. Raccourcissez-le.'))
+  const sentences = asked.map(l => splitSentences(l.text))
+  if (asked.some(l => l.text.length > MAX_LINE_CHARS) || sentences.flat().some(s => s.length > MAX_SENTENCE_CHARS)) {
+    return refuse(trKey('Une phrase est trop longue pour l’écran d’un téléphone. Raccourcissez-la.'))
+  }
+  const withText = sentences.some(l => l.length > 0)
   // On unless turned off: a page opened before the choice existed gets the music too.
   const music = body?.music !== false
   const voice = withText && body?.voice !== false
-  const vehicle = withText ? readVehicle(body?.vehicle) : null
+  const vehicle = readVehicle(body?.vehicle)
 
   const found = await db.photo.findMany({
-    where: { id: { in: photoIds }, status: 'ENHANCED', workspace: { members: { some: { userId } } } },
-    select: { id: true, workspaceId: true, enhancedUrl: true, toolsUsed: true, styleUsed: true },
+    where: { id: { in: asked.map(l => l.photoId) }, status: 'ENHANCED', workspace: { members: { some: { userId } } } },
+    select: { id: true, workspaceId: true, enhancedUrl: true, toolsUsed: true, styleUsed: true, generationInput: true },
   })
-  const photos = (photoIds as string[]).flatMap(id => found.find(p => p.id === id && p.enhancedUrl && !isVideoRender(p.toolsUsed)) ?? [])
-  if (photos.length !== photoIds.length || new Set(photos.map(p => p.workspaceId)).size !== 1) {
+  const photos = asked.flatMap(l => found.find(p => p.id === l.photoId && p.enhancedUrl && !isVideoRender(p.toolsUsed)) ?? [])
+  if (photos.length !== asked.length || new Set(photos.map(p => p.workspaceId)).size !== 1) {
     return NextResponse.json({ error: trKey('Une de ces photos n’est plus disponible. Rechargez la page.') }, { status: 404 })
   }
-  // One place, several angles: the car never jumps from one decor to another.
-  if (new Set(photos.map(p => decorName(p.styleUsed))).size > 1) return refuse(trKey('Choisissez des photos prises dans le même décor.'))
+  // One place, several angles: outside, the car never jumps from one decor to another. The inside
+  // has none of its own to keep.
+  const kinds: ViewKind[] = photos.map(p => (isInsidePicture(p.toolsUsed) ? 'interior' : 'exterior'))
+  if (new Set(photos.filter((_, i) => kinds[i] === 'exterior').map(p => decorName(p.styleUsed))).size > 1) {
+    return refuse(trKey('Choisissez des photos de l’extérieur prises dans le même décor.'))
+  }
+  // The view the dealer chose, or the one the render was made with.
+  const views = photos.map((p, i) => {
+    const input = (p.generationInput ?? {}) as { roomView?: unknown; shot?: unknown }
+    const own = kinds[i] === 'exterior' ? input.roomView : input.shot
+    return isVideoView(asked[i].view, kinds[i]) ? asked[i].view! : isVideoView(own, kinds[i]) ? own : null
+  })
   const { workspaceId } = photos[0]
 
   // The same video asked for again, its first answer lost on the way: never made nor paid twice.
@@ -89,14 +131,21 @@ export async function POST(req: NextRequest) {
   if (known.state === 'processing') return NextResponse.json({ results: [{ pending: true }] })
   if (known.state !== 'unknown') return NextResponse.json({ results: [known.result] })
 
-  const [verified, isSuperuser, workspace] = await Promise.all([
+  const [verified, isSuperuser, workspace, kit] = await Promise.all([
     isEmailVerified(userId),
     isSuperuserAccount(session.user),
     db.workspace.findUniqueOrThrow({ where: { id: workspaceId }, select: { plan: true } }),
+    getDefaultBrandKit(workspaceId),
   ])
   if (!verified) {
     return NextResponse.json({ error: 'email_not_verified', message: trKey('Vérifiez votre adresse e-mail pour créer une vidéo.') }, { status: 403 })
   }
+  // The end card needs the dealer's logo. The name goes with it unless it is only the account's
+  // own (a workspace is first named after the person who opened it).
+  const cardName = kit.businessName && kit.businessName !== 'My Workspace' && kit.businessName !== session.user.name ? kit.businessName : ''
+  const card = !!kit.logoUrl
+  // Clearly too long, before anything is paid: the real voice decides afterwards.
+  if (withText && isTooLong(sentences, card)) return refuse(trKey('Ce texte dure plus de 35 secondes. Raccourcissez-le.'))
 
   const analytics = { userId, email: session.user.email ?? null, plan: workspace.plan, workspaceId }
   let deduction: DeductResult | null = null
@@ -134,21 +183,29 @@ export async function POST(req: NextRequest) {
   const start = Date.now()
   const run: WatchedRun = { finishing: false, abandoned: false }
   const stop = new AbortController()
+  const apiKey = process.env.GEMINI_API_KEY ?? ''
 
   const work = async () => {
     // Linked at once: a function killed on the way is refunded from the ledger (stale-generations.ts).
     if (deduction) await db.creditTransaction.updateMany({ where: { id: { in: deduction.transactionIds } }, data: { photoId: renderId } })
-    const [images, spoken] = await Promise.all([
-      Promise.all(photos.map(p => loadRender(p.enhancedUrl!))),
-      voice ? readAloud(process.env.GEMINI_API_KEY ?? '', text) : undefined,
+    const images = Promise.all(photos.map(p => loadFile(p.enhancedUrl!)))
+    // The voice, the car's place on each outside picture and the logo, all at once.
+    const [files, spoken, boxes, logo] = await Promise.all([
+      images,
+      voice ? readAloud(apiKey, sentences.flat()) : undefined,
+      images.then(all => Promise.all(all.map((file, i) => (kinds[i] === 'exterior' ? readCarBox(apiKey, file) : null)))),
+      card ? loadFile(kit.logoUrl!).catch(() => null) : null,
     ])
+    const brand: Brand | null = card && (logo || cardName) ? { logo, name: cardName } : null
     const film = await renderPresentationVideo({
-      photos: images,
+      pictures: files.map((image, i) => ({ image, scene: { ...sceneOf({ view: views[i], kind: kinds[i] }), kind: kinds[i] }, box: boxes[i] })),
+      lines: sentences,
       format,
-      text,
       music,
       voice: spoken,
-      title: vehicle ? `${vehicle.make} ${vehicle.model} · ${vehicle.year}` : undefined,
+      brand,
+      title: vehicle && withText ? `${vehicle.make} ${vehicle.model} · ${vehicle.year}` : undefined,
+      names: vehicle ? [vehicle.make, vehicle.model] : [],
     }, stop.signal)
     if (run.abandoned) throw new Error('abandoned')
     run.finishing = true
@@ -162,18 +219,23 @@ export async function POST(req: NextRequest) {
       where: { id: renderId },
       data: {
         enhancedUrl, thumbnailUrl, status: 'ENHANCED', processingMs, width: film.width, height: film.height, sizeBytes: film.video.length,
-        generationInput: { photoIds: photos.map(p => p.id), format, seconds: film.timeline.seconds, text: text || null, music, voice, vehicle: vehicle ? { ...vehicle } : null },
+        generationInput: {
+          photoIds: photos.map(p => p.id),
+          lines: photos.map((p, i) => ({ photoId: p.id, view: views[i], kind: kinds[i], sentences: sentences[i], carFound: kinds[i] === 'exterior' ? !!boxes[i] : null })),
+          format, seconds: film.timeline.seconds, tempo: film.timeline.tempo, card: !!brand, music, voice,
+          vehicle: vehicle ? { ...vehicle } : null,
+        },
       },
     })
     return { photoId: renderId, enhancedUrl, processingMs }
   }
 
   const fail = async (err: unknown, reason: 'timeout' | 'error', status: number) => {
-    const message = err instanceof VoiceTooLongError ? TOO_LONG_MESSAGE : err instanceof VoiceFailedError ? NO_VOICE_MESSAGE : FAILED_MESSAGE
+    const message = err instanceof TimelineTooLongError ? TOO_LONG_MESSAGE : err instanceof VoiceFailedError ? NO_VOICE_MESSAGE : FAILED_MESSAGE
     stop.abort()
     const detail = err instanceof Error ? err.message : String(err)
     console.error('[presentation-video]', detail)
-    if (reason === 'error') captureServerException(err, userId)
+    if (reason === 'error' && !(err instanceof TimelineTooLongError)) captureServerException(err, userId)
     // Whoever turns the row from « processing » to « failed » gives the credits back, and only once:
     // the stale-generation cleanup claims it the same way.
     const claimed = await db.photo.updateMany({

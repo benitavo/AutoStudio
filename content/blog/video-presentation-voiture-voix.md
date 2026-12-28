@@ -1,6 +1,6 @@
 ---
-title: "Vidéo de présentation d'une voiture : angles, texte et voix"
-description: "Transformer les photos d'une voiture en vidéo de 15 à 25 secondes : choix des angles, caractéristiques du véhicule à l'écran, voix de synthèse et format."
+title: "Vidéo de présentation d'une voiture : images, scénario et voix"
+description: "Transformer les photos d'une voiture en reportage de 20 à 35 secondes : une phrase par image, lue par une voix, extérieur et intérieur, vertical, carré ou paysage."
 slug: video-presentation-voiture-voix
 ref: presentation-video
 date: 2026-12-28
@@ -19,68 +19,65 @@ imageAlt: "Trois moments d'une vidéo verticale : une compacte rouge en showroom
 
 Tourner une vidéo pour chaque voiture du stock, peu de garages en ont le temps. Il faut sortir la voiture, trouver un lieu propre, filmer, monter, ajouter du texte. Résultat : une vidéo le premier mois, puis plus rien.
 
-Il existe une autre voie : partir des photos que vous avez déjà faites. C'est ce que fait la **vidéo de présentation** de VirtuAuto. Voici comment elle fonctionne, comment choisir les angles, et ce qu'il faut vérifier avant de publier.
+Il existe une autre voie : partir des photos que vous avez déjà faites. C'est ce que fait la **vidéo de présentation** de VirtuAuto, un court reportage où chaque image passe avec sa phrase. Voici comment elle fonctionne, et ce qu'il faut relire avant de publier.
 
 ## Ce que contient la vidéo
 
-Elle dure de 15 à 25 secondes. La caméra glisse lentement sur la voiture et passe d'un angle à l'autre en fondu, dans un seul décor. S'y ajoutent, au choix :
+Elle dure de 20 à 35 secondes. Les images de la voiture se suivent comme dans un essai : le 3/4 avant pour la présenter, la face avant, le profil, l'arrière, puis l'habitacle. Sur chaque image, une phrase s'affiche et une voix la dit ; l'image change quand la phrase se termine.
 
-- **une musique**, comprise et libre de droits, que vous pouvez retirer pour mettre la vôtre ;
-- **un texte** à l'écran, qui présente le véhicule ;
-- **une voix de synthèse**, qui lit ce texte au-dessus de la musique.
+- **La caméra** s'approche de l'avant, glisse le long du profil, entre dans l'habitacle et recule un peu sur le coffre. La voiture reste entière à l'écran.
+- **Une musique**, comprise et libre de droits, que vous pouvez retirer pour mettre la vôtre.
+- **Une voix de reportage**, qui dit les phrases au-dessus de la musique.
+- **Votre logo** et le nom de votre garage à la fin, s'ils sont dans votre kit de marque.
 
-Le mouvement est calculé à partir de vos rendus. Aucune IA vidéo n'invente la voiture entre deux photos : ce que l'on voit, ce sont vos images. L'illustration de cet article montre trois moments d'une vraie vidéo, faite d'un seul rendu d'une voiture d'exemple.
+Le mouvement est calculé à partir de vos images. Aucune IA vidéo n'invente la voiture entre deux photos, et sa couleur n'est jamais retouchée : ce que l'on voit, ce sont vos images. L'illustration de cet article montre trois moments d'une vraie vidéo, faite d'un seul rendu d'une voiture d'exemple.
 
-## Étape 1 : choisir les angles
+## Étape 1 : choisir les images
 
-Vous sélectionnez de 1 à 7 rendus de la même voiture, dans l'ordre où ils passeront à l'écran. Tous doivent partager le même décor : la voiture est vue sous un autre angle, elle ne change pas de lieu.
+Vous sélectionnez de 1 à 10 images de la même voiture.
 
-Un ordre qui fonctionne :
+- **L'extérieur** garde un seul décor : la voiture est vue sous un autre angle, elle ne change pas de lieu.
+- **L'intérieur** peut venir de vos photos telles quelles. Dans l'éditeur, le bouton « Garder pour la vidéo » les enregistre dans Mes rendus, sans crédit.
 
-1. le 3/4 avant, pour reconnaître le modèle ;
-2. le profil ;
-3. le 3/4 arrière ;
-4. la face arrière ou la face avant ;
-5. l'autre côté, si vous l'avez photographié.
+Chaque image garde la vue de la photo guidée qui l'a prise : 3/4 avant gauche, cockpit, coffre… Pour une autre photo, vous choisissez la vue dans une liste. VirtuAuto range ensuite les images dans l'ordre d'un essai, que vous pouvez changer.
 
-Les 7 angles des [photos guidées](/guides/angles-photo-voiture-photos-guidees) sont faits pour cela : même hauteur, même distance, donc des transitions régulières. Avec une seule photo, la vidéo reste possible : la caméra la parcourt lentement.
+Les [photos guidées](/guides/angles-photo-voiture-photos-guidees) sont faites pour cela : même hauteur, même distance, donc des images qui s'enchaînent. Avec une seule image, la vidéo reste possible : la voix la commente du début à la fin.
 
 ## Étape 2 : indiquer le véhicule
 
-Si vous ajoutez un texte, choisissez **la marque, le modèle et l'année** dans les listes. Un modèle absent peut être saisi à la main.
+Choisissez **la marque, le modèle et l'année** dans les listes. Un modèle absent peut être saisi à la main. Trois champs sont facultatifs, mais changent beaucoup le texte :
 
-VirtuAuto propose alors un texte court sur ce modèle : carrosserie et génération, motorisations, puissance, boîte de vitesses, consommation ou autonomie, coffre, dimensions. Il ne parle jamais de votre exemplaire en particulier, puisqu'il ne le connaît pas.
+- **Motorisation** (« 1.5 BlueHDi 130 ») : les chiffres sont alors ceux de ce moteur et de sa boîte. Sans elle, le texte parle de toute la gamme (« de 75 à 130 chevaux »).
+- **Kilométrage** : la voix le dit tel que vous l'avez écrit.
+- **Points forts de cette voiture** (« Première main, carnet à jour ») : la voix n'en dit que ce que vous avez écrit, sans rien ajouter.
 
-C'est donc à vous de jouer :
+VirtuAuto écrit alors **une phrase par image**, sur ce qu'elle montre : la calandre sur la face avant, le volant et les compteurs sur le cockpit, le volume sur le coffre. Le moteur et la boîte peuvent se dire sur une image de l'extérieur. La dernière image invite à venir voir la voiture.
 
-- **Vérifiez les chiffres.** Ils décrivent la gamme de l'année choisie et varient selon la version. Le certificat d'immatriculation et la fiche du véhicule font foi.
-- **Remplacez le général par le précis.** « Moteurs de 75 à 130 chevaux » devient « Moteur essence, 130 chevaux ».
-- **Ajoutez ce qui fait la différence** : kilométrage, première main, entretien suivi, garantie.
+## Étape 3 : relire le scénario
 
-Vous pouvez aussi tout écrire vous-même. Une phrase courte par écran se lit mieux qu'un paragraphe, et le compteur indique la durée du texte, limitée à 25 secondes.
+Le scénario présente les images dans leur ordre, chacune avec sa vue et sa phrase. Vous pouvez :
 
-## Étape 3 : ajouter la voix
+- **changer l'ordre**, ou retirer une image ;
+- **réécrire une phrase**, ou écrire toutes les vôtres ;
+- **remettre l'ordre conseillé** d'un geste.
 
-La voix lit le texte pendant qu'il s'affiche. Elle parle la langue dans laquelle il est écrit : français, anglais, espagnol, portugais ou italien. Pour une clientèle frontalière, la même voiture peut donc avoir deux vidéos.
+Relisez chaque chiffre : ils varient selon la version, et le certificat d'immatriculation fait foi. Une phrase courte se lit mieux sur un téléphone ; l'écran signale celles qui ne tiendraient pas sur deux lignes et affiche la durée de la vidéo.
 
 Quelques conseils d'écriture pour l'oreille :
 
 - écrivez « chevaux » et « kilomètres », pas « ch » et « km » ;
 - une idée par phrase, avec un point à la fin ;
-- pas de sigle que l'acheteur ne prononcerait pas ;
-- lisez le texte à voix haute une fois avant de lancer la vidéo.
+- des chiffres plutôt que des adjectifs : « 130 chevaux » en dit plus que « puissante ».
 
-Beaucoup de vidéos sont regardées sans le son sur les réseaux. C'est pourquoi le texte reste affiché même quand la voix est activée.
+## Étape 4 : choisir le format et le son
 
-## Étape 4 : choisir le format
-
-- **Vertical**, pour les Reels, TikTok et les Stories.
+- **Vertical**, pour les Reels, TikTok et les Stories. La voiture y est réduite plutôt que coupée, et le texte reste à l'écart des boutons des applications.
 - **Carré**, pour le fil d'Instagram et de Facebook.
 - **Paysage**, pour YouTube, Facebook ou votre site.
 
-En cas de doute, commencez par le vertical : c'est le format des vidéos courtes sur téléphone. Notre article sur [les réseaux sociaux d'une concession](/blog/reseaux-sociaux-concession-automobile) propose un rythme de publication.
+La voix parle la langue de votre texte : français, anglais, espagnol, portugais ou italien. Beaucoup de vidéos sont regardées sans le son sur les réseaux : c'est pourquoi la phrase reste affichée pendant que la voix la dit. Notre article sur [les réseaux sociaux d'une concession](/blog/reseaux-sociaux-concession-automobile) propose un rythme de publication.
 
-> **Retour de terrain** Écoutez la vidéo en entier avant de la publier, le texte sous les yeux. Une puissance fausse passe inaperçue à la lecture, beaucoup moins quand une voix la prononce.
+> **Retour de terrain** Écoutez la vidéo en entier avant de la publier. Une puissance fausse passe inaperçue à la lecture, beaucoup moins quand une voix la prononce.
 
 ## Ce que cette vidéo ne remplace pas
 
@@ -91,13 +88,13 @@ Et comme pour les photos, précisez dans l'annonce que le décor est généré p
 ## Questions fréquentes
 
 **Faut-il filmer la voiture pour faire cette vidéo ?**
-Non. Elle se fait à partir de vos rendus, donc de photos. Une seule suffit, sept donnent le tour complet.
+Non. Elle se fait à partir de vos rendus et de vos photos de l'intérieur. Une seule image suffit, dix font le tour complet, habitacle compris.
 
 **Peut-on choisir la voix ?**
-Il y a aujourd'hui une seule voix de synthèse. Vous choisissez de l'activer ou non, et elle suit la langue de votre texte.
+Il y a aujourd'hui une seule voix, au ton d'un reportage automobile. Vous choisissez de l'activer ou non, et elle suit la langue de votre texte.
 
 **Les caractéristiques proposées sont-elles exactes ?**
-Elles décrivent le modèle en général et sont à relire. Corrigez-les pour votre version avant de créer la vidéo : le texte est modifiable jusque-là.
+Elles suivent la motorisation que vous indiquez, ou toute la gamme si vous n'en donnez pas, et sont à relire. Corrigez-les dans le scénario avant de créer la vidéo : chaque phrase reste modifiable jusque-là.
 
 **Combien coûte une vidéo ?**
 Elle se paie en crédits, avec un petit supplément pour le texte et la voix. Le coût exact est affiché sur le bouton avant de lancer, et sur la page [tarifs](/pricing).

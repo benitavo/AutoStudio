@@ -48,6 +48,10 @@ function interiorShotOf(name: string) {
 export function isInteriorFileName(name: string): boolean {
   return !!interiorShotOf(name)
 }
+/** The step of the guided shoot of the inside a photo was taken at (« compteur »), if it is one. */
+export function interiorShotOfFileName(name: string): string | undefined {
+  return interiorShotOf(name)?.id
+}
 /** The view of the decor seen through the glass of a guided photo of the inside. Undefined when the
  *  photo is not one of them, or shows nothing of the outside. */
 export function outsideOfFileName(name: string): string | undefined {

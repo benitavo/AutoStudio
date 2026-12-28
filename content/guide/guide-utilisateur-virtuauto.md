@@ -157,12 +157,12 @@ Le kit propose aussi un **texte de publication** prêt à copier, généré grat
 
 ## 9. La vidéo de présentation {#video-presentation}
 
-La page **Vidéo** réunit les rendus d'une même voiture dans une vidéo de 15 à 25 secondes.
+La page **Vidéo** fait des images d'une même voiture un petit reportage de 20 à 35 secondes : chaque image passe avec sa phrase, dite par une voix pendant qu'elle est à l'écran.
 
-1. **Les photos :** de 1 à 7 rendus dans le même décor, dans l'ordre où ils passeront à l'écran.
-2. **Le format et le son :** vertical, carré ou paysage, avec une musique libre de droits que vous pouvez retirer.
-3. **Le texte, en option :** choisissez la marque, le modèle et l'année. VirtuAuto propose un texte sur les caractéristiques du modèle, que vous corrigez ou remplacez. Vérifiez les chiffres : ils varient selon la version.
-4. **La voix :** une voix de synthèse lit ce texte dans la langue où il est écrit. Elle se retire d'un clic.
+1. **Les images :** de 1 à 10 images de la même voiture. L'extérieur garde un seul décor ; l'intérieur et le coffre viennent de vos rendus ou de vos photos gardées telles quelles (bouton **Garder pour la vidéo** dans l'éditeur, sans crédit, effacées au bout de 30 jours comme vos rendus). Chaque image garde la vue de sa photo guidée ; pour une autre photo, choisissez la vue dans la liste.
+2. **Le texte et la voix, en option :** choisissez la marque, le modèle et l'année, et si vous voulez la motorisation, le kilométrage et les points forts de la voiture. VirtuAuto écrit une phrase par image, sur ce qu'elle montre. Avec la motorisation, les chiffres sont ceux de ce moteur ; sans elle, ceux de toute la gamme. Du kilométrage et des points forts, la voix ne dit que ce que vous avez écrit.
+3. **Le scénario :** les images dans l'ordre d'un essai, du 3/4 avant à l'habitacle, chacune avec sa vue et sa phrase. Changez l'ordre, retirez une image ou réécrivez sa phrase ; **Remettre dans l'ordre conseillé** revient à l'ordre proposé. Relisez les chiffres : ils varient selon la version.
+4. **Le format et le son :** vertical, carré ou paysage, avec une musique libre de droits que vous pouvez retirer, et la voix, qui dit chaque phrase dans la langue où elle est écrite. Si votre kit de marque a un logo, la vidéo se termine dessus.
 
 Le coût en crédits est affiché sur le bouton avant de lancer. La vidéo est aussi enregistrée dans vos rendus. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
 

@@ -24,7 +24,7 @@ export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost
     },
     ...(presentationCost != null && presentationTextCost != null ? [{
       q: tr('La vidéo peut-elle présenter les caractéristiques du véhicule ?'),
-      a: tr('Oui, en option. Vous choisissez la marque, le modèle et l’année, VirtuAuto propose un texte que vous relisez et corrigez, puis une voix de synthèse le lit. Le texte décrit le modèle en général : vérifiez les chiffres pour votre version, et ajoutez vous-même le kilométrage ou les options.'),
+      a: tr('Oui, en option. Vous indiquez la marque, le modèle et l’année, et si vous voulez la motorisation, le kilométrage et les points forts de la voiture. VirtuAuto écrit une phrase par image, sur ce qu’elle montre, et une voix la dit pendant que l’image est à l’écran. Les chiffres suivent la motorisation indiquée, ou toute la gamme si vous n’en donnez pas : relisez et corrigez chaque phrase avant de créer la vidéo.'),
     }] : []),
     {
       q: tr('Puis-je utiliser mon propre fond et mon logo ?'),

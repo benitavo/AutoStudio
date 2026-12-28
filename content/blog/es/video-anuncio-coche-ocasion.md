@@ -19,7 +19,7 @@ imageAlt: "Compacto deportivo rojo con llantas negras en un showroom nocturno co
 
 Las fotos dicen cómo es un coche. Un vídeo dice algo más: cómo suena el motor al arrancar, cómo se abren las puertas, si el salpicadero se enciende sin testigos. Por eso la pregunta vuelve a menudo: **¿un vídeo en el anuncio de un coche de ocasión** merece el tiempo que cuesta? La respuesta depende del coche, del comprador y de dónde publiques.
 
-Una aclaración antes de empezar: lo que sigue son consejos para grabar tú el coche con el móvil. Si prefieres partir de tus fotos, VirtuAuto crea un [vídeo de presentación](/es/blog/video-presentacion-coche-voz) de 15 a 25 segundos, con las características en pantalla y una voz si quieres.
+Una aclaración antes de empezar: lo que sigue son consejos para grabar tú el coche con el móvil. Si prefieres partir de tus fotos, VirtuAuto crea un [vídeo de presentación](/es/blog/video-presentacion-coche-voz) de 20 a 35 segundos, con una frase por imagen en pantalla y una voz si quieres.
 
 ## Lo que un vídeo aporta que las fotos no
 

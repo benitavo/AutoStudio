@@ -20,12 +20,16 @@ import { renderPresentationVideo } from '../../src/lib/presentation-video/render
 
 const INK = '#15171A'
 
-const EXAMPLES: Record<string, { title: string; text: string }> = {
-  fr: { title: 'Compacte sportive · 2022', text: 'Compacte sportive à cinq portes.\nMoteur essence, 200 chevaux.\nBoîte manuelle à six rapports.\nCinq places et 380 litres de coffre.' },
-  en: { title: 'Sporty hatchback · 2022', text: 'Sporty five-door hatchback.\nPetrol engine, 200 horsepower.\nSix-speed manual gearbox.\nFive seats and 380 litres of boot space.' },
-  es: { title: 'Compacto deportivo · 2022', text: 'Compacto deportivo de cinco puertas.\nMotor de gasolina, 200 caballos.\nCambio manual de seis velocidades.\nCinco plazas y 380 litros de maletero.' },
-  pt: { title: 'Compacto desportivo · 2022', text: 'Compacto desportivo de cinco portas.\nMotor a gasolina, 200 cavalos.\nCaixa manual de seis velocidades.\nCinco lugares e 380 litros de bagageira.' },
-  it: { title: 'Compatta sportiva · 2022', text: 'Compatta sportiva a cinque porte.\nMotore a benzina, 200 cavalli.\nCambio manuale a sei marce.\nCinque posti e 380 litri di bagagliaio.' },
+// One picture, so its five sentences are said over it (render.server.ts takes one line per picture),
+// written as the product's writer writes them for a single picture (scenario.ts: the car, its
+// engine, its gearbox, the dealer's facts, the invitation): figures in digits, units in words. Long
+// enough to fill the 20 seconds, so that no sentence is left on screen for long.
+const EXAMPLES: Record<string, { title: string; lines: string[] }> = {
+  fr: { title: 'Compacte sportive · 2022', lines: ['Cette compacte sportive à 5 portes date de 2022.', 'Son moteur essence développe 200 chevaux.', 'La boîte manuelle à 6 rapports entraîne les roues avant.', 'Première main, carnet à jour, 38 000 kilomètres.', 'Venez la découvrir en concession.'] },
+  en: { title: 'Sporty hatchback · 2022', lines: ['This sporty 5-door hatchback is from 2022.', 'Its petrol engine puts out 200 horsepower.', 'The 6-speed manual gearbox drives the front wheels.', 'One owner from new, 24,000 miles.', 'Come and see it at the dealership.'] },
+  es: { title: 'Compacto deportivo · 2022', lines: ['Este compacto deportivo de 5 puertas es de 2022.', 'Su motor de gasolina rinde 200 caballos.', 'Cambio manual de 6 velocidades y tracción delantera.', 'Un solo dueño, 38.000 kilómetros.', 'Ven a verlo al concesionario.'] },
+  pt: { title: 'Compacto desportivo · 2022', lines: ['Este compacto desportivo de 5 portas é de 2022.', 'O motor a gasolina tem 200 cavalos.', 'Caixa manual de 6 velocidades e tração dianteira.', 'Um só dono, revisões em dia, 38 000 quilómetros.', 'Venha vê-lo ao stand.'] },
+  it: { title: 'Compatta sportiva · 2022', lines: ['Questa compatta sportiva a 5 porte è del 2022.', 'Il motore a benzina eroga 200 cavalli.', 'Cambio manuale a 6 marce e trazione anteriore.', 'Unico proprietario, 38.000 chilometri.', 'Vieni a vederla in concessionaria.'] },
 }
 
 async function images() {
@@ -58,7 +62,13 @@ async function video(language: string) {
     const { status, stderr } = spawnSync(ffmpeg.path, ['-loglevel', 'error', '-y', ...args], { encoding: 'utf8' })
     if (status !== 0) throw new Error(stderr)
   }
-  const { video: file } = await renderPresentationVideo({ photos: [readFileSync('public/compare/sportive/showroom-lumiere.webp')], format: 'vertical', ...example, music: true })
+  const { video: file } = await renderPresentationVideo({
+    pictures: [{ image: readFileSync('public/compare/sportive/showroom-lumiere.webp'), scene: { move: 'approach', front: 'left', kind: 'exterior' }, box: null }],
+    lines: [example.lines],
+    title: example.title,
+    format: 'vertical',
+    music: true,
+  })
   writeFileSync(full, file)
   mkdirSync('public/features/video', { recursive: true })
   const out = `public/features/video/presentation-${language}`

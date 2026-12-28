@@ -34,7 +34,7 @@ Les rendus bruts (`scripts/marketing/renders/`) ne sont pas versionnés.
 | `public/features/generation.webp` | Moitié photo et moitié rendu du coupé en showroom du soir (`site_images.py`, 14/12/2026). |
 | `public/features/retouche.webp` | Vraie retouche (14/12/2026) du nouveau rendu de la citadine en showroom lumière, avec la consigne « Rends la lumière plus chaude et plus douce, comme en fin de journée ». À gauche le rendu, à droite la retouche. |
 | `public/features/photo-guidee.webp`, `public/guides/images/photos-guidees-*.webp` | La photo « avant » de la citadine, recadrée comme le demande le guidage, seule ou sous le gabarit du 3/4 avant gauche ; les 7 gabarits d'intérieur sur fond encre (28/12/2026). Ce ne sont pas des captures de l'application, et l'accueil le dit. |
-| `public/features/video/presentation-<langue>.*`, `public/blog/images/video-presentation-<langue>.webp` | Vraies vidéos de présentation (28/12/2026) faites d'un seul rendu, la compacte rouge en showroom lumière, avec la musique et sans voix ; trois de leurs images pour l'article. La voiture n'a pas de marque : ses caractéristiques sont des exemples, la légende le dit. |
+| `public/features/video/presentation-<langue>.*`, `public/blog/images/video-presentation-<langue>.webp` | Vraies vidéos de présentation, refaites le 28/12/2026 par le moteur du reportage, faites d'un seul rendu, la compacte rouge en showroom lumière : les cinq phrases que le produit écrit pour une image seule (la voiture, son moteur, sa boîte, les points forts du vendeur, l'invitation), avec la musique et sans voix (aucun appel Gemini) ; trois de leurs images pour l'article. La voiture n'a pas de marque : ses caractéristiques sont des exemples, la légende le dit. À remplacer par le reportage d'une vraie voiture une fois validé. |
 | `public/styles/<décor>.jpg` | Rendus entiers réduits, pour les cartes de décor du guide utilisateur (showrooms : berline en lumière, coupé le soir, refaits le 14/12/2026). |
 | `public/guides/images/*` | 12 images faites de rendus actuels (`site_images.py`, les 7 qui montrent un showroom refaites le 14/12/2026). Depuis le 13/12/2026, 4 photos de départ d'exemple (`meilleur-angle`, `nettoyage`, `photo-interieur`, `smartphone`) remplacent d'anciennes photos clients, dont la licence n'était pas confirmée et où l'on lisait des enseignes. |
 | `public/blog/images/*` | Recomposées le 13/12/2026 puis le 14/12/2026 sur les nouveaux rendus (1200 × 630) à partir de `public/compare` et `public/renders` : une photo, un rendu, ou une moitié photo et une moitié rendu de part et d'autre d'un filet ambre. Elles remplacent les images d'octobre faites sur les anciens fonds. |
@@ -44,7 +44,7 @@ La maquette de téléphone de la section « vidéo » est dessinée en CSS autou
 
 ## Musique
 
-`src/lib/presentation-video/musique.m4a` (26/12/2026) : musique des vidéos de présentation, morceau original
+`src/lib/presentation-video/musique.m4a` (26/12/2026, allongée à 39 s le 28/12/2026 pour les reportages de 35 s) : musique des vidéos de présentation, morceau original
 écrit et synthétisé note à note par `scripts/marketing/video_music.py`, sans échantillon, banque de sons ni IA.
 Les clients peuvent la publier partout sans droits à payer.
 

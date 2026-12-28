@@ -87,7 +87,7 @@ La vidéo ne change pas la règle : la vignette et la série de photos restent l
 
 ## Une vidéo sans tourner : partir des photos
 
-Pour les réseaux sociaux, ou quand le temps manque, VirtuAuto crée aussi une vidéo de présentation à partir de vos rendus : de 15 à 25 secondes, jusqu'à 7 angles enchaînés en fondu. En option, les caractéristiques du modèle s'affichent à l'écran, lues par une voix de synthèse. Elle présente la voiture ; elle ne remplace pas un démarrage filmé. Tout est expliqué dans notre article sur [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
+Pour les réseaux sociaux, ou quand le temps manque, VirtuAuto crée aussi une vidéo de présentation à partir de vos images : un petit reportage de 20 à 35 secondes, jusqu'à 10 images de l'extérieur et de l'intérieur. En option, une phrase par image, sur ce qu'elle montre, s'affiche à l'écran et une voix la dit. Elle présente la voiture ; elle ne remplace pas un démarrage filmé. Tout est expliqué dans notre article sur [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
 
 Pour la série de photos elle-même, notre article sur [l'ordre des clichés d'une annonce VO](/blog/photos-annonce-vo-ordre-des-cliches) donne la séquence.
 

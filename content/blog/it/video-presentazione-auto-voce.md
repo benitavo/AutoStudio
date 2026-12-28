@@ -1,6 +1,6 @@
 ---
-title: "Video di presentazione di un'auto: angoli, testo e voce"
-description: "Trasformare le foto di un'auto in un video di 15-25 secondi: scelta degli angoli, caratteristiche sullo schermo, voce sintetica e formato."
+title: "Video di presentazione di un'auto: immagini, storyboard e voce"
+description: "Trasformare le foto di un'auto in un servizio di 20-35 secondi: una frase per immagine, detta da una voce, esterni e interni, in verticale, quadrato o orizzontale."
 slug: video-presentazione-auto-voce
 ref: presentation-video
 date: 2026-12-28
@@ -19,68 +19,65 @@ imageAlt: "Tre momenti di un video verticale: una compatta rossa in uno showroom
 
 Girare un video per ogni auto in stock: pochi concessionari ne hanno il tempo. Bisogna spostare l'auto, trovare un posto pulito, filmare, montare, aggiungere il testo. Il risultato è spesso un buon video il primo mese e poi più niente.
 
-C'è un'altra strada: partire dalle foto che hai già fatto. È quello che fa il **video di presentazione** di VirtuAuto. Ecco come funziona, come scegliere gli angoli e cosa verificare prima di pubblicare.
+C'è un'altra strada: partire dalle foto che hai già fatto. È quello che fa il **video di presentazione** di VirtuAuto, un breve servizio in cui ogni immagine passa con la sua frase. Ecco come funziona e cosa ricontrollare prima di pubblicare.
 
 ## Cosa contiene il video
 
-Dura da 15 a 25 secondi. La camera scorre lentamente sull'auto e passa da un angolo all'altro in dissolvenza, sempre con lo stesso sfondo. Puoi aggiungere:
+Dura da 20 a 35 secondi. Le immagini dell'auto si susseguono come in una prova su strada: il 3/4 anteriore per presentarla, il frontale, la fiancata, il posteriore e poi l'abitacolo. Su ogni immagine compare una frase e una voce la dice; l'immagine cambia quando la frase finisce.
 
-- **una musica**, inclusa e libera da diritti, che puoi togliere per mettere la tua;
-- **un testo** sullo schermo che presenta il veicolo;
-- **una voce sintetica** che legge il testo sopra la musica.
+- **La camera** si avvicina al frontale, scorre lungo la fiancata, entra nell'abitacolo e arretra un po' sul bagagliaio. L'auto resta sempre intera sullo schermo.
+- **Una musica** inclusa e libera da diritti, che puoi togliere per mettere la tua.
+- **Una voce narrante**, che dice le frasi sopra la musica.
+- **Il tuo logo** e il nome della tua concessionaria alla fine, se sono nel tuo kit del marchio.
 
-Il movimento è calcolato a partire dai tuoi rendering. Nessuna IA video inventa l'auto tra due foto: quello che si vede sono le tue immagini. L'illustrazione di questo articolo mostra tre momenti di un vero video, fatto con un solo rendering di un'auto di esempio.
+Il movimento è calcolato a partire dalle tue immagini. Nessuna IA video inventa l'auto tra due foto, e il suo colore non viene mai ritoccato: quello che si vede sono le tue immagini. L'illustrazione di questo articolo mostra tre momenti di un video vero, fatto con un solo rendering di un'auto di esempio.
 
-## Passo 1: scegliere gli angoli
+## Passo 1: scegliere le immagini
 
-Seleziona da 1 a 7 rendering della stessa auto, nell'ordine in cui appariranno. Devono avere tutti lo stesso sfondo: l'auto si vede da un altro angolo, non cambia luogo.
+Selezioni da 1 a 10 immagini della stessa auto.
 
-Un ordine che funziona:
+- **L'esterno** mantiene un solo sfondo: l'auto si vede da un altro angolo, non cambia luogo.
+- **L'interno** può venire dalle tue foto così come sono. Nell'editor, il pulsante «Conserva per il video» le salva in Le mie immagini, senza crediti.
 
-1. il 3/4 anteriore, per riconoscere il modello;
-2. il profilo;
-3. il 3/4 posteriore;
-4. il retro o il frontale;
-5. l'altro lato, se lo hai fotografato.
+Ogni immagine mantiene la vista della foto guidata che l'ha scattata: 3/4 anteriore sinistro, posto guida, bagagliaio… Per un'altra foto, scegli la vista da un elenco. VirtuAuto mette poi le immagini nell'ordine di una prova su strada, che puoi cambiare.
 
-I 7 angoli delle [foto guidate](/it/guides/angoli-foto-auto-guidate) sono pensati per questo: stessa altezza, stessa distanza, transizioni regolari. Basta anche una sola foto: la camera la percorre lentamente.
+Le [foto guidate](/it/guides/angoli-foto-auto-guidate) sono pensate per questo: stessa altezza, stessa distanza, quindi immagini che si legano bene. Basta anche una sola immagine: la voce la commenta dall'inizio alla fine.
 
 ## Passo 2: indicare il veicolo
 
-Se aggiungi un testo, scegli **marca, modello e anno** negli elenchi. Un modello che manca si può scrivere a mano.
+Scegli **marca, modello e anno** dagli elenchi. Un modello che manca si può scrivere a mano. Tre campi sono facoltativi, ma cambiano molto il testo:
 
-VirtuAuto propone allora un testo breve su quel modello: carrozzeria e generazione, motori, potenza, cambio, consumi o autonomia, bagagliaio, dimensioni. Non parla mai del tuo esemplare in particolare, perché non lo conosce.
+- **Motorizzazione** («1.5 BlueHDi 130»): i dati sono allora quelli di quel motore e del suo cambio. Senza, il testo parla di tutta la gamma («da 75 a 130 cavalli»).
+- **Chilometraggio**: la voce lo dice così come l'hai scritto.
+- **Punti di forza di questa auto** («Unico proprietario, tagliandi in regola»): la voce dice solo quello che hai scritto, senza aggiungere nulla.
 
-Quella parte spetta a te:
+VirtuAuto scrive allora **una frase per immagine**, su ciò che mostra: la calandra sul frontale, il volante e il quadro strumenti sul posto guida, il volume sul bagagliaio. Il motore e il cambio si possono dire su un'immagine dell'esterno. L'ultima immagine invita a venire a vedere l'auto.
 
-- **Verifica i dati.** Descrivono la gamma di quell'anno e variano secondo la versione. Fa fede il documento di circolazione.
-- **Sostituisci il generico con l'esatto.** «Motori da 75 a 130 cavalli» diventa «Motore a benzina, 130 cavalli».
-- **Aggiungi ciò che fa la differenza**: chilometraggio, unico proprietario, tagliandi regolari, garanzia.
+## Passo 3: ricontrollare lo storyboard
 
-Puoi anche scrivere tutto da solo. Una frase breve per schermata si legge meglio di un paragrafo, e un contatore indica la durata, con un massimo di 25 secondi.
+Lo storyboard mostra le immagini nel loro ordine, ognuna con la sua vista e la sua frase. Puoi:
 
-## Passo 3: aggiungere la voce
+- **cambiare l'ordine** o togliere un'immagine;
+- **riscrivere una frase**, o scriverle tutte tu;
+- **ripristinare l'ordine consigliato** con un tocco.
 
-La voce legge il testo mentre appare, nella lingua in cui è scritto: italiano, francese, inglese, spagnolo o portoghese. La stessa auto può avere un video per lingua.
+Ricontrolla ogni dato: cambia a seconda della versione, e fa fede il libretto di circolazione. Una frase breve si legge meglio sul telefono; lo schermo segnala quelle che non starebbero su due righe e mostra la durata del video.
 
-Consigli per un testo da ascoltare:
+Qualche consiglio per un testo che verrà ascoltato:
 
 - scrivi «cavalli» e «chilometri», non «CV» e «km»;
-- un'idea per frase, con il punto finale;
-- nessuna sigla che l'acquirente non direbbe a voce;
-- leggilo ad alta voce una volta prima di creare il video.
+- un'idea per frase, con il punto alla fine;
+- numeri piuttosto che aggettivi: «130 cavalli» dice più di «potente».
 
-Molti video sui social si guardano senza audio. Per questo il testo resta sullo schermo anche quando la voce è attiva.
+## Passo 4: scegliere il formato e l'audio
 
-## Passo 4: scegliere il formato
+- **Verticale**, per Reels, TikTok e Stories. L'auto viene rimpicciolita invece che tagliata, e il testo resta lontano dai pulsanti delle app.
+- **Quadrato**, per il feed di Instagram e Facebook.
+- **Orizzontale**, per YouTube, Facebook o il tuo sito.
 
-- **Verticale** per Reel, TikTok e Storie.
-- **Quadrato** per il feed di Instagram e Facebook.
-- **Orizzontale** per YouTube, Facebook o il tuo sito.
+La voce parla la lingua del tuo testo: italiano, francese, inglese, spagnolo o portoghese. Molti video sui social si guardano senza audio: per questo la frase resta sullo schermo mentre la voce la dice. La guida ai [formati delle foto per i social](/it/guides/formato-foto-auto-social) completa l'argomento.
 
-Nel dubbio, comincia dal verticale. La guida ai [formati delle foto per i social](/it/guides/formato-foto-auto-social) completa l'argomento.
-
-> **Dal campo** Ascolta il video per intero prima di pubblicarlo, con il testo davanti. Una potenza sbagliata sfugge alla lettura, molto meno quando la pronuncia una voce.
+> **Dal campo** Ascolta il video per intero prima di pubblicarlo. Una potenza sbagliata passa inosservata alla lettura, molto meno quando una voce la pronuncia.
 
 ## Cosa non sostituisce questo video
 
@@ -91,13 +88,13 @@ E, come per le foto, indica nell'annuncio che lo sfondo è stato generato con l'
 ## Domande frequenti
 
 **Bisogna filmare l'auto?**
-No. Il video si fa con i tuoi rendering, quindi con delle foto. Una basta, sette danno il giro completo.
+No. Il video si fa con i tuoi rendering e le tue foto dell'interno. Basta una sola immagine; dieci fanno il giro completo, abitacolo compreso.
 
 **Si può scegliere la voce?**
-Oggi c'è una sola voce sintetica. Decidi tu se usarla, e segue la lingua del tuo testo.
+Oggi c'è una sola voce, con il tono di un servizio sulle auto. Decidi tu se usarla, e segue la lingua del tuo testo.
 
 **Le caratteristiche proposte sono esatte?**
-Descrivono il modello in generale e vanno rilette. Correggile per la tua versione prima di creare il video.
+Seguono la motorizzazione che indichi, o tutta la gamma se non ne indichi una, e vanno ricontrollate. Correggile nello storyboard prima di creare il video: ogni frase si può modificare fino ad allora.
 
 **Quanto costa un video?**
 Si paga in crediti, con un piccolo supplemento per il testo e la voce. Il costo esatto è indicato sul pulsante prima di iniziare e nella pagina [prezzi](/it/pricing).

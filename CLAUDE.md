@@ -53,7 +53,7 @@ y redirige.
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, 7 vues d'intérieur, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
-| `npm run check:presentation-video` | vidéo de présentation : 15 à 25 s, angles dans l'ordre et en fondu, caméra dans la photo, voix calée sur le texte, listes de véhicules, puis une vraie vidéo par format, avec et sans musique (ffmpeg, sans réseau) |
+| `npm run check:presentation-video` | vidéo de présentation : 20 à 35 s, une phrase par image dans l'ordre d'un essai (images absentes sautées, une seule image, sans texte), champs du vendeur nettoyés et jamais pris pour une consigne, image changée sur les fins de phrase mesurées dans la voix (pièges : respirations, chiffres), deux lignes au plus sans ponctuation en début de ligne, texte jamais sur la voiture ni sous les boutons des réseaux, voiture entière dans le cadre, listes de véhicules, puis une vraie vidéo par format, avec et sans musique (ffmpeg, sans réseau) |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |
@@ -97,17 +97,28 @@ y redirige.
     hauteur se déduit de l'inclinaison du téléphone (aucun capteur ne la donne) ; sans caméra dans
     la page, l'application photo du téléphone prend le relais. Gabarits écrits par
     `scripts/marketing/shoot_outlines.py`. `Permissions-Policy` doit garder `camera=(self)`.
-  - `presentation-video/` : vidéo de présentation (`/app/video`, `POST /api/presentation-video`), 15 à
-    25 s : un même travelling lent sur 1 à 7 angles d'une voiture, enchaînés en fondu, dans un seul
-    décor (vérifié par la route). `plan.ts` décide des plans et de la durée du texte ;
-    `render.server.ts` dessine avec ffmpeg (paquet npm, sur notre serveur) : aucune IA vidéo, qui
-    redessinerait la voiture. 5 crédits, texte +1 (`AiFeature` `presentationVideo` et
-    `presentationVideoText`, un seul débit). Texte proposé par Gemini d'après la marque, le modèle et
-    l'année (`vehicle-catalog.ts`), gratuit jusqu'à la vidéo, relu par le client, puis lu par une voix
-    Gemini (`voice.server.ts` : l'enregistrement décide quand chaque écran s'affiche) au-dessus de la
-    musique (`musique.m4a`, morceau original écrit par `scripts/marketing/video_music.py`) ; les deux
-    se décochent. Le résultat est une `Photo` marquée `presentation_video`. ffmpeg, la police et la
-    musique sont joints à la fonction par `outputFileTracingIncludes` (`next.config.ts`).
+  - `presentation-video/` : vidéo de présentation (`/app/video`, `POST /api/presentation-video`), un
+    reportage de 20 à 35 s sur 1 à 10 images d'une même voiture : l'extérieur dans un seul décor
+    (vérifié par la route), l'intérieur tel que photographié. Une image, une phrase, dite pendant
+    que l'image est à l'écran. `scenario.ts` range les vues dans l'ordre d'un essai (3/4 avant, face,
+    profil, 3/4 arrière, cockpit, compteur, console, places arrière, coffre, autre 3/4 avant) et donne
+    son sujet à chaque image ; `vehicle-text.server.ts` écrit une phrase par image (Gemini, d'après la
+    marque, le modèle et l'année de `vehicle-catalog.ts` et, s'ils sont remplis, motorisation, kilométrage et points forts :
+    des données, jamais des consignes) ; `voice.server.ts` lit le tout d'une voix Gemini et retrouve
+    dans l'enregistrement la fin de chaque phrase ; `plan.ts` place les coupes sur ces fins (2 s au
+    moins par image) ; `car-box.server.ts` situe la voiture sur chaque photo d'extérieur pour que la
+    caméra ne la coupe jamais ; `render.server.ts` dessine avec ffmpeg (paquet npm, sur notre
+    serveur) : aucune IA vidéo, qui redessinerait la voiture. Musique (`musique.m4a`, morceau
+    original de `scripts/marketing/video_music.py`) baissée à 0,25 pendant la voix, qui passe 15 dB
+    au-dessus (mesuré) ; carte de fin de 2 s avec le logo du kit de marque. Les photos d'intérieur non rendues sont
+    gardées sans crédit, avec l'accord du client dans l'éditeur (`POST /api/photos/interior`,
+    `Photo` marquée `interior_photo`, effacée après 30 jours comme un rendu). 5 crédits, texte +1
+    (`AiFeature` `presentationVideo` et `presentationVideoText`, un seul débit, remboursé en cas
+    d'échec) ; le texte est gratuit jusqu'à la vidéo et le client corrige chaque phrase. Brouillon
+    dans `sessionStorage` (version 2 ; l'ancien brouillon à texte unique s'ouvre encore). Le résultat
+    est une `Photo` marquée `presentation_video`. ffmpeg, la police et la musique sont joints à la
+    fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
+    sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
   - `download-file.ts` : seul chemin pour télécharger un rendu (`downloadRender`). Les images sont sur
     un autre domaine, où le navigateur ignore `download` ; il marque aussi le rendu téléchargé, sans
     quoi il est effacé après 30 jours.

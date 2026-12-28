@@ -1,6 +1,6 @@
 ---
-title: "Car presentation video: angles, on-screen text and voice"
-description: "Turn photos of a car into a 15 to 25 second video: choosing the angles, showing the specifications on screen, adding a voice and picking the format."
+title: "Car presentation video: pictures, script and voice"
+description: "Turn photos of a car into a 20 to 35 second feature: one sentence per picture, spoken by a voice, outside and inside, in vertical, square or landscape."
 slug: car-presentation-video-with-voice
 ref: presentation-video
 date: 2026-12-28
@@ -19,68 +19,65 @@ imageAlt: "Three moments of a vertical video: a red hatchback in a showroom with
 
 Few dealers have time to film a video for every car in stock. The car has to be moved, a clean spot found, the footage shot, edited and captioned. The usual result is one good video in the first month, then nothing.
 
-There is another way: start from the photos you have already taken. That is what the VirtuAuto **presentation video** does. Here is how it works, how to choose the angles, and what to check before you publish.
+There is another way: start from the photos you have already taken. That is what the VirtuAuto **presentation video** does: a short feature in which each picture comes with its own sentence. Here is how it works, and what to check before you publish.
 
 ## What is in the video
 
-It lasts 15 to 25 seconds. The camera glides slowly over the car and dissolves from one angle to the next, always in the same setting. You can add:
+It lasts 20 to 35 seconds. The pictures follow one another as in a road test: the front three-quarter to introduce the car, the front, the side, the rear, then the cabin. Over each picture a sentence appears and a voice says it; the picture changes when the sentence ends.
 
-- **music**, included and royalty-free, which you can remove to use your own;
-- **on-screen text** presenting the vehicle;
-- **a synthetic voice** that reads the text over the music.
+- **The camera** moves towards the front, glides along the side, goes into the cabin and pulls back a little on the boot. The whole car always stays on screen.
+- **Music**, included and royalty-free, which you can remove to use your own.
+- **A narrator's voice** that says the sentences over the music.
+- **Your logo** and your dealership's name at the end, if they are in your brand kit.
 
-The movement is calculated from your renders. No video AI invents the car between two photos: what viewers see is your own images. The picture above shows three moments of a real video, made from a single render of an example car.
+The movement is calculated from your pictures. No video AI invents the car between two photos, and its colour is never touched: what viewers see is your own images. The picture above shows three moments of a real video, made from a single render of an example car.
 
-## Step 1: choose the angles
+## Step 1: choose the pictures
 
-Select from 1 to 7 renders of the same car, in the order they should appear. They must share the same background: the car is seen from another angle, it does not move to another place.
+Select from 1 to 10 pictures of the same car.
 
-An order that works:
+- **The outside** keeps a single setting: the car is seen from another angle, it does not move to another place.
+- **The inside** can come from your photos as they are. In the editor, the “Keep for the video” button saves them in My renders, at no credit cost.
 
-1. the front three-quarter, so the model is recognised;
-2. the side profile;
-3. the rear three-quarter;
-4. the rear or the front;
-5. the other side, if you photographed it.
+Each picture keeps the view of the guided photo that took it: front left three-quarter, cockpit, boot… For any other photo, you pick the view from a list. VirtuAuto then puts the pictures in the order of a road test, which you can change.
 
-The 7 angles of the [guided photos](/en/guides/exterior-car-photo-angles-guided) are made for this: same height, same distance, so the transitions are even. One photo is enough too: the camera then travels slowly across it.
+The [guided photos](/en/guides/exterior-car-photo-angles-guided) are made for this: same height, same distance, so the pictures flow into one another. One picture is enough too: the voice then talks about it from start to finish.
 
 ## Step 2: name the vehicle
 
-If you add text, pick **the make, the model and the year** from the lists. A model that is missing can be typed in.
+Pick **the make, the model and the year** from the lists. A model that is missing can be typed in. Three fields are optional, but they change the text a lot:
 
-VirtuAuto then suggests a short text about that model: body type and generation, engines, power, gearbox, consumption or range, boot space, dimensions. It never talks about your particular car, because it does not know it.
+- **Engine** (“1.5 BlueHDi 130”): the figures are then those of that engine and its gearbox. Without it, the text covers the whole range (“from 75 to 130 horsepower”).
+- **Mileage**: the voice says it exactly as you wrote it.
+- **Strong points of this car** (“One owner, full service history”): the voice says only what you wrote, and adds nothing.
 
-That part is yours:
+VirtuAuto then writes **one sentence per picture**, about what it shows: the grille on the front view, the steering wheel and dials on the cockpit, the volume on the boot. The engine and gearbox can be told over an outside picture. The last picture invites people to come and see the car.
 
-- **Check the figures.** They describe the range sold that year and vary by version. The registration document and the vehicle's own data come first.
-- **Replace the general with the exact.** "Engines from 75 to 130 horsepower" becomes "Petrol engine, 130 horsepower".
-- **Add what makes the difference**: mileage, one owner, full service history, warranty.
+## Step 3: check the script
 
-You can also write the whole text yourself. One short sentence per screen reads better than a paragraph, and a counter shows how long the text takes, up to 25 seconds.
+The script shows the pictures in their order, each with its view and its sentence. You can:
 
-## Step 3: add the voice
+- **change the order**, or remove a picture;
+- **rewrite a sentence**, or write all of your own;
+- **go back to the suggested order** in one tap.
 
-The voice reads the text as it appears, in the language it is written in: English, French, Spanish, Portuguese or Italian. The same car can have one video per language.
+Check every figure: they vary by version, and the registration document comes first. A short sentence reads better on a phone; the screen flags any that would not fit on two lines and shows how long the video will be.
 
 A few tips for text that will be heard:
 
-- write "horsepower" and "miles", not "hp" and "mi";
+- write “horsepower” and “miles”, not “hp” and “mi”;
 - one idea per sentence, with a full stop;
-- no abbreviation a buyer would not say out loud;
-- read it aloud once before creating the video.
+- figures rather than adjectives: “130 horsepower” says more than “powerful”.
 
-Many social videos are watched without sound. That is why the text stays on screen even when the voice is on.
+## Step 4: choose the format and sound
 
-## Step 4: choose the format
-
-- **Vertical** for Reels, TikTok and Stories.
+- **Vertical** for Reels, TikTok and Stories. The car is made smaller rather than cut, and the text stays clear of the apps' buttons.
 - **Square** for the Instagram and Facebook feeds.
 - **Landscape** for YouTube, Facebook or your website.
 
-If in doubt, start with vertical. Our guide to [car photo sizes for social media](/en/guides/car-photo-sizes-social-media) covers the photos that go with it.
+The voice speaks the language of your text: English, French, Spanish, Portuguese or Italian. Many social videos are watched without sound: that is why each sentence stays on screen while the voice says it. Our guide to [car photo sizes for social media](/en/guides/car-photo-sizes-social-media) covers the photos that go with it.
 
-> **From the field** Listen to the whole video before publishing, with the text in front of you. A wrong power figure is easy to miss on the page, much less so when a voice says it.
+> **From the field** Listen to the whole video before publishing. A wrong power figure is easy to miss on the page, much less so when a voice says it.
 
 ## What this video does not replace
 
@@ -91,13 +88,13 @@ As with photos, say in the listing that the background was generated by AI.
 ## Frequently asked questions
 
 **Do I need to film the car?**
-No. The video is made from your renders, so from photos. One is enough, seven show the full tour.
+No. The video is made from your renders and your photos of the inside. One picture is enough, ten show the full tour, cabin included.
 
 **Can I choose the voice?**
-There is one synthetic voice today. You decide whether to use it, and it follows the language of your text.
+There is one voice today, in the tone of a car programme. You decide whether to use it, and it follows the language of your text.
 
 **Are the suggested specifications accurate?**
-They describe the model in general and need checking. Correct them for your version before creating the video.
+They follow the engine you give, or the whole range if you give none, and need checking. Correct them in the script before creating the video: every sentence can be changed until then.
 
 **How much does a video cost?**
 It is paid in credits, with a small extra for the text and voice. The exact cost is shown on the button before you start, and on the [pricing](/en/pricing) page.
