@@ -51,6 +51,15 @@ export const CAR_BACKGROUNDS = [
 
 export type CarBackground = (typeof CAR_BACKGROUNDS)[number]
 
+// The decors offered until 2026-11-24. Renders made then still carry their slug: the video page
+// sorts the renders by decor and the library names it, so they are shown by name, not by slug.
+const FORMER_BACKGROUNDS: Record<string, string> = {
+  'garage-neon': trKey('Garage néon'),
+  'hangar-industriel': trKey('Hangar industriel'),
+  'parking-souterrain': trKey('Parking souterrain'),
+  'piece-vide': trKey('Pièce vide moderne'),
+}
+
 /** The place a render shows, to tell whether two renders share it. */
 export function decorName(style: string | null | undefined): string {
   return backgroundName(style) ?? (style || trKey('Personnalisé'))
@@ -60,5 +69,5 @@ export function decorName(style: string | null | undefined): string {
 export function backgroundName(style: string | null | undefined): string | null {
   if (!style) return null
   if (style === 'custom' || style === 'Fond personnalisé') return trKey('Votre propre fond')
-  return CAR_BACKGROUNDS.find(bg => bg.slug === style)?.name ?? null
+  return CAR_BACKGROUNDS.find(bg => bg.slug === style)?.name ?? FORMER_BACKGROUNDS[style] ?? null
 }
