@@ -24,7 +24,7 @@ const DOMAIN = new URL(SITE).hostname.replace(/^www\./, '')
 const ON_VERCEL_APP = DOMAIN.endsWith('.vercel.app')
 const CALLBACK = `${SITE}/api/auth/callback/google`
 const WEBHOOK = `${SITE}/api/webhooks/stripe`
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'autostudioia@gmail.com'
+const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'myvirtuauto@gmail.com'
 const DOC = 'docs/mise-en-ligne.md'
 const REDEPLOY = `Vercel, Settings, Environment Variables, Production : NEXTAUTH_URL = ${SITE}, puis redéployer`
 

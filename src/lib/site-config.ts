@@ -40,7 +40,12 @@ const senderAddress = process.env.EMAIL_FROM?.match(/<([^<>]+)>/)?.[1] ?? proces
 export const EMAIL_FROM = `VirtuAuto <${senderAddress?.trim() || 'onboarding@resend.dev'}>`
 
 // Shown on the legal pages, used as the reply-to of every email, and the contact form's inbox.
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'autostudioia@gmail.com'
+// The mailbox was renamed on 28/12/2026: a deployment still configured with its former address
+// shows the new one. To remove once NEXT_PUBLIC_CONTACT_EMAIL is updated on Vercel.
+const RETIRED_CONTACT_EMAIL = 'autostudioia@gmail.com'
+const configuredContact = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim()
+export const CONTACT_EMAIL =
+  configuredContact && configuredContact.toLowerCase() !== RETIRED_CONTACT_EMAIL ? configuredContact : 'myvirtuauto@gmail.com'
 
 // Booking calendar embedded on the landing page; the section is hidden while it is unset.
 export const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || ''
