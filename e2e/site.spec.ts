@@ -151,16 +151,13 @@ test('accueil : une ancre du menu tombe sous l’en-tête collant', async ({ pag
   expect(box!.y).toBeLessThan(200)
 })
 
-test('accueil et tarifs traduits ; les pages en français seul et l’allemand renvoient au français', async ({ request }) => {
-  for (const [path, lang] of [['/en', 'en'], ['/es/pricing', 'es'], ['/pt', 'pt'], ['/it/pricing', 'it']]) {
+test('accueil et tarifs traduits ; les pages en français seul renvoient au français', async ({ request }) => {
+  for (const [path, lang] of [['/en', 'en'], ['/es/pricing', 'es'], ['/pt', 'pt'], ['/it/pricing', 'it'], ['/de', 'de']]) {
     const res = await request.get(path, { maxRedirects: 0 })
     expect(res.status(), path).toBe(200)
     expect(await res.text(), path).toContain(`<html lang="${lang}"`)
   }
-  // /de was retired for good; the other pages may be translated one day (temporary redirect).
-  const retired = await request.get('/de/pricing', { maxRedirects: 0 })
-  expect(retired.status()).toBe(308)
-  expect(retired.headers()['location']).toMatch(/\/pricing$/)
+  // The other pages may be translated one day: a temporary redirect.
   const frenchOnly = await request.get('/en/features', { maxRedirects: 0 })
   expect(frenchOnly.status()).toBe(307)
   expect(frenchOnly.headers()['location']).toMatch(/\/features$/)

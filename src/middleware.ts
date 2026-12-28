@@ -16,10 +16,6 @@ const LOCALE_PREFIXED_APP_PAGE = new RegExp(
   `^/(?:${routing.locales.join('|')})(/(?:app|signin|signup|forgot-password|reset-password|verify|check-email|auth)(?:/.*)?)$`,
 )
 
-// The German edition existed once but served untranslated French: any address under it is sent
-// for good to the same page without the prefix, so old links and indexed URLs keep working.
-const RETIRED_LOCALES = /^\/de(?=\/|$)/
-
 // Pages that authenticated users should not see (redirect them to /app). The password pages are
 // not among them: a signed-in customer changes the password there, and the link of the reset email
 // must open whether or not this browser has a session.
@@ -56,11 +52,6 @@ const authMiddleware = auth(function middleware(req: NextAuthRequest) {
 // straight to locale routing.
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
   const { pathname } = req.nextUrl
-  if (RETIRED_LOCALES.test(pathname)) {
-    const url = req.nextUrl.clone()
-    url.pathname = pathname.replace(RETIRED_LOCALES, '') || '/'
-    return NextResponse.redirect(url, 308)
-  }
   const unprefixed = pathname.match(LOCALE_PREFIXED_APP_PAGE)
   if (unprefixed) {
     const url = req.nextUrl.clone()

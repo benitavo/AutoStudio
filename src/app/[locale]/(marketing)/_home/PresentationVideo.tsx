@@ -12,7 +12,7 @@ export async function PresentationVideo({ videoCost, textCost }: { videoCost: nu
     { title: tr('Choisissez les images'), body: tr('De 1 à 10 images de la même voiture : l’extérieur dans un seul décor, l’intérieur tel que vous l’avez photographié. VirtuAuto les range dans l’ordre d’un essai, que vous pouvez changer.') },
     ...(textCost != null ? [
       { title: tr('Indiquez le véhicule'), body: tr('Marque, modèle, année, et si vous voulez la motorisation, le kilométrage et les points forts de la voiture. VirtuAuto écrit une phrase par image, sur ce qu’elle montre. Vous la corrigez ou vous écrivez la vôtre.') },
-      { title: tr('Ajoutez la voix'), body: tr('Une voix de reportage dit chaque phrase pendant que son image est à l’écran, au-dessus de la musique. En français, anglais, espagnol, portugais ou italien.') },
+      { title: tr('Ajoutez la voix'), body: tr('Une voix de reportage dit chaque phrase pendant que son image est à l’écran, au-dessus de la musique. En français, anglais, espagnol, portugais, italien ou allemand.') },
     ] : []),
   ]
   return (

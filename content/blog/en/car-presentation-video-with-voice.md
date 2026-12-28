@@ -75,7 +75,7 @@ A few tips for text that will be heard:
 - **Square** for the Instagram and Facebook feeds.
 - **Landscape** for YouTube, Facebook or your website.
 
-The voice speaks the language of your text: English, French, Spanish, Portuguese or Italian. Many social videos are watched without sound: that is why each sentence stays on screen while the voice says it. Our guide to [car photo sizes for social media](/en/guides/car-photo-sizes-social-media) covers the photos that go with it.
+The voice speaks the language of your text: English, French, Spanish, Portuguese, Italian or German. Many social videos are watched without sound: that is why each sentence stays on screen while the voice says it. Our guide to [car photo sizes for social media](/en/guides/car-photo-sizes-social-media) covers the photos that go with it.
 
 > **From the field** Listen to the whole video before publishing. A wrong power figure is easy to miss on the page, much less so when a voice says it.
 

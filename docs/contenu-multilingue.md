@@ -1,7 +1,8 @@
-# Blog et guides en cinq langues
+# Blog et guides en six langues
 
 Depuis le 17/12/2026, le blog et les guides photo existent en français, anglais (Royaume-Uni),
-espagnol (Espagne), portugais (Portugal) et italien. Chaque langue a ses propres pages, écrites pour
+espagnol (Espagne), portugais (Portugal) et italien, et depuis le 28/12/2026 en allemand (Allemagne : mobile.de,
+AutoScout24, Kleinanzeigen ; pages plus courtes que les anglaises, vouvoiement). Chaque langue a ses propres pages, écrites pour
 son marché (plateformes, vocabulaire, règles locales) : ce ne sont pas des traductions mot à mot.
 
 ## Où sont les fichiers
@@ -9,7 +10,7 @@ son marché (plateformes, vocabulaire, règles locales) : ce ne sont pas des tra
 | Langue | Blog | Guides | Adresse |
 |---|---|---|---|
 | fr | `content/blog/*.md` | `content/guides/*.md` | `/blog/<slug>`, `/guides/<slug>` |
-| en, es, pt, it | `content/blog/<langue>/*.md` | `content/guides/<langue>/*.md` | `/<langue>/blog/<slug>` |
+| en, es, pt, it, de | `content/blog/<langue>/*.md` | `content/guides/<langue>/*.md` | `/<langue>/blog/<slug>` |
 
 - Le nom du fichier est le slug, propre à chaque langue.
 - `ref` (même valeur dans toutes les langues d'un même sujet) relie les versions : balises hreflang,
@@ -21,9 +22,11 @@ son marché (plateformes, vocabulaire, règles locales) : ce ne sont pas des tra
   même langue. Une adresse française demandée sous une autre langue (`/en/blog/<slug-français>`)
   renvoie vers la page française.
 - Fin de page obligatoire : titre de FAQ exact de la langue (`Questions fréquentes`, `Frequently
-  asked questions`, `Preguntas frecuentes`, `Perguntas frequentes`, `Domande frequenti`), puis
+  asked questions`, `Preguntas frecuentes`, `Perguntas frequentes`, `Domande frequenti`,
+  `Häufige Fragen`), puis
   `---` et un paragraphe en italique (appel à l'action). Encadré terrain : `Retour de terrain`,
-  `From the field`, `Desde el terreno`, `No terreno`, `Dal campo`.
+  `From the field`, `Desde el terreno`, `No terreno`, `Dal campo`,
+  `Aus der Praxis`.
 - Pas de tiret cadratin, pas de chiffre ni de témoignage inventé, pas de prix.
 
 ## Images, vidéos et invitations à essayer dans le texte

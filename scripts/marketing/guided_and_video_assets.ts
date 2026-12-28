@@ -14,6 +14,7 @@
 //                                                                   and public/features/photo-guidee.webp
 //   npx tsx scripts/marketing/guided_and_video_assets.ts logos      scripts/marketing/demo/logo-garage-<langue>.png
 //   npx tsx scripts/marketing/guided_and_video_assets.ts video fr   public/features/video/presentation-fr.*
+//           (« sans-voix » after the language: music alone, no key; the German one is still so)
 //                                                                   and public/blog/images/video-presentation-fr.webp
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
@@ -88,7 +89,7 @@ async function images() {
   await sharp(Buffer.from(sheet)).webp({ quality: 88 }).toFile('public/guides/images/photos-guidees-interieur.webp')
 }
 
-async function video(language: string) {
+async function video(language: string, silent = false) {
   const example = EXAMPLES[language]
   if (!example) throw new Error(`langue inconnue : ${language}`)
   const dir = mkdtempSync(path.join(tmpdir(), 'demo-'))
@@ -98,11 +99,12 @@ async function video(language: string) {
     if (status !== 0) throw new Error(stderr)
   }
   const key = process.env.GEMINI_API_KEY
-  if (!key) throw new Error('GEMINI_API_KEY absent de .env')
-  const boxes = await carBoxes(key)
+  if (!key && !silent) throw new Error('GEMINI_API_KEY absent de .env (ou ajoutez « sans-voix »)')
+  // Without a key, the car's places kept from an earlier run, and the music alone.
+  const boxes = silent ? JSON.parse(readFileSync(path.join(CAR, 'boxes.json'), 'utf8')) : await carBoxes(key!)
   // As the product's route does it (api/presentation-video): the voice reads every sentence, the
   // end card shows the garage's logo; no garage name under it, the logo says it.
-  const voice = await readAloud(key, example.lines.flat())
+  const voice = silent ? undefined : await readAloud(key!, example.lines.flat())
   const { video: file, timeline } = await renderPresentationVideo({
     pictures: PICTURES.map((p, i) => ({ image: readFileSync(path.join(CAR, p.file)), scene: { ...sceneOf(p), kind: p.kind }, box: boxes[i] })),
     lines: example.lines,
@@ -133,6 +135,6 @@ async function video(language: string) {
     .webp({ quality: 82 }).toFile(`public/blog/images/video-presentation-${language}.webp`)
 }
 
-const [what, language] = process.argv.slice(2)
-void (what === 'images' ? images() : what === 'logos' ? logos() : what === 'video' ? video(language) : Promise.reject(new Error('images | logos | video <langue>')))
+const [what, language, option] = process.argv.slice(2)
+void (what === 'images' ? images() : what === 'logos' ? logos() : what === 'video' ? video(language, option === 'sans-voix') : Promise.reject(new Error('images | logos | video <langue> [sans-voix]')))
   .catch(err => { console.error(err); process.exit(1) })

@@ -74,6 +74,13 @@ const FILMS: Record<string, Record<string, Film>> = {
     coupe: { title: 'Coupé gran turismo · 2019', text: ['Coupé gran turismo a due porte.', 'Motore a benzina, 510 cavalli.', 'Cambio automatico, unico proprietario.'] },
     sportive: { title: 'Compatta sportiva · 2022', text: ['Compatta sportiva a cinque porte.', 'Motore a benzina, 200 cavalli.', 'Cambio manuale a sei marce.'] },
   },
+  de: {
+    berline: { title: 'Elektro-Limousine · 2023', text: ['Elektrische Limousine mit fünf Sitzen.', 'Batterie geprüft, Bericht vorhanden.', 'Schnellladen, Kabel inklusive.'] },
+    suv: { title: 'Großer SUV · 2021', text: ['Großer SUV mit fünf Sitzen.', 'Dieselmotor, 300 PS.', 'Achtgang-Automatikgetriebe.'] },
+    citadine: { title: 'Kleinwagen · 2010', text: ['Kleinwagen mit fünf Türen.', 'Benzinmotor, 70 PS.', 'Scheckheftgepflegt, Rechnungen vorhanden.'] },
+    coupe: { title: 'Gran Turismo · 2019', text: ['Gran Turismo mit zwei Türen.', 'Benzinmotor, 510 PS.', 'Automatikgetriebe, erste Hand.'] },
+    sportive: { title: 'Kompaktsportler · 2022', text: ['Kompaktsportler mit fünf Türen.', 'Benzinmotor, 200 PS.', 'Sechsgang-Schaltgetriebe.'] },
+  },
 }
 
 function run(...args: string[]) {

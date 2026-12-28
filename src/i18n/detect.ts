@@ -14,6 +14,7 @@ export const REGION_HEADER = 'x-vercel-ip-country-region'
 const FRENCH = new Set(['FR', 'GP', 'MQ', 'GF', 'RE', 'YT', 'PM', 'BL', 'MF', 'WF', 'PF', 'NC', 'TF', 'BE', 'CH', 'LU', 'MC', 'MA', 'DZ', 'TN', 'SN', 'CI', 'CM', 'ML', 'BF', 'NE', 'TD', 'GA', 'CG', 'CD', 'BJ', 'TG', 'GN', 'MG', 'DJ', 'KM', 'CF', 'BI', 'HT'])
 const SPANISH = new Set(['ES', 'AD', 'MX', 'GT', 'HN', 'SV', 'NI', 'CR', 'PA', 'CU', 'DO', 'CO', 'VE', 'EC', 'PE', 'BO', 'CL', 'AR', 'UY', 'PY', 'GQ', 'PR'])
 const PORTUGUESE = new Set(['PT', 'BR', 'AO', 'MZ', 'CV', 'GW', 'ST', 'TL', 'MO'])
+const GERMAN = new Set(['DE', 'AT', 'LI'])
 const ITALIAN = new Set(['IT', 'SM', 'VA'])
 
 export function parseLocale(value: string | null | undefined): Locale | null {
@@ -28,5 +29,6 @@ export function localeFromCountry(country: string | null | undefined, region?: s
   if (FRENCH.has(code)) return 'fr'
   if (SPANISH.has(code)) return 'es'
   if (PORTUGUESE.has(code)) return 'pt'
+  if (GERMAN.has(code)) return 'de'
   return ITALIAN.has(code) ? 'it' : 'en'
 }

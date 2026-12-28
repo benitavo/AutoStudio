@@ -149,7 +149,7 @@ function drawable(face: opentype.Font, text: string): string {
 interface Piece { text: string; figure: boolean; space: boolean }
 type Run = Piece[]
 
-/** Units said after a figure, in the five languages: kept on its line, in its colour. */
+/** Units said after a figure, in the six languages: kept on its line, in its colour. */
 const UNITS = new Set([
   'ch', 'cv', 'chevaux', 'litre', 'litres', 'kilomètre', 'kilomètres', 'km', 'kilowatt', 'kilowatts', 'kw', 'kwh', 'newton-mètres', 'mètres', 'places', 'portes', 'rapports', 'vitesses', 'pouces', 'secondes',
   'horsepower', 'hp', 'bhp', 'liters', 'kilometres', 'kilometers', 'miles', 'mile', 'seats', 'doors', 'speeds', 'inches', 'seconds', 'newton-metres', 'newton-meters',
@@ -218,13 +218,14 @@ export function wrapRuns(runs: Run[], m: Measure, max: number): Run[][] | null {
   return best
 }
 
-/** Short words that lean on the next one, in the five languages. */
+/** Short words that lean on the next one, in the six languages. */
 const CLINGING = new Set([
   'à', 'a', 'au', 'aux', 'de', 'du', 'des', 'd', 'l', 'la', 'le', 'les', 'un', 'une', 'en', 'et', 'sa', 'son', 'ses', 'sur', 'par', 'pour',
   'the', 'an', 'of', 'to', 'in', 'on', 'and', 'its', 'for', 'with',
   'el', 'los', 'las', 'al', 'del', 'y', 'con', 'por', 'su', 'sus',
   'o', 'os', 'as', 'da', 'do', 'das', 'dos', 'no', 'na', 'e', 'com', 'um', 'uma',
   'il', 'lo', 'gli', 'di', 'dal', 'nel', 'della', 'con', 'per', 'ed',
+  'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einer', 'und', 'mit', 'von', 'vom', 'zu', 'zum', 'zur', 'im', 'am', 'für', 'auf', 'aus', 'bei', 'sein', 'seine',
 ])
 const isClinging = (run: Run | undefined) => !!run && run.length === 1 && !run[0].figure && CLINGING.has(run[0].text.toLowerCase().replace(/[’']$/, ''))
 

@@ -43,9 +43,9 @@ function checkLinks(where: string, lang: Locale, html: string) {
     if (prefix) {
       const slug = href.slice(prefix.length).replace(/[/#?].*$/, '')
       if (!allTargets[prefix].has(slug)) problems.push(`${where}: lien mort ${href}`)
-      const linkLang = (prefix.match(/^\/(en|es|pt|it)\//)?.[1] ?? 'fr') as Locale
+      const linkLang = (prefix.match(/^\/(en|es|pt|it|de)\//)?.[1] ?? 'fr') as Locale
       if (linkLang !== lang) problems.push(`${where}: lien vers une autre langue ${href}`)
-    } else if (lang !== 'fr' && !/^\/(signup|signin|contact|pricing|en|es|pt|it)(\/|$|#)/.test(href)) {
+    } else if (lang !== 'fr' && !/^\/(signup|signin|contact|pricing|en|es|pt|it|de)(\/|$|#)/.test(href)) {
       warnings.push(`${where}: lien ${href} (page française ?)`)
     }
   }

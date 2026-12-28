@@ -4,7 +4,7 @@ import { localizedPath, routing, type Locale } from '@/i18n/routing-config'
 
 // hreflang for the blog and the guides, whose articles exist in some languages only: an article
 // names the versions it has (x-default: the French one, else the English one), an index names all
-// five, since every language has its own.
+// six, since every language has its own.
 
 /** Absolute URL of a path in a language. */
 export function absoluteUrl(path: string, locale: Locale): string {
@@ -29,7 +29,7 @@ export function sectionAlternates(path: string, locale: Locale) {
 }
 
 /** Open Graph's locale tag. */
-export const OG_LOCALE: Record<Locale, string> = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES', pt: 'pt_PT', it: 'it_IT' }
+export const OG_LOCALE: Record<Locale, string> = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES', pt: 'pt_PT', it: 'it_IT', de: 'de_DE' }
 
 /** The [locale] param, checked. */
 export function asLocale(value: string): Locale {

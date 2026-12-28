@@ -9,7 +9,7 @@ scenes, without touching the vehicle, and turns a render into short social video
 
 | Area | Routes | Notes |
 |---|---|---|
-| Marketing site | `/`, `/pricing`, `/features`, `/about`, `/contact`, `/book-a-demo`, `/blog`, `/guides`, `/guide`, `/help`, `/changelog`, `/legal/*`, `/unsubscribe` | French only, at `/`; `/en`, `/de`, `/es`, `/pt` redirect (308) to the French page until an edition is really translated |
+| Marketing site | `/`, `/pricing`, `/features`, `/about`, `/contact`, `/book-a-demo`, `/blog`, `/guides`, `/guide`, `/help`, `/changelog`, `/legal/*`, `/unsubscribe` | French at `/`; home, pricing, blog and guides also under `/en`, `/es`, `/pt`, `/it`, `/de`; the other pages are French only and their prefixed URLs redirect (307) to them |
 | Auth | `/signin`, `/signup`, `/check-email`, `/forgot-password`, `/reset-password` | Email + password (verification email) or Google; `?callbackUrl=` returns to the page asked for, `/signup?plan=` keeps the chosen plan |
 | Editor | `/app/editor` | Up to 5 photos per run, one request per photo, 1 credit per render; retouch; marketing kit |
 | Library / dashboard | `/app`, `/app/library` | Renders not downloaded within 30 days are purged |

@@ -75,7 +75,7 @@ Algunos consejos para un texto que se va a oír:
 - **Cuadrado**, para el feed de Instagram y Facebook.
 - **Horizontal**, para YouTube, Facebook o tu web.
 
-La voz habla el idioma de tu texto: español, francés, inglés, portugués o italiano. Muchos vídeos se ven sin sonido en las redes: por eso la frase sigue en pantalla mientras la voz la dice. La guía de [formatos de fotos para redes sociales](/es/guides/formato-fotos-coche-redes-sociales) completa el tema.
+La voz habla el idioma de tu texto: español, francés, inglés, portugués, italiano o alemán. Muchos vídeos se ven sin sonido en las redes: por eso la frase sigue en pantalla mientras la voz la dice. La guía de [formatos de fotos para redes sociales](/es/guides/formato-fotos-coche-redes-sociales) completa el tema.
 
 > **Desde el terreno** Escucha el vídeo entero antes de publicarlo. Una potencia equivocada pasa desapercibida al leer, mucho menos cuando una voz la pronuncia.
 

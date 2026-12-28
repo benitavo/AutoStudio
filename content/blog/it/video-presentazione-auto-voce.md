@@ -75,7 +75,7 @@ Qualche consiglio per un testo che verrà ascoltato:
 - **Quadrato**, per il feed di Instagram e Facebook.
 - **Orizzontale**, per YouTube, Facebook o il tuo sito.
 
-La voce parla la lingua del tuo testo: italiano, francese, inglese, spagnolo o portoghese. Molti video sui social si guardano senza audio: per questo la frase resta sullo schermo mentre la voce la dice. La guida ai [formati delle foto per i social](/it/guides/formato-foto-auto-social) completa l'argomento.
+La voce parla la lingua del tuo testo: italiano, francese, inglese, spagnolo, portoghese o tedesco. Molti video sui social si guardano senza audio: per questo la frase resta sullo schermo mentre la voce la dice. La guida ai [formati delle foto per i social](/it/guides/formato-foto-auto-social) completa l'argomento.
 
 > **Dal campo** Ascolta il video per intero prima di pubblicarlo. Una potenza sbagliata passa inosservata alla lettura, molto meno quando una voce la pronuncia.
 

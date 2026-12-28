@@ -1,13 +1,13 @@
 import { defineRouting } from 'next-intl/routing'
 
-// French at the root, the other languages under their prefix (/en, /es, /pt, /it). Translated:
+// French at the root, the other languages under their prefix (/en, /es, /pt, /it, /de). Translated:
 // the home page, the pricing, sign-up and sign-in, the app, the blog and the photo guides (each
 // language has its own articles, content/blog/<locale> and content/guides/<locale>). The legal
 // pages and the other inner pages are written in French only: their prefixed URLs redirect to the
 // French page (middleware.ts).
-// /de existed once, untranslated, and redirects for good (RETIRED_LOCALES there).
+// /de existed once, untranslated, and redirected for good until 2026-12-28, when it was written.
 export const routing = defineRouting({
-  locales: ['fr', 'en', 'es', 'pt', 'it'],
+  locales: ['fr', 'en', 'es', 'pt', 'it', 'de'],
   defaultLocale: 'fr',
   localePrefix: 'as-needed',
   // An unprefixed URL is French for everyone, whatever the browser's language: redirecting a
@@ -22,7 +22,7 @@ export const routing = defineRouting({
 
 export type Locale = (typeof routing.locales)[number]
 
-export const LOCALE_NAMES: Record<Locale, string> = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português', it: 'Italiano' }
+export const LOCALE_NAMES: Record<Locale, string> = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português', it: 'Italiano', de: 'Deutsch' }
 
 /** The marketing pages that exist in every language. */
 export const TRANSLATED_PATHS: readonly string[] = ['/', '/pricing']
@@ -40,7 +40,7 @@ export function isTranslatedPath(path: string): boolean {
 
 /** '/es/pricing' → ['es', '/pricing'], '/pricing' → ['fr', '/pricing']. */
 export function splitLocale(pathname: string): [Locale, string] {
-  const m = pathname.match(/^\/(en|es|pt|it)(?=\/|$)/)
+  const m = pathname.match(/^\/(en|es|pt|it|de)(?=\/|$)/)
   return m ? [m[1] as Locale, pathname.slice(m[0].length) || '/'] : ['fr', pathname]
 }
 

@@ -77,7 +77,7 @@ Pour partir d'un texte déjà structuré, voir nos [modèles de script](/guides/
 - **Carré**, pour le fil d'Instagram et de Facebook.
 - **Paysage**, pour YouTube, Facebook ou votre site.
 
-La voix parle la langue de votre texte : français, anglais, espagnol, portugais ou italien. Beaucoup de vidéos sont regardées sans le son sur les réseaux : c'est pourquoi la phrase reste affichée pendant que la voix la dit. Notre article sur [les réseaux sociaux d'une concession](/blog/reseaux-sociaux-concession-automobile) propose un rythme de publication.
+La voix parle la langue de votre texte : français, anglais, espagnol, portugais, italien ou allemand. Beaucoup de vidéos sont regardées sans le son sur les réseaux : c'est pourquoi la phrase reste affichée pendant que la voix la dit. Notre article sur [les réseaux sociaux d'une concession](/blog/reseaux-sociaux-concession-automobile) propose un rythme de publication.
 
 > **Retour de terrain** Écoutez la vidéo en entier avant de la publier. Une puissance fausse passe inaperçue à la lecture, beaucoup moins quand une voix la prononce.
 

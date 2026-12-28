@@ -2,7 +2,7 @@
 
 SaaS de photos de véhicules par IA pour concessionnaires : la photo d'une voiture du stock reçoit
 l'un des 4 décors de référence (studio, showroom…) sans que le véhicule change, puis retouches et
-vidéos pour les réseaux. Site en français (`/`) et en anglais, espagnol, portugais, italien
+vidéos pour les réseaux. Site en français (`/`) et en anglais, espagnol, portugais, italien, allemand
 (accueil, tarifs, connexion, application), éditeur basé au Portugal (pages légales). Dépôt :
 `benitavo/AutoStudio` ; sa branche `main` est déployée sur Vercel. Même socle technique que Florelis
 (`benitavo/Verdia`, rendus de jardins), dont les correctifs génériques ont été repris le 21/11/2026
@@ -49,7 +49,7 @@ y redirige.
 | `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
 | `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
 | `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; un fond par angle pour chaque décor, choisi selon le côté photographié ; logo du client entier, à l'endroit et visible sur chaque mur |
-| `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les quatre langues ; formules annuelles et Mini (prix, crédits, clés de période) |
+| `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les cinq langues ; formules annuelles et Mini (prix, crédits, clés de période) |
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, 7 vues d'intérieur, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
@@ -61,8 +61,8 @@ y redirige.
 ## Architecture
 
 - `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
-  `/unsubscribe`. Accueil et tarifs aussi sous `/en`, `/es`, `/pt`, `/it` ; le reste n'existe
-  qu'en français et y redirige, `/de` est retiré (`middleware.ts`, `TRANSLATED_PATHS` dans
+  `/unsubscribe`. Accueil et tarifs aussi sous `/en`, `/es`, `/pt`, `/it`, `/de` (allemand
+  depuis le 28/12/2026), comme le blog et les guides ; le reste n'existe qu'en français et y redirige (`middleware.ts`, `TRANSLATED_PATHS` dans
   `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
   vers les pages françaises, l'accueil les guides et les avis.
   Photos guidées et vidéo de présentation : sections partagées par l'accueil et les fonctionnalités
@@ -189,7 +189,7 @@ y redirige.
 
 - Commentaires de code en anglais, messages de commit en français. Expliquer le pourquoi.
 - Textes de l'interface, accueil compris : `tr('Texte français')` (`useTr()` côté client,
-  `await getTr()` côté serveur, `src/i18n/`), traduit dans `messages/ui/{en,es,pt,it}.json` ; un
+  `await getTr()` côté serveur, `src/i18n/`), traduit dans `messages/ui/{en,es,pt,it,de}.json` ; un
   texte rangé dans une liste puis traduit par `tr(variable)` est marqué `trKey('…')`. Les
   `messages/*.json` à clés next-intl restent vides. Après tout texte ajouté :
   `npm run check:translations`, qui refuse un texte sans traduction.

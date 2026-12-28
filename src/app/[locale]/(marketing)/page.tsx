@@ -32,7 +32,7 @@ import { fr } from '@/lib/typo'
 // more cars, the presentation video, the dealer's own showroom and the batch, then a slot to book, prices, questions, guides and a last
 // call over a showroom. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
-// every language (/en, /es, /pt, /it): its texts go through tr(), and the blocks about pages
+// every language (/en, /es, /pt, /it, /de): its texts go through tr(), and the blocks about pages
 // written in French only (the guides) or in French words (the reviews) show on the French one.
 export const revalidate = 60
 

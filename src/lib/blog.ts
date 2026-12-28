@@ -96,6 +96,7 @@ export const CALLOUT_LABEL: Record<Locale, string> = {
   es: 'Desde el terreno',
   pt: 'No terreno',
   it: 'Dal campo',
+  de: 'Aus der Praxis',
 }
 
 /** The H2 that opens an article's questions (rendered as a FAQ, and as FAQPage data), by language. */
@@ -105,6 +106,7 @@ export const FAQ_HEADING: Record<Locale, string> = {
   es: 'Preguntas frecuentes',
   pt: 'Perguntas frequentes',
   it: 'Domande frequenti',
+  de: 'Häufige Fragen',
 }
 
 function isCalloutTerrain(node: RootContent, locale: Locale): node is Blockquote {

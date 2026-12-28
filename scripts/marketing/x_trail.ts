@@ -73,4 +73,15 @@ export const EXAMPLES: Record<string, { logo: [title: string, subtitle: string];
       ['Console centrale con selettore e tasti di scelta rapida.', 'Allestimento NISMO, 18.500 chilometri, unico proprietario.', 'Vieni a vederlo in concessionaria.'],
     ],
   },
+  de: {
+    logo: ['IHR AUTOHAUS', 'Gebrauchtwagen'],
+    lines: [
+      ['Das ist der Nissan X-Trail von 2025, vierte Generation.'],
+      ['Breiter schwarzer Kühlergrill und schmale Scheinwerfer.'],
+      ['Sein Benzin-Hybridantrieb leistet 213 PS.'],
+      ['Automatikgetriebe und e-4ORCE Allradantrieb.'],
+      ['Waagerechte Rückleuchten und eine steile Heckklappe.'],
+      ['Mittelkonsole mit Wählhebel und Direkttasten.', 'NISMO-Ausstattung, 18.500 Kilometer, erste Hand.', 'Erleben Sie ihn bei uns im Autohaus.'],
+    ],
+  },
 }

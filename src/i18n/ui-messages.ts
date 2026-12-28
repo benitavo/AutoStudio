@@ -8,6 +8,7 @@ export async function loadUiMessages(locale: Locale): Promise<UiMessages> {
     case 'es': return (await import('../../messages/ui/es.json')).default
     case 'pt': return (await import('../../messages/ui/pt.json')).default
     case 'it': return (await import('../../messages/ui/it.json')).default
+    case 'de': return (await import('../../messages/ui/de.json')).default
     default: return {}
   }
 }

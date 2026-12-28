@@ -22,7 +22,7 @@ export interface Vehicle {
   highlights?: string
 }
 
-const LANGUAGE: Record<Locale, string> = { fr: 'French', en: 'British English', es: 'European Spanish', pt: 'European Portuguese', it: 'Italian' }
+const LANGUAGE: Record<Locale, string> = { fr: 'French', en: 'British English', es: 'European Spanish', pt: 'European Portuguese', it: 'Italian', de: 'German' }
 
 const SCHEMA = {
   type: 'OBJECT',

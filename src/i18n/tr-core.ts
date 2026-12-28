@@ -22,7 +22,7 @@ export function trKey<T extends string>(french: T): T {
   return french
 }
 
-export const INTL: Record<Locale, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', pt: 'pt-PT', it: 'it-IT' }
+export const INTL: Record<Locale, string> = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', pt: 'pt-PT', it: 'it-IT', de: 'de-DE' }
 
 export function makeTr(locale: Locale, messages: UiMessages): Tr {
   const tr = (french: string, args?: readonly unknown[]) => {

@@ -75,7 +75,7 @@ Alguns conselhos para um texto que vai ser ouvido:
 - **Quadrado**, para o feed do Instagram e do Facebook.
 - **Horizontal**, para o YouTube, o Facebook ou o seu site.
 
-A voz fala a língua do seu texto: português, francês, inglês, espanhol ou italiano. Muitos vídeos são vistos sem som nas redes: é por isso que a frase fica no ecrã enquanto a voz a diz. O guia dos [formatos de fotografias para redes sociais](/pt/guides/formato-fotos-carro-redes-sociais) completa o tema.
+A voz fala a língua do seu texto: português, francês, inglês, espanhol, italiano ou alemão. Muitos vídeos são vistos sem som nas redes: é por isso que a frase fica no ecrã enquanto a voz a diz. O guia dos [formatos de fotografias para redes sociais](/pt/guides/formato-fotos-carro-redes-sociais) completa o tema.
 
 > **No terreno** Ouça o vídeo inteiro antes de o publicar. Uma potência errada passa despercebida na leitura, muito menos quando uma voz a pronuncia.
 
