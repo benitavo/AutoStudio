@@ -1,5 +1,5 @@
 ---
-title: "Vender un coche eléctrico de segunda mano: lo que el comprador quiere ver"
+title: "Vender un coche eléctrico usado: lo que el comprador quiere ver"
 description: "Estado de la batería, puerto de carga, cables, autonomía: qué mostrar y cómo fotografiarlo para vender un coche eléctrico de segunda mano."
 slug: vender-coche-electrico-segunda-mano
 ref: used-ev
