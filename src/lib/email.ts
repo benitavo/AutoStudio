@@ -103,7 +103,7 @@ function layout(content: string, lang = 'fr'): string {
       <table width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;table-layout:fixed">
         <!-- Logo -->
         <tr><td style="padding-bottom:24px;text-align:center">
-          <span style="font-size:22px;font-weight:700;color:#14161A;letter-spacing:-0.5px">VirtuAuto <span style="color:#10B26F">IA.</span></span>
+          <span style="font-size:22px;font-weight:700;color:#14161A;letter-spacing:-0.5px">VirtuAuto<span style="color:#10B26F">.</span></span>
         </td></tr>
         <!-- Card -->
         <tr><td style="background:#ffffff;border-radius:16px;padding:36px 24px;border:1px solid rgba(20,22,26,0.07)">

@@ -13,7 +13,7 @@ chose : dépôt GitHub, adresse de contact (tant que la nouvelle n'existe pas),
 `PURPOSE` de `unsubscribe.ts` (liens déjà envoyés), application et secret Modal, bases IndexedDB des
 brouillons, base locale ; `BrandStorageMigration` reprend ce que les navigateurs gardaient sous
 l'ancien nom. Domaine du site : `www.myvirtuauto.com` (réglé sur Vercel) ; `www.autostudio-app.com`
-répond encore.
+y redirige.
 
 ## Règles absolues
 
@@ -68,7 +68,7 @@ répond encore.
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
   FAQ partagés dans `src/components/site/` ; notes en italique, flèches, rendu annoté et zone de
   dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le
-  14/12/2026). Logo « VirtuAuto IA. » (`src/components/Logo.tsx`, SVG, 27/12/2026). Règles
+  14/12/2026). Logo « VirtuAuto. » (`src/components/Logo.tsx`, SVG, 28/12/2026). Règles
   visuelles : DESIGN.md ; origine des images : ASSETS.md (jamais d'avis, de logo client ni de
   chiffre inventé).
 - `scripts/marketing/` : images du site (`render.ts` avec registre et plafond de dépense Gemini,
