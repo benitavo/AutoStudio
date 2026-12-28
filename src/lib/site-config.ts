@@ -47,8 +47,9 @@ const configuredContact = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim()
 export const CONTACT_EMAIL =
   configuredContact && configuredContact.toLowerCase() !== RETIRED_CONTACT_EMAIL ? configuredContact : 'myvirtuauto@gmail.com'
 
-// Booking calendar embedded on the landing page; the section is hidden while it is unset.
-export const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL || ''
+// Booking page opened from /book-a-demo. It belongs to VirtuAuto's own Calendly account
+// (myvirtuauto@gmail.com), never to Florelis': bookings and notifications must reach this inbox.
+export const CALENDLY_URL = process.env.NEXT_PUBLIC_CALENDLY_URL?.trim() || 'https://calendly.com/myvirtuauto/30min'
 
 // Server-only. The Google provider and its "Continuer avec Google" buttons exist only once the
 // OAuth client is configured, rather than offering a button that fails on click.

@@ -87,7 +87,7 @@ Facultatives :
 | `SHOTSTACK_API_KEY` | Vidéos du kit marketing. |
 | `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` | Statistiques. Le serveur n'envoie qu'en production Vercel. |
 | `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`, `FACEBOOK_DOMAIN_VERIFICATION` | Meta. |
-| `NEXT_PUBLIC_CALENDLY_URL` | Prise de rendez-vous sur l'accueil (masquée sans elle). |
+| `NEXT_PUBLIC_CALENDLY_URL` | Page de rendez-vous ouverte depuis `/book-a-demo`. Par défaut : le Calendly de VirtuAuto, `calendly.com/myvirtuauto/30min` (compte `myvirtuauto@gmail.com`, distinct de celui de Florelis). |
 | `LEGAL_PUBLICATION_DIRECTOR` | Directeur de la publication, si ce n'est pas l'exploitant (par défaut : `LEGAL_OWNER_NAME`). |
 | `VEHICLE_PROTECTION_URL`, `VEHICLE_PROTECTION_TOKEN` | Service GPU qui remet la voiture photographiée dans le rendu ([vehicle-protection.md](vehicle-protection.md)). À n'activer qu'après le banc d'essai décrit là-bas. |
 
