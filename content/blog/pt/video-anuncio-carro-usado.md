@@ -4,7 +4,7 @@ description: "Um vídeo de volta à viatura no anúncio de carro usado: quando v
 slug: video-anuncio-carro-usado
 ref: listing-video
 date: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-28
 author: Antoine R.
 authorRole: Fundador da VirtuAuto
 category: Fotografia e anúncios
@@ -79,7 +79,7 @@ Um comentário curto e factual pode ajudar ("aqui o livro de revisões, aqui os 
 
 Se as fotografias do anúncio foram colocadas num cenário de showroom, e o vídeo foi gravado no parque, o comprador vê dois sítios diferentes. Não é um problema, desde que a viatura seja a mesma e o anúncio diga que o cenário das fotografias foi gerado. O vídeo funciona até como confirmação: mostra a viatura real, no sítio real.
 
-O VirtuAuto trata fotografias, não vídeos: substitui o fundo das vistas exteriores e mantém a viatura idêntica. O vídeo fica como foi gravado.
+O VirtuAuto não altera um vídeo filmado: este fica como foi gravado. Pode, no entanto, criar um [vídeo de apresentação](/pt/blog/video-apresentacao-carro-voz) de 15 a 25 segundos a partir das suas imagens, com as características no ecrã e uma voz, se quiser.
 
 ## Onde publicar o vídeo
 
@@ -99,7 +99,7 @@ Não. As fotografias são o que o comprador vê primeiro e o que permite compara
 Não é indispensável. Com movimentos lentos, braços junto ao corpo e a estabilização do telemóvel ativada, o resultado é suficiente para um anúncio.
 
 **O VirtuAuto faz vídeos?**
-Não. O VirtuAuto trata fotografias: substitui o fundo das vistas exteriores e mantém a viatura idêntica. O vídeo grava-se à parte, com o telemóvel.
+A volta à viatura grava-se com o telemóvel. O VirtuAuto cria outro tipo de vídeo: uma apresentação curta a partir das suas imagens, com música e, em opção, as características lidas por uma voz.
 
 **Devo mostrar o motor a trabalhar?**
 Se for possível em segurança, sim: o arranque e o tablier com os avisos a apagarem-se respondem a perguntas frequentes dos compradores.

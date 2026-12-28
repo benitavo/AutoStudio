@@ -46,7 +46,7 @@ Le grand angle d'un smartphone déforme ce qui est proche : photographiée de pr
 - **Le profil** : bien perpendiculaire, objectif au milieu de la voiture. C'est la vue qui montre la longueur et l'état des bas de caisse.
 - **L'avant et l'arrière de face** : utiles pour un utilitaire ou pour montrer un état impeccable, moins indispensables sur une citadine.
 
-Sur toutes ces vues, gardez la même hauteur et la même distance : une série homogène fait plus professionnel.
+Sur toutes ces vues, gardez la même hauteur et la même distance : une série homogène fait plus professionnel. Pour la répéter d'une voiture à l'autre, les photos guidées de VirtuAuto affichent un gabarit pour chacun des [7 angles du tour de la voiture](/guides/angles-photo-voiture-photos-guidees).
 
 ## Les vues intérieures et les détails
 

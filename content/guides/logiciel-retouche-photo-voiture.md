@@ -79,7 +79,7 @@ Certaines solutions combinent prise de vue guidée (application qui indique les 
 
 ## Et la vidéo ?
 
-Les réseaux sociaux demandent de plus en plus de vidéos courtes. Certains outils, dont VirtuAuto avec son kit marketing, créent des vidéos à partir d'un rendu. Notre article sur [les réseaux sociaux pour une concession](/blog/reseaux-sociaux-concession-automobile) donne le contexte.
+Les réseaux sociaux demandent de plus en plus de vidéos courtes. Certains outils, dont VirtuAuto, créent des vidéos à partir de vos rendus, avec le texte et la voix en option : voir [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix). Notre article sur [les réseaux sociaux pour une concession](/blog/reseaux-sociaux-concession-automobile) donne le contexte.
 
 ## Questions fréquentes
 

@@ -1,11 +1,11 @@
 ---
 title: "Guide utilisateur"
-description: "Guide complet pour utiliser VirtuAuto : photographier le véhicule, importer les photos, choisir un décor, générer et vérifier le rendu, retoucher, créer le kit marketing, gérer ses crédits."
+description: "Guide complet pour utiliser VirtuAuto : photographier le véhicule, importer les photos, choisir un décor, générer et vérifier le rendu, retoucher, créer une vidéo avec voix, gérer ses crédits."
 slug: guide
 canonical: /guide
 ogDescription: "Tout ce qu'il faut savoir pour transformer les photos de votre parc en photos d'annonce au décor professionnel, de la prise de vue au téléchargement."
-updated: 2026-11-23
-readingTime: 10
+updated: 2026-12-28
+readingTime: 12
 toc:
   - { id: premiers-pas, label: "Premiers pas" }
   - { id: photographier, label: "Bien photographier le véhicule" }
@@ -15,6 +15,7 @@ toc:
   - { id: generation, label: "Générer et vérifier le rendu" }
   - { id: retouche, label: "Retoucher un rendu" }
   - { id: kit-marketing, label: "Le kit marketing" }
+  - { id: video-presentation, label: "La vidéo de présentation" }
   - { id: brand-kit, label: "Votre kit de marque" }
   - { id: export, label: "Télécharger et conserver" }
   - { id: credits, label: "Crédits et abonnement" }
@@ -54,6 +55,17 @@ Le décor change, la prise de vue reste la vôtre : la qualité du rendu dépend
 - **Plaque :** si vous masquez les plaques, posez votre cache aux couleurs de la concession **avant** la photo : il sera conservé sur le rendu.
 
 > **Astuce** — Le décor d'origine n'a pas d'importance : un parking encombré ou une rue passante donnent d'aussi bons résultats qu'un mur propre, tant que le véhicule est entièrement visible et bien éclairé.
+
+### Les photos guidées
+
+Sur votre téléphone, l'éditeur propose les **photos guidées**. Choisissez l'extérieur, l'intérieur ou les deux :
+
+- **7 angles extérieurs** : face avant, 3/4 avant gauche, profil gauche, 3/4 arrière gauche, face arrière, 3/4 arrière droit, 3/4 avant droit ;
+- **7 vues intérieures** : cockpit côté conducteur, compteur, écran et console centrale, places arrière, planche de bord, coffre ouvert, cockpit côté passager.
+
+À chaque étape, un gabarit s'affiche sur l'image de l'appareil photo et un plan montre où vous tenir. Ici, le téléphone se tient **à hauteur de poitrine**, à l'horizontale. S'il communique son inclinaison, un message signale qu'il est trop haut, trop bas ou penché. Chaque vue peut être passée ou reprise.
+
+En détail : [le tour de la voiture en 7 photos](/guides/angles-photo-voiture-photos-guidees) et [les 7 vues intérieures](/guides/photos-interieur-voiture-photos-guidees).
 
 Pour la séquence complète des photos d'une annonce : [les clichés qui font vendre un VO, dans le bon ordre](/blog/photos-annonce-vo-ordre-des-cliches).
 
@@ -143,7 +155,20 @@ Le kit propose aussi un **texte de publication** prêt à copier, généré grat
 
 ---
 
-## 9. Votre kit de marque {#brand-kit}
+## 9. La vidéo de présentation {#video-presentation}
+
+La page **Vidéo** réunit les rendus d'une même voiture dans une vidéo de 15 à 25 secondes.
+
+1. **Les photos :** de 1 à 7 rendus dans le même décor, dans l'ordre où ils passeront à l'écran.
+2. **Le format et le son :** vertical, carré ou paysage, avec une musique libre de droits que vous pouvez retirer.
+3. **Le texte, en option :** choisissez la marque, le modèle et l'année. VirtuAuto propose un texte sur les caractéristiques du modèle, que vous corrigez ou remplacez. Vérifiez les chiffres : ils varient selon la version.
+4. **La voix :** une voix de synthèse lit ce texte dans la langue où il est écrit. Elle se retire d'un clic.
+
+Le coût en crédits est affiché sur le bouton avant de lancer. La vidéo est aussi enregistrée dans vos rendus. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
+
+---
+
+## 10. Votre kit de marque {#brand-kit}
 
 La page **Kit de marque** enregistre l'identité de votre établissement :
 
@@ -159,7 +184,7 @@ Dans l'éditeur, la carte **Votre logo** ajoute le logo de votre kit de marque s
 
 ---
 
-## 10. Télécharger et conserver {#export}
+## 11. Télécharger et conserver {#export}
 
 Téléchargez vos rendus depuis l'éditeur ou depuis la **bibliothèque**, qui regroupe toutes vos générations.
 
@@ -169,7 +194,7 @@ Lorsque vous publiez un rendu, accompagnez l'annonce d'une mention indiquant que
 
 ---
 
-## 11. Crédits et abonnement {#credits}
+## 12. Crédits et abonnement {#credits}
 
 Chaque action IA consomme des crédits : 1 par rendu, 1 par retouche, 1 par format vidéo du kit marketing.
 
@@ -182,7 +207,7 @@ Les tarifs et volumes à jour sont sur la page [Tarifs](/pricing). Depuis la pag
 
 ---
 
-## 12. Vos données {#donnees}
+## 13. Vos données {#donnees}
 
 - vos photos sont transmises de manière sécurisée au service d'IA (Google Gemini) uniquement pour produire les rendus demandés ;
 - elles ne sont pas utilisées pour entraîner des modèles ;
@@ -193,7 +218,7 @@ Le détail est dans la [politique de confidentialité](/legal/privacy).
 
 ---
 
-## 13. FAQ {#faq}
+## 14. FAQ {#faq}
 
 **Combien de temps prend une génération ?**
 De quelques secondes à environ une minute par photo, toutes les photos d'un même lot étant traitées en parallèle.
@@ -211,7 +236,7 @@ Le crédit est remboursé automatiquement. Vous pouvez relancer la génération 
 JPG, PNG, WebP et HEIC, jusqu'à 20 Mo par photo. Une photo de smartphone récent, prise en lumière douce, suffit largement.
 
 **Faut-il remplacer le fond des photos d'intérieur ?**
-Non. Les photos d'habitacle, de compteur, de pneus et de défauts doivent rester des photos réelles : ce sont elles qui prouvent l'état du véhicule.
+Ce n'est pas nécessaire. En option, l'éditeur peut remplacer ce qu'on voit par les vitres par le décor choisi, pour un crédit par photo ; l'habitacle, lui, doit rester identique. Les photos de compteur, de pneus et de défauts restent des photos réelles : ce sont elles qui prouvent l'état du véhicule.
 
 **Puis-je résilier mon abonnement à tout moment ?**
 Oui, directement depuis la page Abonnement, sans engagement de durée ni frais de résiliation.

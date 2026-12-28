@@ -59,7 +59,7 @@ Les iPhone enregistrent par défaut en HEIC, un format plus léger que le JPG. C
 ## Tenir le téléphone
 
 - **À deux mains**, coudes près du corps.
-- **Activez la grille** pour garder l'horizon droit.
+- **Activez la grille** pour garder l'horizon droit, ou utilisez les [photos guidées](/guides/angles-photo-voiture-photos-guidees), qui signalent un téléphone penché.
 - **Accroupissez-vous** pour être à hauteur de phare : c'est le réglage qui change le plus le résultat. Le détail des angles est dans le guide du [meilleur angle photo voiture](/guides/meilleur-angle-photo-voiture).
 - **Par faible lumière**, posez le téléphone sur un appui plutôt que de monter la sensibilité.
 

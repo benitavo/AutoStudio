@@ -11,7 +11,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/photo-interieur-voiture.webp
 image_alt: "Berline blanche garée sur un parc de véhicules d'occasion"
-image_legende: "Une photo d'extérieur prise sur un parc (exemple généré pour la démonstration). L'intérieur se photographie toujours tel qu'il est : un remplacement de décor ne concerne que les vues extérieures."
+image_legende: "Une photo d'extérieur prise sur un parc (exemple généré pour la démonstration). L'habitacle, lui, se montre toujours tel qu'il est."
 ---
 
 L'acheteur qui a cliqué sur une annonce grâce à la photo extérieure va ensuite passer de longues secondes sur les photos de l'intérieur. C'est là qu'il conduira, qu'il installera sa famille, qu'il passera ses heures. Des photos d'intérieur claires et complètes rassurent ; des photos sombres ou absentes font douter.
@@ -68,7 +68,9 @@ Une tache sur un siège, un plastique rayé, un ciel de toit qui tombe : photogr
 
 ## L'intérieur et le décor
 
-Les outils de remplacement de décor comme VirtuAuto travaillent sur les vues extérieures : on change ce qu'il y a autour de la voiture. L'intérieur, lui, se montre tel qu'il est, et c'est très bien ainsi. Dans une annonce, une série extérieure dans un décor propre et une série intérieure prise sur place cohabitent sans problème.
+L'habitacle se montre tel qu'il est. Dans une annonce, une série extérieure dans un décor propre et une série intérieure prise sur place cohabitent sans problème. Si le parc se voit trop à travers les vitres, VirtuAuto peut, en option, remplacer cette seule partie par le décor des vues extérieures.
+
+Pour ne rien oublier, les photos guidées de VirtuAuto affichent un gabarit pour 7 vues, du cockpit au coffre : elles sont détaillées dans le guide des [7 photos guidées de l'intérieur](/guides/photos-interieur-voiture-photos-guidees).
 
 ## Dans quel ordre publier
 

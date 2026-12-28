@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/site-config'
 import { PageIntro } from '@/components/site/PageIntro'
 
 const TITLE = 'Nouveautés'
-const DESCRIPTION = "Les dernières évolutions de VirtuAuto : nouveaux décors, votre fond et votre logo, lots de photos, téléchargement groupé, kit vidéo."
+const DESCRIPTION = "Les dernières évolutions de VirtuAuto : photos guidées, vidéo de présentation avec voix, nouveaux décors, votre fond et votre logo."
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -15,6 +15,14 @@ export const metadata: Metadata = {
 
 // What changed for the people who use VirtuAuto, newest first (internal work is left out).
 const ENTRIES = [
+  {
+    date: '2026-12-27',
+    title: 'Photos guidées, dehors et dedans',
+    items: [
+      'Depuis votre téléphone, 7 angles autour de la voiture : un gabarit à l’écran, un plan pour savoir où vous tenir, et un message si le téléphone est trop haut, trop bas ou penché.',
+      '7 vues de l’intérieur, du cockpit au coffre. En option, le décor choisi remplace ce qu’on voit par les vitres.',
+    ],
+  },
   {
     date: '2026-12-26',
     title: 'Vidéo de présentation',
