@@ -120,7 +120,7 @@ test('un fond pour chaque angle : montré pour chaque décor, demandé pour chaq
   const angles = page.locator('[data-angles] img')
   await expect(angles).toHaveCount(8)
   for (const [name, slug] of [['Studio noir', 'studio-noir'], ['Showroom du soir', 'showroom-nuit']]) {
-    await page.getByRole('button', { name }).click()
+    await page.getByRole('button', { name, exact: true }).click()
     await expect(angles.first()).toHaveAttribute('src', new RegExp(slug))
     await angles.last().scrollIntoViewIfNeeded()
     for (const img of await angles.all()) {

@@ -1,5 +1,5 @@
 import sharp from 'sharp'
-import type { CarBackground } from './carBackgrounds'
+import type { AngledBackground } from './carBackgrounds'
 
 // The dealer's logo as a sign on the wall behind the car, when he asks for it. The rooms are 3D
 // models seen from known places (scripts/marketing/decor_views.py): each pixel of the sign is
@@ -33,7 +33,7 @@ const SPOTS: Record<string, Spot> = {
   'trois-quarts-avant-droit': { azimuth: 318, wall: '-y', along: 0 },
 }
 /** Height of the sign's centre, and its largest size: clear of the panelling, or of the studio's light. */
-const SIGN: Record<CarBackground['slug'], { z: number; width: number; height: number }> = {
+const SIGN: Record<AngledBackground['slug'], { z: number; width: number; height: number }> = {
   'showroom-lumiere': { z: 3.28, width: 3.4, height: 0.95 },
   'showroom-nuit': { z: 3.25, width: 3.4, height: 1.1 },
   'studio-blanc': { z: 3.0, width: 3.2, height: 1.1 },
@@ -78,7 +78,7 @@ function inkOf(rgba: Buffer) {
 /** The logo on the wall of a decor seen from one side of the car. Returns a JPEG. */
 export async function putLogoOnWall(room: Buffer, logo: Buffer, slug: string, view: string): Promise<Buffer> {
   const spot = SPOTS[view]
-  const sign = SIGN[slug as CarBackground['slug']]
+  const sign = SIGN[slug as AngledBackground['slug']]
   if (!spot || !sign) throw new Error(`Pas de mur pour le logo : ${slug}/${view}`)
 
   // Transparent margins off first, so the logo itself fills the sign (a plain colour stays: it is

@@ -10,7 +10,7 @@ import { trKey } from '@/i18n/tr-core'
 // are modelled in 3D after these four decors (scripts/marketing/decor_views.py). `image` is the
 // decor's own picture. `seamless`, a studio without walls or joints, keeps the parking clause, which
 // speaks of them, out of its prompt (carPrompts.ts).
-export const CAR_BACKGROUNDS = [
+const ANGLED = [
   {
     slug: 'showroom-lumiere',
     name: 'Showroom lumière',
@@ -49,7 +49,91 @@ export const CAR_BACKGROUNDS = [
   },
 ] as const
 
+// Added on 2026-12-29 from pictures Benoit chose. They exist as one picture only, three of them
+// outdoors, which the 3D rooms of decor_views.py cannot model: the model gets that picture, as it
+// gets a dealer's own background, whatever side the car is seen from. Their `example` is the city car
+// rendered in it by the product's prompt (render.ts citadine <slug> --tag=s1, 2026-12-29), the whole
+// render: not framed on the photo like the comparator's. They stay out of the site's examples and comparator
+// (carStyles.ts, showcase.ts), which show real renders in the four decors above.
+const SINGLE = [
+  {
+    slug: 'galerie-blanche',
+    name: 'Galerie blanche',
+    desc: 'Mur blanc arrondi, sol de béton clair, lumière douce',
+    image: '/background/galerie-blanche.jpg',
+    example: '/background/example-galerie-blanche.webp',
+    seamless: true,
+  },
+  {
+    slug: 'studio-sable',
+    name: 'Studio sable',
+    desc: 'Fond arrondi beige, lumière chaude et douce',
+    image: '/background/studio-sable.jpg',
+    example: '/background/example-studio-sable.webp',
+    seamless: true,
+  },
+  {
+    slug: 'studio-led',
+    name: 'Studio LED',
+    desc: 'Studio noir, lignes de lumière au plafond, sol brillant',
+    image: '/background/studio-led.jpg',
+    example: '/background/example-studio-led.webp',
+    seamless: false,
+  },
+  {
+    slug: 'hall-jardin',
+    name: 'Hall sur jardin',
+    desc: 'Grand hall, baies vitrées sur un jardin, bois clair',
+    image: '/background/hall-jardin.jpg',
+    example: '/background/example-hall-jardin.webp',
+    seamless: false,
+  },
+  {
+    slug: 'atelier-blanc',
+    name: 'Atelier blanc',
+    desc: 'Briques blanches, établi, grandes fenêtres sur la verdure',
+    image: '/background/atelier-blanc.jpg',
+    example: '/background/example-atelier-blanc.webp',
+    seamless: false,
+  },
+  {
+    slug: 'parvis-moderne',
+    name: 'Parvis moderne',
+    desc: 'Dalles de pierre devant un bâtiment vitré, en plein jour',
+    image: '/background/parvis-moderne.jpg',
+    example: '/background/example-parvis-moderne.webp',
+    seamless: false,
+  },
+  {
+    slug: 'parking-affaires',
+    name: 'Parking d’affaires',
+    desc: 'Parking arboré au pied d’immeubles de bureaux',
+    image: '/background/parking-affaires.jpg',
+    example: '/background/example-parking-affaires.webp',
+    seamless: false,
+  },
+  {
+    slug: 'terrasse-mer',
+    name: 'Terrasse vue mer',
+    desc: 'Terrasse de pierre claire face à la Méditerranée',
+    image: '/background/terrasse-mer.jpg',
+    example: '/background/example-terrasse-mer.webp',
+    seamless: false,
+  },
+] as const
+
+/** The decors with a picture for every side of the car (background/angles/<slug>/<view>.jpg). */
+export const ANGLED_BACKGROUNDS = ANGLED
+/** Every decor the editor offers. */
+export const CAR_BACKGROUNDS = [...ANGLED, ...SINGLE] as const
+
 export type CarBackground = (typeof CAR_BACKGROUNDS)[number]
+export type AngledBackground = (typeof ANGLED)[number]
+
+/** Whether this decor exists seen from every side of the car, or as one picture only. */
+export function hasAngles(slug: string): boolean {
+  return ANGLED.some(b => b.slug === slug)
+}
 
 // The decors offered until 2026-11-24. Renders made then still carry their slug: the video page
 // sorts the renders by decor and the library names it, so they are shown by name, not by slug.

@@ -4,8 +4,8 @@
 //   npm run check:backgrounds
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
-import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
-import { loadBackgroundReference } from '../src/lib/background-reference.server'
+import { ANGLED_BACKGROUNDS, CAR_BACKGROUNDS, hasAngles } from '../src/lib/carBackgrounds'
+import { loadBackgroundReference, loadSingleDecor } from '../src/lib/background-reference.server'
 import { CAR_VIEWS, chooseView, guidedFileName, viewFromReading, viewOfFileName } from '../src/lib/car-view'
 import { putLogoOnWall } from '../src/lib/logo-wall.server'
 import { GUIDED_SHOTS } from '../src/lib/guided-shots'
@@ -14,7 +14,7 @@ async function main() {
   assert.equal(CAR_VIEWS.length, 8)
 
   // Every picture exists, in 4:3 like the guided photos, and none is another one's copy.
-  for (const b of CAR_BACKGROUNDS) {
+  for (const b of ANGLED_BACKGROUNDS) {
     const seen = new Set<string>()
     for (const { id } of CAR_VIEWS) {
       const r = await loadBackgroundReference(b.slug, id)
@@ -30,7 +30,7 @@ async function main() {
   // half of the picture, and nothing else touched. Dark or light, it stands out from every wall.
   const flag = await sharp({ create: { width: 300, height: 100, channels: 4, background: '#e01010' } })
     .composite([{ input: { create: { width: 150, height: 100, channels: 4, background: '#1010e0' } }, left: 150, top: 0 }]).png().toBuffer()
-  for (const b of CAR_BACKGROUNDS) for (const { id } of CAR_VIEWS) {
+  for (const b of ANGLED_BACKGROUNDS) for (const { id } of CAR_VIEWS) {
     const room = Buffer.from((await loadBackgroundReference(b.slug, id)).base64, 'base64')
     const { data, info } = await sharp(await putLogoOnWall(room, flag, b.slug, id)).raw().toBuffer({ resolveWithObject: true })
     const before = await sharp(room).raw().toBuffer()
@@ -49,6 +49,19 @@ async function main() {
     assert.ok(Math.min(...seen.red) > 5 && Math.max(...seen.blue) < info.width - 5, `${at} : logo dans le cadre`)
     assert.equal(strays, 0, `${at} : le reste du décor intact`)
   }
+
+  // The decors with one picture only: a JPEG, big enough, sent alone; never asked for by side.
+  const single = CAR_BACKGROUNDS.filter(b => !hasAngles(b.slug))
+  assert.ok(single.length >= 8)
+  for (const b of single) {
+    const r = await loadSingleDecor(b.slug)
+    const { width = 0, format } = await sharp(Buffer.from(r.base64, 'base64')).metadata()
+    assert.equal(format, 'jpeg', b.slug)
+    assert.ok(width >= 1200, `${b.slug} : ${width}`)
+    await assert.rejects(loadBackgroundReference(b.slug, 'avant'))
+  }
+  for (const b of ANGLED_BACKGROUNDS) await assert.rejects(loadSingleDecor(b.slug))
+  await assert.rejects(loadSingleDecor('inconnu'))
 
   await assert.rejects(loadBackgroundReference('inconnu', 'avant'))
   await assert.rejects(loadBackgroundReference('studio-noir', '../../secret'))

@@ -22,8 +22,8 @@ import path from 'node:path'
 import dotenv from 'dotenv'
 import sharp from 'sharp'
 import { buildBackgroundSwapPrompt, buildRetouchPrompt } from '../../src/lib/carPrompts'
-import { CAR_BACKGROUNDS } from '../../src/lib/carBackgrounds'
-import { loadBackgroundReference } from '../../src/lib/background-reference.server'
+import { CAR_BACKGROUNDS, hasAngles } from '../../src/lib/carBackgrounds'
+import { loadBackgroundReference, loadSingleDecor } from '../../src/lib/background-reference.server'
 import { isCarView } from '../../src/lib/car-view'
 
 dotenv.config({ quiet: true })
@@ -34,9 +34,10 @@ const LEDGER = path.join(HERE, 'gemini-ledger.json')
 const OUT = path.join(HERE, 'renders')
 /** The budgets the user gave (3 EUR on 2026-11-22, +1.50 EUR on 2026-11-24, 3.80 EUR spent by then,
  *  +1.50 EUR on 2026-12-13 for the site redesign, +2 EUR on 2026-12-14 for the perspective fix and
- *  the croquis redesign, 4.30 EUR spent by then), with a margin kept back. */
-const BUDGET_EUR = 6.3
-const STOP_AT_EUR = 6.2
+ *  the croquis redesign, 4.30 EUR spent by then), with a margin kept back; +0.60 EUR on 2026-12-29
+ *  for the editor examples of the eight single-picture decors, 6.16 EUR spent by then. */
+const BUDGET_EUR = 6.76
+const STOP_AT_EUR = 6.76
 /** Cautious: Florelis measured about 0.05 EUR per image with the previous model; the newer one is cheaper. */
 const EST_EUR_PER_IMAGE = 0.05
 
@@ -108,8 +109,9 @@ async function main() {
     // The product's prompt for this background: a seamless studio's leaves walls out.
     { text: buildBackgroundSwapPrompt(undefined, !decorFile && CAR_BACKGROUNDS.find(b => b.slug === decor)?.seamless ? 'seamless' : 'walls') },
     { inline_data: { mime_type: 'image/jpeg', data: await jpegBase64(carFile) } },
-    // A preset goes as the product sends it: seen from the side the car is photographed from (--view=).
-    { inline_data: { mime_type: 'image/jpeg', data: decorFile ? await jpegBase64(decorFile) : (await loadBackgroundReference(decor, view)).base64 } },
+    // A preset goes as the product sends it: seen from the side the car is photographed from (--view=),
+    // or its one picture for a decor that has no angles.
+    { inline_data: { mime_type: 'image/jpeg', data: decorFile ? await jpegBase64(decorFile) : hasAngles(decor) ? (await loadBackgroundReference(decor, view)).base64 : (await loadSingleDecor(decor)).base64 } },
   ]
   const generationConfig: Record<string, unknown> = { responseModalities: ['IMAGE', 'TEXT'], imageConfig: { aspectRatio: '4:3', ...(size ? { imageSize: size } : {}) } }
 

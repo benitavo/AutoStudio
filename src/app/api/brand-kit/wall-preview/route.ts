@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { getWorkspaceSummary } from '@/lib/workspace-summary'
 import { getDefaultBrandKit } from '@/lib/brand-kit'
-import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
+import { ANGLED_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { isCarView } from '@/lib/car-view'
 import { loadBackgroundReference } from '@/lib/background-reference.server'
 import { loadLogo } from '@/lib/logo-overlay.server'
@@ -16,7 +16,7 @@ export async function GET(req: NextRequest) {
   if (!session?.user?.id) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
   const decor = req.nextUrl.searchParams.get('decor') ?? ''
   const view = req.nextUrl.searchParams.get('view')
-  if (!CAR_BACKGROUNDS.some(b => b.slug === decor) || !isCarView(view)) {
+  if (!ANGLED_BACKGROUNDS.some(b => b.slug === decor) || !isCarView(view)) {
     return NextResponse.json({ error: 'Fond invalide.' }, { status: 400 })
   }
   const summary = await getWorkspaceSummary(session.user.id, session.user.email, session.user.name)

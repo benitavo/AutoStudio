@@ -6,14 +6,15 @@ import Image from 'next/image'
 import {
   Upload, Loader2, Download, ArrowLeft, Sparkles,
   Wand2, RefreshCw, Palette, Send, X, Clapperboard, Film, Check, Plus,
-  ImagePlus, BadgeCheck, HelpCircle, FolderDown, Camera,
+  ImagePlus, BadgeCheck, HelpCircle, FolderDown, Camera, ZoomIn,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { MAX_PHOTOS as MAX_VIDEO_PHOTOS, MIN_PHOTOS as MIN_VIDEO_PHOTOS } from '@/lib/presentation-video/plan'
-import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
+import { CAR_BACKGROUNDS, hasAngles } from '@/lib/carBackgrounds'
 import { downloadRender, markDownloaded } from '@/lib/download-file'
 import { bulkDownload } from '@/lib/bulk-download'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
+import { DecorZoom } from '@/components/app/DecorZoom'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { DictationButton, appendDictation } from '@/components/app/Dictation'
 import { EditorTour } from '@/components/app/EditorTour'
@@ -166,6 +167,8 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
   const [files, setFiles]                    = useState<File[]>([])
   const [previews, setPreviews]              = useState<string[]>([])
   const [backgroundSlug, setBackgroundSlug]  = useState<BackgroundChoice>(CAR_BACKGROUNDS[0].slug)
+  // The decor shown full screen (DecorZoom), by its place in CAR_BACKGROUNDS.
+  const [zoomDecor, setZoomDecor] = useState<number | null>(null)
   const [customBg, setCustomBg]              = useState<string | null>(null)
   const [customBgError, setCustomBgError]    = useState<string | null>(null)
   const customBgInputRef                     = useRef<HTMLInputElement>(null)
@@ -279,7 +282,7 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
 
   // The chosen decor with the logo on its wall (api/brand-kit/wall-preview), while that is asked
   // for; the end of the logo's address changes with the logo, and refreshes the picture.
-  const wallPreview = (view: string) => logoOn && brandLogo && logoPlace === 'wall' && backgroundSlug !== 'custom'
+  const wallPreview = (view: string) => logoOn && brandLogo && logoPlace === 'wall' && hasAngles(backgroundSlug)
     ? `/api/brand-kit/wall-preview?decor=${backgroundSlug}&view=${view}&v=${encodeURIComponent(brandLogo.slice(-24))}`
     : null
 
@@ -1405,35 +1408,48 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
             {/* Big pictures, each decor with a car already in it: the dealer sees the result he will
                 get, not a 44 px swatch. */}
             <div className="p-3 grid grid-cols-2 gap-2">
-              {CAR_BACKGROUNDS.map(bg => {
+              {CAR_BACKGROUNDS.map((bg, i) => {
                 const on = backgroundSlug === bg.slug
                 return (
-                  <button
-                    key={bg.slug}
-                    onClick={() => chooseDecor(bg.slug)}
-                    aria-pressed={on}
-                    title={tr(bg.desc)}
-                    className={cn(
-                      'group relative aspect-[4/3] rounded-xl overflow-hidden text-left transition-all',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
-                      on ? 'ring-[3px] ring-accent-500 ring-offset-2' : 'ring-1 ring-as-line hover:ring-accent-300',
-                    )}
-                  >
-                    <Image src={bg.example} alt="" fill sizes="(max-width: 1024px) 50vw, 180px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2.5 pb-2 pt-6 text-[13px] font-semibold text-white">
-                      {tr(bg.name)}
-                    </span>
-                    {on && (
-                      <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-as-action text-as-ink flex items-center justify-center shadow">
-                        <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                  <div key={bg.slug} className="group relative">
+                    <button
+                      onClick={() => chooseDecor(bg.slug)}
+                      aria-pressed={on}
+                      title={tr(bg.desc)}
+                      className={cn(
+                        'relative block w-full aspect-[4/3] rounded-xl overflow-hidden text-left transition-all',
+                        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2',
+                        on ? 'ring-[3px] ring-accent-500 ring-offset-2' : 'ring-1 ring-as-line hover:ring-accent-300',
+                      )}
+                    >
+                      <Image src={bg.example} alt="" fill sizes="(max-width: 1024px) 50vw, 180px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                      <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-2.5 pb-2 pt-6 text-[13px] font-semibold text-white">
+                        {tr(bg.name)}
                       </span>
-                    )}
-                  </button>
+                      {on && (
+                        <span className="absolute top-2 right-2 w-6 h-6 rounded-full bg-as-action text-as-ink flex items-center justify-center shadow">
+                          <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                        </span>
+                      )}
+                    </button>
+                    {/* The decor full screen, to look at it closely before choosing (DecorZoom). */}
+                    <button
+                      type="button"
+                      onClick={() => setZoomDecor(i)}
+                      aria-label={tr('Voir {0} en grand', [tr(bg.name)])}
+                      title={tr('Voir en grand')}
+                      data-decor-zoom-open={bg.slug}
+                      className="absolute top-1.5 left-1.5 w-8 h-8 rounded-full bg-black/45 hover:bg-black/65 text-white flex items-center justify-center backdrop-blur-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <ZoomIn className="w-4 h-4" strokeWidth={2.25} />
+                    </button>
+                  </div>
                 )
               })}
 
-              {/* The chosen decor from every side: the photo of the rear gets the wall behind the rear. */}
-              {backgroundSlug !== 'custom' && (
+              {/* The chosen decor from every side: the photo of the rear gets the wall behind the rear.
+                  The decors with one picture only have no such views (carBackgrounds.ts). */}
+              {hasAngles(backgroundSlug) && (
                 <div data-angles className="col-span-2 rounded-xl bg-as-cream p-2.5">
                   <p className="text-[13px] font-semibold text-as-ink">{tr('Un fond pour chaque angle')}</p>
                   <p className="mt-0.5 text-xs text-as-muted">{tr('Chaque photo reçoit le décor vu du même côté que la voiture.')}</p>
@@ -1696,6 +1712,17 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
 
       {showMarketingKit && selected && (
         <MarketingKitModal photoId={selected.id} onClose={() => setShowMarketingKit(false)} />
+      )}
+
+      {zoomDecor !== null && (
+        <DecorZoom
+          decors={CAR_BACKGROUNDS}
+          index={zoomDecor}
+          selected={backgroundSlug}
+          onIndex={setZoomDecor}
+          onChoose={slug => { chooseDecor(slug); setZoomDecor(null) }}
+          onClose={() => setZoomDecor(null)}
+        />
       )}
     </div>
   )

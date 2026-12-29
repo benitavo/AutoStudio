@@ -3,7 +3,7 @@
 //   npm run check:cabin
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
-import { CAR_BACKGROUNDS } from '../src/lib/carBackgrounds'
+import { ANGLED_BACKGROUNDS } from '../src/lib/carBackgrounds'
 import { cameraAxes, FOCAL, solvePose, yawOfView, type CabinAxis, type CabinEdge } from '../src/lib/cabin-pose.server'
 import { bandFromBoxes, cutPanorama, OWN_HORIZON, frameOutside, horizonOf, outsideCrop } from '../src/lib/outside-view.server'
 import { CABIN_CHANGED, changedBelow, framingScore, swapOutsideChecked } from '../src/lib/cabin-check.server'
@@ -37,7 +37,7 @@ function edgesFrom(pose: { yaw: number; pitch: number; roll: number }, size: { w
 
 async function main() {
   // Every decor can be seen all round, 105 degrees high.
-  for (const { slug } of CAR_BACKGROUNDS) {
+  for (const { slug } of ANGLED_BACKGROUNDS) {
     const { width, height } = await sharp(`public/background/angles/${slug}/cabine.jpg`).metadata()
     assert.ok(width === 4096 && Math.abs(height! - 4096 * 105 / 360) < 4, `${slug}: ${width} x ${height}`)
   }

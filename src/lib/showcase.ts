@@ -1,4 +1,4 @@
-import { CAR_BACKGROUNDS } from './carBackgrounds'
+import { ANGLED_BACKGROUNDS } from './carBackgrounds'
 import { trKey } from '@/i18n/tr-core'
 
 // The examples the marketing pages show: real VirtuAuto renders of sample "before" photos
@@ -7,9 +7,10 @@ import { trKey } from '@/i18n/tr-core'
 // were generated for the demonstration (a city car and premium cars), shot the way a dealer would on the lot, without any brand
 // or readable plate: the pages say so wherever they show them.
 
-export type DecorSlug = (typeof CAR_BACKGROUNDS)[number]['slug']
+// The four decors the site's renders were made in; the editor offers more (carBackgrounds.ts).
+export type DecorSlug = (typeof ANGLED_BACKGROUNDS)[number]['slug']
 
-export const DECORS: { slug: DecorSlug; name: string; desc: string }[] = CAR_BACKGROUNDS.map(b => ({
+export const DECORS: { slug: DecorSlug; name: string; desc: string }[] = ANGLED_BACKGROUNDS.map(b => ({
   slug: b.slug,
   name: b.name,
   desc: b.desc,

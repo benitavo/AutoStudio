@@ -3871,5 +3871,275 @@
     "ok": true,
     "size": "768",
     "model": "photo-check"
+  },
+  {
+    "at": "2026-12-29T17:39:27.692Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "galerie-blanche",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 2771,
+      "candidatesTokenCount": 2061,
+      "totalTokenCount": 5149,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 531
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 317,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 19 s"
+  },
+  {
+    "at": "2026-12-29T17:40:00.607Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "studio-sable",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 2771,
+      "candidatesTokenCount": 2071,
+      "totalTokenCount": 4842,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 531
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 16 s"
+  },
+  {
+    "at": "2026-12-29T17:40:26.147Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "studio-led",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2025,
+      "totalTokenCount": 5479,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 391,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 18 s"
+  },
+  {
+    "at": "2026-12-29T17:40:47.237Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "hall-jardin",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2076,
+      "totalTokenCount": 5679,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 540,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 22 s"
+  },
+  {
+    "at": "2026-12-29T17:41:17.657Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "atelier-blanc",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2646,
+      "totalTokenCount": 6783,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 1074,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 31 s"
+  },
+  {
+    "at": "2026-12-29T17:42:00.710Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "parvis-moderne",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2016,
+      "totalTokenCount": 5215,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 136,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 18 s"
+  },
+  {
+    "at": "2026-12-29T17:42:29.202Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "parking-affaires",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2032,
+      "totalTokenCount": 5747,
+      "promptTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        },
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "thoughtsTokenCount": 652,
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 18 s"
+  },
+  {
+    "at": "2026-12-29T17:42:57.483Z",
+    "model": "gemini-nano-banana-2.1",
+    "size": "2K",
+    "car": "citadine",
+    "decor": "terrasse-mer",
+    "tag": "s1",
+    "ok": true,
+    "estEur": 0.05,
+    "usage": {
+      "promptTokenCount": 3063,
+      "candidatesTokenCount": 2034,
+      "totalTokenCount": 5097,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 823
+        },
+        {
+          "modality": "IMAGE",
+          "tokenCount": 2240
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "IMAGE",
+          "tokenCount": 1680
+        }
+      ],
+      "serviceTier": "standard"
+    },
+    "note": "2400x1792, 16 s"
   }
 ]

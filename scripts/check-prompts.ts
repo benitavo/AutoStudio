@@ -63,7 +63,11 @@ for (const room of ['walls', 'seamless'] as const) {
   }
 }
 const seamless = Object.fromEntries(CAR_BACKGROUNDS.map(b => [b.slug, b.seamless]))
-assert.deepEqual(seamless, { 'showroom-lumiere': false, 'studio-noir': true, 'studio-blanc': true, 'showroom-nuit': false })
+assert.deepEqual(seamless, {
+  'showroom-lumiere': false, 'studio-noir': true, 'studio-blanc': true, 'showroom-nuit': false,
+  'galerie-blanche': true, 'studio-sable': true, 'studio-led': false, 'hall-jardin': false,
+  'atelier-blanc': false, 'parvis-moderne': false, 'parking-affaires': false, 'terrasse-mer': false,
+})
 
 // A photo of the inside: only the outside changes, the cabin is neither relit nor tidied up.
 for (const room of ['walls', 'seamless'] as const) {

@@ -3,8 +3,8 @@ import sharp from 'sharp'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { vehicleIn } from '@/lib/vehicles.server'
-import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
-import { loadBackgroundReference } from '@/lib/background-reference.server'
+import { CAR_BACKGROUNDS, hasAngles } from '@/lib/carBackgrounds'
+import { loadBackgroundReference, loadSingleDecor } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
 import { INTERIOR_SHOTS } from '@/lib/guided-shots'
 import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
@@ -147,6 +147,9 @@ export async function POST(req: NextRequest) {
     if (isCustom) {
       ownBackground = { base64: customBackground?.base64 as string, mimeType: base64PhotoType(customBackground?.base64, MAX_BACKGROUND_BYTES) }
     }
+    // A decor with one picture only goes the way of the dealer's own background: same picture for
+    // every side of the car, a logo on the wall hung by the model (carBackgrounds.ts).
+    else if (!hasAngles(backgroundSlug)) ownBackground = await loadSingleDecor(backgroundSlug)
   } catch (err) {
     if (err instanceof InvalidImageError) return NextResponse.json({ error: err.message }, { status: 400 })
     throw err
