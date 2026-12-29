@@ -1317,5 +1317,19 @@
   "Décor suivant": "Sfondo successivo",
   "Cliquez sur l’image ou utilisez la molette pour zoomer, puis faites-la glisser.": "Fai clic sull’immagine o usa la rotellina per ingrandire, poi trascinala.",
   "Fond choisi": "Sfondo scelto",
-  "Choisir ce fond": "Scegli questo sfondo"
+  "Choisir ce fond": "Scegli questo sfondo",
+  "par voiture": "per auto",
+  "{0} par voiture": "{0} per auto",
+  "{0} voitures par mois, {1} photos chacune": "{0} auto al mese, {1} foto ciascuna",
+  "{0} voitures, {1} photos chacune": "{0} auto, {1} foto ciascuna",
+  "De quoi essayer sur une première voiture": "Per provare su una prima auto",
+  "Prix par voiture calculé pour {0} photos par voiture, quand tous les crédits du forfait sont utilisés.": "Prezzo per auto calcolato su {0} foto per auto, quando si usano tutti i crediti del piano.",
+  "Combien coûte une voiture ?": "Quanto costa un'auto?",
+  "Pour {0} photos par voiture, comptez {1}, soit de {2} à {3} par voiture selon le forfait. Vous mettez plus ou moins de photos si vous voulez : seules celles que vous faites sont décomptées.": "Con {0} foto per auto spendi da {2} a {3} per auto a seconda del piano ({1}). Puoi fare più o meno foto: vengono scalate solo quelle che fai.",
+  "Voitures par mois ({0} photos chacune)": "Auto al mese ({0} foto ciascuna)",
+  "Pour essayer": "Per provare",
+  "Prix par voiture, payé à l'année": "Prezzo per auto, pagamento annuale",
+  "Prix par voiture, payé au mois": "Prezzo per auto, pagamento mensile",
+  "Prix par voiture": "Prezzo per auto",
+  "À l'année seulement": "Solo annuale"
 }

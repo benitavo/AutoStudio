@@ -5,7 +5,7 @@ import {
   intervalFromPeriodKey, isBillingInterval, isSubscriptionPlan, leavesPaidYear, miniPlanEnabled, periodCredits,
   planOnSale, priceEnvKey, replacedSubscriptionStop, sellsInterval, subscriptionPeriodKey, yearlyPlansEnabled, yearlySaving,
 } from '../src/lib/billing-interval'
-import { creditsText, plansFor, shownPrice, yearlyPercent } from '../src/lib/plan-price'
+import { carsFor, creditsText, plansFor, pricePerCar, shownPrice, yearlyPercent } from '../src/lib/plan-price'
 import { makeTr } from '../src/i18n/tr-core'
 
 const YEARLY_ENV = { STRIPE_PRICE_ESSENTIAL_YEARLY: 'p1', STRIPE_PRICE_PRO_YEARLY: 'p2', STRIPE_PRICE_BUSINESS_YEARLY: 'p3' }
@@ -55,6 +55,16 @@ assert.equal(shownPrice(mini, 'year').before, undefined, 'Mini has no monthly pr
 assert.equal(shownPrice(free, 'year').interval, 'month', 'the free plan stays monthly')
 assert.deepEqual(plansFor(all, 'month').map(p => p.id), ['FREE', 'ESSENTIAL', 'PRO', 'BUSINESS'])
 assert.equal(creditsText(shownPrice(essential, 'month'), makeTr('fr', {})), '100 crédits / mois')
+
+// The price per car (5 photos), on the figures sold on 29/12/2026.
+assert.equal(pricePerCar({ price: 39, credits: 50 }, 1), 3.9)
+assert.equal(pricePerCar({ price: 23, credits: 50 }, 1), 2.3)
+assert.equal(pricePerCar({ price: 10, credits: 15 }, 1), 3.33)
+assert.equal(pricePerCar({ price: 39, credits: 50 }, 2), 7.8, 'a dearer render makes a dearer car')
+assert.equal(pricePerCar(free, 1), 0)
+assert.equal(carsFor(50, 1), 10)
+assert.equal(carsFor(3, 1), 0, 'the free plan never claims a whole car')
+assert.equal(carsFor(115, 2), 11)
 
 // A plan change: unused days credited on leaving a paid month, never on leaving a year.
 assert.deepEqual(replacedSubscriptionStop('month', 'active'), { prorate: true, invoice_now: true })

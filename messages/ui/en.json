@@ -1317,5 +1317,19 @@
   "Décor suivant": "Next background",
   "Cliquez sur l’image ou utilisez la molette pour zoomer, puis faites-la glisser.": "Click the picture or use the mouse wheel to zoom in, then drag it around.",
   "Fond choisi": "Background chosen",
-  "Choisir ce fond": "Choose this background"
+  "Choisir ce fond": "Choose this background",
+  "par voiture": "per car",
+  "{0} par voiture": "{0} per car",
+  "{0} voitures par mois, {1} photos chacune": "{0} cars a month, {1} photos each",
+  "{0} voitures, {1} photos chacune": "{0} cars, {1} photos each",
+  "De quoi essayer sur une première voiture": "Enough to try it on a first car",
+  "Prix par voiture calculé pour {0} photos par voiture, quand tous les crédits du forfait sont utilisés.": "Price per car based on {0} photos per car, when all the plan's credits are used.",
+  "Combien coûte une voiture ?": "How much does one car cost?",
+  "Pour {0} photos par voiture, comptez {1}, soit de {2} à {3} par voiture selon le forfait. Vous mettez plus ou moins de photos si vous voulez : seules celles que vous faites sont décomptées.": "For {0} photos per car, allow {1}, which is {2} to {3} per car depending on the plan. You can use more or fewer photos: only the ones you make are counted.",
+  "Voitures par mois ({0} photos chacune)": "Cars per month ({0} photos each)",
+  "Pour essayer": "To try it out",
+  "Prix par voiture, payé à l'année": "Price per car, paid yearly",
+  "Prix par voiture, payé au mois": "Price per car, paid monthly",
+  "Prix par voiture": "Price per car",
+  "À l'année seulement": "Yearly only"
 }

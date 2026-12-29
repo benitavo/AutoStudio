@@ -1317,5 +1317,19 @@
   "Décor suivant": "Fondo siguiente",
   "Cliquez sur l’image ou utilisez la molette pour zoomer, puis faites-la glisser.": "Haga clic en la imagen o use la rueda del ratón para acercar y luego arrástrela.",
   "Fond choisi": "Fondo elegido",
-  "Choisir ce fond": "Elegir este fondo"
+  "Choisir ce fond": "Elegir este fondo",
+  "par voiture": "por coche",
+  "{0} par voiture": "{0} por coche",
+  "{0} voitures par mois, {1} photos chacune": "{0} coches al mes, {1} fotos cada uno",
+  "{0} voitures, {1} photos chacune": "{0} coches, {1} fotos cada uno",
+  "De quoi essayer sur une première voiture": "Para probar con un primer coche",
+  "Prix par voiture calculé pour {0} photos par voiture, quand tous les crédits du forfait sont utilisés.": "Precio por coche calculado para {0} fotos por coche, cuando se usan todos los créditos del plan.",
+  "Combien coûte une voiture ?": "¿Cuánto cuesta un coche?",
+  "Pour {0} photos par voiture, comptez {1}, soit de {2} à {3} par voiture selon le forfait. Vous mettez plus ou moins de photos si vous voulez : seules celles que vous faites sont décomptées.": "Para {0} fotos por coche, cuenta {1}, es decir, de {2} a {3} por coche según el plan. Puedes hacer más o menos fotos: solo se descuentan las que haces.",
+  "Voitures par mois ({0} photos chacune)": "Coches al mes ({0} fotos cada uno)",
+  "Pour essayer": "Para probar",
+  "Prix par voiture, payé à l'année": "Precio por coche, con pago anual",
+  "Prix par voiture, payé au mois": "Precio por coche, con pago mensual",
+  "Prix par voiture": "Precio por coche",
+  "À l'année seulement": "Solo anual"
 }

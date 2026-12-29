@@ -8,6 +8,7 @@ import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
 import { fr } from '@/lib/typo'
 import { getPublicPricing, euros, pricePerRender, type PublicPlan } from '@/lib/public-pricing'
+import { carsFor, PHOTOS_PER_CAR, pricePerCar } from '@/lib/plan-price'
 import { PageIntro } from '@/components/site/PageIntro'
 import { Band, SectionHeading, Check } from '@/components/site/Section'
 import { PricingPlans } from '@/components/site/PricingPlans'
@@ -53,7 +54,18 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const freeRenders = Math.floor(freeCredits / renderCost)
   const yearly = plans.some(p => p.yearlyPrice)
 
+  const paid = plans.filter(p => p.price > 0)
+  // The extremes over every way of paying: what « de … à … par voiture » promises in the FAQ.
+  const carPrices = paid.flatMap(p => [
+    pricePerCar({ price: p.promoPrice ?? p.price, credits: p.credits }, renderCost),
+    ...(p.yearlyPrice ? [pricePerCar({ price: p.yearlyPrice / 12, credits: p.credits }, renderCost)] : []),
+  ])
+
   const faq: FaqItem[] = [
+    {
+      q: tr('Combien coûte une voiture ?'),
+      a: tr("Pour {0} photos par voiture, comptez {1}, soit de {2} à {3} par voiture selon le forfait. Vous mettez plus ou moins de photos si vous voulez : seules celles que vous faites sont décomptées.", [PHOTOS_PER_CAR, credits(PHOTOS_PER_CAR * renderCost), money(Math.min(...carPrices)), money(Math.max(...carPrices))]),
+    },
     {
       q: tr("Qu'est-ce qu'un crédit ?"),
       a: (videoCost != null
@@ -127,7 +139,9 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               return (
                 <li key={pack.id} className="flex flex-col rounded-card border border-as-line bg-white p-6">
                   <p className="font-display text-[2.25rem] font-extrabold leading-none tabular-nums text-ink">{money(pack.price)}</p>
-                  <p className="mt-3 font-semibold text-ink">{credits(pack.credits)}</p>
+                  <p className="mt-3 text-lg font-semibold tabular-nums text-ink">{tr('{0} par voiture', [money(pricePerCar(pack, renderCost))])}</p>
+                  <p className="mt-1 text-sm text-as-ink">{tr('{0} voitures, {1} photos chacune', [carsFor(pack.credits, renderCost), PHOTOS_PER_CAR])}</p>
+                  <p className="mt-3 text-sm text-as-muted">{credits(pack.credits)}</p>
                   <p className="mt-1 text-sm text-as-muted">
                     {tr('{0} rendus, soit {1} la photo', [renders, money(Math.round(perRender * 100) / 100)])}
                   </p>
@@ -163,6 +177,22 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 {plans.map(p => (
                   <Cell key={p.id}>{p.yearlyOnly ? tr('{0}, payé à l\'année', [money(p.price)]) : money(p.promoPrice ?? p.price)}</Cell>
                 ))}
+              </Row>
+              <Row label={tr('Voitures par mois ({0} photos chacune)', [PHOTOS_PER_CAR])}>
+                {plans.map(p => <Cell key={p.id}>{p.price > 0 ? carsFor(p.credits, renderCost) : tr('Pour essayer')}</Cell>)}
+              </Row>
+              {yearly && (
+                <Row label={tr("Prix par voiture, payé à l'année")}>
+                  {plans.map(p => (
+                    <Cell key={p.id}>{p.yearlyPrice ? <strong>{money(pricePerCar({ price: p.yearlyPrice / 12, credits: p.credits }, renderCost))}</strong> : tr('Offert')}</Cell>
+                  ))}
+                </Row>
+              )}
+              <Row label={yearly ? tr('Prix par voiture, payé au mois') : tr('Prix par voiture')}>
+                {plans.map(p => {
+                  const perCar = pricePerCar({ price: p.promoPrice ?? p.price, credits: p.credits }, renderCost)
+                  return <Cell key={p.id}>{p.yearlyOnly ? tr("À l'année seulement") : perCar > 0 ? <strong>{money(perCar)}</strong> : tr('Offert')}</Cell>
+                })}
               </Row>
               <Row label={tr('Rendus par mois')}>{plans.map(p => <Cell key={p.id}>{Math.floor(p.credits / renderCost)}</Cell>)}</Row>
               <Row label={tr('Prix par photo')}>

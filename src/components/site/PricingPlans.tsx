@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { TrackedLink } from '@/app/[locale]/(marketing)/_components/TrackedLink'
 import { BillingIntervalSwitch } from '@/components/BillingIntervalSwitch'
-import { euros, plansFor, pricePerRender, shownPrice, yearlyPercent } from '@/lib/plan-price'
+import { carsFor, euros, PHOTOS_PER_CAR, plansFor, pricePerCar, pricePerRender, shownPrice, yearlyPercent } from '@/lib/plan-price'
 import type { BillingInterval } from '@/lib/billing-interval'
 import type { PublicPlan } from '@/lib/public-pricing'
 import { useTr } from '@/i18n/tr'
@@ -12,7 +12,7 @@ import { Check } from './Section'
 
 // The plans side by side, as Florelis' plan cards: white cards on the cream, near-square corners;
 // the featured one has an ink border, the « Notre conseil » tab and the amber button. The price per
-// photo makes plans comparable at a glance. Once the yearly Stripe Prices exist (listPlans), a
+// car (PHOTOS_PER_CAR photos) makes plans comparable in a dealer's own unit: credits mean nothing to them. Once the yearly Stripe Prices exist (listPlans), a
 // Monthly / Yearly switch sits above them, on « Annuel » first; Mini is sold yearly only, so it
 // shows on that side alone. The promo's price is a monthly one: the yearly side shows none.
 export function PricingPlans({
@@ -45,6 +45,7 @@ export function PricingPlans({
           const perMonth = promo ? plan.promoPrice! : shownAt.perMonth
           const before = promo ? plan.price : shownAt.before
           const perRender = pricePerRender({ price: perMonth, credits: plan.credits }, renderCost)
+          const perCar = pricePerCar({ price: perMonth, credits: plan.credits }, renderCost)
           const renders = Math.floor(shownAt.credits / renderCost)
           return (
             <div
@@ -71,6 +72,24 @@ export function PricingPlans({
               {shownAt.billedYearly !== undefined && (
                 <p className="mt-1 text-xs text-as-muted tabular-nums">{tr('{0} facturés une fois par an', [money(shownAt.billedYearly)])}</p>
               )}
+              <div className="mt-4 rounded-img bg-as-cream px-3 py-3 text-as-ink">
+                {perCar > 0 ? (
+                  <>
+                    <p className="flex flex-wrap items-baseline gap-x-1.5">
+                      <span className="font-display text-[1.75rem] font-extrabold leading-none tabular-nums">{money(perCar)}</span>
+                      <span className="text-sm font-semibold">{tr('par voiture')}</span>
+                    </p>
+                    <p className="mt-1.5 text-balance text-sm leading-snug text-as-muted">
+                      {tr('{0} voitures par mois, {1} photos chacune', [carsFor(plan.credits, renderCost), PHOTOS_PER_CAR])}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-display text-[1.75rem] font-extrabold leading-none">{tr('Offert')}</p>
+                    <p className="mt-1.5 text-balance text-sm leading-snug text-as-muted">{tr('De quoi essayer sur une première voiture')}</p>
+                  </>
+                )}
+              </div>
               <p className="mt-3 text-sm font-semibold text-as-ink">
                 {shownAt.interval === 'year'
                   ? tr('{0} rendus par an, donnés en une fois', [renders])
@@ -95,6 +114,9 @@ export function PricingPlans({
           )
         })}
       </div>
+      <p className="mt-5 text-sm text-as-muted">
+        {tr('Prix par voiture calculé pour {0} photos par voiture, quand tous les crédits du forfait sont utilisés.', [PHOTOS_PER_CAR])}
+      </p>
     </>
   )
 }
