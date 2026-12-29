@@ -54,6 +54,7 @@ y redirige.
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, 7 vues d'intérieur, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
 | `npm run check:presentation-video` | vidéo de présentation : 20 à 35 s, une phrase par image dans l'ordre d'un essai (images absentes sautées, une seule image, sans texte), champs du vendeur nettoyés et jamais pris pour une consigne, image changée sur les fins de phrase mesurées dans la voix (pièges : respirations, chiffres), deux lignes au plus sans ponctuation en début de ligne, texte jamais sur la voiture ni sous les boutons des réseaux, voiture entière dans le cadre, listes de véhicules, puis une vraie vidéo par format, avec et sans musique (ffmpeg, sans réseau) |
+| `npm run check:vehicles` | « Mon parc » : champs de la fiche, prix barré, textes tirés de la fiche, chiffres inventés refusés, corrections gratuites d'une vidéo |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |
@@ -123,6 +124,20 @@ y redirige.
     est une `Photo` marquée `presentation_video`. ffmpeg, la police et la musique sont joints à la
     fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
     sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
+  - `vehicles.ts`, `vehicles.server.ts`, `vehicle-ad*.ts` : « Mon parc » (`/app/vehicles`, 29/12/2026).
+    Une fiche par voiture (`Vehicle`), enregistrée champ par champ à la sortie de chacun ; ses rendus lui
+    sont rattachés (`/app/editor?vehicle=`, ou depuis la bibliothèque) et échappent alors à la purge
+    des 30 jours. « Tout préparer » enchaîne les routes existantes : textes (gratuits), texte de la
+    vidéo, vidéo. L'annonce et le post sont écrits par le modèle texte, et refusés au profit d'un texte
+    composé depuis la fiche dès qu'un chiffre n'y figure pas (`inventsFigures`). Prix barré : seulement
+    une baisse faite pendant que la voiture est en vente. Page de l'acheteur : `/v/<slug>`, hors de
+    next-intl (exclue du middleware), dans la langue du vendeur au moment de la mise en ligne
+    (`metadata.locale`), non indexée ; l'adresse survit au retrait de la page (QR codes imprimés).
+    Demandes d'essai : `VehicleLead`, e-mail au propriétaire de l'espace, effacées après 12 mois.
+    Affiche A4 : `/app/vehicles/[id]/affiche`. « L'image du moment » est dessinée dans le navigateur.
+  - `presentation-video/correction*.ts` : une vidéo payée se corrige 5 fois en 14 jours sans crédit,
+    avec les seules photos de la première (`correctionOf` dans `generationInput`) ; un texte ajouté à
+    une vidéo achetée sans se paie seul, une fois.
   - `download-file.ts` : seul chemin pour télécharger un rendu (`downloadRender`). Les images sont sur
     un autre domaine, où le navigateur ignore `download` ; il marque aussi le rendu téléchargé, sans
     quoi il est effacé après 30 jours.
@@ -199,6 +214,6 @@ y redirige.
   `npm run check:translations`, qui refuse un texte sans traduction.
 - Une nouvelle colonne : modifier `schema.prisma`, puis `npx tsx scripts/local-db.ts new <nom>`
   (écrit la migration et l'applique en local ; `migrate dev` refuse de tourner sans terminal).
-- Restes de CarGlow : modèle `Vehicle`, `ShareLink` (aucune route ne s'en sert encore).
+- Reste de CarGlow : modèle `ShareLink` (aucune route ne s'en sert).
 - Mise en ligne ou site cassé : lire docs/mise-en-ligne.md, lancer
   `scripts/check-production.ts`, guider étape par étape pour chaque échec seulement.

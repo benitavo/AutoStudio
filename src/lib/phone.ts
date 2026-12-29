@@ -24,3 +24,12 @@ export const PHONE_REQUIRED_SINCE = new Date('2026-12-12T00:00:00Z')
 export function needsPhone(user: { phone: string | null; createdAt: Date }): boolean {
   return !user.phone && user.createdAt >= PHONE_REQUIRED_SINCE
 }
+
+/** A stored number as it is read aloud, where we know how: France and Portugal. Others as stored. */
+export function displayPhone(phone: string): string {
+  const pairs = (s: string) => s.replace(/(\d{2})(?=\d)/g, '$1 ')
+  if (/^\+33[1-9]\d{8}$/.test(phone)) return `+33 ${phone[3]} ${pairs(phone.slice(4))}`
+  if (/^0[1-9]\d{8}$/.test(phone)) return pairs(phone)
+  if (/^\+351\d{9}$/.test(phone)) return `+351 ${phone.slice(4, 7)} ${phone.slice(7, 10)} ${phone.slice(10)}`
+  return phone
+}

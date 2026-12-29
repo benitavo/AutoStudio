@@ -142,6 +142,7 @@ const TOUR_KEY = 'virtuauto-tour-seen'
 const TOUR_DELAY_MS = 20_000
 // A car photo of the home page, for a visitor with none at hand.
 const EXAMPLE_PHOTO = '/compare/coupe/before.webp'
+const DECOR_KEY = 'virtuauto-decor'
 type BackgroundChoice = typeof CAR_BACKGROUNDS[number]['slug'] | 'custom'
 type LogoCorner = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
 type LogoPlace = LogoCorner | 'wall'
@@ -159,7 +160,8 @@ function focusAndScroll(ref: React.RefObject<HTMLElement | null>) {
   }
 }
 
-export default function EditorClient({ userId, hasRendered }: { userId: string; hasRendered: boolean }) {
+export default function EditorClient({ userId, hasRendered, vehicle = null }: { userId: string; hasRendered: boolean; vehicle?: { id: string; title: string } | null }) {
+  const vehicleId = vehicle?.id
   const tr = useTr()
   const [files, setFiles]                    = useState<File[]>([])
   const [previews, setPreviews]              = useState<string[]>([])
@@ -291,6 +293,17 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     setBackgroundSlug('custom')
     try { localStorage.setItem(CUSTOM_BG_KEY, dataUrl) } catch { /* too big or blocked: session only */ }
   }, [tr])
+  // The whole stock in one decor: the last one chosen comes back with the next car.
+  useEffect(() => {
+    try {
+      const last = localStorage.getItem(DECOR_KEY)
+      if (CAR_BACKGROUNDS.some(b => b.slug === last)) setBackgroundSlug(last as BackgroundChoice)
+    } catch { /* the first decor */ }
+  }, [])
+  const chooseDecor = (slug: BackgroundChoice) => {
+    setBackgroundSlug(slug)
+    try { localStorage.setItem(DECOR_KEY, slug) } catch { /* session only */ }
+  }
   useEffect(() => { setMarketingKitSeen(localStorage.getItem('virtuauto-marketing-kit-seen') === '1') }, [])
 
   const selected = selectedIdx !== null ? versions[selectedIdx] : null
@@ -457,7 +470,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         const res = await fetch('/api/photos/interior', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ workspaceId: wsId, image, shot: interiorShotOfFileName(file.name), renderId }),
+          body: JSON.stringify({ workspaceId: wsId, image, shot: interiorShotOfFileName(file.name), renderId, vehicleId }),
         })
         const data = await res.json().catch(() => null)
         if (res.ok && typeof data?.photoId === 'string') kept.set(file, data.photoId)
@@ -468,7 +481,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
     }
     setKeptInside(kept)
     setKeeping(failed ? 'error' : 'idle')
-  }, [keeping, toKeep, keptInside, ensureWorkspaceId])
+  }, [keeping, toKeep, keptInside, ensureWorkspaceId, vehicleId])
 
   // `only`: a part of the batch (the photos still missing, or the one photo behind « Régénérer »);
   // by default every uploaded photo.
@@ -541,6 +554,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 backgroundSlug,
                 characteristics: characteristics.trim() || undefined,
                 workspaceId: wsId,
+                vehicleId,
                 ...(backgroundSlug === 'custom' && customBg ? { customBackground: splitDataUrl(customBg) } : {}),
                 ...(withLogo ? { logo: { corner: logoPlace } } : {}),
               }),
@@ -645,7 +659,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
       generating.current = false
       setProgress(null)
     }
-  }, [files, toRender, decorInside, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoPlace, featureCosts.imageGeneration, tr])
+  }, [files, toRender, decorInside, ensureWorkspaceId, backgroundSlug, characteristics, refreshCredits, customBg, logoOn, brandLogo, logoPlace, featureCosts.imageGeneration, tr, vehicleId])
 
   // « Régénérer » under a render: that render's photo only, 1 credit, not the whole batch again.
   const regenerateSelected = useCallback(() => {
@@ -906,6 +920,15 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
         </div>
       )}
 
+      {vehicle && (
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-5 pt-5">
+          <div data-vehicle className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl border border-as-line bg-white px-4 py-3 text-sm">
+            <p className="text-as-muted">{tr('Les rendus vont sur la fiche :')} <strong className="font-semibold text-as-ink">{vehicle.title}</strong></p>
+            <Link href={`/app/vehicles/${vehicle.id}`} className="inline-flex min-h-11 items-center font-medium text-as-amber hover:text-as-ink">{tr('Voir la fiche')}</Link>
+          </div>
+        </div>
+      )}
+
       {/* Step tracker — the layout below already follows this exact order (see the order-*
           comment further down); this just makes that implicit sequence visible so a first-time
           user knows what's coming before they start, and where they are once they have. */}
@@ -1086,7 +1109,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                   </button>
                 ) : videoPhotos.length >= MIN_VIDEO_PHOTOS && (
                   <Link
-                    href={`/app/video?photos=${videoPhotos.join(',')}`}
+                    href={`/app/video?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
                     className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream"
                   >
                     <Film className="w-4 h-4" />{tr('Créer la vidéo')}
@@ -1178,7 +1201,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                   )}
                   {videoPhotos.length >= MIN_VIDEO_PHOTOS && (
                     <Link
-                      href={`/app/video?photos=${videoPhotos.join(',')}`}
+                      href={`/app/video?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
                       className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-as-line text-as-amber hover:bg-as-cream text-xs font-semibold whitespace-nowrap transition-all"
                     >
                       <Film className="w-3.5 h-3.5" />{tr('Créer une vidéo')}</Link>
@@ -1387,7 +1410,7 @@ export default function EditorClient({ userId, hasRendered }: { userId: string; 
                 return (
                   <button
                     key={bg.slug}
-                    onClick={() => setBackgroundSlug(bg.slug)}
+                    onClick={() => chooseDecor(bg.slug)}
                     aria-pressed={on}
                     title={tr(bg.desc)}
                     className={cn(

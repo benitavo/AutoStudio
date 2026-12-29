@@ -46,7 +46,8 @@ export default async function DpaPage({ params }: LegalParams) {
         <ul>
           <li>les photographies importées par le client ;</li>
           <li>les rendus, retouches et vidéos générés ;</li>
-          <li>les informations de compte et de facturation du client.</li>
+          <li>les informations de compte et de facturation du client ;</li>
+          <li>les coordonnées et messages laissés par les acheteurs sur les pages de véhicules que le client met en ligne (nom, téléphone, e-mail, message), conservés 12 mois au plus.</li>
         </ul>
         <p>VirtuAuto n&apos;a pas connaissance de l&apos;identité des personnes éventuellement visibles sur les photographies importées et ne procède à aucune identification.</p>
       </LegalSection>

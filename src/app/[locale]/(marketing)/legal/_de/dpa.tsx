@@ -29,7 +29,8 @@ export default function DpaDe() {
         <ul>
           <li>die vom Kunden hochgeladenen Fotos;</li>
           <li>die erzeugten Renderings, Retuschen und Videos;</li>
-          <li>die Konto- und Rechnungsdaten des Kunden.</li>
+          <li>die Konto- und Rechnungsdaten des Kunden;</li>
+          <li>die Kontaktdaten und Nachrichten, die Käufer auf den vom Kunden veröffentlichten Fahrzeugseiten hinterlassen (Name, Telefon, E-Mail, Nachricht), höchstens 12 Monate gespeichert.</li>
         </ul>
         <p>VirtuAuto kennt die Identität der Personen nicht, die auf den hochgeladenen Fotos gegebenenfalls zu sehen sind, und nimmt keine Identifizierung vor.</p>
       </LegalSection>

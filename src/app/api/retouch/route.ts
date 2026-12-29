@@ -72,6 +72,8 @@ export async function POST(req: NextRequest) {
   let resolvedImageData: string
   let resolvedMimeType: string
   let reusableOriginalUrl: string | null = null
+  // The retouch of a car's picture stays with the car.
+  let vehicleId: string | null = null
 
   try {
     if (imageData) {
@@ -80,11 +82,12 @@ export async function POST(req: NextRequest) {
     } else {
       const ownPhoto = isOwnBlobUrl(imageUrl) && await db.photo.findFirst({
         where: { workspaceId, OR: [{ enhancedUrl: imageUrl }, { originalUrl: imageUrl }] },
-        select: { id: true },
+        select: { id: true, vehicleId: true },
       })
       if (!ownPhoto) {
         return NextResponse.json({ error: 'Ce rendu est introuvable dans votre espace.' }, { status: 400 })
       }
+      vehicleId = ownPhoto.vehicleId
       const imgRes = await fetch(imageUrl!)
       const declaredLength = Number(imgRes.headers.get('content-length') ?? 0)
       if (!imgRes.ok || declaredLength > MAX_UPLOAD_BYTES) {
@@ -131,6 +134,7 @@ export async function POST(req: NextRequest) {
   const photo = await db.photo.create({
     data: {
       workspaceId,
+      vehicleId,
       originalUrl: 'car-retouche',
       status: 'PROCESSING',
       styleUsed: styleSlug,

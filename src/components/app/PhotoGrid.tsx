@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Download, ImageIcon, ArrowRight, X, ChevronLeft, ChevronRight, Play, Clock, Clapperboard, CheckCircle2, Circle, Loader2 } from 'lucide-react'
+import { PenLine, Download, ImageIcon, ArrowRight, X, ChevronLeft, ChevronRight, Play, Clock, Clapperboard, CheckCircle2, Circle, Loader2 } from 'lucide-react'
 import { bulkDownload, slugForFile } from '@/lib/bulk-download'
 import { downloadRender, markDownloaded } from '@/lib/download-file'
 import { backgroundName } from '@/lib/carBackgrounds'
@@ -344,6 +344,10 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                     className="inline-flex max-sm:flex-1 justify-center whitespace-nowrap items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all"
                   >
                     <Clapperboard className="w-4 h-4" strokeWidth={2} />{' '}{tr('Kit marketing')}</button>
+                )}
+                {preview.status === 'ENHANCED' && preview.isPresentation && (
+                  <Link href={`/app/video?correct=${preview.id}`} className="inline-flex max-sm:flex-1 justify-center whitespace-nowrap items-center gap-1.5 px-3.5 py-2 rounded-xl border border-white/[0.12] hover:bg-white/[0.06] text-as-cream font-semibold text-sm transition-all">
+                    <PenLine className="w-4 h-4" strokeWidth={2} />{tr('Corriger')}</Link>
                 )}
                 {preview.fullUrl && preview.status === 'ENHANCED' && (
                   <a

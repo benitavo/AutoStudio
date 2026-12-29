@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { useConsent } from './ConsentProvider'
 import { useTr } from '@/i18n/tr'
@@ -50,6 +51,7 @@ function CategoryToggle({ title, description, checked, onToggle }: {
 export function CookieBanner() {
   const tr = useTr()
   const { status, bannerOpen, categories, acceptAll, rejectAll, savePreferences } = useConsent()
+  const pathname = usePathname()
   const [showDetails, setShowDetails] = useState(false)
   const [draftMarketing, setDraftMarketing] = useState(categories.marketing)
   const [draftAnalytics, setDraftAnalytics] = useState(categories.analytics)
@@ -69,6 +71,9 @@ export function CookieBanner() {
   // visitor sees it at first paint; data-pending lets the CSS rule fed by ConsentEarlyMark hide
   // it for visitors who already answered, until ConsentProvider closes it after hydration.
   if (status === 'decided' && !bannerOpen) return null
+  // A dealer's page for its buyers: nothing is measured there without an answer already given, and
+  // our question would cover the button that calls the dealer.
+  if (pathname?.startsWith('/v/')) return null
 
   return (
     <div

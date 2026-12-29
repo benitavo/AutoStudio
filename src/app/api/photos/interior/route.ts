@@ -3,6 +3,7 @@ import sharp from 'sharp'
 import { trKey } from '@/i18n/tr-core'
 import { uploadBuffer } from '@/lib/blob-storage'
 import { db } from '@/lib/db'
+import { vehicleIn } from '@/lib/vehicles.server'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { INTERIOR_SHOTS } from '@/lib/guided-shots'
 import { base64PhotoType, InvalidImageError, MAX_UPLOAD_BYTES } from '@/lib/image-validation'
@@ -30,7 +31,7 @@ export async function POST(req: NextRequest) {
   const userId = session.user.id
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null
-  const { workspaceId, image, shot, renderId } = body ?? {}
+  const { workspaceId, image, shot, renderId, vehicleId } = body ?? {}
   if (typeof workspaceId !== 'string' || !isRenderId(renderId)) return NextResponse.json({ error: trKey('Demande invalide. Rechargez la page.') }, { status: 400 })
   const base64 = (image as { base64?: unknown } | null)?.base64
   let file: Buffer
@@ -79,6 +80,7 @@ export async function POST(req: NextRequest) {
       data: {
         id: renderId,
         workspaceId,
+        vehicleId: await vehicleIn(workspaceId, vehicleId),
         originalUrl: INTERIOR_PHOTO_ORIGINAL,
         enhancedUrl: urls[0],
         thumbnailUrl: urls[1],

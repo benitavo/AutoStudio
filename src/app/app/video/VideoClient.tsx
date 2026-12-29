@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDownUp, ChevronDown, ChevronUp, Clapperboard, Download, ImageIcon, Loader2, PenLine, X } from 'lucide-react'
+import { ArrowDownUp, ArrowLeft, ChevronDown, ChevronUp, Clapperboard, Download, ImageIcon, Loader2, PenLine, X } from 'lucide-react'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { trKey } from '@/i18n/tr-core'
 import { useTr } from '@/i18n/tr'
@@ -13,6 +13,7 @@ import { downloadRender } from '@/lib/download-file'
 import {
   estimate, isTooLong, MAX_DETAILS, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SECONDS, MAX_SENTENCE_CHARS, MIN_PHOTOS, splitSentences, type VideoFormat,
 } from '@/lib/presentation-video/plan'
+import { MAX_CORRECTIONS } from '@/lib/presentation-video/correction'
 import { insertAt, proposeOrder, VIDEO_VIEWS, viewOf, type ViewKind } from '@/lib/presentation-video/scenario'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { cn } from '@/lib/utils'
@@ -39,7 +40,14 @@ interface Props {
   hasLogo: boolean
   /** Null: unlimited. */
   initialCredits: number | null
+  /** The car of the stock this video is of: its pictures only, its details filled in. */
+  vehicle?: { id: string; title: string; make: string; model: string; year: number; engine: string; mileage: string; highlights: string } | null
+  /** A finished video opened again to correct it, free (correction.ts). */
+  correction?: { state: Correction; lines: Line[]; decor: string | null; format: VideoFormat; withText: boolean; music: boolean; voice: boolean; car: Partial<Car> } | null
 }
+
+/** The video being corrected: asked for again with pictures of the first one, it costs nothing. */
+export interface Correction { videoId: string; photoIds: string[]; textPaid: boolean; left: number }
 
 const FORMATS: { id: VideoFormat; label: string; use: string; shape: string }[] = [
   { id: 'vertical', label: trKey('Vertical'), use: 'Reel, TikTok, Story', shape: 'h-9 w-5' },
@@ -47,11 +55,11 @@ const FORMATS: { id: VideoFormat; label: string; use: string; shape: string }[] 
   { id: 'landscape', label: trKey('Paysage'), use: 'YouTube, Facebook', shape: 'h-5 w-9' },
 ]
 
-interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string; engine: string; mileage: string; highlights: string }
+export interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string; engine: string; mileage: string; highlights: string }
 const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '', engine: '', mileage: '', highlights: '' }
 
 /** One picture of the scenario, with the sentence said while it is on screen. */
-interface Line { photoId: string; view: string | null; kind: ViewKind; text: string }
+export interface Line { photoId: string; view: string | null; kind: ViewKind; text: string }
 
 /** The work in progress, kept for the tab: buying credits leaves the page. */
 const DRAFT_KEY = 'virtuauto-video-draft'
@@ -65,6 +73,17 @@ const CARD = 'rounded-2xl border border-as-line bg-white p-5 shadow-sm'
 const FIELD = 'h-11 w-full rounded-xl border border-as-line bg-as-cream px-3 text-base sm:text-sm text-as-ink focus:border-accent-400 focus:bg-white focus:outline-none disabled:opacity-50'
 const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-as-action px-5 py-2.5 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover disabled:cursor-not-allowed disabled:opacity-60'
 const ICON_BUTTON = 'inline-flex h-11 w-11 items-center justify-center rounded-xl border border-as-line text-as-ink hover:bg-as-cream disabled:cursor-not-allowed disabled:opacity-35'
+
+/** A car's make and model as the form's lists hold them, or typed under « Autre ». */
+export function toForm(car: { make?: string; model?: string; year?: number | string; engine?: string; mileage?: string; highlights?: string }): Car {
+  const make = car.make ?? ''
+  const model = car.model ?? ''
+  const rest = { year: car.year ? String(car.year) : '', engine: car.engine ?? '', mileage: car.mileage ?? '', highlights: car.highlights ?? '' }
+  if (!make) return { ...NO_CAR, ...rest }
+  if (!MAKES.includes(make)) return { ...NO_CAR, ...rest, make: OTHER, otherMake: make, otherModel: model }
+  const listed = modelsOf(make).some(m => m.name === model) && (!rest.year || yearsOf(make, model).includes(Number(rest.year)))
+  return { ...NO_CAR, ...rest, make, ...(listed ? { model } : { model: OTHER, otherModel: model }) }
+}
 
 /** A text shared out over the pictures in order, a sentence or two each, as the first form had it. */
 function shareOut(text: string, count: number): string[] {
@@ -83,7 +102,7 @@ function Thumb({ url, className }: { url: string; className?: string }) {
   )
 }
 
-export default function VideoClient({ userId, photos, initialSelection, costs, enabled, textEnabled, hasLogo, initialCredits }: Props) {
+export default function VideoClient({ userId, photos, initialSelection, costs, enabled, textEnabled, hasLogo, initialCredits, vehicle: stockCar = null, correction: reopened = null }: Props) {
   const tr = useTr()
   const photoOf = (id: string) => photos.find(p => p.id === id)
   // One decor for the outside of the car: it is seen from another angle, never moved to another place.
@@ -94,14 +113,14 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     return p && (p.kind === 'interior' || p.decor === decor) ? [{ photoId: p.id, view: p.view, kind: p.kind, text: '' }] : []
   })).slice(0, MAX_PHOTOS)
 
-  const [decor, setDecor] = useState<string | null>(firstDecor)
-  const [lines, setLines] = useState<Line[]>(() => linesOf(initialSelection, firstDecor))
+  const [decor, setDecor] = useState<string | null>(reopened ? reopened.decor : firstDecor)
+  const [lines, setLines] = useState<Line[]>(() => reopened?.lines ?? linesOf(initialSelection, firstDecor))
   const [leftOut, setLeftOut] = useState(() => initialSelection.some(id => { const p = photoOf(id); return p?.kind === 'exterior' && p.decor !== firstDecor }))
-  const [format, setFormat] = useState<VideoFormat>('vertical')
-  const [music, setMusic] = useState(true)
-  const [withText, setWithText] = useState(false)
-  const [voice, setVoice] = useState(true)
-  const [car, setCar] = useState<Car>(NO_CAR)
+  const [format, setFormat] = useState<VideoFormat>(reopened?.format ?? 'vertical')
+  const [music, setMusic] = useState(reopened?.music ?? true)
+  const [withText, setWithText] = useState(reopened ? reopened.withText : !!stockCar && textEnabled)
+  const [voice, setVoice] = useState(reopened?.voice ?? true)
+  const [car, setCar] = useState<Car>(() => (stockCar ? toForm(stockCar) : reopened ? toForm(reopened.car) : NO_CAR))
   const [writing, setWriting] = useState(false)
   const [textError, setTextError] = useState<string | null>(null)
   const [unknownModel, setUnknownModel] = useState(false)
@@ -111,6 +130,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   const [missing, setMissing] = useState<{ available: number; required: number } | null>(null)
   const [credits, setCredits] = useState(initialCredits)
   const [video, setVideo] = useState<{ id: string; url: string } | null>(null)
+  const [correction, setCorrection] = useState<Correction | null>(reopened?.state ?? null)
   const [showVerify, setShowVerify] = useState(false)
   const resultRef = useRef<HTMLElement>(null)
   const playerRef = useRef<HTMLVideoElement>(null)
@@ -131,10 +151,13 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
 
   // Read after the first render, which has to match the server's. A draft of the first form (one
   // text for the whole video) opens too: its sentences are shared out over its pictures.
+  const draftKey = stockCar ? `${DRAFT_KEY}-${stockCar.id}` : DRAFT_KEY
   const [draftRead, setDraftRead] = useState(false)
   useEffect(() => {
+    // A video opened again to correct it speaks for itself, and leaves the work in progress alone.
+    if (reopened) return
     try {
-      const draft = JSON.parse(sessionStorage.getItem(DRAFT_KEY) ?? 'null') as Draft | FirstDraft | null
+      const draft = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null') as Draft | FirstDraft | null
       if (draft?.userId === userId) {
         let kept: Line[]
         let keptDecor: string | null
@@ -161,7 +184,8 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         setMusic(draft.music ?? true)
         setVoice(draft.voice ?? true)
         setWithText(!!draft.withText && textEnabled)
-        setCar({ ...NO_CAR, ...draft.car })
+        // The sheet of the car is the truth: what was typed here last time is not.
+        if (!stockCar) setCar({ ...NO_CAR, ...draft.car })
       }
     } catch { /* unreadable: a blank form */ }
     setDraftRead(true)
@@ -170,9 +194,9 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   useEffect(() => {
     if (!draftRead) return
     try {
-      sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ userId, version: 2, decor, lines, format, withText, car, music, voice } satisfies Draft))
+      sessionStorage.setItem(draftKey, JSON.stringify({ userId, version: 2, decor, lines, format, withText, car, music, voice } satisfies Draft))
     } catch { /* private mode: nothing kept */ }
-  }, [draftRead, userId, decor, lines, format, withText, car, music, voice])
+  }, [draftRead, draftKey, userId, decor, lines, format, withText, car, music, voice])
 
   const models = useMemo(() => modelsOf(car.make), [car.make])
   const years = useMemo(() => yearsOf(car.make, car.model), [car.make, car.model])
@@ -190,7 +214,9 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   const fit = estimate(sentences, hasLogo)
   const tooLong = withText && isTooLong(sentences, hasLogo)
   const tooWide = sentences.flat().some(s => s.length > MAX_SENTENCE_CHARS)
-  const cost = costs.video + (withText ? costs.text : 0)
+  // Free while the pictures are those of the first video; another picture makes another video.
+  const free = !!correction && correction.left > 0 && lines.length > 0 && lines.every(l => correction.photoIds.includes(l.photoId))
+  const cost = free ? (withText && !correction.textPaid ? costs.text : 0) : costs.video + (withText ? costs.text : 0)
   const plural = (n: number) => (n === 1 ? '' : 's')
   const label = (forId: string, content: string) => <label htmlFor={forId} className="mb-1.5 block text-sm font-medium text-as-ink">{content}</label>
   const viewName = (line: Pick<Line, 'view' | 'kind'>) => {
@@ -266,6 +292,8 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
       music,
       voice: withText && voice,
       vehicle: withText && hasVehicle ? vehicle : undefined,
+      vehicleId: stockCar?.id,
+      correctionOf: free ? correction.videoId : undefined,
     }
     const settings = JSON.stringify(request)
     const renderId = lost.current?.settings === settings ? lost.current.id : newRenderId()
@@ -279,7 +307,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         setError(tr('La connexion a été coupée. Si votre vidéo a abouti, elle est dans « Mes rendus » ; sinon, relancez : elle ne sera pas payée deux fois.'))
         return
       }
-      const data = (answer.kind === 'response' ? answer.data : null) as { error?: string; message?: string; available?: number; required?: number; results?: Result[] } | null
+      const data = (answer.kind === 'response' ? answer.data : null) as { error?: string; message?: string; available?: number; required?: number; results?: Result[]; correctionsLeft?: number } | null
       if (data?.error === 'insufficient_credits') {
         setMissing({ available: data.available ?? 0, required: data.required ?? cost })
         return
@@ -291,6 +319,12 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         return
       }
       setVideo({ id: result.photoId, url: result.enhancedUrl })
+      setCorrection({
+        videoId: result.photoId,
+        photoIds: free ? correction.photoIds : lines.map(l => l.photoId),
+        textPaid: withText || (free && correction.textPaid),
+        left: data?.correctionsLeft ?? (free ? correction.left - 1 : MAX_CORRECTIONS),
+      })
       window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
       if (credits !== null) {
         const me = await fetch('/api/me').then(r => r.json()).catch(() => null)
@@ -307,6 +341,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     void downloadRender({ id: video.id, url: video.url, filename: `virtuauto-video-${name}.mp4` }).catch(() => setError(tr('Le téléchargement a échoué. Réessayez.')))
   }
 
+  const editorHref = stockCar ? `/app/editor?vehicle=${stockCar.id}` : '/app/editor'
   if (photos.length === 0 || !enabled) {
     return (
       <div className="mx-auto flex max-w-sm flex-col items-center px-6 py-24 text-center">
@@ -315,7 +350,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         <p className="mb-6 text-sm text-as-muted">
           {enabled ? tr('La vidéo se fait à partir de vos rendus. Commencez par photographier la voiture sous plusieurs angles et choisir son fond.') : tr('La création de vidéos est momentanément indisponible.')}
         </p>
-        {enabled && <Link href="/app/editor" className={PRIMARY}>{tr('Créer mes rendus')}</Link>}
+        {enabled && <Link href={editorHref} className={PRIMARY}>{tr('Créer mes rendus')}</Link>}
       </div>
     )
   }
@@ -347,6 +382,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   return (
     <div className="min-h-screen bg-as-cream pb-24 text-as-ink lg:pb-12">
       <div className="max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
+        {stockCar && <Link href={`/app/vehicles/${stockCar.id}`} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-as-amber hover:text-as-ink"><ArrowLeft className="h-4 w-4" />{stockCar.title}</Link>}
         <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Vidéo de présentation')}</h1>
         <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Un reportage sur la voiture : chaque image passe avec sa phrase, dite par une voix pendant qu’elle est à l’écran. De 20 à 35 secondes, prête à publier.')}</p>
 
@@ -357,7 +393,8 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
               <button onClick={download} className={PRIMARY}><Download className="h-4 w-4" />{tr('Télécharger la vidéo')}</button>
             </div>
             <video ref={playerRef} key={video.id} src={video.url} controls loop playsInline className="mx-auto mt-4 max-h-[70vh] max-w-full rounded-img bg-as-ink" />
-            <p className="mt-3 text-center text-sm text-as-muted">{tr('Elle est aussi enregistrée dans « Mes rendus ». Téléchargez-la dans les 30 jours pour la garder.')}</p>
+            <p className="mt-3 text-center text-sm text-as-muted">{stockCar ? tr('Elle est enregistrée sur la fiche de la voiture.') : tr('Elle est aussi enregistrée dans « Mes rendus ». Téléchargez-la dans les 30 jours pour la garder.')}</p>
+            {correction && correction.left > 0 && <p className="mt-1 text-center text-sm font-medium">{tr('Une phrase à changer ? Corrigez ci-dessous et refaites-la gratuitement : {0} correction{1} possible{1}.', [correction.left, plural(correction.left)])}</p>}
           </section>
         )}
 
@@ -395,7 +432,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                   <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4">{inside.map(tile)}</ul>
                 </>
               )}
-              <Link href="/app/editor" className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-as-amber hover:text-as-ink"><ImageIcon className="h-4 w-4" />{tr('Ajouter d’autres rendus')}</Link>
+              <Link href={editorHref} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-as-amber hover:text-as-ink"><ImageIcon className="h-4 w-4" />{tr('Ajouter d’autres rendus')}</Link>
             </section>
 
             <section className={cn(CARD, 'order-3')} aria-labelledby="video-scenario">
@@ -579,10 +616,13 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
               <button onClick={() => void create()} disabled={creating} className={cn(PRIMARY, 'w-full text-base')}>
                 {creating
                   ? <><Loader2 className="h-4 w-4 animate-spin" />{tr('Création de la vidéo…')}</>
-                  : tr('Créer la vidéo · {0} crédit{1}', [cost, plural(cost)])}
+                  : free
+                    ? cost === 0 ? tr('Refaire la vidéo corrigée · gratuit') : tr('Refaire la vidéo corrigée · {0} crédit{1}', [cost, plural(cost)])
+                    : tr('Créer la vidéo · {0} crédit{1}', [cost, plural(cost)])}
               </button>
               <p className="mt-2 text-center text-xs text-as-muted" aria-live="polite">
                 {creating ? tr('Comptez une à deux minutes. Gardez cette page ouverte.')
+                  : free ? tr('Avec les mêmes photos. Encore {0} correction{1} gratuite{1}.', [correction.left, plural(correction.left)])
                   : lines.length ? tr('Durée : environ {0} secondes.', [Math.min(MAX_SECONDS, Math.round(fit.seconds))]) : tr('Choisissez au moins une photo de la voiture.')}
               </p>
             </section>

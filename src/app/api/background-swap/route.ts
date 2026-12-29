@@ -2,6 +2,7 @@ import { NextRequest, NextResponse, after } from 'next/server'
 import sharp from 'sharp'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
+import { vehicleIn } from '@/lib/vehicles.server'
 import { CAR_BACKGROUNDS } from '@/lib/carBackgrounds'
 import { loadBackgroundReference } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
@@ -108,7 +109,7 @@ export async function POST(req: NextRequest) {
   const userId = session.user.id
 
   const body = await req.json()
-  const { images, backgroundSlug, workspaceId, characteristics, customBackground, logo, decorInside } = body as {
+  const { images, backgroundSlug, workspaceId, characteristics, customBackground, logo, decorInside, vehicleId: askedVehicle } = body as {
     images: ImagePayload[]
     backgroundSlug: string
     workspaceId: string
@@ -117,6 +118,8 @@ export async function POST(req: NextRequest) {
     logo?: { corner?: string }
     /** Photos of the inside get the decor behind their glass; otherwise they are set aside, free. */
     decorInside?: boolean
+    /** The car of the stock these photos are of. */
+    vehicleId?: string
   }
   const isCustom = backgroundSlug === CUSTOM_BACKGROUND
 
@@ -162,6 +165,7 @@ export async function POST(req: NextRequest) {
     isSuperuserAccount(session.user),
   ])
   if (!member) return NextResponse.json({ error: 'Accès refusé' }, { status: 403 })
+  const vehicleId = await vehicleIn(workspaceId, askedVehicle)
 
   // The same render asked for again, its first answer lost on the way: told where it stands, never
   // charged twice.
@@ -268,6 +272,7 @@ export async function POST(req: NextRequest) {
         data: {
           ...(isRenderId(renderId) ? { id: renderId } : {}),
           workspaceId,
+          vehicleId,
           originalUrl: 'car-direct-upload',
           status: 'PROCESSING',
           styleUsed: styleLabel,

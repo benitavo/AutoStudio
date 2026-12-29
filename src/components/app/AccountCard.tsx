@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { KeyRound, LogOut } from 'lucide-react'
+import { KeyRound, LogOut, Palette } from 'lucide-react'
 import { ADMIN_NAV, PLAN_LABELS, useSignOut } from '@/components/app/account'
 import { useTr } from '@/i18n/tr'
 
@@ -28,6 +28,8 @@ export function AccountCard({ name, email, plan, isSuperuser }: { name: string |
         </nav>
       )}
       <div className="mt-2 flex flex-wrap gap-x-6 border-t border-as-line pt-2">
+        {/* Left out of the phone's bar, which holds six entries. */}
+        <Link href="/app/brand-kit" className={`${row} lg:hidden`}><Palette className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />{tr('Kit de marque')}</Link>
         <Link href="/forgot-password" className={row}><KeyRound className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />{tr('Changer mon mot de passe')}</Link>
         {/* The sidebar has its own button on a computer. */}
         <button onClick={signOut} className={`${row} lg:hidden`}><LogOut className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />{tr('Se déconnecter')}</button>

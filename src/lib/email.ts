@@ -3,6 +3,7 @@ import { SITE_URL, EMAIL_FROM, CONTACT_EMAIL } from './site-config'
 import { db } from './db'
 import { unsubscribeLinks } from './unsubscribe'
 import { getTr } from '@/i18n/tr.server'
+import type { Locale } from '@/i18n/routing-config'
 
 const FROM     = EMAIL_FROM
 const REPLY_TO = CONTACT_EMAIL
@@ -41,6 +42,8 @@ async function sendEmail(opts: {
   text: string
   /** Commercial email: skipped for anyone who unsubscribed, and gets an unsubscribe link. */
   marketing?: boolean
+  /** Whoever the answer goes to, when it is not us. */
+  replyTo?: string
 }): Promise<boolean> {
   try {
     let { html, text } = opts
@@ -72,7 +75,7 @@ async function sendEmail(opts: {
 
     const { error } = await getResend().emails.send({
       from:    FROM,
-      replyTo: REPLY_TO,
+      replyTo: opts.replyTo ?? REPLY_TO,
       to:      opts.to,
       subject: opts.subject,
       html,
@@ -456,5 +459,29 @@ export async function sendWebhookFallbackAlert(opts: {
         ${btn('https://dashboard.stripe.com/webhooks', 'Ouvrir Stripe →')}
       </div>
     `),
+  })
+}
+
+// ── Message d'un acheteur ─────────────────────────────────────────────────────
+// Laissé sur la page publique d'une voiture (/v/<slug>). « Répondre » écrit à l'acheteur.
+
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+
+export async function sendVehicleLeadEmail(to: string, lead: { car: string; name: string; email: string | null; phone: string | null; message: string; sheetUrl: string }, locale: Locale) {
+  const tr = await getTr(locale)
+  const rows = [[tr('Nom'), lead.name], [tr('Téléphone'), lead.phone], [tr('E-mail'), lead.email]].filter((r): r is [string, string] => !!r[1])
+  return sendEmail({
+    to,
+    replyTo: lead.email ?? undefined,
+    subject: tr('Un acheteur s’intéresse à : {0}', [lead.car]),
+    text: `${tr('Un acheteur s’intéresse à : {0}', [lead.car])}\n\n${rows.map(r => r.join(' : ')).join('\n')}\n\n${lead.message}\n\n${lead.sheetUrl}`,
+    html: layout(`
+      ${h1(tr('Un acheteur s’intéresse à : {0}', [escapeHtml(lead.car)]))}
+      ${p(rows.map(([k, v]) => `${k} : <strong>${escapeHtml(v)}</strong>`).join('<br>'))}
+      ${lead.message ? p(escapeHtml(lead.message).replace(/\n/g, '<br>')) : ''}
+      <div style="text-align:center;margin:28px 0">
+        ${btn(lead.sheetUrl, `${tr('Voir la fiche')} →`)}
+      </div>
+    `, tr.locale),
   })
 }

@@ -42,6 +42,7 @@ enum VehicleStatus {
   DRAFT
   READY
   LISTED
+  RESERVED
   SOLD
   ARCHIVED
 }
@@ -157,6 +158,9 @@ model Workspace {
   vatNumber           String?
   billingAddress      Json?
   billingEmail        String?
+  // Shown to buyers on the cars' pages (/v/<slug>), set from a car's sheet.
+  publicPhone         String?
+  publicAddress       String?
   stripeCustomerId    String?  @unique
   stripeSubscriptionId String? @unique
   ssoEnabled          Boolean  @default(false)
@@ -274,15 +278,49 @@ model Vehicle {
   coverPhotoId  String?       @unique
   description   String?       @db.Text
   metadata      Json?
+  // What the dealer says of this very car (src/lib/vehicles.ts). The engine and the strong points
+  // also feed the presentation video's text.
+  engine        String?
+  highlights    String?       @db.Text
+  // Its known defects, shown to the buyer as they are.
+  flaws         String?       @db.Text
+  // Ids of TRUST_POINTS the dealer ticked: service book, invoices, inspection…
+  trustPoints   String[]      @default([])
+  // The price before the last cut, for the « price down » picture; null when it never went down.
+  previousPrice Decimal?      @db.Decimal(12,2)
+  // The texts ready to paste: the ad (listing sites) and the social post.
+  adText        String?       @db.Text
+  postText      String?       @db.Text
+  // The buyer's page (/v/<slug>). The slug stays when the page is taken down: a printed QR code
+  // must work again if the car comes back.
+  slug          String?       @unique
+  publishedAt   DateTime?
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 
   workspace  Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
-  coverPhoto Photo?    @relation("VehicleCover", fields: [coverPhotoId], references: [id])
+  coverPhoto Photo?    @relation("VehicleCover", fields: [coverPhotoId], references: [id], onDelete: SetNull)
   photos     Photo[]   @relation("VehiclePhotos")
+  leads      VehicleLead[]
 
   @@index([workspaceId])
   @@index([status])
+}
+
+// A buyer's message left on a car's page. Erased after 12 months (cron/purge-expired-renders).
+model VehicleLead {
+  id        String   @id @default(cuid())
+  vehicleId String
+  name      String
+  phone     String?
+  email     String?
+  message   String?  @db.Text
+  createdAt DateTime @default(now())
+
+  vehicle Vehicle @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+
+  @@index([vehicleId, createdAt(sort: Desc)])
+  @@index([createdAt])
 }
 
 model Folder {

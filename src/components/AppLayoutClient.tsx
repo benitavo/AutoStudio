@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import {
-  Clapperboard, LayoutDashboard, Wand2, FolderOpen,
+  CarFront, Clapperboard, LayoutDashboard, Wand2, FolderOpen,
   CreditCard, LogOut, Palette,
   AlertCircle, Loader2, RefreshCw, X,
 } from 'lucide-react'
@@ -85,6 +85,7 @@ function VerifyReminderBanner() {
 
 const NAV = [
   { label: 'Tableau de bord', href: '/app',           icon: LayoutDashboard },
+  { label: trKey('Mon parc'), href: '/app/vehicles',  icon: CarFront },
   { label: 'Générateur',      href: '/app/editor',    icon: Wand2 },
   { label: trKey('Vidéo'),    href: '/app/video',     icon: Clapperboard },
   { label: 'Mes rendus',      href: '/app/library',   icon: FolderOpen },
@@ -94,10 +95,10 @@ const NAV = [
 
 const NAV_MOBILE = [
   { label: 'Accueil',  href: '/app',           icon: LayoutDashboard },
+  { label: trKey('Parc'), href: '/app/vehicles', icon: CarFront },
   { label: 'Générer',  href: '/app/editor',    icon: Wand2 },
   { label: 'Vidéo',    href: '/app/video',     icon: Clapperboard },
   { label: 'Rendus',   href: '/app/library',   icon: FolderOpen },
-  { label: 'Marque',   href: '/app/brand-kit', icon: Palette },
   { label: 'Plan',     href: '/app/billing',   icon: CreditCard },
 ]
 

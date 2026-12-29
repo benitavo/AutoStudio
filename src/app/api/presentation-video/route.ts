@@ -10,6 +10,8 @@ import { deductCredits, FeatureDisabledError, getAvailableCredits, InsufficientC
 import { db } from '@/lib/db'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { isOwnBlobUrl, PRESENTATION_ORIGINAL } from '@/lib/photo-url'
+import { MAX_CORRECTIONS, samePictures } from '@/lib/presentation-video/correction'
+import { correctable } from '@/lib/presentation-video/correction.server'
 import { readCarBox } from '@/lib/presentation-video/car-box.server'
 import {
   isInsidePicture, isTooLong, isVideoFormat, isVideoRender, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, MIN_PHOTOS,
@@ -22,6 +24,7 @@ import { readAloud, VoiceFailedError } from '@/lib/presentation-video/voice.serv
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
 import { isSuperuserAccount } from '@/lib/superusers'
+import { vehicleIn } from '@/lib/vehicles.server'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 
 export const maxDuration = 300
@@ -131,6 +134,16 @@ export async function POST(req: NextRequest) {
   if (known.state === 'processing') return NextResponse.json({ results: [{ pending: true }] })
   if (known.state !== 'unknown') return NextResponse.json({ results: [known.result] })
 
+  // A correction of a video already paid for (correction.ts). Refused rather than charged when it is
+  // no longer one: the form announced it free.
+  const correcting = typeof body?.correctionOf === 'string' ? await correctable(body.correctionOf, workspaceId) : null
+  if (body?.correctionOf && (!correcting || correcting.left < 1 || !samePictures(correcting.root, photos.map(p => p.id)))) {
+    return NextResponse.json({ error: trKey('Cette vidéo ne peut plus être corrigée gratuitement. Rechargez la page pour en créer une nouvelle.') }, { status: 409 })
+  }
+  // The text added to a video bought without it is paid for, alone, once.
+  const textDue = withText && !correcting?.textPaid
+  const vehicleId = await vehicleIn(workspaceId, body?.vehicleId)
+
   const [verified, isSuperuser, workspace, kit] = await Promise.all([
     isEmailVerified(userId),
     isSuperuserAccount(session.user),
@@ -149,9 +162,11 @@ export async function POST(req: NextRequest) {
 
   const analytics = { userId, email: session.user.email ?? null, plan: workspace.plan, workspaceId }
   let deduction: DeductResult | null = null
-  if (!isSuperuser) {
+  if (!isSuperuser && (!correcting || textDue)) {
     try {
-      deduction = await deductCredits(workspaceId, PRESENTATION_FEATURE, { withFeatures: withText ? [PRESENTATION_TEXT_FEATURE] : [] })
+      deduction = correcting
+        ? await deductCredits(workspaceId, PRESENTATION_TEXT_FEATURE)
+        : await deductCredits(workspaceId, PRESENTATION_FEATURE, { withFeatures: withText ? [PRESENTATION_TEXT_FEATURE] : [] })
     } catch (err) {
       if (err instanceof InsufficientCreditsError) {
         trackServerEvent(ANALYTICS_EVENTS.OUT_OF_CREDITS, { ...analytics, remainingCredits: err.available, featureKey: PRESENTATION_FEATURE, required: err.required, available: err.available })
@@ -167,7 +182,11 @@ export async function POST(req: NextRequest) {
 
   try {
     await db.photo.create({
-      data: { id: renderId, workspaceId, originalUrl: PRESENTATION_ORIGINAL, status: 'PROCESSING', styleUsed: STYLE_LABEL, toolsUsed: [PRESENTATION_TOOL], createdById: userId },
+      data: {
+        id: renderId, workspaceId, vehicleId, originalUrl: PRESENTATION_ORIGINAL, status: 'PROCESSING', styleUsed: STYLE_LABEL, toolsUsed: [PRESENTATION_TOOL], createdById: userId,
+        // Counted from the start: two corrections asked for at once are two.
+        ...(correcting ? { generationInput: { correctionOf: correcting.rootId } } : {}),
+      },
     })
   } catch (err) {
     // Two requests for one video at the same instant: the first has the row.
@@ -224,6 +243,8 @@ export async function POST(req: NextRequest) {
           lines: photos.map((p, i) => ({ photoId: p.id, view: views[i], kind: kinds[i], sentences: sentences[i], carFound: kinds[i] === 'exterior' ? !!boxes[i] : null })),
           format, seconds: film.timeline.seconds, tempo: film.timeline.tempo, card: !!brand, music, voice,
           vehicle: vehicle ? { ...vehicle } : null,
+          textPaid: withText || !!correcting?.textPaid,
+          ...(correcting ? { correctionOf: correcting.rootId } : {}),
         },
       },
     })
@@ -255,7 +276,7 @@ export async function POST(req: NextRequest) {
     if (deduction) {
       trackServerEvent(ANALYTICS_EVENTS.CREDITS_CONSUMED, { ...analytics, remainingCredits: credits ?? 0, featureKey: PRESENTATION_FEATURE, amount: deduction.monthlySpent + deduction.bonusSpent })
     }
-    return NextResponse.json({ results: [watched.value], credits })
+    return NextResponse.json({ results: [watched.value], credits, correctionsLeft: correcting ? correcting.left - 1 : MAX_CORRECTIONS })
   } catch (err) {
     return await fail(err, 'error', 500)
   }

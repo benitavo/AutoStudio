@@ -7,6 +7,7 @@ import { RATE_LIMIT_RETENTION_MS } from '@/lib/rate-limit'
 import { failStaleGenerations } from '@/lib/stale-generations'
 
 const RETENTION_DAYS = 30
+const LEAD_RETENTION_DAYS = 365
 // Bounded per run so one invocation stays well within the function's time limit; any rest is
 // picked up the next day.
 const BATCH_SIZE = 1000
@@ -22,6 +23,8 @@ export async function GET(req: NextRequest) {
     where: {
       status: 'ENHANCED',
       downloadedAt: null,
+      // The pictures of a car in stock are on its sheet and its page: they stay with it.
+      vehicleId: null,
       createdAt: { lt: cutoff },
     },
     select: { id: true, enhancedUrl: true, thumbnailUrl: true },
@@ -62,6 +65,9 @@ export async function GET(req: NextRequest) {
   // Renders cut off mid-flight (deploy, crash): marked failed and their credit given back.
   const stuck = await failStaleGenerations()
 
+  // Buyers' messages: twelve months, as their form says.
+  const leads = await db.vehicleLead.deleteMany({ where: { createdAt: { lt: new Date(Date.now() - LEAD_RETENTION_DAYS * 24 * 60 * 60 * 1000) } } })
+
   const rateLimitRows = await db.rateLimitHit.deleteMany({
     where: { createdAt: { lt: new Date(Date.now() - RATE_LIMIT_RETENTION_MS) } },
   })
@@ -70,6 +76,7 @@ export async function GET(req: NextRequest) {
     purged: purged.count,
     filesDeleted: filesToDelete.length,
     stuckMarkedFailed: stuck,
+    leadsDeleted: leads.count,
     rateLimitRowsDeleted: rateLimitRows.count,
   })
 }
