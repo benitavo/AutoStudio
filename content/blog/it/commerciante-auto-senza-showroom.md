@@ -58,6 +58,8 @@ In tutti e tre i casi, quando lo sfondo è generato, va indicato nell'annuncio e
 
 > **Dal campo** Se usi lo sfondo personale, fotografa lo spazio vuoto con la stessa luce in cui un acquirente lo vedrebbe venendo da te. Chi arriva deve riconoscere il posto, non scoprirne uno diverso.
 
+![A sinistra il frontale di una Nissan X-Trail con una targa espositiva, a destra la stessa auto nello sfondo Studio nero, targa invariata](/examples/x-trail/avant-apres-2.webp "L'auto è esposta in Giappone con una targa «NISSAN» al posto di quella vera. Nell'immagine di VirtuAuto (a destra, sfondo Studio nero) la targa è rimasta come è stata fotografata (passanti sfocati nella foto). Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La coerenza: il vero segno di professionalità
 
 Un grande autosalone si riconosce perché tutte le sue auto sono presentate allo stesso modo. Un commerciante può ottenere lo stesso effetto:

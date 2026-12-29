@@ -71,6 +71,8 @@ Un modèle d'IA générative peut produire une image où le nouveau décor est d
 
 L'image en tête de ce guide montre une citadine photographiée sur un parc, puis rendue dans trois décors : le Showroom lumière, le Studio blanc et le Showroom du soir. Dans chacun, l'ombre et les reflets au sol correspondent à la lumière du décor, et non à celle du parc d'origine.
 
+![À gauche, un Nissan X-Trail de profil devant un magasin, à droite le même dans le décor Studio noir](/examples/x-trail/avant-apres-3.webp "À gauche, la photo : on voit le magasin derrière à travers les vitres (personnes floutées). À droite, le rendu VirtuAuto dans le décor Studio noir : à travers les vitres, on ne voit plus que le studio, et l'ombre se pose sous les pneus. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 Deux précautions restent nécessaires :
 
 - **la photo de départ compte** : une voiture photographiée en plein soleil avec des reflets durs sur la carrosserie reste plus difficile à intégrer qu'une voiture photographiée par ciel couvert. Notre guide pour [éviter les reflets](/guides/eviter-reflets-photo-voiture) aide à préparer la prise de vue ;

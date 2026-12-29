@@ -49,7 +49,7 @@ y redirige.
 | `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
 | `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
 | `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; un fond par angle pour chaque décor, choisi selon le côté photographié ; logo du client entier, à l'endroit et visible sur chaque mur |
-| `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les cinq langues ; formules annuelles et Mini (prix, crédits, clés de période) |
+| `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les cinq langues (en allemand seulement pour un texte des seules pages de `GERMAN_PATHS`) ; formules annuelles et Mini (prix, crédits, clés de période) |
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, 7 vues d'intérieur, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
@@ -62,8 +62,12 @@ y redirige.
 
 - `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
   `/unsubscribe`. Accueil et tarifs aussi sous `/en`, `/es`, `/pt`, `/it`, `/de` (allemand
-  depuis le 28/12/2026), comme le blog et les guides ; contact et pages légales en français et en allemand (`contact/copy.ts`, `legal/_de/`, à tenir à jour avec le français) ; le reste n'existe qu'en français et y redirige (`middleware.ts`, `TRANSLATED_PATHS` dans
-  `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
+  depuis le 28/12/2026), comme le blog et les guides. L'allemand a aussi tout le reste du site
+  public (`GERMAN_PATHS` : fonctionnalités, à propos, contact, aide, démo, nouveautés, guide
+  utilisateur `content/guide/de/`, pages légales, désinscription) ; contact et pages légales ont
+  leur texte à part (`contact/copy.ts`, `legal/_de/`, à tenir à jour avec le français), les autres
+  passent par `tr()` (`messages/ui/de.json`). Pour les autres langues, ces pages n'existent qu'en
+  français et y redirigent (`middleware.ts`, `TRANSLATED_PATHS` dans `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
   vers les pages françaises, l'accueil les guides et les avis.
   Photos guidées et vidéo de présentation : sections partagées par l'accueil et les fonctionnalités
   (`GuidedPhotos`, `PresentationVideo` ; gabarits de l'éditeur, vidéos d'exemple par langue écrites par

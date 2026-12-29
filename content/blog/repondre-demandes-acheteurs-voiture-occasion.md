@@ -2,6 +2,7 @@
 title: "Répondre aux demandes d'acheteurs d'une voiture d'occasion"
 description: "« Toujours disponible ? » : comment répondre aux demandes reçues sur une annonce de voiture d'occasion, par message ou au téléphone, et obtenir une visite."
 slug: repondre-demandes-acheteurs-voiture-occasion
+ref: buyer-enquiries
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.

@@ -40,6 +40,8 @@ Das Bild oben ist ein echtes VirtuAuto-Rendering im hellen Showroom. Welche Kuli
 7. Mängel, aus der Nähe
 8. Scheckheft, ohne persönliche Daten
 
+![Fünf Bilder eines Nissan X-Trail im Hintergrund Schwarzes Studio und ein Foto seiner Mittelkonsole, in der Reihenfolge eines Inserats](/examples/x-trail/serie-annonce.webp "Der Anfang einer Serie in dieser Reihenfolge: fünf Außenansichten im selben Hintergrund Schwarzes Studio, dann der Innenraum, so behalten, wie er fotografiert wurde. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Wie viele Fotos
 
 AutoScout24 bietet Händlern [bis zu 50 Bilder ohne Zusatzkosten und empfiehlt mindestens 15](https://www.autoscout24.de/haendlerportal/suchalgorithmus-bei-autoscout24). Bei anderen Börsen hängt die Zahl vom Paket ab. Zwanzig scharfe, unterschiedliche Bilder schlagen vierzig ähnliche.

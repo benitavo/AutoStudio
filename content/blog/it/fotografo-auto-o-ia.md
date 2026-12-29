@@ -57,6 +57,8 @@ Uno strumento come VirtuAuto non scatta le foto: parte da una foto fatta da te, 
 
 L'immagine in cima all'articolo è un rendering VirtuAuto di una coupé grigia nello sfondo Studio bianco, a partire da una foto scattata su un piazzale (un esempio generato, fotografato come farebbe un concessionario).
 
+![A sinistra la foto originale di una Nissan X-Trail di tre quarti anteriore tra altre auto, a destra la stessa auto nello sfondo Studio nero](/examples/x-trail/avant-apres-1.webp "A sinistra la foto originale, scattata in un centro commerciale in Giappone (passanti sfocati), a destra l'immagine di VirtuAuto nello sfondo Studio nero: calandra, logo, cerchi e colore sono quelli della foto. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Il confronto, criterio per criterio
 
 **Costo per auto.** Il fotografo ha un costo per servizio più alto ma tutto compreso. L'IA ha un costo per foto più basso, ma richiede del tempo interno per gli scatti e la rilettura. Fai il conto sul tuo volume mensile, con i preventivi reali.

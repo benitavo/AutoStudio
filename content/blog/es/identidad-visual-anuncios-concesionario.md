@@ -49,6 +49,8 @@ Define una lista fija de vistas y respétala: tres cuartos delantero, lateral, t
 
 La primera foto, siempre el tres cuartos delantero. Luego, siempre la misma secuencia. Es lo que permite al comprador comparar tus coches entre sí sin esfuerzo.
 
+![Cinco imágenes de un Nissan X-Trail en el fondo Estudio negro y una foto de su consola central, en el orden de un anuncio](/examples/x-trail/serie-annonce.webp "El comienzo de una serie de anuncio: cinco vistas exteriores en el mismo fondo Estudio negro y después la consola central, tal como se fotografió. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Los detalles que completan la identidad
 
 - **El logotipo**: discreto, en la misma esquina y del mismo tamaño en todas las fotos. Lo explicamos en la guía para [añadir el logo del concesionario a las fotos](/es/guides/logo-concesionario-fotos-coches). Comprueba antes las normas de cada plataforma sobre marcas de agua.

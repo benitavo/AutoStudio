@@ -33,6 +33,8 @@ Un formato seguro para muchas publicaciones y para las miniaturas de Facebook Ma
 
 Publicaciones verticales del feed y, sobre todo, historias y vídeos cortos a pantalla completa. Es el formato más difícil para un coche, que es un objeto alargado.
 
+![El mismo momento del vídeo de presentación de un Nissan X-Trail en vertical, cuadrado y horizontal](/examples/x-trail/formats-es.webp "El mismo momento del vídeo de presentación de VirtuAuto en sus tres formatos: vertical para Reels y Stories, cuadrado para el feed, horizontal para YouTube o la web. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## El problema: un coche es horizontal
 
 Un coche visto de perfil o de tres cuartos es mucho más ancho que alto. En un cuadrado, queda pequeño en el centro o se recorta. En un vertical, o queda diminuto en una banda central, o hay que cortarlo.

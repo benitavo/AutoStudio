@@ -56,6 +56,8 @@ Vor dem leeren Kofferraum, Klappe ganz offen, Boden und beide Seiten sichtbar. M
 
 Wie Ansicht 1, von der anderen Seite.
 
+![Die Mittelkonsole eines Nissan X-Trail mit Wählhebel und Bedienelementen](/examples/x-trail/console.webp "Die Ansicht der Mittelkonsole bei einem Nissan X-Trail: Sie zeigt nichts von draußen, also bleibt sie, wie sie fotografiert wurde. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Was der Bildschirm Ihnen sagt
 
 Wie außen zeigt eine Schablone, was ins Bild gehört. Sie bildet nicht Ihr Modell ab, denn kein Innenraum gleicht dem anderen. Ein Plan des Autos zeigt, wo das Telefon ist und wohin es blickt. Der Hinweis betrifft hier die Neigung: zu weit nach unten, zu weit nach oben oder gut gehalten.

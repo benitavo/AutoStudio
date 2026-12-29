@@ -51,6 +51,8 @@ Technik und Reihenfolge erklärt [Detailfotos fürs Inserat](/de/guides/detailfo
 
 Entscheiden Sie sich für eine und bleiben Sie dabei.
 
+![Links das Heck eines weißen Nissan X-Trail in einem Einkaufszentrum, rechts dasselbe im Hintergrund Schwarzes Studio](/examples/x-trail/avant-apres-4.webp "Schräg von hinten: Die Schriftzüge der Version (X-TRAIL, e-4ORCE, e-POWER, nismo) sind auf dem Bild von VirtuAuto (rechts, Schwarzes Studio) dieselben wie auf dem Foto (links, Einkaufszentrum in Japan, Passanten unkenntlich gemacht). Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Zurückhaltung: Was Sie lassen
 
 - **Keine starken Filter**, kein Leuchten, kein übertriebener Kontrast.

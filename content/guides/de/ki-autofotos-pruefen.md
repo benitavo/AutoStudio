@@ -29,6 +29,8 @@ VirtuAuto weist seine KI an, das Auto identisch zu lassen. Eine Anweisung ist ke
 
 Legen Sie Original und Rendering nebeneinander, am großen Bildschirm, auf 100 % vergrößert. Gehen Sie immer in derselben Reihenfolge vor.
 
+![Links ein Nissan X-Trail von vorn in einem Ausstellungsraum, rechts derselbe im Hintergrund Schwarzes Studio](/examples/x-trail/avant-apres-2.webp "Ein Vergleich nebeneinander: links das Originalfoto in einem Einkaufszentrum in Japan (Passanten unkenntlich gemacht), rechts das Bild von VirtuAuto im Schwarzen Studio. Kühlergrill, Logo, Scheinwerfer und das Ausstellungsschild NISSAN anstelle des Kennzeichens sind gleich geblieben. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Die Checkliste
 
 ### 1. Räder

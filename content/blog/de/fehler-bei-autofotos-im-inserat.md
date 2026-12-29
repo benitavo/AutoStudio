@@ -33,6 +33,8 @@ Andere Autos, Mülltonnen, ein beschmiertes Tor, Passanten. Das Bild über diese
 
 **Lösung:** eine schlichte Wand, eine freie Ecke der Werkstatt, oder ein ausgetauschter Hintergrund, dann aber derselbe für den ganzen Bestand.
 
+![Oben fünf Fotos eines Nissan X-Trail zwischen anderen Autos und Passanten, unten dieselben Ansichten im Hintergrund Schwarzes Studio](/examples/x-trail/serie-avant-apres.webp "Oben die Fotos, aufgenommen in einem Einkaufszentrum in Japan, mit anderen Autos, Geschäften und Passanten (unkenntlich gemacht), unten die Bilder von VirtuAuto im Hintergrund Schwarzes Studio. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 3. Ein schmutziges oder nasses Auto
 
 Staub auf dem Armaturenbrett, Wasserflecken, schlammige Schweller. Der Käufer schließt von der Pflege auf die Technik.

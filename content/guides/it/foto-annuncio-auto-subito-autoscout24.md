@@ -62,6 +62,8 @@ Dopo la prima, un ordine logico, sempre lo stesso:
 
 Se il numero di foto consentito è limitato, togli prima i dettagli meno utili, mai il contachilometri né i difetti. Le guide su [cruscotto e contachilometri](/it/guides/foto-cruscotto-contachilometri), [cerchi e pneumatici](/it/guides/foto-cerchi-pneumatici-auto) e [dettagli e difetti](/it/guides/foto-dettagli-auto-annuncio) spiegano come fare ciascuno scatto.
 
+![Cinque immagini di una Nissan X-Trail nello sfondo Studio nero e una foto della console centrale, nell'ordine di un annuncio](/examples/x-trail/serie-annonce.webp "L'inizio di una serie per l'annuncio: cinque viste esterne nello stesso sfondo Studio nero, poi la console centrale, tenuta come è stata fotografata. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## AutoScout24 e Subito.it: stesso metodo, pubblico diverso
 
 **AutoScout24** è un portale specializzato nei veicoli: l'acquirente arriva con filtri precisi (marca, modello, versione, km, anno) e confronta esemplari simili. Qui contano la completezza e la precisione: foto di tutti gli optional, contachilometri leggibile, documenti.

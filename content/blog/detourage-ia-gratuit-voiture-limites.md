@@ -2,6 +2,7 @@
 title: "Détourage IA gratuit pour photos de voiture : ce qui marche, et où ça casse"
 description: "Les outils gratuits de suppression d'arrière-plan sont impressionnants sur un portrait, beaucoup moins sur une voiture. Vitres, reflets, ombres, roues : les cinq défauts à surveiller avant de publier une annonce."
 slug: detourage-ia-gratuit-voiture-limites
+ref: free-cutout
 date: 2026-08-04
 updated: 2026-08-04
 author: Antoine R.
@@ -38,6 +39,8 @@ Une vitre est transparente : on voit à travers l'habitacle, et derrière l'habi
 - il découpe les vitres et laisse des trous blancs ou transparents, comme si la voiture n'avait pas de vitrage.
 
 Un rendu crédible doit montrer à travers les vitres... le nouveau décor. C'est exactement ce que le détourage seul ne sait pas faire.
+
+![À gauche, un Nissan X-Trail de profil devant un magasin, à droite le même dans le décor Studio noir](/examples/x-trail/avant-apres-3.webp "À gauche, la photo : on voit le magasin derrière à travers les vitres (personnes floutées). À droite, le rendu VirtuAuto dans le décor Studio noir : à travers les vitres, on ne voit plus que le studio, et l'ombre se pose sous les pneus. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Défaut n° 2 : les reflets
 

@@ -33,6 +33,8 @@ Nimmt im Feed mehr Platz ein. Hier hilft eine Umgebung, die oben und unten etwas
 
 Für Storys, Reels und Kurzvideos. Ein quer fotografiertes Auto wird zum schmalen Streifen. Nutzen Sie den Platz für Modell und Preis, oder fotografieren Sie Details hochkant.
 
+![Derselbe Moment des Präsentationsvideos eines Nissan X-Trail im Hochformat, quadratisch und im Querformat](/examples/x-trail/formats-de.webp "Das Profil eines Nissan X-Trail im Schwarzen Studio, im selben Moment des Videos in den drei Formaten: hoch für Reels und Stories, quadratisch für den Feed, quer für YouTube oder die Website. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Zuschneiden, ohne das Auto zu verletzen
 
 - **Nie ins Auto schneiden**: Stoßstangen, Spiegel und Räder bleiben im Bild.

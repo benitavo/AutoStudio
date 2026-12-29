@@ -29,6 +29,8 @@ Su VirtuAuto, all'IA viene chiesto esplicitamente di mantenere l'auto identica (
 
 Non si rilegge un rendering da solo: lo si confronta con la foto di partenza. Mettile una accanto all'altra sullo schermo, alla stessa dimensione, e passa da un punto all'altro della lista. È più rapido di quanto sembri: con l'abitudine, bastano pochi secondi per immagine.
 
+![A sinistra il frontale di una Nissan X-Trail con una targa espositiva, a destra la stessa auto nello sfondo Studio nero, targa invariata](/examples/x-trail/avant-apres-2.webp "L'auto è esposta in Giappone con una targa «NISSAN» al posto di quella vera. Nell'immagine di VirtuAuto (a destra, sfondo Studio nero) la targa è rimasta come è stata fotografata (passanti sfocati nella foto). Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La checklist
 
 ### 1. I cerchi

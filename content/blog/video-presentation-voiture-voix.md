@@ -43,6 +43,8 @@ Chaque image garde la vue de la photo guidée qui l'a prise : 3/4 avant gauche, 
 
 Les [photos guidées](/guides/angles-photo-voiture-photos-guidees) sont faites pour cela : même hauteur, même distance, donc des images qui s'enchaînent. Avec une seule image, la vidéo reste possible : la voix la commente du début à la fin.
 
+![Cinq rendus d'un Nissan X-Trail dans le décor Studio noir et une photo de sa console centrale, dans l'ordre d'une annonce](/examples/x-trail/serie-annonce.webp "Le début d'une série d'annonce : cinq vues extérieures dans le même décor Studio noir, puis la console centrale, gardée telle qu'elle a été photographiée. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Étape 2 : indiquer le véhicule
 
 Choisissez **la marque, le modèle et l'année** dans les listes. Un modèle absent peut être saisi à la main. Trois champs sont facultatifs, mais changent beaucoup le texte :
@@ -78,6 +80,8 @@ Pour partir d'un texte déjà structuré, voir nos [modèles de script](/guides/
 - **Paysage**, pour YouTube, Facebook ou votre site.
 
 La voix parle la langue de votre texte : français, anglais, espagnol, portugais, italien ou allemand. Beaucoup de vidéos sont regardées sans le son sur les réseaux : c'est pourquoi la phrase reste affichée pendant que la voix la dit. Notre article sur [les réseaux sociaux d'une concession](/blog/reseaux-sociaux-concession-automobile) propose un rythme de publication.
+
+![Le même moment de la vidéo de présentation d'un Nissan X-Trail en vertical, en carré et en horizontal](/examples/x-trail/formats-fr.webp "Le même moment de la vidéo de présentation VirtuAuto dans ses trois formats : vertical pour les Reels et les Stories, carré pour le fil, horizontal pour YouTube ou le site. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 > **Retour de terrain** Écoutez la vidéo en entier avant de la publier. Une puissance fausse passe inaperçue à la lecture, beaucoup moins quand une voix la prononce.
 

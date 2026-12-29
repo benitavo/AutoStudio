@@ -36,6 +36,8 @@ Nenhuma destas conclusões é necessariamente verdadeira. Mas todas reduzem os c
 
 O elemento que mais muda a perceção é o cenário. Há duas formas de o fixar.
 
+![À esquerda, a frente de um Nissan X-Trail com uma placa de exposição, à direita o mesmo carro no cenário Estúdio preto, placa inalterada](/examples/x-trail/avant-apres-2.webp "O carro está exposto no Japão com uma placa «NISSAN» em vez da matrícula. Na imagem do VirtuAuto (à direita, cenário Estúdio preto), a placa ficou tal como foi fotografada (transeuntes desfocados na fotografia). Fotografia: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ### Um sítio físico sempre igual
 
 Escolha um sítio que esteja sempre disponível: uma parede lisa do armazém, uma zona coberta, um portão de cor neutra. Fotografe todas as viaturas aí, sempre no mesmo ângulo. É gratuito, mas depende do tempo, da luz e do espaço livre.

@@ -2,6 +2,7 @@
 title: "Nettoyer une voiture avant la vente : la préparation qui se voit en photo"
 meta_title: "Nettoyage voiture avant vente : la préparation qui se voit"
 slug: nettoyage-voiture-avant-vente
+ref: cleaning
 description: "Extérieur, jantes, vitres, habitacle, odeurs, compartiment moteur : comment préparer une voiture d'occasion avant les photos et la vente, sans y passer la journée."
 keyword: nettoyage voiture avant vente
 keywords_secondaires: [préparer voiture avant vente, nettoyer voiture occasion, préparation esthétique vo, laver voiture avant photo]

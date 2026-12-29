@@ -2,6 +2,7 @@
 title: "Réseaux sociaux pour une concession automobile : quoi publier, et à quel rythme"
 description: "Instagram, Facebook, TikTok, LinkedIn : les formats qui fonctionnent pour un garage ou une concession, un calendrier réaliste, et comment produire du contenu régulier sans y passer ses journées."
 slug: reseaux-sociaux-concession-automobile
+ref: dealer-social-media
 date: 2026-08-18
 updated: 2026-12-28
 author: Antoine R.
@@ -33,6 +34,8 @@ Les plateformes captent une demande qui existe déjà : quelqu'un cherche un SUV
 ### L'arrivage en vidéo courte
 
 Le format roi. Quelques secondes, le véhicule sous plusieurs angles, les informations essentielles en surimpression (modèle, année, kilométrage, prix). Format vertical pour les Reels et Stories, carré ou paysage pour le fil. Voir la méthode pour [les Reels d'un garage](/blog/reels-instagram-garage-automobile) et nos [20 idées de vidéos](/guides/idees-video-garage-automobile).
+
+![Le même moment de la vidéo de présentation d'un Nissan X-Trail en vertical, en carré et en horizontal](/examples/x-trail/formats-fr.webp "Le même moment de la vidéo de présentation VirtuAuto dans ses trois formats : vertical pour les Reels et les Stories, carré pour le fil, horizontal pour YouTube ou le site. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ### L'avant/après de préparation
 

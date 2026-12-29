@@ -97,6 +97,8 @@ Con VirtuAuto, el paso 5 es: subir todas las vistas del coche (hasta 20 fotos) e
 
 La imagen de arriba es una foto de ejemplo generada, tomada como la haría un vendedor en la campa: es el tipo de foto que el protocolo produce y que la herramienta transforma.
 
+![Arriba, cinco fotos de un Nissan X-Trail en una sala de exposición, abajo las mismas cinco vistas en el fondo Estudio negro](/examples/x-trail/serie-avant-apres.webp "Un coche, cinco vistas exteriores tratadas de una vez: arriba las fotos (centro comercial de Japón, transeúntes difuminados), abajo las imágenes de VirtuAuto, todas en el mismo fondo Estudio negro. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La revisión: quién y cómo
 
 Designa a una persona que revise antes de publicar, al menos al principio. Lo que mira:

@@ -46,6 +46,8 @@ Once a buyer opens the advert, they scroll through the gallery. Keep the same lo
 
 A predictable order lets a buyer comparing several of your cars find what they want quickly.
 
+![Five pictures of a Nissan X-Trail in the Black studio backdrop and a photo of its centre console, in listing order](/examples/x-trail/serie-annonce.webp "The start of a listing set: five exterior views in the same Black studio backdrop, then the centre console, kept exactly as photographed. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## How many photos
 
 Use most of what AutoTrader allows for your account type: buyers who cannot see the car look for completeness. But quantity is not the goal. Twenty sharp, well-ordered photos beat forty repetitive ones. Every photo should show something the previous ones did not.

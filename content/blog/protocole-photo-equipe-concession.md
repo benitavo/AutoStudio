@@ -93,6 +93,8 @@ Si vous remplacez le décor, le protocole précise :
 
 Les photos guidées de VirtuAuto imposent les mêmes angles à toute l'équipe : [7 vues extérieures](/guides/angles-photo-voiture-photos-guidees) et [7 vues intérieures](/guides/photos-interieur-voiture-photos-guidees), avec un gabarit à l'écran. Ensuite, toutes les vues d'une voiture se déposent d'un coup, jusqu'à vingt photos, et reçoivent le même décor ; les photos d'intérieur sont reconnues et conservées telles quelles. Le décor personnel et le logo restent enregistrés, ce qui évite que chacun fasse son propre choix. L'image en tête de cet article montre le type de photo de départ que le protocole doit produire : voiture entière, nette, bien cadrée, même sur un parc par temps gris.
 
+![En haut, cinq photos d'un Nissan X-Trail dans un hall d'exposition, en bas les cinq mêmes vues dans le décor Studio noir](/examples/x-trail/serie-avant-apres.webp "Une voiture, cinq vues extérieures traitées en une fois : en haut les photos (centre commercial au Japon, passants floutés), en bas les rendus VirtuAuto, tous dans le même décor Studio noir. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Partie 6 : le contrôle avant publication
 
 Une courte liste de contrôle, signée ou cochée :

@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { UnsubscribeClient } from './UnsubscribeClient'
 import { CONTACT_EMAIL } from '@/lib/site-config'
+import { editionTr, type EditionParams } from '@/lib/edition-page.server'
 
-export const metadata: Metadata = {
-  title: 'Désinscription',
-  robots: { index: false, follow: false },
+// In French, and in German for the German edition (GERMAN_PATHS).
+export async function generateMetadata({ params }: { params: EditionParams }): Promise<Metadata> {
+  const tr = await editionTr(params)
+  return { title: tr('Désinscription'), robots: { index: false, follow: false } }
 }
 
 export default function UnsubscribePage() {

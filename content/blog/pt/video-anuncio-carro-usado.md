@@ -90,6 +90,8 @@ O VirtuAuto não altera um vídeo filmado: este fica como foi gravado. Pode, no 
 
 Este último uso é muitas vezes o mais eficaz: um vídeo gravado a pedido, que responde à pergunta exata do comprador. É uma prática que ajuda muito a [vender a um comprador à distância](/pt/blog/vender-carro-comprador-a-distancia).
 
+![O mesmo momento do vídeo de apresentação de um Nissan X-Trail na vertical, em quadrado e na horizontal](/examples/x-trail/formats-pt.webp "O mesmo momento do vídeo de apresentação do VirtuAuto nos seus três formatos: vertical para Reels e Stories, quadrado para o feed, horizontal para o YouTube ou o site. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Perguntas frequentes
 
 **Um vídeo pode substituir as fotografias do anúncio?**

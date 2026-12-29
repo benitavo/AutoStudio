@@ -64,6 +64,8 @@ Con VirtuAuto puoi caricare una foto del tuo showroom o del tuo piazzale vuoto c
 
 Se preferisci uno sfondo standard, i quattro disponibili (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) servono allo stesso scopo: l'importante è sceglierne uno e tenerlo. L'immagine in cima all'articolo mostra una piccola berlina grigia nello sfondo Showroom luminoso.
 
+![Cinque immagini di una Nissan X-Trail nello sfondo Studio nero e una foto della console centrale, nell'ordine di un annuncio](/examples/x-trail/serie-annonce.webp "L'inizio di una serie per l'annuncio: cinque viste esterne nello stesso sfondo Studio nero, poi la console centrale, tenuta come è stata fotografata. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Il logo: utile, ma con misura
 
 Molti concessionari aggiungono il proprio logo sulle foto. Può rafforzare il riconoscimento, a tre condizioni:

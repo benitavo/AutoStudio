@@ -29,6 +29,8 @@ I social cambiano spesso le loro proporzioni consigliate: verifica la pagina di 
 
 **Verticale (4:5 nel feed, 9:16 per storie e reel).** Occupa più spazio sullo schermo del telefono, quindi attira di più l'attenzione. È anche il più difficile per un'auto, che è un soggetto orizzontale.
 
+![Lo stesso momento del video di presentazione di una Nissan X-Trail in verticale, quadrato e orizzontale](/examples/x-trail/formats-it.webp "Lo stesso momento del video di presentazione di VirtuAuto nei suoi tre formati: verticale per Reels e Stories, quadrato per il feed, orizzontale per YouTube o il sito. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Il problema: l'auto è orizzontale
 
 Un'auto vista di tre quarti è più larga che alta. In un formato verticale, se la inquadri intera resta piccola, con molto spazio sopra e sotto; se la ingrandisci, la tagli.

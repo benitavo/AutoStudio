@@ -27,6 +27,8 @@ Bidoni, cantieri, altre auto del piazzale, un furgone parcheggiato a metà, la f
 
 **Come correggerlo:** scegli un punto del piazzale con lo sfondo più pulito possibile, oppure sostituisci lo sfondo dopo lo scatto. L'immagine in cima all'articolo è un caso tipico: una coupé grigia su un piazzale bagnato, altre auto dietro (un esempio generato, scattato come lo farebbe un concessionario). Con uno strumento come VirtuAuto, la stessa foto diventa una coupé in studio o in showroom, identica. La guida sulle [location per le foto auto all'esterno](/it/guides/location-foto-auto-esterno) aiuta a scegliere il posto quando vuoi fotografare dal vero.
 
+![In alto cinque foto di una Nissan X-Trail in uno spazio espositivo, in basso le stesse cinque viste nello sfondo Studio nero](/examples/x-trail/serie-avant-apres.webp "Un'auto, cinque viste esterne trattate in una volta: in alto le foto (centro commerciale in Giappone, passanti sfocati), in basso le immagini di VirtuAuto, tutte nello stesso sfondo Studio nero. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 2. L'auto tagliata o troppo piccola
 
 Un paraurti fuori dall'inquadratura, uno specchietto tagliato, o al contrario un'auto minuscola in mezzo a un piazzale enorme. Nei due casi l'acquirente non vede bene il veicolo.

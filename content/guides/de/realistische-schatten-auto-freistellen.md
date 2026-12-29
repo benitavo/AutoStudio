@@ -71,6 +71,8 @@ Die KI erzeugt Boden, Schatten und Spiegelung passend zum Auto. VirtuAuto arbeit
 
 > **Aus der Praxis** Für ein schnelles Urteil sehen Sie nur die Unterkante der Reifen an. Sitzen sie in einer dunklen Linie, steht das Auto. Reicht die Bodenfarbe bis an den Gummi, schwebt es.
 
+![Links ein Nissan X-Trail im rechten Profil vor einem Geschäft, rechts derselbe im Hintergrund Schwarzes Studio](/examples/x-trail/avant-apres-3.webp "Ein echtes Foto als Ausgang: links das Profil eines Nissan X-Trail vor einem Geschäft (Personen im Auto unkenntlich gemacht), rechts das Bild von VirtuAuto im Schwarzen Studio, mit dichtem Schatten unter den Reifen und einer Spiegelung auf dem glänzenden Boden. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Checkliste für jeden neuen Hintergrund
 
 - Dunkler Kontaktschatten unter jedem Reifen

@@ -61,6 +61,8 @@ Avec VirtuAuto, vous déposez toutes les vues d'un véhicule d'un coup, jusqu'à
 
 L'image en tête de ce guide montre le résultat d'un même décor, le Studio noir, appliqué à quatre voitures différentes : la logique est la même à l'échelle d'un stock.
 
+![Cinq rendus d'un Nissan X-Trail dans le décor Studio noir et une photo de sa console centrale, dans l'ordre d'une annonce](/examples/x-trail/serie-annonce.webp "Le début d'une série d'annonce : cinq vues extérieures dans le même décor Studio noir, puis la console centrale, gardée telle qu'elle a été photographiée. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Étape 4 : vérifier, vue par vue
 
 Le traitement en lot ne dispense pas de la relecture. Chaque rendu se compare à sa photo d'origine : jantes, logos, plaque, vitres, contours, carrosserie. Notre guide pour [vérifier une photo de voiture retouchée par IA](/guides/verifier-photo-voiture-ia) donne la checklist.

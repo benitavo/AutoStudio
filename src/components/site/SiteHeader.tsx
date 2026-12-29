@@ -12,11 +12,13 @@ import { Logo } from '@/components/Logo'
 import { LanguageSelect } from '@/components/LanguageSelect'
 import { useTr } from '@/i18n/tr'
 import { trKey } from '@/i18n/tr-core'
+import { isEditionPath } from '@/i18n/routing-config'
 
 // The one header of every public page, on the cream paper (Florelis' chart): sticky (it takes its
 // own room in the flow, so no page has to guess its height), opaque, with the trial button always
 // in reach. The home page, the pricing, the guides and the blog exist in every language; the other
-// pages are written in French only, so their links show on the French site only (`frOnly`).
+// pages are written in French only, so their links show on the French site only (`frOnly`), and on
+// the German one, which has them all (isEditionPath).
 export const NAV_LINKS = [
   { href: '/#exemples', label: trKey('Exemples') },
   { href: '/features', label: trKey('Fonctionnalités'), frOnly: true },
@@ -46,7 +48,7 @@ export function SiteHeader() {
 
   const isActive = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
   const trial = (ctaId: string) => () => trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId, label: 'Essai gratuit', location: 'nav' })
-  const links = NAV_LINKS.filter(item => tr.locale === 'fr' || !('frOnly' in item))
+  const links = NAV_LINKS.filter(item => tr.locale === 'fr' || !('frOnly' in item) || isEditionPath(item.href, tr.locale))
 
   return (
     <header className="sticky top-0 z-50 border-b border-as-line bg-as-cream">

@@ -28,12 +28,21 @@ son marché (plateformes, vocabulaire, règles locales) : ce ne sont pas des tra
   `From the field`, `Desde el terreno`, `No terreno`, `Dal campo`,
   `Aus der Praxis`.
 - Pas de tiret cadratin, pas de chiffre ni de témoignage inventé, pas de prix.
+- Une page française reçoit les contrôles de style complets si elle a une `ref` et une date à
+  partir du 17/12/2026 (`isNew` dans `scripts/check-content.ts`) : les anciennes pages françaises,
+  qui ont reçu une `ref` le 29/12/2026 pour leur version allemande, n'y sont pas soumises.
+- Noms allemands des décors, comme dans l'éditeur : Heller Showroom, Schwarzes Studio, Weißes
+  Studio, Showroom am Abend.
 
 ## Images, vidéos et invitations à essayer dans le texte
 
 - Image ou vidéo : seule dans son paragraphe, `![texte alternatif](/blog/video/x.webp "légende")`.
   Un `.mp4` s'affiche avec lecteur ; son image d'attente est le `.webp` du même nom. Fichier absent
   ou texte alternatif vide : le build échoue.
+- Exemple réel, depuis le 29/12/2026 : le Nissan X-Trail de `public/examples/x-trail/` (vraies photos
+  CC0, passants floutés, vrais rendus Studio noir), dans les articles et les guides des six langues.
+  La légende finit par « Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0. » dans la langue de
+  la page ; les pages sur les formats et la vidéo prennent `formats-<langue>.webp`.
 - Un paragraphe entièrement en italique devient une invitation avec le bouton d'essai, au milieu du
   texte comme à la fin. Ne pas y promettre une vidéo offerte : l'offre porte sur les premiers rendus.
 

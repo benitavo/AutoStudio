@@ -28,6 +28,8 @@ As proporções recomendadas por cada rede mudam com o tempo. Confirme na págin
 - **vertical de publicação** (como 4:5): ocupa mais espaço no feed do telemóvel do que o quadrado;
 - **vertical de ecrã inteiro** (9:16): stories e vídeos curtos.
 
+![O mesmo momento do vídeo de apresentação de um Nissan X-Trail na vertical, em quadrado e na horizontal](/examples/x-trail/formats-pt.webp "O mesmo momento do vídeo de apresentação do VirtuAuto nos seus três formatos: vertical para Reels e Stories, quadrado para o feed, horizontal para o YouTube ou o site. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## O problema: uma viatura é horizontal
 
 Uma viatura vista de lado ou de três quartos é muito mais larga do que alta. Num quadrado, cabe com margem em cima e em baixo. Num vertical 4:5, fica mais pequena. Num 9:16, fica uma faixa no meio do ecrã. Recortar a fotografia para preencher o formato vertical corta a viatura.

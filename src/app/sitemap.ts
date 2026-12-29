@@ -50,12 +50,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const alt = sectionAlternates(path, l)
       return { url: alt.canonical as string, changeFrequency: 'weekly' as const, priority: 0.8, alternates: languagesOf(alt) }
     })),
-    {
-      url: `${SITE_URL}${guide.frontmatter.canonical}`,
-      lastModified: guide.frontmatter.updated,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
+    // The user guide, in French and German (content/guide/de).
+    ...(['fr', 'de'] as const).map((l) => {
+      const alt = alternatesFor(l, { fr: guide.frontmatter.canonical, de: guide.frontmatter.canonical })
+      return { url: alt.canonical as string, lastModified: getGuide(l).frontmatter.updated, changeFrequency: 'monthly' as const, priority: 0.8, alternates: languagesOf(alt) }
+    }),
     ...marketingPages.map((page) => ({
       url: `${SITE_URL}${page.path}`,
       changeFrequency: page.changeFrequency,

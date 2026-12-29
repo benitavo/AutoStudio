@@ -10,6 +10,10 @@
 //           would, which the pages say.
 //   logos:  the example garage's logo, for the end card, in each language but French (its logo is
 //           scripts/marketing/demo/logo-votre-garage.png).
+//   examples: the X-Trail's photos (faces of passers-by blurred) beside its renders, the whole
+//           series and the inside, for the articles and the guides (public/examples/x-trail).
+//   formats: the three formats of the video at the same moment, in one language, drawn by the
+//           product's renderer without voice or music: no call to any model.
 //   npx tsx scripts/marketing/guided_and_video_assets.ts images     public/guides/images/photos-guidees-*.webp
 //                                                                   and public/features/photo-guidee.webp
 //   npx tsx scripts/marketing/guided_and_video_assets.ts logos      scripts/marketing/demo/logo-garage-<langue>.png
@@ -141,6 +145,82 @@ async function video(language: string, silent = false, englishVoice = false) {
     .webp({ quality: 82 }).toFile(`public/blog/images/video-presentation-${language}.webp`)
 }
 
+// The car's own photos, taken in a shopping centre in Japan (CC0, ASSETS.md), with the faces of the
+// passers-by blurred once when they were copied here: the « before » of the examples.
+const PHOTOS = path.join(CAR, 'photos')
+const EXAMPLES_DIR = 'public/examples/x-trail'
+// The page's paper, between the pictures of a composite: the gaps read as page, not as a frame.
+const PAPER = '#F2EFE6'
+// The console is a portrait photo: in a landscape tile, its middle (selector, cups, drive modes).
+const CONSOLE_BAND = { left: 0, top: 440, width: 1500, height: 1125 }
+
+const tile = (file: string, width: number, height: number) => {
+  const picture = sharp(file)
+  return (file.endsWith('6-console-centrale.jpg') ? picture.extract(CONSOLE_BAND) : picture).resize(width, height, { fit: 'cover' }).png().toBuffer()
+}
+
+async function grid(files: string[], columns: number, width: number, height: number, gap: number, out: string) {
+  const rows = Math.ceil(files.length / columns)
+  const tiles = await Promise.all(files.map(async (file, i) => ({ input: await tile(file, width, height), left: (i % columns) * (width + gap), top: Math.floor(i / columns) * (height + gap) })))
+  await sharp({ create: { width: columns * width + (columns - 1) * gap, height: rows * height + (rows - 1) * gap, channels: 3, background: PAPER } })
+    .composite(tiles).webp({ quality: 82 }).toFile(path.join(EXAMPLES_DIR, out))
+}
+
+// The examples of the articles and the guides: no model is called, every picture is the editor's
+// output or the photo it was given.
+async function examples() {
+  mkdirSync(EXAMPLES_DIR, { recursive: true })
+  const outside = PICTURES.filter(p => p.kind === 'exterior')
+  // One view at a time: the photo on the left, its render on the right.
+  for (const [i, p] of outside.entries()) await grid([path.join(PHOTOS, p.file), path.join(CAR, p.file)], 2, 790, 590, 20, `avant-apres-${i + 1}.webp`)
+  // The five outside views, the photos above and the renders below.
+  await grid([...outside.map(p => path.join(PHOTOS, p.file)), ...outside.map(p => path.join(CAR, p.file))], 5, 312, 234, 10, 'serie-avant-apres.webp')
+  // The listing: the five renders and the inside, in the order of the video.
+  await grid(PICTURES.map(p => path.join(CAR, p.file)), 3, 526, 394, 11, 'serie-annonce.webp')
+  // The inside, kept as it was photographed.
+  await sharp(path.join(CAR, '6-console-centrale.jpg')).resize(900).webp({ quality: 82 }).toFile(path.join(EXAMPLES_DIR, 'console.webp'))
+}
+
+// The three formats of a presentation video at the same moment (the profile, its sentence on screen),
+// drawn by the product's renderer without the voice and the music: only the pictures are wanted, and
+// they are the video's own. No call to any model.
+async function formats(language: string) {
+  const example = EXAMPLES[language]
+  if (!example) throw new Error(`langue inconnue : ${language}`)
+  const dir = mkdtempSync(path.join(tmpdir(), 'formats-'))
+  const boxes = await carBoxes('')
+  const pictures = PICTURES.map((p, i) => ({ image: readFileSync(path.join(CAR, p.file)), scene: { ...sceneOf(p), kind: p.kind }, box: boxes[i] }))
+  const stills: Buffer[] = []
+  for (const format of ['vertical', 'square', 'landscape'] as const) {
+    const { video: file, timeline } = await renderPresentationVideo({
+      pictures, lines: example.lines, title: TITLE, names: ['Nissan', 'X-Trail'], format, music: false,
+      brand: { logo: readFileSync(logoFile(language)), name: '' },
+    })
+    const full = path.join(dir, `${format}.mp4`)
+    writeFileSync(full, file)
+    const screen = timeline.screens.find(s => s.line === 2)!
+    const still = path.join(dir, `${format}.png`)
+    const { status, stderr } = spawnSync(ffmpeg.path, ['-loglevel', 'error', '-y', '-ss', (screen.start + (screen.end - screen.start) * 0.65).toFixed(2), '-i', full, '-frames:v', '1', still], { encoding: 'utf8' })
+    if (status !== 0) throw new Error(stderr)
+    stills.push(readFileSync(still))
+  }
+  // Side by side at the same height: 9:16, 1:1 and 16:9.
+  const height = 465
+  const widths = [Math.round(height * 9 / 16), height, Math.round(height * 16 / 9)]
+  const gap = Math.floor((1600 - widths.reduce((a, b) => a + b, 0)) / 2)
+  let left = 0
+  const parts = await Promise.all(stills.map(async (s, i) => {
+    const at = left
+    left += widths[i] + gap
+    return { input: await sharp(s).resize(widths[i], height).png().toBuffer(), left: at, top: 0 }
+  }))
+  mkdirSync(EXAMPLES_DIR, { recursive: true })
+  await sharp({ create: { width: 1600, height, channels: 3, background: PAPER } }).composite(parts).webp({ quality: 84 }).toFile(path.join(EXAMPLES_DIR, `formats-${language}.webp`))
+  console.log(`${language} : formats-${language}.webp`)
+}
+
 const [what, language, option] = process.argv.slice(2)
-void (what === 'images' ? images() : what === 'logos' ? logos() : what === 'video' ? video(language, option === 'sans-voix' || option === 'voix-anglaise', option === 'voix-anglaise') : Promise.reject(new Error('images | logos | video <langue> [sans-voix | voix-anglaise]')))
+void (what === 'images' ? images() : what === 'logos' ? logos() : what === 'video' ? video(language, option === 'sans-voix' || option === 'voix-anglaise', option === 'voix-anglaise')
+  : what === 'examples' ? examples() : what === 'formats' ? formats(language)
+    : Promise.reject(new Error('images | logos | video <langue> [sans-voix | voix-anglaise] | examples | formats <langue>')))
   .catch(err => { console.error(err); process.exit(1) })

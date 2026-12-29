@@ -102,6 +102,8 @@ The image at the top of this article is the kind of starting photo the process w
 
 > **From the field** Laminate the shot list and hang it where the photos are taken, with the thumbnails visible. People follow a picture on the wall far more reliably than a document in a shared folder.
 
+![Top, five photos of a Nissan X-Trail in a showroom, bottom, the same five views in the Black studio backdrop](/examples/x-trail/serie-avant-apres.webp "One car, five exterior views processed in one go: top, the photos (shopping centre in Japan, passers-by blurred); bottom, the VirtuAuto pictures, all in the same Black studio backdrop. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Making the process stick
 
 - **Train once, with a car.** Walk through the list together, then let each person shoot a car alone and compare.

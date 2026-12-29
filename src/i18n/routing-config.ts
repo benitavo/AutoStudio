@@ -3,8 +3,8 @@ import { defineRouting } from 'next-intl/routing'
 // French at the root, the other languages under their prefix (/en, /es, /pt, /it, /de). Translated:
 // the home page, the pricing, sign-up and sign-in, the app, the blog and the photo guides (each
 // language has its own articles, content/blog/<locale> and content/guides/<locale>). The legal
-// pages and the contact page exist in French and German. The other inner pages are written in French only: their prefixed
-// URLs redirect to the French page (middleware.ts).
+// pages and the other inner pages are written in French only, and their prefixed URLs redirect to
+// the French page (middleware.ts), except in German, which has the whole site (GERMAN_PATHS).
 // /de existed once, untranslated, and redirected for good until 2026-12-28, when it was written.
 export const routing = defineRouting({
   locales: ['fr', 'en', 'es', 'pt', 'it', 'de'],
@@ -33,8 +33,20 @@ export const TRANSLATED_PATHS: readonly string[] = ['/', '/pricing']
  */
 export const TRANSLATED_SECTIONS: readonly string[] = ['/blog', '/guides']
 
-/** Pages written in French and German only: the contact page and the legal ones. */
-const inGermanToo = (path: string) => path === '/contact' || path.startsWith('/legal/')
+/**
+ * The pages written in French only for the other languages, that the German edition has too (each
+ * path with what lies under it). Their own texts are required in German only
+ * (scripts/check-translations.ts).
+ */
+export const GERMAN_PATHS: readonly string[] = ['/features', '/about', '/contact', '/help', '/book-a-demo', '/changelog', '/guide', '/legal', '/unsubscribe']
+
+/** Pages written in French and German only. */
+const inGermanToo = (path: string) => GERMAN_PATHS.some(p => path === p || path.startsWith(`${p}/`))
+
+/** Whether a page that exists in French only elsewhere exists in this language too. */
+export function isEditionPath(path: string, locale: Locale): boolean {
+  return locale === 'de' && inGermanToo(path)
+}
 
 /** Whether a page (path without the language prefix) is served in this language, French aside. */
 export function isTranslatedPath(path: string, locale: Locale): boolean {

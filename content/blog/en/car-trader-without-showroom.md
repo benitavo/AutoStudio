@@ -80,6 +80,8 @@ Whichever option you choose, reread every edited photo against the car and say i
 
 > **From the field** If your unit has one clean wall, paint it a light neutral colour and keep that strip of floor clear. It becomes your photo spot for the interior of the unit and a ready-made backdrop for every car.
 
+![Left, the front of a Nissan X-Trail with a display plate, right, the same car in the Black studio backdrop, plate unchanged](/examples/x-trail/avant-apres-2.webp "The car is on display in Japan with a “NISSAN” plate instead of a registration. On the VirtuAuto picture (right, Black studio backdrop) the plate stays exactly as photographed (passers-by blurred on the photo). Photo: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## The rest of the professional look
 
 - **A business name and a logo** used everywhere, placed discreetly on photos if the platform allows it. See [adding a dealer logo to car photos](/en/guides/add-dealer-logo-car-photos).

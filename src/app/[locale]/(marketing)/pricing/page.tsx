@@ -3,6 +3,7 @@ import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/routing'
 import { localeAlternates } from '@/lib/seo'
 import { parseLocale } from '@/i18n/detect'
+import { isEditionPath } from '@/i18n/routing-config'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
 import { fr } from '@/lib/typo'
@@ -185,9 +186,9 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
             <p className="mt-2 text-as-cream/80">{tr('Un tarif sur mesure au-delà du forfait Business, et un accompagnement pour vos équipes.')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {/* The demo booking page is written in French only. */}
-            {locale === 'fr' && <Link href="/book-a-demo" className="btn btn-primary">Réserver une démo</Link>}
-            <Link href="/contact?type=enterprise" className={locale === 'fr' ? 'btn btn-ghost-light' : 'btn btn-primary'}>{tr('Nous écrire')}</Link>
+            {/* The demo booking page is written in French and German only. */}
+            {(locale === 'fr' || isEditionPath('/book-a-demo', locale)) && <Link href="/book-a-demo" className="btn btn-primary">{tr('Réserver une démo')}</Link>}
+            <Link href="/contact?type=enterprise" className={locale === 'fr' || isEditionPath('/book-a-demo', locale) ? 'btn btn-ghost-light' : 'btn btn-primary'}>{tr('Nous écrire')}</Link>
           </div>
         </div>
       </Band>

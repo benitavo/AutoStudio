@@ -74,6 +74,8 @@ Muitas ferramentas acrescentam uma sombra genérica por baixo da viatura. É mel
 
 A abordagem é diferente: em vez de recortar e colar, a IA produz uma nova imagem em que a viatura está no cenário, com sombra de contacto, sombra projetada e reflexos coerentes com a luz desse cenário. O VirtuAuto funciona assim. A imagem acima mostra o mesmo citadino em três cenários: cada um tem a sua luz, e a sombra e os reflexos mudam com ela. A viatura, essa, fica a mesma.
 
+![À esquerda, um Nissan X-Trail de perfil em frente a uma loja, à direita o mesmo no cenário Estúdio preto](/examples/x-trail/avant-apres-3.webp "À esquerda, a fotografia: pelos vidros vê-se a loja atrás (pessoas desfocadas). À direita, a imagem do VirtuAuto no cenário Estúdio preto: pelos vidros só se vê o estúdio, e a sombra assenta debaixo dos pneus. Fotografia: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## O que depende da fotografia de partida
 
 Mesmo com uma boa ferramenta, a fotografia de partida conta:

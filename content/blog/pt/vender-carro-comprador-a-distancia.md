@@ -40,6 +40,8 @@ Um anúncio normal já deve ter exterior, interior, bagageira e jantes. Para um 
 
 As vistas exteriores ganham em ser coerentes e limpas: um cenário uniforme, como o showroom da imagem acima, transmite seriedade. O VirtuAuto coloca a viatura nesse cenário sem a alterar; cada imagem é relida antes de publicar e o anúncio refere que o cenário foi gerado. As fotografias de pormenor e de defeitos ficam sempre reais. O guia sobre [fotos de detalhes para anúncio](/pt/guides/fotos-detalhes-carro-anuncio) explica como as tirar.
 
+![Cinco imagens de um Nissan X-Trail no cenário Estúdio preto e uma fotografia da consola central, pela ordem de um anúncio](/examples/x-trail/serie-annonce.webp "O início de uma série de anúncio: cinco vistas exteriores no mesmo cenário Estúdio preto e depois a consola central, tal como foi fotografada. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Os documentos: enviados antes da viagem
 
 O comprador distante vai pedir provas. Tenha-as prontas para enviar:

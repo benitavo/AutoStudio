@@ -57,6 +57,8 @@ Un modello di IA riceve la foto e ricrea l'ambiente attorno all'auto: l'ombra di
 
 È il principio di VirtuAuto. Nella griglia in cima a questa guida, la stessa piccola berlina grigia è collocata in tre ambienti, e il contatto con il suolo cambia con ciascuno: nello showroom luminoso il pavimento lucido riflette ruote e fiancata, nello studio bianco il pavimento opaco mostra solo un'ombra morbida sotto la scocca, nello showroom serale il pavimento riflette l'auto con toni caldi. All'IA viene chiesto di mantenere l'auto identica (carrozzeria, vernice, cerchi, vetri, targa) e di cambiare solo l'ambiente.
 
+![A sinistra una Nissan X-Trail di profilo davanti a un negozio, a destra la stessa nello sfondo Studio nero](/examples/x-trail/avant-apres-3.webp "A sinistra la foto: dai finestrini si vede il negozio dietro (persone sfocate). A destra l'immagine di VirtuAuto nello sfondo Studio nero: dai finestrini si vede solo lo studio e l'ombra si posa sotto le gomme. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Come giudicare un'ombra
 
 Che tu usi un metodo o l'altro, ecco cosa controllare:

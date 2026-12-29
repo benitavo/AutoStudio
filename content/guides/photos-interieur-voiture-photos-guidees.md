@@ -42,6 +42,8 @@ Assis au volant, contact mis. Le kilométrage doit se lire sans zoomer. Notre gu
 
 Depuis le milieu des sièges avant, écran allumé, de l'écran jusqu'au levier de vitesses. Effacez d'abord les téléphones associés et les adresses enregistrées.
 
+![La console centrale d'un Nissan X-Trail avec le sélecteur de vitesses et les commandes](/examples/x-trail/console.webp "La console centrale d'un Nissan X-Trail, gardée telle qu'elle a été photographiée : une vue d'intérieur ne reçoit pas de nouveau décor, elle montre l'état réel. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ### 4. Les places arrière
 
 Portière arrière ouverte : la banquette entière et la place pour les jambes. Laissez le siège avant dans une position normale, sans l'avancer pour gagner de l'espace.

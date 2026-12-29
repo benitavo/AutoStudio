@@ -38,6 +38,8 @@ Il apporte aussi un regard extérieur : il voit le pare-chocs mal nettoyé ou le
 
 L'approche IA telle que la pratique VirtuAuto ne remplace pas la prise de vue : elle remplace le décor. L'équipe photographie la voiture sur le parc avec un téléphone récent, puis l'outil la place dans un showroom, un studio ou votre propre décor, avec une ombre au sol et des reflets cohérents. La voiture n'est pas modifiée. L'image en tête de cet article est un rendu de ce type : le coupé, photographié sur un parc, ressort dans le Studio blanc.
 
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 Ses atouts :
 
 - **le délai** : en général moins d'une minute par photo, ou un lot de vingt vues traité en quelques minutes ;

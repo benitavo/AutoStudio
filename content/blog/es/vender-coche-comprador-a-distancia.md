@@ -50,6 +50,8 @@ Un comprador a distancia compara mucho y desconfía de lo que no ve bien. Fotos 
 
 Indica en la descripción que el fondo se ha generado: un comprador que va a recibir el coche sin verlo antes necesita saber exactamente qué es real. Y no apliques fondo a las fotos de defectos: deben ser las del coche tal cual.
 
+![Cinco imágenes de un Nissan X-Trail en el fondo Estudio negro y una foto de su consola central, en el orden de un anuncio](/examples/x-trail/serie-annonce.webp "El comienzo de una serie de anuncio: cinco vistas exteriores en el mismo fondo Estudio negro y después la consola central, tal como se fotografió. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Los documentos
 
 Prepara, con los datos personales del anterior propietario tapados:

@@ -31,6 +31,8 @@ Open the original photo and the render side by side, at the same size, on a scre
 
 Work through the car in a fixed order so nothing is skipped.
 
+![Left, the front of a Nissan X-Trail with a display plate, right, the same car in the Black studio backdrop, plate unchanged](/examples/x-trail/avant-apres-2.webp "The car is on display in Japan with a “NISSAN” plate instead of a registration. On the VirtuAuto picture (right, Black studio backdrop) the plate stays exactly as photographed (passers-by blurred on the photo). Photo: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## The checklist
 
 ### 1. Wheels

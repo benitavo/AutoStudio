@@ -43,6 +43,8 @@ Ogni immagine mantiene la vista della foto guidata che l'ha scattata: 3/4 anteri
 
 Le [foto guidate](/it/guides/angoli-foto-auto-guidate) sono pensate per questo: stessa altezza, stessa distanza, quindi immagini che si legano bene. Basta anche una sola immagine: la voce la commenta dall'inizio alla fine.
 
+![Cinque immagini di una Nissan X-Trail nello sfondo Studio nero e una foto della console centrale, nell'ordine di un annuncio](/examples/x-trail/serie-annonce.webp "L'inizio di una serie per l'annuncio: cinque viste esterne nello stesso sfondo Studio nero, poi la console centrale, tenuta come è stata fotografata. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Passo 2: indicare il veicolo
 
 Scegli **marca, modello e anno** dagli elenchi. Un modello che manca si può scrivere a mano. Tre campi sono facoltativi, ma cambiano molto il testo:
@@ -78,6 +80,8 @@ Qualche consiglio per un testo che verrà ascoltato:
 La voce parla la lingua del tuo testo: italiano, francese, inglese, spagnolo, portoghese o tedesco. Molti video sui social si guardano senza audio: per questo la frase resta sullo schermo mentre la voce la dice. La guida ai [formati delle foto per i social](/it/guides/formato-foto-auto-social) completa l'argomento.
 
 > **Dal campo** Ascolta il video per intero prima di pubblicarlo. Una potenza sbagliata passa inosservata alla lettura, molto meno quando una voce la pronuncia.
+
+![Lo stesso momento del video di presentazione di una Nissan X-Trail in verticale, quadrato e orizzontale](/examples/x-trail/formats-it.webp "Lo stesso momento del video di presentazione di VirtuAuto nei suoi tre formati: verticale per Reels e Stories, quadrato per il feed, orizzontale per YouTube o il sito. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Cosa non sostituisce questo video
 

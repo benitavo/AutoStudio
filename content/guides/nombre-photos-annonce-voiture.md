@@ -2,6 +2,7 @@
 title: "Combien de photos pour une annonce de voiture, et lesquelles"
 meta_title: "Combien de photos pour une annonce de voiture (et lesquelles)"
 slug: nombre-photos-annonce-voiture
+ref: photo-count
 description: "Leboncoin, La Centrale, site de la concession : combien de photos publier pour une voiture d'occasion, lesquelles choisir, et dans quel ordre."
 keyword: nombre de photos annonce leboncoin voiture
 keywords_secondaires: [combien de photos annonce voiture, nombre photos annonce auto, photos leboncoin voiture, combien de photos la centrale]
@@ -33,6 +34,8 @@ Une bonne annonce de voiture d'occasion répond en images aux questions de l'ach
 5. **Qu'a-t-elle de particulier ?** Équipements, options, finition.
 
 En pratique, cela fait **une douzaine à une vingtaine de photos** pour couvrir l'essentiel. Au-delà, ajoutez seulement ce qui apporte une information nouvelle.
+
+![Cinq rendus d'un Nissan X-Trail dans le décor Studio noir et une photo de sa console centrale, dans l'ordre d'une annonce](/examples/x-trail/serie-annonce.webp "Le début d'une série d'annonce : cinq vues extérieures dans le même décor Studio noir, puis la console centrale, gardée telle qu'elle a été photographiée. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Quelles photos garder
 

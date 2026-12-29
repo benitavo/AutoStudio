@@ -54,6 +54,8 @@ Write the order down. A typical sequence: front three-quarter, side, rear three-
 - **The same crop and format**: all landscape, the same aspect ratio, the same quality settings.
 - **The same tone**: no filters on some cars and not others.
 
+![Five pictures of a Nissan X-Trail in the Black studio backdrop and a photo of its centre console, in listing order](/examples/x-trail/serie-annonce.webp "The start of a listing set: five exterior views in the same Black studio backdrop, then the centre console, kept exactly as photographed. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Keeping it consistent when several people take photos
 
 Consistency usually breaks down in busy weeks, when someone new or someone in a hurry takes the photos. A few safeguards:

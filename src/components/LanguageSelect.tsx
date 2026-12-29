@@ -3,7 +3,7 @@
 import { Globe } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTr } from '@/i18n/tr'
-import { LOCALE_NAMES, TRANSLATED_PATHS, TRANSLATED_SECTIONS, localizedPath, routing, splitLocale, type Locale } from '@/i18n/routing'
+import { LOCALE_NAMES, TRANSLATED_PATHS, TRANSLATED_SECTIONS, isEditionPath, localizedPath, routing, splitLocale, type Locale } from '@/i18n/routing'
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE } from '@/i18n/detect'
 
 // The language menu: a native list, so it works the same on a phone. A full page load follows the
@@ -17,6 +17,8 @@ export function LanguageSelect({ dark, className }: { dark?: boolean; className?
     const { pathname, search, hash } = window.location
     const path = splitLocale(pathname)[1]
     if (/^\/(app|signin|signup|forgot-password|reset-password|verify|check-email|auth)(\/|$)/.test(pathname)) return window.location.reload()
+    // A page of the German edition keeps its path, and its anchor, between French and German.
+    if (isEditionPath(path, next) || (next === 'fr' && isEditionPath(path, tr.locale))) return window.location.assign(`${localizedPath(path, next)}${search}${hash}`)
     // An article or a guide names its own translations (hreflang links in the head): go there, on
     // this host (the links name the production domain, a preview or a local server is another).
     const translation = document.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${next}"]`)?.href

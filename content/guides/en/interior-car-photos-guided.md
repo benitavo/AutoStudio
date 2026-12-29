@@ -30,6 +30,8 @@ VirtuAuto's guided photos ask for seven views, always the same. Here is how to g
 
 The outlines are drawn for a left-hand-drive car. On a right-hand-drive car, keep the same order, left door first and right door last: view 1 then shows the passenger side and view 7 the driver's.
 
+![The centre console of a Nissan X-Trail with the gear selector and controls](/examples/x-trail/console.webp "The centre console of a Nissan X-Trail, kept exactly as photographed: an interior view gets no new backdrop, it shows the real condition. Photo: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ### 1. The cockpit from the left door
 
 Open the door wide. From about a metre away, phone at steering wheel height, get the seat and the dashboard fully in the frame.

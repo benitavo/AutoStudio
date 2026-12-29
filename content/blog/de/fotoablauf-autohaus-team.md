@@ -67,6 +67,8 @@ In VirtuAuto führen die [geführten Fotos](/de/guides/gefuehrte-autofotos-ausse
 
 > **Aus der Praxis** Laminieren Sie die Bilderliste und hängen Sie sie dort auf, wo fotografiert wird, mit sichtbaren Miniaturen. Ein Bild an der Wand wird befolgt, ein Dokument im Netzlaufwerk vergessen.
 
+![Oben fünf Fotos eines Nissan X-Trail aus den Winkeln der Außenrunde, unten dieselben im Hintergrund Schwarzes Studio](/examples/x-trail/serie-avant-apres.webp "Ein Auto, fünf Außenansichten in einem Durchgang: oben die Fotos (Einkaufszentrum in Japan, Passanten unkenntlich gemacht), unten die Bilder von VirtuAuto, alle im selben Hintergrund Schwarzes Studio. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Damit der Ablauf bleibt
 
 - Machen Sie ihn einmal gemeinsam an einem echten Auto.

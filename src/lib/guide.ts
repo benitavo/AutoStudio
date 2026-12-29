@@ -5,8 +5,21 @@ import type { RootContent, Paragraph, Blockquote } from 'mdast'
 import { parseMarkdown, textContent, nodesToHtml, inlineToHtml, collectLinks, splitLeadingStrong } from '@/lib/markdown'
 import type { ContentSegment, FaqItem } from '@/lib/markdown'
 import { getAllArticlesUnfiltered } from '@/lib/blog'
+import type { Locale } from '@/i18n/routing-config'
 
-const GUIDE_FILE = path.join(process.cwd(), 'content/guide/guide-utilisateur-virtuauto.md')
+// The user guide exists in French and, for the German edition (GERMAN_PATHS), in German: the same
+// sections under the same anchors, so a link to /guide#credits opens the same section in both.
+const GUIDE_FILES = {
+  fr: path.join(process.cwd(), 'content/guide/guide-utilisateur-virtuauto.md'),
+  de: path.join(process.cwd(), 'content/guide/de/benutzerhandbuch-virtuauto.md'),
+} as const
+
+export type GuideLocale = keyof typeof GUIDE_FILES
+
+/** The guide's language for a page language: German for the German edition, French otherwise. */
+export function guideLocale(locale: Locale): GuideLocale {
+  return locale === 'de' ? 'de' : 'fr'
+}
 
 export interface GuideFrontmatter {
   title: string
@@ -91,13 +104,15 @@ function assertNoTopLevelH1(nodes: RootContent[]) {
   }
 }
 
-function assertInternalLinksResolve(nodes: RootContent[]) {
-  const blogSlugs = new Set(getAllArticlesUnfiltered().filter((a) => a.frontmatter.lang === 'fr').map((a) => a.frontmatter.slug))
+function assertInternalLinksResolve(nodes: RootContent[], lang: GuideLocale) {
+  const blogSlugs = new Set(getAllArticlesUnfiltered().filter((a) => a.frontmatter.lang === lang).map((a) => a.frontmatter.slug))
   const links: string[] = []
   for (const node of nodes) collectLinks(node, links)
+  // The German guide links to /de/blog/..., the French one to /blog/...
+  const prefix = lang === 'fr' ? '/blog/' : `/${lang}/blog/`
   for (const url of links) {
-    if (url.startsWith('/blog/')) {
-      const slug = url.replace('/blog/', '').replace(/\/$/, '')
+    if (url.startsWith(prefix)) {
+      const slug = url.slice(prefix.length).replace(/\/$/, '')
       if (!blogSlugs.has(slug)) {
         throw new Error(`[guide] lien interne mort vers "${url}" (slug de blog inconnu: "${slug}")`)
       }
@@ -105,12 +120,14 @@ function assertInternalLinksResolve(nodes: RootContent[]) {
   }
 }
 
-let cache: Guide | null = null
+const cache: Partial<Record<GuideLocale, Guide>> = {}
 
-export function getGuide(): Guide {
-  if (cache) return cache
+export function getGuide(locale: Locale = 'fr'): Guide {
+  const lang = guideLocale(locale)
+  const cached = cache[lang]
+  if (cached) return cached
 
-  const raw = fs.readFileSync(GUIDE_FILE, 'utf-8')
+  const raw = fs.readFileSync(GUIDE_FILES[lang], 'utf-8')
   const { data, content } = matter(raw)
   const frontmatter = validateFrontmatter(data)
 
@@ -121,7 +138,7 @@ export function getGuide(): Guide {
   const nodes = tree.children
 
   assertNoTopLevelH1(nodes)
-  assertInternalLinksResolve(nodes)
+  assertInternalLinksResolve(nodes, lang)
 
   const depth2Count = nodes.filter((n) => n.type === 'heading' && n.depth === 2).length
   if (depth2Count !== frontmatter.toc.length) {
@@ -211,12 +228,13 @@ export function getGuide(): Guide {
 
   const finalCtaHtml = finalCtaNodes.length > 0 ? nodesToHtml(finalCtaNodes) : null
 
-  cache = {
+  const guide: Guide = {
     frontmatter,
     intro,
     sections,
     finalCta: finalCtaHtml ? { type: 'cta', html: finalCtaHtml } : null,
     faqItems: allFaqItems,
   }
-  return cache
+  cache[lang] = guide
+  return guide
 }

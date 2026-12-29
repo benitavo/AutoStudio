@@ -57,6 +57,8 @@ Un orden constante ayuda al comprador a encontrar lo que busca, y a ti a no olvi
 
 Ver [el protocolo de fotos para todo el equipo](/es/blog/protocolo-fotos-equipo-concesionario) y las guías de [salpicadero y cuentakilómetros](/es/guides/foto-salpicadero-cuentakilometros) y de [fotos de detalles](/es/guides/fotos-detalles-coche-anuncio).
 
+![Cinco imágenes de un Nissan X-Trail en el fondo Estudio negro y una foto de su consola central, en el orden de un anuncio](/examples/x-trail/serie-annonce.webp "El comienzo de una serie de anuncio: cinco vistas exteriores en el mismo fondo Estudio negro y después la consola central, tal como se fotografió. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La calidad
 
 - **Nítidas**: sin fotos movidas.

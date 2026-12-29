@@ -2,6 +2,7 @@
 title: "Photos de voitures en concession : organiser la production"
 meta_title: "Photo voiture concession : organiser la production des photos"
 slug: photo-voiture-concession
+ref: dealer-photos
 description: "Qui photographie, quand, où, avec quel décor : comment une concession ou un garage produit des photos d'annonces homogènes pour tout son parc."
 keyword: photo voiture concession
 keywords_secondaires: [photo vo concession, photographier parc automobile, photos annonces concession, process photo garage]
@@ -47,6 +48,8 @@ Pour les structures qui en ont un : un résultat constant, mais une manutention 
 ### Sur place, puis décor remplacé
 
 La troisième voie : photographier la voiture là où elle est, puis remplacer le décor par un décor unique pour tout le parc. Pas de manutention, pas de local immobilisé, une vitrine homogène quelle que soit la météo. C'est ce que fait VirtuAuto, et c'est ce que montre l'image en tête de ce guide. Voir notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
+
+![En haut, cinq photos d'un Nissan X-Trail dans un hall d'exposition, en bas les cinq mêmes vues dans le décor Studio noir](/examples/x-trail/serie-avant-apres.webp "Une voiture, cinq vues extérieures traitées en une fois : en haut les photos (centre commercial au Japon, passants floutés), en bas les rendus VirtuAuto, tous dans le même décor Studio noir. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## La méthode écrite
 

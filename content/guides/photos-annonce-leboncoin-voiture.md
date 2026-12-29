@@ -62,6 +62,8 @@ Une fois l'annonce ouverte, l'acheteur fait défiler les photos. L'ordre doit r�
 9. détails d'équipement ;
 10. défauts éventuels.
 
+![Cinq rendus d'un Nissan X-Trail dans le décor Studio noir et une photo de sa console centrale, dans l'ordre d'une annonce](/examples/x-trail/serie-annonce.webp "Le début d'une série d'annonce : cinq vues extérieures dans le même décor Studio noir, puis la console centrale, gardée telle qu'elle a été photographiée. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 L'article sur [l'ordre des clichés d'une annonce VO](/blog/photos-annonce-vo-ordre-des-cliches) explique cet ordre, et notre guide sur [le nombre de photos d'une annonce](/guides/nombre-photos-annonce-voiture) aide à trouver le bon nombre selon la plateforme.
 
 ## La qualité des fichiers

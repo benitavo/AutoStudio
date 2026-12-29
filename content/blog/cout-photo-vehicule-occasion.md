@@ -2,6 +2,7 @@
 title: "Combien coûte vraiment la photo d'un véhicule d'occasion ? Studio, photographe ou IA"
 description: "Studio intégré, photographe mobile, photos maison, remplacement de décor par IA : comparaison honnête des coûts visibles et cachés de la photo VO, pour choisir la méthode adaptée à votre volume."
 slug: cout-photo-vehicule-occasion
+ref: photo-cost
 date: 2026-09-01
 updated: 2026-09-01
 author: Antoine R.
@@ -74,6 +75,8 @@ On garde la prise de vue sur le parc, et on remplace l'arrière-plan des vues ex
 - **Régularité :** forte sur le décor ; la qualité de la prise de vue reste à soigner.
 
 **Limites à connaître :** l'IA ne rattrape pas une photo floue, mal cadrée ou à contre-jour. Chaque rendu doit être vérifié avant publication, car le modèle peut ponctuellement altérer un détail du véhicule. Et les photos de détail (intérieur, compteur, défauts) restent réelles.
+
+![En haut, cinq photos d'un Nissan X-Trail dans un hall d'exposition, en bas les cinq mêmes vues dans le décor Studio noir](/examples/x-trail/serie-avant-apres.webp "Une voiture, cinq vues extérieures traitées en une fois : en haut les photos (centre commercial au Japon, passants floutés), en bas les rendus VirtuAuto, tous dans le même décor Studio noir. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Comment choisir
 

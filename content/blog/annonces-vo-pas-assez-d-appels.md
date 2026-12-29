@@ -2,6 +2,7 @@
 title: "Vos annonces VO sont vues mais ne génèrent pas d'appels : les vraies raisons"
 description: "Beaucoup de vues, peu de contacts : diagnostic des causes les plus fréquentes, de la photo principale au prix en passant par la réactivité, et ce qu'il faut corriger en premier."
 slug: annonces-vo-pas-assez-d-appels
+ref: few-calls
 date: 2026-09-15
 updated: 2026-09-15
 author: Antoine R.
@@ -36,6 +37,8 @@ Dans une liste de résultats, votre véhicule est une vignette parmi trente. L'�
 Ce qui fait passer une vignette à la trappe : un parking encombré, d'autres véhicules dans le champ, une photo sombre ou en contre-jour, une voiture coupée par le cadre. Le contenu de l'annonce peut être excellent, personne ne l'ouvrira.
 
 **À corriger en premier**, parce que c'est le levier le plus rapide. La méthode est détaillée dans [les clichés qui font vendre un VO, dans le bon ordre](/blog/photos-annonce-vo-ordre-des-cliches).
+
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Cause n° 2 : le prix n'est pas lisible par rapport au marché
 

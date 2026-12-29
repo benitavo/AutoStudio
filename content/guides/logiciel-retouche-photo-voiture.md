@@ -2,6 +2,7 @@
 title: "Logiciel de retouche photo voiture : quelle famille d'outils choisir"
 meta_title: "Logiciel retouche photo voiture : quelle famille d'outils ?"
 slug: logiciel-retouche-photo-voiture
+ref: editing-software
 description: "Retouche classique, détourage automatique, IA générative, plateformes : les familles de logiciels de retouche photo voiture, leurs forces et leurs limites."
 keyword: logiciel retouche photo voiture
 keywords_secondaires: [application retouche photo voiture, logiciel photo automobile, outil photo concession, retouche photo auto]

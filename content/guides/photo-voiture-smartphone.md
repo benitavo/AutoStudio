@@ -2,6 +2,7 @@
 title: "Photographier une voiture au smartphone : les bons réglages"
 meta_title: "Photo voiture au smartphone ou iPhone : les bons réglages"
 slug: photo-voiture-smartphone
+ref: smartphone
 description: "Zoom, HDR, mode portrait, mise au point, format : comment régler un smartphone ou un iPhone pour photographier une voiture d'occasion comme un pro."
 keyword: photo voiture smartphone
 keywords_secondaires: [photo voiture iphone, réglage photo voiture téléphone, photographier voiture avec téléphone, photo annonce voiture téléphone]

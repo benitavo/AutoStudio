@@ -44,6 +44,8 @@ O percurso dá uma só volta ao carro, sem voltar atrás.
 
 Esquerda e direita são as do condutor sentado ao volante. O 3/4 dianteiro serve, em geral, de fotografia principal.
 
+![Em cima, cinco fotografias de um Nissan X-Trail num espaço de exposição, em baixo as mesmas cinco vistas no cenário Estúdio preto](/examples/x-trail/serie-avant-apres.webp "Um carro, cinco vistas exteriores tratadas de uma vez: em cima as fotografias (centro comercial no Japão, transeuntes desfocados), em baixo as imagens do VirtuAuto, todas no mesmo cenário Estúdio preto. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Como funcionam as fotografias guiadas
 
 Abra o editor do VirtuAuto no navegador do telemóvel e inicie as fotografias guiadas. Não há nenhuma aplicação a instalar.

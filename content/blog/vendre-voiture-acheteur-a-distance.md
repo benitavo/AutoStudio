@@ -44,6 +44,8 @@ L'acheteur local se dira « je verrai sur place ». L'acheteur à distance, non.
 - les pneus, avec la bande de roulement visible ;
 - le coffre, la roue de secours ou le kit de réparation.
 
+![Cinq rendus d'un Nissan X-Trail dans le décor Studio noir et une photo de sa console centrale, dans l'ordre d'une annonce](/examples/x-trail/serie-annonce.webp "Le début d'une série d'annonce : cinq vues extérieures dans le même décor Studio noir, puis la console centrale, gardée telle qu'elle a été photographiée. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ### Des photos fidèles avant tout
 
 La présentation compte, mais la fidélité compte plus. Si vous remplacez le décor des vues extérieures, comme dans l'image en tête de cet article (un rendu VirtuAuto du SUV dans le Showroom du soir), la voiture doit rester strictement celle de la photo. Relisez chaque rendu et mentionnez le décor généré dans l'annonce : l'acheteur à distance, plus que tout autre, doit pouvoir faire confiance aux images.

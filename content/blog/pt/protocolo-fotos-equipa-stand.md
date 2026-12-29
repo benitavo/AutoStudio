@@ -94,6 +94,8 @@ Indique o que acontece às fotografias depois:
 - quem relê as imagens antes de publicar, e o que verifica;
 - onde se acrescenta o logótipo (no VirtuAuto, fica no kit de marca e é colocado automaticamente no canto escolhido).
 
+![Em cima, cinco fotografias de um Nissan X-Trail num espaço de exposição, em baixo as mesmas cinco vistas no cenário Estúdio preto](/examples/x-trail/serie-avant-apres.webp "Um carro, cinco vistas exteriores tratadas de uma vez: em cima as fotografias (centro comercial no Japão, transeuntes desfocados), em baixo as imagens do VirtuAuto, todas no mesmo cenário Estúdio preto. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 7. A verificação final
 
 Uma checklist curta, assinada por quem publica:

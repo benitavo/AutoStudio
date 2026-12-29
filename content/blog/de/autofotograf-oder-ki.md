@@ -45,6 +45,8 @@ Am günstigsten, und völlig ausreichend, wenn Sie einen ruhigen Platz mit gleic
 
 Rechnen Sie bei den Kosten die Standtage mit: Ein Auto, das drei Tage auf den Fotografen wartet, kostet mehr als sein Honorar. Siehe [Zeit bis zum Inserat](/de/blog/gebrauchtwagen-schneller-inserieren).
 
+![Links ein Nissan X-Trail schräg von vorn in einem Ausstellungsraum, rechts derselbe im Hintergrund Schwarzes Studio](/examples/x-trail/avant-apres-1.webp "Ein weiteres Beispiel: links das Foto eines Besuchers in einem Einkaufszentrum in Japan (Passant unkenntlich gemacht), rechts das Bild von VirtuAuto im Hintergrund Schwarzes Studio. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Wann sich was lohnt
 
 **Ein Fotograf lohnt sich, wenn:**

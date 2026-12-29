@@ -33,6 +33,8 @@ Notre article sur [l'AI Act et les annonces auto](/blog/ai-act-annonces-auto-pho
 
 Ne relisez pas le rendu seul. Ouvrez la photo d'origine et le rendu côte à côte, à la même taille, et zoomez sur chaque zone. Un écran d'ordinateur est préférable à un téléphone pour ce contrôle. Avec la pratique, la vérification d'une photo prend peu de temps.
 
+![À gauche, l'avant d'un Nissan X-Trail avec une plaque d'exposition, à droite la même voiture dans le décor Studio noir, plaque inchangée](/examples/x-trail/avant-apres-2.webp "La voiture est exposée au Japon avec une plaque « NISSAN » à la place de l'immatriculation. Sur le rendu VirtuAuto (à droite, décor Studio noir), la plaque est restée telle qu'elle a été photographiée (passants floutés sur la photo). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La checklist, zone par zone
 
 ### 1. Les jantes

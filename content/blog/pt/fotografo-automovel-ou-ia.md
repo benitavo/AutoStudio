@@ -51,6 +51,8 @@ Com a substituição de fundo por IA, a equipa fotografa a viatura com o telemó
 - **independência do tempo e do sítio**: chuva, parque cheio, falta de luz deixam de atrasar o anúncio;
 - **custo**: um custo por imagem, sem deslocações nem marcações.
 
+![À esquerda, a fotografia original de um Nissan X-Trail a três quartos de frente entre outros carros, à direita o mesmo carro no cenário Estúdio preto](/examples/x-trail/avant-apres-1.webp "À esquerda, a fotografia original, tirada num centro comercial no Japão (transeuntes desfocados); à direita, a imagem do VirtuAuto no cenário Estúdio preto. Grelha, logótipo, jantes e cor são os da fotografia. Fotografia: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Os limites da IA
 
 A IA não faz tudo, e convém sabê-lo:

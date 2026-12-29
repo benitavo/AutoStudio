@@ -2,6 +2,7 @@
 title: "AI Act et annonces auto : faut-il signaler une photo retouchée par IA ?"
 description: "Décor généré, fond remplacé, retouche automatique : ce que le règlement européen sur l'IA et le droit de la consommation impliquent pour les photos d'annonces de véhicules, et la mention simple à adopter."
 slug: ai-act-annonces-auto-photo-ia
+ref: ai-act
 date: 2026-09-29
 updated: 2026-09-29
 author: Antoine R.
@@ -70,6 +71,8 @@ Les outils de remplacement de fond ont pour consigne de ne pas toucher au véhic
 3. la couleur et les éventuels défauts de carrosserie.
 
 Si un détail a bougé, relancez la génération plutôt que de publier. C'est une vérification de trente secondes qui protège votre réputation, et votre responsabilité.
+
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Et les photos de détail ?
 

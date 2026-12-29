@@ -2,6 +2,7 @@
 title: "Photos d'annonce VO : les clichés qui font vendre, dans le bon ordre"
 description: "Combien de photos publier, quels angles, dans quel ordre : la séquence de prise de vue qui répond aux questions de l'acheteur avant qu'il ne les pose, et les erreurs qui font passer une annonce à la trappe."
 slug: photos-annonce-vo-ordre-des-cliches
+ref: photo-order
 date: 2026-09-22
 updated: 2026-09-22
 author: Antoine R.
@@ -48,6 +49,8 @@ Une fois la photo principale passée, l'acheteur cherche des réponses à des qu
 12. **Défauts éventuels** : une rayure, un éclat, une usure. Oui, en photo.
 
 Douze photos couvrent l'essentiel. Au-delà de vingt, on dilue plus qu'on ne convainc.
+
+![Cinq rendus d'un Nissan X-Trail dans le décor Studio noir et une photo de sa console centrale, dans l'ordre d'une annonce](/examples/x-trail/serie-annonce.webp "Le début d'une série d'annonce : cinq vues extérieures dans le même décor Studio noir, puis la console centrale, gardée telle qu'elle a été photographiée. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Pourquoi montrer les défauts fait vendre
 

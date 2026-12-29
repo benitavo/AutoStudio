@@ -1,26 +1,33 @@
 import type { Metadata } from 'next'
 import { getGuide } from '@/lib/guide'
-import { SITE_URL, htmlToPlainText } from '@/lib/markdown'
+import { htmlToPlainText } from '@/lib/markdown'
 import { GuideTocSidebar, GuideTocMobile } from '@/components/guide/GuideToc'
 import { GuideBody } from '@/components/guide/GuideBody'
-import { ArticleHeader, formatDateFr } from '@/components/site/Article'
+import { ArticleHeader, formatDate } from '@/components/site/Article'
+import { getTr } from '@/i18n/tr.server'
+import { absoluteUrl, asLocale, editionAlternates, OG_LOCALE } from '@/lib/content-seo'
+
+type Params = Promise<{ locale: string }>
 
 const HOWTO_SECTION_IDS = ['photographier', 'creer-projet', 'choisir-style', 'caracteristiques', 'generation']
 
-export function generateMetadata(): Metadata {
-  const { frontmatter } = getGuide()
-  const url = `${SITE_URL}${frontmatter.canonical}`
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const locale = asLocale((await params).locale)
+  const tr = await getTr(locale)
+  const { frontmatter } = getGuide(locale)
+  const alternates = editionAlternates(frontmatter.canonical, locale)
 
   return {
     title: frontmatter.title,
     description: frontmatter.description,
-    alternates: { canonical: url },
+    alternates,
     openGraph: {
       type: 'article',
       title: frontmatter.title,
       description: frontmatter.ogDescription,
-      url,
-      images: [{ url: '/features/generation.webp', alt: 'Moitié photo d’origine sur un parking, moitié rendu VirtuAuto du même coupé en showroom' }],
+      url: alternates.canonical as string,
+      locale: OG_LOCALE[locale],
+      images: [{ url: '/features/generation.webp', alt: tr('Moitié photo d’origine sur un parking, moitié rendu VirtuAuto du même coupé en showroom') }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -30,17 +37,19 @@ export function generateMetadata(): Metadata {
   }
 }
 
-export default function GuidePage() {
-  const guide = getGuide()
+export default async function GuidePage({ params }: { params: Params }) {
+  const locale = asLocale((await params).locale)
+  const tr = await getTr(locale)
+  const guide = getGuide(locale)
   const { frontmatter, sections, faqItems } = guide
-  const url = `${SITE_URL}${frontmatter.canonical}`
+  const url = absoluteUrl(frontmatter.canonical, locale)
 
   const breadcrumbLd = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: 'Guide', item: url },
+      { '@type': 'ListItem', position: 1, name: tr('Accueil'), item: absoluteUrl('/', locale) },
+      { '@type': 'ListItem', position: 2, name: tr("Guide d'utilisation"), item: url },
     ],
   }
 
@@ -68,7 +77,7 @@ export default function GuidePage() {
   const howToLd = {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
-    name: 'Comment créer un rendu de véhicule avec VirtuAuto',
+    name: tr('Comment créer un rendu de véhicule avec VirtuAuto'),
     description: frontmatter.description,
     step: howToSteps,
   }
@@ -84,10 +93,11 @@ export default function GuidePage() {
       <div className="page-container pb-20 pt-8">
         <div className="max-w-3xl">
           <ArticleHeader
-            breadcrumbs={[{ href: '/', label: 'Accueil' }, { label: "Guide d'utilisation" }]}
-            title="De la photo de parc au rendu qui fait vendre."
+            breadcrumbs={[{ href: '/', label: tr('Accueil') }, { label: tr("Guide d'utilisation") }]}
+            breadcrumbLabel={tr("Fil d'Ariane")}
+            title={tr('De la photo de parc au rendu qui fait vendre.')}
             description={frontmatter.description}
-            meta={<>Mis à jour le <time dateTime={frontmatter.updated}>{formatDateFr(frontmatter.updated)}</time>. {frontmatter.readingTime} min de lecture.</>}
+            meta={<>{tr('Mis à jour le')} <time dateTime={frontmatter.updated}>{formatDate(frontmatter.updated, tr.intl)}</time>. {tr('{0} min de lecture.', [frontmatter.readingTime])}</>}
           />
         </div>
 

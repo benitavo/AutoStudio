@@ -42,6 +42,8 @@ Der Hintergrund spielt keine Rolle, wenn Sie ihn ersetzen. Sonst hilft [der best
 
 Links und rechts gelten aus Sicht einer Person, die im Auto sitzt und nach vorn schaut. Die Schrägansicht von vorn wird meist das Titelbild.
 
+![Oben fünf Fotos eines Nissan X-Trail in einem Ausstellungsraum, unten dieselben fünf Ansichten im Hintergrund Schwarzes Studio](/examples/x-trail/serie-avant-apres.webp "Fünf Winkel derselben Runde: oben die Fotos, unten die Bilder im Hintergrund Schwarzes Studio. Jede Ansicht erhält den Hintergrund aus ihrem eigenen Winkel. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## So funktionieren die geführten Fotos
 
 Öffnen Sie den Editor von VirtuAuto im Browser Ihres Telefons und starten Sie die geführten Fotos. Eine App müssen Sie nicht installieren.

@@ -56,6 +56,8 @@ Davanti al bagagliaio vuoto, portellone tutto aperto, piano e lati visibili. Alt
 
 Come la prima, dall'altro lato: sedile e plancia interi.
 
+![La console centrale di una Nissan X-Trail con il selettore del cambio e i comandi](/examples/x-trail/console.webp "La console centrale di una Nissan X-Trail, tenuta come è stata fotografata: una vista degli interni non riceve un nuovo sfondo, mostra lo stato reale. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Cosa ti indica lo schermo
 
 Come per gli esterni, una sagoma mostra cosa deve entrare nell'immagine. Non cerca di copiare il tuo modello: non esistono due abitacoli uguali. Una pianta dell'auto indica dove si trova il telefono e verso cosa guarda.

@@ -2,6 +2,7 @@
 title: "Éclairage photo voiture : lire la lumière sur une carrosserie"
 meta_title: "Éclairage photo voiture : lumière naturelle et studio"
 slug: eclairage-photo-voiture
+ref: lighting
 description: "Ciel couvert, soleil bas, reflets, lumière de studio : comment la lumière se comporte sur une carrosserie et comment l'utiliser pour photographier une voiture."
 keyword: éclairage photo voiture
 keywords_secondaires: [lumière photo voiture, éclairage studio voiture, reflets carrosserie photo, photographier voiture soleil]

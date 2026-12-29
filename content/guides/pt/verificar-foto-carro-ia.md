@@ -25,6 +25,8 @@ Por isso, antes de publicar, cada imagem deve ser relida. Este guia dá a checkl
 
 A forma mais simples de verificar é comparar lado a lado a fotografia original e a imagem gerada, à mesma escala.
 
+![À esquerda, a frente de um Nissan X-Trail com uma placa de exposição, à direita o mesmo carro no cenário Estúdio preto, placa inalterada](/examples/x-trail/avant-apres-2.webp "O carro está exposto no Japão com uma placa «NISSAN» em vez da matrícula. Na imagem do VirtuAuto (à direita, cenário Estúdio preto), a placa ficou tal como foi fotografada (transeuntes desfocados na fotografia). Fotografia: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## A checklist
 
 ### 1. As jantes

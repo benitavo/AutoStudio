@@ -72,6 +72,8 @@ Sur les réseaux, le décor prend plus de place qu'en annonce, surtout en carré
 
 Un logo placé dans un coin du rendu peut disparaître au recadrage : vérifiez qu'il reste visible dans le format final, ou placez-le dans un coin qui résiste au recadrage choisi. Notre guide pour [ajouter le logo du garage](/guides/logo-garage-photo-voiture) traite de cette question.
 
+![Le même moment de la vidéo de présentation d'un Nissan X-Trail en vertical, en carré et en horizontal](/examples/x-trail/formats-fr.webp "Le même moment de la vidéo de présentation VirtuAuto dans ses trois formats : vertical pour les Reels et les Stories, carré pour le fil, horizontal pour YouTube ou le site. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 Pour le contenu lui-même (quoi publier, à quel rythme), voir notre article sur [les réseaux sociaux d'une concession](/blog/reseaux-sociaux-concession-automobile), et pour la vente directe, celui sur [Facebook Marketplace pour les professionnels](/blog/facebook-marketplace-voiture-professionnel).
 
 > **Retour de terrain** Activez la grille de l'appareil photo et gardez la voiture dans les deux tiers centraux de l'image. Vous pourrez recadrer en carré comme en 4:5 sans rien couper.

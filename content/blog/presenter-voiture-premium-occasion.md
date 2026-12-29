@@ -53,6 +53,8 @@ Jantes sans trace de trottoir, pneus de marque adaptés au véhicule, usure homo
 
 Un décor haut de gamme convient à ces voitures, à condition de rester sobre. L'image en tête de cet article montre un rendu VirtuAuto d'un coupé grand tourisme dans le Showroom du soir : lames de bois, lumière chaude, ciel de crépuscule. C'est une ambiance qui valorise sans en faire trop. Le Studio noir fonctionne aussi pour les voitures claires ou colorées ; il est plus délicat pour une carrosserie très sombre, qui risque de s'y fondre. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) détaille ces arbitrages.
 
+![À gauche, un Nissan X-Trail blanc de 3/4 arrière dans un centre commercial, à droite le même dans le décor Studio noir](/examples/x-trail/avant-apres-4.webp "De 3/4 arrière : les monogrammes de la version (X-TRAIL, e-4ORCE, e-POWER, nismo) sont les mêmes sur le rendu VirtuAuto (à droite, Studio noir) que sur la photo (à gauche, centre commercial au Japon, passants floutés). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ### La retenue
 
 Sur ce segment, ce qui fait vendre n'est pas l'effet spectaculaire mais la confiance. Évitez :

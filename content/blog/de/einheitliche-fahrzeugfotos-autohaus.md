@@ -44,6 +44,8 @@ Außen, innen, Details, Mängel, Unterlagen. Schreiben Sie sie auf.
 
 Ein dezentes Logo, wo die Börse es erlaubt, dasselbe Format und derselbe Ton in den Texten. Hinweise dazu in [Logo auf Autofotos](/de/guides/logo-auf-autofotos).
 
+![Sechs Bilder eines Nissan X-Trail: fünf Außenansichten im Hintergrund Schwarzes Studio und die Mittelkonsole](/examples/x-trail/serie-annonce.webp "Die Fotostrecke eines Inserats: fünf Außenansichten im selben Hintergrund Schwarzes Studio, dazu die Mittelkonsole als unverändertes Foto. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Einheitlich bleiben, wenn mehrere fotografieren
 
 - **Eine Bilderliste auf einer Seite**, mit Miniaturen.

@@ -46,6 +46,8 @@ El modo de trabajo es otro: tu equipo fotografía con el móvil en el recinto, y
 
 La imagen de arriba es un render real de VirtuAuto: el coupé gris fotografiado en una campa (foto de ejemplo generada) y colocado en el fondo Estudio blanco.
 
+![A la izquierda, la foto original de un Nissan X-Trail de tres cuartos delantero entre otros coches, a la derecha el mismo coche en el fondo Estudio negro](/examples/x-trail/avant-apres-1.webp "A la izquierda, la foto original, tomada en un centro comercial de Japón (transeúntes difuminados); a la derecha, la imagen de VirtuAuto en el fondo Estudio negro. Calandra, logotipo, llantas y color son los de la foto. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Sus límites
 
 - **La toma sigue siendo tuya**: si el móvil está mal colocado, el coche sucio o la foto movida, la herramienta no lo arregla.

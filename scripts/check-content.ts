@@ -51,15 +51,18 @@ function checkLinks(where: string, lang: Locale, html: string) {
   }
 }
 
-const isNew = (lang: Locale, ref?: string) => lang !== 'fr' || !!ref
+// The house style applies to the pages written since the multilingual content (17/12/2026): every
+// page of another language, and the French pages of that date or later. The older French pages got
+// a ref on 28/12/2026 for their German version, and keep their wording.
+const isNew = (lang: Locale, ref: string | undefined, date: string) => lang !== 'fr' || (!!ref && date >= '2026-12-17')
 
 for (const a of articles) {
-  const { lang, slug, image, ref, title, description } = a.frontmatter
+  const { lang, slug, image, ref, title, description, date } = a.frontmatter
   const where = `blog/${lang === 'fr' ? '' : `${lang}/`}${slug}.md`
   const html = htmlOf(a.segments as never)
   checkLinks(where, lang, html)
   if (!existsSync(join(process.cwd(), 'public', image))) problems.push(`${where}: image introuvable ${image}`)
-  if (isNew(lang, ref)) {
+  if (isNew(lang, ref, String(date))) {
     if (`${title}${description}${html}`.includes('—')) problems.push(`${where}: tiret cadratin (—)`)
     if (a.faqItems.length < 3) problems.push(`${where}: ${a.faqItems.length} question(s) dans la FAQ (3 minimum)`)
     if (!a.segments.some(s => s.type === 'cta')) problems.push(`${where}: pas d'appel à l'action final (paragraphe en italique)`)
@@ -69,11 +72,11 @@ for (const a of articles) {
 }
 
 for (const g of guides) {
-  const { lang, slug, ref, title, description } = g.frontmatter
+  const { lang, slug, ref, title, description, date } = g.frontmatter
   const where = `guides/${lang === 'fr' ? '' : `${lang}/`}${slug}.md`
   const html = htmlOf(g.segments as never)
   checkLinks(where, lang, html)
-  if (isNew(lang, ref)) {
+  if (isNew(lang, ref, String(date))) {
     if (`${title}${description}`.includes('—')) problems.push(`${where}: tiret cadratin (—)`)
     if (g.faqItems.length < 3) problems.push(`${where}: ${g.faqItems.length} question(s) dans la FAQ (3 minimum)`)
     if (!g.segments.some(s => s.type === 'cta')) problems.push(`${where}: pas d'appel à l'action final (paragraphe en italique)`)

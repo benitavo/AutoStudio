@@ -75,6 +75,8 @@ Para a maioria dos stands, um único cenário chega e é o mais fácil de manter
 
 O que não funciona é variar "para não ser repetitivo". A repetição é precisamente o que constrói o reconhecimento.
 
+![Cinco imagens de um Nissan X-Trail no cenário Estúdio preto e uma fotografia da consola central, pela ordem de um anúncio](/examples/x-trail/serie-annonce.webp "O início de uma série de anúncio: cinco vistas exteriores no mesmo cenário Estúdio preto e depois a consola central, tal como foi fotografada. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Como manter a identidade ao longo do tempo
 
 A identidade visual raramente se perde por decisão. Perde-se aos poucos: uma pessoa nova na equipa, uma semana com muito trabalho, um cenário que alguém achou mais bonito para um carro específico.

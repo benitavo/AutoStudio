@@ -39,6 +39,8 @@ The format of stories, reels and short videos. It fills a phone screen.
 
 **The challenge:** a car photographed in landscape occupies a narrow band in the middle. Either accept that and use the space above and below for text (make, model, price, call to action), or shoot dedicated vertical photos: close-ups, interior details, a front view.
 
+![The same moment of a Nissan X-Trail presentation video in portrait, square and landscape](/examples/x-trail/formats-en.webp "The same moment of the VirtuAuto presentation video in its three formats: portrait for Reels and Stories, square for the feed, landscape for YouTube or the website. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Cropping without cutting the car
 
 - **Never cut into the car.** Bumpers, mirrors and wheels must stay in the frame. A car with its nose cut off looks careless.

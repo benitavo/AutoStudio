@@ -44,6 +44,8 @@ Si fa un solo giro dell'auto, senza tornare indietro.
 
 Sinistra e destra sono quelle del guidatore seduto al volante. Il 3/4 anteriore è di solito la foto principale.
 
+![In alto cinque foto di una Nissan X-Trail in uno spazio espositivo, in basso le stesse cinque viste nello sfondo Studio nero](/examples/x-trail/serie-avant-apres.webp "Un'auto, cinque viste esterne trattate in una volta: in alto le foto (centro commerciale in Giappone, passanti sfocati), in basso le immagini di VirtuAuto, tutte nello stesso sfondo Studio nero. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Come funzionano le foto guidate
 
 Apri l'editor di VirtuAuto nel browser del telefono e avvia le foto guidate. Non c'è nessuna app da installare.

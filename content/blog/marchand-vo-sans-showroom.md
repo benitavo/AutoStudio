@@ -41,6 +41,8 @@ La présentation la plus convaincante pour un acheteur reste une voiture dans un
 
 VirtuAuto propose quatre décors (Showroom lumière, Studio noir, Studio blanc, Showroom du soir). Vous photographiez la voiture où elle se trouve, et elle ressort dans le décor choisi, avec une ombre au sol et des reflets cohérents. La voiture reste celle de la photo. Appliqué à tout votre stock, un même décor donne une vitrine homogène.
 
+![À gauche, l'avant d'un Nissan X-Trail avec une plaque d'exposition, à droite la même voiture dans le décor Studio noir, plaque inchangée](/examples/x-trail/avant-apres-2.webp "La voiture est exposée au Japon avec une plaque « NISSAN » à la place de l'immatriculation. Sur le rendu VirtuAuto (à droite, décor Studio noir), la plaque est restée telle qu'elle a été photographiée (passants floutés sur la photo). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ### Un lieu à vous, même modeste
 
 Si vous disposez d'un lieu présentable (un atelier rangé, un hangar propre, l'entrée d'un local), photographiez-le vide une fois, bien éclairé, et utilisez cette photo comme décor personnel. L'image en tête de cet article montre ce principe : un coupé photographié sur un parc, placé par VirtuAuto dans la photo d'un showroom vide fournie comme décor. Le décor reste enregistré pour les voitures suivantes.

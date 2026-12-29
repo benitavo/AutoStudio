@@ -27,6 +27,8 @@ A boa notícia é que os **erros nas fotos de anúncio de carro** são quase sem
 
 **A solução:** afaste a viatura dos outros veículos e procure um fundo simples (uma parede, um espaço aberto). Se não for possível, substitua o fundo depois. A fotografia acima, um coupé fotografado no parque com outros carros atrás e o chão molhado, é exatamente o caso em que um novo cenário muda tudo. O VirtuAuto coloca a viatura num showroom ou num estúdio sem a alterar.
 
+![Em cima, cinco fotografias de um Nissan X-Trail num espaço de exposição, em baixo as mesmas cinco vistas no cenário Estúdio preto](/examples/x-trail/serie-avant-apres.webp "Um carro, cinco vistas exteriores tratadas de uma vez: em cima as fotografias (centro comercial no Japão, transeuntes desfocados), em baixo as imagens do VirtuAuto, todas no mesmo cenário Estúdio preto. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 2. A viatura cortada
 
 **O erro:** falta um para-choques, o tejadilho toca no limite da imagem, uma roda está fora do enquadramento.

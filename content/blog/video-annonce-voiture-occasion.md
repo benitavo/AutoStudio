@@ -89,6 +89,8 @@ La vidéo ne change pas la règle : la vignette et la série de photos restent l
 
 Pour les réseaux sociaux, ou quand le temps manque, VirtuAuto crée aussi une vidéo de présentation à partir de vos images : un petit reportage de 20 à 35 secondes, jusqu'à 10 images de l'extérieur et de l'intérieur. En option, une phrase par image, sur ce qu'elle montre, s'affiche à l'écran et une voix la dit. Elle présente la voiture ; elle ne remplace pas un démarrage filmé. Tout est expliqué dans notre article sur [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
 
+![Le même moment de la vidéo de présentation d'un Nissan X-Trail en vertical, en carré et en horizontal](/examples/x-trail/formats-fr.webp "Le même moment de la vidéo de présentation VirtuAuto dans ses trois formats : vertical pour les Reels et les Stories, carré pour le fil, horizontal pour YouTube ou le site. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 Pour la série de photos elle-même, notre article sur [l'ordre des clichés d'une annonce VO](/blog/photos-annonce-vo-ordre-des-cliches) donne la séquence.
 
 ## Questions fréquentes

@@ -2,6 +2,7 @@
 title: "Stock VO : réduire le délai de rotation sans brader les prix"
 description: "Chaque jour de stationnement coûte. Les leviers concrets pour vendre ses véhicules d'occasion plus vite : délai de mise en ligne, qualité des annonces, suivi du vieillissement du stock et réactivité commerciale."
 slug: rotation-stock-vo-vendre-plus-vite
+ref: stock-rotation
 date: 2026-08-25
 updated: 2026-08-25
 author: Antoine R.

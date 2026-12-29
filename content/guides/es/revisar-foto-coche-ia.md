@@ -31,6 +31,8 @@ Esta guía da la checklist, en el orden en que conviene mirar.
 - **Amplía** las zonas de la checklist.
 - **Revisa cada foto**, no solo la primera: un lote puede tener una foto con un problema entre veinte buenas.
 
+![A la izquierda, el frontal de un Nissan X-Trail con una placa de exposición, a la derecha el mismo coche en el fondo Estudio negro, placa sin cambios](/examples/x-trail/avant-apres-2.webp "El coche está expuesto en Japón con una placa «NISSAN» en lugar de la matrícula. En la imagen de VirtuAuto (a la derecha, fondo Estudio negro), la placa sigue tal como se fotografió (transeúntes difuminados en la foto). Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La checklist
 
 ### 1. Las llantas

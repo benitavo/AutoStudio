@@ -68,6 +68,8 @@ Se lo sfondo è generato, la sobrietà vale ancora di più: l'auto deve restare 
 
 > **Dal campo** Sulle auto con un colore particolare o su ordinazione, aggiungi una foto all'aperto con luce naturale, senza sfondo sostituito. L'acquirente vuole vedere la tinta reale, e una foto dal vero lo rassicura.
 
+![A sinistra una Nissan X-Trail bianca di tre quarti posteriore in un centro commerciale, a destra la stessa nello sfondo Studio nero](/examples/x-trail/avant-apres-4.webp "Di tre quarti posteriore: le scritte della versione (X-TRAIL, e-4ORCE, e-POWER, nismo) sono le stesse nell'immagine di VirtuAuto (a destra, Studio nero) e nella foto (a sinistra, centro commerciale in Giappone, passanti sfocati). Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La descrizione: precisa e senza enfasi
 
 Il tono degli annunci premium è spesso troppo enfatico: "esemplare unico", "da vetrina", "full optional". Per un acquirente esperto sono parole vuote. Funziona meglio:

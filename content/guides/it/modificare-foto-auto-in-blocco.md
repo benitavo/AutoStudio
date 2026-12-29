@@ -65,6 +65,8 @@ Il funzionamento è questo:
 
 Se hai aggiunto il logo nel kit del marchio, viene posizionato su ogni rendering nell'angolo scelto, dal codice e non dall'IA. La guida per [aggiungere il logo del concessionario alle foto](/it/guides/logo-concessionario-foto-auto) spiega come sceglierne posizione e dimensione.
 
+![Cinque immagini di una Nissan X-Trail nello sfondo Studio nero e una foto della console centrale, nell'ordine di un annuncio](/examples/x-trail/serie-annonce.webp "L'inizio di una serie per l'annuncio: cinque viste esterne nello stesso sfondo Studio nero, poi la console centrale, tenuta come è stata fotografata. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La rilettura in serie
 
 Il blocco non toglie la rilettura: la organizza. Ogni rendering va confrontato con la sua foto di partenza:

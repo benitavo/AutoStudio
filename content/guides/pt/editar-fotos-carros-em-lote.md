@@ -55,6 +55,8 @@ A IA recebe a instrução de manter a viatura idêntica em cada vista: carroçar
 
 > **No terreno** Escolha o cenário do stand uma vez por todas e não o mude de viatura para viatura. Se hesitar entre dois cenários, teste-os numa só viatura antes de lançar o lote, e não depois.
 
+![Cinco imagens de um Nissan X-Trail no cenário Estúdio preto e uma fotografia da consola central, pela ordem de um anúncio](/examples/x-trail/serie-annonce.webp "O início de uma série de anúncio: cinco vistas exteriores no mesmo cenário Estúdio preto e depois a consola central, tal como foi fotografada. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 4. Verificar o lote
 
 O tratamento em lote não dispensa a releitura. Pelo contrário: com vinte imagens geradas de uma vez, a tentação é publicar sem olhar. Verifique cada imagem:

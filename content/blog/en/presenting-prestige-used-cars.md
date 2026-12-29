@@ -60,6 +60,8 @@ The setting should feel like it belongs to the car, without competing with it.
 
 Whatever you choose, keep it for all your premium stock so the range is recognisable. See [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity).
 
+![Left, a white Nissan X-Trail from the rear three-quarter in a shopping centre, right, the same car in the Black studio backdrop](/examples/x-trail/avant-apres-4.webp "Rear three-quarter: the version badges (X-TRAIL, e-4ORCE, e-POWER, nismo) are the same on the VirtuAuto picture (right, Black studio) as on the photo (left, shopping centre in Japan, passers-by blurred). Photo: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Restraint: what not to do
 
 The temptation with premium cars is to add drama. It usually backfires.

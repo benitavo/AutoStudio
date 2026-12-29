@@ -2,6 +2,7 @@
 title: "Photo de voiture sur fond noir : l'effet premium, sans studio"
 meta_title: "Photo voiture fond noir : l'effet premium, sans studio"
 slug: photo-voiture-fond-noir
+ref: black-background
 description: "Fond noir pur ou décor sombre éclairé : comment obtenir une photo de voiture sur fond noir, pour quelles voitures, et les pièges des carrosseries sombres."
 keyword: photo voiture fond noir
 keywords_secondaires: [voiture fond noir, photo auto fond sombre, fond noir annonce voiture, photo voiture garage sombre]
@@ -24,6 +25,8 @@ Il y a deux façons de comprendre « fond noir » :
 - **le décor sombre éclairé** : un garage, un hangar ou un studio peu éclairé, avec un sol qui reflète la voiture et quelques sources de lumière visibles. On garde l'ambiance premium, avec un sol et une ombre qui ancrent la voiture.
 
 Pour une annonce, le décor sombre fonctionne presque toujours mieux : la voiture est posée quelque part, l'acheteur comprend son volume. C'est ce que montre l'image en tête de ce guide, un rendu VirtuAuto dans le décor studio noir.
+
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Pour quelles voitures ?
 

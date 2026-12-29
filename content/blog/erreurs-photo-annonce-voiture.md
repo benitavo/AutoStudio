@@ -35,6 +35,8 @@ Une benne, un rideau métallique tagué, une voiture accidentée garée à côt�
 
 **La correction :** choisissez un emplacement dégagé, toujours le même. Si votre parc ne le permet pas, remplacez le décor : l'image en tête de cet article montre une photo d'exemple typique d'un parc, avec d'autres voitures derrière ; c'est ce genre d'arrière-plan qu'un rendu VirtuAuto remplace par un showroom ou un studio. Voir aussi notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
 
+![En haut, cinq photos d'un Nissan X-Trail dans un hall d'exposition, en bas les cinq mêmes vues dans le décor Studio noir](/examples/x-trail/serie-avant-apres.webp "Une voiture, cinq vues extérieures traitées en une fois : en haut les photos (centre commercial au Japon, passants floutés), en bas les rendus VirtuAuto, tous dans le même décor Studio noir. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 3. Le contre-jour
 
 La voiture est sombre, le ciel est blanc, les détails disparaissent. Ou l'inverse : le téléphone expose pour la voiture et le ciel brûle.

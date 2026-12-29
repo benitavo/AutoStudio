@@ -2,6 +2,7 @@
 title: "Retouche photo de voiture par IA : ce qu'elle fait bien, et ses limites"
 meta_title: "Retouche photo voiture IA : ce qu'elle fait bien, ses limites"
 slug: retouche-photo-voiture-ia
+ref: ai-retouch
 description: "Remplacement de décor, ombres, reflets, retouche guidée : ce que l'IA sait faire sur une photo de voiture, ce qu'elle ne doit jamais faire, et quoi vérifier."
 keyword: retouche photo voiture ia
 keywords_secondaires: [photo voiture ia, ia photo voiture occasion, intelligence artificielle photo auto, rendu ia voiture]
@@ -23,6 +24,8 @@ En deux ans, l'intelligence artificielle est passée du gadget à l'outil de pro
 C'est l'usage principal. La voiture est photographiée là où elle se trouve, et l'IA redessine tout ce qui l'entoure : studio, garage, hangar, parking couvert. Contrairement à un détourage, elle **recalcule la lumière** : la voiture a une ombre cohérente au sol, la carrosserie reflète le nouveau décor, les vitres laissent voir ce qu'il y a derrière.
 
 L'image en tête de ce guide en est un exemple : cette compacte était garée sur un parc détrempé. Le showroom, ses éclairages et leur reflet sur le sol ont été générés ; la voiture, elle, est restée celle de la photo.
+
+![À gauche, l'arrière d'un Nissan X-Trail dans un centre commercial, à droite le même dans le décor Studio noir](/examples/x-trail/avant-apres-5.webp "Une vraie photo au départ : à gauche, l'arrière d'un Nissan X-Trail dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto en Studio noir. Le lieu est nouveau, la voiture, ses feux et ses monogrammes sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ### Uniformiser une vitrine
 

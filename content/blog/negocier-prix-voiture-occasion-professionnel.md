@@ -2,6 +2,7 @@
 title: "Négocier le prix d'une voiture d'occasion quand on est vendeur"
 description: "Fixer sa limite avant la visite, justifier le prix par des preuves, proposer autre chose qu'une remise : la négociation côté vendeur professionnel."
 slug: negocier-prix-voiture-occasion-professionnel
+ref: price-negotiation
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.

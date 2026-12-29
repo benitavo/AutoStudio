@@ -43,6 +43,8 @@ Jedes Bild behält die Ansicht des geführten Fotos: 3/4 vorn links, Cockpit, Ko
 
 Die [geführten Fotos](/de/guides/gefuehrte-autofotos-aussen) sind dafür gemacht: gleiche Höhe, gleicher Abstand, fließende Übergänge. Ein einziges Bild genügt auch, dann spricht die Stimme von Anfang bis Ende darüber.
 
+![Fünf Bilder eines Nissan X-Trail im Hintergrund Schwarzes Studio und seine Mittelkonsole, in der Reihenfolge des Videos](/examples/x-trail/serie-annonce.webp "Die sechs Bilder, aus denen das Beispielvideo besteht, in seiner Reihenfolge: fünf Außenansichten im Hintergrund Schwarzes Studio, dann die Mittelkonsole, so behalten, wie sie fotografiert wurde. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Schritt 2: das Fahrzeug angeben
 
 Wählen Sie **Marke, Modell und Jahr** aus den Listen. Fehlt ein Modell, tippen Sie es ein. Drei Felder sind freiwillig, verändern den Text aber stark:
@@ -78,6 +80,8 @@ Tipps für Text, der gehört wird:
 Die Stimme spricht die Sprache Ihres Textes: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch oder Italienisch. Viele Videos werden ohne Ton angesehen, deshalb bleibt jeder Satz stehen, solange die Stimme ihn spricht. Die passenden Fotoformate finden Sie in [Bildgrößen für soziale Netzwerke](/de/guides/autofotos-bildgroessen-soziale-netzwerke).
 
 > **Aus der Praxis** Hören Sie das ganze Video vor dem Veröffentlichen an. Eine falsche Leistungsangabe übersieht man leicht beim Lesen, aber kaum, wenn eine Stimme sie ausspricht.
+
+![Derselbe Moment des Präsentationsvideos des Nissan X-Trail im Hochformat, quadratisch und im Querformat](/examples/x-trail/formats-de.webp "Das Profil des X-Trail mit seinem Satz, im selben Moment in den drei Formaten des Videos: hoch, quadratisch und quer. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Was dieses Video nicht ersetzt
 

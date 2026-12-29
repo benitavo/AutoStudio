@@ -85,6 +85,8 @@ The car must stay as photographed. A generative model can occasionally reinterpr
 
 > **From the field** To judge a render quickly, look only at the bottom of the tyres. If they sit in a dark line on the floor, the car stands; if the floor colour reaches right up to the tyre, it floats, and buyers will feel it even if they cannot say why.
 
+![Left, a Nissan X-Trail in profile in front of a shop, right, the same car in the Black studio backdrop](/examples/x-trail/avant-apres-3.webp "Left, the photo: the shop behind shows through the windows (people blurred). Right, the VirtuAuto picture in the Black studio backdrop: only the studio shows through the windows, and the shadow sits under the tyres. Photo: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## A quick checklist for any background swap
 
 - Dark contact shadow under each tyre.

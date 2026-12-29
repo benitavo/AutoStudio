@@ -74,6 +74,8 @@ La imagen de arriba muestra el mismo compacto gris en su foto de partida, en una
 
 > **Desde el terreno** Para juzgar un render, mira primero los neumáticos donde tocan el suelo. Si ahí hay una sombra oscura y fina, el coche pisa; si no, el resto no convencerá aunque esté perfecto.
 
+![A la izquierda, un Nissan X-Trail de perfil delante de una tienda, a la derecha el mismo en el fondo Estudio negro](/examples/x-trail/avant-apres-3.webp "A la izquierda, la foto: a través de las ventanillas se ve la tienda de detrás (personas difuminadas). A la derecha, la imagen de VirtuAuto en el fondo Estudio negro: por las ventanillas solo se ve el estudio, y la sombra cae bajo los neumáticos. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Lo que ayuda desde la foto de partida
 
 - **Coche entero**, con las cuatro ruedas visibles en las vistas laterales y de tres cuartos.

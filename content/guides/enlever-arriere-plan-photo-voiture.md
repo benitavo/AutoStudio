@@ -2,6 +2,7 @@
 title: "Enlever l'arrière-plan d'une photo de voiture, étape par étape"
 meta_title: "Enlever l'arrière-plan d'une photo de voiture : étape par étape"
 slug: enlever-arriere-plan-photo-voiture
+ref: remove-background
 description: "Détourer une voiture, gérer vitres, ombre et jantes, choisir le nouveau fond : la méthode pour enlever l'arrière-plan d'une photo de voiture sans effet montage."
 keyword: enlever arrière plan photo voiture
 keywords_secondaires: [supprimer arrière plan voiture, détourer voiture, enlever fond photo voiture, effacer décor photo voiture]
@@ -59,6 +60,8 @@ La carrosserie reflète l'environnement d'origine. Sur un fond de studio, une vo
 Les étapes 3, 4 et 5 sont celles où le détourage atteint ses limites. C'est pour cela que les outils d'IA générative procèdent autrement : au lieu de découper la voiture et de la coller sur un fond, ils **redessinent le décor autour d'elle**, avec la lumière, l'ombre et les reflets du nouvel environnement.
 
 L'image en tête de ce guide montre la différence : à gauche, la photo d'origine ; à droite, le rendu VirtuAuto de la même photo. La ligne qui sépare les deux traverse la voiture sans la couper : elle n'a pas bougé. Ce qui a changé, c'est le parking, remplacé par un garage, avec une ombre et un reflet au sol qui correspondent.
+
+![À gauche, l'avant d'un Nissan X-Trail avec une plaque d'exposition, à droite la même voiture dans le décor Studio noir, plaque inchangée](/examples/x-trail/avant-apres-2.webp "La voiture est exposée au Japon avec une plaque « NISSAN » à la place de l'immatriculation. Sur le rendu VirtuAuto (à droite, décor Studio noir), la plaque est restée telle qu'elle a été photographiée (passants floutés sur la photo). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 Cette approche a sa propre contrainte : un modèle génératif peut ponctuellement réinterpréter un détail de la voiture. Chaque rendu doit donc être relu avant publication (carrosserie, jantes, logos, plaque). Le guide de la [retouche photo de voiture par IA](/guides/retouche-photo-voiture-ia) détaille ce contrôle.
 

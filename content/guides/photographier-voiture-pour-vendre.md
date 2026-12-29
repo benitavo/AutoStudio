@@ -2,6 +2,7 @@
 title: "Comment prendre en photo une voiture pour la vendre"
 meta_title: "Comment prendre en photo une voiture pour la vendre : la méthode"
 slug: photographier-voiture-pour-vendre
+ref: photograph-to-sell
 description: "Préparation, lumière, angles, cadrage, nombre de vues : la méthode complète pour photographier une voiture d'occasion et obtenir des photos qui font appeler."
 keyword: comment prendre en photo une voiture pour la vendre
 keywords_secondaires: [photographier sa voiture pour la vendre, photo voiture occasion, conseils photo vente voiture, photo voiture annonce]
@@ -61,6 +62,8 @@ Deux réglages changent tout :
 - **la distance** : reculez et zoomez légèrement plutôt que de vous approcher en grand angle, qui déforme l'avant.
 
 Notre guide du [meilleur angle photo voiture](/guides/meilleur-angle-photo-voiture) détaille chaque vue, et l'article sur [l'ordre des clichés d'une annonce VO](/blog/photos-annonce-vo-ordre-des-cliches) donne la séquence complète.
+
+![À gauche, un Nissan X-Trail de profil devant un magasin, à droite le même dans le décor Studio noir](/examples/x-trail/avant-apres-3.webp "À gauche, la photo : on voit le magasin derrière à travers les vitres (personnes floutées). À droite, le rendu VirtuAuto dans le décor Studio noir : à travers les vitres, on ne voit plus que le studio, et l'ombre se pose sous les pneus. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## 5. Cadrer proprement
 

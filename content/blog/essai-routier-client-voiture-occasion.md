@@ -2,6 +2,7 @@
 title: "L'essai routier d'une voiture d'occasion : bien le préparer"
 description: "Préparer la voiture, vérifier le permis et l'assurance, choisir le parcours, se taire au bon moment : réussir l'essai d'une voiture d'occasion côté vendeur."
 slug: essai-routier-client-voiture-occasion
+ref: test-drive
 date: 2026-12-28
 updated: 2026-12-28
 author: Antoine R.

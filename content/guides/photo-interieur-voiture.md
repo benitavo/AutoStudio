@@ -2,6 +2,7 @@
 title: "Photographier l'intérieur d'une voiture : les vues qui rassurent"
 meta_title: "Photo intérieur voiture : les vues et réglages qui rassurent"
 slug: photo-interieur-voiture
+ref: interior-photo
 description: "Poste de conduite, sièges, banquette, coffre, compteur : comment photographier l'intérieur d'une voiture d'occasion avec un smartphone, sans reflets ni zones noires."
 keyword: photo voiture intérieur
 keywords_secondaires: [photographier intérieur voiture, photo habitacle voiture, photo tableau de bord annonce, photo intérieur voiture occasion]
@@ -61,6 +62,8 @@ Hayon ouvert, coffre vide, cache-bagages en place ou retiré. Une deuxième phot
 ### Les équipements
 
 Écran multimédia allumé, climatisation, toit ouvrant, sièges chauffants : une photo par équipement qui compte pour l'acheteur.
+
+![La console centrale d'un Nissan X-Trail avec le sélecteur de vitesses et les commandes](/examples/x-trail/console.webp "La console centrale d'un Nissan X-Trail, gardée telle qu'elle a été photographiée : une vue d'intérieur ne reçoit pas de nouveau décor, elle montre l'état réel. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Les défauts, franchement
 

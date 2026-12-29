@@ -62,6 +62,8 @@ Depois da capa, uma ordem lógica, sempre igual em todas as viaturas:
 
 O comprador que vê vários anúncios seus habitua-se à ordem e encontra o que procura. O artigo sobre [o protocolo de fotografias para a equipa](/pt/blog/protocolo-fotos-equipa-stand) explica como fixá-la.
 
+![Cinco imagens de um Nissan X-Trail no cenário Estúdio preto e uma fotografia da consola central, pela ordem de um anúncio](/examples/x-trail/serie-annonce.webp "O início de uma série de anúncio: cinco vistas exteriores no mesmo cenário Estúdio preto e depois a consola central, tal como foi fotografada. Fotografias: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## A qualidade
 
 - **Formato horizontal**, na mesma proporção em todas as fotografias.

@@ -56,6 +56,8 @@ De frente para a bagageira vazia, porta toda aberta, piso e lados visíveis. Mai
 
 Como a primeira, do outro lado: o banco e o tablier inteiros.
 
+![A consola central de um Nissan X-Trail com o seletor de velocidades e os comandos](/examples/x-trail/console.webp "A consola central de um Nissan X-Trail, tal como foi fotografada: uma vista do interior não recebe um cenário novo, mostra o estado real. Fotografia: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## O que o ecrã lhe indica
 
 Tal como no exterior, um contorno mostra o que deve entrar na imagem. Não tenta copiar o seu modelo: não há dois habitáculos iguais. Uma planta do carro indica onde está o telemóvel e para onde aponta.

@@ -2,6 +2,7 @@
 title: "Le meilleur angle photo pour une voiture : vue par vue"
 meta_title: "Meilleur angle photo voiture : les vues qui font vendre"
 slug: meilleur-angle-photo-voiture
+ref: best-angle
 description: "3/4 avant, profil, 3/4 arrière, hauteur de prise de vue, roues braquées : les angles qui mettent une voiture en valeur sur une annonce, et ceux qui la desservent."
 keyword: meilleur angle photo voiture
 keywords_secondaires: [angle photo voiture, photo voiture 3/4 avant, hauteur photo voiture, comment photographier une voiture]
@@ -30,6 +31,8 @@ Pour la réussir :
 
 Choisissez le côté le plus propre du décor, et le côté de la voiture qui n'a pas de défaut à cacher (un défaut se montre ailleurs, en détail, honnêtement).
 
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La hauteur : à hauteur de phare
 
 C'est l'erreur la plus fréquente : photographier debout, téléphone à hauteur d'yeux. Vue de haut, la voiture paraît plus petite et le toit prend trop de place.
@@ -47,6 +50,8 @@ Le grand angle d'un smartphone déforme ce qui est proche : photographiée de pr
 - **L'avant et l'arrière de face** : utiles pour un utilitaire ou pour montrer un état impeccable, moins indispensables sur une citadine.
 
 Sur toutes ces vues, gardez la même hauteur et la même distance : une série homogène fait plus professionnel. Pour la répéter d'une voiture à l'autre, les photos guidées de VirtuAuto affichent un gabarit pour chacun des [7 angles du tour de la voiture](/guides/angles-photo-voiture-photos-guidees).
+
+![À gauche, un Nissan X-Trail de profil devant un magasin, à droite le même dans le décor Studio noir](/examples/x-trail/avant-apres-3.webp "À gauche, la photo : on voit le magasin derrière à travers les vitres (personnes floutées). À droite, le rendu VirtuAuto dans le décor Studio noir : à travers les vitres, on ne voit plus que le studio, et l'ombre se pose sous les pneus. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Les vues intérieures et les détails
 

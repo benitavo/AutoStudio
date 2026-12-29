@@ -37,6 +37,8 @@ Zusätzlich zum normalen Satz:
 - **Motorraum**
 - **Alle Schlüssel**
 
+![Sechs Bilder eines Nissan X-Trail: fünf Außenansichten im Hintergrund Schwarzes Studio und die Mittelkonsole als Foto](/examples/x-trail/serie-annonce.webp "Eine Strecke, die rundherum zeigt: fünf Außenansichten im selben Hintergrund Schwarzes Studio und der Innenraum als unverändertes Foto. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Unterlagen, die Sie anbieten
 
 - Scheckheft und Rechnungen, ohne persönliche Daten

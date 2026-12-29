@@ -38,6 +38,8 @@ C'est l'élément le plus visible, et celui où l'on se trompe le plus souvent e
 
 Pour un garage qui photographie sur son parc, le décor de fond change en réalité tous les jours : voitures voisines, météo, heure. C'est là qu'un décor remplacé apporte une cohérence qu'aucune organisation de parc ne garantit. L'image en tête de cet article est un rendu VirtuAuto dans le décor Showroom lumière ; appliqué à tout un stock, ce même décor donne une page de résultats homogène.
 
+![Cinq rendus d'un Nissan X-Trail dans le décor Studio noir et une photo de sa console centrale, dans l'ordre d'une annonce](/examples/x-trail/serie-annonce.webp "Le début d'une série d'annonce : cinq vues extérieures dans le même décor Studio noir, puis la console centrale, gardée telle qu'elle a été photographiée. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 Vous pouvez aussi utiliser **votre propre décor** : une photo de votre showroom ou de votre atelier, vide, qui sert de fond à toutes les voitures. L'acheteur qui vient sur place reconnaît alors le lieu qu'il a vu en ligne. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) aide à trancher, et notre guide du [fond de showroom pour photo de voiture](/guides/fond-showroom-photo-voiture) explique comment le rendre crédible.
 
 ## Les angles et le cadrage : une grille fixe

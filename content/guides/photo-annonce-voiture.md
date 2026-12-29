@@ -2,6 +2,7 @@
 title: "Photo d'annonce voiture : les 10 règles d'une vignette qui fait cliquer"
 meta_title: "Photo annonce voiture : 10 règles pour une vignette qui fait cliquer"
 slug: photo-annonce-voiture
+ref: listing-photo
 description: "Angle, lumière, fond, cadrage, netteté, honnêteté : les dix règles d'une photo d'annonce de voiture qui se remarque et donne envie d'appeler."
 keyword: photo annonce voiture
 keywords_secondaires: [photo pour annonce voiture, photo vignette annonce auto, réussir photo annonce voiture, photo vente voiture occasion]
@@ -19,6 +20,8 @@ Dans une liste de résultats, l'acheteur voit des dizaines de vignettes. Il en o
 ## 1. Un 3/4 avant pour la photo principale
 
 C'est l'angle qui montre le volume de la voiture et permet de reconnaître le modèle d'un coup d'œil. Roues avant légèrement braquées vers l'objectif. Le détail est dans le guide du [meilleur angle photo voiture](/guides/meilleur-angle-photo-voiture).
+
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## 2. À hauteur de phare
 

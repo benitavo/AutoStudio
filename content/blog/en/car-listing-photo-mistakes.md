@@ -37,6 +37,8 @@ Here they are, roughly in the order a buyer notices them, with the fix for each.
 
 **The fix:** shoot against a plain wall or in a clean corner of the workshop, or replace the background afterwards with a consistent studio or showroom setting. If you replace it, use the same setting for every exterior view of the car and say in the listing that the background was generated. Our guide to [virtual showroom backgrounds](/en/guides/virtual-showroom-car-background) explains how to keep it believable.
 
+![Top, five photos of a Nissan X-Trail in a showroom, bottom, the same five views in the Black studio backdrop](/examples/x-trail/serie-avant-apres.webp "One car, five exterior views processed in one go: top, the photos (shopping centre in Japan, passers-by blurred); bottom, the VirtuAuto pictures, all in the same Black studio backdrop. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 3. A dirty or wet car
 
 **The mistake:** dust on the dashboard, water spots on the paint, muddy sills, a coffee cup in the holder.

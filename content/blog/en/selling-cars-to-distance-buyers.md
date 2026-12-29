@@ -47,6 +47,8 @@ Start with the full standard set: front three-quarter main image, exterior walk-
 
 Photos taken in good, even light matter more here than anywhere. A distant buyer zooms in on everything; a dark or blurred picture reads as something to hide.
 
+![Five pictures of a Nissan X-Trail in the Black studio backdrop and a photo of its centre console, in listing order](/examples/x-trail/serie-annonce.webp "The start of a listing set: five exterior views in the same Black studio backdrop, then the centre console, kept exactly as photographed. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Documents and checks to put forward
 
 Distance buyers are often careful buyers. Help them do their checks.

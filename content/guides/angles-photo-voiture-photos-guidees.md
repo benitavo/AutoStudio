@@ -46,6 +46,8 @@ La gauche et la droite s'entendent comme pour le conducteur assis au volant.
 
 Le 3/4 avant sert en général de photo principale. Le guide du [meilleur angle photo voiture](/guides/meilleur-angle-photo-voiture) explique pourquoi.
 
+![En haut, cinq photos d'un Nissan X-Trail dans un hall d'exposition, en bas les cinq mêmes vues dans le décor Studio noir](/examples/x-trail/serie-avant-apres.webp "Une voiture, cinq vues extérieures traitées en une fois : en haut les photos (centre commercial au Japon, passants floutés), en bas les rendus VirtuAuto, tous dans le même décor Studio noir. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Comment fonctionnent les photos guidées
 
 Ouvrez l'éditeur de VirtuAuto dans le navigateur de votre téléphone, puis lancez les photos guidées. Aucune application n'est à installer.

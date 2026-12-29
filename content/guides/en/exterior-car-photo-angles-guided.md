@@ -44,6 +44,8 @@ The route goes round the car once, without doubling back.
 
 Left and right are those of a person sitting in the car, looking forward. The front three-quarter usually makes the main photo.
 
+![Top, five photos of a Nissan X-Trail in a showroom, bottom, the same five views in the Black studio backdrop](/examples/x-trail/serie-avant-apres.webp "One car, five exterior views processed in one go: top, the photos (shopping centre in Japan, passers-by blurred); bottom, the VirtuAuto pictures, all in the same Black studio backdrop. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## How the guided photos work
 
 Open the VirtuAuto editor in your phone's browser and start the guided photos. There is no app to install.

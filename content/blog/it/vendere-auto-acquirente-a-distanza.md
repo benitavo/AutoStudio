@@ -47,6 +47,8 @@ Un acquirente vicino può venire a vedere quello che la foto non mostra. Uno lon
 
 **Vano motore e sottoscocca, se possibile.** Un'auto su un ponte sollevatore, fotografata da sotto, risponde a domande che l'acquirente non oserebbe fare.
 
+![Cinque immagini di una Nissan X-Trail nello sfondo Studio nero e una foto della console centrale, nell'ordine di un annuncio](/examples/x-trail/serie-annonce.webp "L'inizio di una serie per l'annuncio: cinque viste esterne nello stesso sfondo Studio nero, poi la console centrale, tenuta come è stata fotografata. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## I documenti: mostrarli prima
 
 Le foto dei documenti, con i dati personali coperti, rassicurano molto:

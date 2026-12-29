@@ -61,6 +61,8 @@ La imagen de arriba muestra cuatro coches distintos en el mismo fondo Estudio ne
 
 > **Desde el terreno** Procesa un coche por lote, no varios mezclados. Así la descarga corresponde a un solo anuncio y no hay riesgo de colar una foto de otro coche.
 
+![Cinco imágenes de un Nissan X-Trail en el fondo Estudio negro y una foto de su consola central, en el orden de un anuncio](/examples/x-trail/serie-annonce.webp "El comienzo de una serie de anuncio: cinco vistas exteriores en el mismo fondo Estudio negro y después la consola central, tal como se fotografió. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Después del lote: revisar
 
 Antes de publicar, revisa cada render. Un modelo generativo puede reinterpretar un detalle de vez en cuando:

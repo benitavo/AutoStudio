@@ -48,6 +48,8 @@ La imagen de arriba lo muestra: un render real de VirtuAuto de un coupé gris, f
 
 Un punto de honestidad: si el fondo es un lugar que no es el tuyo, el comprador que venga a ver el coche encontrará otro sitio. Por eso conviene indicar en el anuncio que el fondo es generado, y preferir uno de estudio neutro antes que una exposición que pueda hacer creer que tienes un local que no tienes.
 
+![A la izquierda, el frontal de un Nissan X-Trail con una placa de exposición, a la derecha el mismo coche en el fondo Estudio negro, placa sin cambios](/examples/x-trail/avant-apres-2.webp "El coche está expuesto en Japón con una placa «NISSAN» en lugar de la matrícula. En la imagen de VirtuAuto (a la derecha, fondo Estudio negro), la placa sigue tal como se fotografió (transeúntes difuminados en la foto). Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Opción 3: un fondo de estudio neutro
 
 Los fondos Estudio blanco o Estudio negro no fingen ningún lugar: presentan el coche como en una sesión de fotos. Para una compraventa sin local, es la opción más clara y la que mejor aguanta la comparación con los grandes concesionarios. Ver la guía de [la foto de coche sobre fondo gris](/es/guides/foto-coche-fondo-gris) para elegir entre tonos.

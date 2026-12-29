@@ -2,6 +2,7 @@
 title: "Changer le fond d'une photo de voiture : méthodes et pièges"
 meta_title: "Changer le fond d'une photo de voiture : méthodes et pièges"
 slug: changer-fond-photo-voiture
+ref: change-background
 description: "Détourage manuel, outils automatiques ou rendu par IA : comment changer le fond d'une photo de voiture sans la dénaturer, et ce qu'il faut vérifier avant de publier."
 keyword: changer fond photo voiture
 keywords_secondaires: [changer arrière plan photo voiture, remplacer fond photo voiture, fond photo voiture ia, décor photo voiture]
@@ -47,6 +48,8 @@ C'est ce que fait VirtuAuto. Sur l'image en tête de ce guide, la voiture est ce
 **Ce qui marche bien :** le résultat paraît photographié, pas monté. Et le traitement prend quelques secondes par photo, ce qui le rend utilisable sur tout un parc.
 
 **Ce qu'il faut surveiller :** un modèle génératif peut, ponctuellement, réinterpréter un détail du véhicule. C'est pour cela qu'on relit chaque rendu (voir plus bas).
+
+![À gauche, un Nissan X-Trail blanc de 3/4 arrière dans un centre commercial, à droite le même dans le décor Studio noir](/examples/x-trail/avant-apres-4.webp "De 3/4 arrière : les monogrammes de la version (X-TRAIL, e-4ORCE, e-POWER, nismo) sont les mêmes sur le rendu VirtuAuto (à droite, Studio noir) que sur la photo (à gauche, centre commercial au Japon, passants floutés). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## Quel décor choisir ?
 

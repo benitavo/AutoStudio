@@ -58,6 +58,8 @@ Atenção às viaturas pretas ou muito escuras: num estúdio escuro, a carroçar
 
 O VirtuAuto coloca a viatura num destes cenários a partir de uma fotografia tirada no parque, com sombra e reflexos coerentes, sem alterar a carroçaria, as jantes nem os emblemas. Em viaturas deste valor, a releitura de cada imagem antes de publicar é ainda mais importante: um emblema, um friso ou o desenho de uma jante são pormenores que o comprador vai comparar com a viatura real.
 
+![À esquerda, um Nissan X-Trail branco a três quartos de trás num centro comercial, à direita o mesmo no cenário Estúdio preto](/examples/x-trail/avant-apres-4.webp "A três quartos de trás: as inscrições da versão (X-TRAIL, e-4ORCE, e-POWER, nismo) são as mesmas na imagem do VirtuAuto (à direita, Estúdio preto) e na fotografia (à esquerda, centro comercial no Japão, transeuntes desfocados). Fotografia: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## A sobriedade no texto
 
 O anúncio de um carro premium não precisa de superlativos. "Impecável", "estado de novo", "oportunidade única": o comprador já leu tudo isto e não acredita. O que convence:

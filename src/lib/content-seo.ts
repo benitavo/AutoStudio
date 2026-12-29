@@ -28,6 +28,11 @@ export function sectionAlternates(path: string, locale: Locale) {
   return alternatesFor(locale, Object.fromEntries(routing.locales.map(l => [l, path])))
 }
 
+/** A page of the German edition (GERMAN_PATHS): French and German, at the same path. */
+export function editionAlternates(path: string, locale: Locale) {
+  return alternatesFor(locale, { fr: path, de: path })
+}
+
 /** Open Graph's locale tag. */
 export const OG_LOCALE: Record<Locale, string> = { fr: 'fr_FR', en: 'en_GB', es: 'es_ES', pt: 'pt_PT', it: 'it_IT', de: 'de_DE' }
 

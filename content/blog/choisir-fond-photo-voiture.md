@@ -2,6 +2,7 @@
 title: "Showroom ou studio : quel décor pour quelle voiture d'occasion ?"
 description: "Le décor d'une photo d'annonce n'est pas neutre : il positionne le véhicule, rassure ou inquiète l'acheteur. Comment choisir le bon fond selon le modèle, la gamme et le canal de diffusion."
 slug: choisir-fond-photo-voiture
+ref: choose-background
 date: 2026-10-06
 updated: 2026-12-13
 author: Antoine R.
@@ -41,6 +42,8 @@ C'est le décor le plus « mise en scène ». Le fond noir et le sol brillant fo
 
 - **Pour quoi :** sportives, compactes premium, véhicules à forte personnalité, publications sur les réseaux sociaux.
 - **À surveiller :** les véhicules noirs ou très foncés, qui se fondent dans le décor.
+
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ### Le studio blanc (fond continu, lumière douce)
 

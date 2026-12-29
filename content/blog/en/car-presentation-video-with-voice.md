@@ -43,6 +43,8 @@ Each picture keeps the view of the guided photo that took it: front left three-q
 
 The [guided photos](/en/guides/exterior-car-photo-angles-guided) are made for this: same height, same distance, so the pictures flow into one another. One picture is enough too: the voice then talks about it from start to finish.
 
+![Five pictures of a Nissan X-Trail in the Black studio backdrop and a photo of its centre console, in listing order](/examples/x-trail/serie-annonce.webp "The start of a listing set: five exterior views in the same Black studio backdrop, then the centre console, kept exactly as photographed. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Step 2: name the vehicle
 
 Pick **the make, the model and the year** from the lists. A model that is missing can be typed in. Three fields are optional, but they change the text a lot:
@@ -78,6 +80,8 @@ A few tips for text that will be heard:
 The voice speaks the language of your text: English, French, Spanish, Portuguese, Italian or German. Many social videos are watched without sound: that is why each sentence stays on screen while the voice says it. Our guide to [car photo sizes for social media](/en/guides/car-photo-sizes-social-media) covers the photos that go with it.
 
 > **From the field** Listen to the whole video before publishing. A wrong power figure is easy to miss on the page, much less so when a voice says it.
+
+![The same moment of a Nissan X-Trail presentation video in portrait, square and landscape](/examples/x-trail/formats-en.webp "The same moment of the VirtuAuto presentation video in its three formats: portrait for Reels and Stories, square for the feed, landscape for YouTube or the website. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ## What this video does not replace
 

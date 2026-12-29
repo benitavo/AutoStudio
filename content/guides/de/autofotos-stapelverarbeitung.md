@@ -35,6 +35,8 @@ Benennen Sie ihn nach interner Nummer und Modell, zum Beispiel `4711-golf-8`. Da
 
 Legen Sie eine Hauskulisse fest, damit niemand bei jedem Auto neu überlegt. Tipps dazu in [einheitliche Fahrzeugfotos](/de/blog/einheitliche-fahrzeugfotos-autohaus).
 
+![Fünf Bilder eines Nissan X-Trail im Hintergrund Schwarzes Studio und ein Foto seiner Mittelkonsole](/examples/x-trail/serie-annonce.webp "Ein Stapel für ein Auto: fünf Außenansichten eines Nissan X-Trail im selben Hintergrund Schwarzes Studio, in der Reihenfolge des Inserats, dann die Mittelkonsole, so behalten, wie sie fotografiert wurde. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Schritt 4: den ganzen Satz zusammen verarbeiten
 
 In VirtuAuto laden Sie bis zu 20 Fotos auf einmal hoch. Sie erhalten dieselbe Kulisse, vier Fotos laufen gleichzeitig, für zwanzig rechnen Sie mit etwa fünf Minuten. Schlägt ein Rendering fehl, bekommen Sie den Credit zurück. Innenfotos bleiben unverändert, außer Sie möchten ändern, was hinter den Scheiben zu sehen ist.

@@ -2,6 +2,7 @@
 title: "Photo de voiture sur fond blanc : comment l'obtenir proprement"
 meta_title: "Photo voiture fond blanc : comment l'obtenir proprement"
 slug: photo-voiture-fond-blanc
+ref: white-background
 description: "Studio blanc, détourage ou décor clair : comment obtenir une photo de voiture sur fond blanc, ses pièges (ombre, reflets, contours) et l'alternative."
 keyword: photo voiture fond blanc
 keywords_secondaires: [voiture fond blanc, photo auto fond blanc, détourer voiture fond blanc, fond blanc annonce voiture]

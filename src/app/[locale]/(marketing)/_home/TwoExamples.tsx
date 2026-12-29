@@ -6,6 +6,7 @@ import { comparePicture, EXAMPLES_NOTE, type CarId, type DecorSlug } from '@/lib
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
+import { isEditionPath } from '@/i18n/routing-config'
 
 // Two more cars, captioned by hand (car, background), as Florelis shows two more projects. The
 // whole gallery (every car on every background) is on the features page.
@@ -47,9 +48,9 @@ export async function TwoExamples() {
             </figure>
           ))}
         </div>
-        {tr.locale === 'fr' && (
+        {(tr.locale === 'fr' || isEditionPath('/features', tr.locale)) && (
           <Link href="/features#exemples" className={cn(TEXT_LINK, 'mt-10 inline-flex min-h-11 items-center rounded-img text-base')}>
-            Essayer toutes les voitures sur tous les décors
+            {tr('Essayer toutes les voitures sur tous les décors')}
           </Link>
         )}
       </div>

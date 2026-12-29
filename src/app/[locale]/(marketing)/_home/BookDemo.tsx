@@ -4,6 +4,7 @@ import { CALENDLY_URL } from '@/lib/site-config'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { TrackedLink } from '../_components/TrackedLink'
+import { isEditionPath } from '@/i18n/routing-config'
 
 // A slot with the team, booked on VirtuAuto's own Calendly, on an ink band above the prices. A link and not Calendly's embedded
 // calendar: the embed would load its scripts and cookies on every visit to the home page, before
@@ -33,7 +34,7 @@ export async function BookDemo() {
             <TrackedLink href={CALENDLY_URL} newTab ctaId="home_book_slot" label="Choisir un créneau" location="home_book_demo" className="btn btn-primary btn-lg">
               {tr('Choisir un créneau')}<span className="sr-only"> {tr('(nouvel onglet)')}</span>
             </TrackedLink>
-            {tr.locale === 'fr' && (
+            {(tr.locale === 'fr' || isEditionPath('/book-a-demo', tr.locale)) && (
               <TrackedLink href="/book-a-demo" ctaId="home_book_details" label="En savoir plus sur la démo" location="home_book_demo" className="btn btn-ghost-light btn-lg">
                 {tr('En savoir plus sur la démo')}
               </TrackedLink>

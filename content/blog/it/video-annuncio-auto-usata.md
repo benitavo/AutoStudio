@@ -83,6 +83,8 @@ Anche la prima foto resta fondamentale: è lei che compare nei risultati di rice
 - **Sui social**, in formato verticale. La guida sui [formati foto per i social](/it/guides/formato-foto-auto-social) aiuta per le immagini che accompagnano il video.
 - **Su richiesta**, inviato via messaggio all'acquirente interessato.
 
+![Lo stesso momento del video di presentazione di una Nissan X-Trail in verticale, quadrato e orizzontale](/examples/x-trail/formats-it.webp "Lo stesso momento del video di presentazione di VirtuAuto nei suoi tre formati: verticale per Reels e Stories, quadrato per il feed, orizzontale per YouTube o il sito. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Domande frequenti
 
 **Un video è obbligatorio per vendere un'auto usata online?**

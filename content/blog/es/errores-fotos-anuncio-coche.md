@@ -29,6 +29,8 @@ La imagen de arriba es una foto de ejemplo generada, tomada como la haría un ve
 
 **Cómo corregirlo:** elige un rincón despejado, con espacio detrás del coche, o cambia el fondo después. Una herramienta como VirtuAuto sustituye solo el entorno (estudio, showroom o una foto de tu propia exposición) y mantiene el coche idéntico.
 
+![Arriba, cinco fotos de un Nissan X-Trail en una sala de exposición, abajo las mismas cinco vistas en el fondo Estudio negro](/examples/x-trail/serie-avant-apres.webp "Un coche, cinco vistas exteriores tratadas de una vez: arriba las fotos (centro comercial de Japón, transeúntes difuminados), abajo las imágenes de VirtuAuto, todas en el mismo fondo Estudio negro. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## 2. El coche sin preparar
 
 **El error:** polvo, gotas de lluvia, barro en los bajos, llantas negras de pastillas, objetos en el salpicadero.

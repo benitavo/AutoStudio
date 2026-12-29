@@ -58,6 +58,8 @@ Fotografieren Sie Ihre Halle leer und aufgeräumt und stellen Sie jedes Auto hin
 
 > **Aus der Praxis** Streichen Sie eine freie Wand Ihrer Halle in einem hellen, neutralen Ton und halten Sie den Boden davor frei. Sie haben dann einen Fotoplatz und zugleich ein fertiges Hintergrundbild.
 
+![Links ein Nissan X-Trail von vorn in einem Ausstellungsraum mit Passanten, rechts derselbe im Hintergrund Schwarzes Studio](/examples/x-trail/avant-apres-2.webp "Die Front links wie fotografiert, in einem Einkaufszentrum in Japan (Passanten unkenntlich gemacht), rechts das Bild von VirtuAuto im allgemeinen Hintergrund Schwarzes Studio, das keinen bestimmten Ort vortäuscht. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Der Rest des professionellen Auftritts
 
 - **Firmenname, Logo und Impressum** überall gleich.

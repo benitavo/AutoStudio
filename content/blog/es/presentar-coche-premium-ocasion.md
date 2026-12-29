@@ -62,6 +62,8 @@ La imagen de arriba es un render real de VirtuAuto: el coupé gris, fotografiado
 
 La guía de [fotos de coche de noche](/es/guides/fotos-coche-de-noche) explica por qué este tipo de ambiente es difícil de conseguir con un móvil y cómo obtenerlo de otra forma.
 
+![A la izquierda, un Nissan X-Trail blanco de tres cuartos trasero en un centro comercial, a la derecha el mismo en el fondo Estudio negro](/examples/x-trail/avant-apres-4.webp "De tres cuartos trasero: los anagramas de la versión (X-TRAIL, e-4ORCE, e-POWER, nismo) son los mismos en la imagen de VirtuAuto (a la derecha, Estudio negro) que en la foto (a la izquierda, centro comercial de Japón, transeúntes difuminados). Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## La preparación, más exigente
 
 En este segmento, la preparación estética se nota más y se perdona menos:

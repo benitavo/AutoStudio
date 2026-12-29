@@ -8,11 +8,13 @@ import { Logo } from '@/components/Logo'
 import { LanguageSelect } from '@/components/LanguageSelect'
 import { useTr } from '@/i18n/tr'
 import { trKey } from '@/i18n/tr-core'
+import { isEditionPath } from '@/i18n/routing-config'
 
 // The ink footer of Florelis' chart: the brand and the trial button, then four columns of links
 // to pages that exist. Column titles are h2 for the outline, in the headings' condensed lettering.
-// Pages written in French only (`frOnly`) are listed on the French site only; the legal pages and
-// the contact form stay listed everywhere, in French.
+// Pages written in French only (`frOnly`) are listed on the French site only, and on the German one,
+// which has them all (isEditionPath); the legal pages and the contact form stay listed everywhere, in
+// French outside German.
 const COLUMNS = [
   {
     title: trKey('Produit'),
@@ -59,7 +61,7 @@ export function SiteFooter() {
   const tr = useTr()
   const { openBanner } = useConsent()
   const columns = COLUMNS
-    .map(col => ({ ...col, links: col.links.filter(l => tr.locale === 'fr' || !('frOnly' in l)) }))
+    .map(col => ({ ...col, links: col.links.filter(l => tr.locale === 'fr' || !('frOnly' in l) || isEditionPath(l.href, tr.locale)) }))
     .filter(col => col.links.length > 0)
 
   return (

@@ -56,6 +56,8 @@ Frente al maletero vacío, portón abierto del todo, suelo y laterales visibles.
 
 Igual que la primera, desde el otro lado: el asiento y el salpicadero enteros.
 
+![La consola central de un Nissan X-Trail con el selector de marchas y los mandos](/examples/x-trail/console.webp "La consola central de un Nissan X-Trail, tal como se fotografió: una vista interior no recibe un fondo nuevo, muestra el estado real. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Lo que te indica la pantalla
 
 Como en el exterior, una silueta muestra lo que debe entrar en la imagen. No intenta copiar tu modelo: no hay dos habitáculos iguales. Un plano del coche indica dónde está el móvil y hacia dónde mira.

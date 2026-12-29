@@ -2,6 +2,7 @@
 title: "Plaque d'immatriculation sur une annonce : faut-il la masquer, et comment ?"
 description: "Usurpation de plaque, données personnelles, confiance de l'acheteur : pourquoi masquer la plaque sur les photos d'annonce est devenu la norme, les méthodes propres pour le faire, et ce qu'il faut montrer à la place."
 slug: plaque-immatriculation-annonce-masquer
+ref: number-plate
 date: 2026-08-11
 updated: 2026-08-11
 author: Antoine R.
@@ -49,6 +50,8 @@ La méthode la plus répandue chez les professionnels : avant la séance photo, 
 - prévoir des caches aux deux formats courants (avant et arrière) ;
 - les poser systématiquement au moment de la préparation, avant les photos ;
 - les retirer avant tout déplacement sur la voie publique.
+
+![À gauche, l'avant d'un Nissan X-Trail avec une plaque d'exposition, à droite la même voiture dans le décor Studio noir, plaque inchangée](/examples/x-trail/avant-apres-2.webp "La voiture est exposée au Japon avec une plaque « NISSAN » à la place de l'immatriculation. Sur le rendu VirtuAuto (à droite, décor Studio noir), la plaque est restée telle qu'elle a été photographiée (passants floutés sur la photo). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 ### Le masquage en retouche
 

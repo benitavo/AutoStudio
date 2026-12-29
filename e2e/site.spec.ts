@@ -151,8 +151,12 @@ test('accueil : une ancre du menu tombe sous l’en-tête collant', async ({ pag
   expect(box!.y).toBeLessThan(200)
 })
 
-test('accueil et tarifs traduits ; les pages en français seul renvoient au français', async ({ request }) => {
-  for (const [path, lang] of [['/en', 'en'], ['/es/pricing', 'es'], ['/pt', 'pt'], ['/it/pricing', 'it'], ['/de', 'de']]) {
+test('accueil et tarifs traduits, site entier en allemand ; les pages en français seul renvoient au français', async ({ request }) => {
+  for (const [path, lang] of [
+    ['/en', 'en'], ['/es/pricing', 'es'], ['/pt', 'pt'], ['/it/pricing', 'it'],
+    // The German edition covers the whole public site, not only home and pricing.
+    ['/de', 'de'], ['/de/pricing', 'de'], ['/de/features', 'de'], ['/de/guide', 'de'], ['/de/help', 'de'], ['/de/blog', 'de'],
+  ]) {
     const res = await request.get(path, { maxRedirects: 0 })
     expect(res.status(), path).toBe(200)
     expect(await res.text(), path).toContain(`<html lang="${lang}"`)

@@ -67,6 +67,8 @@ AI does well on the everyday task of making a car look clean and professional in
 
 There is also a point specific to AI: a generative model can occasionally reinterpret a detail of the car. Every render must be reread against the original before publishing, and the listing should say the background was generated. Our guide on [checking an AI-edited car photo before publishing](/en/guides/check-ai-car-photo-before-publishing) gives the checklist.
 
+![Left, the original photo of a Nissan X-Trail from the front three-quarter among other cars, right, the same car in the Black studio backdrop](/examples/x-trail/avant-apres-1.webp "Left, the original photo, taken in a shopping centre in Japan (passers-by blurred); right, the VirtuAuto picture in the Black studio backdrop. Grille, badge, wheels and colour are those of the photo. Photo: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## When each makes sense
 
 **A photographer makes sense when:**

@@ -2,6 +2,7 @@
 title: "Studio photo voiture : en construire un, en louer un, ou s'en passer"
 meta_title: "Studio photo voiture : construire, louer ou s'en passer ?"
 slug: studio-photo-voiture
+ref: car-studio
 description: "Ce qu'il faut pour un studio photo automobile (espace, éclairage, fond), ce qu'il coûte, et les alternatives pour obtenir des photos de studio sans en avoir un."
 keyword: studio photo voiture
 keywords_secondaires: [studio photo automobile, studio photo concession, cabine photo voiture, éclairage studio voiture]
@@ -56,6 +57,8 @@ Pour un volume faible ou un véhicule d'exception, louer un studio à la journé
 Depuis peu, une troisième voie existe : photographier la voiture là où elle est, sur le parc, puis **remplacer le décor** par un studio, un hangar ou un garage, avec la lumière, l'ombre et les reflets recalculés.
 
 C'est ce que fait VirtuAuto, et c'est ce que montre l'image en tête de ce guide : la voiture n'a jamais vu ce studio. La photo de départ montrait un parc de véhicules (un exemple généré) ; elle a été rendue dans le décor studio blanc. La voiture, elle, est celle de la photo d'origine.
+
+![À gauche, la photo d'origine d'un Nissan X-Trail de 3/4 avant entre d'autres voitures, à droite la même voiture dans le décor Studio noir](/examples/x-trail/avant-apres-1.webp "À gauche, la photo d'origine, prise dans un centre commercial au Japon (passants floutés), à droite le rendu VirtuAuto dans le décor Studio noir : calandre, logo, jantes et teinte sont ceux de la photo. Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
 Les avantages pour un professionnel :
 

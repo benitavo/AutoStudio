@@ -48,6 +48,8 @@ Move each car's photos into its own folder, named with something that identifies
 
 Decide which backdrop the car gets before uploading. For most stock, that is your house setting. The point is that every exterior view of the car gets the same one.
 
+![Five pictures of a Nissan X-Trail in the Black studio backdrop and a photo of its centre console, in listing order](/examples/x-trail/serie-annonce.webp "The start of a listing set: five exterior views in the same Black studio backdrop, then the centre console, kept exactly as photographed. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Step 4: process the whole set together
 
 Upload the full set in one go, with one backdrop for all of it.

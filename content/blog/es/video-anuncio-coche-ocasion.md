@@ -83,6 +83,8 @@ Si añades texto en pantalla, que sea mínimo: modelo, año, kilometraje.
 - **Redes sociales**: el formato vertical es habitual en historias y vídeos cortos. Si grabas para redes, haz una versión vertical aparte.
 - **Por mensaje**, a los interesados que lo piden.
 
+![El mismo momento del vídeo de presentación de un Nissan X-Trail en vertical, cuadrado y horizontal](/examples/x-trail/formats-es.webp "El mismo momento del vídeo de presentación de VirtuAuto en sus tres formatos: vertical para Reels y Stories, cuadrado para el feed, horizontal para YouTube o la web. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
+
 ## Los errores típicos en el vídeo de un coche
 
 - **Grabar en vertical** un vídeo pensado para el anuncio: se ve con grandes bandas negras.
