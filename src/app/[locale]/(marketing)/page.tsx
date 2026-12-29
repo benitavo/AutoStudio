@@ -19,6 +19,7 @@ import { Hero } from './_home/Hero'
 import { ThreeSteps } from './_home/ThreeSteps'
 import { GuidedPhotos } from './_home/GuidedPhotos'
 import { PresentationVideo } from './_home/PresentationVideo'
+import { VideoGallery } from '@/components/site/VideoGallery'
 import { AnnotatedRender } from './_home/AnnotatedRender'
 import { TargetedRetouch } from './_home/TargetedRetouch'
 import { TwoExamples } from './_home/TwoExamples'
@@ -64,13 +65,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <LandingViewedTracker />
-      <Hero freeRenders={freeRenders} />
+      <Hero freeRenders={freeRenders} withVideo={presentationCost != null} />
       <ThreeSteps />
+      {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} />}
       <GuidedPhotos />
       <AnnotatedRender />
       <TargetedRetouch retouchCost={retouchCost} />
       <TwoExamples />
-      {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} />}
       <OwnBackground />
       <BookDemo />
 
@@ -98,6 +99,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           are written in French: the other editions leave them out. */}
       <CustomerStories items={CUSTOMER_STORIES} />
       {CUSTOMER_STORIES.length === 0 && locale === 'fr' && <Testimonials items={testimonials} />}
+
+      {presentationCost != null && <VideoGallery />}
 
       <section id="faq" aria-labelledby="faq-title" className={cn('section-y', RULE)}>
         <div className="page-container">

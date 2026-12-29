@@ -13,6 +13,7 @@ export interface VideoInput {
   format?: string
   music?: boolean
   voice?: boolean
+  camera?: string
   vehicle?: Record<string, unknown> | null
   /** The first video, when this one corrects it. */
   correctionOf?: string

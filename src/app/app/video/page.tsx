@@ -6,7 +6,7 @@ import { db } from '@/lib/db'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { videoInput } from '@/lib/presentation-video/correction'
 import { correctable } from '@/lib/presentation-video/correction.server'
-import { isInsidePicture, isVideoFormat, isVideoRender, PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE } from '@/lib/presentation-video/plan'
+import { DEFAULT_CAMERA, isCameraStyle, isInsidePicture, isVideoFormat, isVideoRender, PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE } from '@/lib/presentation-video/plan'
 import { isVideoView } from '@/lib/presentation-video/scenario'
 import { getAiFeature } from '@/lib/pricing'
 import { isSuperuserAccount } from '@/lib/superusers'
@@ -78,6 +78,7 @@ export default async function VideoPage({ searchParams }: { searchParams: Promis
         withText: kept.some(l => l.sentences?.length),
         music: input.music !== false,
         voice: input.voice !== false,
+        camera: isCameraStyle(input.camera) ? input.camera : DEFAULT_CAMERA,
         car: (input.vehicle ?? {}) as Record<string, string>,
       } : null}
       userId={session.user.id}

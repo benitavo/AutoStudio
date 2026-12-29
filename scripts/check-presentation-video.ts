@@ -15,7 +15,7 @@ import path from 'node:path'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import sharp from 'sharp'
 import {
-  buildTimeline, cameraMove, DISSOLVE, END_CARD_SECONDS, estimate, isInsidePicture, isInteriorPhoto, isPresentationVideo, isTooLong, isVideoFormat, isVideoRender,
+  buildTimeline, CAMERA_STYLES, cameraMove, DEFAULT_CAMERA, DISSOLVE, END_CARD_SECONDS, isCameraStyle, estimate, isInsidePicture, isInteriorPhoto, isPresentationVideo, isTooLong, isVideoFormat, isVideoRender,
   LAYOUTS, MAX_DETAILS, MAX_PHOTOS, MAX_SECONDS, MAX_SENTENCE_CHARS, MAX_SPEED, MAX_TEMPO, MIN_PHOTOS, MIN_SECONDS, MIN_SHOT_SECONDS, PRESENTATION_TOOL,
   INTERIOR_PHOTO_TOOL, SENTENCE_CHARS, sentenceBudget, sentenceSeconds, SOCIAL_SAFE, splitSentences, TimelineTooLongError, VIDEO_FORMATS, type Box, type VideoFormat, type Window,
 } from '../src/lib/presentation-video/plan'
@@ -226,6 +226,39 @@ for (const [format, layout] of Object.entries(LAYOUTS)) {
     }
   }
 }
+// The livelier cameras the dealer may choose: `travelling` keeps the whole car from end to end,
+// `serre` starts on the whole car and may end on one of its details; both within their own limits.
+for (const style of ['travelling', 'serre'] as const) {
+  const set = CAMERA_STYLES[style]
+  for (const [format, layout] of Object.entries(LAYOUTS)) {
+    for (const photo of [{ width: 1184, height: 864 }, { width: 1376, height: 768 }, { width: 864, height: 1184 }, { width: 1024, height: 1024 }]) {
+      for (const view of VIDEO_VIEWS) {
+        for (const box of view.kind === 'exterior' ? boxes : [null]) {
+          for (const seconds of [2, 3.4, 8]) {
+            const plan = cameraMove(photo, layout.band, view, box, seconds, style)
+            const label = `${style} ${format} ${photo.width}x${photo.height} ${view.id} ${JSON.stringify(box)} ${seconds} s`
+            for (const w of [plan.from, plan.to]) {
+              assert.ok(near((w.width * photo.width) / (w.height * photo.height), layout.band.width / layout.band.height, 1e-6), `${label}: distorted`)
+              if (plan.fills) assert.ok(insideWindow(w), `${label}: off the picture`)
+            }
+            // Its whole view, but on a profile, along which `serre` travels close, as adverts do.
+            const first = view.move === 'pullback' ? plan.to : plan.from
+            if (box && view.move !== 'glide') assert.ok(holds(first, box), `${label}: the car is cut on its whole view`)
+            if (box && set.keepWhole) assert.ok(holds(plan.to, box) && holds(plan.from, box), `${label}: the car is cut`)
+            assert.ok(plan.to.width / plan.from.width >= 1 / set.maxZoom - 1e-9 && plan.to.width / plan.from.width <= set.maxZoom + 1e-9, `${label}: zooms too much`)
+          }
+        }
+      }
+    }
+  }
+}
+const lively = cameraMove({ width: 1184, height: 864 }, LAYOUTS.vertical.band, { ...sceneOf(outside('avant')), kind: 'exterior' }, { x0: 0.25, y0: 0.35, x1: 0.75, y1: 0.75 }, 4, 'travelling')
+assert.ok(lively.to.width < cameraMove({ width: 1184, height: 864 }, LAYOUTS.vertical.band, { ...sceneOf(outside('avant')), kind: 'exterior' }, { x0: 0.25, y0: 0.35, x1: 0.75, y1: 0.75 }, 4).to.width, 'travelling comes closer than calme')
+const profile = cameraMove({ width: 1184, height: 864 }, LAYOUTS.vertical.band, { ...sceneOf(outside('profil-droit')), kind: 'exterior' }, { x0: 0.05, y0: 0.26, x1: 0.95, y1: 0.8 }, 4, 'serre')
+assert.ok(Math.abs(profile.to.x - profile.from.x) > 0.05, 'serre glides along a profile that fills its picture')
+assert.equal(DEFAULT_CAMERA, 'calme')
+assert.ok(isCameraStyle('serre') && !isCameraStyle('fast') && !isCameraStyle(undefined))
+
 const glide = cameraMove({ width: 1184, height: 864 }, LAYOUTS.vertical.band, { ...sceneOf(outside('profil-gauche')), kind: 'exterior' }, { x0: 0.25, y0: 0.35, x1: 0.75, y1: 0.75 }, 4)
 assert.ok(glide.to.x < glide.from.x && near(glide.to.width, glide.from.width), 'a profile: the camera glides towards the front')
 const approach = cameraMove({ width: 1184, height: 864 }, LAYOUTS.vertical.band, { ...sceneOf(outside('avant')), kind: 'exterior' }, { x0: 0.25, y0: 0.35, x1: 0.75, y1: 0.75 }, 4)

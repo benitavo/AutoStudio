@@ -1,0 +1,240 @@
+{
+ "citadine-rouge": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "Voiture_1_rouge/Gemini_Generated_Image.jpeg"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "Voiture_1_rouge/Gemini_Generated_Image (1).jpeg"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "Voiture_1_rouge/Gemini_Generated_Image (2).jpeg"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "exterior",
+   "from": "Voiture_1_rouge/Gemini_Generated_Image (3).jpeg"
+  },
+  {
+   "file": "5.jpg",
+   "kind": "exterior",
+   "from": "Voiture_1_rouge/Gemini_Generated_Image (4).jpeg"
+  },
+  {
+   "file": "6.jpg",
+   "kind": "interior",
+   "from": "Voiture_1_rouge/Gemini_Generated_Image (6).jpeg"
+  }
+ ],
+ "suv-gris": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "Voiture_2_grise/Gemini_Generated_Image.jpeg"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "Voiture_2_grise/Gemini_Generated_Image (2).jpeg"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "Voiture_2_grise/Gemini_Generated_Image (3).jpeg"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "exterior",
+   "from": "Voiture_2_grise/Gemini_Generated_Image (4).jpeg"
+  },
+  {
+   "file": "5.jpg",
+   "kind": "interior",
+   "from": "Voiture_2_grise/Gemini_Generated_Image (5).jpeg"
+  }
+ ],
+ "fourgon-blanc": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "Voiture_3_blanche/Gemini_Generated_Image (7).jpeg"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "Voiture_3_blanche/Gemini_Generated_Image (1).jpeg"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "Voiture_3_blanche/Gemini_Generated_Image (3).jpeg"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "interior",
+   "from": "Voiture_3_blanche/Gemini_Generated_Image (4).jpeg"
+  }
+ ],
+ "berline-noire": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "Voiture_4_noire/Gemini_Generated_Image_62e1881d30ffe299 (4).jpeg"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "Voiture_4_noire/Gemini_Generated_Image_62e1881d30ffe299.jpeg"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "Voiture_4_noire/Gemini_Generated_Image_62e1881d30ffe299 (1).jpeg"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "exterior",
+   "from": "Voiture_4_noire/Gemini_Generated_Image_62e1881d30ffe299 (2).jpeg"
+  },
+  {
+   "file": "5.jpg",
+   "kind": "exterior",
+   "from": "Voiture_4_noire/Gemini_Generated_Image_62e1881d30ffe299 (3).jpeg"
+  }
+ ],
+ "hypercar-orange": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "voiture_6_orange/media-generation-tu-vas-me-g-n-rer-7-photos-d-u-0-eb2f7ae9-9886-46fa-bc12-bb2f39a1d137.webp"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "voiture_6_orange/media-generation-photo-2-de-la-s-rie-la-m-me-vo-0-964622ed-9a72-4cac-ac0e-816f4246459f.webp"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "voiture_6_orange/media-generation-photo-3-de-la-s-rie-la-m-me-vo-0-4e43aff1-75e9-472d-aa23-9408736162e0.webp"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "exterior",
+   "from": "voiture_6_orange/media-generation-photo-4-de-la-s-rie-la-m-me-vo-0-52ccf980-f619-4e10-8743-adf420753c6c.webp"
+  },
+  {
+   "file": "5.jpg",
+   "kind": "exterior",
+   "from": "voiture_6_orange/media-generation-photo-5-de-la-s-rie-la-m-me-vo-0-702321bb-bc99-4055-8e40-dfa1e4911067.webp"
+  },
+  {
+   "file": "6.jpg",
+   "kind": "interior",
+   "from": "voiture_6_orange/media-generation-photo-7-de-la-s-rie-int-rieur-0-65a99344-429c-45dc-9107-390297523253.webp"
+  }
+ ],
+ "hypercar-blanche": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "voiture_7_blanche/1-trois-quarts-avant-gauche.webp"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "voiture_7_blanche/3-profil-droit.webp"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "voiture_7_blanche/4-trois-quarts-arriere-droit.webp"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "exterior",
+   "from": "voiture_7_blanche/5-arriere.webp"
+  }
+ ],
+ "pickup-bleu": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "voiture_8_bleue/1-trois-quarts-avant-gauche.webp"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "voiture_8_bleue/2-avant.webp"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "voiture_8_bleue/3-profil-droit.webp"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "exterior",
+   "from": "voiture_8_bleue/4-trois-quarts-arriere-droit.webp"
+  },
+  {
+   "file": "5.jpg",
+   "kind": "interior",
+   "from": "voiture_8_bleue/6-planche-de-bord.webp"
+  }
+ ],
+ "muscle-jaune": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "voiture_9_jaune/1-trois-quarts-avant-gauche.webp"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "voiture_9_jaune/3-profil-droit.webp"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "voiture_9_jaune/4-trois-quarts-arriere-droit.webp"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "exterior",
+   "from": "voiture_9_jaune/5-arriere.webp"
+  },
+  {
+   "file": "5.jpg",
+   "kind": "interior",
+   "from": "voiture_9_jaune/6-planche-de-bord.webp"
+  }
+ ],
+ "suv-us-noir": [
+  {
+   "file": "1.jpg",
+   "kind": "exterior",
+   "from": "voiture_10_noire/1-trois-quarts-avant-gauche.webp"
+  },
+  {
+   "file": "2.jpg",
+   "kind": "exterior",
+   "from": "voiture_10_noire/3-profil-droit.webp"
+  },
+  {
+   "file": "3.jpg",
+   "kind": "exterior",
+   "from": "voiture_10_noire/5-arriere.webp"
+  },
+  {
+   "file": "4.jpg",
+   "kind": "interior",
+   "from": "voiture_10_noire/6-planche-de-bord.webp"
+  }
+ ]
+}

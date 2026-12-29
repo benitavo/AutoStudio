@@ -35,9 +35,11 @@ const OUT = path.join(HERE, 'renders')
 /** The budgets the user gave (3 EUR on 2026-11-22, +1.50 EUR on 2026-11-24, 3.80 EUR spent by then,
  *  +1.50 EUR on 2026-12-13 for the site redesign, +2 EUR on 2026-12-14 for the perspective fix and
  *  the croquis redesign, 4.30 EUR spent by then), with a margin kept back; +0.60 EUR on 2026-12-29
- *  for the editor examples of the eight single-picture decors, 6.16 EUR spent by then. */
-const BUDGET_EUR = 6.76
-const STOP_AT_EUR = 6.76
+ *  for the editor examples of the eight single-picture decors, 6.16 EUR spent by then; +3 EUR the
+ *  same day for the home gallery's example videos (about 0.40 EUR of it went to their voices,
+ *  which are not counted here). */
+const BUDGET_EUR = 9.76
+const STOP_AT_EUR = 9.2
 /** Cautious: Florelis measured about 0.05 EUR per image with the previous model; the newer one is cheaper. */
 const EST_EUR_PER_IMAGE = 0.05
 

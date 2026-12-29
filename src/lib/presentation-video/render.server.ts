@@ -5,7 +5,7 @@ import path from 'node:path'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import * as opentype from 'opentype.js'
 import sharp, { type OverlayOptions } from 'sharp'
-import { buildTimeline, cameraMove, DISSOLVE, FPS, LAYOUTS, VIDEO_FORMATS, type Box, type CameraPlan, type Layout, type Timeline, type VideoFormat, type Window } from './plan'
+import { buildTimeline, cameraMove, type CameraStyle, DISSOLVE, FPS, LAYOUTS, VIDEO_FORMATS, type Box, type CameraPlan, type Layout, type Timeline, type VideoFormat, type Window } from './plan'
 import type { VideoView } from './scenario'
 import type { Voice } from './voice.server'
 
@@ -46,6 +46,8 @@ export interface VideoRequest {
   voice?: Voice
   /** Without it, no end card. */
   brand?: Brand | null
+  /** How much the camera moves (plan.ts, CAMERA_STYLES); the product's own, `calme`, by default. */
+  camera?: CameraStyle
 }
 
 const MUSIC = path.join(process.cwd(), 'src', 'lib', 'presentation-video', 'musique.m4a')
@@ -455,7 +457,7 @@ export async function renderPresentationVideo(request: VideoRequest, signal?: Ab
       const end = i < lastShot || timeline.card !== null ? shot.end + DISSOLVE / 2 : timeline.seconds
       const frames = Math.max(2, Math.round((end - start) * FPS))
       const picture = request.pictures[shot.photo]
-      const plan = cameraMove(photos[shot.photo], band, picture.scene, picture.box, frames / FPS)
+      const plan = cameraMove(photos[shot.photo], band, picture.scene, picture.box, frames / FPS, request.camera)
       const prepared = await prepareShot(photos[shot.photo], band, plan)
       signal?.throwIfAborted()
       const input = await addInput(prepared.png)

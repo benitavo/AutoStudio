@@ -245,3 +245,9 @@ html[data-consent-stored] [data-cookie-banner][data-pending] {
   height: max(100%, 44px);
   transform: translate(-50%, -50%);
 }
+
+/* The home gallery's endless row (VideoStrip): it moves by one of its two copies. */
+@keyframes strip {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}

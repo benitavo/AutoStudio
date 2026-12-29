@@ -14,7 +14,7 @@ import { MAX_CORRECTIONS, samePictures } from '@/lib/presentation-video/correcti
 import { correctable } from '@/lib/presentation-video/correction.server'
 import { readCarBox } from '@/lib/presentation-video/car-box.server'
 import {
-  isInsidePicture, isTooLong, isVideoFormat, isVideoRender, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, MIN_PHOTOS,
+  DEFAULT_CAMERA, isCameraStyle, isInsidePicture, isTooLong, isVideoFormat, isVideoRender, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, MIN_PHOTOS,
   PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE, PRESENTATION_TOOL, splitSentences, TimelineTooLongError,
 } from '@/lib/presentation-video/plan'
 import { renderPresentationVideo, type Brand } from '@/lib/presentation-video/render.server'
@@ -104,6 +104,8 @@ export async function POST(req: NextRequest) {
   const withText = sentences.some(l => l.length > 0)
   // On unless turned off: a page opened before the choice existed gets the music too.
   const music = body?.music !== false
+  // The camera the dealer chose (plan.ts, CAMERA_STYLES); none from a page opened before the choice.
+  const camera = isCameraStyle(body?.camera) ? body.camera : DEFAULT_CAMERA
   const voice = withText && body?.voice !== false
   const vehicle = readVehicle(body?.vehicle)
 
@@ -221,6 +223,7 @@ export async function POST(req: NextRequest) {
       lines: sentences,
       format,
       music,
+      camera,
       voice: spoken,
       brand,
       title: vehicle && withText ? `${vehicle.make} ${vehicle.model} · ${vehicle.year}` : undefined,
@@ -241,7 +244,7 @@ export async function POST(req: NextRequest) {
         generationInput: {
           photoIds: photos.map(p => p.id),
           lines: photos.map((p, i) => ({ photoId: p.id, view: views[i], kind: kinds[i], sentences: sentences[i], carFound: kinds[i] === 'exterior' ? !!boxes[i] : null })),
-          format, seconds: film.timeline.seconds, tempo: film.timeline.tempo, card: !!brand, music, voice,
+          format, seconds: film.timeline.seconds, tempo: film.timeline.tempo, card: !!brand, music, camera, voice,
           vehicle: vehicle ? { ...vehicle } : null,
           textPaid: withText || !!correcting?.textPaid,
           ...(correcting ? { correctionOf: correcting.rootId } : {}),

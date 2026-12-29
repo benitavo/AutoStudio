@@ -311,6 +311,26 @@ const BLIND_ZOOM = 1.03
 /** Travelling speed, in frame widths per second: slow enough to look at the car. */
 export const MAX_SPEED = 0.05
 
+/**
+ * How much the camera moves, chosen by the dealer (29/12/2026: the barely moving camera made the
+ * video feel like a slideshow). `calme`, the first one: barely, the car whole from start to end.
+ * `travelling`: closer and faster, the car still whole, so a car that fills its picture (a profile)
+ * hardly moves. `serre`: from the whole car to one of its details, as car adverts do; the car is cut
+ * at the end of the shot (on a profile, all along: the camera travels close along its side) and the
+ * picture a little softer (1.35 × a 1200 px render stays sharp).
+ */
+export const CAMERA_STYLE_IDS = ['calme', 'travelling', 'serre'] as const
+export type CameraStyle = typeof CAMERA_STYLE_IDS[number]
+export const isCameraStyle = (v: unknown): v is CameraStyle => typeof v === 'string' && (CAMERA_STYLE_IDS as readonly string[]).includes(v)
+/** Asked when none is: a page opened before the choice existed keeps the first camera. */
+export const DEFAULT_CAMERA: CameraStyle = 'calme'
+interface StyleSettings { maxZoom: number; approach: number; glide: number; cabin: number; pullback: number; speed: number; keepWhole: boolean }
+export const CAMERA_STYLES: Record<CameraStyle, StyleSettings> = {
+  calme: { maxZoom: MAX_ZOOM, approach: 1.07, glide: 1.06, cabin: 1.08, pullback: 1.08, speed: MAX_SPEED, keepWhole: true },
+  travelling: { maxZoom: 1.25, approach: 1.22, glide: 1.12, cabin: 1.18, pullback: 1.15, speed: 0.1, keepWhole: true },
+  serre: { maxZoom: 1.4, approach: 1.35, glide: 1.25, cabin: 1.25, pullback: 1.2, speed: 0.12, keepWhole: false },
+}
+
 export interface CameraPlan {
   from: Window
   to: Window
@@ -330,7 +350,9 @@ export function cameraMove(
   scene: Pick<VideoView, 'move' | 'front' | 'kind'>,
   box: Box | null,
   seconds: number,
+  style: CameraStyle = 'calme',
 ): CameraPlan {
+  const set = CAMERA_STYLES[style]
   const aspect = (band.width / band.height) / (photo.width / photo.height)
   // The picture's share framed at zoom 1, when it just covers the band.
   const [coverW, coverH] = aspect >= 1 ? [1, 1 / aspect] : [aspect, 1]
@@ -357,9 +379,9 @@ export function cameraMove(
     return { from: whole, to: to ?? whole, fills: false }
   }
 
-  let zoomLimit = exterior ? (box ? 1 : BLIND_ZOOM) : MAX_ZOOM
-  if (exterior && box) {
-    let [low, high] = [1, MAX_ZOOM]
+  let zoomLimit = exterior ? (box ? (set.keepWhole ? 1 : set.maxZoom) : BLIND_ZOOM) : set.maxZoom
+  if (exterior && box && set.keepWhole) {
+    let [low, high] = [1, set.maxZoom]
     if (fitsAt(high)) low = high
     else for (let step = 0; step < 24; step++) { const mid = (low + high) / 2; if (fitsAt(mid)) low = mid; else high = mid }
     zoomLimit = low
@@ -371,7 +393,7 @@ export function cameraMove(
     // a car close to an edge keeps less room on that side rather than the frame leaving the picture.
     const place = (centre: number, size: number, low: number, high: number, m: number) => {
       let c = centre
-      if (box) {
+      if (box && set.keepWhole) {
         const [from, to] = [high + m - size / 2, low - m + size / 2]
         c = from <= to ? Math.min(to, Math.max(from, c)) : (low + high) / 2
       }
@@ -389,12 +411,12 @@ export function cameraMove(
   const centre = box ? { x: (box.x0 + box.x1) / 2, y: (box.y0 + box.y1) / 2 } : { x: 0.5, y: 0.5 }
   // The end of the car the camera turns to.
   const towards = scene.front === 'left' ? (box?.x0 ?? 0.3) : scene.front === 'right' ? (box?.x1 ?? 0.7) : centre.x
-  const reach = (zoom: number) => Math.min(MAX_SPEED * seconds * (coverW / zoom), 0.5)
+  const reach = (zoom: number) => Math.min(set.speed * seconds * (coverW / zoom), 0.5)
 
   switch (scene.move) {
     case 'glide': {
       // Along the car towards its front, at an even height, as close as the car allows.
-      const zoom = Math.min(1.06, zoomLimit)
+      const zoom = Math.min(set.glide, zoomLimit)
       const width = coverW / zoom
       const span = reach(zoom)
       const sign = scene.front === 'left' ? -1 : 1
@@ -406,14 +428,15 @@ export function cameraMove(
     }
     case 'cabin':
       // Into the cabin: closer, without turning.
-      return { from: window(1, 0.5, 0.5), to: window(Math.min(1.08, zoomLimit), 0.5, 0.48), fills: true }
+      return { from: window(1, 0.5, 0.5), to: window(Math.min(set.cabin, zoomLimit), 0.5, 0.48), fills: true }
     case 'pullback':
       // From the boot's floor back to the whole opening.
-      return { from: window(Math.min(1.08, zoomLimit), 0.5, 0.55), to: window(1, 0.5, 0.5), fills: true }
+      return { from: window(Math.min(set.pullback, zoomLimit), 0.5, 0.55), to: window(1, 0.5, 0.5), fills: true }
     case 'approach':
     default: {
-      const zoom = Math.min(1.07, zoomLimit)
-      const drift = Math.min(reach(zoom), Math.abs(towards - centre.x) * 0.5)
+      const zoom = Math.min(set.approach, zoomLimit)
+      // Close in, the camera ends on the front end of the car rather than drifting towards it.
+      const drift = set.keepWhole ? Math.min(reach(zoom), Math.abs(towards - centre.x) * 0.5) : Math.abs(towards - centre.x) * 0.6
       const target = centre.x + Math.sign(towards - centre.x) * drift
       return { from: window(1, centre.x, centre.y), to: window(zoom, target, centre.y), fills: true }
     }

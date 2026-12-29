@@ -11,7 +11,7 @@ import { slugForFile } from '@/lib/bulk-download'
 import { announceCredits } from '@/lib/credits-events'
 import { downloadRender } from '@/lib/download-file'
 import {
-  estimate, isTooLong, MAX_DETAILS, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SECONDS, MAX_SENTENCE_CHARS, MIN_PHOTOS, splitSentences, type VideoFormat,
+  DEFAULT_CAMERA, estimate, isTooLong, MAX_DETAILS, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SECONDS, MAX_SENTENCE_CHARS, MIN_PHOTOS, splitSentences, type CameraStyle, type VideoFormat,
 } from '@/lib/presentation-video/plan'
 import { MAX_CORRECTIONS } from '@/lib/presentation-video/correction'
 import { insertAt, proposeOrder, VIDEO_VIEWS, viewOf, type ViewKind } from '@/lib/presentation-video/scenario'
@@ -44,7 +44,7 @@ interface Props {
   /** The car of the stock this video is of: its pictures only, its details filled in. */
   vehicle?: { id: string; title: string; make: string; model: string; year: number; engine: string; mileage: string; highlights: string } | null
   /** A finished video opened again to correct it, free (correction.ts). */
-  correction?: { state: Correction; lines: Line[]; decor: string | null; format: VideoFormat; withText: boolean; music: boolean; voice: boolean; car: Partial<Car> } | null
+  correction?: { state: Correction; lines: Line[]; decor: string | null; format: VideoFormat; withText: boolean; music: boolean; voice: boolean; camera: CameraStyle; car: Partial<Car> } | null
 }
 
 /** The video being corrected: asked for again with pictures of the first one, it costs nothing. */
@@ -56,6 +56,13 @@ const FORMATS: { id: VideoFormat; label: string; use: string; shape: string }[] 
   { id: 'landscape', label: trKey('Paysage'), use: 'YouTube, Facebook', shape: 'h-5 w-9' },
 ]
 
+// How the camera moves over each picture (plan.ts, CAMERA_STYLES), in the order of how much.
+const CAMERAS: { id: CameraStyle; label: string; use: string }[] = [
+  { id: 'calme', label: trKey('Calme'), use: trKey('La voiture entière, un léger mouvement') },
+  { id: 'travelling', label: trKey('Travelling'), use: trKey('La caméra avance, la voiture reste entière') },
+  { id: 'serre', label: trKey('Rapproché'), use: trKey('Jusqu’aux détails, comme une publicité') },
+]
+
 export interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string; engine: string; mileage: string; highlights: string }
 const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '', engine: '', mileage: '', highlights: '' }
 
@@ -64,7 +71,7 @@ export interface Line { photoId: string; view: string | null; kind: ViewKind; te
 
 /** The work in progress, kept for the tab: buying credits leaves the page. */
 const DRAFT_KEY = 'virtuauto-video-draft'
-interface Draft { userId: string; version: 2; decor: string | null; lines: Line[]; format: VideoFormat; withText: boolean; car: Car; music: boolean; voice: boolean }
+interface Draft { userId: string; version: 2; decor: string | null; lines: Line[]; format: VideoFormat; withText: boolean; car: Car; music: boolean; voice: boolean; camera?: CameraStyle }
 /** The draft of the first form: the pictures and one text for the whole video. */
 interface FirstDraft { userId: string; selected: string[]; format: VideoFormat; withText: boolean; car: Partial<Car>; text: string; music?: boolean; voice?: boolean }
 
@@ -119,6 +126,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   const [leftOut, setLeftOut] = useState(() => initialSelection.some(id => { const p = photoOf(id); return p?.kind === 'exterior' && p.decor !== firstDecor }))
   const [format, setFormat] = useState<VideoFormat>(reopened?.format ?? 'vertical')
   const [music, setMusic] = useState(reopened?.music ?? true)
+  const [camera, setCamera] = useState<CameraStyle>(reopened?.camera ?? DEFAULT_CAMERA)
   const [withText, setWithText] = useState(reopened ? reopened.withText : !!stockCar && textEnabled)
   const [voice, setVoice] = useState(reopened?.voice ?? true)
   const [car, setCar] = useState<Car>(() => (stockCar ? toForm(stockCar) : reopened ? toForm(reopened.car) : NO_CAR))
@@ -183,6 +191,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         }
         setFormat(draft.format ?? 'vertical')
         setMusic(draft.music ?? true)
+        if ('camera' in draft && CAMERAS.some(c => c.id === draft.camera)) setCamera(draft.camera!)
         setVoice(draft.voice ?? true)
         setWithText(!!draft.withText && textEnabled)
         // The sheet of the car is the truth: what was typed here last time is not.
@@ -195,9 +204,9 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   useEffect(() => {
     if (!draftRead) return
     try {
-      sessionStorage.setItem(draftKey, JSON.stringify({ userId, version: 2, decor, lines, format, withText, car, music, voice } satisfies Draft))
+      sessionStorage.setItem(draftKey, JSON.stringify({ userId, version: 2, decor, lines, format, withText, car, music, voice, camera } satisfies Draft))
     } catch { /* private mode: nothing kept */ }
-  }, [draftRead, draftKey, userId, decor, lines, format, withText, car, music, voice])
+  }, [draftRead, draftKey, userId, decor, lines, format, withText, car, music, voice, camera])
 
   const models = useMemo(() => modelsOf(car.make), [car.make])
   const vehicle = {
@@ -290,6 +299,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
       lines: lines.map(l => ({ photoId: l.photoId, view: l.view, text: withText ? l.text.trim() : '' })),
       format,
       music,
+      camera,
       voice: withText && voice,
       vehicle: withText && hasVehicle ? vehicle : undefined,
       vehicleId: stockCar?.id,
@@ -578,7 +588,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
             )}
 
             <section className={cn(CARD, 'order-4')}>
-              <h2 id="video-format" className="mb-3 font-display text-lg font-semibold">{tr('4. Le format et le son')}</h2>
+              <h2 id="video-format" className="mb-3 font-display text-lg font-semibold">{tr('4. Le format, la caméra et le son')}</h2>
               <div role="radiogroup" aria-labelledby="video-format" className="grid grid-cols-3 gap-2">
                 {FORMATS.map(f => (
                   <label key={f.id} className={cn('flex cursor-pointer flex-col items-center rounded-xl border px-1.5 py-3 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', format === f.id ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')}>
@@ -588,6 +598,18 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                     <span className="text-[11px] leading-tight text-as-muted">{f.use}</span>
                   </label>
                 ))}
+              </div>
+              <div className="mt-4 border-t border-as-line pt-4">
+                <p id="video-camera" className="text-sm font-semibold">{tr('Mouvement de la caméra')}</p>
+                <div role="radiogroup" aria-labelledby="video-camera" className="mt-2 grid grid-cols-3 gap-2">
+                  {CAMERAS.map(c => (
+                    <label key={c.id} className={cn('flex cursor-pointer flex-col items-center rounded-xl border px-1.5 py-3 text-center transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', camera === c.id ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')}>
+                      <input type="radio" name="camera" value={c.id} checked={camera === c.id} disabled={creating} onChange={() => setCamera(c.id)} className="sr-only" />
+                      <span className="text-sm font-semibold">{tr(c.label)}</span>
+                      <span className="mt-0.5 text-[11px] leading-tight text-as-muted">{tr(c.use)}</span>
+                    </label>
+                  ))}
+                </div>
               </div>
               <label className="mt-4 flex cursor-pointer items-center justify-between gap-3 border-t border-as-line pt-4">
                 <span>

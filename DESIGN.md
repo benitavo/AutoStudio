@@ -100,9 +100,22 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 
 ## Animation
 
-Un seul mouvement automatique : le curseur avant/après du haut de l'accueil fait un aller-retour
-de 1,8 s, une fois (`sweep` de `BeforeAfter`). Il s'arrête dès que le visiteur y touche et il est
-coupé en `prefers-reduced-motion`. Le reste répond à une action du visiteur.
+Trois mouvements automatiques, coupés en `prefers-reduced-motion` :
+
+- le curseur avant/après du haut de l'accueil fait un aller-retour de 1,8 s, une fois (`sweep` de
+  `BeforeAfter`), et s'arrête dès que le visiteur y touche ;
+- la vidéo d'exemple (`PresentationPlayer`, section `#video` de l'accueil et des fonctionnalités)
+  tourne en boucle sans le son quand la moitié est à l'écran, et s'arrête quand elle en sort
+  (29/12/2026). Une affiche derrière un bouton de lecture ne montrait pas ce que fait la vidéo.
+  Le bouton « Écouter avec le son » la reprend du début avec la voix et les commandes.
+- la galerie du bas de l'accueil (`VideoStrip`, `#exemples-videos`, 29/12/2026), présentée comme
+  celle de videotour.ai : une rangée sans fin de cartes d'une seule taille qui défile seule (environ
+  45 px par seconde), fondue aux deux bords, chaque vidéo sans le son, une étiquette dessous, et un
+  sélecteur Vertical / Paysage. Elle s'arrête sous la souris, au focus, quand une vidéo passe au son,
+  et avec le bouton « Arrêter le défilement » (WCAG 2.2.2). En mouvement réduit, elle ne bouge pas
+  et se fait défiler au doigt.
+
+Le reste répond à une action du visiteur.
 
 ## Images
 
