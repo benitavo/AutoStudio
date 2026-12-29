@@ -119,7 +119,8 @@ coupé en `prefers-reduced-motion`. Le reste répond à une action du visiteur.
 ## Interdits
 
 - Chiffres non sourcés, logos clients, compteurs, avis ou paroles de fondateur inventés. Les avis
-  viennent seulement de `getPublicTestimonials` (avis réels approuvés).
+  viennent seulement de `getPublicTestimonials` (avis réels approuvés) et de
+  `src/lib/customer-stories.ts` (clients nommés qui ont donné leur accord écrit).
 - Promesses invérifiables :
   - « hébergé en France » ou « en Europe » ;
   - « Conçu en France » (l'éditeur est au Portugal) ;

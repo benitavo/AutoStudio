@@ -11,6 +11,8 @@ import { H2, RULE, SOFT, TEXT_LINK } from '@/components/croquis/styles'
 import { PricingPlans } from '@/components/site/PricingPlans'
 import { Faq } from '@/components/site/Faq'
 import { Testimonials } from '@/components/site/Testimonials'
+import { CustomerStories } from '@/components/site/CustomerStories'
+import { CUSTOMER_STORIES } from '@/lib/customer-stories'
 import { LandingViewedTracker } from './_components/LandingViewedTracker'
 import { TrackedLink } from './_components/TrackedLink'
 import { Hero } from './_home/Hero'
@@ -92,8 +94,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* Reviews are written in French: the other editions leave them out. */}
-      {locale === 'fr' && <Testimonials items={testimonials} />}
+      {/* The named customers, in every language. Until there are some, the approved reviews, which
+          are written in French: the other editions leave them out. */}
+      <CustomerStories items={CUSTOMER_STORIES} />
+      {CUSTOMER_STORIES.length === 0 && locale === 'fr' && <Testimonials items={testimonials} />}
 
       <section id="faq" aria-labelledby="faq-title" className={cn('section-y', RULE)}>
         <div className="page-container">
