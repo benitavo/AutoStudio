@@ -67,7 +67,7 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   // A page written in French only, asked for under another language: the French page. Temporary:
   // it may be translated one day.
   const [locale, path] = splitLocale(pathname)
-  if (locale !== 'fr' && !isTranslatedPath(path)) {
+  if (locale !== 'fr' && !isTranslatedPath(path, locale)) {
     const url = req.nextUrl.clone()
     url.pathname = path
     return NextResponse.redirect(url, 307)
@@ -77,7 +77,7 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   // An English customer reading a French-only page keeps English. Only a page really opened counts:
   // the pages Next.js loads ahead for the links on screen (sec-fetch-dest « empty ») used to turn
   // the whole application French because its logo pointed to « / ».
-  if (req.headers.get('sec-fetch-dest') !== 'empty' && isTranslatedPath(path) && req.cookies.get(LOCALE_COOKIE)?.value !== locale) {
+  if (req.headers.get('sec-fetch-dest') !== 'empty' && isTranslatedPath(path, locale) && req.cookies.get(LOCALE_COOKIE)?.value !== locale) {
     res.cookies.set(LOCALE_COOKIE, locale, { path: '/', maxAge: LOCALE_COOKIE_MAX_AGE, sameSite: 'lax' })
   }
   return res

@@ -62,7 +62,7 @@ y redirige.
 
 - `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
   `/unsubscribe`. Accueil et tarifs aussi sous `/en`, `/es`, `/pt`, `/it`, `/de` (allemand
-  depuis le 28/12/2026), comme le blog et les guides ; le reste n'existe qu'en français et y redirige (`middleware.ts`, `TRANSLATED_PATHS` dans
+  depuis le 28/12/2026), comme le blog et les guides ; pages légales en français et en allemand (`legal/_de/`, à tenir à jour avec le français) ; le reste n'existe qu'en français et y redirige (`middleware.ts`, `TRANSLATED_PATHS` dans
   `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
   vers les pages françaises, l'accueil les guides et les avis.
   Photos guidées et vidéo de présentation : sections partagées par l'accueil et les fonctionnalités

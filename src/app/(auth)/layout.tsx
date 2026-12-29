@@ -9,7 +9,7 @@ import { GoogleSignInProvider } from '@/components/auth/GoogleSignIn'
 import { Logo } from '@/components/Logo'
 import { LanguageSelect } from '@/components/LanguageSelect'
 import { getTr } from '@/i18n/tr.server'
-import { localizedPath } from '@/i18n/routing'
+import { legalPath, localizedPath } from '@/i18n/routing'
 
 // Sign-in, sign-up and password pages, on the site's cream paper: the form on the left, and on the
 // right what the account is for, shown on a real VirtuAuto render beside its original photo, with
@@ -39,8 +39,8 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-as-line px-6 py-5 text-sm text-as-muted lg:px-10">
           <div>{tr('© {0} VirtuAuto', [new Date().getFullYear()])}</div>
           <nav aria-label={tr('Liens utiles')} className="flex items-center gap-5">
-            <Link href="/legal/terms" className="hover:text-as-ink hover:underline">{tr('Conditions')}</Link>
-            <Link href="/legal/privacy" className="hover:text-as-ink hover:underline">{tr('Confidentialité')}</Link>
+            <Link href={legalPath('/legal/terms', tr.locale)} className="hover:text-as-ink hover:underline">{tr('Conditions')}</Link>
+            <Link href={legalPath('/legal/privacy', tr.locale)} className="hover:text-as-ink hover:underline">{tr('Confidentialité')}</Link>
             <Link href="/contact" className="hover:text-as-ink hover:underline">{tr('Aide')}</Link>
           </nav>
         </footer>

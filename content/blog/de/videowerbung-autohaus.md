@@ -31,7 +31,7 @@ Gute Kandidaten:
 
 Lassen Sie den Wagen weg, der seit sechs Monaten steht. Wenn Preis oder Präsentation das Problem sind, zeigt Werbung es nur mehr Leuten. [Frischen Sie ihn zuerst auf](/de/blog/langsteher-gebrauchtwagen-verkaufen).
 
-![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit Musik und ohne Stimme. Kilometerstand und Stärken sind Beispiele.")
+![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit englischer Stimme und deutschem Text. Kilometerstand und Stärken sind Beispiele.")
 
 ## Das Video aufbauen
 

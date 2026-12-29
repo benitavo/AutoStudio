@@ -1,12 +1,19 @@
 import { Breadcrumbs } from '@/components/site/Article'
 
 // The legal pages: one reading column, numbered sections, the date of the last update.
-export function LegalPageLayout({ title, updated, children }: { title: string; updated: string; children: React.ReactNode }) {
+// `source`: for a translation, the French page it was made from.
+export function LegalPageLayout({ title, updated, locale = 'fr', source, children }: { title: string; updated: string; locale?: 'fr' | 'de'; source?: string; children: React.ReactNode }) {
+  const de = locale === 'de'
   return (
     <div className="page-container max-w-3xl pb-20 pt-8">
-      <Breadcrumbs items={[{ href: '/', label: 'Accueil' }, { label: title }]} />
-      <h1 className="font-display mt-8 text-[clamp(2rem,4.5vw,3rem)] font-extrabold leading-[1.02] text-ink">{title}</h1>
-      <p className="mt-3 text-sm text-as-muted">Dernière mise à jour : {updated}</p>
+      <Breadcrumbs items={[{ href: '/', label: de ? 'Start' : 'Accueil' }, { label: title }]} label={de ? 'Brotkrumennavigation' : undefined} />
+      <h1 className="font-display mt-8 text-[clamp(2rem,4.5vw,3rem)] font-extrabold leading-[1.02] text-ink [overflow-wrap:anywhere] hyphens-auto">{title}</h1>
+      <p className="mt-3 text-sm text-as-muted">{de ? 'Zuletzt aktualisiert:' : 'Dernière mise à jour :'} {updated}</p>
+      {source && (
+        <p className="mt-1 text-sm text-as-muted">
+          Übersetzung der <a href={source} hrefLang="fr" className="underline underline-offset-2 hover:text-ink">französischen Originalfassung</a>.
+        </p>
+      )}
       <div className="mt-10 flex flex-col gap-9">{children}</div>
     </div>
   )

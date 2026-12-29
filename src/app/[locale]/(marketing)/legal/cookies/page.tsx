@@ -1,14 +1,22 @@
-import type { Metadata } from 'next'
+import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
+import German from '../_de/cookies'
 import { Link } from '@/i18n/routing'
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Politique de cookies',
-  description: 'Quels cookies VirtuAuto utilise et pourquoi.',
-}
+export const generateMetadata = legalMetadata('/legal/cookies', {
+  fr: {
+    title: 'Politique de cookies',
+    description: 'Quels cookies VirtuAuto utilise et pourquoi.',
+  },
+  de: {
+    title: 'Cookie-Richtlinie',
+    description: 'Welche Cookies VirtuAuto verwendet und warum.',
+  },
+})
 
-export default function CookiesPage() {
+export default async function CookiesPage({ params }: LegalParams) {
+  if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Politique de cookies" updated="10 octobre 2026">
       <LegalSection title="Résumé">

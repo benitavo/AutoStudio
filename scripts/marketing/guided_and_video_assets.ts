@@ -14,7 +14,8 @@
 //                                                                   and public/features/photo-guidee.webp
 //   npx tsx scripts/marketing/guided_and_video_assets.ts logos      scripts/marketing/demo/logo-garage-<langue>.png
 //   npx tsx scripts/marketing/guided_and_video_assets.ts video fr   public/features/video/presentation-fr.*
-//           (« sans-voix » after the language: music alone, no key; the German one is still so)
+//           (after the language, no key: « sans-voix », music alone; « voix-anglaise », the sound of
+//           the English film, which the German one uses)
 //                                                                   and public/blog/images/video-presentation-fr.webp
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
@@ -89,7 +90,11 @@ async function images() {
   await sharp(Buffer.from(sheet)).webp({ quality: 88 }).toFile('public/guides/images/photos-guidees-interieur.webp')
 }
 
-async function video(language: string, silent = false) {
+// Where each sentence ends in the voice of presentation-en.mp4, measured on its pictures' dissolves
+// and its text: the German film is cut on it, and carries that film's sound (« voix-anglaise »).
+const ENGLISH_ENDS = [4.7, 8.12, 11.78, 15.02, 17.75, 20.57, 24.64, 25.92]
+
+async function video(language: string, silent = false, englishVoice = false) {
   const example = EXAMPLES[language]
   if (!example) throw new Error(`langue inconnue : ${language}`)
   const dir = mkdtempSync(path.join(tmpdir(), 'demo-'))
@@ -104,7 +109,7 @@ async function video(language: string, silent = false) {
   const boxes = silent ? JSON.parse(readFileSync(path.join(CAR, 'boxes.json'), 'utf8')) : await carBoxes(key!)
   // As the product's route does it (api/presentation-video): the voice reads every sentence, the
   // end card shows the garage's logo; no garage name under it, the logo says it.
-  const voice = silent ? undefined : await readAloud(key!, example.lines.flat())
+  const voice = englishVoice ? { samples: new Int16Array(Math.ceil(ENGLISH_ENDS.at(-1)! * 24000)), rate: 24000, seconds: ENGLISH_ENDS.at(-1)!, ends: ENGLISH_ENDS } : silent ? undefined : await readAloud(key!, example.lines.flat())
   const { video: file, timeline } = await renderPresentationVideo({
     pictures: PICTURES.map((p, i) => ({ image: readFileSync(path.join(CAR, p.file)), scene: { ...sceneOf(p), kind: p.kind }, box: boxes[i] })),
     lines: example.lines,
@@ -119,7 +124,8 @@ async function video(language: string, silent = false) {
   mkdirSync('public/features/video', { recursive: true })
   const out = `public/features/video/presentation-${language}`
   // Half its size: it is shown 320 px wide.
-  run('-i', full, '-vf', 'scale=540:960', '-c:v', 'libx264', '-crf', '25', '-preset', 'slow', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', `${out}.mp4`)
+  const sound = englishVoice ? 'public/features/video/presentation-en.mp4' : full
+  run('-i', full, '-i', sound, '-map', '0:v', '-map', '1:a', '-vf', 'scale=540:960', '-c:v', 'libx264', '-crf', '25', '-preset', 'slow', '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', `${out}.mp4`)
   // The opening picture, the profile and the inside, each in the middle of its shot.
   const stills = await Promise.all([0, 2, 5].map(async (photo, i) => {
     const shot = timeline.shots.find(s => s.photo === photo)!
@@ -136,5 +142,5 @@ async function video(language: string, silent = false) {
 }
 
 const [what, language, option] = process.argv.slice(2)
-void (what === 'images' ? images() : what === 'logos' ? logos() : what === 'video' ? video(language, option === 'sans-voix') : Promise.reject(new Error('images | logos | video <langue> [sans-voix]')))
+void (what === 'images' ? images() : what === 'logos' ? logos() : what === 'video' ? video(language, option === 'sans-voix' || option === 'voix-anglaise', option === 'voix-anglaise') : Promise.reject(new Error('images | logos | video <langue> [sans-voix | voix-anglaise]')))
   .catch(err => { console.error(err); process.exit(1) })

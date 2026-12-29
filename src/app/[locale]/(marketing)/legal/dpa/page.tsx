@@ -1,14 +1,22 @@
-import type { Metadata } from 'next'
+import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
+import German from '../_de/dpa'
 import Link from 'next/link'
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Accord de traitement des données',
-  description: "Accord de traitement des données (DPA) de VirtuAuto.",
-}
+export const generateMetadata = legalMetadata('/legal/dpa', {
+  fr: {
+    title: 'Accord de traitement des données',
+    description: "Accord de traitement des données (DPA) de VirtuAuto.",
+  },
+  de: {
+    title: 'Auftragsverarbeitung (AVV)',
+    description: 'Vereinbarung zur Auftragsverarbeitung (AVV) von VirtuAuto.',
+  },
+})
 
-export default function DpaPage() {
+export default async function DpaPage({ params }: LegalParams) {
+  if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Accord de traitement des données (DPA)" updated="6 octobre 2026">
       <LegalSection n="1" title="Objet">

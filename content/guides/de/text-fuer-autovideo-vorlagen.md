@@ -24,7 +24,7 @@ Ein guter **Text fürs Autovideo** braucht sechs Sätze: welches Auto es ist, wa
 3. **Der Beleg**: Historie, nützliche Ausstattung, Zustand.
 4. **Die Einladung**: wo man es sieht und wie man Sie erreicht.
 
-![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit Musik und ohne Stimme. Kilometerstand und Stärken sind Beispiele.")
+![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit englischer Stimme und deutschem Text. Kilometerstand und Stärken sind Beispiele.")
 
 ## Vier Vorlagen zum Ausfüllen
 

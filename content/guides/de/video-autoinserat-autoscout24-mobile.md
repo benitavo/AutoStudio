@@ -26,7 +26,7 @@ Halten Sie es kurz, mit dem Auto ab der ersten Sekunde. Zwei Möglichkeiten:
 
 **Nehmen Sie das Querformat.** Inseratsgalerien sind dafür gebaut. Das Hochformat heben Sie sich für soziale Netzwerke auf: siehe [Hoch- oder Querformat](/de/guides/autovideo-hochformat-oder-querformat).
 
-![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit Musik und ohne Stimme. Kilometerstand und Stärken sind Beispiele.")
+![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit englischer Stimme und deutschem Text. Kilometerstand und Stärken sind Beispiele.")
 
 ## Schritt 2: die Angaben prüfen
 

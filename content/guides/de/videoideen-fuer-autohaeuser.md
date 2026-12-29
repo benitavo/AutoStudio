@@ -53,7 +53,7 @@ Fehlende Ideen bremsen mehr Händler als fehlende Technik. Hier sind **20 Videoi
 19. **Die Nachbarschaft**: ein Partner, ein Fest, ein Verein.
 20. **Hinter der Kulisse**: das Hoffoto, dann das Showroom-Bild, mit dem Hinweis, dass der Hintergrund generiert ist.
 
-![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit Musik und ohne Stimme. Kilometerstand und Stärken sind Beispiele.")
+![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit englischer Stimme und deutschem Text. Kilometerstand und Stärken sind Beispiele.")
 
 ## Der Vier-Wochen-Plan
 

@@ -1,13 +1,21 @@
-import type { Metadata } from 'next'
+import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
+import German from '../_de/mentions'
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Mentions légales',
-  description: "Mentions légales de l'éditeur du site VirtuAuto.",
-}
+export const generateMetadata = legalMetadata('/legal/mentions', {
+  fr: {
+    title: 'Mentions légales',
+    description: "Mentions légales de l'éditeur du site VirtuAuto.",
+  },
+  de: {
+    title: 'Impressum',
+    description: 'Impressum des Betreibers der Website VirtuAuto.',
+  },
+})
 
-export default function MentionsLegalesPage() {
+export default async function MentionsLegalesPage({ params }: LegalParams) {
+  if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Mentions légales" updated="10 octobre 2026">
       <LegalSection title="Éditeur">

@@ -30,7 +30,7 @@ Hier sind die Zahlen, ihre Quellen und das, was sie wert sind.
 | Anfrage | Bis zu 19 % mehr Anfragen pro Aufruf | [carsales, 2019](https://business.carsales.com.au/archive/video-listings-on-carsales-improve-conversion/) |
 | Termin | 26,9 % der Kontakte mit Video, 20,6 % ohne | [Cox Automotive, 2026](https://www.autoremarketing.com/ar/technology/cox-automotive-dealers-seeing-double-digit-jumps-in-appointment-sold-rates-with-vinsolutions-video/) |
 
-![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit Musik und ohne Stimme. Kilometerstand und Stärken sind Beispiele.")
+![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit englischer Stimme und deutschem Text. Kilometerstand und Stärken sind Beispiele.")
 
 ## So lesen Sie diese Zahlen richtig
 

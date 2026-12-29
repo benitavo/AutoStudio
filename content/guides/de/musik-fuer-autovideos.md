@@ -35,7 +35,7 @@ Kataloge verkaufen Musik für Unternehmen. Prüfen Sie vorher vier Punkte: gewer
 
 Manche Programme bringen eigene Musik mit. Lesen Sie, was die Lizenz abdeckt. Bei VirtuAuto ist die Musik enthalten und lizenzfrei, und Sie können sie weglassen.
 
-![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit Musik und ohne Stimme. Kilometerstand und Stärken sind Beispiele.")
+![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit englischer Stimme und deutschem Text. Kilometerstand und Stärken sind Beispiele.")
 
 ## „Lizenzfrei“ heißt nicht „kostenlos“
 

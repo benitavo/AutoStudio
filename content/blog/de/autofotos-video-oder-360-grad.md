@@ -51,7 +51,7 @@ In einer Umfrage von carsales unter 854 Personen in Australien fanden 2019 [49 
 
 Der Käufer dreht das Auto oder sieht sich im Innenraum um. Angenehm und beruhigend beim Verkauf auf Distanz. Die Grenzen sind praktisch: Platz, feste Abläufe, manchmal eine Drehscheibe und eine Website, die das Ergebnis anzeigt.
 
-![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit Musik und ohne Stimme. Kilometerstand und Stärken sind Beispiele.")
+![Präsentationsvideo eines Nissan X-Trail im schwarzen Studio, ein Satz pro Bild](/features/video/presentation-de.mp4 "Drücken Sie auf Wiedergabe: ein echtes VirtuAuto-Video aus fünf Renderings und einem Innenraumfoto, hier mit englischer Stimme und deutschem Text. Kilometerstand und Stärken sind Beispiele.")
 
 ## Der richtige Mix für Ihren Betrieb
 

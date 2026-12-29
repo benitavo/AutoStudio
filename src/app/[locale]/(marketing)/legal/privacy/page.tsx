@@ -1,14 +1,22 @@
-import type { Metadata } from 'next'
+import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
+import German from '../_de/privacy'
 import { Link } from '@/i18n/routing'
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Politique de confidentialité',
-  description: 'Comment VirtuAuto collecte, utilise et protège vos données personnelles et celles de vos clients.',
-}
+export const generateMetadata = legalMetadata('/legal/privacy', {
+  fr: {
+    title: 'Politique de confidentialité',
+    description: 'Comment VirtuAuto collecte, utilise et protège vos données personnelles et celles de vos clients.',
+  },
+  de: {
+    title: 'Datenschutzerklärung',
+    description: 'Wie VirtuAuto Ihre personenbezogenen Daten und die Ihrer Kunden erhebt, nutzt und schützt.',
+  },
+})
 
-export default function PrivacyPage() {
+export default async function PrivacyPage({ params }: LegalParams) {
+  if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Politique de confidentialité" updated="10 octobre 2026">
       <LegalSection title="Résumé">

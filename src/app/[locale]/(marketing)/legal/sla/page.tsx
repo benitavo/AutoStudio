@@ -1,14 +1,22 @@
-import type { Metadata } from 'next'
+import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
+import German from '../_de/sla'
 import Link from 'next/link'
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Engagement de service',
-  description: "Engagement de disponibilité et de support de VirtuAuto.",
-}
+export const generateMetadata = legalMetadata('/legal/sla', {
+  fr: {
+    title: 'Engagement de service',
+    description: "Engagement de disponibilité et de support de VirtuAuto.",
+  },
+  de: {
+    title: 'Verfügbarkeit und Support',
+    description: 'Zusagen von VirtuAuto zu Verfügbarkeit und Support.',
+  },
+})
 
-export default function SlaPage() {
+export default async function SlaPage({ params }: LegalParams) {
+  if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Engagement de disponibilité et de support" updated="28 juillet 2026">
       <LegalSection n="1" title="Disponibilité">

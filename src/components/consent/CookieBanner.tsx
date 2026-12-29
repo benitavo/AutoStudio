@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { cn } from '@/lib/utils'
 import { useConsent } from './ConsentProvider'
 import { useTr } from '@/i18n/tr'
+import { legalPath } from '@/i18n/routing-config'
 
 // CNIL requires "refuse" to be exactly as easy and visually prominent as "accept" — no
 // dark pattern where accept is a bold brand-colored button and refuse is a faint link.
@@ -89,11 +90,11 @@ export function CookieBanner() {
                 Meta and the transfer to Meta, a link to the full policy); the categories are
                 spelled out under « Personnaliser » and in the cookie policy. */}
             <p className="sm:hidden text-sm text-as-muted leading-relaxed mb-3">{tr('Avec votre accord, nous utilisons des cookies de mesure d\'audience (PostHog) et marketing (Meta, avec transfert de données à Meta). Les cookies nécessaires restent toujours actifs.')}{' '}
-              <Link href="/legal/cookies" className="underline hover:text-as-ink">{tr('En savoir plus')}</Link>
+              <Link href={legalPath('/legal/cookies', tr.locale)} className="underline hover:text-as-ink">{tr('En savoir plus')}</Link>
             </p>
             <p className="hidden sm:block text-sm text-as-muted leading-relaxed mb-4">{tr('Nous utilisons des cookies nécessaires au fonctionnement de VirtuAuto et, avec votre consentement, des cookies de mesure d\'audience (PostHog) pour améliorer le site et des cookies marketing (Meta/Facebook) pour mesurer l\'efficacité de nos publicités ; ces derniers impliquent un transfert de données à Meta. Voir notre')}{' '}
-              <Link href="/legal/cookies" className="underline hover:text-as-ink">{tr('politique de cookies')}</Link>{' '}{tr('et notre')}{' '}
-              <Link href="/legal/privacy" className="underline hover:text-as-ink">{tr('politique de confidentialité')}</Link>
+              <Link href={legalPath('/legal/cookies', tr.locale)} className="underline hover:text-as-ink">{tr('politique de cookies')}</Link>{' '}{tr('et notre')}{' '}
+              <Link href={legalPath('/legal/privacy', tr.locale)} className="underline hover:text-as-ink">{tr('politique de confidentialité')}</Link>
               .
             </p>
             {/* Phone: refuse and accept side by side at the same size, « Personnaliser » full

@@ -9,6 +9,7 @@ import { trackEvent } from '@/lib/meta'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 import { hasPendingUpload } from '@/lib/pending-upload'
 import { useTr } from '@/i18n/tr'
+import { legalPath } from '@/i18n/routing-config'
 import { normalizePhone } from '@/lib/phone'
 import { PLAN_NAMES, rememberChosenPlan } from '@/lib/chosen-plan'
 import { PasswordInput } from '@/components/auth/PasswordInput'
@@ -184,8 +185,8 @@ function SignUpForm() {
 
         <p className="text-center text-sm leading-relaxed text-as-muted">
           {tr('En créant un compte, vous acceptez les')}{' '}
-          <Link href="/legal/terms" className="underline underline-offset-2 hover:text-as-ink">{tr('conditions générales')}</Link> {tr('et la')}{' '}
-          <Link href="/legal/privacy" className="underline underline-offset-2 hover:text-as-ink">{tr('politique de confidentialité')}</Link>.
+          <Link href={legalPath('/legal/terms', tr.locale)} className="underline underline-offset-2 hover:text-as-ink">{tr('conditions générales')}</Link> {tr('et la')}{' '}
+          <Link href={legalPath('/legal/privacy', tr.locale)} className="underline underline-offset-2 hover:text-as-ink">{tr('politique de confidentialité')}</Link>.
         </p>
       </form>
 

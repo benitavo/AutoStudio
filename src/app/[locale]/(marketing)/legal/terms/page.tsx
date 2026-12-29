@@ -1,14 +1,22 @@
-import type { Metadata } from 'next'
+import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
+import German from '../_de/terms'
 import Link from 'next/link'
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/site-config'
 
-export const metadata: Metadata = {
-  title: 'Conditions générales',
-  description: "Conditions générales d'utilisation et de vente de VirtuAuto.",
-}
+export const generateMetadata = legalMetadata('/legal/terms', {
+  fr: {
+    title: 'Conditions générales',
+    description: "Conditions générales d'utilisation et de vente de VirtuAuto.",
+  },
+  de: {
+    title: 'Allgemeine Geschäftsbedingungen',
+    description: 'Allgemeine Nutzungs- und Verkaufsbedingungen von VirtuAuto.',
+  },
+})
 
-export default function TermsPage() {
+export default async function TermsPage({ params }: LegalParams) {
+  if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Conditions générales d'utilisation et de vente" updated="10 octobre 2026">
       <LegalSection n="1" title="Éditeur">

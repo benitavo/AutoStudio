@@ -40,6 +40,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: localeAlternates(path, l).languages },
       })),
     ),
+    // The legal pages also exist in German.
+    ...marketingPages.filter((p) => p.path.startsWith('/legal/')).map((p) => {
+      const alt = alternatesFor('de', { fr: p.path, de: p.path })
+      return { url: alt.canonical as string, changeFrequency: p.changeFrequency, priority: p.priority, alternates: languagesOf(alt) }
+    }),
     // The blog's and the guides' index, in every language.
     ...routing.locales.flatMap((l) => ['/blog', '/guides'].map((path) => {
       const alt = sectionAlternates(path, l)
@@ -55,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}${page.path}`,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
+      alternates: page.path.startsWith('/legal/') ? languagesOf(alternatesFor('fr', { fr: page.path, de: page.path })) : undefined,
     })),
     ...articles.map((article) => ({
       url: `${SITE_URL}${articlePath(article)}`,
