@@ -3,7 +3,7 @@
 import { useMemo } from 'react'
 import { useTr } from '@/i18n/tr'
 import { cn } from '@/lib/utils'
-import { MAKES, modelsOf, OTHER, yearsOf } from '@/lib/vehicle-catalog'
+import { COMMON_MAKES, MAKES, modelsOf, OTHER, otherYears, yearsOf } from '@/lib/vehicle-catalog'
 
 export interface CarChoice { make: string; otherMake: string; model: string; otherModel: string; year: string }
 export const NO_CHOICE: CarChoice = { make: '', otherMake: '', model: '', otherModel: '', year: '' }
@@ -17,19 +17,42 @@ export const chosen = (c: CarChoice) => ({
   year: Number(c.year) || null,
 })
 
+/** The makes, the usual ones first, then the whole list, where they are found again in their place. */
+export function MakeOptions() {
+  const tr = useTr()
+  return (
+    <>
+      <option value="">{tr('Choisir')}</option>
+      <optgroup label={tr('Marques courantes')}>{COMMON_MAKES.map(m => <option key={m}>{m}</option>)}</optgroup>
+      <optgroup label={tr('Toutes les marques')}>{MAKES.map(m => <option key={m}>{m}</option>)}</optgroup>
+      <option value={OTHER}>{tr('Autre marque')}</option>
+    </>
+  )
+}
+
+/** The years the model was sold, then the others. */
+export function YearOptions({ make, model }: { make: string; model: string }) {
+  const tr = useTr()
+  const others = otherYears(make, model)
+  return (
+    <>
+      <option value="">{tr('Choisir')}</option>
+      {yearsOf(make, model).map(y => <option key={y}>{y}</option>)}
+      {others.length > 0 && <optgroup label={tr('Autres années')}>{others.map(y => <option key={y}>{y}</option>)}</optgroup>}
+    </>
+  )
+}
+
 /** Make, model and year, from the catalogue or typed under « Autre ». */
 export function CarFields({ value, onChange, disabled }: { value: CarChoice; onChange: (next: CarChoice) => void; disabled?: boolean }) {
   const tr = useTr()
   const models = useMemo(() => modelsOf(value.make), [value.make])
-  const years = useMemo(() => yearsOf(value.make, value.model), [value.make, value.model])
   return (
     <>
       <div className="col-span-2">
         <label htmlFor="car-make" className={LABEL}>{tr('Marque')}</label>
         <select id="car-make" value={value.make} disabled={disabled} onChange={e => onChange({ ...NO_CHOICE, make: e.target.value })} className={FIELD}>
-          <option value="">{tr('Choisir')}</option>
-          {MAKES.map(m => <option key={m}>{m}</option>)}
-          <option value={OTHER}>{tr('Autre marque')}</option>
+          <MakeOptions />
         </select>
         {value.make === OTHER && <input value={value.otherMake} maxLength={40} disabled={disabled} onChange={e => onChange({ ...value, otherMake: e.target.value })} aria-label={tr('Autre marque')} placeholder={tr('Autre marque')} className={cn(FIELD, 'mt-2')} />}
       </div>
@@ -47,8 +70,7 @@ export function CarFields({ value, onChange, disabled }: { value: CarChoice; onC
       <div>
         <label htmlFor="car-year" className={LABEL}>{tr('Année')}</label>
         <select id="car-year" value={value.year} disabled={disabled || (!value.model && value.make !== OTHER)} onChange={e => onChange({ ...value, year: e.target.value })} className={FIELD}>
-          <option value="">{tr('Choisir')}</option>
-          {years.map(y => <option key={y}>{y}</option>)}
+          <YearOptions make={value.make} model={value.model} />
         </select>
       </div>
     </>

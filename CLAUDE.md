@@ -54,6 +54,7 @@ y redirige.
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, 7 vues d'intérieur, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
 | `npm run check:presentation-video` | vidéo de présentation : 20 à 35 s, une phrase par image dans l'ordre d'un essai (images absentes sautées, une seule image, sans texte), champs du vendeur nettoyés et jamais pris pour une consigne, image changée sur les fins de phrase mesurées dans la voix (pièges : respirations, chiffres), deux lignes au plus sans ponctuation en début de ligne, texte jamais sur la voiture ni sous les boutons des réseaux, voiture entière dans le cadre, listes de véhicules, puis une vraie vidéo par format, avec et sans musique (ffmpeg, sans réseau) |
+| `npm run check:vehicle-catalog` | liste des voitures vendues depuis 1990 : format, doublons, une voiture témoin par marché, toute année possible |
 | `npm run check:vehicles` | « Mon parc » : champs de la fiche, prix barré, textes tirés de la fiche, chiffres inventés refusés, corrections gratuites d'une vidéo |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
@@ -124,6 +125,10 @@ y redirige.
     est une `Photo` marquée `presentation_video`. ffmpeg, la police et la musique sont joints à la
     fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
     sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
+  - `vehicle-catalog.ts` (marché européen) et `vehicle-catalog-world.ts` (reste du monde, 29/12/2026),
+    fusionnés par `modelsOf` : marques, modèles et années depuis 1990, écrits à la main, sans service
+    payant. Un modèle oublié s'ajoute sur une ligne ; « Autre marque », « Autre modèle » et « Autres
+    années » acceptent tout le reste. Menus partagés : `MakeOptions`, `YearOptions` (`CarFields.tsx`).
   - `vehicles.ts`, `vehicles.server.ts`, `vehicle-ad*.ts` : « Mon parc » (`/app/vehicles`, 29/12/2026).
     Une fiche par voiture (`Vehicle`), enregistrée champ par champ à la sortie de chacun ; ses rendus lui
     sont rattachés (`/app/editor?vehicle=`, ou depuis la bibliothèque) et échappent alors à la purge

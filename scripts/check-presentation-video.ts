@@ -471,7 +471,7 @@ for (const make of MAKES) {
     assert.ok(years.length > 0 && years.every((y, i) => !i || y === years[i - 1] - 1), `${make} ${m.name}`)
   }
 }
-assert.deepEqual(yearsOf('Peugeot', '207', 2026).slice(0, 2), [2015, 2014])
+assert.deepEqual(yearsOf('Peugeot', '107', 2026).slice(0, 2), [2015, 2014])
 assert.equal(yearsOf('Honda', 'e:Ny1', 2026)[0], 2027)
 assert.equal(yearsOf('other', '', 2026).at(-1), 1990)
 

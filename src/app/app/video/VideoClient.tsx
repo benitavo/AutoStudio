@@ -17,7 +17,8 @@ import { MAX_CORRECTIONS } from '@/lib/presentation-video/correction'
 import { insertAt, proposeOrder, VIDEO_VIEWS, viewOf, type ViewKind } from '@/lib/presentation-video/scenario'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { cn } from '@/lib/utils'
-import { MAKES, modelsOf, OTHER, yearsOf } from '@/lib/vehicle-catalog'
+import { MakeOptions, YearOptions } from '@/components/app/CarFields'
+import { MAKES, modelsOf, OTHER } from '@/lib/vehicle-catalog'
 
 export interface SourcePhoto {
   id: string
@@ -81,7 +82,7 @@ export function toForm(car: { make?: string; model?: string; year?: number | str
   const rest = { year: car.year ? String(car.year) : '', engine: car.engine ?? '', mileage: car.mileage ?? '', highlights: car.highlights ?? '' }
   if (!make) return { ...NO_CAR, ...rest }
   if (!MAKES.includes(make)) return { ...NO_CAR, ...rest, make: OTHER, otherMake: make, otherModel: model }
-  const listed = modelsOf(make).some(m => m.name === model) && (!rest.year || yearsOf(make, model).includes(Number(rest.year)))
+  const listed = modelsOf(make).some(m => m.name === model)
   return { ...NO_CAR, ...rest, make, ...(listed ? { model } : { model: OTHER, otherModel: model }) }
 }
 
@@ -199,7 +200,6 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
   }, [draftRead, draftKey, userId, decor, lines, format, withText, car, music, voice])
 
   const models = useMemo(() => modelsOf(car.make), [car.make])
-  const years = useMemo(() => yearsOf(car.make, car.model), [car.make, car.model])
   const vehicle = {
     make: (car.make === OTHER ? car.otherMake : car.make).trim(),
     model: (car.make === OTHER || car.model === OTHER ? car.otherModel : car.model).trim(),
@@ -519,9 +519,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                       <div className="col-span-2">
                         {label('video-make', tr('Marque'))}
                         <select id="video-make" value={car.make} onChange={e => setCar({ ...car, make: e.target.value, model: '', otherModel: '', year: '' })} className={FIELD}>
-                          <option value="">{tr('Choisir')}</option>
-                          {MAKES.map(m => <option key={m}>{m}</option>)}
-                          <option value={OTHER}>{tr('Autre marque')}</option>
+                          <MakeOptions />
                         </select>
                         {car.make === OTHER && <input value={car.otherMake} maxLength={40} onChange={e => setCar({ ...car, otherMake: e.target.value })} aria-label={tr('Autre marque')} placeholder={tr('Autre marque')} className={cn(FIELD, 'mt-2')} />}
                       </div>
@@ -539,8 +537,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                       <div>
                         {label('video-year', tr('Année'))}
                         <select id="video-year" value={car.year} disabled={!car.model && car.make !== OTHER} onChange={e => setCar({ ...car, year: e.target.value })} className={FIELD}>
-                          <option value="">{tr('Choisir')}</option>
-                          {years.map(y => <option key={y}>{y}</option>)}
+                          <YearOptions make={car.make} model={car.model} />
                         </select>
                       </div>
                       <div className="col-span-2">

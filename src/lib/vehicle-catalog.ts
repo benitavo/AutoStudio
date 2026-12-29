@@ -1,8 +1,11 @@
-// The makes, models and years offered by the presentation video (three drop-down lists). Cars and
-// vans found on European forecourts, with the years they were sold new in Europe: an open range
-// ("2019-") is still on sale. A plain table rather than a service: nothing to pay, nothing to fail,
-// and a missing car is added here on one line. The form also takes a make or a model typed by hand
-// (OTHER). Pure data, checked offline by scripts/check-presentation-video.ts.
+// The makes, models and years offered wherever a car is chosen (three drop-down lists): the cars and
+// vans sold since 1990. Here, those found on European forecourts, with the years they were sold new in
+// Europe; the rest of the world is in vehicle-catalog-world.ts, and both are merged below. An open
+// range ("2019-") is still on sale. A plain table rather than a service: nothing to pay, nothing to
+// fail, and a missing car is added on one line. The form also takes a make or a model typed by hand
+// (OTHER). Pure data, checked offline by scripts/check-vehicle-catalog.ts.
+
+import { WORLD } from './vehicle-catalog-world'
 
 const FIRST_YEAR = 1990
 
@@ -58,7 +61,7 @@ const CATALOG: Record<string, string> = {
   'Opel': 'Adam:2012-2019;Agila:2000-2014;Ampera:2011-2015;Ampera-e:2017-2020;Antara:2006-2015;Astra:1991-;Calibra:1990-1997;Cascada:2013-2019;Combo:1994-;Corsa:1990-;Crossland:2017-2024;Frontera:1991-;Grandland:2017-;GT:2007-2009;Insignia:2008-2022;Karl:2015-2019;Meriva:2003-2017;Mokka:2012-;Movano:1998-;Omega:1990-2003;Signum:2003-2008;Speedster:2000-2005;Tigra:1994-2009;Vectra:1990-2008;Vivaro:2001-;Zafira:1999-2019;Zafira Life:2019-',
   'Peugeot': '1007:2005-2009;104:1990-1990;106:1991-2003;107:2005-2014;108:2014-2021;2008:2013-;205:1990-1998;206:1998-2012;207:2006-2014;208:2012-;3008:2009-;301:2012-2021;306:1993-2002;307:2001-2008;308:2007-;4007:2007-2012;4008:2012-2017;405:1990-1997;406:1995-2004;407:2004-2011;408:2022-;5008:2009-;508:2011-2025;605:1990-1999;607:2000-2010;806:1994-2002;807:2002-2014;Bipper:2008-2017;Boxer:1994-;Expert:1995-;iOn:2010-2020;Partner:1996-;RCZ:2010-2015;Rifter:2018-;Traveller:2016-',
   'Polestar': '1:2019-2021;2:2020-;3:2023-;4:2024-',
-  'Porsche': '718 Boxster:2016-2025;718 Cayman:2016-2025;911:1990-;924/944/968:1990-1995;928:1990-1995;Boxster:1996-2016;Carrera GT:2003-2006;Cayenne:2002-;Cayman:2005-2016;Macan:2014-;Panamera:2009-;Taycan:2019-',
+  'Porsche': '718 Boxster:2016-2025;718 Cayman:2016-2025;911:1990-;928:1990-1995;Boxster:1996-2016;Carrera GT:2003-2006;Cayenne:2002-;Cayman:2005-2016;Macan:2014-;Panamera:2009-;Taycan:2019-',
   'Renault': '19:1990-1996;21:1990-1994;25:1990-1992;4 E-Tech:2025-;5 E-Tech:2024-;Arkana:2021-;Austral:2022-;Avantime:2001-2003;Captur:2013-;Clio:1990-;Espace:1990-;Express:1990-;Fluence:2010-2016;Grand Scénic:2003-2022;Kadjar:2015-2022;Kangoo:1997-;Koleos:2008-2023;Laguna:1994-2015;Latitude:2011-2015;Master:1990-;Mégane:1995-2024;Mégane E-Tech:2022-;Modus:2004-2012;Rafale:2024-;Safrane:1992-2000;Scénic:1996-2022;Scénic E-Tech:2024-;Symbioz:2024-;Talisman:2015-2022;Trafic:1990-;Twingo:1993-;Twizy:2012-2023;Vel Satis:2002-2009;Wind:2010-2013;Zoé:2012-2024',
   'Rolls-Royce': 'Cullinan:2018-;Dawn:2015-2023;Ghost:2010-;Phantom:2003-;Spectre:2023-;Wraith:2013-2023',
   'Rover': '200:1990-1999;25:1999-2005;400:1990-1999;45:1999-2005;600:1993-1999;75:1998-2005;Streetwise:2003-2005',
@@ -66,13 +69,13 @@ const CATALOG: Record<string, string> = {
   'Seat': 'Alhambra:1996-2020;Altea:2004-2015;Arona:2017-;Arosa:1997-2004;Ateca:2016-;Cordoba:1993-2009;Exeo:2009-2013;Ibiza:1990-;Leon:1999-;Mii:2011-2021;Tarraco:2018-2024;Toledo:1991-2019',
   'Skoda': 'Citigo:2011-2020;Elroq:2025-;Enyaq:2021-;Fabia:1999-;Felicia:1994-2001;Kamiq:2019-;Karoq:2017-;Kodiaq:2016-;Octavia:1996-;Rapid:2012-2019;Roomster:2006-2015;Scala:2019-;Superb:2001-;Yeti:2009-2017',
   'Smart': '#1:2022-;#3:2023-;#5:2025-;Crossblade:2002-2003;ForFour:2004-2021;ForTwo:1998-2024;Roadster:2003-2006',
-  'SsangYong / KGM': 'Actyon:2006-;Korando:1996-;Kyron:2005-2011;Musso:1993-;Rexton:2001-;Rodius:2004-2019;Tivoli:2015-;Torres:2022-;XLV:2016-2020',
+  'SsangYong': 'Actyon:2006-;Korando:1996-;Kyron:2005-2011;Musso:1993-;Rexton:2001-;Rodius:2004-2019;Tivoli:2015-;Torres:2022-;XLV:2016-2020',
   'Subaru': 'BRZ:2012-2020;Crosstrek:2023-;Forester:1997-;Impreza:1992-2023;Justy:1990-2011;Legacy:1990-2014;Levorg:2015-2021;Outback:1999-2025;Solterra:2022-;Trezia:2011-2014;Tribeca:2006-2014;WRX STI:2014-2018;XV:2012-2023',
   'Suzuki': 'Across:2020-;Alto:1990-2014;Baleno:1995-2019;Celerio:2014-2021;e Vitara:2025-;Grand Vitara:1998-2015;Ignis:2000-;Jimny:1998-;Kizashi:2010-2015;Liana:2001-2007;S-Cross:2013-;Samurai:1990-2004;Splash:2008-2014;Swace:2020-;Swift:1990-;SX4:2006-2014;Vitara:1990-;Wagon R+:1997-2008',
   'Tesla': 'Cybertruck:2023-;Model 3:2019-;Model S:2013-2025;Model X:2016-2025;Model Y:2021-;Roadster:2009-2012',
   'Toyota': 'Auris:2007-2018;Avensis:1997-2018;Aygo:2005-2021;Aygo X:2022-;bZ4X:2022-;C-HR:2016-;Camry:1990-2024;Carina:1990-1997;Celica:1990-2005;Corolla:1990-;Corolla Cross:2022-;Corolla Verso:2001-2009;GR Yaris:2020-;GR86:2022-2024;GT86:2012-2020;Hilux:1990-;iQ:2009-2014;Land Cruiser:1990-;Mirai:2015-;MR2:1990-2005;Picnic:1996-2001;Previa:1990-2005;Prius:2000-;Prius+:2012-2020;Proace:2013-;Proace City:2020-;RAV4:1994-;Starlet:1990-1999;Supra:1990-;Urban Cruiser:2009-;Verso:2009-2018;Verso-S:2011-2016;Yaris:1999-;Yaris Cross:2021-',
   'Volkswagen': 'Amarok:2010-;Arteon:2017-2024;Beetle:2011-2019;Bora:1998-2005;Caddy:1995-;California:1990-;Caravelle:1990-;CC:2008-2017;Corrado:1990-1995;Crafter:2006-;Eos:2006-2015;Fox:2005-2011;Golf:1990-;Golf Plus:2005-2014;Golf Sportsvan:2014-2020;ID. Buzz:2022-;ID.3:2020-;ID.4:2021-;ID.5:2022-;ID.7:2023-;Jetta:1990-2018;Lupo:1998-2005;Multivan:1990-;New Beetle:1998-2010;Passat:1990-;Phaeton:2002-2016;Polo:1990-;Scirocco:1990-2017;Sharan:1995-2022;T-Cross:2019-;T-Roc:2017-;Taigo:2021-;Tayron:2025-;Tiguan:2007-;Tiguan Allspace:2017-2024;Touareg:2002-;Touran:2003-;Transporter:1990-;up!:2011-2023;Vento:1992-1998',
-  'Volvo': '240:1990-1993;440/460/480:1990-1997;740/760:1990-1992;850:1991-1997;940/960:1990-1998;C30:2006-2013;C40:2021-2025;C70:1997-2013;EC40:2024-;EX30:2023-;EX40:2024-;EX90:2024-;S40:1995-2012;S60:2000-2024;S70:1996-2000;S80:1998-2016;S90:1996-;V40:1995-2019;V50:2004-2012;V60:2010-;V70:1996-2016;V90:1996-;XC40:2017-;XC60:2008-;XC70:2000-2016;XC90:2002-',
+  'Volvo': '240:1990-1993;850:1991-1997;C30:2006-2013;C40:2021-2025;C70:1997-2013;EC40:2024-;EX30:2023-;EX40:2024-;EX90:2024-;S40:1995-2012;S60:2000-2024;S70:1996-2000;S80:1998-2016;S90:1996-;V40:1995-2019;V50:2004-2012;V60:2010-;V70:1996-2016;V90:1996-;XC40:2017-;XC60:2008-;XC70:2000-2016;XC90:2002-',
   'Xpeng': 'G6:2024-;G9:2023-;P7:2023-',
 }
 
@@ -85,11 +88,30 @@ const parse = (entry: string): CatalogModel => {
   return { name: entry.slice(0, cut), from: Number(from), to: to ? Number(to) : null }
 }
 
-export const MAKES: readonly string[] = Object.keys(CATALOG)
+const entries = (list?: string) => (list ?? '').split(';').filter(Boolean).map(parse)
 
 const byName = new Intl.Collator('fr', { numeric: true })
+export const MAKES: readonly string[] = [...new Set([...Object.keys(CATALOG), ...Object.keys(WORLD)])].sort(byName.compare)
+
+/** The makes seen on most European forecourts, offered first: the whole list is long on a phone. */
+export const COMMON_MAKES: readonly string[] = ['Audi', 'BMW', 'Citroën', 'Dacia', 'Fiat', 'Ford', 'Hyundai', 'Kia', 'Mercedes-Benz', 'Mini', 'Nissan', 'Opel', 'Peugeot', 'Renault', 'Seat', 'Skoda', 'Tesla', 'Toyota', 'Volkswagen', 'Volvo']
+
+/** Both lists in one, by name: a car sold longer elsewhere keeps its widest range. */
 export function modelsOf(make: string): CatalogModel[] {
-  return (CATALOG[make] ?? []).toString().split(';').filter(Boolean).map(parse).sort((a, b) => byName.compare(a.name, b.name))
+  if (!MAKES.includes(make)) return []
+  const models = new Map<string, CatalogModel>()
+  for (const m of [...entries(CATALOG[make]), ...entries(WORLD[make])]) {
+    const known = models.get(m.name)
+    models.set(m.name, !known ? m : { name: m.name, from: Math.min(known.from, m.from), to: known.to === null || m.to === null ? null : Math.max(known.to, m.to) })
+  }
+  return [...models.values()].sort((a, b) => byName.compare(a.name, b.name))
+}
+
+/** Every other year since 1990, most recent first: the ranges above are written by hand, and a wrong
+ *  one must not keep a dealer from giving the true year of his car. */
+export function otherYears(make: string, model: string, now = new Date().getFullYear()): number[] {
+  const known = new Set(yearsOf(make, model, now))
+  return Array.from({ length: now + 2 - FIRST_YEAR }, (_, i) => now + 1 - i).filter(y => !known.has(y))
 }
 
 /** The years to offer, most recent first. A car first registered the year after its last on sale is

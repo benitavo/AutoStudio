@@ -17,7 +17,7 @@ import { proposeOrder, viewOf, type ViewKind } from '@/lib/presentation-video/sc
 import { displayPhone } from '@/lib/phone'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { cn } from '@/lib/utils'
-import { MAKES, modelsOf, OTHER, yearsOf } from '@/lib/vehicle-catalog'
+import { MAKES, modelsOf, OTHER } from '@/lib/vehicle-catalog'
 import { formatMileage, formatPrice, LIMITS, STATUSES, TRUST_POINTS, type Status } from '@/lib/vehicles'
 import { ANNOUNCEMENTS, StatusPicture, type Announcement } from './StatusPicture'
 
@@ -49,7 +49,7 @@ const FAILED = trKey('Une erreur est survenue. Réessayez.')
 function toChoice(car: Pick<Car, 'make' | 'model' | 'year'>): CarChoice {
   const { make, model, year } = car
   if (make && !MAKES.includes(make)) return { make: OTHER, otherMake: make, model: '', otherModel: model, year }
-  const listed = modelsOf(make).some(m => m.name === model) && (!year || yearsOf(make, model).includes(Number(year)))
+  const listed = modelsOf(make).some(m => m.name === model)
   return { make, otherMake: '', year, ...(listed ? { model, otherModel: '' } : { model: OTHER, otherModel: model }) }
 }
 
