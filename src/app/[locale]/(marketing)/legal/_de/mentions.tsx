@@ -1,6 +1,7 @@
 // The German translation of ../mentions/page.tsx: any change to the French text goes here too.
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/site-config'
+import { VAT_DE } from './vat'
 
 export default function ImpressumDe() {
   return (
@@ -11,7 +12,7 @@ export default function ImpressumDe() {
           {LEGAL_ENTITY.ownerName && <>, betrieben von {LEGAL_ENTITY.ownerName}</>}
         </p>
         {LEGAL_ENTITY.taxId && <p>Steuernummer (NIF): {LEGAL_ENTITY.taxId}</p>}
-        {LEGAL_ENTITY.vat && <p>Umsatzsteuer: {LEGAL_ENTITY.vat}</p>}
+        {VAT_DE && <p>Umsatzsteuer: {VAT_DE}</p>}
         {LEGAL_ENTITY.publicationDirector && <p>Verantwortlich für den Inhalt: {LEGAL_ENTITY.publicationDirector}</p>}
       </LegalSection>
 

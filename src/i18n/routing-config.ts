@@ -3,7 +3,7 @@ import { defineRouting } from 'next-intl/routing'
 // French at the root, the other languages under their prefix (/en, /es, /pt, /it, /de). Translated:
 // the home page, the pricing, sign-up and sign-in, the app, the blog and the photo guides (each
 // language has its own articles, content/blog/<locale> and content/guides/<locale>). The legal
-// pages exist in French and German. The other inner pages are written in French only: their prefixed
+// pages and the contact page exist in French and German. The other inner pages are written in French only: their prefixed
 // URLs redirect to the French page (middleware.ts).
 // /de existed once, untranslated, and redirected for good until 2026-12-28, when it was written.
 export const routing = defineRouting({
@@ -33,12 +33,12 @@ export const TRANSLATED_PATHS: readonly string[] = ['/', '/pricing']
  */
 export const TRANSLATED_SECTIONS: readonly string[] = ['/blog', '/guides']
 
-/** The legal pages, and the languages they are written in besides French. */
-const LEGAL_LOCALES: readonly Locale[] = ['de']
+/** Pages written in French and German only: the contact page and the legal ones. */
+const inGermanToo = (path: string) => path === '/contact' || path.startsWith('/legal/')
 
 /** Whether a page (path without the language prefix) is served in this language, French aside. */
 export function isTranslatedPath(path: string, locale: Locale): boolean {
-  if (path.startsWith('/legal/')) return LEGAL_LOCALES.includes(locale)
+  if (inGermanToo(path)) return locale === 'de'
   return TRANSLATED_PATHS.includes(path) || TRANSLATED_SECTIONS.some(s => path === s || path.startsWith(`${s}/`))
 }
 
@@ -48,9 +48,9 @@ export function splitLocale(pathname: string): [Locale, string] {
   return m ? [m[1] as Locale, pathname.slice(m[0].length) || '/'] : ['fr', pathname]
 }
 
-/** A legal page in this language, or the French one. */
-export function legalPath(path: string, locale: Locale): string {
-  return LEGAL_LOCALES.includes(locale) ? localizedPath(path, locale) : path
+/** The contact page or a legal one, in this language if it is written in it, else in French. */
+export function writtenPath(path: string, locale: Locale): string {
+  return isTranslatedPath(path, locale) ? localizedPath(path, locale) : path
 }
 
 export function localizedPath(path: string, locale: Locale): string {

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { AlertTriangle, ArrowLeft, LifeBuoy } from 'lucide-react'
 import { useTr } from '@/i18n/tr'
+import { writtenPath } from '@/i18n/routing-config'
 
 export default function AuthErrorPage() {
   return (
@@ -47,7 +48,7 @@ function ErrorContent() {
           {tr('Retour à la connexion')}
         </Link>
         <Link
-          href="/contact"
+          href={writtenPath('/contact', tr.locale)}
           className="text-xs text-as-muted hover:text-as-ink py-2 inline-flex items-center justify-center gap-1.5"
         >
           <LifeBuoy className="w-3.5 h-3.5" strokeWidth={1.75} />

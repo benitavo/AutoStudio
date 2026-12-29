@@ -2,6 +2,7 @@
 import { Link } from '@/i18n/routing'
 import { LegalPageLayout, LegalSection } from '@/components/legal/LegalPageLayout'
 import { CONTACT_EMAIL, LEGAL_ENTITY } from '@/lib/site-config'
+import { VAT_DE } from './vat'
 
 export default function TermsDe() {
   return (
@@ -12,7 +13,7 @@ export default function TermsDe() {
           {LEGAL_ENTITY.ownerName && <> ({LEGAL_ENTITY.ownerName})</>}.
         </p>
         {LEGAL_ENTITY.taxId && <p>Steuernummer (NIF): {LEGAL_ENTITY.taxId}</p>}
-        {LEGAL_ENTITY.vat && <p>Umsatzsteuer: {LEGAL_ENTITY.vat}</p>}
+        {VAT_DE && <p>Umsatzsteuer: {VAT_DE}</p>}
         <p>
           <strong>Anschrift:</strong><br />
           {LEGAL_ENTITY.address.map((line, i) => <span key={i}>{line.replace('Lisbonne', 'Lissabon')}<br /></span>)}

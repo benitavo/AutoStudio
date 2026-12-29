@@ -4,7 +4,7 @@ import { getGuide } from '@/lib/guide'
 import { getPublishedGuides, guidePath, guideTranslations } from '@/lib/guides'
 import { localeAlternates } from '@/lib/seo'
 import { alternatesFor, sectionAlternates } from '@/lib/content-seo'
-import { routing, TRANSLATED_PATHS } from '@/i18n/routing-config'
+import { isTranslatedPath, routing, TRANSLATED_PATHS } from '@/i18n/routing-config'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = routing.locales.flatMap((l) => getAllArticles(l))
@@ -40,8 +40,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         alternates: { languages: localeAlternates(path, l).languages },
       })),
     ),
-    // The legal pages also exist in German.
-    ...marketingPages.filter((p) => p.path.startsWith('/legal/')).map((p) => {
+    // The contact page and the legal ones also exist in German.
+    ...marketingPages.filter((p) => isTranslatedPath(p.path, 'de') && !TRANSLATED_PATHS.includes(p.path)).map((p) => {
       const alt = alternatesFor('de', { fr: p.path, de: p.path })
       return { url: alt.canonical as string, changeFrequency: p.changeFrequency, priority: p.priority, alternates: languagesOf(alt) }
     }),
@@ -60,7 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}${page.path}`,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
-      alternates: page.path.startsWith('/legal/') ? languagesOf(alternatesFor('fr', { fr: page.path, de: page.path })) : undefined,
+      alternates: isTranslatedPath(page.path, 'de') && !TRANSLATED_PATHS.includes(page.path) ? languagesOf(alternatesFor('fr', { fr: page.path, de: page.path })) : undefined,
     })),
     ...articles.map((article) => ({
       url: `${SITE_URL}${articlePath(article)}`,
