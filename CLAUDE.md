@@ -205,6 +205,8 @@ y redirige.
 - Crédits portés par le **Workspace** : `monthlyCredits` (dépensés d'abord) + `bonusCredits`
   (packs). Tout mouvement passe par `credits.ts` ou `fulfillment.ts` et crée une `CreditTransaction`.
 - Coûts et allocations dans `AiFeature` et `PricingConfig` (page admin) : jamais en dur.
+- Prix « par voiture » du site (cartes, packs, comparatif, FAQ) : calculé sur 5 photos par voiture
+  (`PHOTOS_PER_CAR`, `pricePerCar`, `plan-price.ts`), forfait entièrement utilisé.
 - `fulfillment.ts` est le **seul** endroit qui accorde un plan ou des crédits payés, idempotent
   (colonne unique `fulfillmentKey`), appelé par le webhook ET par `/api/billing/fulfill` au retour
   de Stripe.
