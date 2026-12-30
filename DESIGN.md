@@ -64,9 +64,9 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 ## Composants croquis (`src/components/croquis/`)
 
 - `HandArrow` : flèche au stylo, dans quatre directions, décorative (`aria-hidden`).
-- Chemin des étapes (`Journey`, `#parcours` de l'accueil, 30/12/2026), d'après la disposition des
-  étapes de videotour.ai : images à gauche et à droite en alternance, étiquette « Étape n »,
-  reliées par un trait en tirets ambre ; en une colonne et des flèches au stylo sur téléphone.
+- Chemin des étapes (`Journey`, `#parcours` de l'accueil, 30/12/2026) : la vidéo d'un côté, les cinq
+  étapes de l'autre, une petite image et une ou deux phrases chacune, reliées par un trait en tirets
+  ambre, comme videotour.ai relie les siennes. Volontairement court.
 - `HeroPhotoDrop` : la zone de dépôt du haut de l'accueil.
   - La photo est vérifiée (`validatePhotoFile`, 20 Mo au plus) puis gardée dans le navigateur
     (`pending-upload.ts`, IndexedDB, 24 h, lue une fois).

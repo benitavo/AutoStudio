@@ -70,19 +70,10 @@ test('accueil : la zone de dépôt et l’essai sans photo sont visibles dès l�
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Créer votre compte')
 })
 
-test('accueil : l’encadré « Ce que VirtuAuto vérifie » ne cite que de vraies vérifications', async ({ page }) => {
-  await page.goto('/')
-  // What the render route really checks before any credit: a car on the photo (photo check),
-  // its angle (the same reading), and the file's real image format. The framing is imposed on the
-  // render (nearest aspect ratio), not checked.
-  const box = page.getByRole('list', { name: 'Ce que VirtuAuto vérifie' })
-  await expect(box.getByRole('listitem')).toHaveText([/bien une voiture/, /L’angle de la voiture/, /bien une photo/])
-})
-
 test('les notes sont dans la police du site, en vraie italique, sur le site comme à la connexion', async ({ page }) => {
   // Inter, the site's text font, in italic (14/12/2026: the felt marker was judged ugly). The italic
   // face must really load: without it the browser slants the upright letters itself.
-  for (const [path, note] of [['/', '#verifications'], ['/signin', 'aside span']] as const) {
+  for (const [path, note] of [['/', '#parcours figcaption'], ['/signin', 'aside span']] as const) {
     await page.goto(path)
     const el = page.locator(note).first()
     const style = await el.evaluate(n => ({ family: getComputedStyle(n).fontFamily, style: getComputedStyle(n).fontStyle }))
@@ -101,15 +92,16 @@ test('les notes sont dans la police du site, en vraie italique, sur le site comm
 test('accueil : le chemin des étapes, avec la vidéo récapitulative en français', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('#photos-guidees, #annote-title')).toHaveCount(0)
-  await expect(page.locator('#video, #retouche, #votre-fond, #lot')).toHaveCount(0)
+  await expect(page.locator('#comment-ca-marche, #video, #retouche, #votre-fond, #lot')).toHaveCount(0)
   await expect(page.locator('#parcours ol h3')).toHaveText(['14 photos guidées', 'Un décor de concession', 'La retouche en une phrase', 'Votre logo', 'La vidéo de vente'])
   const video = page.locator('#parcours figure video')
   await video.scrollIntoViewIfNeeded()
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true)
-  // The recap's texts are in the picture: the other languages show the path without it.
+  await expect(video).toHaveAttribute('src', '/features/video/recap-fr.mp4')
+  // The recap's texts are in the picture: the other languages show their own example video instead.
   await page.goto('/en')
   await expect(page.locator('#parcours ol h3')).toHaveCount(5)
-  await expect(page.locator('#parcours figure video')).toHaveCount(0)
+  await expect(page.locator('#parcours figure video')).toHaveAttribute('src', '/features/video/presentation-en.mp4')
 })
 
 test('accueil : le comparateur du haut se pilote au clavier', async ({ page }) => {
