@@ -105,6 +105,9 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 - Le bandeau d'appel des pages (`CtaBand`) est en encre, collé au pied de page par un filet.
 - Pages de connexion : formulaire sur le papier, à droite un vrai rendu avec sa photo d'origine
   et une légende en italique.
+- Menu des langues (`LanguageSelect`, 30/12/2026) : dessiné par le site, jamais la liste native du
+  système. Clair sur le papier, encre sur les bandes sombres (`dark`), code seul dans l'en-tête
+  (`compact`), coche ambre sur la langue en cours ; il s'ouvre vers le haut quand la place manque.
 - Boutons `.btn` hauts d'au moins 44 px ; focus visible partout (encre sur le papier, sable sur
   l'encre).
 - Scroll natif. Le défilement doux ne sert qu'aux ancres et il est coupé en
