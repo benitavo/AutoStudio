@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { trKey } from '@/i18n/tr-core'
+import { getTr } from '@/i18n/tr.server'
+import { routing, type Locale } from '@/i18n/routing-config'
 import { trackServerEvent, captureServerException } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { decorName } from '@/lib/carBackgrounds'
@@ -18,12 +20,15 @@ import {
   PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE, PRESENTATION_TOOL, splitSentences, TimelineTooLongError,
 } from '@/lib/presentation-video/plan'
 import { renderPresentationVideo, type Brand } from '@/lib/presentation-video/render.server'
+import { DEFAULT_TEMPLATE, isVideoTemplate, readSettings, SHEET_SECONDS, sheetOf, type ShotSettings } from '@/lib/presentation-video/signature'
+import { renderSignatureVideo } from '@/lib/presentation-video/signature.server'
 import { isVideoView, sceneOf, type ViewKind } from '@/lib/presentation-video/scenario'
 import { readVehicle } from '@/lib/presentation-video/vehicle-text.server'
 import { readAloud, VoiceFailedError } from '@/lib/presentation-video/voice.server'
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
 import { isSuperuserAccount } from '@/lib/superusers'
+import { formatPrice, MAX_PRICE, wholeNumber } from '@/lib/vehicles'
 import { vehicleIn } from '@/lib/vehicles.server'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 
@@ -55,7 +60,7 @@ async function store(file: Buffer, mimeType: string, name: string): Promise<stri
 }
 
 /** A line of the scenario as the form sends it: the picture, the view the dealer gave it, its sentences. */
-interface AskedLine { photoId: string; view: string | null; text: string }
+interface AskedLine { photoId: string; view: string | null; text: string; settings: ShotSettings }
 
 /**
  * The scenario of a request. The form sends one line per picture; a page opened before it did sends
@@ -64,9 +69,9 @@ interface AskedLine { photoId: string; view: string | null; text: string }
 function readLines(body: Record<string, unknown> | null): AskedLine[] | null {
   if (Array.isArray(body?.lines)) {
     const lines = body.lines.map((l: unknown) => {
-      const { photoId, view, text } = (l ?? {}) as Record<string, unknown>
+      const { photoId, view, text, settings } = (l ?? {}) as Record<string, unknown>
       return typeof photoId === 'string' && (text === undefined || typeof text === 'string')
-        ? { photoId, view: typeof view === 'string' ? view : null, text: (text as string | undefined)?.trim() ?? '' }
+        ? { photoId, view: typeof view === 'string' ? view : null, text: (text as string | undefined)?.trim() ?? '', settings: readSettings(settings) }
         : null
     })
     return lines.every(Boolean) ? lines as AskedLine[] : null
@@ -77,6 +82,7 @@ function readLines(body: Record<string, unknown> | null): AskedLine[] | null {
   return ids.map((photoId, i) => ({
     photoId,
     view: null,
+    settings: readSettings(null),
     text: sentences.slice(Math.floor((i * sentences.length) / ids.length), Math.floor(((i + 1) * sentences.length) / ids.length)).join(' '),
   }))
 }
@@ -108,6 +114,16 @@ export async function POST(req: NextRequest) {
   const camera = isCameraStyle(body?.camera) ? body.camera : DEFAULT_CAMERA
   const voice = withText && body?.voice !== false
   const vehicle = readVehicle(body?.vehicle)
+  // The film asked for: the report, or the signature one with the choices only it has.
+  const template = isVideoTemplate(body?.template) ? body.template : DEFAULT_TEMPLATE
+  const signature = template === 'signature'
+  const captions = body?.captions !== false
+  const showMileage = body?.showMileage !== false
+  const price = wholeNumber(body?.price ?? null)
+  if (signature && (price === undefined || (price !== null && price > MAX_PRICE))) return refuse(trKey('Le prix n’est pas valide.'))
+  // Words that are neither written nor said would be paid for nothing.
+  if (signature && withText && !captions && !voice) return refuse(trKey('Gardez les sous-titres ou la voix, ou retirez le texte.'))
+  const closing = body?.sheet !== false
 
   const found = await db.photo.findMany({
     where: { id: { in: asked.map(l => l.photoId) }, status: 'ENHANCED', workspace: { members: { some: { userId } } } },
@@ -149,7 +165,7 @@ export async function POST(req: NextRequest) {
   const [verified, isSuperuser, workspace, kit] = await Promise.all([
     isEmailVerified(userId),
     isSuperuserAccount(session.user),
-    db.workspace.findUniqueOrThrow({ where: { id: workspaceId }, select: { plan: true } }),
+    db.workspace.findUniqueOrThrow({ where: { id: workspaceId }, select: { plan: true, publicPhone: true } }),
     getDefaultBrandKit(workspaceId),
   ])
   if (!verified) {
@@ -159,8 +175,11 @@ export async function POST(req: NextRequest) {
   // own (a workspace is first named after the person who opened it).
   const cardName = kit.businessName && kit.businessName !== 'My Workspace' && kit.businessName !== session.user.name ? kit.businessName : ''
   const card = !!kit.logoUrl
+  const withSheet = signature && closing && (!!vehicle || card)
+  const cardSeconds = signature ? (withSheet ? SHEET_SECONDS : 0) : card
+  const holds = signature ? asked.map(l => l.settings.hold) : undefined
   // Clearly too long, before anything is paid: the real voice decides afterwards.
-  if (withText && isTooLong(sentences, card)) return refuse(trKey('Ce texte dure plus de 35 secondes. Raccourcissez-le.'))
+  if ((withText || holds?.some(Boolean)) && isTooLong(sentences, cardSeconds, holds)) return refuse(trKey('Ce texte dure plus de 35 secondes. Raccourcissez-le.'))
 
   const analytics = { userId, email: session.user.email ?? null, plan: workspace.plan, workspaceId }
   let deduction: DeductResult | null = null
@@ -218,8 +237,21 @@ export async function POST(req: NextRequest) {
       card ? loadFile(kit.logoUrl!).catch(() => null) : null,
     ])
     const brand: Brand | null = card && (logo || cardName) ? { logo, name: cardName } : null
-    const film = await renderPresentationVideo({
-      pictures: files.map((image, i) => ({ image, scene: { ...sceneOf({ view: views[i], kind: kinds[i] }), kind: kinds[i] }, box: boxes[i] })),
+    const pictures = files.map((image, i) => ({ image, scene: { ...sceneOf({ view: views[i], kind: kinds[i] }), kind: kinds[i] }, box: boxes[i] }))
+    const drawSignature = async () => {
+      const tr = await getTr(routing.locales.includes(body?.locale as Locale) ? body!.locale as Locale : 'fr')
+      return renderSignatureVideo({
+        pictures, lines: sentences, format, music, voice: spoken, captions,
+        car: vehicle,
+        settings: asked.map(l => l.settings),
+        brand: closing ? brand : null,
+        sheet: !withSheet ? null : vehicle
+          ? sheetOf(vehicle, { year: tr('Année'), mileage: tr('Kilométrage'), engine: tr('Motorisation'), more: tr('Points forts') }, { price: price ? formatPrice(price, tr) : null, contact: workspace.publicPhone, showMileage })
+          : { title: cardName, rows: [], price: null, contact: workspace.publicPhone },
+      }, stop.signal)
+    }
+    const film = signature ? await drawSignature() : await renderPresentationVideo({
+      pictures,
       lines: sentences,
       format,
       music,
@@ -243,10 +275,11 @@ export async function POST(req: NextRequest) {
         enhancedUrl, thumbnailUrl, status: 'ENHANCED', processingMs, width: film.width, height: film.height, sizeBytes: film.video.length,
         generationInput: {
           photoIds: photos.map(p => p.id),
-          lines: photos.map((p, i) => ({ photoId: p.id, view: views[i], kind: kinds[i], sentences: sentences[i], carFound: kinds[i] === 'exterior' ? !!boxes[i] : null })),
+          lines: photos.map((p, i) => ({ photoId: p.id, view: views[i], kind: kinds[i], sentences: sentences[i], carFound: kinds[i] === 'exterior' ? !!boxes[i] : null, ...(signature ? { settings: asked[i].settings } : {}) })),
           format, seconds: film.timeline.seconds, tempo: film.timeline.tempo, card: !!brand, music, camera, voice,
           vehicle: vehicle ? { ...vehicle } : null,
           textPaid: withText || !!correcting?.textPaid,
+          ...(signature ? { template, captions, showMileage, sheet: closing, price: price ?? null } : {}),
           ...(correcting ? { correctionOf: correcting.rootId } : {}),
         },
       },

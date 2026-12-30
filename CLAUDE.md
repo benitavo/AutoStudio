@@ -54,6 +54,7 @@ y redirige.
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, 7 vues d'intérieur, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
 | `npm run check:presentation-video` | vidéo de présentation : 20 à 35 s, une phrase par image dans l'ordre d'un essai (images absentes sautées, une seule image, sans texte), champs du vendeur nettoyés et jamais pris pour une consigne, image changée sur les fins de phrase mesurées dans la voix (pièges : respirations, chiffres), deux lignes au plus sans ponctuation en début de ligne, texte jamais sur la voiture ni sous les boutons des réseaux, voiture entière dans le cadre, listes de véhicules, puis une vraie vidéo par format, avec et sans musique (ffmpeg, sans réseau) |
+| `npm run check:signature-video` | montage plein écran : réglages reçus nettoyés, voiture entière et jamais sous les mots quel que soit le format, champ vide absent de la fiche, puis un vrai film par format, dont un en décor clair (ffmpeg, sans réseau, environ 45 s) |
 | `npm run check:vehicle-catalog` | liste des voitures vendues depuis 1990 : format, doublons, une voiture témoin par marché, toute année possible |
 | `npm run check:vehicles` | « Mon parc » : champs de la fiche, prix barré, textes tirés de la fiche, chiffres inventés refusés, corrections gratuites d'une vidéo |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
@@ -127,6 +128,13 @@ y redirige.
     est une `Photo` marquée `presentation_video`. ffmpeg, la police et la musique sont joints à la
     fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
     sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
+    Montage « plein écran » (`/app/video/studio`, prototype du 30/12/2026, `template: 'signature'` de la
+    même route, même prix) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
+    `signature.server.ts` (dessin). La voiture remplit l'écran, ses bords prolongés jusqu'à un fond uni ;
+    une annotation suit un détail que le client a touché, puis la caméra s'en approche ; fiche finale de
+    4 s avec prix, kilométrage, logo et téléphone, chaque champ vide absent. Même minutage et même voix
+    que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Exemple :
+    `scripts/marketing/signature_demo.ts`. 10 images : 82 s de calcul sur un cœur.
   - `vehicle-catalog.ts` (marché européen) et `vehicle-catalog-world.ts` (reste du monde, 29/12/2026),
     fusionnés par `modelsOf` : marques, modèles et années depuis 1990, écrits à la main, sans service
     payant. Un modèle oublié s'ajoute sur une ligne ; « Autre marque », « Autre modèle » et « Autres

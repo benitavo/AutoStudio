@@ -32,6 +32,7 @@
     "check:stripe-customer": "tsx scripts/check-stripe-customer.ts",
     "check:translations": "tsx scripts/check-translations.ts",
     "check:presentation-video": "tsx scripts/check-presentation-video.ts",
+    "check:signature-video": "tsx scripts/check-signature-video.ts",
     "check:content": "tsx scripts/check-content.ts",
     "check:vehicle-catalog": "tsx scripts/check-vehicle-catalog.ts",
     "check:vehicles": "tsx scripts/check-vehicles.ts"

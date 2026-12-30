@@ -54,6 +54,11 @@ export default defineConfig({
       testMatch: /video\.spec\.ts/,
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
     },
+    {
+      name: 'studio',
+      testMatch: /studio\.spec\.ts/,
+      use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
+    },
     { name: 'depot', testMatch: /depot\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
   ],
 })

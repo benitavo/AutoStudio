@@ -177,6 +177,14 @@ export class TimelineTooLongError extends Error {
   constructor(readonly seconds: number) { super(`timeline too long: ${seconds.toFixed(1)} s`) }
 }
 
+export interface TimelineOptions {
+  spoken?: SpokenText
+  /** An end card, of END_CARD_SECONDS or of this many seconds. */
+  card?: boolean | number
+  /** The least time the dealer asked for on each picture, in seconds; null or absent: as needed. */
+  holds?: readonly (number | null)[]
+}
+
 /**
  * The shots, one per picture, in the order of `lines` (each picture's sentences). With a voice, each
  * picture lasts as long as its sentences take to say, and the picture changes in the pause after its
@@ -184,9 +192,10 @@ export class TimelineTooLongError extends Error {
  * without text the pictures share the time evenly. 20 to 35 seconds in all, 2 at least per picture.
  * Throws TimelineTooLongError when even a faster voice does not fit.
  */
-export function buildTimeline(lines: readonly (readonly string[])[], options: { spoken?: SpokenText; card?: boolean } = {}): Timeline {
+export function buildTimeline(lines: readonly (readonly string[])[], options: TimelineOptions = {}): Timeline {
   const count = lines.length
-  const card = options.card ? END_CARD_SECONDS : 0
+  const card = typeof options.card === 'number' ? options.card : options.card ? END_CARD_SECONDS : 0
+  const held = (i: number) => options.holds?.[i] ?? 0
   const sentences = lines.flat()
   const silent = sentences.length === 0
 
@@ -205,8 +214,8 @@ export function buildTimeline(lines: readonly (readonly string[])[], options: { 
   const speechOf = (i: number, tempo: number) => lines[i].length ? (spans[firsts[i] + lines[i].length - 1][1] - spans[firsts[i]][0]) / tempo : 0
   const leadOf = (i: number) => (i === 0 ? VOICE_LEAD : CUT_LEAD)
 
-  const shotsAt = (tempo: number) => lines.map((line, i) => silent ? SILENT_SHOT
-    : line.length ? Math.max(MIN_SHOT_SECONDS, leadOf(i) + speechOf(i, tempo) + BREATH) : MIN_SHOT_SECONDS + 0.5)
+  const shotsAt = (tempo: number) => lines.map((line, i) => Math.max(held(i), silent ? SILENT_SHOT
+    : line.length ? Math.max(MIN_SHOT_SECONDS, leadOf(i) + speechOf(i, tempo) + BREATH) : MIN_SHOT_SECONDS + 0.5))
   const total = (shots: number[]) => shots.reduce((a, b) => a + b, 0) + (silent ? 0 : TAIL) + card
 
   let tempo = 1
@@ -226,7 +235,8 @@ export function buildTimeline(lines: readonly (readonly string[])[], options: { 
   if (silent) {
     // Without text the pictures share the video evenly, 20 to 35 seconds.
     const each = Math.max(MIN_SHOT_SECONDS, Math.min(MAX_SECONDS - card, Math.max(MIN_SECONDS - card, count * SILENT_SHOT)) / count)
-    lengths = lines.map(() => each)
+    if (lines.every((_, i) => !held(i))) lengths = lines.map(() => each)
+    else if (total(lengths) > MAX_SECONDS) throw new TimelineTooLongError(total(lengths))
   }
   // A short text: the music opens a moment longer, the voice breathes between the sentences of a
   // picture, and what is still missing leaves each picture on a while after its own sentences.
@@ -277,9 +287,9 @@ export function buildTimeline(lines: readonly (readonly string[])[], options: { 
  * How a scenario fits the video before its voice exists, for the form and the server's first check:
  * its length, how much faster the voice would be played, and whether even that is not enough.
  */
-export function estimate(lines: readonly (readonly string[])[], card = false): { seconds: number; tempo: number; tooLong: boolean } {
+export function estimate(lines: readonly (readonly string[])[], card: boolean | number = false, holds?: readonly (number | null)[]): { seconds: number; tempo: number; tooLong: boolean } {
   try {
-    const { seconds, tempo } = buildTimeline(lines, { card })
+    const { seconds, tempo } = buildTimeline(lines, { card, holds })
     return { seconds, tempo, tooLong: false }
   } catch (err) {
     if (err instanceof TimelineTooLongError) return { seconds: err.seconds, tempo: MAX_TEMPO, tooLong: true }
@@ -290,8 +300,8 @@ export function estimate(lines: readonly (readonly string[])[], card = false): {
  * Too long even read a little faster: said to the dealer before anything is paid. The estimate is
  * rough, so the server only refuses clearly too much; the real voice decides afterwards.
  */
-export const isTooLong = (lines: readonly (readonly string[])[], card = false) => {
-  const fit = estimate(lines, card)
+export const isTooLong = (lines: readonly (readonly string[])[], card: boolean | number = false, holds?: readonly (number | null)[]) => {
+  const fit = estimate(lines, card, holds)
   return fit.tooLong && fit.seconds > MAX_SECONDS * 1.08
 }
 

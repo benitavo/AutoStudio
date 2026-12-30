@@ -30,7 +30,7 @@ export interface SourcePhoto {
   decor: string | null
 }
 
-interface Props {
+export interface Props {
   userId: string
   photos: SourcePhoto[]
   initialSelection: string[]
@@ -64,7 +64,7 @@ const CAMERAS: { id: CameraStyle; label: string; use: string }[] = [
 ]
 
 export interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string; engine: string; mileage: string; highlights: string }
-const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '', engine: '', mileage: '', highlights: '' }
+export const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '', engine: '', mileage: '', highlights: '' }
 
 /** One picture of the scenario, with the sentence said while it is on screen. */
 export interface Line { photoId: string; view: string | null; kind: ViewKind; text: string }
@@ -77,10 +77,10 @@ interface FirstDraft { userId: string; selected: string[]; format: VideoFormat; 
 
 type Result = { photoId?: string; enhancedUrl?: string; error?: string }
 
-const CARD = 'rounded-2xl border border-as-line bg-white p-5 shadow-sm'
-const FIELD = 'h-11 w-full rounded-xl border border-as-line bg-as-cream px-3 text-base sm:text-sm text-as-ink focus:border-accent-400 focus:bg-white focus:outline-none disabled:opacity-50'
-const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-as-action px-5 py-2.5 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover disabled:cursor-not-allowed disabled:opacity-60'
-const ICON_BUTTON = 'inline-flex h-11 w-11 items-center justify-center rounded-xl border border-as-line text-as-ink hover:bg-as-cream disabled:cursor-not-allowed disabled:opacity-35'
+export const CARD = 'rounded-2xl border border-as-line bg-white p-5 shadow-sm'
+export const FIELD = 'h-11 w-full rounded-xl border border-as-line bg-as-cream px-3 text-base sm:text-sm text-as-ink focus:border-accent-400 focus:bg-white focus:outline-none disabled:opacity-50'
+export const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-as-action px-5 py-2.5 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover disabled:cursor-not-allowed disabled:opacity-60'
+export const ICON_BUTTON = 'inline-flex h-11 w-11 items-center justify-center rounded-xl border border-as-line text-as-ink hover:bg-as-cream disabled:cursor-not-allowed disabled:opacity-35'
 
 /** A car's make and model as the form's lists hold them, or typed under « Autre ». */
 export function toForm(car: { make?: string; model?: string; year?: number | string; engine?: string; mileage?: string; highlights?: string }): Car {
@@ -99,7 +99,7 @@ function shareOut(text: string, count: number): string[] {
   return Array.from({ length: count }, (_, i) => sentences.slice(Math.floor((i * sentences.length) / count), Math.floor(((i + 1) * sentences.length) / count)).join(' '))
 }
 
-function Thumb({ url, className }: { url: string; className?: string }) {
+export function Thumb({ url, className }: { url: string; className?: string }) {
   return (
     <span className={cn('relative block overflow-hidden bg-as-cream', className)}>
       {url.startsWith('data:')
@@ -393,7 +393,10 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     <div className="min-h-screen bg-as-cream pb-24 text-as-ink lg:pb-12">
       <div className="max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
         {stockCar && <Link href={`/app/vehicles/${stockCar.id}`} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-as-amber hover:text-as-ink"><ArrowLeft className="h-4 w-4" />{stockCar.title}</Link>}
-        <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Vidéo de présentation')}</h1>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Vidéo de présentation')}</h1>
+          {!reopened && <Link href={`/app/video/studio${stockCar ? `?vehicle=${stockCar.id}` : lines.length ? `?photos=${lines.map(l => l.photoId).join(',')}` : ''}`} className={PRIMARY}><Clapperboard className="h-4 w-4" />{tr('Essayer le montage plein écran')}</Link>}
+        </div>
         <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Un reportage sur la voiture : chaque image passe avec sa phrase, dite par une voix pendant qu’elle est à l’écran. De 20 à 35 secondes, prête à publier.')}</p>
 
         {video && (

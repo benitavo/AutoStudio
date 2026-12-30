@@ -50,19 +50,19 @@ export interface VideoRequest {
   camera?: CameraStyle
 }
 
-const MUSIC = path.join(process.cwd(), 'src', 'lib', 'presentation-video', 'musique.m4a')
+export const MUSIC = path.join(process.cwd(), 'src', 'lib', 'presentation-video', 'musique.m4a')
 /** Seconds the music takes to fade out at the end. */
-const MUSIC_FADE = 2.5
+export const MUSIC_FADE = 2.5
 /** The music's level while the voice speaks. Measured on the ten-picture QC video (100 ms windows
  *  where the voice is heard): the voice is 15 dB above the music in the middle of them; at 0.4 it
  *  was only 11 dB, and its quieter syllables came close to the music. */
-const MUSIC_UNDER = 0.25
+export const MUSIC_UNDER = 0.25
 /** Text comes and goes in this time. */
 const TEXT_FADE = 0.2
 
-const INK = '#15171A'
-const CREAM = '#F2EFE6'
-const SAND = '#EBCB94'
+export const INK = '#15171A'
+export const CREAM = '#F2EFE6'
+export const SAND = '#EBCB94'
 
 const even = (v: number) => Math.ceil(v / 2) * 2
 const n = (v: number) => v.toFixed(4)
@@ -84,7 +84,7 @@ interface PreparedShot {
  * The part of a picture a shot moves over, at the size it is shown: full resolution at the closest
  * point of the move. Where the camera sees past the picture (a picture shown whole), the ground goes on.
  */
-async function prepareShot(photo: Photo, band: { width: number; height: number }, plan: CameraPlan): Promise<PreparedShot> {
+export async function prepareShot(photo: Photo, band: { width: number; height: number }, plan: CameraPlan): Promise<PreparedShot> {
   const { from, to } = plan
   const scale = band.width / (Math.min(from.width, to.width) * photo.width)
   const width = Math.round(photo.width * scale)
@@ -116,7 +116,7 @@ async function prepareShot(photo: Photo, band: { width: number; height: number }
  * The camera's move as expressions of the frame number, for the four corners of the picture. It
  * starts and stops gently: the share of the way done follows half a cosine (plan.ts, ease).
  */
-function corners({ from, to, width, height }: PreparedShot, band: { width: number; height: number }, frames: number): string {
+export function corners({ from, to, width, height }: PreparedShot, band: { width: number; height: number }, frames: number): string {
   const done = `(1-cos(PI*min(on/${Math.max(1, frames - 1)},1)))/2`
   const move = (a: number, b: number) => (Math.abs(b - a) < 1e-4 ? n(a) : `${n(a)}+${n(b - a)}*${done}`)
   // `perspective` maps the four corners of the whole picture. The camera's rectangle has to land on
@@ -135,7 +135,7 @@ function corners({ from, to, width, height }: PreparedShot, band: { width: numbe
 // Drawn as outlines from the site's own title face (Archivo condensed, src/lib/fonts.ts, here as a
 // static TTF): a server function has no system fonts, and a missing one shows as empty boxes.
 let font: Promise<opentype.Font> | null = null
-function loadFont(): Promise<opentype.Font> {
+export function loadFont(): Promise<opentype.Font> {
   font ??= readFile(path.join(process.cwd(), 'src', 'lib', 'presentation-video', 'archivo-75-bold.ttf'))
     .then(file => opentype.parse(file.buffer.slice(file.byteOffset, file.byteOffset + file.byteLength) as ArrayBuffer))
   font.catch(() => { font = null })
@@ -143,7 +143,7 @@ function loadFont(): Promise<opentype.Font> {
 }
 
 /** Characters the face does not draw (emojis, other alphabets) are left out, not shown as boxes. */
-function drawable(face: opentype.Font, text: string): string {
+export function drawable(face: opentype.Font, text: string): string {
   return [...text.normalize('NFC').replace(/[\u00a0\u202f]/g, ' ')].filter(c => c === ' ' || face.charToGlyphIndex(c) > 0).join('').replace(/ +/g, ' ').trim()
 }
 
@@ -193,12 +193,12 @@ export function runsOf(text: string, names: ReadonlySet<string> = new Set()): Ru
 
 interface Measure { run: (run: Run) => number; space: number }
 
-function measurer(face: opentype.Font, size: number): Measure {
+export function measurer(face: opentype.Font, size: number): Measure {
   const space = face.getAdvanceWidth(' ', size)
   return { space, run: run => run.reduce((sum, p) => sum + (p.space ? space : 0) + face.getAdvanceWidth(p.text, size), 0) }
 }
 
-const lineWidth = (line: Run[], m: Measure) => line.reduce((sum, run, i) => sum + (i ? m.space : 0) + m.run(run), 0)
+export const lineWidth = (line: Run[], m: Measure) => line.reduce((sum, run, i) => sum + (i ? m.space : 0) + m.run(run), 0)
 
 /** One line, or two of balanced length: null when the sentence needs more at this size. */
 export function wrapRuns(runs: Run[], m: Measure, max: number): Run[][] | null {
@@ -269,7 +269,7 @@ async function drawSentence(face: opentype.Font, runs: Run[], layout: Layout, si
 }
 
 /** Capitals spaced out, in sand: the car's name above the sentences, or the dealer's on the card. */
-function spacedPath(face: opentype.Font, text: string, size: number, x: number, baseline: number): { d: string; width: number } {
+export function spacedPath(face: opentype.Font, text: string, size: number, x: number, baseline: number): { d: string; width: number } {
   const tracking = size * 0.08
   let at = x
   const d: string[] = []
@@ -295,52 +295,55 @@ async function drawTitle(face: opentype.Font, title: string, layout: Layout, loc
 }
 
 /**
- * The end card: the dealer's logo and name on the ink ground. A dark logo on a transparent ground
- * would vanish on ink: it is laid on a cream plate.
+ * The dealer's logo ready to be laid on ink, or null when it cannot be read. A dark logo on a
+ * transparent ground would vanish on ink: it is laid on a cream plate.
+ */
+export async function drawLogo(file: Buffer, box: { width: number; height: number }): Promise<{ png: Buffer; width: number; height: number } | null> {
+  try {
+    const own = await sharp(file).rotate().metadata()
+    const turned = (own.orientation ?? 1) >= 5
+    const [ownWidth, ownHeight] = turned ? [own.height ?? 0, own.width ?? 0] : [own.width ?? 0, own.height ?? 0]
+    // Twice its own size at most: a small logo enlarged further turns soft.
+    const fit = Math.min(box.width / ownWidth, box.height / ownHeight, 2)
+    const fitted = await sharp(file).rotate().resize(Math.max(1, Math.round(ownWidth * fit)), Math.max(1, Math.round(ownHeight * fit)), { fit: 'fill' }).ensureAlpha().png().toBuffer({ resolveWithObject: true })
+    const { data: pixels, info } = await sharp(fitted.data).resize(48, 48, { fit: 'fill' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    let [light, weight, clear] = [0, 0, 0]
+    for (let i = 0; i < info.width * info.height; i++) {
+      const [r, g, b, a] = [pixels[i * 4], pixels[i * 4 + 1], pixels[i * 4 + 2], pixels[i * 4 + 3] / 255]
+      light += a * (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
+      weight += a
+      if (a < 0.5) clear++
+    }
+    const transparent = clear > info.width * info.height * 0.05
+    const dark = weight > 0 && light / weight < 0.45
+    if (transparent && dark) {
+      const padding = Math.round(Math.min(fitted.info.width, fitted.info.height) * 0.18 + 24)
+      const plate = { width: fitted.info.width + 2 * padding, height: fitted.info.height + 2 * padding }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${plate.width}" height="${plate.height}"><rect width="${plate.width}" height="${plate.height}" rx="14" fill="${CREAM}"/></svg>`
+      return { png: await sharp(Buffer.from(svg)).composite([{ input: fitted.data, left: padding, top: padding }]).png().toBuffer(), ...plate }
+    } else if (!transparent) {
+      // An opaque logo keeps its own ground, its corners softened.
+      const { width, height } = fitted.info
+      const mask = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="14" fill="#fff"/></svg>`
+      return { png: await sharp(fitted.data).composite([{ input: Buffer.from(mask), blend: 'dest-in' }]).png().toBuffer(), width, height }
+    } else {
+      return { png: fitted.data, width: fitted.info.width, height: fitted.info.height }
+    }
+  } catch {
+    return null
+  }
+}
+
+/**
+ * The end card: the dealer's logo and name on the ink ground.
  */
 async function drawCard(face: opentype.Font, brand: Brand, frame: { width: number; height: number }, format: VideoFormat): Promise<Buffer> {
   const layers: OverlayOptions[] = []
   const centreY = format === 'vertical' ? 840 : frame.height / 2
   const name = drawable(face, brand.name).toLocaleUpperCase()
   let logoHeight = 0
-  let logo: { png: Buffer; width: number; height: number } | null = null
-  if (brand.logo) {
-    try {
-      const own = await sharp(brand.logo).rotate().metadata()
-      const turned = (own.orientation ?? 1) >= 5
-      const [ownWidth, ownHeight] = turned ? [own.height ?? 0, own.width ?? 0] : [own.width ?? 0, own.height ?? 0]
-      // Twice its own size at most: a small logo enlarged further turns soft.
-      const box = format === 'landscape' ? { width: 520, height: 300 } : { width: Math.round(frame.width * 0.5), height: 300 }
-      const fit = Math.min(box.width / ownWidth, box.height / ownHeight, 2)
-      const fitted = await sharp(brand.logo).rotate().resize(Math.max(1, Math.round(ownWidth * fit)), Math.max(1, Math.round(ownHeight * fit)), { fit: 'fill' }).ensureAlpha().png().toBuffer({ resolveWithObject: true })
-      const { data: pixels, info } = await sharp(fitted.data).resize(48, 48, { fit: 'fill' }).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
-      let [light, weight, clear] = [0, 0, 0]
-      for (let i = 0; i < info.width * info.height; i++) {
-        const [r, g, b, a] = [pixels[i * 4], pixels[i * 4 + 1], pixels[i * 4 + 2], pixels[i * 4 + 3] / 255]
-        light += a * (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
-        weight += a
-        if (a < 0.5) clear++
-      }
-      const transparent = clear > info.width * info.height * 0.05
-      const dark = weight > 0 && light / weight < 0.45
-      if (transparent && dark) {
-        const padding = Math.round(Math.min(fitted.info.width, fitted.info.height) * 0.18 + 24)
-        const plate = { width: fitted.info.width + 2 * padding, height: fitted.info.height + 2 * padding }
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${plate.width}" height="${plate.height}"><rect width="${plate.width}" height="${plate.height}" rx="14" fill="${CREAM}"/></svg>`
-        logo = { png: await sharp(Buffer.from(svg)).composite([{ input: fitted.data, left: padding, top: padding }]).png().toBuffer(), ...plate }
-      } else if (!transparent) {
-        // An opaque logo keeps its own ground, its corners softened.
-        const { width, height } = fitted.info
-        const mask = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="14" fill="#fff"/></svg>`
-        logo = { png: await sharp(fitted.data).composite([{ input: Buffer.from(mask), blend: 'dest-in' }]).png().toBuffer(), width, height }
-      } else {
-        logo = { png: fitted.data, width: fitted.info.width, height: fitted.info.height }
-      }
-      logoHeight = logo.height
-    } catch {
-      logo = null
-    }
-  }
+  const logo = brand.logo && await drawLogo(brand.logo, format === 'landscape' ? { width: 520, height: 300 } : { width: Math.round(frame.width * 0.5), height: 300 })
+  if (logo) logoHeight = logo.height
   const nameSize = logo ? (format === 'landscape' ? 40 : 44) : (format === 'landscape' ? 64 : 72)
   const gap = logo && name ? Math.round(nameSize * 1.4) : 0
   const total = logoHeight + gap + (name ? nameSize : 0)
@@ -360,7 +363,7 @@ async function drawCard(face: opentype.Font, brand: Brand, frame: { width: numbe
 
 // ── Sound ───────────────────────────────────────────────────────────────────
 
-function runFfmpeg(args: string[], signal?: AbortSignal): Promise<void> {
+export function runFfmpeg(args: string[], signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = spawn(ffmpeg.path, ['-hide_banner', '-loglevel', 'error', '-y', ...args], { signal, stdio: ['ignore', 'ignore', 'pipe'] })
     let errors = ''
@@ -374,7 +377,7 @@ function runFfmpeg(args: string[], signal?: AbortSignal): Promise<void> {
  * The voice laid on the video's own time: each picture's sentences start just after its cut. The
  * pieces are cut in the pauses of the recording, and softened over a few milliseconds at both ends.
  */
-async function voiceTrack(voice: Voice, timeline: Timeline, dir: string, signal?: AbortSignal): Promise<string> {
+export async function voiceTrack(voice: Voice, timeline: Timeline, dir: string, signal?: AbortSignal): Promise<string> {
   let samples = voice.samples
   if (timeline.tempo > 1.001) {
     // Faster without a higher pitch.

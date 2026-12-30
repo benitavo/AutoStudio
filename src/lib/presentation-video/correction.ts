@@ -9,12 +9,18 @@ export const CORRECTION_DAYS = 14
 
 export interface VideoInput {
   photoIds?: string[]
-  lines?: { photoId: string; view: string | null; kind: 'exterior' | 'interior'; sentences?: string[] }[]
+  lines?: { photoId: string; view: string | null; kind: 'exterior' | 'interior'; sentences?: string[]; settings?: unknown }[]
   format?: string
   music?: boolean
   voice?: boolean
   camera?: string
   vehicle?: Record<string, unknown> | null
+  /** The signature film (signature.ts), and the choices only it has. */
+  template?: string
+  captions?: boolean
+  showMileage?: boolean
+  sheet?: boolean
+  price?: number | null
   /** The first video, when this one corrects it. */
   correctionOf?: string
   /** The text was paid for with the first video, or added since. */

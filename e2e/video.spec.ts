@@ -311,7 +311,7 @@ test('sur un grand écran : deux colonnes, rien ne déborde', async () => {
   expect(await overflow()).toBeLessThanOrEqual(0)
   // The scenario beside the text and the format, not under them.
   const scenario = await page.getByRole('heading', { name: '3. Le scénario' }).boundingBox()
-  const format = await page.getByRole('heading', { name: '4. Le format et le son' }).boundingBox()
+  const format = await page.getByRole('heading', { name: '4. Le format, la caméra et le son' }).boundingBox()
   expect(format!.x).toBeGreaterThan(scenario!.x + 200)
   await shot('video-1440')
   await page.setViewportSize({ width: 390, height: 844 })
