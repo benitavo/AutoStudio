@@ -69,7 +69,7 @@ function styleName(p: Photo, tr: Tr) {
 
 const fileName = (p: Photo) => `virtuauto-${slugForFile(p.vehicleName ?? backgroundName(p.styleUsed) ?? 'rendu')}.${p.isVideo ? 'mp4' : 'png'}`
 
-export default function PhotoGrid({ photos }: { photos: Photo[] }) {
+export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /** How many of the first ones stand apart, larger. */ latest?: number }) {
   const tr = useTr()
   const [previewIdx, setPreviewIdx] = useState<number | null>(null)
   const [showMarketingKit, setShowMarketingKit] = useState(false)
@@ -172,56 +172,8 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
     )
   }
 
-  return (
-    <>
-      {/* Grid */}
-      <div className="px-4 sm:px-6 lg:px-10 py-8 max-w-[1480px]">
-        {downloadable.length > 1 && (
-          <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
-            {!selecting ? (
-              <>
-              <button
-                onClick={() => setSelecting(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
-              >
-                <Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger plusieurs rendus')}</button>
-              <Link
-                href="/app/create"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
-              >
-                <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>
-              </>
-            ) : (
-              <>
-                <span className="text-as-muted">{tr('{0} sélectionné{1}', [selected.size, selected.size > 1 ? 's' : ''])}</span>
-                <button
-                  onClick={() => setSelected(new Set(downloadable.map(p => p.id)))}
-                  className="rounded-lg px-2 py-1.5 font-medium text-as-amber hover:text-as-ink"
-                >{tr('Tout sélectionner')}</button>
-                <button
-                  onClick={downloadSelection}
-                  disabled={selected.size === 0 || !!zipProgress}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-as-action px-3 py-1.5 font-semibold text-as-ink hover:bg-as-action-hover disabled:opacity-50"
-                >
-                  {zipProgress
-                    ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {zipProgress.done}/{zipProgress.total}</>
-                    : <><Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger (zip)')}</>}
-                </button>
-                {videoSources.length >= MIN_PHOTOS && videoSources.length <= MAX_PHOTOS && !zipProgress && (
-                  <Link
-                    href={`/app/create?photos=${videoSources.join(',')}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-ink hover:border-accent-300"
-                  >
-                    <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>
-                )}
-                <button onClick={stopSelecting} disabled={!!zipProgress} className="rounded-lg px-2 py-1.5 text-as-muted hover:text-as-ink">{tr('Annuler')}</button>
-              </>
-            )}
-            {zipMessage && <span className="w-full text-amber-700">{zipMessage}</span>}
-          </div>
-        )}
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
-          {photos.map((p, idx) => {
+  const apart = photos.length > latest ? latest : 0
+  const card = (p: Photo, idx: number) => {
             const expiryDays = p.status === 'ENHANCED' ? daysUntilExpiry(p.createdAt) : null
             const selectable = selecting && p.status === 'ENHANCED' && !!p.fullUrl
             const isSelected = selected.has(p.id)
@@ -306,8 +258,61 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 </div>
               </div>
             </button>
-          )})}
-        </div>
+            )
+  }
+
+  return (
+    <>
+      {/* Grid */}
+      <div className="px-4 sm:px-6 lg:px-10 py-8 max-w-[1480px]">
+        {downloadable.length > 1 && (
+          <div className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+            {!selecting ? (
+              <>
+              <button
+                onClick={() => setSelecting(true)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
+              >
+                <Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger plusieurs rendus')}</button>
+              <Link
+                href="/app/create"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
+              >
+                <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>
+              </>
+            ) : (
+              <>
+                <span className="text-as-muted">{tr('{0} sélectionné{1}', [selected.size, selected.size > 1 ? 's' : ''])}</span>
+                <button
+                  onClick={() => setSelected(new Set(downloadable.map(p => p.id)))}
+                  className="rounded-lg px-2 py-1.5 font-medium text-as-amber hover:text-as-ink"
+                >{tr('Tout sélectionner')}</button>
+                <button
+                  onClick={downloadSelection}
+                  disabled={selected.size === 0 || !!zipProgress}
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-as-action px-3 py-1.5 font-semibold text-as-ink hover:bg-as-action-hover disabled:opacity-50"
+                >
+                  {zipProgress
+                    ? <><Loader2 className="w-3.5 h-3.5 animate-spin" /> {zipProgress.done}/{zipProgress.total}</>
+                    : <><Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger (zip)')}</>}
+                </button>
+                {videoSources.length >= MIN_PHOTOS && videoSources.length <= MAX_PHOTOS && !zipProgress && (
+                  <Link
+                    href={`/app/create?photos=${videoSources.join(',')}`}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-ink hover:border-accent-300"
+                  >
+                    <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>
+                )}
+                <button onClick={stopSelecting} disabled={!!zipProgress} className="rounded-lg px-2 py-1.5 text-as-muted hover:text-as-ink">{tr('Annuler')}</button>
+              </>
+            )}
+            {zipMessage && <span className="w-full text-amber-700">{zipMessage}</span>}
+          </div>
+        )}
+        {apart > 0 && <h2 className="mb-3 font-display text-lg font-bold text-as-ink">{tr('Vos {0} derniers rendus', [apart])}</h2>}
+        {apart > 0 && <div className="mb-8 grid grid-cols-2 gap-4 max-sm:[&>:first-child]:col-span-2 sm:grid-cols-3">{photos.slice(0, apart).map((p, i) => card(p, i))}</div>}
+        {apart > 0 && <h2 className="mb-3 font-display text-lg font-bold text-as-ink">{tr('Les précédents')}</h2>}
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">{photos.slice(apart).map((p, i) => card(p, apart + i))}</div>
       </div>
 
       {/* Preview modal */}

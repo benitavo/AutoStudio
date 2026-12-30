@@ -48,12 +48,14 @@ test('inscription depuis les tarifs : l’offre choisie est rappelée, puis l’
   await expect(page).toHaveURL(/\/check-email/, { timeout: 30_000 })
 })
 
-test('tableau de bord : les crédits offerts sont affichés', async () => {
+test('espace : il s’ouvre sur « Créer », les crédits offerts sont affichés', async () => {
   const { monthly, bonus } = await creditsOf(email)
   expect(monthly + bonus).toBeGreaterThan(0)
   await page.goto('/app')
-  await expect(page.getByRole('heading', { level: 1, name: 'Tableau de bord' })).toBeVisible()
-  await expect(page.locator('p', { hasText: 'crédits restants' }).first()).toContainText(`${monthly + bonus} crédits restants`)
+  await expect(page).toHaveURL(/\/app\/create$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'Créer' })).toBeVisible()
+  await page.getByRole('link', { name: 'Mon compte' }).click()
+  await expect(page.getByRole('region', { name: 'Mon compte' })).toContainText(`Crédits restants${monthly + bonus}`)
 })
 
 test('éditeur : un vrai rendu, un crédit débité, le rendu se télécharge', async () => {
@@ -81,7 +83,7 @@ test('email confirmé par le lien reçu', async () => {
 
   // Opened a second time (double click, mail scanner): no « lien expiré » for a confirmed address.
   await page.goto(`/api/auth/verify-email?token=${token}&email=${encodeURIComponent(email)}`)
-  await expect(page).toHaveURL(/\/app$/)
+  await expect(page).toHaveURL(/\/app\/create$/)
 })
 
 test('éditeur : une photo sans voiture est refusée sans débit', async () => {

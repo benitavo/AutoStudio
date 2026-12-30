@@ -5,8 +5,8 @@ import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
 import { collectErrors, creditsOf, deleteAccount, query, refuseCookies } from './helpers'
 
-// The one journey for photos and video, one screen per question, on a phone: what for, what to turn on,
-// the pictures, then the downloaded file, photos alone or with their film, then a free correction, a failure that gives the credits back, and the sheet that never
+// The one page for photos and video, on a phone: what for, the pictures, what to turn on, then one
+// button and the downloaded file, photos alone or with their film, then a free correction, a failure that gives the credits back, and the sheet that never
 // shows an empty field. The films are really drawn (ffmpeg, on this machine); the text, the voice
 // and the car's place are played (fake-speech.cjs), so nothing is spent. E2E_SHOTS: a folder where
 // each screen is saved.
@@ -22,8 +22,13 @@ let errors: string[]
 let workspace: string
 
 const total = async () => { const { monthly, bonus } = await creditsOf(email); return monthly + bonus }
-const next = () => page.getByRole('button', { name: 'Continuer' }).click()
-const step = (name: string) => page.getByRole('navigation', { name: 'Étapes' }).getByRole('button', { name })
+/** Opens a folded part of the page. */
+const unfold = async (id: string) => {
+  const part = page.locator(`#creer-${id}`)
+  if (!await part.evaluate((d: HTMLDetailsElement) => d.open)) await part.locator('summary').click()
+  await expect(part).toHaveAttribute('open', '')
+}
+const at = (id: string) => page.locator(`#creer-${id}`)
 const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
 const shot = async (name: string) => {
   expect(await overflow()).toBeLessThanOrEqual(0)
@@ -69,49 +74,50 @@ test.afterAll(async () => {
 
 const option = (name: string) => page.getByRole('switch', { name, exact: true })
 
-test('un seul chemin : l’objectif, puis ce que l’on active ; les étapes suivent', async () => {
-  const names = () => page.getByRole('navigation', { name: 'Étapes' }).getByRole('button').allTextContents()
+test('une seule page : ce que l’on éteint n’est plus demandé', async () => {
+  await expect(page.getByRole('navigation', { name: 'Étapes' })).toHaveCount(0)
   await expect(page.getByRole('radio', { name: /^Publier sur les réseaux/ })).toBeChecked()
-  expect((await names()).map(n => n.replace(/^\d/, ''))).toEqual(['Projet', 'Options', 'Photos', 'Voiture', 'Textes', 'Images', 'Résumé'])
-  await shot('01-projet')
+  for (const id of ['goal', 'photos', 'background', 'video', 'car', 'brand', 'words']) await expect(at(id)).toBeVisible()
+  await shot('01-page')
   await page.getByRole('radio', { name: /^Refaire mes photos/ }).press('Space')
-  expect((await names()).map(n => n.replace(/^\d/, ''))).toEqual(['Projet', 'Options', 'Photos', 'Téléchargement'])
+  for (const id of ['car', 'words', 'cover']) await expect(at(id)).toHaveCount(0)
   await expect(page.getByRole('radiogroup', { name: 'Durée de la vidéo' })).toBeHidden()
   await page.getByRole('radio', { name: /^Publier sur les réseaux/ }).press('Space')
   await page.getByRole('radio', { name: 'Location' }).press('Space')
   await page.getByRole('radio', { name: '60 s' }).press('Space')
-  await next()
   // Neither a new background nor a video: there is nothing to make.
   await option('Remplacer le fond').press('Space')
   await expect(page.getByRole('group', { name: 'Décor de l’extérieur' })).toBeHidden()
   await option('Créer la vidéo').press('Space')
-  await expect(page.getByRole('button', { name: 'Continuer' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Créer les photos' }).click()
+  await expect(page.getByText('Activez le fond ou la vidéo pour continuer.').filter({ visible: true })).toBeVisible()
   await option('Créer la vidéo').press('Space')
   await option('Voix').press('Space')
   await option('Textes à l’écran').press('Space')
-  expect(await names()).not.toContain('5Textes')
-  await expect(step('Textes')).toBeHidden()
+  await expect(at('words')).toHaveCount(0)
   await option('Textes à l’écran').press('Space')
   await option('Voix').press('Space')
   await option('Remplacer le fond').press('Space')
   await page.getByRole('radio', { name: /^Énergique/ }).press('Space')
   for (const id of ['calme', 'elegante', 'energique', 'cinema']) expect((await page.request.get(`/music/${id}.m4a`)).ok()).toBe(true)
-  await shot('02-options')
-  await page.getByRole('switch', { name: 'Ma marque' }).scrollIntoViewIfNeeded()
-  await shot('02-options-bas')
-  await next()
+  await shot('02-video')
+  if (process.env.E2E_SHOTS) await page.screenshot({ path: path.join(process.env.E2E_SHOTS, 'telephone-page.png'), fullPage: true, scale: 'css' })
+  // Nothing chosen yet: the button leads to what is missing.
+  await page.getByRole('button', { name: 'Créer la vidéo' }).click()
+  await expect(page.getByRole('alert').filter({ hasText: 'Choisissez au moins une photo de la voiture.' })).toBeVisible()
 })
 
-test('les photos se rangent seules, la voiture est demandée ensuite', async () => {
-  await expect(page.getByRole('button', { name: 'Continuer' })).toBeDisabled()
+test('partir d’images déjà faites : elles se rangent seules, puis la voiture', async () => {
+  await unfold('library')
   for (const name of ['Écran et console centrale', 'Profil droit', 'Face avant', '3/4 avant gauche']) await page.getByRole('button', { name, exact: true }).click()
   await expect(page.getByRole('button', { name: '3/4 avant gauche', exact: true })).toContainText('1')
   await expect(page.getByRole('button', { name: 'Écran et console centrale', exact: true })).toContainText('4')
   await expect(page.getByText('Il manque une vue : arrière.')).toBeVisible()
   await expect(page.getByText('Pour 60 secondes, ajoutez des images : avec 4')).toBeVisible()
+  await expect(page.getByRole('alert').filter({ hasText: 'Choisissez au moins une photo' })).toHaveCount(0)
   await shot('1-photos')
-  await next()
-  await expect(page.getByRole('button', { name: 'Continuer' })).toBeDisabled()
+  await page.getByRole('button', { name: 'Créer la vidéo' }).click()
+  await expect(page.getByRole('alert').filter({ hasText: 'Choisissez la marque, le modèle et l’année.' })).toBeVisible()
   await page.getByRole('button', { name: 'Choisir dans les listes' }).click()
   await page.getByRole('combobox', { name: 'Marque' }).selectOption('Nissan')
   await page.getByRole('combobox', { name: 'Modèle', exact: true }).selectOption('X-Trail')
@@ -120,11 +126,11 @@ test('les photos se rangent seules, la voiture est demandée ensuite', async () 
   await page.getByRole('textbox', { name: 'Prix' }).fill('38 900 €')
   await expect(page.getByRole('switch', { name: 'Afficher le prix' })).toBeChecked()
   await shot('2-voiture')
-  await next()
 })
 
 test('les textes, les mouvements et un détail annoté', async () => {
   await page.route('**/api/presentation-video/text', route => route.fulfill({ json: { known: true, lines: LINES, cover: 'X-Trail, prêt à partir' } }))
+  await unfold('words')
   const asked = page.waitForRequest('**/api/presentation-video/text')
   await page.getByRole('button', { name: 'Générer le texte' }).click()
   expect((await asked).postDataJSON()).toMatchObject({ business: 'location', length: '30' })
@@ -134,14 +140,14 @@ test('les textes, les mouvements et un détail annoté', async () => {
   await page.getByRole('button', { name: 'Proposer une autre phrase' }).nth(1).click()
   await expect(page.getByLabel('Phrase de l’image 1')).toHaveValue('Le X-Trail, prêt à partir.')
   await shot('3-textes')
-  await next()
+  await unfold('pictures')
   await page.getByRole('button', { name: 'Image 2 : Face avant' }).click()
   await page.getByRole('button', { name: 'Placer le détail sur la photo' }).click({ position: { x: 240, y: 120 } })
   await page.getByLabel('Annotation').fill('Signature lumineuse')
   await page.getByRole('radio', { name: /^Travelling/ }).press('Space')
   await shot('4-images')
-  await next()
-  await expect(page.getByText('Vidéo : 6 crédits')).toBeVisible()
+  await unfold('cover')
+  await expect(page.getByText('Total : 6 crédits')).toBeVisible()
   // The cover is ready, with the words the writer proposed.
   await expect(page.getByLabel('Titre de la couverture')).toHaveValue('X-Trail, prêt à partir')
   await shot('6-destination')
@@ -168,9 +174,7 @@ test('le film est créé, 6 crédits débités une fois, puis téléchargé', as
 
 test('changer le format et un mouvement : refait sans crédit', async () => {
   test.setTimeout(300_000)
-  await step('Images').click()
   await page.getByRole('radio', { name: /^Fixe/ }).press('Space')
-  await step('Résumé').click()
   await page.getByRole('radio', { name: /Facebook/ }).press('Space')
   await expect(page.getByText('Gratuit').first()).toBeVisible()
   await page.getByRole('button', { name: 'Refaire la vidéo' }).click()
@@ -183,9 +187,9 @@ test('le film se rouvre depuis son adresse, avec ses réglages', async () => {
   const made = await films()
   await page.goto(`/app/video?correct=${made[1].id}`)
   await expect(page).toHaveURL(/\/app\/create\?correct=/)
-  await step('Textes').click()
+  await unfold('words')
   await expect(page.getByLabel('Phrase de l’image 1')).toHaveValue('Le X-Trail, prêt à partir.')
-  await step('Images').click()
+  await unfold('pictures')
   await page.getByRole('button', { name: 'Image 2 : Face avant' }).click()
   await expect(page.getByLabel('Annotation')).toHaveValue('Signature lumineuse')
 })
@@ -224,24 +228,22 @@ test('des photos déposées reçoivent le même décor, l’intérieur reste tel
   })
   await page.evaluate(() => localStorage.removeItem('virtuauto-studio-draft'))
   await page.goto('/app/create')
-  await step('Options').click()
   await page.getByRole('group', { name: 'Décor de l’extérieur' }).getByRole('button', { name: 'Hall sur jardin' }).click()
-  await next()
   await add().locator('input[type=file][multiple]').setInputFiles([file('1-trois-quarts-avant-gauche.jpg', '1-trois-quarts-avant-gauche'), file('2-avant.jpg', '2-avant'), file('interieur-3-console-centrale.jpg', '6-console-centrale')])
-  await expect(add().getByRole('button', { name: 'Préparer 3 photos · 2 crédits' })).toBeVisible()
+  await expect(add().getByRole('button', { name: 'Voir d’abord les photos · 2 crédits' })).toBeVisible()
+  await expect(page.getByText('Total : 8 crédits')).toBeVisible()
   await shot('8-ajout-photos')
-  await add().getByRole('button', { name: /^Préparer/ }).click()
+  await add().getByRole('button', { name: /^Voir d’abord/ }).click()
   await expect(add().getByRole('img', { name: /^Photo \d/ })).toHaveCount(0, { timeout: 60_000 })
   expect(renders.map(r => r.view).sort()).toEqual(['avant', 'trois-quarts-avant-gauche'])
   expect(new Set(renders.map(r => r.slug))).toEqual(new Set(['hall-jardin']))
   await expect(page.getByRole('group', { name: 'Décor des images prêtes' }).getByRole('button', { name: 'Hall sur jardin' })).toHaveAttribute('aria-pressed', 'true')
-  await step('Images').click()
-  await expect(page.getByRole('button', { name: /^Image \d : / })).toHaveCount(3)
-  await page.getByLabel('Annotation').isVisible()
+  await unfold('pictures')
+  await expect(at('pictures').getByRole('button', { name: /^Image \d : / })).toHaveCount(3)
   await page.getByRole('button', { name: 'Refaire cette image · 1 crédit' }).click()
   await expect(page.getByRole('button', { name: 'Reprendre l’autre version' })).toBeVisible({ timeout: 30_000 })
   expect(renders).toHaveLength(3)
-  await expect(page.getByRole('button', { name: /^Image \d : / })).toHaveCount(3)
+  await expect(at('pictures').getByRole('button', { name: /^Image \d : / })).toHaveCount(3)
   await page.getByRole('button', { name: 'Reprendre l’autre version' }).click()
   await expect(page.getByRole('button', { name: 'Reprendre l’autre version' })).toBeVisible()
   await shot('9-refaire-image')
@@ -249,12 +251,9 @@ test('des photos déposées reçoivent le même décor, l’intérieur reste tel
 
 test('sans changer le fond, les photos sont gardées gratuitement et rangées selon leur côté', async () => {
   const start = await total()
-  await step('Photos').click()
   await add().locator('input[type=file][multiple]').setInputFiles([file('IMG_2041.jpg', '3-profil-droit')])
-  await step('Options').click()
   await option('Remplacer le fond').press('Space')
-  await step('Photos').click()
-  await add().getByRole('button', { name: 'Ajouter 1 photo · gratuit' }).click()
+  await add().getByRole('button', { name: 'Voir d’abord les photos · gratuit' }).click()
   await expect(page.getByRole('group', { name: 'Décor des images prêtes' }).getByRole('button', { name: 'Photo d’origine' })).toHaveAttribute('aria-pressed', 'true', { timeout: 60_000 })
   await expect(page.getByRole('button', { name: 'Profil droit', exact: true })).toContainText('1')
   expect(await total()).toBe(start)
@@ -263,7 +262,6 @@ test('sans changer le fond, les photos sont gardées gratuitement et rangées se
 })
 
 test('la voiture se cherche en un champ, une voiture absente s’ajoute une fois', async () => {
-  await step('Voiture').click()
   const search = page.getByRole('combobox', { name: 'Modèle de la voiture' })
   await search.fill('clio 2019')
   await search.press('Enter')
@@ -286,33 +284,29 @@ test('la voiture se cherche en un champ, une voiture absente s’ajoute une fois
   expect(again.ok()).toBe(true)
   expect(await query(`SELECT id FROM "CarModel" WHERE "workspaceId" = $1`, [workspace])).toHaveLength(1)
   await search.fill('fusee')
-  await expect(page.getByRole('option').first()).toContainText('Ajoutée par vous')
+  await expect(at('car').getByRole('option').first()).toContainText('Ajoutée par vous')
   await search.press('Escape')
 })
 
-test('la vidéo commencée se retrouve depuis l’accueil, même après avoir fermé l’onglet', async () => {
+test('l’espace s’ouvre sur « Créer », où le projet commencé est repris', async () => {
   await page.evaluate(() => sessionStorage.clear())
   await page.goto('/app')
-  const card = page.getByRole('region', { name: 'Vidéo commencée' })
-  await expect(card).toContainText('Renault Fusée')
-  await shot('0-accueil-espace')
-  await card.getByRole('link', { name: 'Reprendre' }).click()
+  await expect(page).toHaveURL(/\/app\/create$/)
   await expect(page.getByText('Votre projet commencé est repris.')).toBeVisible()
   await expect(page.getByLabel('Motorisation')).toHaveValue('E-Tech 200')
 })
 
-test('voix, durée et couverture suivent dans le film, puis la page de la voiture et le film suivant', async () => {
+test('voix, durée et couverture suivent dans le film, puis le film suivant', async () => {
   test.setTimeout(300_000)
   await page.getByRole('textbox', { name: 'Prix' }).fill('15 500')
-  await step('Photos').click()
+  await unfold('library')
   await page.getByRole('group', { name: 'Décor des images prêtes' }).getByRole('button', { name: 'Hall sur jardin' }).click()
   for (const name of ['Face avant', '3/4 avant gauche']) await page.getByRole('button', { name, exact: true }).first().click()
-  const count = await page.getByRole('button', { pressed: true }).count()
-  expect(count).toBeGreaterThan(2)
-  await step('Projet').click()
+  const count = await page.locator('#creer-library li [aria-pressed="true"]').count()
+  expect(count).toBeGreaterThan(1)
   await page.getByLabel('Langue de la vidéo').selectOption('es')
   await page.getByRole('radio', { name: '15 s' }).press('Space')
-  await step('Textes').click()
+  await unfold('words')
   await page.getByRole('radio', { name: /^Vendeur/ }).press('Space')
   await page.route('**/api/presentation-video/text', route => route.fulfill({ json: { known: true, lines: LINES } }))
   const asked = page.waitForRequest('**/api/presentation-video/text')
@@ -320,12 +314,11 @@ test('voix, durée et couverture suivent dans le film, puis la page de la voitur
   expect((await asked).postDataJSON()).toMatchObject({ style: 'vendeur', locale: 'es', template: 'signature' })
   await expect(page.getByLabel('Phrase de l’image 1')).toHaveValue(LINES[0])
   await shot('12-styles')
-  await step('Options').click()
   await page.getByRole('radio', { name: 'Femme, ton assuré' }).press('Space')
   await page.getByRole('radio', { name: 'Douce' }).press('Space')
   await shot('13-son')
   await option('Couverture créée par IA').press('Space')
-  await step('Résumé').click()
+  await unfold('cover')
   await page.getByLabel('Titre de la couverture').fill('Fusée prête à partir')
   // The scene is played, as the route writes it; the film itself is drawn with it.
   const drawn: { cover?: boolean; photoId?: string }[] = []
@@ -338,11 +331,11 @@ test('voix, durée et couverture suivent dans le film, puis la page de la voitur
        VALUES ($1, $2, 'car-retouche', $3, $3, 'ENHANCED', 'Couverture de vidéo', '["gemini_cover"]', NOW(), NOW())`, [id('couverture'), workspace, url])
     await route.fulfill({ json: { photoId: id('couverture'), enhancedUrl: url } })
   })
-  await expect(page.getByText('Vidéo : 7 crédits')).toBeVisible()
+  await expect(page.getByText('Total : 7 crédits')).toBeVisible()
   await page.getByRole('button', { name: 'La créer · 1 crédit' }).click()
   await expect(page.getByText('Votre couverture créée par IA')).toBeVisible()
   expect(drawn).toMatchObject([{ cover: true }])
-  await expect(page.getByText('Vidéo : 6 crédits')).toBeVisible()
+  await expect(page.getByText('Total : 6 crédits')).toBeVisible()
   await shot('14-couverture')
   await page.getByRole('button', { name: 'Créer la vidéo' }).click()
   await expect(page.getByRole('heading', { name: 'Votre vidéo est prête' })).toBeVisible({ timeout: 280_000 })
@@ -355,28 +348,39 @@ test('voix, durée et couverture suivent dans le film, puis la page de la voitur
   await shot('15-resultat')
   await page.getByRole('button', { name: 'Dupliquer pour une autre voiture' }).click()
   await expect(page.getByRole('heading', { name: 'Votre vidéo est prête' })).toBeHidden()
-  await step('Options').click()
   await expect(page.getByRole('radio', { name: 'Femme, ton assuré' })).toBeChecked()
-  await step('Voiture').click()
   await expect(page.getByRole('combobox', { name: 'Marque' })).toBeHidden()
-  // The film opened again: its car's page takes the pictures and the film.
+  // The film opened again, with its settings.
   await page.goto(`/app/video?correct=${(await films()).at(-1)!.id}`)
-  await step('Options').click()
   await expect(page.getByRole('radio', { name: 'Femme, ton assuré' })).toBeChecked()
-  await step('Résumé').click()
+  await unfold('cover')
   await expect(page.getByLabel('Titre de la couverture')).toHaveValue('Fusée prête à partir')
   // The cover drawn is still there: nothing more to pay.
   await expect(page.getByText('Votre couverture créée par IA')).toBeVisible()
   await expect(page.getByText('Gratuit').first()).toBeVisible()
-  await step('Projet').click()
-  await page.getByRole('radio', { name: 'Auto' }).press('Space')
-  await step('Résumé').click()
-  await page.getByRole('button', { name: 'Refaire la vidéo' }).click()
-  await page.getByRole('button', { name: 'Créer la page de la voiture' }).click({ timeout: 280_000 })
-  await expect(page).toHaveURL(/\/app\/vehicles\/[^/]+$/, { timeout: 60_000 })
-  const [car] = await query<{ id: string; price: string; engine: string }>(`SELECT id, price, engine FROM "Vehicle" WHERE "workspaceId" = $1`, [workspace])
-  expect([Number(car.price), car.engine]).toEqual([15500, 'E-Tech 200'])
-  expect(await query(`SELECT id FROM "Photo" WHERE "vehicleId" = $1 AND "toolsUsed"::text LIKE '%presentation_video%'`, [car.id])).toHaveLength(1)
+})
+
+test('d’une traite : deux photos déposées, un seul bouton, et la vidéo est faite', async () => {
+  test.setTimeout(300_000)
+  await page.evaluate(() => localStorage.clear())
+  await page.goto('/app/create')
+  const start = await total()
+  const asks: unknown[] = []
+  await page.unroute('**/api/presentation-video/text')
+  await page.route('**/api/presentation-video/text', async route => { asks.push(route.request().postDataJSON()); await route.fulfill({ json: { known: true, lines: LINES.slice(0, 2) } }) })
+  await add().locator('input[type=file][multiple]').setInputFiles([file('1-trois-quarts-avant-gauche.jpg', '1-trois-quarts-avant-gauche'), file('3-profil-droit.jpg', '3-profil-droit')])
+  const search = page.getByRole('combobox', { name: 'Modèle de la voiture' })
+  await search.fill('clio 2019')
+  await search.press('Enter')
+  await expect(page.getByText('Total : 8 crédits')).toBeVisible()
+  await page.getByRole('button', { name: 'Tout créer' }).click()
+  await expect(page.getByRole('heading', { name: 'Votre vidéo est prête' })).toBeVisible({ timeout: 280_000 })
+  expect(asks).toHaveLength(1)
+  const { input } = (await films()).at(-1)!
+  expect(input.lines).toHaveLength(2)
+  expect(input).toMatchObject({ voice: true, captions: true })
+  // The renders are played here, without their debit: the film and its text alone are charged.
+  expect(await total()).toBe(start - 6)
 })
 
 test('sans vidéo : les photos seules, une retouche, puis tout le lot téléchargé', async () => {
@@ -386,14 +390,12 @@ test('sans vidéo : les photos seules, une retouche, puis tout le lot téléchar
   // The choices of the last time come back, whatever is made this time.
   await expect(page.getByText('Vos réglages de la dernière fois sont repris.')).toBeVisible()
   await page.getByRole('radio', { name: /^Refaire mes photos/ }).press('Space')
-  await next()
   await page.getByRole('group', { name: 'Décor de l’extérieur' }).getByRole('button', { name: 'Studio noir' }).click()
   await expect(option('Voix')).toBeHidden()
-  await next()
   await add().locator('input[type=file][multiple]').setInputFiles([file('1-trois-quarts-avant-gauche.jpg', '1-trois-quarts-avant-gauche'), file('3-profil-droit.jpg', '3-profil-droit')])
-  await add().getByRole('button', { name: 'Préparer 2 photos · 2 crédits' }).click()
+  await expect(page.getByText('Total : 2 crédits')).toBeVisible()
+  await page.getByRole('button', { name: 'Créer les photos' }).click()
   await expect(add().getByRole('img', { name: /^Photo \d/ })).toHaveCount(0, { timeout: 60_000 })
-  await next()
   await expect(page.getByRole('heading', { name: 'Vos photos sont prêtes' })).toBeVisible()
   const other = id('retouche')
   await page.unroute('**/api/retouch')
@@ -415,9 +417,9 @@ test('sans vidéo : les photos seules, une retouche, puis tout le lot téléchar
   expect(await films()).toHaveLength(start)
   // The same photos go on to a film without being made again.
   await page.getByRole('button', { name: /^En faire aussi une vidéo/ }).click()
-  await expect(step('Voiture')).toHaveAttribute('aria-current', 'step')
-  await step('Images').click()
-  await expect(page.getByRole('button', { name: /^Image \d : / })).toHaveCount(2)
+  await expect(at('car')).toBeVisible()
+  await unfold('pictures')
+  await expect(at('pictures').getByRole('button', { name: /^Image \d : / })).toHaveCount(2)
 })
 
 test('les anciennes adresses mènent au même chemin, le menu n’a qu’une entrée', async () => {
@@ -427,9 +429,16 @@ test('les anciennes adresses mènent au même chemin, le menu n’a qu’une ent
   }
   await page.goto(`/app/video/studio?photos=${id('avant')}`)
   await expect(page).toHaveURL(/\/app\/create\?photos=/)
-  await page.goto('/app')
+  await page.goto('/app/library')
+  await expect(page.getByRole('heading', { name: 'Vos 3 derniers rendus' })).toBeVisible()
+  await expect(page.getByText(/rendus depuis l’ouverture de votre compte/)).toBeVisible()
+  await shot('17-rendus')
   await expect(page.locator('a[href^="/app/create"]').filter({ visible: true }).first()).toBeVisible()
-  await expect(page.locator('a[href="/app/editor"], a[href^="/app/video"]')).toHaveCount(0)
+  await expect(page.locator('a[href="/app/editor"], a[href^="/app/video"], a[href="/app"], a[href^="/app/vehicles"]')).toHaveCount(0)
+  await page.getByRole('link', { name: 'Compte', exact: true }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Mon compte' })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Mon compte' })).toContainText(email)
+  await shot('18-compte')
 })
 
 test('la route de retouche garde ce que montre l’image, et refuse une photo d’un autre espace', async () => {
@@ -444,14 +453,15 @@ test('la route de retouche garde ce que montre l’image, et refuse une photo d�
 test('sur un grand écran, rien ne déborde', async () => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/app/create')
-  await page.goto('/app/create')
+  await expect(page.getByText('Votre projet commencé est repris.')).toBeVisible()
   await page.getByRole('radio', { name: /^Publier sur les réseaux/ }).press('Space')
-  await shot('grand-ecran-projet')
-  await step('Options').click()
-  await shot('grand-ecran-options')
-  await step('Images').click()
-  await shot('grand-ecran-images')
-  await step('Résumé').click()
-  await shot('grand-ecran-destination')
+  await shot('grand-ecran-haut')
+  // The price and the button stay in sight all the way down.
+  await at('brand').scrollIntoViewIfNeeded()
+  await expect(page.getByRole('button', { name: /^(Tout créer|Créer la vidéo)$/ })).toBeInViewport()
+  await shot('grand-ecran-bas')
+  if (process.env.E2E_SHOTS) await page.screenshot({ path: path.join(process.env.E2E_SHOTS, 'grand-ecran-page.png'), fullPage: true, scale: 'css' })
+  await page.goto('/app/library')
+  await shot('grand-ecran-rendus')
   expect(errors).toEqual([])
 })

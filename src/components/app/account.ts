@@ -7,7 +7,7 @@ import { Gift, MessageSquare, ShieldCheck, Users } from 'lucide-react'
 import { resetAnalyticsIdentity } from '@/lib/analytics/client'
 import { trKey } from '@/i18n/tr-core'
 
-// What the sidebar (computer) and the dashboard's account card (phone) both show.
+// What the sidebar (computer) and the account's page (phone) both show.
 
 /** The plans' names as the pricing page shows them (the enum values are internal). */
 export const PLAN_LABELS: Record<string, string> = {

@@ -827,9 +827,9 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
       {/* Phone: the header scrolls away (max-lg:static) to leave room for the photo, the
           backgrounds and the sticky Generate button above the tab bar. */}
       <header className="max-lg:static sticky top-0 z-10 flex items-center justify-between h-16 px-3 sm:px-5 border-b border-as-line bg-white/95 backdrop-blur-xl">
-        <Link href="/app" aria-label={tr('Tableau de bord')} className="hit-area relative flex items-center gap-2 text-as-muted hover:text-as-ink text-sm transition-colors shrink-0">
+        <Link href="/app/create" aria-label={tr('Créer')} className="hit-area relative flex items-center gap-2 text-as-muted hover:text-as-ink text-sm transition-colors shrink-0">
           <ArrowLeft className="w-4 h-4" />
-          <span className="hidden sm:inline">{tr('Tableau de bord')}</span>
+          <span className="hidden sm:inline">{tr('Créer')}</span>
         </Link>
         {/* The sidebar carries the logo on a computer; the phone, without sidebar, shows it here. */}
         <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, site public')} className="shrink-0 lg:hidden">

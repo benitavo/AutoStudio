@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import {
-  CarFront, LayoutDashboard, Wand2, FolderOpen,
+  UserRound, Wand2, FolderOpen,
   CreditCard, LogOut, Palette,
   AlertCircle, Loader2, RefreshCw, X,
 } from 'lucide-react'
@@ -84,8 +84,6 @@ function VerifyReminderBanner() {
 }
 
 const NAV = [
-  { label: 'Tableau de bord', href: '/app',           icon: LayoutDashboard },
-  { label: trKey('Mon parc'), href: '/app/vehicles',  icon: CarFront },
   { label: trKey('Créer'),    href: '/app/create',    icon: Wand2 },
   { label: 'Mes rendus',      href: '/app/library',   icon: FolderOpen },
   { label: 'Marque',          href: '/app/brand-kit', icon: Palette },
@@ -93,11 +91,10 @@ const NAV = [
 ]
 
 const NAV_MOBILE = [
-  { label: 'Accueil',  href: '/app',           icon: LayoutDashboard },
-  { label: trKey('Parc'), href: '/app/vehicles', icon: CarFront },
   { label: 'Créer',    href: '/app/create',    icon: Wand2 },
   { label: 'Rendus',   href: '/app/library',   icon: FolderOpen },
   { label: 'Plan',     href: '/app/billing',   icon: CreditCard },
+  { label: trKey('Compte'), href: '/app/account', icon: UserRound },
 ]
 
 // The page arrives from the server as a lazy node. Placed directly under a DOM element, React
@@ -186,16 +183,14 @@ export default function AppLayoutClient({
   return (
     <div className="min-h-screen bg-as-cream text-as-ink flex">
       {/* Sidebar */}
-      <aside className="hidden lg:flex w-[210px] shrink-0 flex-col border-r border-as-line bg-white">
+      <aside className="sticky top-0 hidden h-screen w-[210px] shrink-0 flex-col border-r border-as-line bg-white lg:flex">
         <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, site public')} className="flex items-center h-16 px-5 border-b border-as-line">
           <Logo className="h-5" />
         </Link>
 
-        <nav className="flex-1 px-3 py-4 space-y-0.5">
+        <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">
           {nav.map(item => {
-            const active = item.href === '/app'
-              ? pathname === '/app'
-              : !!pathname?.startsWith(item.href)
+            const active = !!pathname?.startsWith(item.href)
             return (
               <Link key={item.href} href={item.href}
                 className={cn(
@@ -233,6 +228,7 @@ export default function AppLayoutClient({
           </Link>
           <LanguageSelect />
           <div className="flex items-center gap-2 px-2 py-1.5">
+            <Link href="/app/account" aria-label={tr('Mon compte')} aria-current={pathname === '/app/account' ? 'page' : undefined} className="flex min-w-0 flex-1 items-center gap-2 rounded-lg hover:bg-charcoal/[0.06]">
             <div className="w-7 h-7 rounded-lg bg-accent-100 border border-as-line flex items-center justify-center shrink-0">
               <span className="text-xs font-bold text-as-amber">{avatarChar}</span>
             </div>
@@ -240,6 +236,7 @@ export default function AppLayoutClient({
               <div className="text-[12px] font-medium text-as-ink truncate">{displayName}</div>
               <div className="text-[10px] text-as-muted truncate">{planLabel}</div>
             </div>
+            </Link>
             <button
               onClick={handleSignOut}
               className="text-as-muted hover:text-rose-500 transition-colors p-1 rounded hover:bg-rose-50"
@@ -260,13 +257,14 @@ export default function AppLayoutClient({
         {/* Below lg the window scrolls, not main (the layout is min-h-screen, not h-screen), so
             overflow-auto made main a scroll container that never scrolls and broke every sticky
             child (the editor's Generate button). overflow-x: clip still cuts wide content
-            without making main a scroll container. lg+ unchanged. */}
-        <main className="flex-1 min-w-0 overflow-x-clip lg:overflow-auto pb-16 lg:pb-0"><PageContent>{children}</PageContent></main>
+            without making main a scroll container. The same at lg on « Créer », whose price stays
+            in sight beside a long page. */}
+        <main className={cn('flex-1 min-w-0 overflow-x-clip pb-16 lg:pb-0', !pathname?.startsWith('/app/create') && 'lg:overflow-auto')}><PageContent>{children}</PageContent></main>
       </div>
 
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-16 bg-white border-t border-as-line flex">
         {NAV_MOBILE.map(it => {
-          const active = it.href === '/app' ? pathname === '/app' : !!pathname?.startsWith(it.href.replace('/studio', ''))
+          const active = !!pathname?.startsWith(it.href)
           return (
             <Link key={it.href} href={it.href}
               className={cn('flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors',

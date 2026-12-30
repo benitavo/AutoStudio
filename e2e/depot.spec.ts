@@ -38,7 +38,6 @@ test('photo déposée → inscription → la photo est dans « Créer »', async
   await page.getByLabel(/Mot de passe/).fill(password)
   await page.getByRole('button', { name: /Créer mon compte/ }).click()
   await expect(page).toHaveURL(/\/app\/create/, { timeout: 30_000 })
-  await page.getByRole('navigation', { name: 'Étapes' }).getByRole('button', { name: 'Photos' }).click()
   await expect(page.getByRole('img', { name: 'Photo 1' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Photo 2' })).toHaveCount(0)
 })
@@ -53,13 +52,12 @@ test('photo déposée → connexion à un compte existant → la photo est dans 
   await page.getByLabel('Mot de passe', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page).toHaveURL(/\/app\/create/, { timeout: 30_000 })
-  await page.getByRole('navigation', { name: 'Étapes' }).getByRole('button', { name: 'Photos' }).click()
   await expect(page.getByRole('img', { name: 'Photo 1' })).toBeVisible()
   // Read once: a later visit to the workspace does not bring the photo back.
   await page.goto('/app')
-  await expect(page.getByRole('heading', { level: 1, name: 'Tableau de bord' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 1, name: 'Créer' })).toBeVisible()
   await page.waitForTimeout(1500)
-  await expect(page).toHaveURL(/\/app$/)
+  await expect(page.getByRole('img', { name: 'Photo 1' })).toHaveCount(0)
 })
 
 test('fichier refusé : ni un PDF ni une photo de plus de 20 Mo ne quittent l’accueil', async () => {

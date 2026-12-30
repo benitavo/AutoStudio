@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useTr } from '@/i18n/tr'
 import { trKey } from '@/i18n/tr-core'
 import { LOCALE_NAMES, routing, type Locale } from '@/i18n/routing-config'
-import { LENGTHS, type MusicLevel } from '@/lib/presentation-video/signature'
+import { VIDEO_FORMATS } from '@/lib/presentation-video/plan'
+import { DESTINATIONS, LENGTHS, type MusicLevel } from '@/lib/presentation-video/signature'
 import { BUSINESSES, VOICES } from '@/lib/presentation-video/voices'
 import { cn } from '@/lib/utils'
 import { FIELD } from '../video/VideoClient'
@@ -18,16 +19,17 @@ import { Switch } from './Switch'
 export const CHIP = (on: boolean) => cn('min-h-11 cursor-pointer rounded-xl border px-3 py-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', on ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')
 const LEVELS: { id: MusicLevel; label: string }[] = [{ id: 'douce', label: trKey('Douce') }, { id: 'normale', label: trKey('Normale') }, { id: 'forte', label: trKey('Forte') }]
 
+export const TITLE = 'font-display text-xl font-bold'
+
 interface Shared { choices: Choices; choose: (patch: Partial<Choices>) => void }
 
-/** The first screen: what for, who is speaking, in which language, how long. */
-export function GoalStep({ choices, choose, language, videoEnabled }: Shared & { language: Locale; videoEnabled: boolean }) {
+/** What for, and who is speaking. */
+export function GoalSection({ choices, choose, videoEnabled }: Shared & { videoEnabled: boolean }) {
   const tr = useTr()
   return (
     <div>
-      <h2 className="font-display text-2xl font-bold">{tr('Quel est votre objectif ?')}</h2>
-      <p className="mt-1 text-[15px] text-as-muted">{tr('Les réglages suivent votre choix. Vous pourrez tout changer ensuite.')}</p>
-      <div role="radiogroup" aria-label={tr('Objectif')} className="mt-4 grid gap-2 sm:grid-cols-2">
+      <h2 className={TITLE}>{tr('Quel est votre objectif ?')}</h2>
+      <div role="radiogroup" aria-label={tr('Objectif')} className="mt-3 grid gap-2 sm:grid-cols-3">
         {GOALS.map(g => {
           const off = !!g.sets.video && !videoEnabled
           return (
@@ -39,7 +41,7 @@ export function GoalStep({ choices, choose, language, videoEnabled }: Shared & {
           )
         })}
       </div>
-      <p className="mt-6 text-sm font-semibold">{tr('Votre activité')}</p>
+      <p className="mt-5 text-sm font-semibold">{tr('Votre activité')}</p>
       <div role="radiogroup" aria-label={tr('Votre activité')} className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {BUSINESSES.map(b => (
           <label key={b.id} className={cn(CHIP(choices.business === b.id), 'flex items-center justify-center text-center')}>
@@ -48,7 +50,77 @@ export function GoalStep({ choices, choose, language, videoEnabled }: Shared & {
           </label>
         ))}
       </div>
-      {choices.video && (
+    </div>
+  )
+}
+
+/** What a switch opens, set back from it. */
+const Under = ({ children }: { children: ReactNode }) => <div className="border-b border-as-line py-3 last:border-0">{children}</div>
+
+/** The background of the photos, replaced or kept. */
+export function BackgroundSection({ choices, choose, background, imageEnabled, imageCost, locked }: Shared & {
+  background: Background
+  imageEnabled: boolean
+  imageCost: number
+  /** Photos are being prepared in the decor chosen: it stays until they are done. */
+  locked: boolean
+}) {
+  const tr = useTr()
+  const credits = (n: number) => tr('{0} crédit{1}', [n, n === 1 ? '' : 's'])
+  const changing = choices.background && imageEnabled
+  return (
+    <div>
+        <Switch on={changing} disabled={!imageEnabled || locked} onChange={on => choose({ background: on })} title={tr('Remplacer le fond')} price={tr('{0} par photo', [credits(imageCost)])}>{changing ? tr('Toutes les photos dans le même décor, chacune sous son angle. La voiture ne change pas.') : tr('Vos photos restent comme elles sont, gratuitement.')}</Switch>
+        {changing && (
+          <>
+            <Under><BackgroundPicker background={background} disabled={locked} /></Under>
+            <Switch on={choices.inside} disabled={locked} onChange={inside => choose({ inside })} title={tr('Aussi derrière les vitres')} price={tr('{0} par photo', [credits(imageCost)])}>{tr('Le décor se voit depuis l’habitacle. Sinon, les photos d’intérieur restent telles quelles, sans crédit.')}</Switch>
+          </>
+        )}
+    </div>
+  )
+}
+
+/** Where the film goes, which settles its format. */
+function Destinations({ choices, choose }: Shared) {
+  const tr = useTr()
+  return (
+    <>
+      <p className="text-sm font-semibold">{tr('Format de la vidéo')}</p>
+      <div role="radiogroup" aria-label={tr('Destination')} className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {DESTINATIONS.map(d => {
+          const { width, height } = VIDEO_FORMATS[d.format]
+          return (
+            <label key={d.id} className={cn('flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', choices.destination === d.id ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')}>
+              <input type="radio" name="destination" checked={choices.destination === d.id} onChange={() => choose({ destination: d.id })} className="sr-only" />
+              <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center"><span className={cn('rounded-[3px] border-2', choices.destination === d.id ? 'border-as-ink bg-as-action' : 'border-as-muted')} style={{ height: height >= width ? 32 : 18, width: height > width ? 18 : 32 }} /></span>
+              <span className="text-sm font-semibold leading-tight">{tr(d.label)}</span>
+            </label>
+          )
+        })}
+      </div>
+    </>
+  )
+}
+
+/** The film, or none, and every part of it on or off with what each one adds to the price. */
+export function VideoSection({ choices, choose, language, videoEnabled, textEnabled, coverEnabled, costs }: Shared & {
+  language: Locale
+  videoEnabled: boolean
+  textEnabled: boolean
+  coverEnabled: boolean
+  costs: { video: number; text: number; cover: number }
+}) {
+  const tr = useTr()
+  const credits = (n: number) => tr('{0} crédit{1}', [n, n === 1 ? '' : 's'])
+  const film = choices.video && videoEnabled
+  return (
+    <div>
+        <Switch on={film} disabled={!videoEnabled} onChange={video => choose({ video })} title={tr('Créer la vidéo')} price={credits(costs.video)}>{videoEnabled ? tr('Un film de votre voiture, monté à partir de ses photos.') : tr('La création de vidéos est momentanément indisponible.')}</Switch>
+        {film && (
+          <>
+            <Under>
+              <Destinations choices={choices} choose={choose} />
         <div className="mt-6 grid gap-5 sm:grid-cols-[13rem_1fr]">
           <label className="block text-sm font-semibold">{tr('Langue de la vidéo')}
             <select value={language} onChange={e => choose({ language: e.target.value as Locale })} className={cn(FIELD, 'mt-2 font-normal')}>{routing.locales.map(l => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}</select>
@@ -66,49 +138,7 @@ export function GoalStep({ choices, choose, language, videoEnabled }: Shared & {
             <p className="mt-1.5 text-xs text-as-muted">{tr('Une vidéo longue demande plus d’images. En automatique : 20 à 35 secondes.')}</p>
           </div>
         </div>
-      )}
-    </div>
-  )
-}
-
-/** What a switch opens, set back from it. */
-const Under = ({ children }: { children: ReactNode }) => <div className="border-b border-as-line py-3 last:border-0">{children}</div>
-
-/** The second screen: every part of the result, on or off, with what each one adds to the price. */
-export function OptionsStep({ choices, choose, background, logoUrl, imageEnabled, videoEnabled, textEnabled, coverEnabled, costs, locked }: Shared & {
-  background: Background
-  logoUrl: string | null
-  imageEnabled: boolean
-  videoEnabled: boolean
-  textEnabled: boolean
-  coverEnabled: boolean
-  costs: { image: number; video: number; text: number; cover: number }
-  /** Photos are being prepared in the decor chosen: it stays until they are done. */
-  locked: boolean
-}) {
-  const tr = useTr()
-  const credits = (n: number) => tr('{0} crédit{1}', [n, n === 1 ? '' : 's'])
-  const changing = choices.background && imageEnabled
-  const film = choices.video && videoEnabled
-  return (
-    <div>
-      <h2 className="font-display text-2xl font-bold">{tr('Que voulez-vous dans le résultat ?')}</h2>
-      <p className="mt-1 text-[15px] text-as-muted">{tr('Activez seulement ce qui vous sert. Le reste n’est ni demandé ni payé.')}</p>
-
-      <section aria-label={tr('Fond')} className="mt-5 rounded-xl border border-as-line px-4">
-        <Switch on={changing} disabled={!imageEnabled || locked} onChange={on => choose({ background: on })} title={tr('Remplacer le fond')} price={tr('{0} par photo', [credits(costs.image)])}>{changing ? tr('Toutes les photos dans le même décor, chacune sous son angle. La voiture ne change pas.') : tr('Vos photos restent comme elles sont, gratuitement.')}</Switch>
-        {changing && (
-          <>
-            <Under><BackgroundPicker background={background} disabled={locked} /></Under>
-            <Switch on={choices.inside} disabled={locked} onChange={inside => choose({ inside })} title={tr('Aussi derrière les vitres')} price={tr('{0} par photo', [credits(costs.image)])}>{tr('Le décor se voit depuis l’habitacle. Sinon, les photos d’intérieur restent telles quelles, sans crédit.')}</Switch>
-          </>
-        )}
-      </section>
-
-      <section aria-label={tr('Vidéo')} className="mt-4 rounded-xl border border-as-line px-4">
-        <Switch on={film} disabled={!videoEnabled} onChange={video => choose({ video })} title={tr('Créer la vidéo')} price={credits(costs.video)}>{videoEnabled ? tr('Un film de votre voiture, monté à partir de ses photos.') : tr('La création de vidéos est momentanément indisponible.')}</Switch>
-        {film && (
-          <>
+            </Under>
             <Switch on={choices.voice && textEnabled} disabled={!textEnabled} onChange={voice => choose({ voice })} title={tr('Voix')} price={textEnabled ? tr('{0} avec les textes', [credits(costs.text)]) : undefined}>{tr('Elle présente la voiture, une phrase par image.')}</Switch>
             {choices.voice && textEnabled && (
               <Under>
@@ -141,9 +171,15 @@ export function OptionsStep({ choices, choose, background, logoUrl, imageEnabled
             <Switch on={choices.coverAi && coverEnabled} disabled={!coverEnabled} onChange={coverAi => choose({ coverAi })} title={tr('Couverture créée par IA')} price={credits(costs.cover)}>{choices.coverAi && coverEnabled ? tr('Votre voiture dans une lumière de cinéma, avec un titre. Vous la voyez avant de publier.') : tr('Sans elle, la couverture est une image de la vidéo avec un titre, comprise.')}</Switch>
           </>
         )}
-      </section>
+    </div>
+  )
+}
 
-      <section aria-label={tr('Marque')} className="mt-4 rounded-xl border border-as-line px-4">
+/** The dealer's own mark on what is made. */
+export function BrandSection({ choices, choose, background, logoUrl, changing, film, locked }: Shared & { background: Background; logoUrl: string | null; changing: boolean; film: boolean; locked: boolean }) {
+  const tr = useTr()
+  return (
+    <div>
         <Switch on={choices.brand} onChange={brand => choose({ brand })} title={tr('Ma marque')} price={tr('Compris')}>{film ? tr('Votre logo sur la couverture et à la fin de la vidéo, avec votre téléphone.') : tr('Votre logo sur les photos.')}</Switch>
         {choices.brand && (logoUrl
           ? changing && (
@@ -164,7 +200,6 @@ export function OptionsStep({ choices, choose, background, logoUrl, imageEnabled
             </>
           )
           : <p className="border-t border-as-line py-3 text-sm text-as-muted">{tr('Vous n’avez pas encore ajouté de logo :')}{' '}<Link href="/app/brand-kit" className="font-semibold text-as-amber underline underline-offset-2 hover:text-as-ink">{tr('ouvrir le kit de marque')}</Link>.</p>)}
-      </section>
     </div>
   )
 }

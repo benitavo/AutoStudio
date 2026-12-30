@@ -21,7 +21,7 @@ export default async function LibraryPage() {
   // looks, not only after the nightly job.
   await failStaleGenerations(wsId)
 
-  const photos = await db.photo.findMany({
+  const [photos, total] = await Promise.all([db.photo.findMany({
     where: {
       workspaceId: wsId,
       status: { in: ['ENHANCED', 'PROCESSING', 'FAILED', 'UPLOADED', 'EXPIRED'] },
@@ -29,7 +29,7 @@ export default async function LibraryPage() {
     orderBy: { createdAt: 'desc' },
     take: 200,
     include: { vehicle: { select: { name: true } } },
-  })
+  }), db.photo.count({ where: { workspaceId: wsId, status: { in: ['ENHANCED', 'EXPIRED'] } } })])
 
   const enhancedCount = photos.filter(p => p.status === 'ENHANCED').length
   const runningCount = photos.filter(p => p.status === 'PROCESSING').length
@@ -59,7 +59,7 @@ export default async function LibraryPage() {
         </div>
       </section>
 
-      <PhotoGrid photos={photos.map(p => ({
+      <PhotoGrid latest={3} photos={photos.map(p => ({
         id:           p.id,
         thumbnailUrl: p.thumbnailUrl ?? p.enhancedUrl ?? (isRealHostedUrl(p.originalUrl) ? p.originalUrl : null),
         fullUrl:      p.enhancedUrl ?? p.thumbnailUrl ?? (isRealHostedUrl(p.originalUrl) ? p.originalUrl : null),
@@ -73,6 +73,7 @@ export default async function LibraryPage() {
         isKept:       isKeptPhoto(p.toolsUsed),
         isRetouch:    Array.isArray(p.toolsUsed) && (p.toolsUsed.includes('gemini_image_retouch') || p.toolsUsed.includes(COVER_TOOL)),
       }))} />
+      {total > 0 && <p className="px-6 text-sm text-as-muted lg:px-10">{tr('{0} rendu{1} depuis l’ouverture de votre compte.', [total.toLocaleString(tr.intl), total === 1 ? '' : 's'])}</p>}
     </div>
   )
 }

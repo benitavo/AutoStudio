@@ -16,6 +16,3 @@ export function readDraft<T extends { userId: string }>(key: string, userId: str
 export function writeDraft<T extends { userId: string }>(key: string, draft: T) {
   try { localStorage.setItem(key, JSON.stringify({ ...draft, savedAt: Date.now() })) } catch { /* private mode: nothing kept */ }
 }
-export function dropDraft(key: string) {
-  try { localStorage.removeItem(key) } catch { /* nothing was kept */ }
-}

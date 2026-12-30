@@ -7,7 +7,8 @@ import { carTitle, formatMileage, formatPrice, statusOf } from '@/lib/vehicles'
 import { ensureWorkspaceId } from '@/lib/workspace'
 import VehicleList, { type ListedCar } from './VehicleList'
 
-// « Mon parc »: every car of the dealer, the latest first.
+// The cars given a sheet when the stock had its place in the menu: reached from the account's page,
+// by those who have some.
 export default async function VehiclesPage() {
   const session = await getSessionOrDevBypass()
   if (!session?.user?.id) redirect('/signin')
@@ -23,6 +24,7 @@ export default async function VehiclesPage() {
       _count: { select: { leads: true, photos: { where: { status: 'ENHANCED' } } } },
     },
   })
+  if (!cars.length) redirect('/app/create')
   const listed: ListedCar[] = cars.map(c => {
     const pictures = c.photos.filter(p => !isVideoRender(p.toolsUsed))
     const cover = (c.coverPhoto?.status === 'ENHANCED' ? c.coverPhoto : null) ?? pictures.find(p => !isInsidePicture(p.toolsUsed)) ?? pictures[0]

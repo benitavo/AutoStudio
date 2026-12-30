@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type DragEvent } from 'react'
+import { useEffect, useRef, useState, type DragEvent, type RefObject } from 'react'
 import { Camera, Check, Loader2, RefreshCw, Upload, X } from 'lucide-react'
 import { GuidedShoot, type ShootPart } from '@/components/app/GuidedShoot'
 import { useTr } from '@/i18n/tr'
@@ -17,10 +17,10 @@ const PARALLEL = 4
 interface Waiting { file: File; url: string; state: 'ready' | 'sending' | 'failed'; error?: string }
 
 /**
- * The first screen's photos: dropped or taken with the outlines, then put in one decor, or kept as
+ * The photos of the car: dropped or taken with the outlines, then put in one decor, or kept as
  * they are. Each one joins the film as soon as it is ready.
  */
-export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, onAdded, onShort, onVerify, onBusy, onWaiting, onSpent }: {
+export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, sender, alone, onAdded, onShort, onVerify, onBusy, onWaiting, onSpent }: {
   workspaceId: string
   vehicleId?: string
   /** The decor chosen for the whole car; null: the photos keep their own background, free. */
@@ -28,12 +28,16 @@ export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, o
   imageCost: number
   /** Null: unlimited. */
   credits: number | null
+  /** Where the page finds how to prepare them all; it answers true when every one is ready. */
+  sender: RefObject<(() => Promise<boolean>) | null>
+  /** Offer to prepare them on their own, to see them before the film. */
+  alone: boolean
   onAdded: (photo: SourcePhoto, file: File, decor: Decor | null) => void
   onShort: (missing: { available: number; required: number }) => void
   onVerify: () => void
   onBusy: (busy: boolean) => void
-  /** How many photos are chosen and not in the film yet. */
-  onWaiting: (count: number) => void
+  /** The photos chosen and not ready yet, and what they will cost. */
+  onWaiting: (waiting: { count: number; cost: number }) => void
   onSpent: () => void
 }) {
   const tr = useTr()
@@ -49,8 +53,6 @@ export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, o
     const made = urls.current
     return () => made.forEach(url => URL.revokeObjectURL(url))
   }, [])
-
-  useEffect(() => { onWaiting(waiting.length) }, [waiting.length, onWaiting])
 
   const take = (files: File[]) => {
     setError(null)
@@ -80,24 +82,28 @@ export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, o
 
   const paying = decor ? waiting.filter(w => rendered(w.file, decor)).length : 0
   const cost = paying * imageCost
+  useEffect(() => { onWaiting({ count: waiting.length, cost }) }, [waiting.length, cost, onWaiting])
   const plural = (n: number) => (n === 1 ? '' : 's')
 
-  const send = async () => {
-    if (busy || !waiting.length) return
+  const send = async (): Promise<boolean> => {
+    if (busy) return false
+    if (!waiting.length) return true
     setError(null)
-    if (credits !== null && credits < cost) { onShort({ available: credits, required: cost }); return }
+    if (credits !== null && credits < cost) { onShort({ available: credits, required: cost }); return false }
     setBusy(true)
     onBusy(true)
     const batch = waiting
     const mark = (file: File, patch: Partial<Waiting>) => setWaiting(prev => prev.map(w => (w.file === file ? { ...w, ...patch } : w)))
     let next = 0
     let stop = false
+    let ready = 0
     const worker = async () => {
       while (next < batch.length && !stop) {
         const { file } = batch[next++]
         mark(file, { state: 'sending', error: undefined })
         const made = await addPhoto(file, decor, workspaceId, vehicleId)
         if (made.photo) {
+          ready++
           onAdded(made.photo, file, decor)
           setWaiting(prev => prev.filter(w => w.file !== file))
           continue
@@ -112,7 +118,9 @@ export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, o
     setBusy(false)
     onBusy(false)
     if (decor) onSpent()
+    return ready === batch.length
   }
+  useEffect(() => { sender.current = send })
 
   const parts: ShootPart[] = ['exterior', 'interior']
   return (
@@ -144,11 +152,11 @@ export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, o
             ))}
           </ul>
 
-          <button type="button" onClick={() => void send()} disabled={busy} className={cn(PRIMARY, 'mt-4 w-full sm:w-auto')}>
+          {(alone || busy) && <button type="button" onClick={() => void send()} disabled={busy} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-as-amber hover:text-as-ink disabled:opacity-60">
             {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : waiting.every(w => w.state === 'failed') ? <RefreshCw className="h-4 w-4" /> : <Check className="h-4 w-4" />}
             {busy ? tr('Encore {0} photo{1}…', [waiting.length, plural(waiting.length)])
-              : cost ? tr('Préparer {0} photo{1} · {2} crédit{3}', [waiting.length, plural(waiting.length), cost, plural(cost)]) : tr('Ajouter {0} photo{1} · gratuit', [waiting.length, plural(waiting.length)])}
-          </button>
+              : cost ? tr('Voir d’abord les photos · {0} crédit{1}', [cost, plural(cost)]) : tr('Voir d’abord les photos · gratuit')}
+          </button>}
           <p className="mt-2 text-xs text-as-muted">{busy ? tr('Comptez environ une minute. Gardez cette page ouverte.') : !decor ? tr('Vos photos restent comme elles sont, gratuitement.') : decor.inside ? tr('Une photo non réussie n’est pas payée.') : tr('Les photos d’intérieur sont gardées telles quelles, sans crédit. Une photo non réussie n’est pas payée.')}</p>
         </>
       )}

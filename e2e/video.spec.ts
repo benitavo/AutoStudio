@@ -87,8 +87,6 @@ test('depuis « Mes rendus » : les photos choisies arrivent dans l’ordre d’
   await page.getByRole('link', { name: 'Créer une vidéo' }).click()
   // The full-screen film opens with them; the simple one, this file's subject, takes the same address.
   await expect(page).toHaveURL(/\/app\/create\?photos=/)
-  await expect(page.getByText('Vos 2 photos vous attendent à l’étape Photos.')).toBeVisible({ timeout: 60_000 })
-  await page.getByRole('navigation', { name: 'Étapes' }).getByRole('button', { name: 'Photos' }).click()
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
   await page.goto(page.url().replace('/app/create?', '/app/video?simple=1&'))
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
