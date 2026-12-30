@@ -17,10 +17,9 @@ import { LandingViewedTracker } from './_components/LandingViewedTracker'
 import { TrackedLink } from './_components/TrackedLink'
 import { Hero } from './_home/Hero'
 import { ThreeSteps } from './_home/ThreeSteps'
-import { GuidedPhotos } from './_home/GuidedPhotos'
 import { PresentationVideo } from './_home/PresentationVideo'
 import { VideoGallery } from '@/components/site/VideoGallery'
-import { AnnotatedRender } from './_home/AnnotatedRender'
+import { Journey } from './_home/Journey'
 import { TargetedRetouch } from './_home/TargetedRetouch'
 import { TwoExamples } from './_home/TwoExamples'
 import { OwnBackground } from './_home/OwnBackground'
@@ -31,8 +30,9 @@ import { homeFaq } from './_home/home-faq'
 import { fr } from '@/lib/typo'
 
 // The home on Florelis' "Croquis" model (14/12/2026): the ink hero where the photo of a car is
-// dropped, three steps drawn with pen arrows, the guided shoot's fourteen views, one render annotated like a plan, the retouch, two
-// more cars, the presentation video, the dealer's own showroom and the batch, then a slot to book, prices, questions, guides and a last
+// dropped, three steps drawn with pen arrows, the presentation video, the whole
+// journey as a recap video (in French) and a path of steps, the retouch, two more cars, the dealer's
+// own showroom and the batch, then a slot to book, prices, questions, guides and a last
 // call over a showroom. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
 // every language (/en, /es, /pt, /it, /de): its texts go through tr(), and the blocks about pages
@@ -68,8 +68,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero freeRenders={freeRenders} withVideo={presentationCost != null} />
       <ThreeSteps />
       {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} />}
-      <GuidedPhotos />
-      <AnnotatedRender />
+      <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
       <TargetedRetouch retouchCost={retouchCost} />
       <TwoExamples />
       <OwnBackground />

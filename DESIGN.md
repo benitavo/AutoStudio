@@ -64,14 +64,9 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 ## Composants croquis (`src/components/croquis/`)
 
 - `HandArrow` : flèche au stylo, dans quatre directions, décorative (`aria-hidden`).
-- `Annotated` : un rendu avec des notes numérotées.
-  - Chaque note nomme ce qu'un acheteur regarde sur un rendu et qui se voit vraiment sur l'image
-    (accueil : reflet dans le carrelage, ombre de contact, showroom vu à travers les vitres,
-    plaque). Une note se vérifie en comparant le rendu à sa photo d'origine ; VirtuAuto ne
-    floute jamais une plaque lui-même, aucune note ne le laisse croire.
-  - Sur grand écran, chaque note est un libellé relié à un point par un trait.
-  - Ailleurs, les notes forment une liste numérotée.
-  - Un bouton montre la photo d'origine.
+- Chemin des étapes (`Journey`, `#parcours` de l'accueil, 30/12/2026), d'après la disposition des
+  étapes de videotour.ai : images à gauche et à droite en alternance, étiquette « Étape n »,
+  reliées par un trait en tirets ambre ; en une colonne et des flèches au stylo sur téléphone.
 - `HeroPhotoDrop` : la zone de dépôt du haut de l'accueil.
   - La photo est vérifiée (`validatePhotoFile`, 20 Mo au plus) puis gardée dans le navigateur
     (`pending-upload.ts`, IndexedDB, 24 h, lue une fois).
@@ -104,8 +99,9 @@ Trois mouvements automatiques, coupés en `prefers-reduced-motion` :
 
 - le curseur avant/après du haut de l'accueil fait un aller-retour de 1,8 s, une fois (`sweep` de
   `BeforeAfter`), et s'arrête dès que le visiteur y touche ;
-- la vidéo d'exemple (`PresentationPlayer`, section `#video` de l'accueil et des fonctionnalités)
-  tourne en boucle sans le son quand la moitié est à l'écran, et s'arrête quand elle en sort
+- la vidéo d'exemple (`PresentationPlayer`, section `#video` de l'accueil et des fonctionnalités), et la vidéo
+  récapitulative de l'accueil français (`Journey`, `#parcours`, 30/12/2026),
+  tournent en boucle sans le son quand la moitié est à l'écran, et s'arrêtent quand elle en sort
   (29/12/2026). Une affiche derrière un bouton de lecture ne montrait pas ce que fait la vidéo.
   Le bouton « Écouter avec le son » la reprend du début avec la voix et les commandes.
 - la galerie du bas de l'accueil (`VideoStrip`, `#exemples-videos`, 29/12/2026), présentée comme

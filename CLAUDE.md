@@ -71,11 +71,13 @@ y redirige.
   passent par `tr()` (`messages/ui/de.json`). Pour les autres langues, ces pages n'existent qu'en
   français et y redirigent (`middleware.ts`, `TRANSLATED_PATHS` dans `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
   vers les pages françaises, l'accueil les guides et les avis.
-  Photos guidées et vidéo de présentation : sections partagées par l'accueil et les fonctionnalités
+  Accueil, `Journey` (30/12/2026) : chemin des étapes dans toutes les langues, précédé d'une vidéo
+  récapitulative en français ; une langue ne la reçoit qu'avec sa propre vidéo (`RECAP_LOCALES`).
+  Photos guidées (fonctionnalités) et vidéo de présentation (accueil et fonctionnalités) : sections
   (`GuidedPhotos`, `PresentationVideo` ; gabarits de l'éditeur, vidéos d'exemple par langue écrites par
   `scripts/marketing/guided_and_video_assets.ts`).
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
-  FAQ partagés dans `src/components/site/` ; notes en italique, flèches, rendu annoté et zone de
+  FAQ partagés dans `src/components/site/` ; notes en italique, flèches et zone de
   dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le
   14/12/2026). Logo « VirtuAuto. » (`src/components/Logo.tsx`, SVG, 28/12/2026). Règles
   visuelles : DESIGN.md ; origine des images : ASSETS.md (jamais d'avis, de logo client ni de
