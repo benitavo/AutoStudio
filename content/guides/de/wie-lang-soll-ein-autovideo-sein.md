@@ -83,4 +83,4 @@ Drei Minuten, im Hoch- oder Quadratformat. Das ist kein Grund, sie zu füllen.
 
 ---
 
-*[Präsentationsvideos von VirtuAuto](/de/blog/praesentationsvideo-auto-mit-stimme) dauern 20 bis 35 Sekunden, die richtige Länge zum Anziehen. Die ersten Foto-Renderings sind kostenlos, ohne Kreditkarte.*
+*[Präsentationsvideos von VirtuAuto](/de/blog/praesentationsvideo-auto-mit-stimme) dauern je nach Wahl 15 bis 60 Sekunden: 20 bis 35 Sekunden zum Anziehen, mehr für die Details. Die ersten Foto-Renderings sind kostenlos, ohne Kreditkarte.*

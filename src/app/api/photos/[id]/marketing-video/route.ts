@@ -8,11 +8,14 @@ import { getVideoProvider, isVideoProviderConfigured } from '@/lib/marketing-vid
 import type { MarketingVideoFormat } from '@/lib/marketing-video/types'
 import { deductCredits, refundCredits, getAvailableCredits, InsufficientCreditsError } from '@/lib/credits'
 import { isEmailVerified } from '@/lib/auth-guards'
+import { trKey } from '@/i18n/tr-core'
 import { isRealHostedUrl, isOwnBlobUrl } from '@/lib/photo-url'
 
 export const maxDuration = 300
 
 const FEATURE_KEY = 'marketingVideo'
+/** What the end card can hold of each text the dealer types. */
+const MAX_TEXT_LENGTH = 200
 const VALID_FORMATS: MarketingVideoFormat[] = ['reel', 'story', 'landscape', 'square']
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -20,7 +23,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!session?.user?.id) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
 
   const { id } = await params
-  const body = await req.json().catch(() => ({}))
+  const body = (await req.json().catch(() => null)) ?? {}
   const { format, accentColor, endText, ctaText, businessName, logoUrl, audioTrackUrl, useVideoAfter } = body as {
     format: MarketingVideoFormat
     accentColor?: string
@@ -38,6 +41,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
 
   if (!VALID_FORMATS.includes(format)) {
     return NextResponse.json({ error: `format invalide, attendu l'un de : ${VALID_FORMATS.join(', ')}` }, { status: 400 })
+  }
+
+  if ([accentColor, endText, ctaText, businessName].some(text => text != null && (typeof text !== 'string' || text.length > MAX_TEXT_LENGTH))) {
+    return NextResponse.json({ error: trKey('Texte trop long : 200 caractères au plus.') }, { status: 400 })
   }
 
   const photo = await db.photo.findUnique({

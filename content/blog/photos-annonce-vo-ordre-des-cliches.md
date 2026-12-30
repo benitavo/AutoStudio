@@ -1,5 +1,6 @@
 ---
 title: "Photos d'annonce VO : les clichés qui font vendre, dans le bon ordre"
+meta_title: "Photos d'annonce de voiture d'occasion : le bon ordre"
 description: "Combien de photos publier, quels angles, dans quel ordre : la séquence de prise de vue qui répond aux questions de l'acheteur avant qu'il ne les pose, et les erreurs qui font passer une annonce à la trappe."
 slug: photos-annonce-vo-ordre-des-cliches
 ref: photo-order

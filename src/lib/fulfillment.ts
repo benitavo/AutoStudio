@@ -19,6 +19,7 @@ import type Stripe from 'stripe'
 import { db } from './db'
 import { getStripe, type SubscriptionPlan, type CreditPackId } from './stripe'
 import { getPricingConfig, creditPacks, creditsForSubscriptionPeriod, monthlyCreditsForPlan } from './pricing'
+import { resetMonthlyCredits, type CreditBalance } from './credits'
 import { findCreditCode, firstPeriodExtra } from './credit-codes'
 import { SUBSCRIPTION_PLANS, isSubscriptionPlan, leavesPaidYear, priceEnvKey, replacedSubscriptionStop, sellsInterval, subscriptionPeriodKey, type BillingInterval } from './billing-interval'
 
@@ -32,6 +33,8 @@ export interface FulfillmentOutcome {
   interval?: BillingInterval
   previousPlan?: string
   planChanged?: boolean
+  /** The first period ever granted on this subscription: a purchase, not a renewal nor a change of plan. */
+  firstPeriod?: boolean
   creditsGranted?: number
   totalCredits?: number
   userId?: string
@@ -87,6 +90,42 @@ function intervalFromSubscription(subscription: Stripe.Subscription): BillingInt
   return subscription.items.data[0]?.price.recurring?.interval === 'year' ? 'year' : 'month'
 }
 
+/** Stripe no longer knows the object: a subscription of another account or mode, or erased. */
+export function isMissingAtStripe(err: unknown): boolean {
+  return (err as { code?: unknown } | null)?.code === 'resource_missing'
+}
+
+/** A subscription as it is now, with the invoice that tells whether its period is paid (periodIsPaid). */
+export function readSubscription(id: string): Promise<Stripe.Subscription> {
+  return getStripe().subscriptions.retrieve(id, { expand: ['latest_invoice'] })
+}
+
+// At a renewal Stripe opens the new period and calls the subscription « active » about an hour before
+// it charges the card: only its latest invoice says whether the period is paid. An invoice settled
+// without money (a 100 % code) is « paid » too. No invoice at all: nothing contradicts the status.
+async function periodIsPaid(subscription: Stripe.Subscription): Promise<boolean> {
+  if (subscription.status === 'trialing') return true
+  if (subscription.status !== 'active') return false
+  const latest = subscription.latest_invoice
+  const invoice = typeof latest === 'string' ? await getStripe().invoices.retrieve(latest) : latest
+  return !invoice || invoice.status === 'paid'
+}
+
+/**
+ * The end of a workspace's subscription: back to the free plan and its credits, those bought kept.
+ * Its new balance; null when the workspace is on another subscription, or already back.
+ */
+export async function endSubscription(workspaceId: string, subscriptionId: string): Promise<CreditBalance | null> {
+  const ended = await db.workspace.updateMany({
+    where: {
+      id: workspaceId,
+      OR: [{ stripeSubscriptionId: subscriptionId }, { stripeSubscriptionId: null, plan: { not: 'FREE' } }],
+    },
+    data: { plan: 'FREE', subscriptionStatus: 'canceled', stripeSubscriptionId: null, cancelAtPeriodEnd: false },
+  })
+  return ended.count ? resetMonthlyCredits(workspaceId) : null
+}
+
 const isLive = (status: Stripe.Subscription.Status) => status === 'active' || status === 'trialing' || status === 'past_due'
 
 // Grants one billing period's worth of credits, exactly once: a month's allotment, or the whole
@@ -105,7 +144,7 @@ async function grantSubscriptionPeriod(params: {
   creditCode?: string
   /** When the subscription started: a code valid at checkout stays valid for its first period. */
   startedAt?: Date
-}): Promise<{ granted: boolean; credits: number; total: number }> {
+}): Promise<{ granted: boolean; credits: number; total: number; firstPeriod: boolean }> {
   const config = await getPricingConfig()
   const fresh = await creditsForSubscriptionPeriod(config, params)
   const key = subscriptionPeriodKey(params.subscriptionId, params.periodEndUnix, params.plan, params.interval)
@@ -133,14 +172,14 @@ async function grantSubscriptionPeriod(params: {
         orderBy: { createdAt: 'desc' },
         select: { fulfillmentKey: true },
       })
+      const earlierPeriod = await tx.creditTransaction.findFirst({
+        where: { workspaceId: params.workspaceId, fulfillmentKey: { startsWith: `sub:${params.subscriptionId}:` } },
+        select: { id: true },
+      })
       const unused = Math.max(0, before?.monthlyCredits ?? 0)
       const kept = leavesPaidYear(lastReset?.fulfillmentKey, params.subscriptionId) ? unused : 0
       if (code) {
         const codeKey = `code:${code.code}:${params.workspaceId}`
-        const earlierPeriod = await tx.creditTransaction.findFirst({
-          where: { workspaceId: params.workspaceId, fulfillmentKey: { startsWith: `sub:${params.subscriptionId}:` } },
-          select: { id: true },
-        })
         const codeUsed = earlierPeriod ? null : await tx.creditTransaction.findUnique({
           where: { fulfillmentKey: codeKey },
           select: { id: true },
@@ -208,16 +247,16 @@ async function grantSubscriptionPeriod(params: {
           },
         })
       }
-      return { granted: true, credits: fresh + extra, total, extra, kept, expired: unused - kept }
+      return { credits: fresh + extra, total, firstPeriod: !earlierPeriod }
     })
-    return { granted: result.granted, credits: result.credits, total: result.total }
+    return { granted: true, ...result }
   } catch (err) {
     if (!isUniqueViolation(err)) throw err
     const ws = await db.workspace.findUnique({
       where: { id: params.workspaceId },
       select: { monthlyCredits: true, bonusCredits: true },
     })
-    return { granted: false, credits: 0, total: (ws?.monthlyCredits ?? 0) + (ws?.bonusCredits ?? 0) }
+    return { granted: false, credits: 0, total: (ws?.monthlyCredits ?? 0) + (ws?.bonusCredits ?? 0), firstPeriod: false }
   }
 }
 
@@ -257,6 +296,7 @@ export async function fulfillSubscription(
   const previousSubscriptionId = existing.stripeSubscriptionId && existing.stripeSubscriptionId !== subscription.id
     ? existing.stripeSubscriptionId
     : null
+  const paid = await periodIsPaid(subscription)
   let replaced: Stripe.Subscription | null = null
   if (previousSubscriptionId) {
     const other = await getStripe().subscriptions.retrieve(previousSubscriptionId).catch(() => null)
@@ -264,6 +304,9 @@ export async function fulfillSubscription(
     if (otherIsNewer || !isLive(subscription.status)) {
       return { status: 'skipped', reason: `subscription ${subscription.id} superseded by ${previousSubscriptionId}` }
     }
+    // The workspace stays on the subscription it has until the new one is paid for: moved before, the
+    // older one would no longer be known here and would run on, unstopped, beside it.
+    if (!paid) return { status: 'skipped', reason: `subscription ${subscription.id} is not paid for yet, kept on ${previousSubscriptionId}` }
     if (other && other.status !== 'canceled' && other.status !== 'incomplete_expired') replaced = other
     if (!other) console.error('[fulfillment] could not read the previous subscription, left running:', previousSubscriptionId)
   }
@@ -286,15 +329,13 @@ export async function fulfillSubscription(
     },
   })
 
-  // Credits are only for a subscription that is actually paid for. A subscription can exist in
-  // `incomplete` (payment not confirmed yet, e.g. mid-3DS) or `past_due` (renewal payment
-  // failed) — granting there would hand out credits for money that never arrived. The plan
-  // fields above are still synced, and the grant happens on the subscription.updated /
-  // invoice.paid event that follows once the payment actually clears.
-  if (subscription.status !== 'active' && subscription.status !== 'trialing') {
+  // Credits are only for a period that is actually paid for: not for a renewal whose card is not
+  // charged yet, nor one whose payment failed (`past_due`). The plan fields above are still synced,
+  // and the grant happens on the invoice.paid event that follows once the payment clears.
+  if (!paid) {
     return {
       status: 'skipped',
-      reason: `subscription ${subscription.id} is "${subscription.status}", not paid for`,
+      reason: `subscription ${subscription.id} is "${subscription.status}", its period not paid for`,
       workspaceId, plan, previousPlan, planChanged,
       userId: meta.userId,
       email: meta.email || null,
@@ -312,7 +353,7 @@ export async function fulfillSubscription(
     })
   }
 
-  const { granted, credits, total } = await grantSubscriptionPeriod({
+  const { granted, credits, total, firstPeriod } = await grantSubscriptionPeriod({
     workspaceId,
     plan,
     interval,
@@ -324,7 +365,7 @@ export async function fulfillSubscription(
 
   return {
     status: granted ? 'fulfilled' : 'already_fulfilled',
-    workspaceId, plan, interval, previousPlan, planChanged,
+    workspaceId, plan, interval, previousPlan, planChanged, firstPeriod,
     creditsGranted: credits,
     totalCredits: total,
     userId: meta.userId,
@@ -416,7 +457,7 @@ export async function fulfillCheckoutSession(session: Stripe.Checkout.Session): 
   if (session.mode === 'subscription') {
     const subId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id
     if (!subId) return { status: 'skipped', reason: `subscription session ${session.id} has no subscription` }
-    const subscription = await getStripe().subscriptions.retrieve(subId)
+    const subscription = await readSubscription(subId)
     // The session's own metadata is passed as a fallback so a subscription that somehow lost
     // its metadata still resolves to the right workspace instead of failing silently.
     return fulfillSubscription(subscription, { fallbackMetadata: session.metadata })

@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
 import { trKey } from '@/i18n/tr-core'
@@ -31,6 +32,7 @@ const PRINCIPLES = [
 ]
 
 export default async function AboutPage({ params }: { params: EditionParams }) {
+  setRequestLocale((await params).locale)
   const tr = await editionTr(params)
   return (
     <>

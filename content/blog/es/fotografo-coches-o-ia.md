@@ -39,7 +39,7 @@ Este artículo compara las opciones con honestidad, sin cifras inventadas: los p
 
 El modo de trabajo es otro: tu equipo fotografía con el móvil en el recinto, y la herramienta sustituye el fondo. Con VirtuAuto:
 
-- Subes la foto (un móvil reciente basta), eliges un fondo entre cuatro o tu propio fondo, y el coche aparece en él con luz, sombra en el suelo y reflejos coherentes.
+- Subes la foto (un móvil reciente basta), eliges un fondo entre doce o tu propio fondo, y el coche aparece en él con luz, sombra en el suelo y reflejos coherentes.
 - Suele tardar menos de un minuto por foto, y un coche completo (hasta 20 fotos) se procesa en lote en unos cinco minutos.
 - Todas las fotos reciben el mismo fondo: la coherencia es automática.
 - El coche se mantiene idéntico; solo cambia el entorno.

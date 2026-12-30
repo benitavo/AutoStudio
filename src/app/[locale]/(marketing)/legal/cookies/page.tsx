@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
 import German from '../_de/cookies'
 import { Link } from '@/i18n/routing'
@@ -16,6 +17,7 @@ export const generateMetadata = legalMetadata('/legal/cookies', {
 })
 
 export default async function CookiesPage({ params }: LegalParams) {
+  setRequestLocale((await params).locale)
   if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Politique de cookies" updated="10 octobre 2026">

@@ -1,5 +1,6 @@
 ---
 title: "Les erreurs photo qui font fuir les acheteurs d'une annonce voiture"
+meta_title: "Annonce voiture : les erreurs photo qui font fuir l'acheteur"
 description: "Contre-jour, voiture coupée, reflets, flou, désordre, photo manquante : les erreurs photo d'annonce voiture les plus fréquentes, et comment corriger chacune."
 slug: erreurs-photo-annonce-voiture
 ref: photo-mistakes

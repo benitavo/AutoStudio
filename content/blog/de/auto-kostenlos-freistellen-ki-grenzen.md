@@ -1,5 +1,6 @@
 ---
 title: "Auto kostenlos mit KI freistellen: was funktioniert, und wo es hakt"
+meta_title: "Auto kostenlos mit KI freistellen: wo es hakt"
 description: "Kostenlose Freisteller beeindrucken beim Porträt, kaum beim Auto. Scheiben, Spiegelungen, Schatten, Räder: die fünf Fehler, die Sie vor dem Inserat prüfen sollten."
 slug: auto-kostenlos-freistellen-ki-grenzen
 ref: free-cutout
@@ -91,4 +92,4 @@ Das ist nicht sinnvoll: Fotos von Innenraum, Tacho und Details müssen echte Fot
 
 ---
 
-*VirtuAuto stellt nicht frei: Es baut die Szene mit einem seiner vier Hintergründe neu auf, Scheiben, Spiegelungen und Schatten inklusive, und lässt das Fahrzeug unverändert. Vergleichen Sie Vorher und Nachher mit Ihrem ersten Foto, kostenlos.*
+*VirtuAuto stellt nicht frei: Es baut die Szene mit einem seiner zwölf Hintergründe neu auf, Scheiben, Spiegelungen und Schatten inklusive, und lässt das Fahrzeug unverändert. Vergleichen Sie Vorher und Nachher mit Ihrem ersten Foto, kostenlos.*

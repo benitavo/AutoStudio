@@ -1,5 +1,6 @@
 ---
 title: "Checklist annuncio auto usata: cosa controllare prima di pubblicare"
+meta_title: "Checklist annuncio auto usata prima di pubblicare"
 description: "Foto, titolo, descrizione, prezzo, documenti: la checklist per l'annuncio di un'auto usata, con il controllo che tutto racconti la stessa auto."
 slug: checklist-annuncio-auto-usata
 ref: listing-checklist

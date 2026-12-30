@@ -1,5 +1,6 @@
 ---
 title: "Sazonalidade na venda de carros usados: o que destacar em cada época"
+meta_title: "Sazonalidade na venda de carros usados: o que destacar"
 description: "Descapotáveis, 4x4, carros familiares: a sazonalidade da venda de carros usados, que viaturas destacar em cada época e como adaptar as fotografias."
 slug: sazonalidade-venda-carros-usados
 ref: seasonality

@@ -8,16 +8,18 @@ import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
 import { isEditionPath } from '@/i18n/routing-config'
 
+// Announced narrower than a phone shows it, so that it takes the 1000 px file (see Hero).
+const SIZES = '(min-width: 768px) 50vw, 75vw'
+
 // Two more cars, edge to edge and side by side: the renders are the section, nothing frames them. The
 // whole gallery (every car on every background) is on the features page.
-const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string; afterAlt: string; sizes: string }[] = [
+const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string; afterAlt: string }[] = [
   {
     car: 'berline',
     decor: 'showroom-nuit',
     note: trKey('Berline électrique · showroom du soir'),
     beforeAlt: trKey("Photo d'origine : une berline blanche sur un parc d'occasion mouillé"),
     afterAlt: trKey('Rendu VirtuAuto : la même berline dans un showroom du soir, sol brillant, mur de lattes de bois et baies vitrées'),
-    sizes: '(min-width: 768px) 50vw, 100vw',
   },
   {
     car: 'suv',
@@ -25,7 +27,6 @@ const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string;
     note: trKey('SUV · studio blanc'),
     beforeAlt: trKey("Photo d'origine : un SUV noir sur un parc mouillé, à côté d'un grillage"),
     afterAlt: trKey('Rendu VirtuAuto : le même SUV dans un studio blanc, sol clair'),
-    sizes: '(min-width: 768px) 50vw, 100vw',
   },
 ]
 
@@ -47,7 +48,7 @@ export async function TwoExamples() {
             <BeforeAfter
               before={{ ...comparePicture(e.car, 'before'), alt: tr(e.beforeAlt) }}
               after={{ ...comparePicture(e.car, e.decor), alt: tr(e.afterAlt) }}
-              sizes={e.sizes}
+              sizes={SIZES}
               rounded="rounded-none"
               className="md:aspect-[3/2]"
             />

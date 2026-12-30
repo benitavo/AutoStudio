@@ -48,7 +48,13 @@ export function SiteHeader() {
     if (!open) return
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    // The cookie banner steps aside meanwhile (globals.css).
+    const page = document.documentElement
+    page.setAttribute('data-menu-open', '')
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      page.removeAttribute('data-menu-open')
+    }
   }, [open])
 
   const isActive = (href: string) => !href.includes('#') && (pathname === href || pathname.startsWith(`${href}/`))
@@ -58,7 +64,7 @@ export function SiteHeader() {
   return (
     <header className={cn('sticky top-0 z-50 border-b', dark ? 'on-ink border-as-cream/10 bg-as-night text-as-cream' : 'border-as-line bg-as-cream')}>
       <PromoBanner ctaHref="/pricing" />
-      <div className={cn('page-container flex h-16 items-center justify-between gap-6 lg:gap-3 xl:gap-6', dark && 'lg:max-w-[120rem]')}>
+      <div className={cn('page-container flex h-16 items-center justify-between gap-2 sm:gap-6 lg:gap-3 xl:gap-6', dark && 'lg:max-w-[120rem]')}>
         <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="shrink-0">
           <Logo tone={dark ? 'light' : 'dark'} className="h-5 sm:h-6" />
         </Link>
@@ -98,7 +104,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1 lg:hidden">
           {!signedIn && (
-            <RouteLink href="/signup" onClick={trial('nav_mobile_bar')} className="btn btn-primary min-h-11 px-3.5 py-2 text-sm">
+            <RouteLink href="/signup" onClick={trial('nav_mobile_bar')} className="btn btn-primary min-h-11 px-3 py-2 text-sm sm:px-3.5">
               {tr('Essai gratuit')}
             </RouteLink>
           )}

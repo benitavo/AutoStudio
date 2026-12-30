@@ -2,17 +2,18 @@
 
 import { Suspense, useEffect, useState } from 'react'
 import Link from 'next/link'
-import { useSearchParams, useRouter } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { signOut } from 'next-auth/react'
 import { Mail, RefreshCw, AlertCircle, Loader2 } from 'lucide-react'
+import { afterSignup } from '@/lib/after-signup'
 import { useTr } from '@/i18n/tr'
 
 function CheckEmailContent() {
   const tr = useTr()
   const params  = useSearchParams()
-  const router  = useRouter()
   const error   = params.get('error')
   const isNew   = params.get('new') === '1'
+  const next    = afterSignup(params.get('callbackUrl'))
   const [sent,     setSent]     = useState(false)
   const [loading,  setLoading]  = useState(false)
   const [signingOut, setSigningOut] = useState(false)
@@ -24,13 +25,13 @@ function CheckEmailContent() {
     const check = async () => {
       if (document.visibilityState !== 'visible') return
       const me = await fetch('/api/me').then(r => (r.ok ? r.json() : null)).catch(() => null)
-      if (!stopped && me?.emailVerified) router.replace('/app')
+      if (!stopped && me?.emailVerified) window.location.replace(next)
     }
     void check()
     const timer = window.setInterval(check, 15_000)
     document.addEventListener('visibilitychange', check)
     return () => { stopped = true; window.clearInterval(timer); document.removeEventListener('visibilitychange', check) }
-  }, [router])
+  }, [next])
 
   // A user on this page already has a session (just an unverified one) — a plain link to
   // /signin bounced them straight back here: the middleware sees an authenticated user on
@@ -39,7 +40,7 @@ function CheckEmailContent() {
   const backToSignIn = async () => {
     setSigningOut(true)
     await signOut({ redirect: false })
-    router.push('/signin')
+    window.location.assign('/signin')
   }
 
   const resend = async () => {
@@ -109,19 +110,19 @@ function CheckEmailContent() {
 
       {/* One render is allowed before the address is confirmed (api/background-swap): a new customer
           sees the result now rather than waiting for an email. */}
-      <Link href={isNew ? '/app/create' : '/app'} className={`btn ${isNew ? 'btn-primary btn-lg' : 'btn-secondary'} mb-6 w-full text-center`}>
+      <Link href={isNew ? next : '/app'} className={`btn ${isNew ? 'btn-primary btn-lg' : 'btn-secondary'} mb-6 w-full text-center`}>
         {isNew ? tr('Faire mon premier rendu sans attendre') : tr('Retour à mon espace')}
       </Link>
 
       {sent ? (
-        <p className="text-sm text-as-amber font-medium mb-3">{tr('✓ Nouvel email envoyé !')}</p>
+        <p role="status" className="text-sm text-as-amber font-medium mb-3">{tr('✓ Nouvel email envoyé !')}</p>
       ) : (
         <button onClick={resend} disabled={loading}
           className="hit-area relative inline-flex items-center gap-2 text-sm text-as-muted hover:text-as-amber transition-colors disabled:opacity-60">
           {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}{tr('Renvoyer l\'email')}</button>
       )}
 
-      {resendErr && <p className="text-xs text-[#8A2A1C] mt-2">{resendErr}</p>}
+      {resendErr && <p role="alert" className="text-sm text-[#8A2A1C] mt-2">{resendErr}</p>}
 
       <div className="mt-8 pt-6 border-t border-as-ink/[0.07]">
         <button onClick={backToSignIn} disabled={signingOut}

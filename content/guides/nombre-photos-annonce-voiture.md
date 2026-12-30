@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/nombre-photos-annonce-voiture.webp
 image_alt: "Quatre voitures premium, chacune dans un décor : showroom du soir, studio noir, showroom lumière, studio blanc"
-image_legende: "Quatre vrais rendus VirtuAuto de quatre photos de départ (des exemples générés), chacun dans un des quatre fonds de l'éditeur."
+image_legende: "Quatre vrais rendus VirtuAuto de quatre photos de départ (des exemples générés), chacun dans un des décors de l'éditeur."
 ---
 
 Une annonce avec trois photos floues ne fait pas appeler. Une annonce avec quarante photos dont la moitié se ressemblent non plus. Entre les deux, il y a un nombre juste, et surtout un **choix** : quelles photos montrer, dans quel ordre.
@@ -57,7 +57,7 @@ C'est la seule que tout le monde voit. Elle doit être :
 - **nette et lumineuse**, voiture entière ;
 - **sur un fond qui ne distrait pas**.
 
-C'est sur cette photo, et sur les vues extérieures en général, qu'un remplacement de décor apporte le plus : la vignette se détache dans la liste de résultats. L'image en tête de ce guide montre quatre voitures du même type de parc, rendues chacune dans un des quatre décors de VirtuAuto. Notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture) explique comment faire.
+C'est sur cette photo, et sur les vues extérieures en général, qu'un remplacement de décor apporte le plus : la vignette se détache dans la liste de résultats. L'image en tête de ce guide montre quatre voitures du même type de parc, rendues chacune dans un des décors de VirtuAuto. Notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture) explique comment faire.
 
 ## Homogénéité : une série qui se tient
 

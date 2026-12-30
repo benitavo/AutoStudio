@@ -11,6 +11,7 @@ import { checkRateLimit, tooManyRequests, DAY } from '@/lib/rate-limit'
 export const maxDuration = 30
 
 const MAX_CTA_LENGTH = 120
+const MAX_NAME_LENGTH = 100
 const DAILY_CAPTIONS_PER_WORKSPACE = 30
 
 // Free — a short text completion is cheap relative to the video render, which already costs
@@ -21,7 +22,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   if (!session?.user?.id) return NextResponse.json({ error: 'Non autorisé' }, { status: 401 })
 
   const { id } = await params
-  const body = await req.json().catch(() => ({}))
+  const body = (await req.json().catch(() => null)) ?? {}
   const { ctaText } = body as { ctaText?: string }
   if (ctaText !== undefined && (typeof ctaText !== 'string' || ctaText.length > MAX_CTA_LENGTH)) {
     return NextResponse.json({ error: `Appel à l'action trop long (${MAX_CTA_LENGTH} caractères max).` }, { status: 400 })
@@ -58,7 +59,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // Renders from the editor record the background slug; older ones a CAR_STYLES slug.
     const styleName = (photo.styleUsed && (CAR_STYLES[photo.styleUsed]?.name
       ?? CAR_BACKGROUNDS.find(bg => bg.slug === photo.styleUsed)?.name)) || photo.styleUsed || 'véhicule'
-    const prompt = buildSocialCaptionPrompt(styleName, brandKit.businessName ?? undefined, ctaText)
+    const prompt = buildSocialCaptionPrompt(styleName, brandKit.businessName?.slice(0, MAX_NAME_LENGTH), ctaText)
     const caption = await generateText(apiKey, prompt)
     return NextResponse.json({ caption })
   } catch (err) {

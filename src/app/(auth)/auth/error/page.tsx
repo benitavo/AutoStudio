@@ -37,8 +37,6 @@ function ErrorContent() {
       </h1>
       <p className="text-as-muted mt-3 text-[15px] max-w-sm mx-auto">{meta.description}</p>
 
-      <div className="mt-2 text-sm text-as-muted">{errorKey}</div>
-
       <div className="mt-8 flex flex-col gap-2">
         <Link
           href="/signin"

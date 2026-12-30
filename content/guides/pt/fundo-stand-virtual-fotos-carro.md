@@ -68,7 +68,7 @@ O guia sobre [o local para fotos de carro no exterior](/pt/guides/local-fotos-ca
 
 Há duas opções:
 
-- **um cenário pronto**: no VirtuAuto, showroom luminoso, estúdio preto, estúdio branco, showroom noturno. São neutros e coerentes, e funcionam para a maioria das viaturas;
+- **um cenário pronto**: no VirtuAuto, doze à escolha, entre eles showroom luminoso, estúdio preto, estúdio branco e showroom noturno. São neutros e coerentes, e funcionam para a maioria das viaturas;
 - **o seu próprio fundo**: uma fotografia do seu showroom, oficina ou parque, carregada uma vez e guardada para as próximas viaturas. A viatura é colocada no seu espaço real, o que tem uma vantagem: o comprador que visita o stand reconhece o sítio.
 
 Para o seu próprio fundo, fotografe o espaço vazio, com boa luz, à altura a que costuma fotografar as viaturas, com espaço livre no chão onde a viatura vai ficar.

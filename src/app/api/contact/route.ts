@@ -28,7 +28,7 @@ const MAX_LENGTHS = { prenom: 100, nom: 100, email: 254, sujet: 200, message: 50
 const LABELS = { prenom: 'Prénom', nom: 'Nom', email: 'E-mail', sujet: 'Sujet', message: 'Message' }
 
 export async function POST(req: Request) {
-  const body = await req.json().catch(() => ({}))
+  const body = (await req.json().catch(() => null)) ?? {}
   const fields = Object.fromEntries(
     Object.keys(MAX_LENGTHS).map(key => [key, typeof body[key] === 'string' ? body[key].trim() : '']),
   ) as Record<keyof typeof MAX_LENGTHS, string>

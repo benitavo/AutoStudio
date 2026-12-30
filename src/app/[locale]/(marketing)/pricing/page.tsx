@@ -1,13 +1,13 @@
 import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import { Link } from '@/i18n/routing'
-import { localeAlternates } from '@/lib/seo'
+import { jsonLd, localeAlternates, ORGANIZATION, socialMeta } from '@/lib/seo'
 import { parseLocale } from '@/i18n/detect'
 import { isEditionPath } from '@/i18n/routing-config'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
 import { fr } from '@/lib/typo'
-import { getPublicPricing, euros, pricePerRender, type PublicPlan } from '@/lib/public-pricing'
+import { DECOR_COUNT, DECORS_TEXT, getPublicPricing, euros, pricePerRender, type PublicPlan } from '@/lib/public-pricing'
 import { carsFor, PHOTOS_PER_CAR, pricePerCar } from '@/lib/plan-price'
 import { PageIntro } from '@/components/site/PageIntro'
 import { Band, SectionHeading, Check } from '@/components/site/Section'
@@ -25,14 +25,14 @@ export const revalidate = 60
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = parseLocale((await params).locale) ?? 'fr'
   const tr = await getTr(locale)
-  const title = tr('Tarifs')
+  const title = tr('Tarifs du logiciel photo pour garages et concessions')
   const description = tr("Les prix de VirtuAuto : une offre gratuite chaque mois, des abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo.")
   const alternates = localeAlternates('/pricing', locale)
   return {
     title,
     description,
     alternates,
-    openGraph: { title: `${title} | VirtuAuto`, description, url: alternates.canonical, type: 'website' },
+    ...socialMeta(tr, { title: `${title} | VirtuAuto`, description, url: alternates.canonical }),
   }
 }
 
@@ -50,7 +50,8 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const tr = await getTr(locale)
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   const money = (n: number) => euros(n, tr.intl)
-  const { plans, packs, freeCredits, renderCost, retouchCost, videoCost, presentationCost, presentationTextCost } = await getPublicPricing()
+  const { plans, packs, freeCredits, renderCost, retouchCost, videoCost, presentationCost, presentationTextCost, videoNeedsPaidCredits } = await getPublicPricing()
+  const perPhoto = (price: number, n: number) => money(Math.round(pricePerRender({ price, credits: n }, renderCost) * 100) / 100)
   const freeRenders = Math.floor(freeCredits / renderCost)
   const yearly = plans.some(p => p.yearlyPrice)
 
@@ -80,15 +81,16 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     },
     ...(yearly ? [{
       q: tr("Comment fonctionne l'abonnement annuel ?"),
-      a: tr("Vous payez l'année en une fois, à prix réduit, et recevez tout de suite les crédits des douze mois, à utiliser quand vous voulez jusqu'au renouvellement."),
+      a: tr("Vous payez l'année en une fois, à prix réduit, et recevez tout de suite les crédits des douze mois, à utiliser quand vous voulez jusqu'au renouvellement. Une année commencée n'est pas remboursée. Vous arrêtez le renouvellement quand vous voulez, depuis la page Abonnement de votre espace ; sans cela, l'année suivante est facturée à la date anniversaire et les crédits repartent au montant du forfait."),
     }] : []),
     {
       q: tr("Que contient l'offre Découverte ?"),
-      a: tr("{0} chaque mois, sans carte bancaire, avec les quatre décors, votre propre fond et votre logo. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)]),
+      a: tr("{0} chaque mois, sans carte bancaire, avec les {1} décors, votre propre fond et votre logo. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits), DECOR_COUNT])
+        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}` : ''),
     },
     {
       q: tr('Puis-je changer de forfait ou résilier ?'),
-      a: tr("Oui, depuis la page Facturation de votre espace. Un changement de forfait est immédiat : le nouveau remplace l'ancien, et les jours non utilisés d'un forfait mensuel sont déduits. Les abonnements sont sans engagement : une résiliation prend effet à la fin de la période déjà payée."),
+      a: tr("Oui, depuis la page Abonnement de votre espace. Un changement de forfait est immédiat : le nouveau remplace l'ancien, et les jours non utilisés d'un forfait mensuel sont déduits. Les abonnements sont sans engagement : une résiliation prend effet à la fin de la période déjà payée."),
     },
     {
       q: tr('Puis-je acheter des crédits sans abonnement ?'),
@@ -96,7 +98,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     },
     {
       q: tr('Comment se fait le paiement ?'),
-      a: tr("Par carte bancaire, sur la page de paiement sécurisée de Stripe. VirtuAuto ne voit ni ne conserve vos numéros de carte. Les factures de votre abonnement sont accessibles depuis la page Facturation de votre espace."),
+      a: tr("Par carte bancaire, sur la page de paiement sécurisée de Stripe. VirtuAuto ne voit ni ne conserve vos numéros de carte. Les factures de votre abonnement sont accessibles depuis la page Abonnement de votre espace."),
     },
     {
       q: tr('Vous avez plus de volume ou plusieurs sites ?'),
@@ -106,6 +108,28 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
   return (
     <>
+      <script {...jsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'VirtuAuto',
+        url: localeAlternates('/pricing', locale).canonical,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Web',
+        publisher: ORGANIZATION,
+        // What is really charged: a plan sold by the year only is given at its yearly price.
+        offers: plans.map(p => {
+          const price = p.yearlyOnly && p.yearlyPrice ? p.yearlyPrice : p.promoPrice ?? p.price
+          return {
+            '@type': 'Offer',
+            name: tr(p.name),
+            price,
+            priceCurrency: 'EUR',
+            ...(price > 0 && {
+              priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'EUR', referenceQuantity: { '@type': 'QuantitativeValue', value: 1, unitCode: p.yearlyOnly ? 'ANN' : 'MON' } },
+            }),
+          }
+        }),
+      })} />
       <PricingViewedTracker source="pricing_page" />
 
       <PageIntro
@@ -119,7 +143,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           <PricingPlans plans={plans} renderCost={renderCost} location="pricing_page" ctaPrefix="pricing" />
           <p className="mt-6 text-sm text-as-muted">
             {yearly
-              ? tr('Paiement mensuel ou annuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.')
+              ? tr('Paiement par carte, sécurisé par Stripe.')
               : tr('Paiement mensuel par carte, sécurisé par Stripe. Résiliable à tout moment depuis votre espace.')}
           </p>
         </div>
@@ -151,7 +175,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           </ul>
         </div>
         <div className="mt-8">
-          <TrackedLink href="/signup" ctaId="pricing_packs_signup" label="Créer un compte" location="pricing_page" className="btn btn-secondary">
+          <TrackedLink href="/signup" ctaId="pricing_packs_signup" label="Créer un compte" location="pricing_page" className="btn btn-secondary h-auto max-w-full whitespace-normal text-center">
             {tr('Créer un compte pour acheter un pack')}
           </TrackedLink>
         </div>
@@ -173,11 +197,16 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
               </tr>
             </thead>
             <tbody className="text-as-ink">
-              <Row label={tr('Prix par mois')}>
+              <Row label={tr('Prix par mois, sans engagement')}>
                 {plans.map(p => (
-                  <Cell key={p.id}>{p.yearlyOnly ? tr('{0}, payé à l\'année', [money(p.price)]) : money(p.promoPrice ?? p.price)}</Cell>
+                  <Cell key={p.id}>{p.yearlyOnly ? tr("À l'année seulement") : money(p.promoPrice ?? p.price)}</Cell>
                 ))}
               </Row>
+              {yearly && (
+                <Row label={tr('Prix par an, payé en une fois')}>
+                  {plans.map(p => <Cell key={p.id}>{p.yearlyPrice ? money(p.yearlyPrice) : money(0)}</Cell>)}
+                </Row>
+              )}
               <Row label={tr('Voitures par mois ({0} photos chacune)', [PHOTOS_PER_CAR])}>
                 {plans.map(p => <Cell key={p.id}>{p.price > 0 ? carsFor(p.credits, renderCost) : tr('Pour essayer')}</Cell>)}
               </Row>
@@ -195,16 +224,28 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                 })}
               </Row>
               <Row label={tr('Rendus par mois')}>{plans.map(p => <Cell key={p.id}>{Math.floor(p.credits / renderCost)}</Cell>)}</Row>
-              <Row label={tr('Prix par photo')}>
-                {plans.map(p => {
-                  const per = pricePerRender({ price: p.promoPrice ?? p.price, credits: p.credits }, renderCost)
-                  return <Cell key={p.id}>{per > 0 ? money(Math.round(per * 100) / 100) : tr('Offert')}</Cell>
-                })}
+              {yearly && (
+                <Row label={tr("Prix par photo, payé à l'année")}>
+                  {plans.map(p => (
+                    <Cell key={p.id}>{p.yearlyPrice ? perPhoto(p.yearlyPrice / 12, p.credits) : tr('Offert')}</Cell>
+                  ))}
+                </Row>
+              )}
+              <Row label={yearly ? tr('Prix par photo, payé au mois') : tr('Prix par photo')}>
+                {plans.map(p => <Cell key={p.id}>{p.yearlyOnly ? tr("À l'année seulement") : p.price > 0 ? perPhoto(p.promoPrice ?? p.price, p.credits) : tr('Offert')}</Cell>)}
               </Row>
-              <Row label={tr('Les 4 décors, votre fond, votre logo')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
+              <Row label={tr(DECORS_TEXT, [DECOR_COUNT])}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
+              <Row label={tr('Votre fond et votre logo')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
               <Row label={tr('Lots de 20 photos, téléchargement groupé')}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
               <Row label={tr('Retouche en une phrase ({0})', [credits(retouchCost)])}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>
               {videoCost != null && <Row label={tr('Vidéos pour les réseaux ({0} par format)', [credits(videoCost)])}>{plans.map(p => <Cell key={p.id}><Yes label={tr('Inclus')} /></Cell>)}</Row>}
+              {presentationCost != null && (
+                <Row label={presentationTextCost != null
+                  ? tr('Vidéo de présentation ({0} crédits, {1} avec la voix)', [presentationCost, presentationCost + presentationTextCost])
+                  : tr('Vidéo de présentation ({0})', [credits(presentationCost)])}>
+                  {plans.map(p => <Cell key={p.id}>{p.price === 0 && videoNeedsPaidCredits ? tr('Avec un pack ou un forfait') : <Yes label={tr('Inclus')} />}</Cell>)}
+                </Row>
+              )}
               <Row label={tr('Support')}>{plans.map(p => <Cell key={p.id}>{tr(SUPPORT[p.id])}</Cell>)}</Row>
             </tbody>
           </table>

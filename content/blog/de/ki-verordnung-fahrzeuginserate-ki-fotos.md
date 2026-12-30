@@ -1,5 +1,6 @@
 ---
 title: "KI-Verordnung und Fahrzeuginserate: KI-bearbeitete Fotos kennzeichnen?"
+meta_title: "KI-Verordnung: KI-Fotos im Autoinserat kennzeichnen?"
 description: "Neuer Hintergrund, automatische Retusche: was die KI-Verordnung der EU und das UWG für Fotos in Fahrzeuginseraten bedeuten, und welcher kurze Hinweis genügt."
 slug: ki-verordnung-fahrzeuginserate-ki-fotos
 ref: ai-act

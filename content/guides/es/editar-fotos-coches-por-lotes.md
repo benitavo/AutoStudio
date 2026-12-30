@@ -50,7 +50,7 @@ Las vistas exteriores reciben el nuevo fondo. Las fotos de interior y de detalle
 
 ## El lote en VirtuAuto
 
-1. **Elige el fondo** una vez para todo el lote: Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno o tu propio fondo guardado.
+1. **Elige el fondo** una vez para todo el lote: uno de los doce propuestos (Showroom luminoso, Estudio negro, Estudio blanco...) o tu propio fondo guardado.
 2. **Sube todas las vistas** del coche, hasta 20 fotos. Formatos admitidos: JPG, PNG y HEIC de iPhone.
 3. **Procesamiento**: las fotos se tratan de cuatro en cuatro; un lote de veinte tarda unos cinco minutos. Cada una recibe el mismo fondo con luz, sombra en el suelo y reflejos coherentes, y el coche se mantiene idéntico.
 4. **Las fotos de interior** que incluyas no tienen fondo que sustituir: se conservan tal cual y no gastan crédito.

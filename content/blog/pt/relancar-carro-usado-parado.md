@@ -1,5 +1,6 @@
 ---
 title: "Relançar um carro usado parado: fotografias, capa, cenário e preço"
+meta_title: "Relançar um carro usado parado: fotos, capa e preço"
 description: "Um carro usado parado no stock: por que ordem mexer nas fotografias, na primeira imagem, no cenário e no preço para o relançar sem baixar logo o valor."
 slug: relancar-carro-usado-parado
 ref: aging-stock

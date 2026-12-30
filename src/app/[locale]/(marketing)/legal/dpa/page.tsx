@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
 import German from '../_de/dpa'
 import Link from 'next/link'
@@ -16,6 +17,7 @@ export const generateMetadata = legalMetadata('/legal/dpa', {
 })
 
 export default async function DpaPage({ params }: LegalParams) {
+  setRequestLocale((await params).locale)
   if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Accord de traitement des données (DPA)" updated="6 octobre 2026">

@@ -85,4 +85,4 @@ Trois minutes, pour une vidéo verticale ou carrée. Ce n'est pas une raison pou
 
 ---
 
-*Les [vidéos de présentation VirtuAuto](/blog/video-presentation-voiture-voix) durent de 20 à 35 secondes, le bon format pour attirer. Les premiers rendus photo sont offerts, sans carte bancaire.*
+*Les [vidéos de présentation VirtuAuto](/blog/video-presentation-voiture-voix) durent de 15 à 60 secondes, au choix : 20 à 35 secondes pour attirer, plus pour détailler. Les premiers rendus photo sont offerts, sans carte bancaire.*

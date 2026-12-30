@@ -1,5 +1,6 @@
 ---
 title: "Préparation esthétique VO : où se fait la marge, comment la montrer"
+meta_title: "Préparation esthétique VO : où se fait la marge"
 description: "Nettoyage, lustrage, smart repair : où la préparation esthétique d'un véhicule d'occasion crée de la marge, et comment la présentation la valorise."
 slug: preparation-esthetique-marge-vo
 ref: reconditioning-margin

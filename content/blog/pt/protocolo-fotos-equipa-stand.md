@@ -1,5 +1,6 @@
 ---
 title: "Protocolo de fotos para a equipa do stand: o mesmo resultado sempre"
+meta_title: "Protocolo de fotos para a equipa do stand automóvel"
 description: "Um protocolo de fotos escrito para a equipa do stand: lista de vistas, ordem, definições do telemóvel e preparação, para o mesmo resultado com qualquer vendedor."
 slug: protocolo-fotos-equipa-stand
 ref: team-photo-protocol

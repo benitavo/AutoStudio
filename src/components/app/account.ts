@@ -1,8 +1,7 @@
 'use client'
 
 import { useCallback } from 'react'
-import { useRouter } from 'next/navigation'
-import { signOut } from 'next-auth/react'
+import { getSession, signOut } from 'next-auth/react'
 import { Gift, MessageSquare, ShieldCheck, Users } from 'lucide-react'
 import { resetAnalyticsIdentity } from '@/lib/analytics/client'
 import { trKey } from '@/i18n/tr-core'
@@ -27,11 +26,13 @@ export const ADMIN_NAV = [
 ]
 
 export function useSignOut() {
-  const router = useRouter()
   return useCallback(async () => {
     await signOut({ redirect: false })
+    // Every read of the session renews its cookie: one still on its way when the customer signs out (the
+    // page just opened) would sign them in again.
+    for (let i = 0; i < 3 && await getSession(); i++) await signOut({ redirect: false })
     resetAnalyticsIdentity()
-    router.push('/signin')
-    router.refresh()
-  }, [router])
+    // A full page load: the app is another document (RootDocument), and nothing still on its way may bring the old session back.
+    window.location.assign('/signin')
+  }, [])
 }

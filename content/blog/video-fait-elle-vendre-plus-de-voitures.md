@@ -90,4 +90,4 @@ Non. La photo principale décide encore du clic. La vidéo convainc celui qui a 
 
 ---
 
-*Vos photos suffisent pour commencer : VirtuAuto en fait une [vidéo de présentation](/blog/video-presentation-voiture-voix) de 20 à 35 secondes, avec texte et voix si vous le souhaitez. Les premiers rendus photo sont offerts, sans carte bancaire.*
+*Vos photos suffisent pour commencer : VirtuAuto en fait une [vidéo de présentation](/blog/video-presentation-voiture-voix) de 15 à 60 secondes, avec texte et voix si vous le souhaitez. Les premiers rendus photo sont offerts, sans carte bancaire.*

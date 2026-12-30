@@ -62,7 +62,7 @@ Many workshops have grey floors and walls already. A clean, uncluttered section,
 
 ### A replaced background
 
-If the car is photographed outdoors, the background can be replaced with a grey setting afterwards. With VirtuAuto, the four standard backdrops are the bright showroom, the black studio, the white studio and the evening showroom; for grey, the way to do it is to upload a photo of a grey setting (a clean grey wall with an even floor, for example) as your own backdrop. VirtuAuto keeps it for next time and places each car in it with consistent light and a shadow on the floor, keeping the car itself as photographed.
+If the car is photographed outdoors, the background can be replaced with a grey setting afterwards. VirtuAuto's twelve standard backdrops include a bright showroom, a black studio, a white studio and an evening showroom, but no dedicated grey one; for grey, the way to do it is to upload a photo of a grey setting (a clean grey wall with an even floor, for example) as your own backdrop. VirtuAuto keeps it for next time and places each car in it with consistent light and a shadow on the floor, keeping the car itself as photographed.
 
 ## Making a grey setting believable
 

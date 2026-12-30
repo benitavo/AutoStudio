@@ -62,7 +62,7 @@ Uma parede pintada de cinzento neutro, num sítio coberto, com o chão limpo. N�
 
 ### Com um fundo substituído
 
-O VirtuAuto propõe quatro cenários (showroom luminoso, estúdio preto, estúdio branco, showroom noturno), sem um estúdio cinzento pronto. Para um fundo cinzento, a solução é usar a opção "o seu próprio fundo": fotografe uma parede ou um espaço cinzento neutro do seu stand, vazio e bem iluminado, e carregue essa fotografia. Ela passa a ser o cenário das suas viaturas, com luz, sombra no chão e reflexos coerentes. A viatura mantém-se idêntica.
+O VirtuAuto propõe doze cenários (entre eles, showroom luminoso, estúdio preto, estúdio branco e showroom noturno), sem um estúdio cinzento pronto. Para um fundo cinzento, a solução é usar a opção "o seu próprio fundo": fotografe uma parede ou um espaço cinzento neutro do seu stand, vazio e bem iluminado, e carregue essa fotografia. Ela passa a ser o cenário das suas viaturas, com luz, sombra no chão e reflexos coerentes. A viatura mantém-se idêntica.
 
 > **No terreno** Antes de pintar uma parede de cinzento, teste o tom: fotografe uma viatura branca e uma preta à frente de uma amostra grande. O cinzento que parece neutro a olho nu pode puxar para o azul ou para o bege na fotografia.
 
@@ -93,7 +93,7 @@ Para um stock com viaturas de todas as cores, muitas vezes sim, porque mantém o
 Um cinzento médio neutro, nem azulado nem bege, testado em fotografia com uma viatura branca e uma preta.
 
 **O VirtuAuto tem um fundo cinzento?**
-Os quatro cenários propostos são showroom luminoso, estúdio preto, estúdio branco e showroom noturno. Para um cinzento, carregue a fotografia de uma parede ou espaço neutro como o seu próprio fundo.
+Não entre os doze cenários propostos. Para um cinzento, carregue a fotografia de uma parede ou espaço neutro como o seu próprio fundo.
 
 ---
 

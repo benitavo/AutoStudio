@@ -33,7 +33,8 @@ export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, s
   /** Offer to prepare them on their own, to see them before the film. */
   alone: boolean
   onAdded: (photo: SourcePhoto, file: File, decor: Decor | null) => void
-  onShort: (missing: { available: number; required: number }) => void
+  /** `here`: stopped by this page, before anything was asked of the server. */
+  onShort: (missing: { available: number; required: number }, here?: boolean) => void
   onVerify: () => void
   onBusy: (busy: boolean) => void
   /** The photos chosen and not ready yet, and what they will cost. */
@@ -89,7 +90,7 @@ export function AddPhotos({ workspaceId, vehicleId, decor, imageCost, credits, s
     if (busy) return false
     if (!waiting.length) return true
     setError(null)
-    if (credits !== null && credits < cost) { onShort({ available: credits, required: cost }); return false }
+    if (credits !== null && credits < cost) { onShort({ available: credits, required: cost }, true); return false }
     setBusy(true)
     onBusy(true)
     const batch = waiting

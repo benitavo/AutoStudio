@@ -2,7 +2,7 @@
 
 import { Suspense, useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { useSearchParams, useRouter } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { ArrowRight, Loader2, CheckCircle, AlertCircle } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { PasswordInput } from '@/components/auth/PasswordInput'
@@ -11,7 +11,6 @@ import { useTr } from '@/i18n/tr'
 function ResetPasswordForm() {
   const tr = useTr()
   const params   = useSearchParams()
-  const router   = useRouter()
   const token    = params.get('token') ?? ''
   const email    = params.get('email') ?? ''
 
@@ -43,8 +42,7 @@ function ResetPasswordForm() {
       // Straight into the account: typing the new password a third time only loses people. It also
       // replaces the session of whoever was signed in on this browser.
       const signedIn = await signIn('credentials', { email, password, redirect: false }).catch(() => null)
-      router.push(signedIn && !signedIn.error ? '/app' : '/signin')
-      router.refresh()
+      window.location.assign(signedIn && !signedIn.error ? '/app' : '/signin')
     } catch {
       setError(tr('Une erreur est survenue. Veuillez réessayer.'))
     } finally {
@@ -112,7 +110,7 @@ function ResetPasswordForm() {
         </div>
 
         {error && (
-          <p className="text-sm text-[#8A2A1C] bg-[#FDF1EF] border border-[#E9B7B0] rounded-card px-4 py-3">
+          <p role="alert" className="text-sm text-[#8A2A1C] bg-[#FDF1EF] border border-[#E9B7B0] rounded-card px-4 py-3">
             {error}{' '}
             {linkDead && (
               <Link href="/forgot-password" className="underline">{tr('Demander un nouveau lien')}</Link>
@@ -126,7 +124,7 @@ function ResetPasswordForm() {
           className="btn btn-primary btn-lg mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading
-            ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
+            ? <><Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} aria-hidden="true" /> {tr('Enregistrement…')}</>
             : <><span>{tr('Enregistrer le mot de passe')}</span><ArrowRight className="w-4 h-4" strokeWidth={2.5} /></>
           }
         </button>

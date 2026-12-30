@@ -62,7 +62,7 @@ Uno showroom virtuale credibile è sobrio: pochi elementi, materiali realistici,
 
 ## Scegliere lo stile di showroom
 
-VirtuAuto propone quattro sfondi, più il tuo:
+VirtuAuto propone dodici sfondi, più il tuo. I più usati per un annuncio:
 
 - **Showroom luminoso**: vetrate, pavimento chiaro lucido, pannello in legno. Adatto alla maggior parte delle auto di uso quotidiano.
 - **Studio nero**: fondo nero, grande pannello luminoso a soffitto, pavimento scuro lucido. Esalta linee e riflessi, adatto a sportive e premium.
@@ -98,4 +98,4 @@ Sì. Con VirtuAuto carichi una foto del tuo showroom vuoto come sfondo personale
 
 ---
 
-*Vuoi vedere la tua auto in uno showroom? Carica una foto su VirtuAuto e prova i quattro sfondi, o il tuo: i primi rendering sono gratuiti, senza carta.*
+*Vuoi vedere la tua auto in uno showroom? Carica una foto su VirtuAuto e prova i dodici sfondi, o il tuo: i primi rendering sono gratuiti, senza carta.*

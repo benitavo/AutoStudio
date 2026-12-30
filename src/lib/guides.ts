@@ -142,13 +142,6 @@ export function guideTranslations(guide: GuideArticle): Partial<Record<Locale, G
   return Object.fromEntries(getAllGuidesUnfiltered().filter(g => g.frontmatter.ref === ref && g.frontmatter.date <= today).map(g => [g.frontmatter.lang, g]))
 }
 
-/** Up to `n` other published guides of the same language, the same category first. */
-export function relatedGuides(guide: GuideArticle, n = 3): GuideArticle[] {
-  const others = getPublishedGuides(guide.frontmatter.lang).filter(g => g.frontmatter.slug !== guide.frontmatter.slug)
-  const same = others.filter(g => g.frontmatter.categorie === guide.frontmatter.categorie)
-  return [...same, ...others.filter(g => g.frontmatter.categorie !== guide.frontmatter.categorie)].slice(0, n)
-}
-
 /** Links to guides not published yet are shown as plain text until their date. */
 export function unpublishLinks(html: string, locale: Locale = 'fr'): string {
   const live = new Set(getPublishedGuides(locale).map(g => g.frontmatter.slug))

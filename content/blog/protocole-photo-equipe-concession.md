@@ -1,5 +1,6 @@
 ---
 title: "Protocole photo d'une concession : le document qui uniformise l'équipe"
+meta_title: "Protocole photo pour une concession : le modèle à suivre"
 description: "Liste des vues, ordre, réglages, préparation, contrôle : rédiger un protocole photo écrit pour que chaque vendeur de la concession obtienne le même résultat."
 slug: protocole-photo-equipe-concession
 ref: team-photo-protocol

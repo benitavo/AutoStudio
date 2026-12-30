@@ -2,12 +2,13 @@ import { NextRequest, NextResponse, after } from 'next/server'
 import Stripe from 'stripe'
 import { db } from '@/lib/db'
 import { getStripe } from '@/lib/stripe'
-import { resetMonthlyCredits, getAvailableCredits } from '@/lib/credits'
-import { fulfillCheckoutSession, fulfillSubscription, invoiceSubscriptionId } from '@/lib/fulfillment'
+import { getAvailableCredits } from '@/lib/credits'
+import { endSubscription, fulfillCheckoutSession, fulfillSubscription, invoiceSubscriptionId, isMissingAtStripe, readSubscription } from '@/lib/fulfillment'
 import { trackCheckoutPayment, trackPaymentCompleted } from '@/lib/payment-analytics.server'
 import { trackServerEvent, captureServerException, flushServerAnalytics } from '@/lib/analytics/server'
+import { trackSubscriptionPurchased } from '@/lib/analytics/subscription'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
-import { sendInvoiceEmail } from '@/lib/email'
+import { sendInvoiceEmail, sendPaymentFailedEmail, userLocale } from '@/lib/email'
 
 // Stripe requires the raw, unparsed request body to verify the webhook signature.
 export const runtime = 'nodejs'
@@ -19,14 +20,10 @@ export const runtime = 'nodejs'
 // arrives first (or arrives at all) is enough. Analytics and receipts, by contrast, only fire on
 // the call that actually did the work, so a Stripe retry never double-counts revenue.
 
-const euros = (cents: number | null | undefined) =>
-  cents ? `${(cents / 100).toFixed(2).replace('.', ',')} €` : '—'
-const today = () => new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
-
-async function handleSubscriptionUpsert(eventSubscription: Stripe.Subscription, eventType: 'created' | 'updated') {
+async function handleSubscriptionUpsert(eventSubscription: Stripe.Subscription) {
   // Read again from Stripe: events arrive in any order and are retried for days, so the one in hand
   // may describe an « active » subscription cancelled since.
-  const subscription = await getStripe().subscriptions.retrieve(eventSubscription.id)
+  const subscription = await readSubscription(eventSubscription.id)
   const outcome = await fulfillSubscription(subscription)
   if (outcome.status === 'skipped') {
     console.warn('[webhooks/stripe] subscription not fulfilled:', outcome.reason)
@@ -37,15 +34,14 @@ async function handleSubscriptionUpsert(eventSubscription: Stripe.Subscription, 
     kind: 'subscription', amountCents: price?.unit_amount, currency: price?.currency, customer: subscription.customer,
   })
 
-  const { userId, email, plan, previousPlan, planChanged, totalCredits, workspaceId } = outcome
-  if (!userId || !plan) return
+  trackSubscriptionPurchased(outcome, price?.unit_amount)
 
-  const identity = { userId, email: email ?? null, plan, remainingCredits: totalCredits ?? 0, workspaceId }
-  if (eventType === 'created' && outcome.status === 'fulfilled') {
-    trackServerEvent(ANALYTICS_EVENTS.SUBSCRIPTION_PURCHASED, { ...identity, amount: price?.unit_amount ?? undefined, interval: outcome.interval })
-  } else if (planChanged && previousPlan) {
-    trackServerEvent(ANALYTICS_EVENTS.UPGRADE_SUBSCRIPTION, { ...identity, fromPlan: previousPlan, toPlan: plan })
-  }
+  // The plan of this same subscription switched, in Stripe's portal.
+  const { userId, email, plan, previousPlan, planChanged, totalCredits, workspaceId } = outcome
+  if (!userId || !plan || !planChanged || !previousPlan || outcome.firstPeriod) return
+  trackServerEvent(ANALYTICS_EVENTS.UPGRADE_SUBSCRIPTION, {
+    userId, email: email ?? null, plan, remainingCredits: totalCredits ?? 0, workspaceId, fromPlan: previousPlan, toPlan: plan,
+  })
 }
 
 async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
@@ -66,23 +62,20 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
     return
   }
 
-  await db.workspace.update({
-    where: { id: workspaceId },
-    data: { plan: 'FREE', subscriptionStatus: 'canceled', stripeSubscriptionId: null, cancelAtPeriodEnd: false },
-  })
-  await resetMonthlyCredits(workspaceId)
-
+  const balance = await endSubscription(workspaceId, subscription.id)
   const userId = subscription.metadata?.userId
-  if (!userId) return
-  const remainingCredits = (await getAvailableCredits(workspaceId)).total
+  if (!balance || !userId) return
   const endedAt = subscription.ended_at ?? Math.floor(Date.now() / 1000)
   trackServerEvent(ANALYTICS_EVENTS.CANCEL_SUBSCRIPTION, {
     userId,
     email: subscription.metadata?.email || null,
     plan: 'FREE', // workspace is downgraded to FREE by this point
-    remainingCredits,
+    remainingCredits: balance.total,
     workspaceId,
     cancelledPlan: workspace.plan, // the plan they were on before cancelling
+    // What the customer answered (api/billing/cancel, Stripe's portal), else Stripe's own: a card
+    // refused to the end is « payment_failed ».
+    cancelReason: subscription.cancellation_details?.feedback ?? subscription.cancellation_details?.reason ?? null,
     ...(subscription.start_date ? { durationDays: Math.round((endedAt - subscription.start_date) / 86400) } : {}),
   })
 }
@@ -90,7 +83,7 @@ async function handleSubscriptionDeleted(subscription: Stripe.Subscription) {
 async function handleInvoicePaid(invoice: Stripe.Invoice) {
   const subscriptionId = invoiceSubscriptionId(invoice)
   if (!subscriptionId) return
-  const subscription = await getStripe().subscriptions.retrieve(subscriptionId)
+  const subscription = await readSubscription(subscriptionId)
 
   // Run for every paid invoice, not just renewals. The first invoice of a new subscription
   // resolves to the same fulfilment key as customer.subscription.created and is therefore a
@@ -104,6 +97,7 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
   await trackPaymentCompleted(outcome, {
     kind: 'subscription', amountCents: invoice.amount_paid, currency: invoice.currency, customer: invoice.customer,
   })
+  trackSubscriptionPurchased(outcome, invoice.amount_paid)
 
   const isRenewal = invoice.billing_reason === 'subscription_cycle'
   if (!isRenewal || outcome.status !== 'fulfilled') return
@@ -118,15 +112,14 @@ async function handleInvoicePaid(invoice: Stripe.Invoice) {
       amount: invoice.amount_paid ?? undefined,
     })
   }
-  const email = outcome.email
-  if (email) {
-    after(() => sendInvoiceEmail(email, {
+  const { email, userId, plan, interval } = outcome
+  if (email && plan) {
+    after(async () => sendInvoiceEmail(email, {
       invoiceNumber: invoice.number ?? `INV-${Date.now()}`,
-      date: today(),
-      description: `Abonnement ${outcome.plan ?? 'VirtuAuto'} — renouvellement ${outcome.interval === 'year' ? 'annuel' : 'mensuel'}`,
-      amountEur: euros(invoice.amount_paid),
+      bought: { plan, interval: interval ?? 'month' },
+      amountCents: invoice.amount_paid,
       receiptUrl: invoice.hosted_invoice_url ?? undefined,
-    }))
+    }, await userLocale(userId)))
   }
 }
 
@@ -136,6 +129,7 @@ async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
   let userId: string | undefined
   let email: string | null = null
   let plan = 'FREE'
+  let current = false
 
   if (subscriptionId) {
     const subscription = await getStripe().subscriptions.retrieve(subscriptionId)
@@ -145,18 +139,26 @@ async function handleInvoicePaymentFailed(invoice: Stripe.Invoice) {
     if (workspaceId) {
       // Only the workspace's current subscription: a replaced one failing says nothing about it.
       await db.workspace.updateMany({ where: { id: workspaceId, stripeSubscriptionId: subscriptionId }, data: { subscriptionStatus: subscription.status } }).catch(() => {})
-      const ws = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true } })
+      const ws = await db.workspace.findUnique({ where: { id: workspaceId }, select: { plan: true, stripeSubscriptionId: true } })
       if (!ws) {
         console.warn('[webhooks/stripe] payment failed for a workspace not found here:', workspaceId)
         return
       }
       plan = ws.plan
+      current = ws.stripeSubscriptionId === subscriptionId
     }
   }
 
   if (!userId) {
     console.warn('[webhooks/stripe] payment_failed with no attributable userId', invoice.id)
     return
+  }
+
+  // Told once, on the first refusal: Stripe tries the card again several times over the next weeks. Not
+  // for a first payment, refused under the customer's eyes in Checkout.
+  const to = email
+  if (to && current && invoice.attempt_count === 1 && invoice.billing_reason !== 'subscription_create') {
+    after(async () => sendPaymentFailedEmail(to, { payUrl: invoice.hosted_invoice_url ?? undefined }, await userLocale(userId)))
   }
 
   const remainingCredits = workspaceId ? (await getAvailableCredits(workspaceId)).total : 0
@@ -181,8 +183,9 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
     return
   }
   await trackCheckoutPayment(outcome, session)
+  trackSubscriptionPurchased(outcome, session.amount_total)
 
-  if (session.mode !== 'payment') return // subscription analytics fire on the subscription events
+  if (session.mode !== 'payment') return
   if (outcome.status !== 'fulfilled' || !outcome.userId || !outcome.workspaceId) return
 
   const workspace = await db.workspace.findUnique({ where: { id: outcome.workspaceId }, select: { plan: true } })
@@ -201,14 +204,13 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
   })
   trackServerEvent(ANALYTICS_EVENTS.CREDITS_PURCHASED, { ...identity, amount: outcome.creditsGranted ?? 0, source: 'pack' })
 
-  const email = outcome.email
+  const { email, userId, creditsGranted } = outcome
   if (email) {
-    after(() => sendInvoiceEmail(email, {
+    after(async () => sendInvoiceEmail(email, {
       invoiceNumber: `INV-${Date.now()}`,
-      date: today(),
-      description: `Pack crédits — ${outcome.creditsGranted ?? 0} crédits`,
-      amountEur: euros(session.amount_total),
-    }))
+      bought: { credits: creditsGranted ?? 0 },
+      amountCents: session.amount_total,
+    }, await userLocale(userId)))
   }
 }
 
@@ -243,10 +245,8 @@ export async function POST(req: NextRequest) {
         await handleCheckoutCompleted(event.data.object as Stripe.Checkout.Session)
         break
       case 'customer.subscription.created':
-        await handleSubscriptionUpsert(event.data.object as Stripe.Subscription, 'created')
-        break
       case 'customer.subscription.updated':
-        await handleSubscriptionUpsert(event.data.object as Stripe.Subscription, 'updated')
+        await handleSubscriptionUpsert(event.data.object as Stripe.Subscription)
         break
       case 'customer.subscription.deleted':
         await handleSubscriptionDeleted(event.data.object as Stripe.Subscription)
@@ -262,6 +262,14 @@ export async function POST(req: NextRequest) {
         break
     }
   } catch (err) {
+    // A subscription erased since, or of the Stripe account used before: it will not come back, and a
+    // 500 would have Stripe send the same event for three days.
+    if (isMissingAtStripe(err)) {
+      console.warn(`[webhooks/stripe] ${event.type} about an object Stripe no longer has:`, err instanceof Error ? err.message : err)
+      captureServerException(err)
+      await flushServerAnalytics()
+      return NextResponse.json({ received: true, skipped: 'resource_missing' })
+    }
     console.error(`[webhooks/stripe] handler error for ${event.type}:`, err)
     captureServerException(err)
     await flushServerAnalytics()

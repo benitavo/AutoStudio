@@ -79,7 +79,7 @@ Uma parede lisa num sítio coberto, um chão limpo, posições marcadas. Não é
 
 ### Um fundo substituído por IA
 
-A viatura é fotografada onde estiver, com o telemóvel, e colocada depois num cenário de estúdio ou de showroom. O VirtuAuto propõe um estúdio branco, como na imagem acima, um estúdio preto, um showroom luminoso e um showroom noturno, ou usa uma fotografia do seu próprio espaço como cenário. A luz, a sombra no chão e os reflexos são coerentes com o cenário, e a viatura mantém-se idêntica.
+A viatura é fotografada onde estiver, com o telemóvel, e colocada depois num cenário de estúdio ou de showroom. O VirtuAuto propõe doze cenários, entre eles um estúdio branco, como na imagem acima, um estúdio preto e um showroom luminoso, ou usa uma fotografia do seu próprio espaço como cenário. A luz, a sombra no chão e os reflexos são coerentes com o cenário, e a viatura mantém-se idêntica.
 
 A diferença em relação a uma cabine física: a qualidade da captação depende de quem fotografa e das condições. Uma cabine controla os reflexos na própria carroçaria; com a IA, os reflexos fortes do sítio original podem ser mais difíceis de integrar. Fotografar com céu encoberto, à altura dos faróis e com a viatura afastada de outros carros reduz este limite. Cada imagem deve ser relida antes de publicar, e o anúncio deve referir que o cenário foi gerado.
 

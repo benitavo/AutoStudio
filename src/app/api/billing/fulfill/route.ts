@@ -4,9 +4,10 @@ import { db } from '@/lib/db'
 import { getStripe } from '@/lib/stripe'
 import { fulfillCheckoutSession } from '@/lib/fulfillment'
 import { trackCheckoutPayment } from '@/lib/payment-analytics.server'
+import { trackSubscriptionPurchased } from '@/lib/analytics/subscription'
 import { trackServerEvent, captureServerException, flushServerAnalytics } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
-import { sendInvoiceEmail, sendWebhookFallbackAlert } from '@/lib/email'
+import { sendInvoiceEmail, sendWebhookFallbackAlert, userLocale } from '@/lib/email'
 
 // The safety net. Called by the billing page the moment a customer lands back from Stripe, so
 // that getting what they paid for never depends on the webhook having worked. Stripe itself is
@@ -44,6 +45,7 @@ export async function POST(req: NextRequest) {
     // enough that it clearly is not coming.
     if (outcome.status === 'fulfilled') {
       await trackCheckoutPayment(outcome, checkoutSession)
+      trackSubscriptionPurchased(outcome, checkoutSession.amount_total)
       const secondsSinceCheckout = Math.max(0, Math.floor(Date.now() / 1000) - checkoutSession.created)
 
       trackServerEvent(ANALYTICS_EVENTS.CHECKOUT_RECONCILED, {
@@ -61,12 +63,11 @@ export async function POST(req: NextRequest) {
       // when this call won, the receipt is sent from here instead.
       const email = outcome.email
       if (checkoutSession.mode === 'payment' && email) {
-        after(() => sendInvoiceEmail(email, {
+        after(async () => sendInvoiceEmail(email, {
           invoiceNumber: `INV-${Date.now()}`,
-          date: new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }),
-          description: `Pack crédits — ${outcome.creditsGranted ?? 0} crédits`,
-          amountEur: checkoutSession.amount_total ? `${(checkoutSession.amount_total / 100).toFixed(2).replace('.', ',')} €` : '—',
-        }))
+          bought: { credits: outcome.creditsGranted ?? 0 },
+          amountCents: checkoutSession.amount_total,
+        }, await userLocale(session.user?.id)))
       }
 
       if (secondsSinceCheckout > WEBHOOK_GRACE_SECONDS) {

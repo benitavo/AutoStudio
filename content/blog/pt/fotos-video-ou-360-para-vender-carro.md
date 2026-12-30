@@ -37,7 +37,7 @@ Não são concorrentes. Cada formato responde a uma pergunta diferente.
 
 Uma fotografia carrega depressa, amplia-se e compara-se. Numa lista de resultados, é ela que obtém o clique. Sem uma série completa, nenhum outro formato salva o anúncio. Confirme a sua com a nossa [lista de verificação do anúncio](/pt/blog/checklist-anuncio-carro-usado).
 
-***Uma só fotografia chega para avaliar.** Carregue-a, escolha um dos quatro cenários e veja o seu carro de outra forma. As primeiras imagens são grátis.*
+***Uma só fotografia chega para avaliar.** Carregue-a, escolha um dos doze cenários e veja o seu carro de outra forma. As primeiras imagens são grátis.*
 
 ## O vídeo: emoção e ritmo
 

@@ -79,7 +79,7 @@ That also means the photos need to be right first. VirtuAuto works on still phot
 
 ## A video without filming
 
-For social media, or when time is short, VirtuAuto can also turn your pictures into a presentation video: a short 20 to 35 second feature with up to 10 pictures of the outside and the inside. As an option, one sentence per picture, about what it shows, appears on screen and a voice says it. It presents the car; it does not replace a filmed cold start. See our article on the [car presentation video](/en/blog/car-presentation-video-with-voice).
+For social media, or when time is short, VirtuAuto can also turn your pictures into a presentation video: a short 15 to 60 second feature with up to 10 pictures of the outside and the inside. As an option, one sentence per picture, about what it shows, appears on screen and a voice says it. It presents the car; it does not replace a filmed cold start. See our article on the [car presentation video](/en/blog/car-presentation-video-with-voice).
 
 ![The same moment of a Nissan X-Trail presentation video in portrait, square and landscape](/examples/x-trail/formats-en.webp "The same moment of the VirtuAuto presentation video in its three formats: portrait for Reels and Stories, square for the feed, landscape for YouTube or the website. Photos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 

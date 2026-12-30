@@ -1,6 +1,6 @@
 ---
 title: "Vidéo de présentation d'une voiture : images, scénario et voix"
-description: "Transformer les photos d'une voiture en reportage de 20 à 35 secondes : une phrase par image, lue par une voix, extérieur et intérieur, vertical, carré ou paysage."
+description: "Transformer les photos d'une voiture en reportage de 15 à 60 secondes : une phrase par image, lue par une voix, extérieur et intérieur, vertical, carré ou paysage."
 slug: video-presentation-voiture-voix
 ref: presentation-video
 date: 2026-12-28
@@ -23,7 +23,7 @@ Il existe une autre voie : partir des photos que vous avez déjà faites. C'est 
 
 ## Ce que contient la vidéo
 
-Elle dure de 20 à 35 secondes. Les images de la voiture se suivent comme dans un essai : le 3/4 avant pour la présenter, la face avant, le profil, l'arrière, puis l'habitacle. Sur chaque image, une phrase s'affiche et une voix la dit ; l'image change quand la phrase se termine.
+Elle dure de 15 à 60 secondes, selon la durée que vous choisissez. Les images de la voiture se suivent comme dans un essai : le 3/4 avant pour la présenter, la face avant, le profil, l'arrière, puis l'habitacle. Sur chaque image, une phrase s'affiche et une voix la dit ; l'image change quand la phrase se termine.
 
 - **La caméra** s'approche de l'avant, glisse le long du profil, entre dans l'habitacle et recule un peu sur le coffre. La voiture reste entière à l'écran.
 - **Une musique**, comprise et libre de droits, que vous pouvez retirer pour mettre la vôtre.
@@ -97,7 +97,7 @@ Et comme pour les photos, précisez dans l'annonce que le décor est généré p
 Non. Elle se fait à partir de vos rendus et de vos photos de l'intérieur. Une seule image suffit, dix font le tour complet, habitacle compris.
 
 **Peut-on choisir la voix ?**
-Il y a aujourd'hui une seule voix, au ton d'un reportage automobile. Vous choisissez de l'activer ou non, et elle suit la langue de votre texte.
+Oui : trois voix d'homme et trois voix de femme, du ton de reportage au ton plus léger. Vous choisissez d'ajouter une voix ou non, et elle suit la langue de votre texte.
 
 **Les caractéristiques proposées sont-elles exactes ?**
 Elles suivent la motorisation que vous indiquez, ou toute la gamme si vous n'en donnez pas, et sont à relire. Corrigez-les dans le scénario avant de créer la vidéo : chaque phrase reste modifiable jusque-là.

@@ -46,7 +46,7 @@ Il limite: dipende dal meteo, dalla luce e dallo spazio libero quel giorno.
 
 ### 2. Uno sfondo standard generato
 
-Fotografi l'auto dove si trova e sostituisci lo sfondo con uno studio o uno showroom. Con VirtuAuto scegli tra quattro sfondi (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) e l'auto viene collocata nello sfondo con luce, ombra a terra e riflessi coerenti, senza modificare la carrozzeria, i cerchi, i vetri o la targa.
+Fotografi l'auto dove si trova e sostituisci lo sfondo con uno studio o uno showroom. Con VirtuAuto scegli tra dodici sfondi (tra cui Showroom luminoso, Studio nero, Studio bianco e Showroom serale) e l'auto viene collocata nello sfondo con luce, ombra a terra e riflessi coerenti, senza modificare la carrozzeria, i cerchi, i vetri o la targa.
 
 ### 3. Il tuo sfondo personale
 

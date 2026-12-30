@@ -37,7 +37,7 @@ Diese Formate konkurrieren nicht. Jedes beantwortet eine andere Frage.
 
 Ein Foto lädt schnell, lässt sich vergrößern und vergleichen. In der Trefferliste holt es den Klick. Ohne vollständigen Satz rettet kein anderes Format das Inserat. Prüfen Sie Ihres mit unserer [Checkliste für Inserate](/de/blog/checkliste-autoinserat-gebrauchtwagen).
 
-***Ein Foto genügt für ein Urteil.** Laden Sie es hoch, wählen Sie eine der vier Kulissen und sehen Sie Ihr Auto mit anderen Augen. Die ersten Renderings sind kostenlos.*
+***Ein Foto genügt für ein Urteil.** Laden Sie es hoch, wählen Sie eine der zwölf Kulissen und sehen Sie Ihr Auto mit anderen Augen. Die ersten Renderings sind kostenlos.*
 
 ## Video: Gefühl und Rhythmus
 

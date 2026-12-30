@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { setRequestLocale } from 'next-intl/server'
 import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/routing'
-import { localeAlternates } from '@/lib/seo'
+import { jsonLd, localeAlternates, ORGANIZATION, socialMeta } from '@/lib/seo'
+import { SITE_URL } from '@/lib/site-config'
 import { parseLocale } from '@/i18n/detect'
 import { getTr } from '@/i18n/tr.server'
 import { getPublicPricing, euros } from '@/lib/public-pricing'
@@ -37,14 +38,14 @@ export const revalidate = 60
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = parseLocale((await params).locale) ?? 'fr'
   const tr = await getTr(locale)
-  const title = tr('VirtuAuto : photos de showroom et vidéos pour vendre vos voitures')
-  const description = tr('Photographiez la voiture sur votre parc : VirtuAuto la place en showroom sans la modifier, ajoute votre logo et en fait une vidéo de vente. Pour les garages et concessions. Essai gratuit.')
+  const title = tr('Photos de voitures en showroom par IA pour garages | VirtuAuto')
+  const description = tr('Photographiez la voiture sur votre parc : VirtuAuto la place en showroom, ajoute votre logo et en fait une vidéo. Pour garages et concessions. Essai gratuit.')
   const alternates = localeAlternates('/', locale)
   return {
     title: { absolute: title },
     description,
     alternates,
-    openGraph: { title, description, url: alternates.canonical, type: 'website', images: [{ url: '/compare/sportive/showroom-lumiere.webp' }] },
+    ...socialMeta(tr, { title, description, url: alternates.canonical }),
   }
 }
 
@@ -53,14 +54,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
   const tr = await getTr(locale)
   const [pricing, testimonials] = await Promise.all([getPublicPricing(), getPublicTestimonials()])
-  const { plans, packs, freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost } = pricing
+  const { plans, packs, freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits } = pricing
   const cheapestPack = packs.reduce((a, b) => (b.price < a.price ? b : a), packs[0])
   const freeRenders = Math.floor(freeCredits / renderCost)
 
   return (
     <>
+      <script {...jsonLd({
+        '@context': 'https://schema.org',
+        '@graph': [
+          ORGANIZATION,
+          { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'VirtuAuto', url: SITE_URL, inLanguage: tr.intl, publisher: { '@id': ORGANIZATION['@id'] } },
+        ],
+      })} />
       <LandingViewedTracker />
-      <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} summary={summarize(testimonials)} />
+      <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} freeRenders={freeRenders} summary={summarize(testimonials)} />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
       {presentationCost != null && <VideoGallery />}
       <BookDemo />
@@ -99,7 +107,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {fr(tr('Une autre question ?'))} <Link href="/contact" className={TEXT_LINK}>{tr('Écrivez-nous')}</Link>.
             </p>
           </div>
-          <Faq items={homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost }, tr)} columns={2} />
+          <Faq items={homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits }, tr)} columns={2} />
         </div>
       </section>
 

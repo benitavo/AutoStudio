@@ -3,7 +3,7 @@ import path from 'node:path'
 import bcrypt from 'bcryptjs'
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
-import { collectErrors, creditsOf, deleteAccount, query, refuseCookies, pickIn } from './helpers'
+import { collectErrors, creditsOf, deleteAccount, query, refuseCookies, pickIn, ready } from './helpers'
 
 // The one page for photos and video, on a phone: what for, the pictures, what to turn on, then one
 // button and the downloaded file, photos alone or with their film, then a free correction, a failure that gives the credits back, and the sheet that never
@@ -65,6 +65,7 @@ test.beforeAll(async ({ browser }) => {
   await page.getByLabel('Mot de passe', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Se connecter' }).click()
   await expect(page).toHaveURL(/^[^?]*\/app\/create/, { timeout: 60_000 })
+  await ready(page)
 })
 
 test.afterAll(async () => {

@@ -4,14 +4,14 @@ description: "Guide complet pour utiliser VirtuAuto : photographier le véhicule
 slug: guide
 canonical: /guide
 ogDescription: "Tout ce qu'il faut savoir pour transformer les photos de votre parc en photos d'annonce au décor professionnel, de la prise de vue au téléchargement."
-updated: 2026-12-28
+updated: 2026-12-30
 readingTime: 12
 toc:
   - { id: premiers-pas, label: "Premiers pas" }
   - { id: photographier, label: "Bien photographier le véhicule" }
   - { id: creer-projet, label: "Importer vos photos" }
   - { id: choisir-style, label: "Choisir un décor" }
-  - { id: caracteristiques, label: "Préciser les caractéristiques" }
+  - { id: caracteristiques, label: "Préciser la voiture" }
   - { id: generation, label: "Générer et vérifier le rendu" }
   - { id: retouche, label: "Retoucher un rendu" }
   - { id: kit-marketing, label: "Le kit marketing" }
@@ -23,7 +23,7 @@ toc:
   - { id: faq, label: "FAQ" }
 ---
 
-Bienvenue sur VirtuAuto, l'outil qui **remplace l'arrière-plan des photos de vos véhicules par un décor professionnel**, en quelques secondes. Vous photographiez la voiture là où elle se trouve, sur le parc, dans la rue, devant l'atelier : VirtuAuto conserve le véhicule et change uniquement ce qu'il y a autour.
+Bienvenue sur VirtuAuto, l'outil qui **remplace l'arrière-plan des photos de vos véhicules par un décor professionnel**, en général en moins d'une minute. Vous photographiez la voiture là où elle se trouve, sur le parc, dans la rue, devant l'atelier : VirtuAuto conserve le véhicule et change uniquement ce qu'il y a autour.
 
 Ce guide vous accompagne de la première photo jusqu'au téléchargement du rendu et à sa publication.
 
@@ -39,7 +39,7 @@ Si vous vous inscrivez par e-mail, un message de confirmation vous est envoyé. 
 
 ### Votre espace
 
-Votre tableau de bord affiche vos derniers rendus, votre solde de crédits et les raccourcis vers l'éditeur. Le menu donne accès à l'**éditeur**, à la **bibliothèque**, au **kit de marque**, à l'**abonnement** et à la page **avis**.
+Vous arrivez sur **Créer** : une seule page pour préparer les photos, la vidéo, ou les deux. Le menu mène aussi à **Mes rendus**, à **Marque** (votre kit de marque) et à **Abonnement**, où se trouvent vos crédits et vos factures. Sur téléphone, le kit de marque s'ouvre depuis **Compte**.
 
 ---
 
@@ -58,7 +58,7 @@ Le décor change, la prise de vue reste la vôtre : la qualité du rendu dépend
 
 ### Les photos guidées
 
-Sur votre téléphone, l'éditeur propose les **photos guidées**. Choisissez l'extérieur, l'intérieur ou les deux :
+Sur votre téléphone, ouvrez **Créer** puis **Les prendre avec le gabarit** : ce sont les **photos guidées**. Choisissez l'extérieur, l'intérieur ou les deux :
 
 - **7 angles extérieurs** : face avant, 3/4 avant gauche, profil gauche, 3/4 arrière gauche, face arrière, 3/4 arrière droit, 3/4 avant droit ;
 - **7 vues intérieures** : cockpit côté conducteur, compteur, écran et console centrale, places arrière, planche de bord, coffre ouvert, cockpit côté passager.
@@ -73,9 +73,9 @@ Pour la séquence complète des photos d'une annonce : [les clichés qui font ve
 
 ## 3. Importer vos photos {#creer-projet}
 
-Dans l'**éditeur**, glissez vos photos dans la zone d'import ou cliquez pour les sélectionner.
+Dans **Créer**, choisissez d'abord votre objectif : publier sur les réseaux, illustrer une annonce ou refaire vos photos. Déposez ensuite les photos de la voiture, ou touchez **Choisir des photos**.
 
-- jusqu'à **20 photos** par génération ;
+- jusqu'à **20 photos** à la fois ;
 - formats acceptés : **JPG, PNG, WebP et HEIC** (photos d'iPhone) ;
 - jusqu'à **20 Mo** par photo : elles sont automatiquement redimensionnées avant l'envoi, sans perte visible pour le rendu.
 
@@ -85,7 +85,7 @@ Chaque photo importée produira un rendu distinct, dans le même décor : c'est 
 
 ## 4. Choisir un décor {#choisir-style}
 
-VirtuAuto propose quatre décors haut de gamme, créés pour l'outil :
+VirtuAuto propose 12 décors : studios, showrooms et extérieurs. **Remplacer le fond** doit être allumé ; éteint, vos photos gardent leur propre fond, sans crédit.
 
 | Décor | Ce que ça donne | Pour quels véhicules |
 |---|---|---|
@@ -94,9 +94,11 @@ VirtuAuto propose quatre décors haut de gamme, créés pour l'outil :
 | **Studio blanc** | Cyclorama blanc, lumière douce | Annonces façon catalogue |
 | **Showroom du soir** | Béton ciré, bois, éclairages LED chaleureux | Haut de gamme, véhicules coup de cœur |
 
+Huit autres décors s'y ajoutent : **Galerie blanche**, **Studio sable**, **Studio LED**, **Hall sur jardin**, **Atelier blanc**, et dehors **Parvis moderne**, **Parking d'affaires** et **Terrasse vue mer**.
+
 ### Votre propre fond
 
-Les quatre décors ne correspondent pas à votre établissement ? Choisissez **Votre propre fond** et importez une photo de votre showroom, de votre atelier ou de votre cour. VirtuAuto y installe le véhicule, avec la lumière et les ombres du lieu. La photo reste mémorisée sur votre appareil : vous n'avez à l'importer qu'une fois.
+Aucun décor ne correspond à votre établissement ? Choisissez **Votre propre fond** et importez une photo de votre showroom, de votre atelier ou de votre cour. VirtuAuto y installe le véhicule, avec la lumière et les ombres du lieu. La photo reste mémorisée sur votre appareil : vous n'avez à l'importer qu'une fois.
 
 Pour un bon résultat, prenez le lieu de face ou de trois quarts, **sans voiture au centre**, avec un sol bien visible et une lumière homogène.
 
@@ -104,29 +106,23 @@ Pour un bon résultat, prenez le lieu de face ou de trois quarts, **sans voiture
 
 ---
 
-## 5. Préciser les caractéristiques {#caracteristiques}
+## 5. Préciser la voiture {#caracteristiques}
 
-Le champ **Caractéristiques** (optionnel) transmet vos consignes à l'IA, en langage libre. Il sert à affiner le rendu, pas à modifier le véhicule.
+Pour une vidéo, indiquez de quelle voiture il s'agit : cherchez-la par son nom ou choisissez la marque, le modèle et l'année dans les listes. Le reste est facultatif : motorisation, kilométrage, prix, points forts.
 
-Exemples de consignes utiles :
-
-- « garder un léger reflet sur la carrosserie » ;
-- « cadrage serré sur l'avant du véhicule » ;
-- « lumière plus chaude ».
-
-Les demandes qui visent à changer le véhicule lui-même (couleur, jantes, suppression d'un défaut) ne sont pas appliquées : la consigne de l'IA est de conserver le véhicule à l'identique.
+Ces informations servent aux phrases de la vidéo et à la fiche de la voiture montrée à la fin. **Un champ laissé vide n'apparaît pas** : rien n'est inventé. Pour des photos seules, rien n'est demandé.
 
 ---
 
 ## 6. Générer et vérifier le rendu {#generation}
 
-Cliquez sur **Générer**. Chaque photo est traitée en parallèle ; comptez de quelques secondes à environ une minute.
+Le bouton du bas de la page indique le total en crédits, puis lance tout : les photos, et la vidéo si vous l'avez demandée. Pour voir les photos avant la vidéo, touchez **Voir d'abord les photos**. Quatre photos sont traitées à la fois ; comptez en général moins d'une minute par photo.
 
-- chaque photo consomme **1 crédit** ;
-- si une génération échoue, le crédit correspondant est **automatiquement remboursé** ;
-- si vos crédits ne suffisent pas pour toutes les photos, celles qui ont pu être traitées s'affichent et un message indique combien n'ont pas pu l'être ; s'il ne vous reste aucun crédit, l'éditeur vous propose de recharger.
+- chaque photo mise dans un décor consomme **1 crédit** ; les photos d'intérieur gardées telles quelles n'en consomment pas ;
+- si un rendu échoue, son crédit est **automatiquement remboursé** ;
+- si vos crédits ne suffisent pas, un message indique combien il en manque ; s'il ne vous reste aucun crédit, l'application vous propose de recharger.
 
-Les rendus s'ajoutent à l'historique de l'éditeur : vous pouvez passer de l'un à l'autre et comparer avec la photo d'origine.
+Les photos prêtes s'affichent dans **Créer** et restent dans **Mes rendus**. Comparez-les avec vos photos d'origine.
 
 > **Important** — Relisez chaque rendu avant de le publier. L'IA a pour consigne de ne pas toucher au véhicule, mais un modèle génératif peut ponctuellement réinterpréter un détail (un logo, la plaque, une jante). Si c'est le cas, relancez la génération : ne publiez jamais un rendu où le véhicule diffère de la réalité.
 
@@ -134,17 +130,19 @@ Les rendus s'ajoutent à l'historique de l'éditeur : vous pouvez passer de l'un
 
 ## 7. Retoucher un rendu {#retouche}
 
-Pour un ajustement, inutile de tout régénérer : sélectionnez le rendu, décrivez la modification en une phrase (par exemple « atténuer les reflets sur le pare-brise ») et lancez la **retouche**.
+Pour un ajustement, inutile de tout refaire : dans **Créer**, touchez la photo, décrivez la modification en une phrase (par exemple « atténuer les reflets sur le pare-brise ») et touchez **Retoucher**. **Refaire cette image** relance le rendu entier.
 
 - une retouche consomme **1 crédit** ;
 - elle s'applique au rendu sélectionné et crée une nouvelle version, l'ancienne reste disponible ;
-- comme pour la génération, une retouche échouée est remboursée.
+- comme pour un rendu, une retouche échouée est remboursée.
+
+> **Important** — Relisez l'image avant de la publier, et n'effacez jamais une rayure, une bosse ou un autre défaut : l'acheteur doit voir la voiture telle qu'elle est.
 
 ---
 
 ## 8. Le kit marketing {#kit-marketing}
 
-À partir d'un rendu, le **kit marketing** crée de courtes vidéos prêtes à publier sur vos réseaux :
+Dans **Mes rendus**, ouvrez un rendu : le **kit marketing** en tire de courtes vidéos prêtes à publier sur vos réseaux :
 
 - formats **Reel**, **Story**, **paysage** et **carré** ;
 - **1 crédit par format** généré : vous ne payez que ceux que vous choisissez ;
@@ -157,14 +155,15 @@ Le kit propose aussi un **texte de publication** prêt à copier, généré grat
 
 ## 9. La vidéo de présentation {#video-presentation}
 
-La page **Vidéo** fait des images d'une même voiture un petit reportage de 20 à 35 secondes : chaque image passe avec sa phrase, dite par une voix pendant qu'elle est à l'écran.
+Toujours dans **Créer**, allumez **Créer la vidéo** : les images d'une même voiture deviennent un petit reportage **de 15 à 60 secondes, au choix** (en automatique, de 20 à 35 secondes). Chaque image passe avec sa phrase, dite par une voix pendant qu'elle est à l'écran.
 
-1. **Les images :** de 1 à 10 images de la même voiture. L'extérieur garde un seul décor ; l'intérieur et le coffre viennent de vos rendus ou de vos photos gardées telles quelles (bouton **Garder pour la vidéo** dans l'éditeur, sans crédit, effacées au bout de 30 jours comme vos rendus). Chaque image garde la vue de sa photo guidée ; pour une autre photo, choisissez la vue dans la liste.
-2. **Le texte et la voix, en option :** choisissez la marque, le modèle et l'année, et si vous voulez la motorisation, le kilométrage et les points forts de la voiture. VirtuAuto écrit une phrase par image, sur ce qu'elle montre. Avec la motorisation, les chiffres sont ceux de ce moteur ; sans elle, ceux de toute la gamme. Du kilométrage et des points forts, la voix ne dit que ce que vous avez écrit.
-3. **Le scénario :** les images dans l'ordre d'un essai, du 3/4 avant à l'habitacle, chacune avec sa vue et sa phrase. Changez l'ordre, retirez une image ou réécrivez sa phrase ; **Remettre dans l'ordre conseillé** revient à l'ordre proposé. Relisez les chiffres : ils varient selon la version.
-4. **Le format et le son :** vertical, carré ou paysage, avec une musique libre de droits que vous pouvez retirer, et la voix, qui dit chaque phrase dans la langue où elle est écrite. Si votre kit de marque a un logo, la vidéo se termine dessus.
+1. **Les images :** de 1 à 10 images de la même voiture. L'extérieur garde un seul décor ; l'intérieur et le coffre restent tels que vous les avez photographiés, sans crédit. Vous pouvez aussi partir d'images déjà faites. Les images se rangent dans l'ordre d'un essai, du 3/4 avant à l'habitacle.
+2. **Le format et la durée :** vertical, carré ou paysage, selon l'endroit où vous publiez. Une vidéo longue demande plus d'images.
+3. **La voix et les textes, en option :** VirtuAuto écrit une phrase par image, sur ce qu'elle montre. Avec la motorisation, les chiffres sont ceux de ce moteur ; sans elle, ceux de toute la gamme. Du kilométrage et des points forts, la voix ne dit que ce que vous avez écrit. Relisez et corrigez chaque phrase : les chiffres varient selon la version.
+4. **La musique et la fin :** une musique libre de droits, que vous pouvez éteindre, puis la fiche de la voiture, avec votre logo et votre téléphone si vous le voulez.
+5. **Les détails, si vous le souhaitez :** dans **Plans : ordre, mouvements et détails**, changez l'ordre, retirez une image ou montrez un détail que la caméra vient chercher.
 
-Le coût en crédits est affiché sur le bouton avant de lancer. La vidéo est aussi enregistrée dans vos rendus. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
+Le coût en crédits est affiché sur le bouton avant de lancer. Les crédits gratuits du mois peuvent ne pas suffire : un pack ou un forfait les complète. La vidéo est aussi enregistrée dans **Mes rendus**. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
 
 ---
 
@@ -176,32 +175,37 @@ La page **Kit de marque** enregistre l'identité de votre établissement :
 - la **couleur** principale ;
 - le **logo** (PNG, JPG, WebP ou SVG, 5 Mo maximum).
 
-Ces éléments sont utilisés automatiquement dans le kit marketing, pour que toutes vos vidéos portent votre identité.
+Ces éléments sont repris dans le kit marketing et à la fin de vos vidéos de présentation, pour qu'elles portent votre identité.
 
 ### Votre logo sur les rendus
 
-Dans l'éditeur, la carte **Votre logo** ajoute le logo de votre kit de marque sur chaque rendu. Choisissez le coin (en haut ou en bas, à gauche ou à droite) : le logo est apposé tel quel, sans être redessiné par l'IA, et votre préférence est retenue pour les rendus suivants.
+Dans **Créer**, allumez **Ma marque**, puis **Mon logo sur chaque photo**, et choisissez sa place :
+
+- **Sur le mur** : le logo est accroché au mur du décor, derrière la voiture. L'IA l'intègre à l'image : vérifiez qu'il est bien lisible et fidèle ;
+- **Dans un coin** : votre fichier est posé tel quel dans l'angle de l'image.
+
+Votre choix est retenu pour les photos suivantes.
 
 ---
 
 ## 11. Télécharger et conserver {#export}
 
-Téléchargez vos rendus depuis l'éditeur ou depuis la **bibliothèque**, qui regroupe toutes vos générations.
+Téléchargez vos rendus depuis **Créer**, dès qu'ils sont prêts, ou depuis **Mes rendus**, qui les regroupe tous : un par un, ou plusieurs dans un seul fichier zip.
 
 > **À savoir** — Un rendu qui n'a pas été téléchargé est automatiquement supprimé au bout de 30 jours. Téléchargez systématiquement les rendus que vous publiez.
 
-Lorsque vous publiez un rendu, accompagnez l'annonce d'une mention indiquant que le décor est généré par IA et que le véhicule n'est pas modifié. Pourquoi et comment : [AI Act et annonces auto](/blog/ai-act-annonces-auto-photo-ia).
+Lorsque vous publiez un rendu, ajoutez à l'annonce : « Décor généré par IA. Véhicule réel. » Gardez aussi des photos réelles de l'intérieur et des défauts. Pourquoi et comment : [AI Act et annonces auto](/blog/ai-act-annonces-auto-photo-ia).
 
 ---
 
 ## 12. Crédits et abonnement {#credits}
 
-Chaque action IA consomme des crédits : 1 par rendu, 1 par retouche, 1 par format vidéo du kit marketing.
+Chaque action IA consomme des crédits : 1 par rendu, 1 par retouche, 1 par format vidéo du kit marketing. La vidéo de présentation en demande plus ; son coût s'affiche avant de lancer, et il est sur la page [Tarifs](/pricing).
 
 - l'offre **Découverte** donne quelques crédits gratuits chaque mois, sans carte bancaire ;
-- les abonnements **Essentiel**, **Pro** et **Business** renouvellent un volume de crédits chaque mois ; les crédits mensuels non utilisés ne sont pas reportés ;
+- les abonnements renouvellent un volume de crédits chaque mois ; payés à l'année, ils donnent ceux des douze mois en une fois. Les crédits non utilisés ne sont pas reportés au renouvellement ;
 - les **packs de crédits** s'achètent ponctuellement et s'ajoutent à votre solde ;
-- les crédits mensuels sont consommés en premier, ceux des packs ensuite.
+- les crédits du forfait sont consommés en premier, ceux des packs ensuite.
 
 Les tarifs et volumes à jour sont sur la page [Tarifs](/pricing). Depuis la page **Abonnement**, vous pouvez changer de formule, acheter un pack, consulter vos factures et résilier à tout moment.
 
@@ -221,7 +225,7 @@ Le détail est dans la [politique de confidentialité](/legal/privacy).
 ## 14. FAQ {#faq}
 
 **Combien de temps prend une génération ?**
-De quelques secondes à environ une minute par photo, toutes les photos d'un même lot étant traitées en parallèle.
+En général moins d'une minute par photo. Les photos d'un lot sont traitées quatre par quatre.
 
 **Le véhicule est-il modifié ?**
 Il ne doit pas l'être : seul l'arrière-plan est remplacé, et l'IA a pour consigne de conserver le véhicule à l'identique. Vérifiez néanmoins chaque rendu avant publication et relancez la génération si un détail a changé.
@@ -236,10 +240,10 @@ Le crédit est remboursé automatiquement. Vous pouvez relancer la génération 
 JPG, PNG, WebP et HEIC, jusqu'à 20 Mo par photo. Une photo de smartphone récent, prise en lumière douce, suffit largement.
 
 **Faut-il remplacer le fond des photos d'intérieur ?**
-Ce n'est pas nécessaire. En option, l'éditeur peut remplacer ce qu'on voit par les vitres par le décor choisi, pour un crédit par photo ; l'habitacle, lui, doit rester identique. Les photos de compteur, de pneus et de défauts restent des photos réelles : ce sont elles qui prouvent l'état du véhicule.
+Ce n'est pas nécessaire. En option, **Aussi derrière les vitres** remplace ce qu'on voit par les vitres par le décor choisi, pour un crédit par photo ; l'habitacle, lui, doit rester identique. Les photos de compteur, de pneus et de défauts restent des photos réelles : ce sont elles qui prouvent l'état du véhicule.
 
 **Puis-je résilier mon abonnement à tout moment ?**
-Oui, directement depuis la page Abonnement, sans engagement de durée ni frais de résiliation.
+Oui, directement depuis la page Abonnement, sans frais de résiliation. Au mois, sans engagement de durée ; à l'année, vous arrêtez le renouvellement, et l'année commencée n'est pas remboursée.
 
 ---
 

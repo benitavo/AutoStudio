@@ -16,12 +16,14 @@ import { protectVehicle, warmVehicleProtection, type VehicleProtectionResult } f
 import { checkVehiclePhoto } from '@/lib/photo-check.server'
 import { cropLetterbox } from '@/lib/letterbox.server'
 import { uploadBase64WithFallback } from '@/lib/blob-storage'
-import { deductCredits, refundCredits, getAvailableCredits, InsufficientCreditsError, type DeductResult } from '@/lib/credits'
+import { deductCredits, refundCredits, requireCredits, getAvailableCredits, InsufficientCreditsError, type DeductResult } from '@/lib/credits'
 import { trackServerEvent, captureServerException } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
 import { isEmailVerified } from '@/lib/auth-guards'
 import { isSuperuserAccount } from '@/lib/superusers'
-import { sendWelcomeEmail, sendReviewRequestEmail } from '@/lib/email'
+import { sendWelcomeEmail, sendReviewRequestEmail, userLocale } from '@/lib/email'
+import { MADE_PICTURES } from '@/lib/render-count'
+import { trKey } from '@/i18n/tr-core'
 import { base64PhotoType, InvalidImageError, type PhotoMimeType } from '@/lib/image-validation'
 import { getDefaultBrandKit } from '@/lib/brand-kit'
 import { isRenderId } from '@/lib/render-request'
@@ -32,6 +34,7 @@ import { logoPicture, putLogoOnWall } from '@/lib/logo-wall.server'
 export const maxDuration = 300
 
 const MAX_PHOTOS = 5
+const MAX_CHARACTERISTICS_LENGTH = 1000
 const FEATURE_KEY = 'imageGeneration'
 const RENDER_FAILED_MESSAGE = "Le rendu a échoué, aucun crédit n'a été consommé. Veuillez réessayer."
 const TIMEOUT_MESSAGE = "L'IA a mis trop de temps à répondre. Réessayez — votre crédit a été restitué."
@@ -110,7 +113,7 @@ export async function POST(req: NextRequest) {
   }
   const userId = session.user.id
 
-  const body = await req.json()
+  const body = (await req.json().catch(() => null)) ?? {}
   const { images, backgroundSlug, workspaceId, characteristics, customBackground, logo, decorInside, vehicleId: askedVehicle } = body as {
     images: ImagePayload[]
     backgroundSlug: string
@@ -130,6 +133,9 @@ export async function POST(req: NextRequest) {
   }
   if (!backgroundSlug || (!isCustom && !CAR_BACKGROUNDS.some(b => b.slug === backgroundSlug))) {
     return NextResponse.json({ error: 'Fond invalide.' }, { status: 400 })
+  }
+  if (characteristics != null && (typeof characteristics !== 'string' || characteristics.length > MAX_CHARACTERISTICS_LENGTH)) {
+    return NextResponse.json({ error: trKey('Consigne trop longue : 1 000 caractères au plus.') }, { status: 400 })
   }
   let logoPlace: LogoPlace | null = null
   if (logo) {
@@ -209,10 +215,27 @@ export async function POST(req: NextRequest) {
     }
   }
 
+  const analyticsIdentity = { userId, email: session.user.email ?? null, plan: member.workspace.plan, workspaceId }
+  // Checking a photo is a paid call to the model: not for a balance that cannot follow.
+  if (!isSuperuser) {
+    try {
+      await requireCredits(workspaceId, FEATURE_KEY)
+    } catch (err) {
+      // Anything else (feature turned off) is answered by the deduction below, as before.
+      if (err instanceof InsufficientCreditsError) {
+        const { available, required } = err
+        trackServerEvent(ANALYTICS_EVENTS.OUT_OF_CREDITS, { ...analyticsIdentity, remainingCredits: available, featureKey: FEATURE_KEY, required, available })
+        const results: SwapResult[] = images.map((_, index) => ({ index, error: 'Crédits insuffisants', code: 'insufficient_credits', available, required }))
+        return NextResponse.json({ error: 'insufficient_credits', message: 'Crédits insuffisants', available, required, results }, { status: 402 })
+      }
+    }
+  }
+
   const styleLabel = isCustom ? CUSTOM_BACKGROUND_LABEL : backgroundSlug
   // The GPU container wakes while Gemini draws, so its cold start is mostly hidden.
   if (images.some(i => !isCarView(i.outside))) warmVehicleProtection()
-  const analyticsIdentity = { userId, email: session.user.email ?? null, plan: member.workspace.plan, workspaceId }
+  // What the finished renders cost, in credits.
+  let consumed = 0
 
   const results = await Promise.all(photos.map(async (image, index): Promise<SwapResult> => {
     // Before any credit: a photo with no vehicle in it is refused, not charged then rendered into
@@ -373,6 +396,7 @@ export async function POST(req: NextRequest) {
           },
         },
       })
+      if (deduction) consumed += deduction.monthlySpent + deduction.bonusSpent
       return { index, photoId: photo.id, originalUrl, enhancedUrl, processingMs, ...(inside ? {} : { view }), ...(isSuperuser && cabinPose ? { cabinPose } : {}) }
     }
 
@@ -421,18 +445,20 @@ export async function POST(req: NextRequest) {
       trackServerEvent(ANALYTICS_EVENTS.IMAGE_GENERATED, { ...analyticsIdentity, remainingCredits, styleSlug: backgroundSlug, processingMs: r.processingMs })
     }
     if (!isSuperuser) {
-      trackServerEvent(ANALYTICS_EVENTS.CREDITS_CONSUMED, { ...analyticsIdentity, remainingCredits, featureKey: FEATURE_KEY, amount: successes.length })
+      trackServerEvent(ANALYTICS_EVENTS.CREDITS_CONSUMED, { ...analyticsIdentity, remainingCredits, featureKey: FEATURE_KEY, amount: consumed })
     }
 
     // Counted after this request's renders are saved, so whichever request finishes the
     // workspace's first render sends the welcome email — the editor fires one request per
     // photo in parallel, and a count taken before rendering would have them all claim "first".
-    const enhancedCount = await db.photo.count({ where: { workspaceId, status: 'ENHANCED' } })
+    // Erased renders count, or a customer back after a month would be welcomed again; photos kept as
+    // they were taken do not (render-count.ts).
+    const enhancedCount = await db.photo.count({ where: { workspaceId, ...MADE_PICTURES } })
     const email = session.user.email
     const name = session.user.name ?? email?.split('@')[0] ?? ''
     if (enhancedCount === successes.length) {
       trackServerEvent(ANALYTICS_EVENTS.FIRST_IMAGE_GENERATED, { ...analyticsIdentity, remainingCredits })
-      if (email) after(() => sendWelcomeEmail(email, name, successes[0].enhancedUrl))
+      if (email) after(async () => sendWelcomeEmail(email, name, successes[0].enhancedUrl, await userLocale(userId)))
     }
     // Ask for a review once the workspace has real usage behind it. The conditional
     // updateMany only claims while reviewRequestedAt is still null, so it sends at most once.
@@ -441,7 +467,7 @@ export async function POST(req: NextRequest) {
         where: { id: workspaceId, reviewRequestedAt: null },
         data: { reviewRequestedAt: new Date() },
       })
-      if (claimed.count > 0) after(() => sendReviewRequestEmail(email, { name: session.user?.name ?? undefined }))
+      if (claimed.count > 0) after(async () => sendReviewRequestEmail(email, { name: session.user?.name ?? undefined }, await userLocale(userId)))
     }
   }
 

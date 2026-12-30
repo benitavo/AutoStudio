@@ -1,5 +1,6 @@
 ---
 title: "Détourage IA gratuit pour photos de voiture : ce qui marche, et où ça casse"
+meta_title: "Détourage IA gratuit d'une photo de voiture : les limites"
 description: "Les outils gratuits de suppression d'arrière-plan sont impressionnants sur un portrait, beaucoup moins sur une voiture. Vitres, reflets, ombres, roues : les cinq défauts à surveiller avant de publier une annonce."
 slug: detourage-ia-gratuit-voiture-limites
 ref: free-cutout
@@ -91,4 +92,4 @@ Ce n'est pas utile : les photos d'habitacle, de compteur et de détails doivent 
 
 ---
 
-*VirtuAuto ne détoure pas : il recompose la scène avec l'un de ses quatre décors, vitres, reflets et ombres compris, en conservant le véhicule. Comparez avant/après sur votre première photo, offerte.*
+*[VirtuAuto](/features) ne détoure pas : il recompose la scène avec l'un de ses douze décors, vitres, reflets et ombres compris, en conservant le véhicule. Comparez avant/après sur votre première photo, offerte.*

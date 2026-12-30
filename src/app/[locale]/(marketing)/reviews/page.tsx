@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { setRequestLocale } from 'next-intl/server'
-import { localeAlternates } from '@/lib/seo'
+import { localeAlternates, socialMeta } from '@/lib/seo'
 import { parseLocale } from '@/i18n/detect'
 import { getTr } from '@/i18n/tr.server'
 import { forReader, getPublicTestimonials, summarize } from '@/lib/reviews'
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const title = tr('Avis clients')
   const description = tr('Ce que les garages et concessions disent de VirtuAuto : leurs avis, laissés depuis leur compte client.')
   const alternates = localeAlternates('/reviews', locale)
-  return { title, description, alternates, openGraph: { title: `${title} | VirtuAuto`, description, url: alternates.canonical, type: 'website' } }
+  return { title, description, alternates, ...socialMeta(tr, { title: `${title} | VirtuAuto`, description, url: alternates.canonical as string }) }
 }
 
 export default async function ReviewsPage({ params }: { params: Promise<{ locale: string }> }) {

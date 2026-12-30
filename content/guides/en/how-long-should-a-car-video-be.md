@@ -83,4 +83,4 @@ Three minutes, for a vertical or square video. That is no reason to fill them.
 
 ---
 
-*[VirtuAuto presentation videos](/en/blog/car-presentation-video-with-voice) last 20 to 35 seconds, the right format to attract. Your first photo renders are free, and no card is needed.*
+*[VirtuAuto presentation videos](/en/blog/car-presentation-video-with-voice) last 15 to 60 seconds, as you choose: 20 to 35 seconds to attract, longer to go into detail. Your first photo renders are free, and no card is needed.*

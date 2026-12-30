@@ -1,5 +1,6 @@
 ---
 title: "Fotos im Gebrauchtwageninserat: die Aufnahmen, die verkaufen, in Reihenfolge"
+meta_title: "Fotos im Gebrauchtwageninserat: die richtige Reihenfolge"
 description: "Wie viele Fotos, welche Winkel, welche Reihenfolge: die Fotofolge, die die Fragen des Käufers vorwegnimmt, und die Fehler, die ein Inserat untergehen lassen."
 slug: reihenfolge-fotos-gebrauchtwageninserat
 ref: photo-order

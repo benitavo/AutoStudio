@@ -1,5 +1,6 @@
 ---
 title: "Vender um carro a um comprador à distância: responder a tudo antes"
+meta_title: "Vender um carro a um comprador à distância"
 description: "Fotografias, documentos e informações que permitem vender um carro a um comprador à distância, antes de ele fazer a viagem ou pedir a entrega."
 slug: vender-carro-comprador-a-distancia
 ref: remote-buyers

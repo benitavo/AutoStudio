@@ -1,5 +1,6 @@
 ---
 title: "Facebook Marketplace : vendre des voitures en tant que professionnel"
+meta_title: "Facebook Marketplace : vendre des voitures en professionnel"
 description: "Photos, première image, réponses aux messages, pièges : comment un garage ou un marchand VO utilise Facebook Marketplace pour vendre ses voitures d'occasion."
 slug: facebook-marketplace-voiture-professionnel
 ref: facebook-marketplace

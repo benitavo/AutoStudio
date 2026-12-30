@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Check, ChevronLeft, ChevronRight, Minus, Plus, X } from 'lucide-react'
 import { useTr } from '@/i18n/tr'
+import { useDialog } from '@/lib/use-dialog'
 import type { CarBackground } from '@/lib/carBackgrounds'
 import { cn } from '@/lib/utils'
 
@@ -61,21 +62,10 @@ export function DecorZoom({ decors, index, selected, onIndex, onChoose, onClose 
   // Each decor opens whole.
   useEffect(() => setView(FIT), [index])
 
-  // Keys, the page kept still behind, and the focus given back where it was.
-  useEffect(() => {
-    const before = document.activeElement as HTMLElement | null
-    dialog.current?.focus()
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = overflow
-      before?.focus?.()
-    }
-  }, [])
+  useDialog(dialog, onClose)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-      else if (e.key === 'ArrowLeft') go(-1)
+      if (e.key === 'ArrowLeft') go(-1)
       else if (e.key === 'ArrowRight') go(1)
       else if (e.key === '+' || e.key === '=') zoomAt(1.5)
       else if (e.key === '-') zoomAt(1 / 1.5)
@@ -84,7 +74,7 @@ export function DecorZoom({ decors, index, selected, onIndex, onChoose, onClose 
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [go, onClose, zoomAt])
+  }, [go, zoomAt])
 
   // The wheel zooms the picture, not the page (a passive React listener could not stop it).
   useEffect(() => {
@@ -139,7 +129,7 @@ export function DecorZoom({ decors, index, selected, onIndex, onChoose, onClose 
 
   if (!decor) return null
   const chosen = selected === decor.slug
-  const button = 'w-10 h-10 rounded-xl bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-as-cream disabled:opacity-40 transition-colors'
+  const button = 'w-10 h-10 rounded-card bg-white/[0.08] hover:bg-white/[0.16] border border-white/[0.1] flex items-center justify-center text-as-cream disabled:opacity-40 transition-colors'
 
   // Above the cookie banner (z-100), which would hide its buttons; below the guided tour (z-110).
   return (
@@ -176,7 +166,7 @@ export function DecorZoom({ decors, index, selected, onIndex, onChoose, onClose 
         <div className="relative min-h-0 flex-1 px-2 py-3 sm:px-16">
           <div
             ref={stage}
-            className={cn('relative h-full w-full touch-none select-none overflow-hidden rounded-xl', view.scale > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in')}
+            className={cn('relative h-full w-full touch-none select-none overflow-hidden rounded-card', view.scale > 1 ? 'cursor-grab active:cursor-grabbing' : 'cursor-zoom-in')}
             onPointerDown={down}
             onPointerMove={move}
             onPointerUp={up}
@@ -214,7 +204,7 @@ export function DecorZoom({ decors, index, selected, onIndex, onChoose, onClose 
           <button
             type="button"
             onClick={() => onChoose(decor.slug)}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-as-action px-4 py-2.5 text-sm font-semibold text-as-ink hover:bg-as-action-hover"
+            className="inline-flex items-center gap-1.5 rounded-card bg-as-action px-4 py-2.5 text-sm font-semibold text-as-ink hover:bg-as-action-hover"
           >
             {chosen && <Check className="w-4 h-4" strokeWidth={2.5} />}
             {chosen ? tr('Fond choisi') : tr('Choisir ce fond')}

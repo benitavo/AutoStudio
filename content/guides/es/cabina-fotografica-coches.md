@@ -79,7 +79,7 @@ El coche se fotografía donde esté, con el móvil, cuidando la preparación y l
 
 Con VirtuAuto:
 
-- Subes la foto y eliges un fondo: Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno o tu propio fondo.
+- Subes la foto y eliges uno de los doce fondos (Showroom luminoso, Estudio negro, Estudio blanco...) o el tuyo.
 - El coche aparece en él con luz, sombra en el suelo y reflejos coherentes, y se mantiene idéntico.
 - Un coche completo (hasta 20 fotos) se procesa en lote, de cuatro en cuatro, en unos cinco minutos.
 

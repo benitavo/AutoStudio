@@ -6,9 +6,11 @@
 // expiring) credits second. Deduction is a single atomic UPDATE guarded by a WHERE clause
 // that Postgres re-checks against the live row, so concurrent requests can never push a
 // workspace's balance negative — either the whole deduction succeeds or nothing is touched.
+import { after } from 'next/server'
 import { db } from './db'
 import { getAiFeature, getPricingConfig, monthlyCreditsForPlan } from './pricing'
-import { sendCreditsExhaustedEmail } from './email'
+import { asLocale, sendCreditsExhaustedEmail } from './email'
+import { MADE } from './render-count'
 import type { CreditReason } from '@/generated/prisma/client'
 
 export type FeatureKey = 'imageGeneration' | 'imageRetouch' | 'marketingVideo' | 'presentationVideo' | 'presentationVideoText' | (string & {})
@@ -31,31 +33,37 @@ export interface CreditBalance {
   total: number
 }
 
-// Fire-and-forget: notifies the workspace owner the first time a deduction fails for a
-// workspace that has real usage behind it (at least one ENHANCED photo) — a brand-new
-// workspace that never had credits to begin with isn't "exhausted", it's just empty.
-// Guarded by an atomic updateMany so concurrent requests can't both "win" and double-send,
-// and by only firing once per cycle (cleared again in grantCredits/resetMonthlyCredits below).
-async function notifyCreditsExhausted(workspaceId: string): Promise<void> {
+// Tells the workspace's owner that its credits are used up, once per period (the flag is cleared
+// again in grantCredits/resetMonthlyCredits below). The browser stops an action it knows cannot be
+// paid, so the refusal of a deduction is rarely seen here: the email leaves on the deduction that
+// takes the last credit. After the response: by then a render that failed has given its credit back,
+// and a first one counts as usage. Someone who never made anything is not written to.
+function notifyCreditsExhausted(workspaceId: string): void {
+  const notify = () => sendExhaustedNotice(workspaceId).catch(err => console.error('[credits] exhausted notice failed:', err))
   try {
-    const hasUsage = await db.photo.findFirst({ where: { workspaceId, status: 'ENHANCED' }, select: { id: true } })
-    if (!hasUsage) return
+    after(notify)
+  } catch {
+    // Not inside a request (a script).
+    void notify()
+  }
+}
 
-    const claimed = await db.workspace.updateMany({
-      where: { id: workspaceId, creditsExhaustedEmailSentAt: null },
-      data: { creditsExhaustedEmailSentAt: new Date() },
-    })
-    if (claimed.count === 0) return
+async function sendExhaustedNotice(workspaceId: string): Promise<void> {
+  const made = await db.photo.findFirst({ where: { workspaceId, ...MADE }, select: { id: true } })
+  if (!made) return
 
-    const owner = await db.workspaceMember.findFirst({
-      where: { workspaceId, role: 'OWNER' },
-      select: { user: { select: { email: true, name: true } } },
-    })
-    if (owner?.user.email) {
-      await sendCreditsExhaustedEmail(owner.user.email, { name: owner.user.name ?? undefined })
-    }
-  } catch (err) {
-    console.error('[credits] notifyCreditsExhausted failed:', err)
+  const claimed = await db.workspace.updateMany({
+    where: { id: workspaceId, creditsExhaustedEmailSentAt: null, monthlyCredits: { lte: 0 }, bonusCredits: { lte: 0 } },
+    data: { creditsExhaustedEmailSentAt: new Date() },
+  })
+  if (claimed.count === 0) return
+
+  const owner = await db.workspaceMember.findFirst({
+    where: { workspaceId, role: 'OWNER' },
+    select: { workspace: { select: { plan: true } }, user: { select: { email: true, name: true, locale: true } } },
+  })
+  if (owner?.user.email) {
+    await sendCreditsExhaustedEmail(owner.user.email, { name: owner.user.name ?? undefined, paying: owner.workspace.plan !== 'FREE' }, asLocale(owner.user.locale))
   }
 }
 
@@ -72,6 +80,17 @@ export async function getAvailableCredits(workspaceId: string): Promise<CreditBa
     select: { monthlyCredits: true, bonusCredits: true },
   })
   return { monthly: ws.monthlyCredits, bonus: ws.bonusCredits, total: ws.monthlyCredits + ws.bonusCredits }
+}
+
+/**
+ * Refuses what the balance clearly cannot pay before anything paid is asked of a model; the
+ * deduction still decides. Throws InsufficientCreditsError.
+ */
+export async function requireCredits(workspaceId: string, featureKey: FeatureKey): Promise<void> {
+  const [cost, { total }] = await Promise.all([getCreditCost(featureKey), getAvailableCredits(workspaceId)])
+  if (total >= cost) return
+  notifyCreditsExhausted(workspaceId)
+  throw new InsufficientCreditsError(total, cost)
 }
 
 export interface DeductResult {
@@ -121,7 +140,7 @@ export async function deductCredits(
 
   const row = rows[0]
   if (row.new_monthly === null || row.new_bonus === null) {
-    notifyCreditsExhausted(workspaceId).catch(() => {})
+    notifyCreditsExhausted(workspaceId)
     throw new InsufficientCreditsError(row.old_monthly + row.old_bonus, cost)
   }
 
@@ -132,6 +151,8 @@ export async function deductCredits(
     bonus: row.new_bonus,
     total: row.new_monthly + row.new_bonus,
   }
+
+  if (remaining.total === 0) notifyCreditsExhausted(workspaceId)
 
   const transactionIds: string[] = []
   if (monthlySpent > 0) {

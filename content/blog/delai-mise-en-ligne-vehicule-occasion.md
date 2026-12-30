@@ -1,5 +1,6 @@
 ---
 title: "Délai de mise en ligne d'un véhicule d'occasion : gagner des jours"
+meta_title: "Délai de mise en ligne d'un véhicule d'occasion : le réduire"
 description: "Entre l'arrivée d'un VO et son annonce, chaque jour coûte. Comment organiser l'expertise, la préparation, les photos et la publication pour raccourcir ce délai."
 slug: delai-mise-en-ligne-vehicule-occasion
 ref: time-to-online

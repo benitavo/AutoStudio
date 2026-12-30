@@ -105,11 +105,11 @@ export function StatusPicture({ kind, source, title, price, before, filename }: 
   if (failed) return <p role="alert" className="text-sm text-rose-700">{tr('L’image n’a pas pu être créée. Rechargez la page.')}</p>
   return (
     <div>
-      <div className="flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-as-cream">
+      <div className="flex aspect-square items-center justify-center overflow-hidden rounded-card bg-as-cream">
         {/* eslint-disable-next-line @next/next/no-img-element -- a picture drawn in the page */}
         {made ? <img src={made.url} alt={`${label}, ${title}`} className="h-full w-full" /> : <Loader2 className="h-6 w-6 animate-spin text-as-amber" />}
       </div>
-      <button type="button" disabled={!made} onClick={() => made && saveBlob(made.blob, filename)} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-as-ink px-4 text-sm font-semibold hover:bg-as-cream disabled:opacity-50">
+      <button type="button" disabled={!made} onClick={() => made && saveBlob(made.blob, filename)} className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-card border border-as-ink px-4 text-sm font-semibold hover:bg-as-cream disabled:opacity-50">
         <Download className="h-4 w-4" />{tr('Télécharger l’image')}
       </button>
     </div>

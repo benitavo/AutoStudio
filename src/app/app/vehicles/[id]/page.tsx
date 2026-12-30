@@ -10,6 +10,7 @@ import { SITE_URL } from '@/lib/site-config'
 import { failStaleGenerations } from '@/lib/stale-generations'
 import { isSuperuserAccount } from '@/lib/superusers'
 import { statusOf } from '@/lib/vehicles'
+import { getTr } from '@/i18n/tr.server'
 import { ownVehicle, vehiclePhotos, type CarPhoto } from '@/lib/vehicles.server'
 import VehicleClient, { type SheetPhoto } from './VehicleClient'
 
@@ -23,6 +24,11 @@ const toSheet = (p: CarPhoto): SheetPhoto => {
     view: !video && isVideoView(view, kind) ? view : null,
     decor: !video && kind === 'exterior' ? decorName(p.styleUsed) : null,
   }
+}
+
+export async function generateMetadata() {
+  const tr = await getTr()
+  return { title: tr('Mes voitures') }
 }
 
 export default async function VehiclePage({ params }: { params: Promise<{ id: string }> }) {

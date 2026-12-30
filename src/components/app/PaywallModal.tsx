@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Check, Lock, RotateCcw, ShieldCheck, Star, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -10,6 +10,7 @@ import { creditsText, euros, plansFor, shownPrice, yearlyPercent, type PricedPla
 import type { BillingInterval } from '@/lib/billing-interval'
 import type { PendingAction } from '@/lib/editor-draft'
 import { useTr } from '@/i18n/tr'
+import { useDialog } from '@/lib/use-dialog'
 
 // The editor's payment window. Out of credits, the customer used to be sent to the billing page,
 // away from the photos just uploaded; they now pay from here, Stripe returns to the editor, and
@@ -63,11 +64,8 @@ export function PaywallModal({
     return () => { cancelled = true }
   }, [])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && !loading) onClose() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [loading, onClose])
+  const dialog = useRef<HTMLDivElement>(null)
+  useDialog(dialog, () => { if (!loading) onClose() })
 
   // Meta's mid-funnel signal, as on the billing page.
   const checkout = (body: PaywallCheckout, price: number) => {
@@ -118,7 +116,7 @@ export function PaywallModal({
                   <button type="button" disabled={!!loading}
                     onClick={() => checkout({ plan: p.id, interval: price.interval }, price.billedYearly ?? promo?.discountedPrice ?? price.perMonth)}
                     className={cn(
-                      'shrink-0 min-h-11 px-4 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50',
+                      'shrink-0 min-h-11 px-4 rounded-card text-sm font-semibold transition-colors disabled:opacity-50',
                       featured ? 'bg-as-action hover:bg-as-action-hover text-as-ink' : 'border border-charcoal/15 text-charcoal hover:border-accent-400',
                     )}>
                     {loading === p.id ? tr('Redirection…') : tr('Choisir')}
@@ -139,7 +137,7 @@ export function PaywallModal({
       <div className="mt-3 grid grid-cols-3 gap-2">
         {pricing.packs.map(p => (
           <button key={p.id} type="button" onClick={() => setPackId(p.id)} aria-pressed={packId === p.id} data-pack={p.id}
-            className={cn('rounded-xl p-3 text-left transition-colors', packId === p.id ? 'border-2 border-charcoal bg-accent-50' : 'border border-charcoal/15 bg-white hover:border-charcoal/40')}>
+            className={cn('rounded-card p-3 text-left transition-colors', packId === p.id ? 'border-2 border-charcoal bg-accent-50' : 'border border-charcoal/15 bg-white hover:border-charcoal/40')}>
             <span className="block font-display font-bold text-2xl leading-none tabular-nums text-charcoal">{p.credits}</span>
             <span className="block mt-0.5 text-xs text-charcoal/60">{tr('crédits')}</span>
             <span className="block mt-1.5 text-sm tabular-nums font-semibold text-charcoal">{euros(p.price, tr.intl)}</span>
@@ -148,7 +146,7 @@ export function PaywallModal({
       </div>
       <button type="button" disabled={!!loading} data-paywall-pay onClick={() => checkout({ pack: pack.id }, pack.price)}
         className={cn(
-          'mt-3 w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 rounded-xl text-sm font-semibold transition-colors disabled:opacity-50',
+          'mt-3 w-full min-h-12 inline-flex items-center justify-center gap-2 px-4 rounded-card text-sm font-semibold transition-colors disabled:opacity-50',
           subscribed ? 'bg-as-action hover:bg-as-action-hover text-as-ink' : 'border border-charcoal/15 text-charcoal hover:border-accent-400',
         )}>
         <Lock className="w-4 h-4" strokeWidth={2} aria-hidden />
@@ -161,13 +159,13 @@ export function PaywallModal({
     <>
       <div className="fixed inset-0 z-[60] bg-charcoal/40 backdrop-blur-sm" onClick={loading ? undefined : onClose} />
       <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 pointer-events-none">
-        <div role="dialog" aria-modal="true" aria-labelledby="paywall-title" data-paywall={action}
-          className="bg-white rounded-2xl w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 sm:p-6 pointer-events-auto shadow-card">
+        <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby="paywall-title" data-paywall={action}
+          className="bg-white rounded-card w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto p-5 sm:p-6 pointer-events-auto shadow-card">
           <div className="flex items-start justify-between gap-3">
             <h3 id="paywall-title" className="font-display font-bold text-2xl leading-tight text-charcoal">
               {out ? tr('Vous avez utilisé tous vos crédits') : tr('Il vous manque des crédits')}
             </h3>
-            <button onClick={onClose} disabled={!!loading} aria-label={tr('Fermer')} className="hit-area relative p-1.5 -m-1 rounded-lg text-charcoal/50 hover:text-charcoal hover:bg-charcoal/5 disabled:opacity-40">
+            <button onClick={onClose} disabled={!!loading} aria-label={tr('Fermer')} className="hit-area relative p-1.5 -m-1 rounded-card text-charcoal/50 hover:text-charcoal hover:bg-charcoal/5 disabled:opacity-40">
               <X className="w-5 h-5" strokeWidth={1.75} />
             </button>
           </div>
@@ -177,16 +175,16 @@ export function PaywallModal({
             <span>{tr('Après le paiement, vous revenez ici et {0} se lance automatiquement.', [what])}</span>
           </p>
 
-          {failed && <p className="mt-5 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">{tr('Le paiement est temporairement indisponible. Réessayez dans un instant.')}</p>}
+          {failed && <p className="mt-5 rounded-card border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">{tr('Le paiement est temporairement indisponible. Réessayez dans un instant.')}</p>}
           {!pricing && !failed && (
             <div className="mt-5 space-y-3" aria-label={tr('Chargement')}>
-              <div className="h-24 rounded-xl bg-charcoal/5 animate-pulse" />
-              <div className="h-12 rounded-xl bg-charcoal/5 animate-pulse" />
+              <div className="h-24 rounded-card bg-charcoal/5 animate-pulse" />
+              <div className="h-12 rounded-card bg-charcoal/5 animate-pulse" />
             </div>
           )}
           {subscribed ? <>{packsSection}{plansSection}</> : <>{plansSection}{packsSection}</>}
 
-          {error && <p role="alert" className="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">{error}</p>}
+          {error && <p role="alert" className="mt-4 rounded-card border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700">{error}</p>}
 
           {out && workspaceId && !feedbackCreditGranted && (
             <div className="mt-5 pt-4 border-t border-charcoal/10">
@@ -242,17 +240,17 @@ function FeedbackForm({ workspaceId, onGranted }: { workspaceId: string; onGrant
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-1">
         {[1, 2, 3, 4, 5].map(n => (
-          <button key={n} type="button" onClick={() => setRating(n)} aria-label={tr('{0} étoile{1}', [n, n > 1 ? 's' : ''])} className="p-1.5">
+          <button key={n} type="button" onClick={() => setRating(n)} aria-label={tr('{0} étoile{1}', [n, n > 1 ? 's' : ''])} aria-pressed={rating === n} className="p-2.5">
             <Star className={cn('w-6 h-6 transition-colors', rating !== null && n <= rating ? 'fill-amber-400 text-amber-400' : 'text-charcoal/20')} />
           </button>
         ))}
       </div>
       <textarea value={message} onChange={e => setMessage(e.target.value)} rows={3} aria-label={tr('Votre avis')}
         placeholder={tr('Qu\'est-ce qui vous plaît, ou vous freine, avec VirtuAuto ?')}
-        className="w-full rounded-xl border border-charcoal/15 px-3 py-2 text-base sm:text-sm focus:outline-none focus:border-accent-400 resize-none" />
+        className="w-full rounded-card border border-charcoal/15 px-3 py-2 text-base sm:text-sm focus:outline-none focus:border-accent-400 resize-none" />
       <p className="text-xs text-charcoal/60">{tr('{0}/{1} caractères minimum', [message.trim().length, MIN_FEEDBACK_LENGTH])}</p>
       {error && <p role="alert" className="text-sm text-rose-600">{error}</p>}
-      <button onClick={submit} disabled={sending || tooShort} className="min-h-11 rounded-xl bg-as-action hover:bg-as-action-hover disabled:opacity-50 text-as-ink px-4 text-sm font-semibold transition-colors">
+      <button onClick={submit} disabled={sending || tooShort} className="min-h-11 rounded-card bg-as-action hover:bg-as-action-hover disabled:opacity-50 text-as-ink px-4 text-sm font-semibold transition-colors">
         {sending ? tr('Envoi…') : tr('Envoyer et recevoir mon crédit')}
       </button>
     </div>

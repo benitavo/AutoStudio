@@ -66,7 +66,7 @@ Un coche demasiado grande o pequeño respecto a las puertas, ventanales o mobili
 
 ## Cómo lo hace VirtuAuto
 
-Subes la foto del coche hecha con el móvil y eliges un fondo: Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno, o tu propio fondo. VirtuAuto coloca el coche en ese entorno con luz coherente, sombra en el suelo y reflejos. El modelo está configurado para mantener el coche idéntico: carrocería, pintura, llantas, cristales y matrícula; solo cambia el fondo.
+Subes la foto del coche hecha con el móvil y eliges uno de los doce fondos (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno...) o el tuyo. VirtuAuto coloca el coche en ese entorno con luz coherente, sombra en el suelo y reflejos. El modelo está configurado para mantener el coche idéntico: carrocería, pintura, llantas, cristales y matrícula; solo cambia el fondo.
 
 La imagen de arriba muestra la misma berlina blanca en su foto de partida (un ejemplo generado, tomado en una campa) y en tres fondos: Showroom luminoso, Estudio negro y Showroom nocturno.
 
@@ -114,4 +114,4 @@ Sí, una frase en el anuncio basta. El coche debe ser idéntico al real.
 
 ---
 
-*Prueba los cuatro fondos de VirtuAuto, o el de tu propia exposición, con la foto de un coche de tu stock. Los primeros renders son gratis, sin tarjeta.*
+*Prueba los doce fondos de VirtuAuto, o el de tu propia exposición, con la foto de un coche de tu stock. Los primeros renders son gratis, sin tarjeta.*

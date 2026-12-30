@@ -1,5 +1,6 @@
 ---
 title: "Checklist do anúncio de carro usado: o que verificar antes de publicar"
+meta_title: "Checklist do anúncio de carro usado antes de publicar"
 description: "Fotografias, título, descrição, preço e documentos: a checklist para publicar um anúncio de carro usado coerente, sem contradições que afastam compradores."
 slug: checklist-anuncio-carro-usado
 ref: listing-checklist

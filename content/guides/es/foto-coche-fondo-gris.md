@@ -57,7 +57,7 @@ Un estudio con fondo infinito permite cualquier tono, pero requiere espacio, ilu
 
 ### Con un fondo generado
 
-VirtuAuto propone cuatro fondos (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno) y la opción de tu propio fondo. Para un resultado neutro:
+VirtuAuto propone doce fondos (entre ellos, Showroom luminoso, Estudio negro, Estudio blanco y Showroom nocturno), ninguno gris, y la opción de tu propio fondo. Para un resultado neutro:
 
 - **El Estudio blanco** da un aspecto claro y sobrio; con su suelo claro y su luz de techo, la sombra separa el coche del fondo.
 - **Tu propio fondo**: si tienes una nave o una pared gris presentable, fotografíala vacía y úsala como fondo. Todos tus coches aparecerán en ese entorno neutro, con luz y sombra coherentes.

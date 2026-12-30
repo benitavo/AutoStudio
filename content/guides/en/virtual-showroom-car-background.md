@@ -60,7 +60,7 @@ Around the mirrors, antennas, spoilers and through the wheels and windows, the e
 - **An evening showroom** brings warmth and suits premium cars.
 - **Your own showroom**, photographed once, is the most credible of all: buyers who visit see the place they saw in the listing.
 
-VirtuAuto offers four backdrops and lets you upload a photo of your own showroom, workshop or yard as the backdrop, kept for next time. Whatever you choose, use one setting consistently. See [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity).
+VirtuAuto offers twelve backdrops, these four among them, and lets you upload a photo of your own showroom, workshop or yard as the backdrop, kept for next time. Whatever you choose, use one setting consistently. See [a visual identity for your dealership listings](/en/blog/dealership-listing-visual-identity).
 
 ## Using it honestly
 

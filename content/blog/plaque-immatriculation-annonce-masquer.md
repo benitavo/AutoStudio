@@ -1,5 +1,6 @@
 ---
 title: "Plaque d'immatriculation sur une annonce : faut-il la masquer, et comment ?"
+meta_title: "Faut-il masquer la plaque d'immatriculation d'une annonce ?"
 description: "Usurpation de plaque, données personnelles, confiance de l'acheteur : pourquoi masquer la plaque sur les photos d'annonce est devenu la norme, les méthodes propres pour le faire, et ce qu'il faut montrer à la place."
 slug: plaque-immatriculation-annonce-masquer
 ref: number-plate

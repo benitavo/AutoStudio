@@ -3,7 +3,7 @@ import type { Tr } from '@/i18n/tr-core'
 
 // The objections a dealer raises before trying, answered with what the product really does
 // (credits and costs read from PricingConfig and AiFeature by the page).
-export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost }: { freeCredits: number; renderCost: number; retouchCost: number; presentationCost: number | null; presentationTextCost: number | null }, tr: Tr): FaqItem[] {
+export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits }: { freeCredits: number; renderCost: number; retouchCost: number; presentationCost: number | null; presentationTextCost: number | null; videoNeedsPaidCredits: boolean }, tr: Tr): FaqItem[] {
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
     {
@@ -20,7 +20,7 @@ export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost
     },
     {
       q: tr('Comment fonctionnent les photos guidées ?'),
-      a: tr('Dans l’éditeur, sur votre téléphone, ouvrez les photos guidées et choisissez l’extérieur, l’intérieur ou les deux. Pour chaque vue, un gabarit s’affiche sur l’image de l’appareil photo. Quand le téléphone donne son inclinaison, un message dit s’il est trop haut, trop bas ou penché. Vous pouvez passer une vue ou la reprendre.'),
+      a: tr('Sur votre téléphone, ouvrez « Créer » puis « Les prendre avec le gabarit », et choisissez l’extérieur, l’intérieur ou les deux. Pour chaque vue, un gabarit s’affiche sur l’image de l’appareil photo. Quand le téléphone donne son inclinaison, un message dit s’il est trop haut, trop bas ou penché. Vous pouvez passer une vue ou la reprendre.'),
     },
     ...(presentationCost != null && presentationTextCost != null ? [{
       q: tr('La vidéo peut-elle présenter les caractéristiques du véhicule ?'),
@@ -28,11 +28,15 @@ export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost
     }] : []),
     {
       q: tr('Puis-je utiliser mon propre fond et mon logo ?'),
-      a: tr("Oui. Dans l'éditeur, choisissez « Votre propre fond » et importez une photo de votre showroom ou de votre atelier : elle reste mémorisée. Votre logo, ajouté une fois dans le kit de marque, peut être posé sur chaque rendu, dans le coin de votre choix."),
+      a: tr("Oui. Dans « Créer », choisissez « Votre propre fond » et importez une photo de votre showroom ou de votre atelier : elle reste mémorisée. Votre logo, ajouté une fois dans le kit de marque, va sur le mur du décor, ou tel quel dans un coin de l'image."),
     },
     {
       q: tr('Puis-je publier les rendus dans mes annonces ?'),
       a: tr('Oui. Les rendus se téléchargent en haute définition et s’utilisent librement dans vos annonces, sur votre site et sur vos réseaux sociaux.'),
+    },
+    {
+      q: tr('Dois-je le dire à l’acheteur ?'),
+      a: tr('Oui, nous le conseillons. Ajoutez à l’annonce : « Décor généré par IA. Véhicule réel. » Gardez aussi des photos réelles de l’intérieur et des défauts, et n’effacez jamais une rayure ou une bosse.'),
     },
     {
       q: tr('Que deviennent mes photos ?'),
@@ -44,7 +48,8 @@ export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost
     },
     {
       q: tr("L'essai gratuit, c'est vraiment gratuit ?"),
-      a: tr("Oui : l'offre Découverte donne {0} chaque mois, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)]),
+      a: tr("Oui : l'offre Découverte donne {0} chaque mois, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)])
+        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}` : ''),
     },
     {
       q: tr('Puis-je arrêter quand je veux ?'),

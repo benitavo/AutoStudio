@@ -7,9 +7,11 @@ import {
   SHOWCASE_CARS, comparePicture, compareThumb, decorsFor, decorName, carName, type CarId, type DecorSlug,
 } from '@/lib/showcase'
 import { fr } from '@/lib/typo'
+import { useTr } from '@/i18n/tr'
 
 // The gallery on the dark showroom band: any of the four cars in any of its backgrounds.
 export function Showcase({ note }: { note: string }) {
+  const tr = useTr()
   const [car, setCar] = useState<CarId>('suv')
   const [decor, setDecor] = useState<DecorSlug>('showroom-nuit')
   const decors = decorsFor(car)
@@ -45,8 +47,8 @@ export function Showcase({ note }: { note: string }) {
     <div ref={gallery} className="mt-10 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:gap-10">
       <div>
       <BeforeAfter
-        before={{ ...comparePicture(car, 'before'), alt: `Photo d'origine : ${carName(car).toLowerCase()} sur un parc de véhicules d'occasion` }}
-        after={{ ...comparePicture(car, decor), alt: `Rendu VirtuAuto : ${carName(car).toLowerCase()} dans le décor ${decorName(decor)}` }}
+        before={{ ...comparePicture(car, 'before'), alt: tr("Photo d'origine sur un parc de véhicules d'occasion : {0}", [tr(carName(car))]) }}
+        after={{ ...comparePicture(car, decor), alt: tr('Rendu VirtuAuto : {0}, décor {1}', [tr(carName(car)), tr(decorName(decor))]) }}
         sizes="(min-width: 1024px) 66vw, calc(100vw - 32px)"
         className="ring-1 ring-as-cream/15"
       />
@@ -54,14 +56,14 @@ export function Showcase({ note }: { note: string }) {
       </div>
       <div className="flex flex-col gap-8">
         <Picker
-          label="La voiture"
-          items={SHOWCASE_CARS.map(c => ({ id: c.id, name: c.name, thumb: compareThumb(c.id, 'before'), large: `/compare/${c.id}/before-md.webp 720w` }))}
+          label={tr('La voiture')}
+          items={SHOWCASE_CARS.map(c => ({ id: c.id, name: tr(c.name), thumb: compareThumb(c.id, 'before'), large: `/compare/${c.id}/before-md.webp 720w` }))}
           value={car}
           onPick={id => pickCar(id as CarId)}
         />
         <Picker
-          label="Le décor"
-          items={decors.map(d => ({ id: d, name: decorName(d), thumb: compareThumb(car, d), large: `/compare/${car}/${d}-md.webp 720w` }))}
+          label={tr('Le décor')}
+          items={decors.map(d => ({ id: d, name: tr(decorName(d)), thumb: compareThumb(car, d), large: `/compare/${car}/${d}-md.webp 720w` }))}
           value={decor}
           onPick={id => setDecor(id as DecorSlug)}
         />

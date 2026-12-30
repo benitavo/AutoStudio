@@ -79,7 +79,7 @@ Um comentário curto e factual pode ajudar ("aqui o livro de revisões, aqui os 
 
 Se as fotografias do anúncio foram colocadas num cenário de showroom, e o vídeo foi gravado no parque, o comprador vê dois sítios diferentes. Não é um problema, desde que a viatura seja a mesma e o anúncio diga que o cenário das fotografias foi gerado. O vídeo funciona até como confirmação: mostra a viatura real, no sítio real.
 
-O VirtuAuto não altera um vídeo filmado: este fica como foi gravado. Pode, no entanto, criar um [vídeo de apresentação](/pt/blog/video-apresentacao-carro-voz) de 20 a 35 segundos a partir das suas imagens, com uma frase por imagem no ecrã e uma voz, se quiser.
+O VirtuAuto não altera um vídeo filmado: este fica como foi gravado. Pode, no entanto, criar um [vídeo de apresentação](/pt/blog/video-apresentacao-carro-voz) de 15 a 60 segundos a partir das suas imagens, com uma frase por imagem no ecrã e uma voz, se quiser.
 
 ## Onde publicar o vídeo
 

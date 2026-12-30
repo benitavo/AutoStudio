@@ -26,7 +26,7 @@ Le terme recouvre deux approches :
 - **le montage** : la voiture est détourée et collée sur une photo ou une image de showroom. C'est rapide, mais la voiture garde la lumière et les reflets de l'endroit où elle a été photographiée ;
 - **le rendu génératif** : un modèle d'IA redessine le décor autour de la voiture, en recalculant la lumière, l'ombre au sol et les reflets en fonction du nouveau lieu. La voiture, elle, doit rester identique.
 
-VirtuAuto utilise la seconde approche. Il propose quatre décors, dont deux showrooms (Showroom lumière et Showroom du soir) et deux studios, et permet aussi d'utiliser une photo de votre propre showroom. L'image en tête de ce guide montre une berline photographiée sur un parc, puis rendue dans trois de ces décors.
+VirtuAuto utilise la seconde approche. Il propose douze décors, dont des showrooms (Showroom lumière, Showroom du soir), des studios et des lieux en extérieur, et permet aussi d'utiliser une photo de votre propre showroom : la page des [fonctionnalités](/features) montre chaque rendu à côté de sa photo de départ. L'image en tête de ce guide montre une berline photographiée sur un parc, puis rendue dans trois de ces décors.
 
 ## Ce qui rend un showroom virtuel crédible
 

@@ -19,7 +19,7 @@ export async function BookDemo() {
   return (
     <section id="reserver" aria-labelledby="reserver-title" className="on-ink relative isolate overflow-hidden bg-as-night text-as-cream">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/compare/suv/studio-noir.webp" srcSet="/compare/suv/studio-noir-md.webp 720w, /compare/suv/studio-noir.webp 2000w" sizes="(min-width: 1024px) 60vw, 100vw" alt="" width={2000} height={1500} loading="lazy" decoding="async"
+      <img src="/compare/suv/studio-noir.webp" srcSet="/compare/suv/studio-noir-md.webp 720w, /compare/suv/studio-noir-sm.webp 1000w, /compare/suv/studio-noir.webp 2000w" sizes="(min-width: 1024px) 60vw, 75vw" alt="" width={2000} height={1500} loading="lazy" decoding="async"
         className="block w-full [mask-image:linear-gradient(#000_70%,transparent)] lg:absolute lg:right-0 lg:top-1/2 lg:-z-10 lg:w-[min(58%,60rem)] lg:-translate-y-1/2 lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(90deg,transparent,#000_22%),linear-gradient(transparent,#000_12%,#000_85%,transparent)]" />
       <div className="page-container flex flex-col justify-center pb-14 lg:min-h-[38rem] lg:py-12">
         <div className="lg:w-[46%]">

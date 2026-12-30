@@ -1,5 +1,6 @@
 ---
 title: "Apresentar um carro premium usado: pormenores, cenário e sobriedade"
+meta_title: "Como apresentar um carro premium usado no anúncio"
 description: "Como apresentar um carro premium usado: os pormenores que os compradores deste segmento verificam, o cenário certo e a sobriedade que transmite confiança."
 slug: apresentar-carro-premium-usado
 ref: premium-cars

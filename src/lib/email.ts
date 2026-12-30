@@ -3,7 +3,9 @@ import { SITE_URL, EMAIL_FROM, CONTACT_EMAIL } from './site-config'
 import { db } from './db'
 import { unsubscribeLinks } from './unsubscribe'
 import { getTr } from '@/i18n/tr.server'
-import type { Locale } from '@/i18n/routing-config'
+import { localizedPath, routing, type Locale } from '@/i18n/routing-config'
+import type { Tr } from '@/i18n/tr-core'
+import type { SubscriptionPlanId, BillingInterval } from './billing-interval'
 
 const FROM     = EMAIL_FROM
 const REPLY_TO = CONTACT_EMAIL
@@ -40,6 +42,8 @@ async function sendEmail(opts: {
   subject: string
   html: string
   text: string
+  /** The reader's language, for the unsubscribe line. */
+  tr?: Tr
   /** Commercial email: skipped for anyone who unsubscribed, and gets an unsubscribe link. */
   marketing?: boolean
   /** Whoever the answer goes to, when it is not us. */
@@ -59,9 +63,12 @@ async function sendEmail(opts: {
       if (!user || user.marketingUnsubscribedAt) return false
 
       const links = unsubscribeLinks(user.id)
-      html = html.replace(UNSUBSCRIBE_SLOT, `<br><br>Vous recevez cet email parce que vous avez un compte VirtuAuto.<br>
-        <a href="${links.page}" style="color:#666;text-decoration:underline">Ne plus recevoir ces emails</a>`)
-      text = `${text}\n\n—\nVous recevez cet email parce que vous avez un compte VirtuAuto.\nNe plus recevoir ces emails : ${links.page}`
+      const tr = opts.tr ?? await getTr('fr')
+      const why = tr('Vous recevez cet e-mail parce que vous avez un compte VirtuAuto.')
+      const stop = tr('Ne plus recevoir ces e-mails')
+      html = html.replace(UNSUBSCRIBE_SLOT, `<br><br>${why}<br>
+        <a href="${links.page}" style="color:#666;text-decoration:underline">${stop}</a>`)
+      text = `${text}\n\n—\n${why}\n${stop} : ${links.page}`
       headers = unsubscribeHeaders(links.oneClick)
     } else {
       html = html.replace(UNSUBSCRIBE_SLOT, '')
@@ -133,70 +140,120 @@ const h1 = (text: string) =>
 const p = (text: string) =>
   `<p style="margin:0 0 16px;font-size:15px;line-height:1.6;color:rgba(20,22,26,0.72)">${text}</p>`
 
-// ── 1. Email du "moment magique" ──────────────────────────────────────────────
-// Déclenché par le tout premier rendu réussi (voir /api/background-swap), pas par
-// l'inscription ou la vérification d'e-mail — on réagit à l'action, pas au compte.
-// Capitalise sur l'émotion pendant qu'elle est là plutôt que d'attendre un batch.
+const signature = (tr: Tr) => `<p style="margin:24px 0 0;font-size:14px;color:#666">${tr('L\'équipe VirtuAuto')}</p>`
 
-export async function sendWelcomeEmail(to: string, name: string, imageUrl?: string) {
-  const displayName = name.split(' ')[0] || name
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 
-  await sendEmail({
+// ── The reader's language ────────────────────────────────────────────────────
+
+/** The language an account's emails are written in (User.locale); French when it is not known. */
+export async function userLocale(userId: string | null | undefined): Promise<Locale> {
+  const user = userId ? await db.user.findUnique({ where: { id: userId }, select: { locale: true } }).catch(() => null) : null
+  return asLocale(user?.locale)
+}
+export function asLocale(value: string | null | undefined): Locale {
+  return routing.locales.find(l => l === value) ?? 'fr'
+}
+
+// ── A letter ─────────────────────────────────────────────────────────────────
+// Every email about the account has one shape: a title, a greeting, a few plain sentences, one button.
+// Its plain-text version is written from the same words.
+
+async function sendLetter(to: string, tr: Tr, opts: {
+  subject: string
+  title?: string
+  name?: string | null
+  body: string[]
+  image?: { url: string; alt: string }
+  button?: { url: string; label: string }
+  after?: string
+  marketing?: boolean
+}): Promise<boolean> {
+  const first = opts.name?.trim().split(/\s+/)[0]
+  const hello = first ? tr('Bonjour {0},', [first]) : tr('Bonjour,')
+  const { image, button, after, body } = opts
+  return sendEmail({
     to,
-    subject: 'Votre premier rendu est prêt ✨',
-    text: `Bonjour ${displayName},\n\nVoici votre tout premier rendu VirtuAuto — votre véhicule avec un nouvel arrière-plan en quelques secondes.\n\nVoir mon espace → ${SITE_URL}/app\n\nL'équipe VirtuAuto`,
+    tr,
+    marketing: opts.marketing,
+    subject: opts.subject,
+    text: [hello, ...body, button && `${button.label} → ${button.url}`, after, tr('L\'équipe VirtuAuto')].filter(Boolean).join('\n\n'),
     html: layout(`
-      ${h1(`Bravo, ${displayName} — voici votre premier rendu 👋`)}
-      ${imageUrl ? `<div style="text-align:center;margin:0 0 20px"><img src="${imageUrl}" alt="Votre rendu" style="max-width:100%;border-radius:12px;border:1px solid rgba(20,22,26,0.08)"></div>` : ''}
-      ${p('Votre véhicule avec un nouvel arrière-plan, généré en quelques secondes. Téléchargez-le pour votre annonce, ou essayez un autre décor.')}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/create`, 'Créer un nouveau rendu →')}
-      </div>
-      ${p('Si vous avez des questions, répondez simplement à cet email.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+      ${h1(escapeHtml(opts.title ?? opts.subject))}
+      ${image ? `<div style="text-align:center;margin:0 0 20px"><img src="${escapeHtml(image.url)}" alt="${escapeHtml(image.alt)}" style="max-width:100%;border-radius:12px;border:1px solid rgba(20,22,26,0.08)"></div>` : ''}
+      ${[hello, ...body].map(line => p(escapeHtml(line))).join('')}
+      ${button ? `<div style="text-align:center;margin:28px 0">${btn(escapeHtml(button.url), `${escapeHtml(button.label)} →`)}</div>` : ''}
+      ${after ? p(escapeHtml(after)) : ''}
+      ${signature(tr)}
+    `, tr.locale),
   })
 }
 
-// ── 2. Email de facture ───────────────────────────────────────────────────────
+const CREATE_URL = `${SITE_URL}/app/create`
+
+// ── 1. First render ──────────────────────────────────────────────────────────
+// Sent by the first successful render (api/background-swap), not by the sign-up.
+
+export async function sendWelcomeEmail(to: string, name: string, imageUrl: string | undefined, locale: Locale) {
+  const tr = await getTr(locale)
+  // Without a Blob store (local development) a render is a data URI, which no mailbox shows.
+  const shown = imageUrl?.startsWith('https:') ? imageUrl : undefined
+  return sendLetter(to, tr, {
+    subject: tr('Votre premier rendu est prêt'),
+    name,
+    image: shown ? { url: shown, alt: tr('Votre premier rendu') } : undefined,
+    body: [tr('Voici votre voiture dans son nouveau décor. Téléchargez l’image pour votre annonce, ou essayez un autre décor.')],
+    button: { url: CREATE_URL, label: tr('Créer un autre rendu') },
+    after: tr('Une question ? Répondez simplement à cet e-mail.'),
+  })
+}
+
+// ── 2. Receipt ───────────────────────────────────────────────────────────────
 
 export interface InvoiceData {
-  invoiceNumber: string   // ex: "INV-2024-001"
-  date: string            // ex: "17 juillet 2026"
-  description: string     // ex: "Plan Starter — 500 crédits"
-  amountEur: string       // ex: "49,00 €"
-  receiptUrl?: string     // lien Stripe vers la facture PDF
+  invoiceNumber: string
+  /** What was paid for: a pack of credits, or a subscription's new period. */
+  bought: { credits: number } | { plan: SubscriptionPlanId; interval: BillingInterval }
+  amountCents: number | null
+  /** Stripe's page of the invoice. */
+  receiptUrl?: string
 }
 
-export async function sendInvoiceEmail(to: string, invoice: InvoiceData) {
-  const { invoiceNumber, date, description, amountEur, receiptUrl } = invoice
+const PLAN_NAME: Record<SubscriptionPlanId, string> = { MINI: 'Mini', ESSENTIAL: 'Essentiel', PRO: 'Pro', BUSINESS: 'Business' }
 
-  await sendEmail({
+export async function sendInvoiceEmail(to: string, invoice: InvoiceData, locale: Locale) {
+  const tr = await getTr(locale)
+  const { invoiceNumber, bought, receiptUrl } = invoice
+  const date = longDate(new Date(), tr)
+  const what = 'credits' in bought
+    ? tr('Pack de {0} crédits', [bought.credits.toLocaleString(tr.intl)])
+    : bought.interval === 'year' ? tr('Abonnement {0}, renouvellement annuel', [tr(PLAN_NAME[bought.plan])]) : tr('Abonnement {0}, renouvellement mensuel', [tr(PLAN_NAME[bought.plan])])
+  const amount = invoice.amountCents == null ? '–' : (invoice.amountCents / 100).toLocaleString(tr.intl, { style: 'currency', currency: 'EUR' })
+  const rows = [[tr('Numéro'), invoiceNumber], [tr('Date'), date], [tr('Description'), what], [tr('Total'), amount]]
+  return sendEmail({
     to,
-    subject: `Votre reçu VirtuAuto — ${invoiceNumber}`,
-    text: `Bonjour,\n\nVoici votre reçu pour votre achat du ${date}.\n\nDescription : ${description}\nMontant : ${amountEur}\nNuméro : ${invoiceNumber}\n\n${receiptUrl ? `Télécharger la facture : ${receiptUrl}\n\n` : ''}Merci de votre confiance.\n\nL'équipe VirtuAuto`,
+    tr,
+    subject: tr('Votre reçu VirtuAuto : {0}', [invoiceNumber]),
+    text: `${tr('Merci pour votre achat. En voici le récapitulatif.')}\n\n${rows.map(r => r.join(' : ')).join('\n')}\n\n${receiptUrl ? `${tr('Télécharger la facture')} : ${receiptUrl}\n\n` : ''}${tr('L\'équipe VirtuAuto')}`,
     html: layout(`
-      ${h1('Votre reçu de paiement')}
-      ${p(`Merci pour votre achat du <strong>${date}</strong>. Voici le récapitulatif :`)}
+      ${h1(tr('Votre reçu de paiement'))}
+      ${p(tr('Merci pour votre achat. En voici le récapitulatif.'))}
       <table width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0;border-collapse:collapse">
-        <tr style="border-bottom:1px solid #eee">
-          <td style="padding:10px 0;font-size:14px;color:#666">Numéro</td>
-          <td style="padding:10px 0;font-size:14px;color:#14161A;text-align:right">${invoiceNumber}</td>
-        </tr>
-        <tr style="border-bottom:1px solid #eee">
-          <td style="padding:10px 0;font-size:14px;color:#666">Description</td>
-          <td style="padding:10px 0;font-size:14px;color:#14161A;text-align:right">${description}</td>
-        </tr>
-        <tr>
-          <td style="padding:10px 0;font-size:16px;font-weight:700;color:#14161A">Total</td>
-          <td style="padding:10px 0;font-size:16px;font-weight:700;color:#14161A;text-align:right">${amountEur}</td>
-        </tr>
+        ${rows.map(([name, value], i) => {
+          const last = i === rows.length - 1
+          const cell = `padding:10px 0;font-size:${last ? 16 : 14}px;${last ? 'font-weight:700;' : ''}`
+          return `<tr${last ? '' : ' style="border-bottom:1px solid #eee"'}><td style="${cell}color:${last ? '#14161A' : '#666'}">${escapeHtml(name)}</td><td style="${cell}color:#14161A;text-align:right">${escapeHtml(value)}</td></tr>`
+        }).join('')}
       </table>
-      ${receiptUrl ? `<div style="text-align:center;margin:24px 0">${btn(receiptUrl, 'Télécharger la facture →')}</div>` : ''}
-      ${p('Pour toute question sur votre facture, répondez à cet email.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+      ${receiptUrl ? `<div style="text-align:center;margin:24px 0">${btn(escapeHtml(receiptUrl), `${tr('Télécharger la facture')} →`)}</div>` : ''}
+      ${p(tr('Pour toute question sur votre facture, répondez à cet e-mail.'))}
+      ${signature(tr)}
+    `, tr.locale),
   })
+}
+
+function longDate(date: Date, tr: Tr): string {
+  return date.toLocaleDateString(tr.intl, { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 // ── 3. Email de vérification d'adresse ──────────────────────────────────────
@@ -240,196 +297,148 @@ export async function sendPasswordResetEmail(to: string, resetLink: string) {
   })
 }
 
-// ── 5. Email de renouvellement des crédits gratuits ──────────────────────────
-// Plan FREE uniquement : les renouvellements payants ont déjà leur propre e-mail
-// de facture (sendInvoiceEmail), qui mentionne déjà le renouvellement — en envoyer
-// un second ici pour les abonnés payants ferait doublon.
+// ── 5. The free plan's credits renewed ───────────────────────────────────────
+// Free plan only: a paid renewal has its own receipt.
 
-export async function sendCreditsResetEmail(to: string, opts: { credits: number; name?: string }) {
-  const { credits, name } = opts
-  const displayName = name?.split(' ')[0] || null
-
-  await sendEmail({
-    to,
+export async function sendCreditsResetEmail(to: string, opts: { credits: number; name?: string }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
     marketing: true,
-    subject: `Vos ${credits} crédits du mois sont disponibles`,
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos ${credits} crédits gratuits du mois viennent d'être renouvelés.\n\nGénérer un rendu → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1(`${credits} crédits vous attendent`)}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vos crédits gratuits du mois viennent d'être renouvelés.`)}
-      ${p('Profitez-en pour générer un nouveau rendu ou essayer un style que vous n\'avez pas encore testé.')}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/create`, 'Générer un rendu →')}
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+    subject: tr('Vos {0} crédits du mois sont disponibles', [opts.credits]),
+    name: opts.name,
+    body: [
+      tr('Vos crédits gratuits du mois viennent d’être renouvelés.'),
+      tr('Profitez-en pour mettre en valeur une nouvelle voiture, ou pour essayer un autre décor.'),
+    ],
+    button: { url: CREATE_URL, label: tr('Créer un rendu') },
   })
 }
 
-// ── 6. Email de réactivation ─────────────────────────────────────────────────
-// Envoyé une fois qu'un espace de travail n'a produit aucun rendu depuis 14 jours,
-// pour rappeler que des crédits gratuits sont peut-être encore disponibles.
+// ── 6. Quiet for two weeks ───────────────────────────────────────────────────
+// Once per account (User.reactivationSentAt), and only with credits left to use.
 
-export async function sendReactivationEmail(to: string, opts: { name?: string }) {
-  const displayName = opts.name?.split(' ')[0] || null
-
-  await sendEmail({
-    to,
+export async function sendReactivationEmail(to: string, opts: { name?: string; credits: number }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
     marketing: true,
-    subject: 'Votre stock mérite de meilleures photos',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nÇa fait un moment que vous n'avez pas généré de rendu sur VirtuAuto. Vos crédits du mois sont peut-être encore disponibles.\n\nGénérer un rendu → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1('On ne vous a pas revu récemment')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, ça fait un moment que vous n'avez pas généré de rendu sur VirtuAuto.`)}
-      ${p('Si vous avez de nouveaux véhicules à mettre en ligne, vos crédits du mois sont peut-être encore disponibles.')}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/create`, 'Générer un rendu →')}
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+    subject: tr('De nouvelles voitures à mettre en ligne ?'),
+    name: opts.name,
+    body: [
+      tr('Cela fait deux semaines que vous n’avez pas créé de rendu sur VirtuAuto.'),
+      opts.credits === 1 ? tr('Il vous reste 1 crédit, prêt pour votre prochaine voiture.') : tr('Il vous reste {0} crédits, prêts pour vos prochaines voitures.', [opts.credits.toLocaleString(tr.intl)]),
+    ],
+    button: { url: CREATE_URL, label: tr('Créer un rendu') },
   })
 }
 
-// ── 7. Email de demande d'avis ────────────────────────────────────────────────
-// Envoyé une fois (voir Workspace.reviewRequestedAt) qu'un espace de travail a
-// produit 3 rendus — assez d'usage réel pour avoir un avis à donner.
+// ── 7. Review request ────────────────────────────────────────────────────────
+// Once (Workspace.reviewRequestedAt), after three renders.
 
-export async function sendReviewRequestEmail(to: string, opts: { name?: string }) {
-  const displayName = opts.name?.split(' ')[0] || null
-
-  await sendEmail({
-    to,
+export async function sendReviewRequestEmail(to: string, opts: { name?: string }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
     marketing: true,
-    subject: 'Un avis sur VirtuAuto ?',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous utilisez VirtuAuto depuis quelques rendus déjà — votre avis nous aiderait à faire découvrir l'outil à d'autres concessions.\n\nDonner mon avis (2 minutes) → ${SITE_URL}/app/review\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1('Votre avis compte')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous utilisez VirtuAuto depuis quelques rendus déjà.`)}
-      ${p('Un avis de votre part — deux minutes, avec possibilité d\'affichage public — aiderait d\'autres concessions à découvrir l\'outil.')}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/review`, 'Donner mon avis →')}
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+    subject: tr('Un avis sur VirtuAuto ?'),
+    name: opts.name,
+    body: [tr('Vous avez déjà créé plusieurs rendus. Votre avis, deux minutes, aiderait d’autres professionnels de l’automobile à se décider. Il n’est publié qu’avec votre accord.')],
+    button: { url: `${SITE_URL}/app/review`, label: tr('Donner mon avis') },
   })
 }
 
-// ── 8. Email de découverte (2ᵉ rendu) ─────────────────────────────────────────
-// Déclenché par le 2ᵉ rendu réussi — construire l'habitude avant d'atteindre le
-// plafond de crédits, en pointant vers une fonctionnalité pas encore essayée.
+// ── 8. Out of credits ────────────────────────────────────────────────────────
+// Sent when a render takes the last one (credits.ts), once per period.
 
-export async function sendFeatureDiscoveryEmail(to: string, opts: { name?: string }) {
-  const displayName = opts.name?.split(' ')[0] || null
-
-  await sendEmail({
-    to,
+export async function sendCreditsExhaustedEmail(to: string, opts: { name?: string; paying: boolean }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
     marketing: true,
-    subject: 'Et si vous transformiez ce rendu en vidéo ?',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez déjà généré 2 rendus — essayez maintenant la vidéo avant/après ou le kit marketing pour publier directement sur vos réseaux.\n\nDécouvrir → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1('Deux rendus déjà — allons plus loin')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous commencez à prendre en main VirtuAuto.`)}
-      ${p('Saviez-vous que vous pouvez aussi générer une vidéo avant/après, ou transformer un rendu en contenu prêt à publier sur Instagram et Facebook ?')}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/create`, 'Essayer maintenant →')}
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+    subject: tr('Vous avez utilisé tous vos crédits'),
+    name: opts.name,
+    body: [opts.paying
+      ? tr('Vous avez utilisé les crédits de votre formule. Rechargez, ou passez à la formule supérieure.')
+      : tr('Vous avez utilisé vos crédits gratuits du mois. Avec un abonnement, vous continuez tout de suite, sans engagement.')],
+    button: opts.paying
+      ? { url: `${SITE_URL}/app/billing?topup=1`, label: tr('Recharger mes crédits') }
+      : { url: `${SITE_URL}/app/billing?upgrade=1`, label: tr('Voir les formules') },
   })
 }
 
-// ── 9. Email crédits épuisés ───────────────────────────────────────────────────
-// Déclenché quand une déduction échoue faute de crédits, pour un espace de travail
-// qui a déjà un vrai usage derrière lui — le signal d'intention le plus fort du
-// cycle. Envoyé le jour même (voir deductCredits dans src/lib/credits.ts).
+// ── 9. Still out of credits, two days later ──────────────────────────────────
 
-export async function sendCreditsExhaustedEmail(to: string, opts: { name?: string }) {
-  const displayName = opts.name?.split(' ')[0] || null
-
-  await sendEmail({
-    to,
+export async function sendCreditsExhaustedFollowupEmail(to: string, opts: { name?: string; paying: boolean }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
     marketing: true,
-    subject: 'Vous avez utilisé tous vos crédits',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez utilisé tous vos crédits gratuits ce mois-ci — signe que VirtuAuto vous est utile. Avec un abonnement, un rendu revient à moins d'1 €, contre 30 à 80€ pour un studio photo mobile ou un photographe automobile.\n\nVoir l'abonnement Essentiel → ${SITE_URL}/app/billing?upgrade=1\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1('Vous avez utilisé tous vos crédits')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous avez épuisé vos crédits gratuits de ce mois — c'est plutôt bon signe, ça veut dire que VirtuAuto vous sert vraiment.`)}
-      ${p("Avec un abonnement, chaque rendu revient à moins d'1 € — contre 30 à 80€ pour un studio photo mobile ou un photographe automobile.")}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/billing?upgrade=1`, "Voir l'abonnement Essentiel →")}
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+    subject: tr('Vos rendus vous attendent'),
+    name: opts.name,
+    body: [
+      tr('Vos rendus sont toujours dans votre espace. Téléchargez ceux que vous voulez garder : les autres sont effacés après 30 jours.'),
+      opts.paying ? tr('Pour continuer sans attendre votre renouvellement, rechargez vos crédits : ceux que vous achetez n’expirent jamais.') : tr('Pour en créer d’autres, un abonnement ajoute vos crédits immédiatement.'),
+    ],
+    button: opts.paying
+      ? { url: `${SITE_URL}/app/billing?topup=1`, label: tr('Recharger mes crédits') }
+      : { url: `${SITE_URL}/app/billing?upgrade=1`, label: tr('Voir les formules') },
   })
 }
 
-// ── 10. Email de relance crédits épuisés (J+2) ────────────────────────────────
+// ── 10. No render yet, the next day ──────────────────────────────────────────
 
-export async function sendCreditsExhaustedFollowupEmail(to: string, opts: { name?: string }) {
-  const displayName = opts.name?.split(' ')[0] || null
-
-  await sendEmail({
-    to,
+export async function sendActivationNudgeEmail(to: string, opts: { name?: string }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
     marketing: true,
-    subject: 'Votre travail est toujours là',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos rendus précédents sont toujours dans votre espace VirtuAuto. Dès que vous êtes prêt, un abonnement débloque de nouveaux crédits immédiatement.\n\nVoir les plans → ${SITE_URL}/app/billing\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1('Votre travail est toujours là')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vos rendus précédents sont toujours disponibles dans votre espace.`)}
-      ${p('Dès que vous êtes prêt à continuer, un abonnement débloque de nouveaux crédits immédiatement.')}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/billing`, 'Voir les plans →')}
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+    subject: tr('Une photo suffit pour commencer'),
+    name: opts.name,
+    body: [
+      tr('Votre compte VirtuAuto est prêt, mais vous n’avez pas encore de rendu.'),
+      tr('Une seule photo de voiture suffit : le résultat arrive en une minute environ, et vos premiers crédits sont offerts.'),
+    ],
+    button: { url: CREATE_URL, label: tr('Essayer avec ma photo') },
   })
 }
 
-// ── 11. Email de relance précoce (jamais activé, J+1) ─────────────────────────
-// Pour les comptes créés depuis ~1 jour sans aucun rendu — réduire la friction,
-// pas relancer un usage qui n'a jamais eu lieu.
+// ── 11. No render yet, last reminder ─────────────────────────────────────────
+// The smallest step there is: looking at an example. Nothing is sent after it.
 
-export async function sendActivationNudgeEmail(to: string, opts: { name?: string }) {
-  const displayName = opts.name?.split(' ')[0] || null
-
-  await sendEmail({
-    to,
+export async function sendFinalActivationNudgeEmail(to: string, opts: { name?: string }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
     marketing: true,
-    subject: 'Une photo suffit pour commencer',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous vous êtes inscrit sur VirtuAuto mais n'avez pas encore essayé — une seule photo de véhicule suffit pour voir le résultat en 60 secondes.\n\nEssayer maintenant → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1('Une photo suffit pour commencer')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous vous êtes inscrit sur VirtuAuto mais n'avez pas encore essayé.`)}
-      ${p('Une seule photo de véhicule suffit pour voir un rendu transformé en 60 secondes — sans engagement, gratuitement.')}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/create`, 'Essayer maintenant →')}
-      </div>
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+    subject: tr('Voyez un exemple, sans rien importer'),
+    name: opts.name,
+    body: [tr('Pas encore eu le temps d’essayer ? Regardez d’abord des voitures avant et après, sans importer de photo.')],
+    button: { url: `${SITE_URL}${localizedPath('/', locale)}#exemples`, label: tr('Voir des exemples') },
+    after: tr('Vos crédits offerts vous attendent dans votre espace.'),
   })
 }
 
-// ── 12. Email de relance finale (jamais activé, J+3-4) ────────────────────────
-// Dernière tentative, geste le plus réduit possible : voir un exemple plutôt que
-// d'importer sa propre photo. Aucune autre relance après celle-ci.
+// ── 12. A renewal the card refused ───────────────────────────────────────────
 
-export async function sendFinalActivationNudgeEmail(to: string, opts: { name?: string }) {
-  const displayName = opts.name?.split(' ')[0] || null
+export async function sendPaymentFailedEmail(to: string, opts: { payUrl?: string }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
+    subject: tr('Votre paiement n’est pas passé'),
+    body: [
+      tr('Le renouvellement de votre abonnement VirtuAuto a été refusé par votre banque.'),
+      tr('Mettez à jour votre carte pour recevoir vos crédits. Vos rendus et vos crédits achetés restent à vous.'),
+    ],
+    button: { url: opts.payUrl ?? `${SITE_URL}/app/billing`, label: tr('Régler ma facture') },
+    after: tr('Si vous venez de le faire, ignorez cet e-mail.'),
+  })
+}
 
-  await sendEmail({
-    to,
-    marketing: true,
-    subject: 'Un exemple en 10 secondes, sans importer de photo',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nPas encore essayé VirtuAuto ? Voyez un exemple de transformation sans même importer de photo.\n\nVoir un exemple → ${SITE_URL}/#galerie\n\nL'équipe VirtuAuto`,
-    html: layout(`
-      ${h1('Voyez un exemple, sans rien importer')}
-      ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, si le temps vous a manqué jusqu'ici, voici un raccourci : quelques exemples de transformations réelles, sans avoir besoin d'importer votre propre photo.`)}
-      <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/#galerie`, 'Voir des exemples →')}
-      </div>
-      ${p('Et si vous préférez essayer directement avec votre propre véhicule, ça reste à un clic.')}
-      <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
-    `),
+// ── 13. A cancellation, confirmed ────────────────────────────────────────────
+
+export async function sendCancellationEmail(to: string, opts: { endsAt: Date | null }, locale: Locale) {
+  const tr = await getTr(locale)
+  return sendLetter(to, tr, {
+    subject: tr('Votre abonnement est annulé'),
+    body: [
+      opts.endsAt ? tr('Votre abonnement s’arrêtera le {0}. Aucun autre paiement ne sera prélevé.', [longDate(opts.endsAt, tr)]) : tr('Votre abonnement s’arrêtera à la fin de la période payée. Aucun autre paiement ne sera prélevé.'),
+      tr('D’ici là, rien ne change. Vos crédits achetés restent à vous. Les crédits mensuels non utilisés s’arrêtent à cette date.'),
+    ],
+    button: { url: `${SITE_URL}/app/billing`, label: tr('Voir mon abonnement') },
+    after: tr('Vous avez changé d’avis ? Vous pouvez reprendre votre abonnement à tout moment avant cette date.'),
   })
 }
 
@@ -464,8 +473,6 @@ export async function sendWebhookFallbackAlert(opts: {
 
 // ── Message d'un acheteur ─────────────────────────────────────────────────────
 // Laissé sur la page publique d'une voiture (/v/<slug>). « Répondre » écrit à l'acheteur.
-
-const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
 
 export async function sendVehicleLeadEmail(to: string, lead: { car: string; name: string; email: string | null; phone: string | null; message: string; sheetUrl: string }, locale: Locale) {
   const tr = await getTr(locale)

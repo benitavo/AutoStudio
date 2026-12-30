@@ -1,5 +1,6 @@
 ---
 title: "Marchand VO sans showroom : paraître professionnel dans ses annonces"
+meta_title: "Marchand VO sans showroom : des annonces professionnelles"
 description: "Pas de showroom, une cour ou un parking loué : comment un marchand VO indépendant présente ses voitures en professionnel, avec son propre décor et une méthode."
 slug: marchand-vo-sans-showroom
 ref: trader-no-showroom
@@ -39,7 +40,7 @@ La présentation la plus convaincante pour un acheteur reste une voiture dans un
 
 ### Un décor de studio ou de showroom générique
 
-VirtuAuto propose quatre décors (Showroom lumière, Studio noir, Studio blanc, Showroom du soir). Vous photographiez la voiture où elle se trouve, et elle ressort dans le décor choisi, avec une ombre au sol et des reflets cohérents. La voiture reste celle de la photo. Appliqué à tout votre stock, un même décor donne une vitrine homogène.
+VirtuAuto propose douze décors, dont Showroom lumière, Studio noir, Studio blanc et Showroom du soir. Vous photographiez la voiture où elle se trouve, et elle ressort dans le décor choisi, avec une ombre au sol et des reflets cohérents. La voiture reste celle de la photo. Appliqué à tout votre stock, un même décor donne une vitrine homogène.
 
 ![À gauche, l'avant d'un Nissan X-Trail avec une plaque d'exposition, à droite la même voiture dans le décor Studio noir, plaque inchangée](/examples/x-trail/avant-apres-2.webp "La voiture est exposée au Japon avec une plaque « NISSAN » à la place de l'immatriculation. Sur le rendu VirtuAuto (à droite, décor Studio noir), la plaque est restée telle qu'elle a été photographiée (passants floutés sur la photo). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 
@@ -96,4 +97,4 @@ Un téléphone récent, un emplacement dégagé et une méthode. Le décor se r�
 
 ---
 
-*Photographiez un lieu à vous, ou choisissez un des quatre décors, et essayez VirtuAuto sur une voiture de votre stock. Les premiers rendus sont offerts, sans carte bancaire.*
+*Photographiez un lieu à vous, ou choisissez un des douze décors, et essayez VirtuAuto sur une voiture de votre stock. Les premiers rendus sont offerts, sans carte bancaire.*

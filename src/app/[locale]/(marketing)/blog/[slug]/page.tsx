@@ -1,9 +1,11 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { getAllArticles, getArticleBySlug, articlePath, articleTranslations, SITE_URL } from '@/lib/blog'
+import { getAllArticles, getArticleBySlug, articlePath, articleTranslations, relatedArticles, SITE_URL } from '@/lib/blog'
+import { jsonLd, ORGANIZATION } from '@/lib/seo'
 import { BlogImage } from '@/components/blog/BlogImage'
 import { ArticleBody } from '@/components/blog/ArticleBody'
-import { ArticleHeader, formatDate } from '@/components/site/Article'
+import { ArticleHeader, formatDate, RelatedArticles } from '@/components/site/Article'
 import { CtaBand } from '@/components/site/CtaBand'
 import { getTr } from '@/i18n/tr.server'
 import { absoluteUrl, alternatesFor, asLocale, OG_LOCALE } from '@/lib/content-seo'
@@ -25,10 +27,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!article) return {}
 
   const { title, description, image, imageAlt, date, updated, lang } = article.frontmatter
+  const metaTitle = article.frontmatter.meta_title ?? title
   const alternates = alternatesOf(article)
 
   return {
-    title,
+    // Without the brand: an article's title takes the whole width of a search result.
+    title: { absolute: metaTitle },
     description,
     alternates,
     openGraph: {
@@ -53,6 +57,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function BlogArticlePage({ params }: { params: Params }) {
   const { locale: rawLocale, slug } = await params
   const locale = asLocale(rawLocale)
+  setRequestLocale(locale)
   const article = getArticleBySlug(slug, locale)
   if (!article) {
     // A French article asked for under another language (an old link): the French page.
@@ -74,6 +79,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
     datePublished: date,
     dateModified: updated,
     author: { '@type': 'Person', name: author },
+    publisher: ORGANIZATION,
     image: `${SITE_URL}${image}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }
@@ -100,11 +106,9 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      {faqPageLd && (
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageLd) }} />
-      )}
+      <script {...jsonLd(blogPostingLd)} />
+      <script {...jsonLd(breadcrumbLd)} />
+      {faqPageLd && <script {...jsonLd(faqPageLd)} />}
 
       <article lang={locale} className="page-container max-w-3xl pb-20 pt-8">
         <ArticleHeader
@@ -122,6 +126,17 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
           <ArticleBody segments={segments} />
         </div>
       </article>
+
+      <RelatedArticles
+        title={tr('À lire aussi')}
+        items={relatedArticles(getAllArticles(locale), article, a => a.frontmatter.category).map(({ frontmatter: a }) => ({
+          href: `/blog/${a.slug}`,
+          title: a.title,
+          description: a.description,
+          meta: tr('{0} min de lecture', [a.readingTime]),
+          image: <BlogImage src={a.image} alt={a.imageAlt} title={a.title} />,
+        }))}
+      />
 
       <CtaBand body={tr('Essayez sur vos propres photos : premiers rendus offerts, sans carte bancaire.')} location="blog_article" />
     </>

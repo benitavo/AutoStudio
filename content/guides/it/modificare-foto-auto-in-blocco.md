@@ -58,7 +58,7 @@ Così, dopo l'elaborazione, ritrovi ogni auto senza cercare.
 Il funzionamento è questo:
 
 1. **Trascina tutte le viste** di un'auto, fino a venti foto. Formati accettati: JPG, PNG e HEIC dell'iPhone.
-2. **Scegli lo sfondo** una volta: Showroom luminoso, Studio nero, Studio bianco, Showroom serale, oppure il tuo sfondo personale.
+2. **Scegli lo sfondo** una volta: uno dei dodici proposti (Showroom luminoso, Studio nero, Studio bianco...) oppure il tuo sfondo personale.
 3. **L'elaborazione parte**: le foto vengono trattate quattro alla volta, tutte con lo stesso sfondo. Per venti foto servono circa cinque minuti.
 4. **Le foto di interni** (cruscotto, sedili, bagagliaio dall'interno) non hanno uno sfondo da sostituire: restano come sono e non consumano crediti.
 5. **Scarichi tutto in un unico file**, in alta definizione.

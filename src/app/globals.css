@@ -222,6 +222,11 @@ html[data-consent-stored] [data-cookie-banner][data-pending] {
   display: none;
 }
 
+/* The site's menu open on a phone (SiteHeader): the banner would cover its last links. */
+@media (max-width: 1023px) {
+  html[data-menu-open] [data-cookie-banner] { display: none; }
+}
+
 /* iOS Safari zooms the page when a focused field's text is under 16 px and leaves it zoomed: on a
    phone the editor's « Caractéristiques » and the brand kit's name and colour fields (14 px) did it
    (mobile audit, 2026-12-07). On touch screens every field is at least 16 px; :is() lifts the rule

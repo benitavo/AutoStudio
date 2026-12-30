@@ -19,7 +19,11 @@ export const ANALYTICS_EVENTS = {
   // something broke.
   RENDER_FAILED: 'Render Failed',
   // Payments
+  // The plans on the billing page, for a customer signed in.
+  PLANS_VIEWED: 'Plans Viewed',
   CHECKOUT_STARTED: 'Checkout Started',
+  // Back from Stripe without paying.
+  CHECKOUT_CANCELLED: 'Checkout Cancelled',
   SUBSCRIPTION_PURCHASED: 'Subscription Purchased',
   CREDIT_PACK_PURCHASED: 'Credit Pack Purchased',
   PAYMENT_FAILED: 'Payment Failed',
@@ -53,7 +57,8 @@ export interface BaseEventProperties {
   userId: string
   email: string | null
   plan: string
-  remainingCredits: number
+  /** Null for our own unlimited accounts (server.ts). */
+  remainingCredits: number | null
   workspaceId?: string
 }
 
@@ -72,20 +77,23 @@ export interface EventPropertiesMap {
   [ANALYTICS_EVENTS.VIDEO_GENERATED]: { styleSlug?: string; processingMs?: number }
   // reason: 'refused' (the model declined the content), 'unavailable' (overloaded), 'timeout', 'error'.
   [ANALYTICS_EVENTS.RENDER_FAILED]: { featureKey: string; reason: 'refused' | 'unavailable' | 'timeout' | 'error'; refunded: boolean; processingMs: number }
+  [ANALYTICS_EVENTS.PLANS_VIEWED]: { source: 'upgrade' | 'plans' | 'topup' | 'direct' }
+  [ANALYTICS_EVENTS.CHECKOUT_CANCELLED]: Record<string, unknown>
   [ANALYTICS_EVENTS.CHECKOUT_STARTED]: { kind: 'subscription' | 'pack'; target: string; interval?: 'month' | 'year'; origin?: 'billing' | 'editor' }
   [ANALYTICS_EVENTS.SUBSCRIPTION_PURCHASED]: { amount?: number; interval?: 'month' | 'year' }
   [ANALYTICS_EVENTS.CREDIT_PACK_PURCHASED]: { pack: string; credits: number; amount?: number }
   [ANALYTICS_EVENTS.PAYMENT_FAILED]: { reason?: string; amount?: number }
   [ANALYTICS_EVENTS.PAYMENT_COMPLETED]: { kind: 'subscription' | 'pack'; amount_eur: number | null; currency: string; stripe_customer_id: string | null; is_first_payment: boolean }
   [ANALYTICS_EVENTS.CHECKOUT_RECONCILED]: { mode: string; secondsSinceCheckout: number; creditsGranted: number }
-  [ANALYTICS_EVENTS.SUBSCRIPTION_CANCEL_SCHEDULED]: { resumed: boolean; endsAt: string | null }
+  [ANALYTICS_EVENTS.SUBSCRIPTION_CANCEL_SCHEDULED]: { resumed: boolean; endsAt: string | null; reason?: string | null }
+  // amount: credits, not renders.
   [ANALYTICS_EVENTS.CREDITS_CONSUMED]: { featureKey: string; amount: number }
   [ANALYTICS_EVENTS.CREDITS_PURCHASED]: { amount: number; source: 'pack' | 'adjustment' }
   [ANALYTICS_EVENTS.OUT_OF_CREDITS]: { featureKey: string; required: number; available: number }
   [ANALYTICS_EVENTS.FIRST_IMAGE_GENERATED]: Record<string, unknown>
   [ANALYTICS_EVENTS.FIRST_VIDEO_GENERATED]: Record<string, unknown>
   [ANALYTICS_EVENTS.UPGRADE_SUBSCRIPTION]: { fromPlan: string; toPlan: string }
-  [ANALYTICS_EVENTS.CANCEL_SUBSCRIPTION]: { cancelledPlan: string; durationDays?: number }
+  [ANALYTICS_EVENTS.CANCEL_SUBSCRIPTION]: { cancelledPlan: string; durationDays?: number; cancelReason?: string | null }
   [ANALYTICS_EVENTS.SUBSCRIPTION_RENEWED]: { plan: string; amount?: number }
   [ANALYTICS_EVENTS.REACTIVATION_EMAIL_SENT]: { daysSinceLastRender: number }
   [ANALYTICS_EVENTS.CREDIT_FEEDBACK_SUBMITTED]: { rating: number | null }

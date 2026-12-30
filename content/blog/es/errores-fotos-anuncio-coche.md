@@ -1,5 +1,6 @@
 ---
 title: "Errores en las fotos del anuncio de coche que espantan compradores"
+meta_title: "Errores en las fotos de un anuncio de coche"
 description: "Fondo con contenedores, coche sucio, foto movida, maletero lleno: los errores en las fotos de un anuncio de coche que hacen pasar de largo, y cómo corregir cada uno."
 slug: errores-fotos-anuncio-coche
 ref: photo-mistakes

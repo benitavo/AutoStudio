@@ -1,5 +1,6 @@
 ---
 title: "Réseaux sociaux pour une concession automobile : quoi publier, et à quel rythme"
+meta_title: "Réseaux sociaux d'une concession automobile : quoi publier ?"
 description: "Instagram, Facebook, TikTok, LinkedIn : les formats qui fonctionnent pour un garage ou une concession, un calendrier réaliste, et comment produire du contenu régulier sans y passer ses journées."
 slug: reseaux-sociaux-concession-automobile
 ref: dealer-social-media

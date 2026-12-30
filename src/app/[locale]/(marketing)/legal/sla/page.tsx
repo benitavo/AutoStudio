@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
 import German from '../_de/sla'
 import Link from 'next/link'
@@ -16,6 +17,7 @@ export const generateMetadata = legalMetadata('/legal/sla', {
 })
 
 export default async function SlaPage({ params }: LegalParams) {
+  setRequestLocale((await params).locale)
   if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Engagement de disponibilité et de support" updated="28 juillet 2026">

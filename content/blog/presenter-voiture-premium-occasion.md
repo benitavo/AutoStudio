@@ -1,5 +1,6 @@
 ---
 title: "Présenter une voiture premium d'occasion : détails, décor et retenue"
+meta_title: "Présenter une voiture premium d'occasion dans une annonce"
 description: "Historique, options, état des cuirs, jantes : ce que l'acheteur d'une voiture premium ou de prestige d'occasion vérifie, et comment la présenter avec sobriété."
 slug: presenter-voiture-premium-occasion
 ref: premium-cars

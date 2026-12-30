@@ -65,7 +65,7 @@ Détourer la voiture et la poser sur un aplat gris. C'est simple, mais on retrou
 
 ### Avec un décor généré
 
-Les quatre décors de VirtuAuto sont un showroom lumineux, un studio noir, un studio blanc et un showroom du soir ; il n'y a pas de décor « gris » dédié. Le Studio blanc, avec son fond et son sol gris très clair, est le plus proche d'un fond neutre clair. Pour un gris plus soutenu, deux possibilités :
+VirtuAuto propose douze décors, dont un showroom lumineux, un studio noir, un studio blanc et un showroom du soir ; il n'y a pas de décor « gris » dédié. Le Studio blanc, avec son fond et son sol gris très clair, est le plus proche d'un fond neutre clair. Pour un gris plus soutenu, deux possibilités :
 
 - **utiliser votre propre décor** : photographiez une fois un mur ou un fond gris neutre, vide, bien éclairé, et utilisez cette photo comme décor personnel. VirtuAuto y place chaque voiture avec une ombre au sol et des reflets cohérents, et garde ce décor pour la suite ;
 - **retoucher un rendu en une phrase**, par exemple pour demander un fond plus sombre ou une lumière plus douce, en vérifiant que la voiture reste inchangée.
@@ -95,4 +95,4 @@ Pas comme décor prédéfini. Vous pouvez utiliser une photo de votre propre fon
 
 ---
 
-*Testez votre propre fond neutre comme décor dans VirtuAuto, ou comparez les quatre décors proposés sur une de vos voitures. Les premiers rendus sont offerts, sans carte bancaire.*
+*Testez votre propre fond neutre comme décor dans VirtuAuto, ou comparez les décors proposés sur une de vos voitures. Les premiers rendus sont offerts, sans carte bancaire.*

@@ -1,6 +1,6 @@
 ---
 title: "Vídeo de apresentação de um carro: imagens, guião e voz"
-description: "Faça das fotografias de um carro uma reportagem de 20 a 35 segundos: uma frase por imagem, dita por uma voz, exterior e interior, vertical, quadrada ou horizontal."
+description: "Faça das fotografias de um carro uma reportagem de 15 a 60 segundos: uma frase por imagem, dita por uma voz, exterior e interior, vertical, quadrada ou horizontal."
 slug: video-apresentacao-carro-voz
 ref: presentation-video
 date: 2026-12-28
@@ -23,7 +23,7 @@ Há outro caminho: partir das fotografias que já tirou. É o que faz o **vídeo
 
 ## O que contém o vídeo
 
-Dura de 20 a 35 segundos. As imagens da viatura sucedem-se como num ensaio: o 3/4 dianteiro para a apresentar, a frente, o perfil, a traseira e depois o habitáculo. Sobre cada imagem aparece uma frase e uma voz di-la; a imagem muda quando a frase termina.
+Dura de 15 a 60 segundos, conforme a duração que escolher. As imagens da viatura sucedem-se como num ensaio: o 3/4 dianteiro para a apresentar, a frente, o perfil, a traseira e depois o habitáculo. Sobre cada imagem aparece uma frase e uma voz di-la; a imagem muda quando a frase termina.
 
 - **A câmara** aproxima-se da frente, desliza ao longo do perfil, entra no habitáculo e recua um pouco na bagageira. O carro aparece sempre inteiro.
 - **Uma música** incluída e livre de direitos, que pode retirar para pôr a sua.
@@ -95,7 +95,7 @@ E, tal como nas fotografias, indique no anúncio que o cenário foi gerado por I
 Não. O vídeo faz-se com as suas imagens e as fotografias do interior. Uma imagem basta; dez dão a volta completa, habitáculo incluído.
 
 **Posso escolher a voz?**
-Hoje há uma só voz, no tom de uma reportagem automóvel. Decide se a usa, e ela segue a língua do seu texto.
+Sim: três vozes masculinas e três femininas, do tom de reportagem a um tom mais leve. Decide se acrescenta uma voz, e ela segue a língua do seu texto.
 
 **As características propostas são exatas?**
 Seguem a motorização que indicar, ou toda a gama se não indicar nenhuma, e devem ser revistas. Corrija-as no guião antes de criar o vídeo: cada frase pode ser alterada até lá.

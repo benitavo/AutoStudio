@@ -1,5 +1,6 @@
 ---
 title: "Saisonnalité de la vente de voitures d'occasion : quoi pousser, quand"
+meta_title: "Saisonnalité de la vente de voitures d'occasion"
 description: "Cabriolets, 4x4, familiales, citadines : la saisonnalité de la vente de voitures d'occasion, les véhicules à mettre en avant, et comment adapter les visuels."
 slug: saisonnalite-vente-voiture-occasion
 ref: seasonality

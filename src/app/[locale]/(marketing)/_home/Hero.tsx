@@ -12,14 +12,17 @@ import { getTr } from '@/i18n/tr.server'
 // judged ugly). The section is wider than the rest of the page (asked for on 30/12/2026) and its
 // title grows with the screen; the picture's height is capped so that it fits a low screen. It stops
 // short of the edge: the whole car is seen and never looks pushed against it. No video here: the videos come further down.
-const SIZES = '(min-width: 1024px) 64vw, 100vw'
+// The picture fills a phone's width, but is announced at three quarters of it: at 3 pixels per point
+// the phone then takes the 1000 px file, not the 2000 px one (four times the area, no visible gain).
+const SIZES = '(min-width: 1024px) 64vw, 75vw'
 const FADE = '[mask-composite:intersect] [mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.55)_9%,#000_20%,#000_82%,transparent_99%),linear-gradient(transparent,rgba(0,0,0,.5)_9%,#000_22%,#000_74%,transparent_98%)]'
 
 /**
  * withVideo, withVoice: whether the presentation video and its voice are on sale.
+ * freeRenders: the photos offered each month (PricingConfig).
  * summary: the rating computed from the published reviews, null while there are too few.
  */
-export async function Hero({ withVideo, withVoice, summary }: { withVideo: boolean; withVoice: boolean; summary: ReviewSummary | null }) {
+export async function Hero({ withVideo, withVoice, freeRenders, summary }: { withVideo: boolean; withVoice: boolean; freeRenders: number; summary: ReviewSummary | null }) {
   const tr = await getTr()
   return (
     <section aria-labelledby="hero-title" className="on-ink relative isolate overflow-hidden bg-as-night text-as-cream">
@@ -39,8 +42,9 @@ export async function Hero({ withVideo, withVoice, summary }: { withVideo: boole
           <TrackedLink href="/signup" ctaId="hero_signup" label="Essayer gratuitement" location="hero" className="btn btn-primary btn-lg mt-7 px-8 text-lg">
             {tr('Essayer gratuitement')}
           </TrackedLink>
+          <p className="mt-3 text-base text-as-cream/85">{tr('{0} photos offertes chaque mois, sans carte bancaire.', [freeRenders])}</p>
           {summary && (
-            <p className="mt-3">
+            <p className="mt-1">
               <TrackedLink href="/reviews" ctaId="hero_reviews" label="Note des clients" location="hero" className="inline-flex min-h-11 items-center rounded-img text-base text-as-cream/90 underline-offset-4 hover:underline">
                 <RatingLine summary={summary} dark />
               </TrackedLink>

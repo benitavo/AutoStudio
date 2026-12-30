@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getPublishedGuides, GUIDE_CATEGORIES } from '@/lib/guides'
@@ -6,7 +7,8 @@ import { ArticleCard, Breadcrumbs } from '@/components/site/Article'
 import { CtaBand } from '@/components/site/CtaBand'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
-import { absoluteUrl, asLocale, OG_LOCALE, sectionAlternates } from '@/lib/content-seo'
+import { absoluteUrl, asLocale, sectionAlternates } from '@/lib/content-seo'
+import { jsonLd, socialMeta } from '@/lib/seo'
 
 // The guides' index, in each language: that language's published guides by category. Rebuilt
 // every hour so a guide whose date comes appears without a deploy.
@@ -23,12 +25,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: `${tr(TITLE)} | VirtuAuto` },
     description: tr(DESCRIPTION),
     alternates,
-    openGraph: { title: tr(TITLE), description: tr(DESCRIPTION), url: alternates.canonical as string, type: 'website', locale: OG_LOCALE[locale] },
+    ...socialMeta(tr, { title: tr(TITLE), description: tr(DESCRIPTION), url: alternates.canonical as string }),
   }
 }
 
 export default async function GuidesIndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale)
+  setRequestLocale(locale)
   const tr = await getTr(locale)
   const guides = getPublishedGuides(locale)
   const byCategory = GUIDE_CATEGORIES.map(c => ({ category: c, label: tr(c), guides: guides.filter(g => g.frontmatter.categorie === c) })).filter(s => s.guides.length > 0)
@@ -41,7 +44,7 @@ export default async function GuidesIndexPage({ params }: { params: Promise<{ lo
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListLd) }} />
+      <script {...jsonLd(itemListLd)} />
       <div className="page-container pt-8">
         <Breadcrumbs label={tr("Fil d'Ariane")} items={[{ href: '/', label: tr('Accueil') }, { label: tr('Guides photo') }]} />
       </div>

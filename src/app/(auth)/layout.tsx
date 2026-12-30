@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { SkipLink } from '@/components/site/SkipLink'
 import { Check } from '@/components/site/Section'
 import { HandArrow } from '@/components/croquis/HandArrow'
 import { NOTE } from '@/components/croquis/styles'
@@ -28,6 +29,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   return (
     <RootDocument locale={tr.locale}>
     <div className={`${note.variable} flex min-h-screen bg-as-cream text-as-ink`}>
+      <SkipLink />
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center justify-between gap-4 border-b border-as-line px-6 lg:px-10">
           <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, accueil')} className="inline-flex rounded-img">

@@ -81,7 +81,7 @@ Un décor de remplacement est un outil de présentation, pas de maquillage. Troi
 
 ## Comment tester le bon décor pour votre stock
 
-Le plus simple est de prendre trois véhicules représentatifs de votre stock (une citadine, un SUV, un véhicule plus haut de gamme) et de générer chacun dans les quatre décors. Posez les douze images côte à côte : le bon choix saute généralement aux yeux, et il est rarement celui qu'on avait imaginé.
+Le plus simple est de prendre trois véhicules représentatifs de votre stock (une citadine, un SUV, un véhicule plus haut de gamme) et de générer chacun dans ces quatre décors. Posez les douze images côte à côte : le bon choix saute généralement aux yeux, et il est rarement celui qu'on avait imaginé.
 
 Pour la prise de vue de départ, la règle reste la même quel que soit le décor : une photo de 3/4 avant, véhicule entier, à hauteur de phare. Le détail des angles à couvrir est dans [l'ordre des photos qui font vendre un VO](/blog/photos-annonce-vo-ordre-des-cliches).
 
@@ -98,4 +98,4 @@ Il influence surtout la confiance. Un véhicule présenté proprement, dans un d
 
 ---
 
-*Avec VirtuAuto, vous importez la photo prise sur votre parc et vous choisissez l'un des quatre décors, ou une photo de votre propre showroom : le véhicule est conservé tel quel, seul l'arrière-plan change. Votre premier rendu est offert.*
+*Avec VirtuAuto, vous importez la photo prise sur votre parc et vous choisissez l'un des douze décors, ou une photo de votre propre showroom : le véhicule est conservé tel quel, seul l'arrière-plan change. Votre premier rendu est offert.*

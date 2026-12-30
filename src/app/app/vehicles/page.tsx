@@ -7,6 +7,11 @@ import { carTitle, formatMileage, formatPrice, statusOf } from '@/lib/vehicles'
 import { ensureWorkspaceId } from '@/lib/workspace'
 import VehicleList, { type ListedCar } from './VehicleList'
 
+export async function generateMetadata() {
+  const tr = await getTr()
+  return { title: tr('Mes voitures') }
+}
+
 // The cars given a sheet when the stock had its place in the menu: reached from the account's page,
 // by those who have some.
 export default async function VehiclesPage() {

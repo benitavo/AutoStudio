@@ -84,7 +84,7 @@ Le foto possono essere le stesse sulle due piattaforme: stesso sfondo, stesso or
 
 ## Lo sfondo
 
-Su entrambe le piattaforme, molte prime foto mostrano piazzali, cieli grigi e altre auto. Uno sfondo pulito fa distinguere la tua miniatura. Con VirtuAuto, carichi le viste esterne in blocco e ricevi lo stesso sfondo su tutte: Showroom luminoso, Studio nero, Studio bianco, Showroom serale o il tuo sfondo personale. L'auto resta identica; le foto di interni restano reali.
+Su entrambe le piattaforme, molte prime foto mostrano piazzali, cieli grigi e altre auto. Uno sfondo pulito fa distinguere la tua miniatura. Con VirtuAuto, carichi le viste esterne in blocco e ricevi lo stesso sfondo su tutte: uno dei dodici proposti (Showroom luminoso, Studio nero, Studio bianco...) o il tuo sfondo personale. L'auto resta identica; le foto di interni restano reali.
 
 Rileggi ogni rendering prima di pubblicarlo e indica nell'annuncio che lo sfondo è generato. Se aggiungi il logo, verifica prima che le regole della piattaforma lo consentano: la guida per [aggiungere il logo del concessionario](/it/guides/logo-concessionario-foto-auto) ne parla.
 

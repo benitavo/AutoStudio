@@ -19,7 +19,7 @@ imageAlt: "Una compatta sportiva rossa con cerchi neri in uno showroom serale co
 
 Le foto mostrano l'auto, il video la fa "vedere dal vivo". Un giro attorno alla carrozzeria, il motore che si avvia, il cruscotto che si accende: per un acquirente che non può venire subito a vedere l'auto, è un passo in più verso la visita. Ma un **video nell'annuncio di un'auto usata** costa tempo, e non sempre ripaga. Vediamo quando conviene e come girarlo bene con un semplice telefono.
 
-Una precisazione subito: questo articolo parla di video girati da te. Se preferisci partire dalle foto, VirtuAuto crea un [video di presentazione](/it/blog/video-presentazione-auto-voce) di 20-35 secondi, con una frase per immagine sullo schermo e una voce, se vuoi.
+Una precisazione subito: questo articolo parla di video girati da te. Se preferisci partire dalle foto, VirtuAuto crea un [video di presentazione](/it/blog/video-presentazione-auto-voce) di 15-60 secondi, con una frase per immagine sullo schermo e una voce, se vuoi.
 
 ## Quando un video vale la pena
 

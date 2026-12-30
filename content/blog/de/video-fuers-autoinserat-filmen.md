@@ -64,7 +64,7 @@ Fotos holen den Klick und zeigen Details, das Video baut Vertrauen auf. Ersetzen
 
 ## Ein Video, ohne zu filmen
 
-Für Autos, bei denen sich ein Rundgang nicht lohnt, erstellt VirtuAuto aus Ihren Fotos ein [Präsentationsvideo](/de/blog/praesentationsvideo-auto-mit-stimme) von 20 bis 35 Sekunden, auf Wunsch mit Text und Stimme. Es präsentiert das Auto, beweist aber keinen Kaltstart. Viele Betriebe kombinieren beides: Präsentation für alle, Rundgang auf Anfrage.
+Für Autos, bei denen sich ein Rundgang nicht lohnt, erstellt VirtuAuto aus Ihren Fotos ein [Präsentationsvideo](/de/blog/praesentationsvideo-auto-mit-stimme) von 15 bis 60 Sekunden, auf Wunsch mit Text und Stimme. Es präsentiert das Auto, beweist aber keinen Kaltstart. Viele Betriebe kombinieren beides: Präsentation für alle, Rundgang auf Anfrage.
 
 ![Dieselbe Szene eines Präsentationsvideos des Nissan X-Trail im Hochformat, quadratisch und im Querformat, mit deutschem Satz im Bild](/examples/x-trail/formats-de.webp "Ein Präsentationsvideo von VirtuAuto, aus Bildern statt gedreht: derselbe Moment im Hoch-, Quadrat- und Querformat, mit dem Satz zum Bild. Fotos: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 

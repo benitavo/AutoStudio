@@ -12,7 +12,7 @@ temps_lecture: 6
 auteur: Antoine R.
 image: /guides/images/nombre-photos-annonce-voiture.webp
 image_alt: "Vier Premiumautos, jedes in einem Hintergrund: Showroom am Abend, Schwarzes Studio, Heller Showroom, Weißes Studio"
-image_legende: "Vier echte Bilder von VirtuAuto aus vier Ausgangsfotos (erzeugte Beispiele), jedes in einem der vier Hintergründe des Editors."
+image_legende: "Vier echte Bilder von VirtuAuto aus vier Ausgangsfotos (erzeugte Beispiele), jedes in einem der Hintergründe des Editors."
 ---
 
 Ein Inserat mit drei unscharfen Fotos bringt keine Anrufe. Ein Inserat mit vierzig Fotos, von denen die Hälfte gleich aussieht, auch nicht. Dazwischen liegt eine richtige Zahl, und vor allem eine **Auswahl**: welche Fotos Sie zeigen, in welcher Reihenfolge.
@@ -57,7 +57,7 @@ Es ist das einzige, das alle sehen. Es muss sein:
 - **scharf und hell**, das ganze Auto im Bild;
 - **vor einem Hintergrund, der nicht ablenkt**.
 
-Auf diesem Foto, und auf den Außenansichten allgemein, bringt ein neuer Hintergrund am meisten: Das Vorschaubild hebt sich in der Ergebnisliste ab. Das Bild oben in diesem Ratgeber zeigt vier Autos von derselben Art Hof, jedes in einem der vier Hintergründe von VirtuAuto. Unser Ratgeber, wie Sie [den Hintergrund eines Autofotos ändern](/de/guides/hintergrund-autofoto-aendern), erklärt das Vorgehen.
+Auf diesem Foto, und auf den Außenansichten allgemein, bringt ein neuer Hintergrund am meisten: Das Vorschaubild hebt sich in der Ergebnisliste ab. Das Bild oben in diesem Ratgeber zeigt vier Autos von derselben Art Hof, jedes in einem der Hintergründe von VirtuAuto. Unser Ratgeber, wie Sie [den Hintergrund eines Autofotos ändern](/de/guides/hintergrund-autofoto-aendern), erklärt das Vorgehen.
 
 ## Einheitlichkeit: eine Serie, die zusammenpasst
 

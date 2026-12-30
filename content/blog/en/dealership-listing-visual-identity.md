@@ -65,7 +65,7 @@ Consistency usually breaks down in busy weeks, when someone new or someone in a 
 3. **One person who checks** listings before they go live, at least for the first weeks.
 4. **A shared backdrop**: if the background is replaced after the shoot, the same setting is applied to every car whoever took the photos.
 
-That last point is where a tool helps. With VirtuAuto, the team chooses one of the four backdrops or uploads a photo of your own showroom once, and every car gets the same setting with consistent light and a shadow on the floor. All the views of one car can be processed as a batch with the same backdrop, so a set of photos taken by any salesperson ends up looking like the work of one. The image at the top of this article is an example: a grey hatchback placed in the bright showroom backdrop.
+That last point is where a tool helps. With VirtuAuto, the team chooses one of the twelve backdrops or uploads a photo of your own showroom once, and every car gets the same setting with consistent light and a shadow on the floor. All the views of one car can be processed as a batch with the same backdrop, so a set of photos taken by any salesperson ends up looking like the work of one. The image at the top of this article is an example: a grey hatchback placed in the bright showroom backdrop.
 
 > **From the field** Before deciding on a house backdrop, render three very different cars from your stock in each option and put the images side by side. The right choice is usually obvious once you see your own cars in it.
 

@@ -43,7 +43,7 @@ C'est rapide, souvent gratuit, et parfait pour un fond blanc de catalogue. Mais 
 
 La troisième approche ne découpe pas la voiture : elle **redessine le décor autour d'elle**. Le modèle reçoit la photo et une consigne (garder la voiture à l'identique, remplacer l'environnement par un studio, un hangar, un parking couvert) et produit une nouvelle image où la lumière, l'ombre au sol et les reflets sont cohérents avec le nouveau décor.
 
-C'est ce que fait VirtuAuto. Sur l'image en tête de ce guide, la voiture est celle de la photo d'origine : même position, mêmes détails. Ce qui a changé, c'est tout le reste, y compris l'ombre sous la voiture et le reflet sur le sol.
+C'est ce que fait VirtuAuto, [exemples avant/après à l'appui](/features). Sur l'image en tête de ce guide, la voiture est celle de la photo d'origine : même position, mêmes détails. Ce qui a changé, c'est tout le reste, y compris l'ombre sous la voiture et le reflet sur le sol.
 
 **Ce qui marche bien :** le résultat paraît photographié, pas monté. Et le traitement prend quelques secondes par photo, ce qui le rend utilisable sur tout un parc.
 

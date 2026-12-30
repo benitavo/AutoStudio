@@ -1,5 +1,6 @@
 ---
 title: "Estacionalidad en la venta de coches de ocasión: qué empujar y cuándo"
+meta_title: "Estacionalidad en la venta de coches de ocasión"
 description: "Descapotables, 4x4, coches familiares: cómo cambia la demanda de coches de ocasión a lo largo del año y cómo adaptar los anuncios y las fotos a cada temporada."
 slug: estacionalidad-venta-coches-ocasion
 ref: seasonality

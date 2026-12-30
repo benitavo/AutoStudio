@@ -1,6 +1,6 @@
 ---
 title: "Video di presentazione di un'auto: immagini, storyboard e voce"
-description: "Trasformare le foto di un'auto in un servizio di 20-35 secondi: una frase per immagine, detta da una voce, esterni e interni, in verticale, quadrato o orizzontale."
+description: "Trasformare le foto di un'auto in un servizio di 15-60 secondi: una frase per immagine, detta da una voce, esterni e interni, in verticale, quadrato o orizzontale."
 slug: video-presentazione-auto-voce
 ref: presentation-video
 date: 2026-12-28
@@ -23,7 +23,7 @@ C'è un'altra strada: partire dalle foto che hai già fatto. È quello che fa il
 
 ## Cosa contiene il video
 
-Dura da 20 a 35 secondi. Le immagini dell'auto si susseguono come in una prova su strada: il 3/4 anteriore per presentarla, il frontale, la fiancata, il posteriore e poi l'abitacolo. Su ogni immagine compare una frase e una voce la dice; l'immagine cambia quando la frase finisce.
+Dura da 15 a 60 secondi, secondo la durata che scegli. Le immagini dell'auto si susseguono come in una prova su strada: il 3/4 anteriore per presentarla, il frontale, la fiancata, il posteriore e poi l'abitacolo. Su ogni immagine compare una frase e una voce la dice; l'immagine cambia quando la frase finisce.
 
 - **La camera** si avvicina al frontale, scorre lungo la fiancata, entra nell'abitacolo e arretra un po' sul bagagliaio. L'auto resta sempre intera sullo schermo.
 - **Una musica** inclusa e libera da diritti, che puoi togliere per mettere la tua.
@@ -95,7 +95,7 @@ E, come per le foto, indica nell'annuncio che lo sfondo è stato generato con l'
 No. Il video si fa con i tuoi rendering e le tue foto dell'interno. Basta una sola immagine; dieci fanno il giro completo, abitacolo compreso.
 
 **Si può scegliere la voce?**
-Oggi c'è una sola voce, con il tono di un servizio sulle auto. Decidi tu se usarla, e segue la lingua del tuo testo.
+Sì: tre voci maschili e tre femminili, dal tono di un servizio sulle auto a uno più leggero. Decidi tu se aggiungere una voce, e segue la lingua del tuo testo.
 
 **Le caratteristiche proposte sono esatte?**
 Seguono la motorizzazione che indichi, o tutta la gamma se non ne indichi una, e vanno ricontrollate. Correggile nello storyboard prima di creare il video: ogni frase si può modificare fino ad allora.

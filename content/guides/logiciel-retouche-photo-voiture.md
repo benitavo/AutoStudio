@@ -51,7 +51,7 @@ Les outils qui suppriment l'arrière-plan en un clic, en ligne ou en application
 
 ## Famille 3 : l'IA générative de décor
 
-Les outils qui redessinent le décor autour de la voiture plutôt que de la découper. C'est la famille de VirtuAuto.
+Les outils qui redessinent le décor autour de la voiture plutôt que de la découper. C'est la famille de VirtuAuto, dont voici [toutes les fonctionnalités](/features).
 
 **Forces :** l'ombre, les reflets et la lumière sont recalculés pour le nouveau décor ; le résultat paraît photographié. Quelques secondes par photo, ce qui rend le traitement de tout un parc réaliste. Une consigne écrite permet d'ajuster le rendu.
 

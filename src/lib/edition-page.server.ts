@@ -1,7 +1,8 @@
 import type { Metadata } from 'next'
 import { getTr } from '@/i18n/tr.server'
 import type { Tr } from '@/i18n/tr-core'
-import { asLocale, editionAlternates, OG_LOCALE } from '@/lib/content-seo'
+import { asLocale, editionAlternates } from '@/lib/content-seo'
+import { socialMeta } from '@/lib/seo'
 
 // The inner pages written in French, and in German for the German edition (GERMAN_PATHS): their
 // texts are French keys translated by tr(), their URLs exist in the two languages only.
@@ -32,13 +33,11 @@ export async function editionMetadata(
     description,
     alternates,
     ...(page.noindex ? { robots: { index: false, follow: true } } : {}),
-    openGraph: {
+    ...socialMeta(tr, {
       title: `${title} | VirtuAuto`,
       description,
       url: alternates.canonical as string,
-      type: 'website',
-      locale: OG_LOCALE[locale],
       ...(page.images ? { images: page.images.map(i => ({ url: i.url, ...(i.alt ? { alt: tr(i.alt) } : {}) })) } : {}),
-    },
+    }),
   }
 }

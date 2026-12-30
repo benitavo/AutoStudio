@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
 import { trKey } from '@/i18n/tr-core'
@@ -22,11 +23,14 @@ const POINTS = [
 ]
 
 export default async function BookADemoPage({ params }: { params: EditionParams }) {
+  setRequestLocale((await params).locale)
   const tr = await editionTr(params)
   return (
     <PageIntro
       title={tr('Voyez VirtuAuto sur vos propres voitures.')}
-      lead={tr('Vous gérez plusieurs sites, un groupe ou de gros volumes ? Décrivez votre besoin : nous vous recontactons pour organiser un appel et traiter quelques-unes de vos photos ensemble.')}
+      lead={CALENDLY_URL
+        ? tr('Choisissez un créneau de 30 minutes, ou décrivez votre besoin : nous passons quelques-unes de vos photos ensemble.')
+        : tr('Vous gérez plusieurs sites, un groupe ou de gros volumes ? Décrivez votre besoin : nous vous recontactons pour organiser un appel et traiter quelques-unes de vos photos ensemble.')}
     >
       <ul className="mt-8 flex max-w-2xl flex-col gap-3 text-as-ink">
         {POINTS.map(p => (

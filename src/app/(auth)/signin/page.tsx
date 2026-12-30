@@ -2,7 +2,7 @@
 
 import { Suspense, useState, type FormEvent } from 'react'
 import Link from 'next/link'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { Mail, Loader2 } from 'lucide-react'
 import { signIn } from 'next-auth/react'
 import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
@@ -19,9 +19,9 @@ const NOTICES: Record<string, string> = {
 
 function SignInForm() {
   const tr = useTr()
-  const router = useRouter()
   const params = useSearchParams()
-  const next = safeCallback(params.get('callbackUrl'))
+  const callbackUrl = params.get('callbackUrl')
+  const next = safeCallback(callbackUrl)
   const notice = NOTICES[params.get('notice') ?? '']
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -37,13 +37,15 @@ function SignInForm() {
     const result = await signIn('credentials', { email, password, redirect: false })
 
     if (result?.error) {
-      setError(tr('Email ou mot de passe incorrect. Vérifiez-les, ou réinitialisez votre mot de passe.'))
+      setError(result.code === 'too_many_attempts'
+        ? tr('Trop de tentatives. Réessayez dans un quart d\'heure, ou réinitialisez votre mot de passe.')
+        : tr('Email ou mot de passe incorrect. Vérifiez-les, ou réinitialisez votre mot de passe.'))
       setLoading(false)
       return
     }
 
-    router.push(next)
-    router.refresh()
+    // A full page load: the app is another document (RootDocument), and nothing still on its way may bring the old session back.
+    window.location.assign(next)
   }
 
   return (
@@ -51,7 +53,7 @@ function SignInForm() {
       <h1 className="auth-title font-display">{tr('Se connecter')}</h1>
       <p className="mt-2 text-as-muted">
         {tr('Pas encore de compte ?')}{' '}
-        <Link href="/signup" className="font-semibold text-as-amber underline underline-offset-4">{tr('Créer un compte gratuit')}</Link>
+        <Link href={callbackUrl ? `/signup?callbackUrl=${encodeURIComponent(next)}` : '/signup'} className="font-semibold text-as-amber underline underline-offset-4">{tr('Créer un compte gratuit')}</Link>
       </p>
 
       {notice && <p role="status" className="mt-4 rounded-card border border-as-line bg-as-surface px-4 py-3 text-sm leading-relaxed text-as-ink">{tr(notice)}</p>}

@@ -27,6 +27,8 @@ son marché (plateformes, vocabulaire, règles locales) : ce ne sont pas des tra
   `---` et un paragraphe en italique (appel à l'action). Encadré terrain : `Retour de terrain`,
   `From the field`, `Desde el terreno`, `No terreno`, `Dal campo`,
   `Aus der Praxis`.
+- Un article de blog dont le titre dépasse 65 caractères a un `meta_title` plus court (65 au plus),
+  affiché par les moteurs de recherche ; la page garde `title`.
 - Pas de tiret cadratin, pas de chiffre ni de témoignage inventé, pas de prix.
 - Une page française reçoit les contrôles de style complets si elle a une `ref` et une date à
   partir du 17/12/2026 (`isNew` dans `scripts/check-content.ts`) : les anciennes pages françaises,

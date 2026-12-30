@@ -37,7 +37,7 @@ These formats do not compete. Each answers a different question.
 
 A photo loads fast, zooms and compares. In a results list, it earns the click. Without a complete set, no other format will save the advert. Check yours against our [used car listing checklist](/en/blog/used-car-listing-checklist).
 
-***One photo is enough to judge.** Upload it, choose one of four settings and see your car differently. Your first renders are free.*
+***One photo is enough to judge.** Upload it, choose one of twelve settings and see your car differently. Your first renders are free.*
 
 ## Video: feeling and rhythm
 

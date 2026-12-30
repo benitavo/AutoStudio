@@ -37,7 +37,7 @@ Ces formats ne sont pas concurrents. Chacun répond à une question différente.
 
 Une photo se charge vite, s'agrandit et se compare. Dans une liste de résultats, c'est elle qui obtient le clic. Sans une série complète, aucun autre format ne sauvera l'annonce. L'ordre conseillé est dans [les clichés qui font vendre](/blog/photos-annonce-vo-ordre-des-cliches).
 
-***Une seule photo suffit pour juger.** Importez-la, choisissez un des quatre décors et voyez votre voiture autrement. Les premiers rendus sont offerts.*
+***Une seule photo suffit pour juger.** Importez-la, choisissez un des douze décors et voyez votre voiture autrement. Les premiers rendus sont offerts.*
 
 ## La vidéo : l'émotion et le rythme
 

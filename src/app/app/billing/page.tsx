@@ -1,18 +1,23 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import Link from 'next/link'
 import { useSearchParams, useRouter } from 'next/navigation'
 import { Check, ExternalLink, Plus, Lock, Zap, X, ArrowUpRight, Clock, ShieldCheck, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { trackEvent } from '@/lib/meta'
+import { ANALYTICS_EVENTS, trackEvent as track } from '@/lib/analytics/client'
+import { chosenInterval } from '@/lib/chosen-plan'
 import { announceCredits } from '@/lib/credits-events'
+import { useDialog } from '@/lib/use-dialog'
 import { BillingIntervalSwitch } from '@/components/BillingIntervalSwitch'
 import { creditsText, euros, plansFor, shownPrice, yearlyPercent } from '@/lib/plan-price'
 import { firstPeriodTotal } from '@/lib/credit-code-total'
-import type { BillingInterval } from '@/lib/billing-interval'
+import { isBillingInterval, type BillingInterval } from '@/lib/billing-interval'
 import { PLAN_LABELS } from '@/components/app/account'
 import { useTr } from '@/i18n/tr'
 import { trKey } from '@/i18n/tr-core'
+import { CancelDialog } from './CancelDialog'
 
 interface PricingPlan {
   id: 'FREE' | 'MINI' | 'ESSENTIAL' | 'PRO' | 'BUSINESS'
@@ -48,10 +53,10 @@ interface PricingData {
 // bare credit numbers alone don't sell it. Kept local rather than importing the marketing
 // site's PLAN_META to keep the app section's copy independent of the marketing pages'.
 const PLAN_PITCH: Record<string, string> = {
-  MINI:      'Quelques annonces par mois, payées une fois pour l’année.',
-  ESSENTIAL: 'Pour les garages qui publient des annonces chaque semaine.',
-  PRO:       'Pour les équipes qui produisent des rendus au quotidien, sans compter.',
-  BUSINESS:  'Volume et support dédié pour les groupes multi-sites.',
+  MINI:      trKey('Quelques annonces par mois, payées une fois pour l’année.'),
+  ESSENTIAL: trKey('Pour les garages qui publient des annonces chaque semaine.'),
+  PRO:       trKey('Pour les équipes qui produisent des rendus au quotidien.'),
+  BUSINESS:  trKey('Volume et support dédié pour les groupes multi-sites.'),
 }
 
 interface WorkspaceInfo {
@@ -79,13 +84,14 @@ interface CreditTx {
 }
 
 const REASON_LABEL: Record<string, string> = {
-  MONTHLY_GRANT: 'Crédit mensuel',
-  MONTHLY_RESET: 'Renouvellement mensuel',
-  PURCHASE: 'Achat',
-  PACK_PURCHASE: 'Achat de pack',
-  ENHANCEMENT: 'Génération IA',
-  REFUND: 'Remboursement',
-  ADJUSTMENT: 'Ajustement',
+  MONTHLY_GRANT: trKey('Crédit mensuel'),
+  MONTHLY_RESET: trKey('Renouvellement mensuel'),
+  PURCHASE: trKey('Achat'),
+  PACK_PURCHASE: trKey('Achat de pack'),
+  ENHANCEMENT: trKey('Génération IA'),
+  REFUND: trKey('Remboursement'),
+  ADJUSTMENT: trKey('Ajustement'),
+  FEEDBACK_BONUS: trKey('Crédit offert'),
 }
 
 // The features' keys (src/lib/ai-features.ts) in the words the editor uses.
@@ -93,6 +99,8 @@ const FEATURE_LABEL: Record<string, string> = {
   imageGeneration: trKey('Rendu'),
   imageRetouch: trKey('Retouche'),
   marketingVideo: trKey('Vidéo'),
+  presentationVideo: trKey('Vidéo de présentation'),
+  presentationVideoText: trKey('Textes de la vidéo'),
 }
 
 /** What a payment just did, told after the reload that follows it. */
@@ -113,7 +121,11 @@ export default function BillingPage() {
   const [checkoutError, setCheckoutError]     = useState<string | null>(null)
   const [cancelLoading, setCancelLoading]     = useState(false)
   const [cancelError, setCancelError]         = useState<string | null>(null)
-  // The plans start on yearly, wherever they are shown.
+  const [cancelling, setCancelling]           = useState(false)
+  /** Said once the cancellation is done, or when Stripe no longer knew the subscription. */
+  const [cancelNotice, setCancelNotice]       = useState<string | null>(null)
+  const [checkoutCancelled, setCheckoutCancelled] = useState(false)
+  // Yearly first, as everywhere, unless another was chosen (below).
   const [interval, setChosenInterval]         = useState<BillingInterval>('year')
   // A credit code (src/lib/credit-codes.ts), typed here or carried by the link (?code=).
   const [codeInput, setCodeInput]             = useState('')
@@ -164,6 +176,10 @@ export default function BillingPage() {
         hasBillingAccount:  !!d.hasBillingAccount,
       })
       setPricing(pricingData)
+      // The side picked on the public site, else the one already paid for.
+      const wanted = new URLSearchParams(window.location.search).get('interval')
+      const side = isBillingInterval(wanted) ? wanted : chosenInterval() ?? d.billingInterval
+      if (side) setChosenInterval(side)
     }).catch(() => {})
   }, [router])
 
@@ -193,6 +209,25 @@ export default function BillingPage() {
       plansRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }, [showsPlans, pricing])
+
+  const plansSeen = useRef(false)
+  useEffect(() => {
+    // Back from paying, the page is only passing through.
+    if (!pricing || !workspace || plansSeen.current || searchParams.get('checkout') === 'success') return
+    plansSeen.current = true
+    track(ANALYTICS_EVENTS.PLANS_VIEWED, {
+      plan: workspace.plan, workspaceId: workspace.workspaceId,
+      source: cameFromUpgrade ? 'upgrade' : showsPlans ? 'plans' : searchParams.get('topup') === '1' ? 'topup' : 'direct',
+    })
+  }, [pricing, workspace, searchParams, cameFromUpgrade, showsPlans])
+
+  // Back from Stripe without paying: said once, the address cleaned so that a reload does not repeat it.
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('checkout') !== 'cancelled') return
+    setCheckoutCancelled(true)
+    track(ANALYTICS_EVENTS.CHECKOUT_CANCELLED, {})
+    window.history.replaceState(null, '', '/app/billing')
+  }, [])
 
   useEffect(() => {
     try {
@@ -259,27 +294,35 @@ export default function BillingPage() {
 
   // Cancels at the end of the paid period, or undoes it — from the app, whatever the Stripe
   // portal's configuration allows.
-  const toggleCancellation = useCallback(async () => {
+  const setCancellation = useCallback(async (resume: boolean, reason?: string) => {
     if (!workspace?.workspaceId || cancelLoading) return
-    const resume = workspace.cancelAtPeriodEnd
-    if (!resume && !window.confirm(tr('Annuler votre abonnement ? Vous gardez votre plan et vos crédits jusqu’à la fin de la période payée.'))) return
     setCancelLoading(true)
+    setCancelNotice(null)
     setCancelError(null)
     try {
       const res = await fetch('/api/billing/cancel', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workspaceId: workspace.workspaceId, resume }),
+        body: JSON.stringify({ workspaceId: workspace.workspaceId, resume, reason }),
       })
       const d = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(tr(d.message ?? d.error ?? 'Une erreur est survenue.'))
+      setCancelling(false)
+      if (d.ended) {
+        setWorkspace(prev => prev ? { ...prev, plan: 'FREE', billingInterval: null, cancelAtPeriodEnd: false, subscriptionStatus: 'canceled' } : prev)
+        setCancelNotice(tr(d.message))
+        return
+      }
       setWorkspace(prev => prev ? { ...prev, cancelAtPeriodEnd: !!d.cancelAtPeriodEnd, renewalDate: d.renewalDate ?? prev.renewalDate } : prev)
+      if (!resume) setCancelNotice(tr('Votre abonnement est annulé. Un e-mail vous le confirme.'))
     } catch (e) {
       setCancelError(e instanceof Error ? e.message : tr('Une erreur est survenue.'))
     } finally {
       setCancelLoading(false)
     }
   }, [workspace, cancelLoading, tr])
+
+  const openCancel = useCallback(() => { setCancelError(null); setCancelling(true) }, [])
 
   // On the free plan the main button leads to the plans on this page: that is what such a
   // dealer came for, and the Stripe portal of a workspace that never paid would only answer
@@ -414,8 +457,11 @@ export default function BillingPage() {
               : paidNotice.ok
                 ? tr('Paiement reçu, merci ! Vous avez {0} crédits.', [paidNotice.credits.toLocaleString(tr.intl)])
                 : tr('Votre paiement est en cours de confirmation. Vos crédits arrivent dans un instant : rechargez la page si besoin.')}
+            {paidNotice?.ok && <>{' '}<Link href="/app/create" className="font-semibold underline underline-offset-2">{tr('Revenir à ma création')}</Link></>}
           </p>
         )}
+        {checkoutCancelled && <p role="status" className="rounded-card border border-as-line bg-white px-5 py-4 text-sm font-medium text-as-ink">{tr('Paiement annulé, rien n’a été débité.')}</p>}
+        {cancelNotice && <p role="status" className="rounded-card border border-as-line bg-white px-5 py-4 text-sm font-medium text-as-ink">{cancelNotice}</p>}
         <div className="grid lg:grid-cols-2 gap-4 max-w-2xl">
 
           {/* Plan card */}
@@ -444,7 +490,8 @@ export default function BillingPage() {
                 <Check className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2.5} />
                 {unlimited ? tr('Crédits illimités') : tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
               </li>
-              {renewalDateLabel && (
+              {/* Not while a payment is late: the date would announce a renewal that did not happen. */}
+              {renewalDateLabel && !paymentLate && (
                 <li className="flex items-center gap-2 text-sm text-as-muted">
                   <Clock className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2} />
                   {workspace?.cancelAtPeriodEnd && plan !== 'FREE'
@@ -487,7 +534,7 @@ export default function BillingPage() {
               )}
               {plan !== 'FREE' && plan !== 'UNLIMITED' && (
                 <button
-                  onClick={toggleCancellation}
+                  onClick={() => (workspace?.cancelAtPeriodEnd ? void setCancellation(true) : openCancel())}
                   disabled={cancelLoading || !workspace}
                   className="text-as-muted hover:text-as-ink disabled:opacity-50 text-sm underline underline-offset-2"
                 >
@@ -495,7 +542,7 @@ export default function BillingPage() {
                 </button>
               )}
             </div>
-            {cancelError && <p className="mt-2 text-sm text-red-600">{cancelError}</p>}
+            {cancelError && !cancelling && <p role="alert" className="mt-2 text-sm text-rose-700">{cancelError}</p>}
           </div>
 
           {/* Credits card */}
@@ -611,8 +658,10 @@ export default function BillingPage() {
                       {isCurrent ? (
                         <span className="block text-center text-xs font-semibold uppercase tracking-wide text-as-amber py-2">{tr('Plan actuel')}</span>
                       ) : p.id === 'FREE' ? (
-                        <button
-                          onClick={openPortal}
+                        // The free plan is where a cancelled one ends: nothing to choose once it is.
+                        workspace?.cancelAtPeriodEnd || unlimited ? null : <button
+                          onClick={openCancel}
+                          disabled={!workspace}
                           className="w-full rounded-lg border border-as-line hover:bg-charcoal/[0.04] text-as-muted text-sm font-semibold py-2 transition-colors"
                         >{tr('Rétrograder')}</button>
                       ) : (
@@ -634,6 +683,13 @@ export default function BillingPage() {
                 )
               })}
             </div>
+            {!unlimited && (
+              <p className="mt-4 max-w-[70ch] text-sm text-as-muted">
+                {plan === 'FREE' ? tr('En vous abonnant, les crédits de la formule remplacent vos crédits gratuits restants. Vos crédits achetés restent à vous.')
+                  : yearlySub ? tr('Changer de formule arrête aussitôt l’année en cours : ses mois restants ne sont pas remboursés, mais ses crédits restants rejoignent vos crédits achetés, qui n’expirent jamais.')
+                  : tr('Changer de formule prend effet aussitôt : les nouveaux crédits remplacent vos crédits mensuels restants, et les jours non utilisés sont déduits de votre prochaine facture. Vos crédits achetés restent à vous.')}
+              </p>
+            )}
             {checkoutError && (
               <p role="alert" className="text-center text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-4 py-2.5 mt-4 max-w-md mx-auto">
                 {checkoutError}
@@ -686,6 +742,17 @@ export default function BillingPage() {
         )}
       </section>
 
+      {cancelling && (
+        <CancelDialog
+          endsOn={renewalDateLabel}
+          loading={cancelLoading}
+          error={cancelError}
+          onClose={() => setCancelling(false)}
+          onSmaller={() => { setCancelling(false); window.setTimeout(showPlans) }}
+          onConfirm={reason => void setCancellation(false, reason)}
+        />
+      )}
+
       {showTopUp && pricing && (
         <TopUpModal
           workspaceId={workspace?.workspaceId ?? ''}
@@ -714,12 +781,14 @@ function TopUpModal({
   const [selected, setSelected] = useState(packs[1]?.id ?? packs[0].id)
   const pack = packs.find((p) => p.id === selected)!
   const perCredit = pack.price / pack.credits
+  const dialog = useRef<HTMLDivElement>(null)
+  useDialog(dialog, onClose)
 
   return (
     <>
       <div className="fixed inset-0 z-40 bg-charcoal/30 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
-        <div role="dialog" aria-modal="true" aria-labelledby="topup-title" className="bg-white border border-as-line rounded-2xl w-full max-w-xl max-h-full overflow-y-auto p-6 pointer-events-auto shadow-card">
+        <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby="topup-title" className="bg-white border border-as-line rounded-2xl w-full max-w-xl max-h-full overflow-y-auto p-6 pointer-events-auto shadow-card">
           <div className="flex items-start justify-between mb-5">
             <div>
               <h3 id="topup-title" className="font-display font-semibold text-lg text-as-ink">{tr('Recharger des crédits')}</h3>
@@ -735,6 +804,7 @@ function TopUpModal({
               <button
                 key={p.id}
                 onClick={() => setSelected(p.id)}
+                aria-pressed={selected === p.id}
                 className={cn(
                   'relative rounded-xl border p-4 text-left transition-colors',
                   selected === p.id
@@ -759,7 +829,7 @@ function TopUpModal({
           </div>
 
           {error && (
-            <p className="text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5 mt-4">
+            <p role="alert" className="text-sm text-rose-600 bg-rose-50 border border-rose-100 rounded-xl px-3.5 py-2.5 mt-4">
               {error}
             </p>
           )}

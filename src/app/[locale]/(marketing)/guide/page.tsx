@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { getGuide } from '@/lib/guide'
 import { htmlToPlainText } from '@/lib/markdown'
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function GuidePage({ params }: { params: Params }) {
   const locale = asLocale((await params).locale)
+  setRequestLocale(locale)
   const tr = await getTr(locale)
   const guide = getGuide(locale)
   const { frontmatter, sections, faqItems } = guide

@@ -20,8 +20,8 @@ export async function trackPaymentCompleted(outcome: FulfillmentOutcome, payment
   if (outcome.status !== 'fulfilled' || !outcome.userId || !outcome.workspaceId) return
   const [workspace, paidPeriods] = await Promise.all([
     db.workspace.findUnique({ where: { id: outcome.workspaceId }, select: { plan: true } }),
-    // Every paid allotment carries a fulfilment key, this one included.
-    db.creditTransaction.count({ where: { workspaceId: outcome.workspaceId, fulfillmentKey: { not: null } } }),
+    // Every paid allotment carries a fulfilment key, this one included; so does a credit code (code:…), which is no payment.
+    db.creditTransaction.count({ where: { workspaceId: outcome.workspaceId, OR: [{ fulfillmentKey: { startsWith: 'sub:' } }, { fulfillmentKey: { startsWith: 'pack:' } }] } }),
   ])
   trackServerEvent(ANALYTICS_EVENTS.PAYMENT_COMPLETED, {
     userId: outcome.userId,

@@ -80,4 +80,4 @@ Não. A fotografia principal continua a decidir o clique. O vídeo convence quem
 
 ---
 
-*As suas fotografias chegam para começar: o VirtuAuto transforma-as num [vídeo de apresentação](/pt/blog/video-apresentacao-carro-voz) de 20 a 35 segundos, com texto e voz se quiser. As primeiras imagens são grátis, sem cartão bancário.*
+*As suas fotografias chegam para começar: o VirtuAuto transforma-as num [vídeo de apresentação](/pt/blog/video-apresentacao-carro-voz) de 15 a 60 segundos, com texto e voz se quiser. As primeiras imagens são grátis, sem cartão bancário.*

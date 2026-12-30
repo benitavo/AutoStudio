@@ -6,6 +6,11 @@ import { db } from '@/lib/db'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { getWorkspaceSummary } from '@/lib/workspace-summary'
 
+export async function generateMetadata() {
+  const tr = await getTr()
+  return { title: tr('Mon compte') }
+}
+
 /** Who is signed in, the plan and its credits, the password, the language, and the way out. */
 export default async function AccountPage() {
   const tr = await getTr()

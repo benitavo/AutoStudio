@@ -21,6 +21,8 @@ interface Photo {
   styleUsed:    string | null
   status:       string
   createdAt:    string
+  /** Downloaded, or on a car's sheet: kept for good, the 30-day purge leaves it. */
+  isSaved?:     boolean
   processingMs: number | null
   isVideo:      boolean
   isRetouch:    boolean
@@ -79,6 +81,8 @@ export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /**
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [zipProgress, setZipProgress] = useState<{ done: number; total: number } | null>(null)
   const [zipMessage, setZipMessage] = useState<string | null>(null)
+  /** Downloaded since the page opened. */
+  const [saved, setSaved] = useState<Set<string>>(new Set())
   const downloadable = photos.filter(p => p.status === 'ENHANCED' && p.fullUrl)
 
   // In the order they were picked: the order of the video's shots.
@@ -113,7 +117,9 @@ export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /**
         (done, total) => setZipProgress({ done, total }),
       )
       // A downloaded render is kept past the 30-day purge, as with a single download.
-      chosen.filter(p => !failed.includes(p.id)).forEach(p => markDownloaded(p.id))
+      const got = chosen.filter(p => !failed.includes(p.id)).map(p => p.id)
+      got.forEach(id => markDownloaded(id))
+      setSaved(prev => new Set([...prev, ...got]))
       setZipMessage(failed.length
         ? tr('{0} fichier{1} téléchargé{2}, {3} n’{4} pas pu être récupéré{5}.', [ok, ok > 1 ? 's' : '', ok > 1 ? 's' : '', failed.length, failed.length > 1 ? 'ont' : 'a', failed.length > 1 ? 's' : ''])
         : null)
@@ -174,7 +180,7 @@ export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /**
 
   const apart = photos.length > latest ? latest : 0
   const card = (p: Photo, idx: number) => {
-            const expiryDays = p.status === 'ENHANCED' ? daysUntilExpiry(p.createdAt) : null
+            const expiryDays = p.status === 'ENHANCED' && !p.isSaved && !saved.has(p.id) ? daysUntilExpiry(p.createdAt) : null
             const selectable = selecting && p.status === 'ENHANCED' && !!p.fullUrl
             const isSelected = selected.has(p.id)
             return (
@@ -245,6 +251,7 @@ export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /**
                 <div className="absolute top-2 left-2 flex items-center gap-1 text-[10px] font-semibold px-1.5 py-0.5 rounded border border-white/20 bg-rose-500/90 text-white backdrop-blur-md">
                   <Clock className="w-2.5 h-2.5" strokeWidth={2.5} />
                   {expiryDays === 0 ? tr('Expire aujourd\'hui') : tr('{0} j restants', [expiryDays])}
+                  <span className="max-sm:sr-only">{'· '}{tr('Téléchargez-le pour le garder')}</span>
                 </div>
               )}
 
@@ -363,7 +370,7 @@ export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /**
                       // A plain click saves the file; a new tab or « save as » still get the link.
                       if (e.metaKey || e.ctrlKey || e.shiftKey) return
                       e.preventDefault()
-                      void downloadRender({ id: preview.id, url: preview.fullUrl!, filename: fileName(preview) }).catch(() => {})
+                      void downloadRender({ id: preview.id, url: preview.fullUrl!, filename: fileName(preview) }).then(() => setSaved(prev => new Set(prev).add(preview.id))).catch(() => {})
                     }}
                     className="inline-flex max-sm:flex-1 justify-center whitespace-nowrap items-center gap-1.5 px-3.5 py-2 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
                   >

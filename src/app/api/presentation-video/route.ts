@@ -19,6 +19,7 @@ import {
   DEFAULT_CAMERA, isCameraStyle, isCoverPicture, isInsidePicture, isTooLong, isVideoFormat, isVideoRender, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, MIN_PHOTOS,
   PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE, PRESENTATION_TOOL, splitSentences, TimelineTooLongError,
 } from '@/lib/presentation-video/plan'
+import { MADE } from '@/lib/render-count'
 import { renderPresentationVideo, type Brand } from '@/lib/presentation-video/render.server'
 import { DEFAULT_TEMPLATE, isVideoTemplate, isFilmLength, isMusicLevel, limitsOf, MUSIC_LEVELS, readCover, readSettings, SHEET_SECONDS, sheetOf, type ShotSettings } from '@/lib/presentation-video/signature'
 import { renderSignatureVideo } from '@/lib/presentation-video/signature.server'
@@ -334,6 +335,8 @@ export async function POST(req: NextRequest) {
     if (!watched.ended) return await fail(new Error(`watchdog: no end after ${WATCHDOG_MS / 1000} s`), 'timeout', 504)
     const credits = isSuperuser ? null : (await getAvailableCredits(workspaceId)).total
     trackServerEvent(ANALYTICS_EVENTS.VIDEO_GENERATED, { ...analytics, remainingCredits: credits ?? 0, processingMs: watched.value.processingMs })
+    const videos = await db.photo.count({ where: { workspaceId, status: MADE.status, toolsUsed: { array_contains: [PRESENTATION_TOOL] } } })
+    if (videos === 1) trackServerEvent(ANALYTICS_EVENTS.FIRST_VIDEO_GENERATED, { ...analytics, remainingCredits: credits ?? 0 })
     if (deduction) {
       trackServerEvent(ANALYTICS_EVENTS.CREDITS_CONSUMED, { ...analytics, remainingCredits: credits ?? 0, featureKey: PRESENTATION_FEATURE, amount: deduction.monthlySpent + deduction.bonusSpent })
     }

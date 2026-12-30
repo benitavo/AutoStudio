@@ -1,5 +1,6 @@
 ---
 title: "Identidade visual dos anúncios do stand: mesmo cenário, mesma ordem"
+meta_title: "Identidade visual dos anúncios de um stand automóvel"
 description: "Mesmo cenário, mesmos ângulos, mesma ordem de fotografias: porque uma identidade visual nos anúncios do stand gera confiança e como mantê-la em todo o stock."
 slug: identidade-visual-anuncios-stand
 ref: stock-visual-identity
@@ -42,7 +43,7 @@ Há também um efeito prático. Quando todas as fotografias seguem o mesmo padr�
 - **um sítio físico**: uma parede, um canto do showroom, uma zona coberta do parque, sempre o mesmo;
 - **um cenário substituído**: o carro é fotografado onde estiver e o fundo é trocado por um cenário fixo.
 
-A segunda opção resolve um problema real: nem todos os stands têm um espaço bonito e disponível a qualquer hora. Com o VirtuAuto, pode escolher um dos cenários propostos (showroom luminoso, estúdio preto, estúdio branco, showroom noturno) ou carregar uma fotografia do seu próprio stand, que fica guardada e passa a ser o cenário de todas as viaturas. A viatura mantém-se idêntica; muda apenas o que está à volta.
+A segunda opção resolve um problema real: nem todos os stands têm um espaço bonito e disponível a qualquer hora. Com o VirtuAuto, pode escolher um dos doze cenários propostos (entre eles, showroom luminoso, estúdio preto, estúdio branco e showroom noturno) ou carregar uma fotografia do seu próprio stand, que fica guardada e passa a ser o cenário de todas as viaturas. A viatura mantém-se idêntica; muda apenas o que está à volta.
 
 ### 2. Os mesmos ângulos
 

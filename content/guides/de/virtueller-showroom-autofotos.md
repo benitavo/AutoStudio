@@ -91,4 +91,4 @@ Ja. Fotografieren Sie ihn leer, schräg und mit gut sichtbarem Boden, und laden 
 
 ---
 
-*Vier Kulissen und Ihre eigene, an Ihrem eigenen Auto: Testen Sie VirtuAuto. Die ersten Renderings sind kostenlos, ohne Kreditkarte.*
+*Zwölf Kulissen und Ihre eigene, an Ihrem eigenen Auto: Testen Sie VirtuAuto. Die ersten Renderings sind kostenlos, ohne Kreditkarte.*

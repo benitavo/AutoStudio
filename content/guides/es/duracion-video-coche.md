@@ -83,4 +83,4 @@ Tres minutos, en vertical o cuadrado. No es motivo para llenarlos.
 
 ---
 
-*Los [vídeos de presentación de VirtuAuto](/es/blog/video-presentacion-coche-voz) duran de 20 a 35 segundos, el formato ideal para atraer. Los primeros renders de foto son gratis, sin tarjeta.*
+*Los [vídeos de presentación de VirtuAuto](/es/blog/video-presentacion-coche-voz) duran de 15 a 60 segundos, a tu elección: de 20 a 35 segundos para atraer, más para entrar en detalle. Los primeros renders de foto son gratis, sin tarjeta.*

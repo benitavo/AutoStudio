@@ -4,6 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTr } from '@/i18n/tr'
+import { useDialog } from '@/lib/use-dialog'
 
 // The editor's guided tour, ported from Florelis: a few bubbles, each pointing at the real part of
 // the editor it explains, with « Suivant » and « Passer » always in sight. Shown once to an account
@@ -38,6 +39,7 @@ export function EditorTour({ onEnd }: { onEnd: () => void }) {
   const [rect, setRect] = useState<DOMRect | null>(null)
   const [phone, setPhone] = useState(false)
   const primaryRef = useRef<HTMLButtonElement>(null)
+  const dialogRef = useRef<HTMLDivElement>(null)
   const step = steps[index]
   const last = index === steps.length - 1
   const next = useCallback(() => (last ? onEnd() : setIndex(i => i + 1)), [last, onEnd])
@@ -69,17 +71,18 @@ export function EditorTour({ onEnd }: { onEnd: () => void }) {
     }
   }, [step])
 
+  useDialog(dialogRef, onEnd)
+  // After useDialog, which looks for where the focus was.
   useEffect(() => { primaryRef.current?.focus({ preventScroll: true }) }, [index])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onEnd()
       if (e.key === 'ArrowRight') next()
       if (e.key === 'ArrowLeft') setIndex(i => Math.max(0, i - 1))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [next, onEnd])
+  }, [next])
 
   // A tall part is shown by its top only, so the bubble still has room.
   const spot = rect && step.target
@@ -106,19 +109,19 @@ export function EditorTour({ onEnd }: { onEnd: () => void }) {
   return (
     <div className="fixed inset-0 z-[110]" data-editor-tour={step.id}>
       {spot
-        ? <div aria-hidden className="absolute rounded-2xl ring-2 ring-white/80 pointer-events-none" style={{ ...spot, boxShadow: `0 0 0 9999px ${VEIL}` }} />
+        ? <div aria-hidden className="absolute rounded-card ring-2 ring-white/80 pointer-events-none" style={{ ...spot, boxShadow: `0 0 0 9999px ${VEIL}` }} />
         : <div aria-hidden className="absolute inset-0" style={{ background: VEIL }} />}
       <div
-        role="dialog" aria-modal="true" aria-labelledby="editor-tour-title" aria-describedby="editor-tour-body"
+        ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="editor-tour-title" aria-describedby="editor-tour-body"
         style={bubble}
         className={cn(
-          'absolute bg-white rounded-2xl shadow-card p-5 max-h-[calc(100dvh-24px)] overflow-y-auto',
+          'absolute bg-white rounded-card shadow-card p-5 max-h-[calc(100dvh-24px)] overflow-y-auto',
           phone ? (spot && spot.top + spot.height / 2 > window.innerHeight / 2 ? 'inset-x-3 top-3' : 'inset-x-3 bottom-3') : !spot && 'inset-0 m-auto h-fit',
         )}
       >
         <div className="flex items-start gap-3">
-          <p className="flex-1 text-xs font-semibold uppercase tracking-widest text-accent-600">{index + 1} / {steps.length}</p>
-          <button type="button" onClick={onEnd} aria-label={tr('Fermer')} className="-m-2 grid place-items-center w-10 h-10 rounded-lg text-charcoal/45 hover:text-charcoal hover:bg-charcoal/[0.05]">
+          <p className="flex-1 text-sm font-semibold tabular-nums text-as-amber">{index + 1} / {steps.length}</p>
+          <button type="button" onClick={onEnd} aria-label={tr('Fermer')} className="-m-2 grid place-items-center w-10 h-10 rounded-card text-charcoal/45 hover:text-charcoal hover:bg-charcoal/[0.05]">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -127,10 +130,10 @@ export function EditorTour({ onEnd }: { onEnd: () => void }) {
         <div className="mt-5 flex items-center gap-2">
           <button type="button" onClick={onEnd} className="mr-auto min-h-11 px-1 text-sm text-as-muted hover:text-as-ink underline underline-offset-2">{tr('Passer')}</button>
           {index > 0 && (
-            <button type="button" onClick={() => setIndex(i => i - 1)} className="min-h-11 px-4 rounded-xl border border-charcoal/15 text-sm font-medium text-charcoal/60 hover:text-charcoal">{tr('Précédent')}</button>
+            <button type="button" onClick={() => setIndex(i => i - 1)} className="min-h-11 px-4 rounded-card border border-charcoal/15 text-sm font-medium text-charcoal/60 hover:text-charcoal">{tr('Précédent')}</button>
           )}
           <button ref={primaryRef} type="button" onClick={next}
-            className="min-h-11 px-5 rounded-xl bg-as-action hover:bg-as-action-hover text-sm font-semibold text-as-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2">
+            className="min-h-11 px-5 rounded-card bg-as-action hover:bg-as-action-hover text-sm font-semibold text-as-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2">
             {last ? tr('C’est parti') : tr('Suivant')}
           </button>
         </div>

@@ -1,5 +1,6 @@
 ---
 title: "Comerciante de automóveis sem stand: parecer profissional nos anúncios"
+meta_title: "Comerciante de automóveis sem stand: anúncios profissionais"
 description: "Sem showroom, um comerciante de automóveis pode ter anúncios profissionais: o seu próprio cenário, coerência, preparação. O método, passo a passo."
 slug: comerciante-automoveis-sem-stand
 ref: trader-no-showroom
@@ -46,7 +47,7 @@ Escolha um sítio que esteja sempre disponível: uma parede lisa do armazém, um
 
 A segunda forma é fotografar a viatura onde estiver e aplicar depois um cenário fixo. O VirtuAuto permite carregar uma fotografia de um espaço seu (o armazém arrumado, a oficina, um canto do escritório com uma montra) e usá-la como cenário de todas as viaturas. A imagem acima mostra isso: um coupé fotografado num parque molhado, colocado num espaço de stand vazio, com a luz e a sombra no chão coerentes. A viatura não muda; muda apenas o que está à volta.
 
-Também pode escolher um dos cenários propostos (showroom luminoso, estúdio preto, estúdio branco, showroom noturno). Mas um cenário baseado num espaço real seu tem uma vantagem: se o comprador o visitar, reconhece o sítio. Seja qual for a opção, refira no anúncio que o cenário foi gerado.
+Também pode escolher um dos doze cenários propostos (entre eles, showroom luminoso, estúdio preto, estúdio branco e showroom noturno). Mas um cenário baseado num espaço real seu tem uma vantagem: se o comprador o visitar, reconhece o sítio. Seja qual for a opção, refira no anúncio que o cenário foi gerado.
 
 O guia sobre [fundo de stand virtual para fotos de carro](/pt/guides/fundo-stand-virtual-fotos-carro) explica como tornar estes cenários credíveis.
 

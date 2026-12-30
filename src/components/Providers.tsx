@@ -17,8 +17,10 @@ export function Providers({ children }: { children: ReactNode }) {
         <Suspense fallback={null}>
           <MetaPixel />
         </Suspense>
-        {children}
+        {/* First in the page's order, so a keyboard reaches the question before the menu; fixed at the
+            foot of the screen all the same. */}
         <CookieBanner />
+        {children}
       </SessionProvider>
     </ConsentProvider>
   )

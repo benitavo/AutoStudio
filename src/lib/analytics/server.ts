@@ -4,7 +4,7 @@
 import { after } from 'next/server'
 import { PostHog } from 'posthog-node'
 import type { AnalyticsEventName, ServerTrackPayload } from './events'
-import { isInternalEmail } from '@/lib/superusers'
+import { isInternalEmail, superuserEmails } from '@/lib/superusers'
 
 // VERCEL_ENV, not NODE_ENV. `next start` on a developer's machine also runs with
 // NODE_ENV=production, so local test runs would send throwaway accounts and fake-key errors into
@@ -54,15 +54,18 @@ export function trackServerEvent<E extends AnalyticsEventName>(
   const ph = getClient()
   if (!ph) return
 
-  const { userId, email, plan, remainingCredits, workspaceId, ...rest } = properties as ServerTrackPayload<E> &
+  const { userId, email, plan, remainingCredits: counted, workspaceId, ...rest } = properties as ServerTrackPayload<E> &
     Record<string, unknown>
+  // Unlimited: the zero the routes send would read as an account out of credits.
+  const superuser = !!email && superuserEmails().includes(email.toLowerCase())
+  const remainingCredits = superuser ? null : counted
 
   try {
     ph.capture({
       distinctId: userId,
       event,
       properties: {
-        userId, email, plan, remainingCredits, workspaceId, ...rest,
+        userId, email, plan, remainingCredits, workspaceId, is_superuser: superuser, ...rest,
         // Our own accounts are flagged so dashboards can filter them out.
         $set: { email, plan, ...(isInternalEmail(email) ? { is_internal: true } : {}) },
         ...(opts.setOnce ? { $set_once: opts.setOnce } : {}),

@@ -74,7 +74,7 @@ Pour quelques voitures d'exception, la location ponctuelle d'un studio ou l'appe
 
 ### Le studio virtuel
 
-Les voitures sont photographiées sur le parc, à l'emplacement habituel, puis placées dans un décor de studio ou de showroom par un outil d'IA. C'est ce que fait VirtuAuto : quatre décors (dont un Studio blanc et un Studio noir) ou une photo de votre propre lieu, avec une ombre au sol et des reflets cohérents, la voiture restant celle de la photo. L'image en tête de ce guide est un rendu de ce type : un SUV photographié sur un parc, présenté dans le Studio blanc, sans cabine.
+Les voitures sont photographiées sur le parc, à l'emplacement habituel, puis placées dans un décor de studio ou de showroom par un outil d'IA. C'est ce que fait VirtuAuto : douze décors (dont un Studio blanc et un Studio noir) ou une photo de votre propre lieu, avec une ombre au sol et des reflets cohérents, la voiture restant celle de la photo. L'image en tête de ce guide est un rendu de ce type : un SUV photographié sur un parc, présenté dans le Studio blanc, sans cabine.
 
 Ses limites : la photo de départ doit être bonne (voiture entière, propre, bien éclairée), et chaque rendu se relit avant publication. Notre guide sur [le studio photo voiture](/guides/studio-photo-voiture) compare plus largement les options pour obtenir un rendu de studio.
 

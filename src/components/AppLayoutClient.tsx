@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { SkipLink } from '@/components/site/SkipLink'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
@@ -97,6 +98,35 @@ const NAV_MOBILE = [
   { label: trKey('Compte'), href: '/app/account', icon: UserRound },
 ]
 
+// A renewal the card refused (webhooks/stripe): the credits wait for it, so it is said on every page
+// until it is settled.
+function PaymentLateBanner({ workspaceId, canPay }: { workspaceId: string; canPay: boolean }) {
+  const tr = useTr()
+  const [opening, setOpening] = useState(false)
+  const [error, setError] = useState(false)
+  const openPortal = async () => {
+    setOpening(true)
+    setError(false)
+    try {
+      const res = await fetch('/api/billing/portal', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ workspaceId }) })
+      const { url } = await res.json()
+      if (!res.ok || !url) throw new Error('portal')
+      window.location.href = url
+    } catch {
+      setError(true)
+      setOpening(false)
+    }
+  }
+  return (
+    <div role="alert" className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-rose-200 bg-rose-50 px-4 py-2.5 text-sm text-rose-900 sm:px-6">
+      <AlertCircle className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
+      <p className="min-w-[14rem] flex-1">{tr('Votre dernier paiement n’est pas passé. Mettez à jour votre carte pour recevoir vos crédits.')}</p>
+      {canPay && <button type="button" onClick={() => void openPortal()} disabled={opening} className="min-h-11 font-semibold underline underline-offset-2 disabled:opacity-60">{opening ? tr('Ouverture…') : tr('Mettre à jour ma carte')}</button>}
+      {error && <p className="w-full">{tr('Le portail de facturation est momentanément indisponible. Réessayez dans un instant.')}</p>}
+    </div>
+  )
+}
+
 // The page arrives from the server as a lazy node. Placed directly under a DOM element, React
 // sometimes replayed that element while hydrating and gave up on the server's HTML (error #418,
 // about one load in ten); a component in between is replayed instead, without harm.
@@ -105,17 +135,18 @@ function PageContent({ children }: { children: React.ReactNode }) {
 }
 
 interface WorkspaceSummary {
-  workspaceId:      string
-  plan:             string
-  creditsRemaining: number
-  isSuperuser:      boolean
-}
-
-interface InitialWorkspace {
   workspaceId: string
   plan: string
   creditsRemaining: number
+  /** One billing period's: a month, or a year. */
+  creditsPerMonth: number
+  subscriptionStatus: string
+  renewalDate: Date | string | null
+  role: string
   isSuperuser: boolean
+}
+
+interface InitialWorkspace extends WorkspaceSummary {
   name?: string | null
   email?: string | null
 }
@@ -145,10 +176,14 @@ export default function AppLayoutClient({
       .then(d => {
         if (cancelled) return
         setWs({
-          workspaceId:      d.workspaceId,
-          plan:             d.plan ?? 'FREE',
-          creditsRemaining: d.creditsRemaining ?? 0,
-          isSuperuser:      !!d.isSuperuser,
+          workspaceId:        d.workspaceId,
+          plan:               d.plan ?? 'FREE',
+          creditsRemaining:   d.creditsRemaining ?? 0,
+          creditsPerMonth:    d.creditsPerMonth ?? 0,
+          subscriptionStatus: d.subscriptionStatus ?? 'active',
+          renewalDate:        d.renewalDate ?? null,
+          role:               d.role ?? '',
+          isSuperuser:        !!d.isSuperuser,
         })
         identifyUser(userId, { email: userEmail, plan: d.plan, workspaceId: d.workspaceId })
       })
@@ -178,10 +213,15 @@ export default function AppLayoutClient({
 
   // Out of credits: a free account is offered the plans, a customer who already pays a top-up.
   const outOfCredits = ws?.creditsRemaining === 0
-  const paying = !!ws && ws.plan !== 'FREE'
+  const paying = !!ws && ws.plan !== 'FREE' && !ws.isSuperuser
+  const paymentLate = paying && ['past_due', 'unpaid'].includes(ws.subscriptionStatus)
+  // Said while there is still time to top up, to those whose credits come back on a date.
+  const renewal = ws?.renewalDate ? new Date(ws.renewalDate).toLocaleDateString(tr.intl, { day: 'numeric', month: 'long', year: 'numeric' }) : ''
+  const runningLow = paying && !paymentLate && !outOfCredits && !!ws.renewalDate && ws.creditsRemaining <= ws.creditsPerMonth * 0.1
 
   return (
     <div className="min-h-screen bg-as-cream text-as-ink flex">
+      <SkipLink />
       {/* Sidebar */}
       <aside className="sticky top-0 hidden h-screen w-[210px] shrink-0 flex-col border-r border-as-line bg-white lg:flex">
         <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, site public')} className="flex items-center h-16 px-5 border-b border-as-line">
@@ -253,13 +293,20 @@ export default function AppLayoutClient({
         {/* No fixed header to account for here (unlike the marketing Nav) — this layout is a
             plain flex column, so the banners just push `main` down normally. */}
         {!emailVerified && <VerifyReminderBanner />}
+        {paymentLate && <PaymentLateBanner workspaceId={ws.workspaceId} canPay={['OWNER', 'ADMIN'].includes(ws.role)} />}
+        {runningLow && (
+          <div className="flex flex-wrap items-center gap-x-4 border-b border-as-line bg-white px-4 py-1 text-sm sm:px-6">
+            <p>{ws.creditsRemaining === 1 ? tr('Il vous reste 1 crédit jusqu’au {0}.', [renewal]) : tr('Il vous reste {0} crédits jusqu’au {1}.', [ws.creditsRemaining.toLocaleString(tr.intl), renewal])}</p>
+            <Link href="/app/billing?topup=1" className="inline-flex min-h-11 items-center font-semibold text-as-amber underline underline-offset-2 hover:text-as-ink">{tr('Recharger')}</Link>
+          </div>
+        )}
         <PromoBanner ctaHref="/app/billing" />
         {/* Below lg the window scrolls, not main (the layout is min-h-screen, not h-screen), so
             overflow-auto made main a scroll container that never scrolls and broke every sticky
             child (the editor's Generate button). overflow-x: clip still cuts wide content
             without making main a scroll container. The same at lg on « Créer », whose price stays
             in sight beside a long page. */}
-        <main className={cn('flex-1 min-w-0 overflow-x-clip pb-16 lg:pb-0', !pathname?.startsWith('/app/create') && 'lg:overflow-auto')}><PageContent>{children}</PageContent></main>
+        <main id="contenu" className={cn('flex-1 min-w-0 overflow-x-clip pb-16 lg:pb-0', !pathname?.startsWith('/app/create') && 'lg:overflow-auto')}><PageContent>{children}</PageContent></main>
       </div>
 
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-16 bg-white border-t border-as-line flex">
@@ -269,8 +316,15 @@ export default function AppLayoutClient({
             <Link key={it.href} href={it.href}
               className={cn('flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors',
                 active ? 'text-as-amber' : 'text-as-muted')}>
-              <it.icon className="w-5 h-5" strokeWidth={1.75} />
-              <span className="text-[11px] font-medium">{tr(it.label)}</span>
+              <span className="relative">
+                <it.icon className="w-5 h-5" strokeWidth={1.75} aria-hidden />
+                {it.href === '/app/billing' && ws && !ws.isSuperuser && (
+                  <span aria-hidden className={cn('absolute -top-1.5 left-3.5 min-w-5 rounded-full border border-white px-1 text-center text-[11px] font-semibold leading-4 tabular-nums', outOfCredits ? 'bg-rose-700 text-white' : 'bg-as-ink text-as-cream')}>{ws.creditsRemaining.toLocaleString(tr.intl)}</span>
+                )}
+              </span>
+              <span className="text-[11px] font-medium">{tr(it.label)}
+                {it.href === '/app/billing' && ws && !ws.isSuperuser && <span className="sr-only">{', '}{tr('{0} crédit{1}', [ws.creditsRemaining.toLocaleString(tr.intl), ws.creditsRemaining === 1 ? '' : 's'])}</span>}
+              </span>
             </Link>
           )
         })}

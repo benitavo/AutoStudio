@@ -47,7 +47,7 @@ Pour les structures qui en ont un : un résultat constant, mais une manutention 
 
 ### Sur place, puis décor remplacé
 
-La troisième voie : photographier la voiture là où elle est, puis remplacer le décor par un décor unique pour tout le parc. Pas de manutention, pas de local immobilisé, une vitrine homogène quelle que soit la météo. C'est ce que fait VirtuAuto, et c'est ce que montre l'image en tête de ce guide. Voir notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
+La troisième voie : photographier la voiture là où elle est, puis remplacer le décor par un décor unique pour tout le parc. Pas de manutention, pas de local immobilisé, une vitrine homogène quelle que soit la météo. C'est ce que fait VirtuAuto, et c'est ce que montre l'image en tête de ce guide. Le [traitement par lot, le logo et la vidéo](/features) partent des mêmes photos. Voir notre guide pour [changer le fond d'une photo de voiture](/guides/changer-fond-photo-voiture).
 
 ![En haut, cinq photos d'un Nissan X-Trail dans un hall d'exposition, en bas les cinq mêmes vues dans le décor Studio noir](/examples/x-trail/serie-avant-apres.webp "Une voiture, cinq vues extérieures traitées en une fois : en haut les photos (centre commercial au Japon, passants floutés), en bas les rendus VirtuAuto, tous dans le même décor Studio noir. Photos : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 

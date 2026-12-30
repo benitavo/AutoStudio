@@ -39,7 +39,7 @@ Es lo que más se ve. Tres opciones:
 - **Un fondo único de estudio o showroom**, aplicado a todas las fotos exteriores.
 - **Un fondo por familia de vehículos**: por ejemplo, uno luminoso para el stock del día a día y otro más oscuro para los premium. Nunca un fondo distinto por coche.
 
-Con VirtuAuto puedes usar uno de los cuatro fondos (Showroom luminoso, Estudio negro, Estudio blanco, Showroom nocturno) o subir una foto de tu exposición o de tu taller como fondo propio. Queda guardado, así que el siguiente coche va al mismo sitio. La imagen de arriba es un render real en el fondo Showroom luminoso, a partir de una foto de ejemplo tomada en una campa.
+Con VirtuAuto puedes usar uno de los doce fondos (entre ellos, Showroom luminoso, Estudio negro, Estudio blanco y Showroom nocturno) o subir una foto de tu exposición o de tu taller como fondo propio. Queda guardado, así que el siguiente coche va al mismo sitio. La imagen de arriba es un render real en el fondo Showroom luminoso, a partir de una foto de ejemplo tomada en una campa.
 
 ### 2. Los mismos ángulos
 

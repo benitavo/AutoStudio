@@ -1,6 +1,6 @@
 ---
 title: "Vídeo de presentación de un coche: imágenes, guion y voz"
-description: "Convierte las fotos de un coche en un reportaje de 20 a 35 segundos: una frase por imagen, dicha por una voz, exterior e interior, vertical, cuadrado u horizontal."
+description: "Convierte las fotos de un coche en un reportaje de 15 a 60 segundos: una frase por imagen, dicha por una voz, exterior e interior, vertical, cuadrado u horizontal."
 slug: video-presentacion-coche-voz
 ref: presentation-video
 date: 2026-12-28
@@ -23,7 +23,7 @@ Hay otro camino: partir de las fotos que ya has hecho. Es lo que hace el **víde
 
 ## Qué contiene el vídeo
 
-Dura de 20 a 35 segundos. Las imágenes del coche se suceden como en una prueba: el 3/4 delantero para presentarlo, el frontal, el perfil, la trasera y después el habitáculo. Sobre cada imagen aparece una frase y una voz la dice; la imagen cambia cuando termina la frase.
+Dura de 15 a 60 segundos, según la duración que elijas. Las imágenes del coche se suceden como en una prueba: el 3/4 delantero para presentarlo, el frontal, el perfil, la trasera y después el habitáculo. Sobre cada imagen aparece una frase y una voz la dice; la imagen cambia cuando termina la frase.
 
 - **La cámara** se acerca al frontal, se desliza a lo largo del perfil, entra en el habitáculo y retrocede un poco en el maletero. El coche siempre se ve entero.
 - **Música** incluida y libre de derechos, que puedes quitar para poner la tuya.
@@ -95,7 +95,7 @@ Y, como con las fotos, indica en el anuncio que el fondo se ha generado con IA.
 No. El vídeo se hace con tus renders y tus fotos del interior. Basta una imagen; diez dan la vuelta completa, habitáculo incluido.
 
 **¿Se puede elegir la voz?**
-Hoy hay una sola voz, con el tono de un reportaje de coches. Tú decides si la usas, y sigue el idioma de tu texto.
+Sí: tres voces de hombre y tres de mujer, del tono de reportaje a uno más ligero. Tú decides si añades una voz, y sigue el idioma de tu texto.
 
 **¿Son exactas las características propuestas?**
 Siguen el motor que indicas, o toda la gama si no indicas ninguno, y hay que revisarlas. Corrígelas en el guion antes de crear el vídeo: cada frase se puede cambiar hasta entonces.

@@ -35,7 +35,9 @@ async function main() {
 
   const stripe = getStripe()
   const known = new Map<string, unknown>()
+  const gone = `sub_gone_${Date.now()}`
   stripe.subscriptions.retrieve = (async (id: string) => {
+    if (id === gone) throw Object.assign(new Error('No such subscription'), { code: 'resource_missing' })
     if (!known.has(id)) throw new Error(`lecture inattendue de l'abonnement ${id}`)
     return known.get(id)
   }) as unknown as typeof stripe.subscriptions.retrieve
@@ -109,6 +111,25 @@ async function main() {
       assert.ok(once.monthlyCredits > 0)
       assert.equal(await send('invoice.paid', invoice(own.id)), 200)
       assert.deepEqual(await state(), once)
+    })
+    await check('VirtuAuto, renouvellement : crédits posés à la facture payée, pas avant', async () => {
+      const spent = await db.workspace.update({ where: { id: workspaceId }, data: { monthlyCredits: 2 } })
+      const renewed = { ...own, items: { data: [{ ...own.items.data[0], current_period_end: Math.floor(stamp / 1000) + 60 * 86400 }] } }
+      known.set(own.id, { ...renewed, latest_invoice: { status: 'draft' } })
+      assert.equal(await send('customer.subscription.updated', renewed), 200)
+      assert.equal((await state()).monthlyCredits, spent.monthlyCredits)
+      known.set(own.id, { ...renewed, latest_invoice: { status: 'paid' } })
+      assert.equal(await send('invoice.paid', { ...invoice(own.id), billing_reason: 'subscription_cycle' }), 200)
+      const after = await state()
+      assert.ok(after.monthlyCredits > spent.monthlyCredits)
+      assert.equal(await send('customer.subscription.updated', renewed), 200)
+      assert.deepEqual(await state(), after)
+    })
+    await check('abonnement inconnu de Stripe : 200 (sinon Stripe relance pendant des jours), rien ne change', async () => {
+      const before = await state()
+      assert.equal(await send('invoice.paid', invoice(gone)), 200)
+      assert.equal(await send('invoice.payment_failed', invoice(gone)), 200)
+      assert.deepEqual(await state(), before)
     })
     await check('VirtuAuto, ancien abonnement remplacé qui se termine : la formule reste', async () => {
       const before = await state()

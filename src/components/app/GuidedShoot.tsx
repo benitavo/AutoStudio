@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, Camera, Check, Loader2, RotateCcw, Smartphone, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { useTr } from '@/i18n/tr'
+import { useDialog } from '@/lib/use-dialog'
 import { trKey } from '@/i18n/tr-core'
 import { validatePhotoFile } from '@/lib/photo-file'
 import { guidedFileName, interiorFileName } from '@/lib/car-view'
@@ -60,8 +61,8 @@ const REVIEW_WARNING: Partial<Record<HoldAdvice, string>> = {
   'rotation-locked': trKey('Photo couchée : mieux vaut la reprendre.'),
 }
 
-const PRIMARY = 'min-h-12 px-5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50'
-const SECONDARY = 'min-h-12 px-5 rounded-xl border border-white/30 hover:border-white/60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2'
+const PRIMARY = 'min-h-12 px-5 rounded-card bg-as-action hover:bg-as-action-hover text-as-ink text-sm font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50'
+const SECONDARY = 'min-h-12 px-5 rounded-card border border-white/30 hover:border-white/60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2'
 
 function Outline({ step, className }: { step: Step; className?: string }) {
   const { shot } = step
@@ -217,13 +218,9 @@ export function GuidedShoot({ initialParts, onDone }: { initialParts: readonly S
   useEffect(() => {
     closed.current = false
     const made = urls.current
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    dialogRef.current?.focus()
     return () => {
       closed.current = true
       stopCamera()
-      document.body.style.overflow = overflow
       made.forEach(u => URL.revokeObjectURL(u))
       made.clear()
     }
@@ -313,11 +310,7 @@ export function GuidedShoot({ initialParts, onDone }: { initialParts: readonly S
     onDone(shots.flatMap(s => (s ? [s.file] : [])))
   }, [onDone, shots])
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') finish() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [finish])
+  useDialog(dialogRef, finish)
 
   const inside = step.part === 'interior'
   const warning = draft?.advice ? (inside && INTERIOR_WARNING[draft.advice]) || REVIEW_WARNING[draft.advice] : undefined
@@ -339,7 +332,7 @@ export function GuidedShoot({ initialParts, onDone }: { initialParts: readonly S
             <h2 className="font-display font-bold text-3xl leading-none">
               {phase === 'intro' ? tr('Toute la voiture, dehors et dedans') : tr('{0} photo{1} sur {2}', [count, count > 1 ? 's' : '', walk.length])}
             </h2>
-            <button type="button" onClick={finish} aria-label={tr('Fermer')} className="-mt-2 -mr-2 grid place-items-center w-11 h-11 shrink-0 rounded-lg hover:bg-white/10"><X className="w-5 h-5" /></button>
+            <button type="button" onClick={finish} aria-label={tr('Fermer')} className="-mt-2 -mr-2 grid place-items-center w-11 h-11 shrink-0 rounded-card hover:bg-white/10"><X className="w-5 h-5" /></button>
           </div>
 
           {phase === 'intro' ? (
@@ -355,14 +348,14 @@ export function GuidedShoot({ initialParts, onDone }: { initialParts: readonly S
                   return (
                     <button
                       key={part.id} type="button" role="checkbox" aria-checked={on} aria-label={tr(part.label)} onClick={() => togglePart(part.id)}
-                      className={cn('w-full rounded-xl border-2 p-3.5 text-left transition-colors', on ? 'border-as-action' : 'border-white/20')}
+                      className={cn('w-full rounded-card border-2 p-3.5 text-left transition-colors', on ? 'border-as-action' : 'border-white/20')}
                     >
                       <span className="flex items-start gap-3">
                         <span className="flex-1 min-w-0">
                           <span className="block font-display font-bold text-xl leading-tight">{tr(part.label)}</span>
                           <span className="mt-1 block text-[13px] leading-snug text-white/75">{tr(part.about)}</span>
                         </span>
-                        <span className={cn('grid place-items-center w-6 h-6 shrink-0 rounded-md border-2', on ? 'border-as-action bg-as-action text-as-ink' : 'border-white/40')}>{on && <Check className="w-4 h-4" strokeWidth={3} />}</span>
+                        <span className={cn('grid place-items-center w-6 h-6 shrink-0 rounded-card border-2', on ? 'border-as-action bg-as-action text-as-ink' : 'border-white/40')}>{on && <Check className="w-4 h-4" strokeWidth={3} />}</span>
                       </span>
                       <span className={cn('mt-2.5 grid grid-cols-7 gap-1.5', !on && 'opacity-40')}>
                         {STEPS.filter(s => s.part === part.id).map(s => <Outline key={s.shot.id} step={s} className="w-full" />)}
@@ -425,7 +418,7 @@ export function GuidedShoot({ initialParts, onDone }: { initialParts: readonly S
                 <Outline step={step} className="absolute inset-0 w-full h-full" />
                 {hold && advice !== 'rotation-locked' && <TiltGauge hold={hold} good={advice === 'good'} range={tiltRange} />}
                 {advice && (
-                  <p role="status" data-advice={advice} className={cn('absolute top-2 inset-x-2 mx-auto w-fit max-w-full flex items-center gap-2 rounded-lg px-3 py-1.5 text-[13px] leading-snug font-semibold', advice === 'good' ? 'bg-emerald-700 text-white' : 'bg-as-action text-as-ink')}>
+                  <p role="status" data-advice={advice} className={cn('absolute top-2 inset-x-2 mx-auto w-fit max-w-full flex items-center gap-2 rounded-card px-3 py-1.5 text-[13px] leading-snug font-semibold', advice === 'good' ? 'bg-emerald-700 text-white' : 'bg-as-action text-as-ink')}>
                     <HeightIcon className="w-4 h-4 shrink-0" aria-hidden />{tr((inside && INTERIOR_ADVICE[advice]) || ADVICE[advice])}
                   </p>
                 )}
@@ -440,7 +433,7 @@ export function GuidedShoot({ initialParts, onDone }: { initialParts: readonly S
                 <p className="text-xs text-as-sand">{tr(PARTS.find(p => p.id === step.part)!.label)} · {tr('Photo {0} sur {1}', [place, walk.length])}</p>
                 <h2 className="font-display font-bold text-xl leading-tight">{label}</h2>
               </div>
-              <button type="button" onClick={finish} aria-label={tr('Fermer')} className="-mt-1 -mr-2 grid place-items-center w-11 h-11 shrink-0 rounded-lg hover:bg-white/10"><X className="w-5 h-5" /></button>
+              <button type="button" onClick={finish} aria-label={tr('Fermer')} className="-mt-1 -mr-2 grid place-items-center w-11 h-11 shrink-0 rounded-card hover:bg-white/10"><X className="w-5 h-5" /></button>
             </div>
 
             {/* The whole part at a glance; on its side the phone has no room for it. */}

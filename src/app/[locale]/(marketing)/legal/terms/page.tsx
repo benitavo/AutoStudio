@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
 import German from '../_de/terms'
 import Link from 'next/link'
@@ -16,6 +17,7 @@ export const generateMetadata = legalMetadata('/legal/terms', {
 })
 
 export default async function TermsPage({ params }: LegalParams) {
+  setRequestLocale((await params).locale)
   if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Conditions générales d'utilisation et de vente" updated="10 octobre 2026">

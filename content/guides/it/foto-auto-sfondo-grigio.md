@@ -59,7 +59,7 @@ Uno sfondo grigio medio sta in mezzo: abbastanza scuro da staccare le auto chiar
 
 ## Come ottenerlo con l'IA
 
-VirtuAuto propone quattro sfondi standard (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) e non uno studio grigio predefinito. Per ottenere un fondo grigio, la strada è lo **sfondo personale**: carichi la foto di uno spazio reale neutro (un muro grigio, un capannone in cemento, un angolo dell'officina) e VirtuAuto colloca l'auto in quello spazio, con luce, ombra a terra e riflessi coerenti. Lo sfondo viene conservato per le auto successive.
+VirtuAuto propone dodici sfondi standard (tra cui Showroom luminoso, Studio nero, Studio bianco e Showroom serale) e non uno studio grigio predefinito. Per ottenere un fondo grigio, la strada è lo **sfondo personale**: carichi la foto di uno spazio reale neutro (un muro grigio, un capannone in cemento, un angolo dell'officina) e VirtuAuto colloca l'auto in quello spazio, con luce, ombra a terra e riflessi coerenti. Lo sfondo viene conservato per le auto successive.
 
 L'auto resta identica: cambia solo lo sfondo. Ogni rendering va riletto prima della pubblicazione, come spiegato nella guida per [verificare una foto auto modificata con l'IA](/it/guides/verificare-foto-auto-ia), e l'annuncio deve indicare che lo sfondo è generato.
 
@@ -80,7 +80,7 @@ Va bene per la maggior parte, ed è un buon compromesso per uno stock misto. Per
 Uno sfondo grigio o scuro, o uno showroom, che ne fa risaltare il volume meglio di un fondo bianco.
 
 **VirtuAuto ha uno sfondo grigio?**
-Non tra i quattro sfondi standard. Puoi ottenerlo caricando come sfondo personale la foto di uno spazio reale neutro, per esempio un muro grigio o un capannone.
+Non tra i dodici sfondi standard. Puoi ottenerlo caricando come sfondo personale la foto di uno spazio reale neutro, per esempio un muro grigio o un capannone.
 
 ---
 

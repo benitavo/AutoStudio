@@ -45,6 +45,7 @@ export async function RootDocument({ locale, publicTexts = false, children }: { 
   const messages = publicTexts ? Object.fromEntries(PUBLIC_KEYS.flatMap(k => (k in all ? [[k, all[k]]] : []))) : all
   return (
     <html lang={locale} className={`${inter.variable} ${archivo.variable}`} suppressHydrationWarning>
+      {/* eslint-disable-next-line @next/next/no-head-element -- the App Router document, not a page */}
       <head>
         {/* Both before anything hydrates: a stale-deploy chunk error reloads the page once, and
             a browser translator no longer crashes React (see each component). */}

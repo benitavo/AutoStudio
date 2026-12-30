@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
 import { trKey } from '@/i18n/tr-core'
@@ -102,6 +103,7 @@ function formatDate(iso: string, intl: string) {
 }
 
 export default async function ChangelogPage({ params }: { params: EditionParams }) {
+  setRequestLocale((await params).locale)
   const tr = await editionTr(params)
   return (
     <PageIntro title={tr('Les nouveautés de VirtuAuto.')} lead={tr("Ce qui a changé dans l'outil, des plus récentes aux plus anciennes.")}>

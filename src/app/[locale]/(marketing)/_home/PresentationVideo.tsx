@@ -24,7 +24,8 @@ const PHOTOS = [
   { file: '6-console-centrale', alt: trKey('Photo d’origine de la console centrale') },
 ]
 
-export async function PresentationVideo({ videoCost, textCost }: { videoCost: number; textCost: number | null }) {
+/** needsPaidCredits: the month's free credits don't pay for one, which the price line then says. */
+export async function PresentationVideo({ videoCost, textCost, needsPaidCredits }: { videoCost: number; textCost: number | null; needsPaidCredits: boolean }) {
   const tr = await getTr()
   const steps = [
     { title: tr('Choisissez les images'), body: tr('De 1 à 10 images de la même voiture : l’extérieur dans un seul décor, l’intérieur tel que vous l’avez photographié. VirtuAuto les range dans l’ordre d’un essai, que vous pouvez changer.') },
@@ -40,7 +41,7 @@ export async function PresentationVideo({ videoCost, textCost }: { videoCost: nu
           {textCost != null ? tr('Vos photos deviennent une vidéo d’annonce, avec une voix.') : tr('Vos photos deviennent une vidéo d’annonce.')}
         </h2>
         <p className="mt-4 max-w-[38em] text-base text-as-cream/80 md:text-xl">
-          {fr(tr('Un petit reportage de 20 à 35 secondes, vertical, carré ou en paysage, prêt pour vos annonces et vos réseaux. Sans tournage ni montage.'))}
+          {fr(tr('Un petit reportage de 15 à 60 secondes, au choix, vertical, carré ou en paysage, prêt pour vos annonces et vos réseaux. Sans tournage ni montage.'))}
         </p>
 
         <div className="mt-10 grid grid-cols-1 items-center gap-y-6 lg:mt-14 lg:grid-cols-12 lg:gap-x-6">
@@ -99,6 +100,7 @@ export async function PresentationVideo({ videoCost, textCost }: { videoCost: nu
             {textCost != null
               ? fr(tr('Coût en crédits : {0} par vidéo, {1} de plus avec le texte et la voix. La musique est comprise.', [videoCost, textCost]))
               : fr(tr('Coût en crédits : {0} par vidéo. La musique est comprise.', [videoCost]))}
+            {needsPaidCredits && <> {tr('L’offre gratuite n’y suffit pas : il faut un pack ou un forfait.')}</>}
           </p>
         </div>
       </div>

@@ -37,7 +37,7 @@ Non sono in concorrenza. Ogni formato risponde a una domanda diversa.
 
 Una foto si carica in fretta, si ingrandisce e si confronta. In un elenco di risultati ottiene il clic. Senza una serie completa, nessun altro formato salva l'annuncio. Controlla la tua con la nostra [checklist dell'annuncio](/it/blog/checklist-annuncio-auto-usata).
 
-***Basta una foto per giudicare.** Caricala, scegli una delle quattro ambientazioni e guarda la tua auto con altri occhi. I primi render sono gratuiti.*
+***Basta una foto per giudicare.** Caricala, scegli uno dei dodici sfondi e guarda la tua auto con altri occhi. I primi render sono gratuiti.*
 
 ## Il video: emozione e ritmo
 

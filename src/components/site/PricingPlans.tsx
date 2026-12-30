@@ -8,6 +8,7 @@ import { carsFor, euros, PHOTOS_PER_CAR, plansFor, pricePerCar, pricePerRender, 
 import type { BillingInterval } from '@/lib/billing-interval'
 import type { PublicPlan } from '@/lib/public-pricing'
 import { useTr } from '@/i18n/tr'
+import { fr } from '@/lib/typo'
 import { Check } from './Section'
 
 // The plans side by side, as Florelis' plan cards: white cards on the cream, near-square corners;
@@ -70,7 +71,7 @@ export function PricingPlans({
                 <p className="mt-1 text-xs font-semibold text-as-amber">{tr.locale === 'fr' ? plan.promoLabel : tr('Offre de lancement')}</p>
               )}
               {shownAt.billedYearly !== undefined && (
-                <p className="mt-1 text-xs text-as-muted tabular-nums">{tr('{0} facturés une fois par an', [money(shownAt.billedYearly)])}</p>
+                <p className="mt-1.5 text-lg font-semibold leading-snug tabular-nums text-as-ink">{tr('{0} payés en une fois', [money(shownAt.billedYearly)])}</p>
               )}
               <div className="mt-4 rounded-img bg-as-cream px-3 py-3 text-as-ink">
                 {perCar > 0 ? (
@@ -98,11 +99,12 @@ export function PricingPlans({
               </p>
               <ul className="mt-5 flex flex-1 flex-col gap-2.5 border-t border-as-line pt-5 text-sm text-as-ink">
                 {plan.features.map(f => (
-                  <li key={f} className="flex gap-2.5"><Check />{tr(f)}</li>
+                  <li key={f.text} className={f.notIncluded ? 'text-as-muted' : 'flex gap-2.5'}>{!f.notIncluded && <Check />}{tr(f.text, f.args)}</li>
                 ))}
               </ul>
               <TrackedLink
-                href={plan.href}
+                // The interval on screen follows the visitor to the sign-up, then to the payment.
+                href={plan.price > 0 ? `${plan.href}&interval=${shownAt.interval}` : plan.href}
                 ctaId={`${ctaPrefix}_${plan.id.toLowerCase()}`}
                 label={plan.cta}
                 location={location}
@@ -114,7 +116,12 @@ export function PricingPlans({
           )
         })}
       </div>
-      <p className="mt-5 text-sm text-as-muted">
+      {yearly && (
+        <p className="mt-5 max-w-[60em] text-as-ink">
+          {fr(tr('Au mois : sans engagement, résiliable à tout moment. À l’année : payée en une fois, non remboursée une fois commencée ; vous arrêtez le renouvellement quand vous voulez.'))}
+        </p>
+      )}
+      <p className="mt-3 text-sm text-as-muted">
         {tr('Prix par voiture calculé pour {0} photos par voiture, quand tous les crédits du forfait sont utilisés.', [PHOTOS_PER_CAR])}
       </p>
     </>

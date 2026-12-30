@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { expect, test, type Page } from '@playwright/test'
-import { creditsOf, deleteAccount, query, refuseCookies, resetSignupLimit, tokenFor } from './helpers'
+import { creditsOf, deleteAccount, query, refuseCookies, resetSignupLimit, tokenFor, ready } from './helpers'
 
 // A dealer's whole journey, in order, on a fresh account: sign-up from the pricing page, the
 // workspace, a real render (E2E_RENDER=1 only: it calls Gemini), the email link, a photo without
@@ -202,8 +202,10 @@ test('kit de marque : le nom et le logo sont enregistrés', async () => {
 })
 
 test('déconnexion : l’espace renvoie vers la connexion, qui ramène à la page demandée', async () => {
+  await ready(page)
   await page.getByRole('button', { name: 'Déconnexion' }).click()
   await expect(page).toHaveURL(/\/signin/)
+  await ready(page)
   await page.goto('/app/library')
   await expect(page).toHaveURL(/\/signin\?callbackUrl=/)
   await page.getByLabel('Email').fill(email)
@@ -213,8 +215,10 @@ test('déconnexion : l’espace renvoie vers la connexion, qui ramène à la pag
 })
 
 test('mot de passe oublié : lien reçu, nouveau mot de passe, connexion', async () => {
+  await ready(page)
   await page.getByRole('button', { name: 'Déconnexion' }).click()
   await expect(page).toHaveURL(/\/signin/)
+  await ready(page)
   await page.goto('/forgot-password')
   await page.getByLabel('Email').fill(email)
   await page.getByRole('button', { name: /Envoyer le lien/ }).click()
@@ -229,8 +233,10 @@ test('mot de passe oublié : lien reçu, nouveau mot de passe, connexion', async
   await expect(page).toHaveURL(/\/app/, { timeout: 15_000 })
 
   // The old one is refused, the new one works again.
+  await ready(page)
   await page.getByRole('button', { name: 'Déconnexion' }).click()
   await expect(page).toHaveURL(/\/signin/)
+  await ready(page)
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mot de passe', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Se connecter' }).click()

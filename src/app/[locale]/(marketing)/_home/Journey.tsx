@@ -28,7 +28,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
       title: tr('Photographiez'),
       body: tr('Votre téléphone vous guide, angle par angle.'),
       picture: (
-        <Picture src="/features/photo-guidee.webp" alt={tr('Écran des photos guidées : le gabarit d’une voiture vue de trois quarts avant, posé sur une citadine grise')}>
+        <Picture src="/features/photo-guidee.webp" width={1100} alt={tr('Écran des photos guidées : le gabarit d’une voiture vue de trois quarts avant, posé sur une citadine grise')}>
           <svg viewBox="0 0 400 300" aria-hidden className="absolute inset-0 h-full w-full" fill="none" stroke="#fff" strokeWidth={5} strokeLinejoin="round">
             <path d={OUTLINES.front34.body} />
           </svg>
@@ -41,6 +41,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
       picture: (
         <Picture
           src="/features/generation.webp"
+          width={1600}
           alt={tr('Un coupé gris : à gauche la photo prise sur un parc, à droite le rendu VirtuAuto dans le showroom du soir')}
         />
       ),
@@ -52,6 +53,8 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
         // Close on the corner: at this size the logo would not be seen on the whole render.
         <Picture
           src="/features/votre-fond-logo.webp"
+          width={1600}
+          zoom={2}
           alt={tr('Rendu : le coupé garé dans le showroom importé, avec le logo « Votre garage » en bas à droite')}
           className="origin-bottom-right scale-[2]"
         />
@@ -139,11 +142,13 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
 /** The video's box as a phone: a thick dark case and a thin light edge, nothing more. */
 const PHONE = 'rounded-[2.25rem] bg-as-night p-2.5 ring-1 ring-as-cream/30 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] [&_video]:rounded-[1.75rem] [&_video]:ring-0'
 
-function Picture({ src, alt, className, children }: { src: string; alt: string; className?: string; children?: ReactNode }) {
+/** width: the file's own, when it also exists 800 px wide (<name>-800.webp). zoom: how much its class enlarges it.
+ *  A phone's 20rem card is announced at 15rem, so that at 3 pixels per point it takes the small file (see Hero). */
+function Picture({ src, width, zoom = 1, alt, className, children }: { src: string; width?: number; zoom?: number; alt: string; className?: string; children?: ReactNode }) {
   return (
     <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-as-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={800} height={600} loading="lazy" decoding="async" className={cn('block h-full w-full object-cover', className)} />
+      <img src={src} srcSet={width ? `${src.replace('.webp', '-800.webp')} 800w, ${src} ${width}w` : undefined} sizes={width ? `(min-width: 1024px) ${25 * zoom}vw, ${15 * zoom}rem` : undefined} alt={alt} width={800} height={600} loading="lazy" decoding="async" className={cn('block h-full w-full object-cover', className)} />
       {children}
     </div>
   )

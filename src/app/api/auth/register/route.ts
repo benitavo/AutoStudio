@@ -9,6 +9,7 @@ import { sendVerificationEmail } from '@/lib/email'
 import crypto from 'crypto'
 import { SITE_URL } from '@/lib/site-config'
 import { normalizePhone } from '@/lib/phone'
+import { getTr } from '@/i18n/tr.server'
 
 /**
  * POST /api/auth/register
@@ -79,6 +80,7 @@ export async function POST(req: NextRequest) {
     }
 
     const passwordHash = await bcrypt.hash(password, 12)
+    const { locale } = await getTr()
 
     // ── Fresh account → create user + workspace + membership ─────────────
     // One transaction: a user row without its workspace would be an account that can sign in
@@ -90,6 +92,7 @@ export async function POST(req: NextRequest) {
           name:     name ?? email.split('@')[0],
           password: passwordHash,
           phone,
+          locale,
           // emailVerified reste null jusqu'à confirmation par email
         },
       })

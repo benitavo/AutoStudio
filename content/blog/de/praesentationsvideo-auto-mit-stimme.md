@@ -1,6 +1,6 @@
 ---
 title: "Präsentationsvideo fürs Auto: Bilder, Drehbuch und Stimme"
-description: "Aus Autofotos wird ein Beitrag von 20 bis 35 Sekunden: ein Satz pro Bild, gesprochen von einer Stimme, außen und innen, hochkant, quadratisch oder quer."
+description: "Aus Autofotos wird ein Beitrag von 15 bis 60 Sekunden: ein Satz pro Bild, gesprochen von einer Stimme, außen und innen, hochkant, quadratisch oder quer."
 slug: praesentationsvideo-auto-mit-stimme
 ref: presentation-video
 date: 2026-12-28
@@ -23,7 +23,7 @@ Es geht auch anders: mit den Fotos, die Sie schon haben. Genau das macht das **P
 
 ## Was das Video enthält
 
-Es dauert 20 bis 35 Sekunden. Die Bilder folgen einander wie in einem Fahrbericht: schräg von vorn, Front, Seite, Heck, dann der Innenraum. Zu jedem Bild erscheint ein Satz, den eine Stimme spricht; das Bild wechselt, wenn der Satz endet.
+Es dauert 15 bis 60 Sekunden, je nach der Länge, die Sie wählen. Die Bilder folgen einander wie in einem Fahrbericht: schräg von vorn, Front, Seite, Heck, dann der Innenraum. Zu jedem Bild erscheint ein Satz, den eine Stimme spricht; das Bild wechselt, wenn der Satz endet.
 
 - **Die Kamera** fährt auf die Front zu, gleitet an der Seite entlang, geht in den Innenraum und weicht am Kofferraum etwas zurück. Das Auto bleibt außen immer ganz im Bild.
 - **Musik**, enthalten und lizenzfrei. Sie können sie weglassen und Ihre eigene nehmen.
@@ -95,7 +95,7 @@ Weisen Sie wie bei Fotos im Inserat darauf hin, dass der Hintergrund mit KI gene
 Nein. Das Video entsteht aus Ihren Renderings und Innenraumfotos. Ein Bild genügt, zehn zeigen den ganzen Rundgang.
 
 **Kann ich die Stimme wählen?**
-Zurzeit gibt es eine Stimme im Ton einer Autosendung. Sie entscheiden, ob Sie sie verwenden, und sie folgt der Sprache Ihres Textes.
+Ja: drei Männer- und drei Frauenstimmen, vom Ton einer Autosendung bis zu einem leichteren. Sie entscheiden, ob Sie eine Stimme hinzufügen, und sie folgt der Sprache Ihres Textes.
 
 **Sind die vorgeschlagenen Daten korrekt?**
 Sie folgen dem angegebenen Motor oder der ganzen Baureihe, wenn Sie keinen nennen, und müssen geprüft werden. Bis zum Erstellen des Videos lässt sich jeder Satz ändern.

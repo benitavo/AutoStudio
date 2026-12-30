@@ -1,5 +1,6 @@
 ---
 title: "Gebrauchtwagenbestand: Standzeiten senken, ohne Preise zu verschleudern"
+meta_title: "Standzeiten von Gebrauchtwagen senken, ohne zu verschleudern"
 description: "Jeder Standtag kostet. Die konkreten Hebel, um Gebrauchtwagen schneller zu verkaufen: Zeit bis zum Inserat, Inseratsqualität, Alter des Bestands, schnelle Reaktion."
 slug: standzeiten-senken-gebrauchtwagen
 ref: stock-rotation

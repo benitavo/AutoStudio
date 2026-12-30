@@ -1,6 +1,9 @@
 // First: drops a localhost NEXTAUTH_URL on a deployment before Auth.js reads it.
 import '@/lib/auth-url-guard'
-import NextAuth from 'next-auth'
+import { cache } from 'react'
+import { cookies } from 'next/headers'
+import { redirect } from 'next/navigation'
+import NextAuth, { CredentialsSignin, type Session } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import GoogleProvider from 'next-auth/providers/google'
 import { PrismaAdapter } from '@auth/prisma-adapter'
@@ -8,14 +11,36 @@ import bcrypt from 'bcryptjs'
 import { db } from '@/lib/db'
 import { provisionWorkspace } from '@/lib/workspace'
 import { GOOGLE_SIGN_IN_ENABLED } from '@/lib/site-config'
+import { checkRateLimit, clientIp, HOUR, MINUTE } from '@/lib/rate-limit'
+import { getTr } from '@/i18n/tr.server'
 import { trackServerEvent } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
+
+/** Auth.js's session cookie, whole or in parts. */
+export const SESSION_COOKIE = /^(?:__Secure-)?authjs\.session-token(?:\.\d+)?$/
+
+/** Told apart from a wrong password by the sign-in form: signIn() answers `code: 'too_many_attempts'`. */
+class TooManyAttempts extends CredentialsSignin {
+  code = 'too_many_attempts'
+}
+
+// Guessing a password, on one account or from one connection. Every attempt counts, whether the
+// address has an account or not: the answer must not tell.
+async function mayAttempt(email: string, request: Request): Promise<boolean> {
+  try {
+    return await checkRateLimit(`signin:ip:${clientIp(request)}`, 50, HOUR)
+      && await checkRateLimit(`signin:email:${email}`, 10, 15 * MINUTE)
+  } catch (err) {
+    console.error('[auth] rate limit unavailable:', err)
+    return true
+  }
+}
 
 // Full NextAuth instance (Node.js runtime — uses bcrypt + Prisma directly in authorize()).
 // Lives outside app/api/auth/[...nextauth]/route.ts because Next's typed route handlers only
 // allow a route module to export GET/POST/etc — anything else (auth, signIn, signOut) fails
 // the build's route type-check. The route file just re-exports { GET, POST } from here.
-export const { handlers, auth, signIn, signOut } = NextAuth({
+const nextAuth = NextAuth({
   // Still JWT sessions (required — Credentials providers can't use database sessions). The
   // adapter below is only exercised by the Google provider: Auth.js's Credentials handling
   // never touches the adapter, authorize()'s return value goes straight into the JWT exactly
@@ -67,11 +92,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
        *      compatibility with existing accounts. These users can set a
        *      password later via account settings.
        */
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         const email    = (credentials?.email    as string | undefined)?.trim().toLowerCase()
         const password = (credentials?.password as string | undefined) ?? ''
 
         if (!email || !password) return null
+        if (!(await mayAttempt(email, request))) throw new TooManyAttempts()
 
         try {
           const user = await db.user.findUnique({
@@ -104,6 +130,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       // Runs on sign-in (user defined) and every subsequent request (user undef).
       if (user?.id) {
         token.id = user.id
+        // Not the token's own iat: Auth.js signs it anew at every visit, a stolen one included.
+        token.signedInAt = Date.now()
 
         const member = await db.workspaceMember.findFirst({
           where:   { userId: user.id },
@@ -118,7 +146,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     async session({ session, token }) {
       if (token.id)          session.user.id          = token.id
       if (token.workspaceId) session.user.workspaceId = token.workspaceId
-      return session
+      return Object.assign(session, { signedInAt: typeof token.signedInAt === 'number' ? token.signedInAt : 0 })
     },
   },
 
@@ -142,12 +170,13 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     // since this handler only ever runs for Google sign-ups in this app.
     async createUser({ user }) {
       if (!user.id) return
+      const locale = await getTr().then(tr => tr.locale).catch(() => 'fr')
       // A failure here doesn't block the sign-in: the dashboard provisions a missing workspace
       // on first visit (see provisionWorkspace).
       try {
         const [{ workspaceId, freeCredits }] = await Promise.all([
           provisionWorkspace(user.id, user.name ?? 'My Workspace'),
-          db.user.update({ where: { id: user.id }, data: { emailVerified: new Date() } }),
+          db.user.update({ where: { id: user.id }, data: { emailVerified: new Date(), locale } }),
         ])
 
         trackServerEvent(ANALYTICS_EVENTS.ACCOUNT_CREATED, {
@@ -174,7 +203,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       try {
         const existing = await db.user.findUnique({ where: { id: user.id }, select: { emailVerified: true } })
         if (!existing || existing.emailVerified) return
-        await db.user.update({ where: { id: user.id }, data: { emailVerified: new Date(), password: null } })
+        // Whoever is signed in with that password goes with it; this Google sign-in gets its token after.
+        const now = new Date()
+        await db.user.update({ where: { id: user.id }, data: { emailVerified: now, password: null, sessionsValidFrom: now } })
       } catch (err) {
         console.error('[auth] linkAccount verification update failed:', err)
       }
@@ -202,3 +233,33 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     },
   },
 })
+
+export const { handlers, signIn, signOut } = nextAuth
+
+const sessionsValidFrom = cache(async (userId: string) =>
+  (await db.user.findUnique({ where: { id: userId }, select: { sessionsValidFrom: true } }))?.sessionsValidFrom ?? null)
+
+/**
+ * The session of a page of the app or of an API route, refused when it is older than the account's
+ * last password reset (User.sessionsValidFrom). Checked here rather than in the jwt callback, which
+ * also runs for the public pages' header: those cost no query, and show nothing of the account.
+ */
+export async function auth(): Promise<Session | null> {
+  const session = await nextAuth.auth() as (Session & { signedInAt?: number }) | null
+  if (!session?.user?.id) return session
+  const from = await sessionsValidFrom(session.user.id)
+  // A token of before signedInAt existed counts as older.
+  if (!from || (session.signedInAt ?? 0) >= from.getTime()) return session
+
+  // The middleware only checks the signature: with this cookie left in place it would send the
+  // visitor from /signin back to /app, for ever. A page cannot write cookies: a route does it.
+  const jar = await cookies()
+  const stale = jar.getAll().filter(c => SESSION_COOKIE.test(c.name))
+  if (!stale.length) return null
+  try {
+    stale.forEach(c => jar.delete({ name: c.name, path: '/', secure: c.name.startsWith('__Secure-') }))
+  } catch {
+    redirect('/api/auth/expired')
+  }
+  return null
+}

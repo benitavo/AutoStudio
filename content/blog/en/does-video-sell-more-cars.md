@@ -80,4 +80,4 @@ No. The main photo still wins the click. Video convinces the person who clicked.
 
 ---
 
-*Your photos are enough to begin: VirtuAuto turns them into a [presentation video](/en/blog/car-presentation-video-with-voice) of 20 to 35 seconds, with text and voice if you want them. Your first photo renders are free, and no card is needed.*
+*Your photos are enough to begin: VirtuAuto turns them into a [presentation video](/en/blog/car-presentation-video-with-voice) of 15 to 60 seconds, with text and voice if you want them. Your first photo renders are free, and no card is needed.*

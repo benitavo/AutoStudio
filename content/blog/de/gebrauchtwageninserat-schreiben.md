@@ -1,5 +1,6 @@
 ---
 title: "Ein Gebrauchtwageninserat schreiben, das Anfragen bringt: die Vorlage"
+meta_title: "Gebrauchtwageninserat schreiben: Vorlage und Tipps"
 description: "Titel, erste Zeilen, Ausstattung, Historie, Mängel, Garantie: der Aufbau eines Gebrauchtwageninserats in der Reihenfolge der Käuferfragen, mit Vorlage zum Kopieren."
 slug: gebrauchtwageninserat-schreiben
 ref: listing-writing

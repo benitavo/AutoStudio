@@ -1,5 +1,6 @@
 ---
 title: "Fotos de anúncio de carrinha usada: o que um profissional quer ver"
+meta_title: "Fotos de anúncio de carrinha usada: o que mostrar"
 description: "Espaço de carga, divisória, portas laterais e traseiras, gancho, cabine: as fotografias que vendem uma carrinha ou um comercial ligeiro usado."
 slug: fotos-anuncio-carrinha-usada
 ref: van-listing

@@ -118,12 +118,13 @@ export async function POST(req: NextRequest) {
       }
       // A cover is no picture of the car for its buyers: it stays out of its sheet.
       if (cover !== true) vehicleId = ownPhoto.vehicleId
-      const imgRes = await fetch(address!)
-      const declaredLength = Number(imgRes.headers.get('content-length') ?? 0)
-      if (!imgRes.ok || declaredLength > MAX_UPLOAD_BYTES) {
+      // Nothing is paid yet: a storage that hangs must not hold the request to its last second.
+      const imgRes = await fetch(address!, { signal: AbortSignal.timeout(20_000) }).catch(() => null)
+      const declaredLength = Number(imgRes?.headers.get('content-length') ?? 0)
+      if (!imgRes?.ok || declaredLength > MAX_UPLOAD_BYTES) {
         return NextResponse.json({ error: 'Impossible de récupérer le rendu à retoucher.' }, { status: 400 })
       }
-      const buffer = Buffer.from(await imgRes.arrayBuffer())
+      const buffer = Buffer.from(await imgRes.arrayBuffer().catch(() => new ArrayBuffer(0)))
       const sniffed = buffer.length <= MAX_UPLOAD_BYTES ? sniffImageType(buffer) : null
       if (!sniffed) {
         return NextResponse.json({ error: 'Impossible de récupérer le rendu à retoucher.' }, { status: 400 })

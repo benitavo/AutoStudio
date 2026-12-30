@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createHash } from 'crypto'
 import { CONSENT_COOKIE_NAME, parseConsentCookie } from '@/lib/consent'
+import { getSessionOrDevBypass } from '@/lib/dev-auth'
+import { checkRateLimit, clientIp, HOUR } from '@/lib/rate-limit'
+import { getStripe } from '@/lib/stripe'
 
 // Bump periodically — Meta deprecates Graph API versions roughly two years after release.
 // Overridable via env so a version bump never needs a code change.
@@ -10,13 +13,29 @@ function hashForMatching(value: string): string {
   return createHash('sha256').update(value.trim().toLowerCase()).digest('hex')
 }
 
+/** The only events the site sends (src/lib/meta.ts): this public route forwards nothing else. */
+const EVENTS = ['CompleteRegistration', 'InitiateCheckout', 'Purchase']
+
 interface MetaCapiBody {
-  eventName: string
-  eventId: string
-  value?: number
-  currency?: string
-  email?: string
-  eventSourceUrl?: string
+  eventName?: unknown
+  eventId?: unknown
+  email?: unknown
+  eventSourceUrl?: unknown
+}
+
+const shortText = (value: unknown, max: number) => (typeof value === 'string' && value && value.length <= max ? value : undefined)
+
+/**
+ * What a purchase was worth, read from Stripe: a Purchase carries its Checkout session's id as its
+ * event id. Null when it is not a paid session of the signed-in customer. An amount sent by the
+ * browser is never repeated to Meta: anyone could write one.
+ */
+async function paidAmount(sessionId: string): Promise<{ value: number; currency: string } | null> {
+  const session = await getSessionOrDevBypass()
+  if (!session?.user?.id || !sessionId.startsWith('cs_')) return null
+  const checkout = await getStripe().checkout.sessions.retrieve(sessionId)
+  if (checkout.metadata?.userId !== session.user.id || checkout.payment_status !== 'paid') return null
+  return { value: (checkout.amount_total ?? 0) / 100, currency: (checkout.currency ?? 'eur').toUpperCase() }
 }
 
 // Consent-gated Meta Conversions API sender, called from the client's trackEvent()
@@ -42,33 +61,38 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, skipped: 'not-configured' })
     }
 
-    const body = await req.json() as MetaCapiBody
-    if (!body?.eventName || !body?.eventId) {
-      return NextResponse.json({ ok: false, error: 'eventName and eventId are required' }, { status: 400 })
+    const body = (await req.json().catch(() => null)) as MetaCapiBody | null
+    const eventName = EVENTS.find(name => name === body?.eventName)
+    const eventId = shortText(body?.eventId, 200)
+    if (!eventName || !eventId) {
+      return NextResponse.json({ ok: false, error: 'known eventName and eventId are required' }, { status: 400 })
     }
+    const ip = clientIp(req)
+    if (!(await checkRateLimit(`meta-capi:${ip}`, 60, HOUR))) return NextResponse.json({ ok: true, skipped: 'rate-limited' })
+
+    const amount = eventName === 'Purchase' ? await paidAmount(eventId) : null
+    if (eventName === 'Purchase' && !amount) return NextResponse.json({ ok: true, skipped: 'not-a-paid-purchase' })
 
     const userData: Record<string, unknown> = {}
-    if (body.email) userData.em = [hashForMatching(body.email)]
+    const email = shortText(body?.email, 254)
+    if (email) userData.em = [hashForMatching(email)]
     const fbp = req.cookies.get('_fbp')?.value
     const fbc = req.cookies.get('_fbc')?.value
     if (fbp) userData.fbp = fbp
     if (fbc) userData.fbc = fbc
-    const clientIp = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim()
-    if (clientIp) userData.client_ip_address = clientIp
+    if (ip !== 'unknown') userData.client_ip_address = ip
     const userAgent = req.headers.get('user-agent')
     if (userAgent) userData.client_user_agent = userAgent
 
     const payload = {
       data: [{
-        event_name: body.eventName,
-        event_id: body.eventId,
+        event_name: eventName,
+        event_id: eventId,
         event_time: Math.floor(Date.now() / 1000),
         action_source: 'website',
-        event_source_url: body.eventSourceUrl,
+        event_source_url: shortText(body?.eventSourceUrl, 2000),
         user_data: userData,
-        ...(body.value !== undefined
-          ? { custom_data: { value: body.value, currency: body.currency ?? 'EUR' } }
-          : {}),
+        ...(amount ? { custom_data: amount } : {}),
       }],
     }
 
@@ -78,6 +102,7 @@ export async function POST(req: NextRequest) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(5000),
       },
     )
 
@@ -105,8 +130,8 @@ export async function POST(req: NextRequest) {
         pixelId,
         graphVersion: GRAPH_VERSION,
         accessTokenPrefix: `${accessToken.slice(0, 8)}***`,
-        eventName: body.eventName,
-        eventId: body.eventId,
+        eventName,
+        eventId,
         status: graphRes.status,
       })
     }

@@ -50,6 +50,7 @@ const COLUMNS = [
       { href: '/legal/cookies', label: trKey('Cookies') },
       { href: '/legal/mentions', label: trKey('Mentions légales') },
       { href: '/legal/dpa', label: trKey('Sous-traitance (DPA)') },
+      { href: '/legal/sla', label: trKey('Engagement de service') },
     ],
   },
 ] as const satisfies readonly { title: string; links: readonly { href: string; label: string; frOnly?: boolean }[] }[]

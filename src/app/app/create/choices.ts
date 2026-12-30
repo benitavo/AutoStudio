@@ -35,5 +35,16 @@ export const GOALS: { id: Goal; label: string; about: string; sets: Partial<Choi
   { id: 'photos', label: trKey('Refaire mes photos'), about: trKey('Les photos seules, sans vidéo'), sets: { video: false, background: true } },
 ]
 
+/**
+ * What the page opens on, unless a project already begun says otherwise. A new account has fewer free
+ * credits than a film costs: it starts on the photos alone, which it can really make, the film one
+ * touch away. Null: the page's own default, a film.
+ */
+export function firstGoal(asked: unknown, account: { askedFilm: boolean; free: boolean; credits: number | null; filmCost: number }): Goal | null {
+  const explicit = GOALS.find(g => g.id === asked)
+  if (explicit) return explicit.id
+  return !account.askedFilm && account.free && account.credits !== null && account.credits < account.filmCost ? 'photos' : null
+}
+
 /** The parts of the page, to lead the dealer to the one that is missing something. */
 export type SectionId = 'photos' | 'background' | 'video' | 'car' | 'words' | 'pictures' | 'cover'

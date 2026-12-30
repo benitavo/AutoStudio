@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { Link } from '@/i18n/routing'
 import { trKey } from '@/i18n/tr-core'
@@ -31,6 +32,7 @@ const TOPICS = [
 ]
 
 export default async function HelpPage({ params }: { params: EditionParams }) {
+  setRequestLocale((await params).locale)
   const tr = await editionTr(params)
   const { renderCost, retouchCost, videoCost, presentationCost, presentationTextCost } = await getPublicPricing()
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
@@ -60,11 +62,11 @@ export default async function HelpPage({ params }: { params: EditionParams }) {
     },
     {
       q: tr('Combien de temps mes rendus restent-ils disponibles ?'),
-      a: tr('Un rendu jamais téléchargé est effacé au bout de 30 jours ; la photo d’origine reste dans votre bibliothèque. Téléchargez les rendus que vous gardez, un par un ou en un fichier zip.'),
+      a: tr('Un rendu jamais téléchargé est effacé au bout de 30 jours ; la photo d’origine reste dans « Mes rendus ». Téléchargez les rendus que vous gardez, un par un ou en un fichier zip.'),
     },
     {
       q: tr('Puis-je résilier à tout moment ?'),
-      a: tr('Oui, depuis la page Facturation de votre espace, sans engagement. La résiliation prend effet à la fin de la période déjà payée.'),
+      a: tr('Oui, depuis la page Abonnement de votre espace. Au mois, sans engagement ; une année commencée n’est pas remboursée. La résiliation prend effet à la fin de la période déjà payée.'),
     },
     {
       q: tr('Comment supprimer mon compte et mes données ?'),

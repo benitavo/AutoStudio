@@ -71,7 +71,7 @@ Ver [el protocolo de fotos para todo el equipo](/es/blog/protocolo-fotos-equipo-
 
 El comprador que hace clic en tu nombre ve tu stock completo. Si todos los coches tienen la misma portada (ángulo, fondo, encuadre), la página parece la de un profesional organizado. Ver [la identidad visual de los anuncios del concesionario](/es/blog/identidad-visual-anuncios-concesionario).
 
-Con VirtuAuto, las vistas exteriores de cada coche se colocan en el mismo fondo (uno de los cuatro o tu propio fondo), con el coche idéntico. Hasta 20 fotos por lote, descargadas en un solo archivo, que subes tú a coches.net y a los demás portales: VirtuAuto no publica en ninguna plataforma.
+Con VirtuAuto, las vistas exteriores de cada coche se colocan en el mismo fondo (uno de los doce o tu propio fondo), con el coche idéntico. Hasta 20 fotos por lote, descargadas en un solo archivo, que subes tú a coches.net y a los demás portales: VirtuAuto no publica en ninguna plataforma.
 
 > **Desde el terreno** Después de publicar, busca tu coche en coches.net como lo haría un comprador, con sus filtros, desde el móvil. Verás tu miniatura junto a las de la competencia y sabrás enseguida si destaca o se pierde.
 

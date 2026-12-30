@@ -76,7 +76,7 @@ export default function ForgotPasswordPage() {
           </div>
         </div>
 
-        {error && <p className="text-sm text-[#8A2A1C]">{error}</p>}
+        {error && <p role="alert" className="rounded-card border border-[#E9B7B0] bg-[#FDF1EF] px-4 py-3 text-sm text-[#8A2A1C]">{error}</p>}
 
         <button
           type="submit"
@@ -84,7 +84,7 @@ export default function ForgotPasswordPage() {
           className="btn btn-primary btn-lg mt-1 w-full disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading
-            ? <Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} />
+            ? <><Loader2 className="w-4 h-4 animate-spin" strokeWidth={2} aria-hidden="true" /> {tr('Envoi…')}</>
             : <><span>{tr('Envoyer le lien')}</span><ArrowRight className="w-4 h-4" strokeWidth={2.5} /></>
           }
         </button>

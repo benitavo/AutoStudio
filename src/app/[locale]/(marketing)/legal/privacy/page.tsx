@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import { legalMetadata, type LegalParams } from '@/components/legal/metadata'
 import German from '../_de/privacy'
 import { Link } from '@/i18n/routing'
@@ -16,6 +17,7 @@ export const generateMetadata = legalMetadata('/legal/privacy', {
 })
 
 export default async function PrivacyPage({ params }: LegalParams) {
+  setRequestLocale((await params).locale)
   if ((await params).locale === 'de') return <German />
   return (
     <LegalPageLayout title="Politique de confidentialité" updated="10 octobre 2026">

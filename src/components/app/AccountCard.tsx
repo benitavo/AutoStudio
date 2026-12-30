@@ -12,7 +12,7 @@ export function AccountCard({ name, email, plan, credits, cars, isSuperuser }: {
   const signOut = useSignOut()
   const row = 'inline-flex min-h-11 items-center gap-2 text-sm font-medium text-as-muted hover:text-as-ink'
   return (
-    <section aria-label={tr('Mon compte')} className="mt-6 rounded-2xl border border-as-line bg-white px-5 py-4 shadow-sm">
+    <section aria-label={tr('Mon compte')} className="mt-6 rounded-card border border-as-line bg-white px-5 py-4 shadow-sm">
       <dl className="grid gap-x-6 gap-y-2 py-1 text-sm sm:grid-cols-2">
         {([[tr('Nom'), name], [tr('E-mail'), email], [tr('Abonnement'), tr(PLAN_LABELS[plan] ?? plan)], [tr('Crédits restants'), credits === null ? tr('Illimités') : credits.toLocaleString(tr.intl)]] as const)
           .filter(([, value]) => value).map(([label, value]) => <div key={label}><dt className="text-as-muted">{label}</dt><dd className="break-words font-semibold text-as-ink">{value}</dd></div>)}

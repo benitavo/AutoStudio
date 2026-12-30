@@ -1,9 +1,12 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { getPublishedGuide, getPublishedGuides, guidePath, guideTranslations, relatedGuides, unpublishLinks, SITE_URL, type GuideArticle } from '@/lib/guides'
+import { getPublishedGuide, getPublishedGuides, guidePath, guideTranslations, unpublishLinks, SITE_URL, type GuideArticle } from '@/lib/guides'
+import { relatedArticles } from '@/lib/blog'
+import { jsonLd, ORGANIZATION } from '@/lib/seo'
 import { ArticleBody } from '@/components/blog/ArticleBody'
-import { ArticleCard, ArticleHeader, formatDate } from '@/components/site/Article'
+import { ArticleHeader, formatDate, RelatedArticles } from '@/components/site/Article'
 import { CtaBand } from '@/components/site/CtaBand'
 import { getTr } from '@/i18n/tr.server'
 import { absoluteUrl, alternatesFor, asLocale, OG_LOCALE } from '@/lib/content-seo'
@@ -42,6 +45,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function GuidePage({ params }: { params: Params }) {
   const { locale: rawLocale, slug } = await params
   const locale = asLocale(rawLocale)
+  setRequestLocale(locale)
   const guide = getPublishedGuide(slug, locale)
   if (!guide) {
     // A French guide asked for under another language (an old link): the French page.
@@ -53,7 +57,6 @@ export default async function GuidePage({ params }: { params: Params }) {
   const url = `${SITE_URL}${guidePath(guide)}`
   // Links to guides scheduled later read as plain text until their date.
   const segments = guide.segments.map(s => ('html' in s ? { ...s, html: unpublishLinks(s.html, locale) } : s))
-  const related = relatedGuides(guide)
 
   const articleLd = {
     '@context': 'https://schema.org',
@@ -64,7 +67,7 @@ export default async function GuidePage({ params }: { params: Params }) {
     datePublished: date,
     dateModified: date,
     author: { '@type': 'Person', name: auteur },
-    publisher: { '@type': 'Organization', name: 'VirtuAuto', url: SITE_URL },
+    publisher: ORGANIZATION,
     image: `${SITE_URL}${image}`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }
@@ -85,9 +88,9 @@ export default async function GuidePage({ params }: { params: Params }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
-      {faqLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
+      <script {...jsonLd(articleLd)} />
+      <script {...jsonLd(breadcrumbLd)} />
+      {faqLd && <script {...jsonLd(faqLd)} />}
 
       <article lang={locale} className="page-container max-w-3xl pb-20 pt-8">
         <ArticleHeader
@@ -104,26 +107,16 @@ export default async function GuidePage({ params }: { params: Params }) {
         </div>
       </article>
 
-      {related.length > 0 && (
-        <aside aria-labelledby="guides-lies" className="border-t border-as-line bg-as-surface py-16">
-          <div className="page-container">
-            <h2 id="guides-lies" className="font-display text-[1.875rem] font-extrabold text-ink">{tr('À lire aussi')}</h2>
-            <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-3">
-              {related.map(g => (
-                <li key={g.frontmatter.slug}>
-                  <ArticleCard
-                    href={`/guides/${g.frontmatter.slug}`}
-                    title={g.frontmatter.title}
-                    description={g.frontmatter.description}
-                    meta={tr('{0} min de lecture', [g.frontmatter.temps_lecture])}
-                    image={<Image src={g.frontmatter.image} alt={g.frontmatter.image_alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
-      )}
+      <RelatedArticles
+        title={tr('À lire aussi')}
+        items={relatedArticles(getPublishedGuides(locale), guide, g => g.frontmatter.categorie).map(({ frontmatter: g }) => ({
+          href: `/guides/${g.slug}`,
+          title: g.title,
+          description: g.description,
+          meta: tr('{0} min de lecture', [g.temps_lecture]),
+          image: <Image src={g.image} alt={g.image_alt} fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />,
+        }))}
+      />
 
       <CtaBand body={tr('Essayez sur vos propres photos : premiers rendus offerts, sans carte bancaire.')} location="guide_article" />
     </>

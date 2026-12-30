@@ -31,7 +31,11 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   const { locale } = await getTr()
   // An account made with Google gives its phone number once, before anything else.
-  const account = await db.user.findUnique({ where: { id: session.user.id }, select: { phone: true, createdAt: true } })
+  const account = await db.user.findUnique({ where: { id: session.user.id }, select: { phone: true, createdAt: true, locale: true } })
+  // The emails sent outside a visit (renewals, reminders) follow the language last used here.
+  if (account && account.locale !== locale) {
+    await db.user.update({ where: { id: session.user.id }, data: { locale } }).catch(err => console.error('[app] language not kept:', err))
+  }
   if (account && needsPhone(account)) return <RootDocument locale={locale}><PhoneGate /></RootDocument>
 
   return (

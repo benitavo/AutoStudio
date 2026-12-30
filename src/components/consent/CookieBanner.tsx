@@ -10,10 +10,11 @@ import { writtenPath } from '@/i18n/routing-config'
 
 // CNIL requires "refuse" to be exactly as easy and visually prominent as "accept" — no
 // dark pattern where accept is a bold brand-colored button and refuse is a faint link.
-// All three actions below share the same size/weight; only "Personnaliser" is visually
-// distinct (outline instead of solid), and it's still a full-size button, not a footnote.
-const PRIMARY_BUTTON = 'min-h-11 px-5 py-3 rounded-card bg-as-ink text-as-cream text-sm font-semibold hover:bg-[#2A2D32] transition-colors text-center'
+// Both share this one class, so they cannot drift apart. « Personnaliser » is a third choice of the
+// same height: outlined from sm, underlined text on a phone, where it is all there is room for.
+const PRIMARY_BUTTON = 'min-h-11 px-1.5 py-1 rounded-card bg-as-ink text-as-cream text-[13px] font-semibold leading-tight hover:bg-[#2A2D32] transition-colors text-center sm:px-5 sm:py-3 sm:text-sm'
 const OUTLINE_BUTTON = 'min-h-11 px-5 py-3 rounded-card border border-as-ink/20 text-as-ink text-sm font-semibold hover:bg-as-ink/[0.06] transition-colors text-center'
+const CUSTOMISE_BUTTON = 'order-last min-h-11 px-1 text-[13px] font-semibold text-as-ink underline underline-offset-2 transition-colors sm:order-none sm:rounded-card sm:border sm:border-as-ink/20 sm:px-5 sm:py-3 sm:text-sm sm:no-underline sm:hover:bg-as-ink/[0.06]'
 
 function CategoryToggle({ title, description, checked, onToggle }: {
   title: string
@@ -82,19 +83,16 @@ export function CookieBanner() {
       role="dialog"
       aria-modal="false"
       aria-label={tr('Préférences de cookies')}
-      className="fixed inset-x-0 bottom-0 z-[100] px-3 pb-3 sm:px-6 sm:pb-6"
+      className="fixed inset-x-0 bottom-0 z-[100] px-2 pb-2 sm:px-6 sm:pb-6"
     >
-      <div
-        className="mx-auto max-w-3xl rounded-card border border-as-line bg-as-surface shadow-card-hover p-4 sm:p-6"
-        style={{ paddingBottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
-      >
+      <div className="mx-auto max-h-[calc(100dvh-1rem)] max-w-3xl overflow-y-auto rounded-card border border-as-line bg-as-surface p-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-card-hover sm:p-6 sm:pb-[calc(1rem+env(safe-area-inset-bottom))]">
         {!showDetails ? (
           <>
-            {/* On a phone the full notice below took half the first screen (mobile audit,
-                2026-12-07): this short version keeps what consent needs (purposes, PostHog,
-                Meta and the transfer to Meta, a link to the full policy); the categories are
-                spelled out under « Personnaliser » and in the cookie policy. */}
-            <p className="sm:hidden text-sm text-as-muted leading-relaxed mb-3">{tr('Avec votre accord, nous utilisons des cookies de mesure d\'audience (PostHog) et marketing (Meta, avec transfert de données à Meta). Les cookies nécessaires restent toujours actifs.')}{' '}
+            {/* On a phone the banner covered the page's main button (360 × 640, 2026-12-30): this
+                short version keeps what consent needs (purposes, PostHog, Meta and the transfer to
+                Meta, a link to the full policy) in about 130 px; the categories are spelled out
+                under « Personnaliser » and in the cookie policy. */}
+            <p className="sm:hidden mb-2 text-[13px] leading-snug text-as-muted">{tr('Avec votre accord : mesure d’audience (PostHog) et publicité (Meta, données transférées à Meta).')}{' '}
               <Link href={writtenPath('/legal/cookies', tr.locale)} className="underline hover:text-as-ink">{tr('En savoir plus')}</Link>
             </p>
             <p className="hidden sm:block text-sm text-as-muted leading-relaxed mb-4">{tr('Nous utilisons des cookies nécessaires au fonctionnement de VirtuAuto et, avec votre consentement, des cookies de mesure d\'audience (PostHog) pour améliorer le site et des cookies marketing (Meta/Facebook) pour mesurer l\'efficacité de nos publicités ; ces derniers impliquent un transfert de données à Meta. Voir notre')}{' '}
@@ -102,11 +100,11 @@ export function CookieBanner() {
               <Link href={writtenPath('/legal/privacy', tr.locale)} className="underline hover:text-as-ink">{tr('politique de confidentialité')}</Link>
               .
             </p>
-            {/* Phone: refuse and accept side by side at the same size, « Personnaliser » full
-                width under them (two rows instead of three). From sm: one row of three. */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
+            {/* One row of three. On a phone refuse and accept keep the same width, and
+                « Personnaliser » takes what its text needs. */}
+            <div className="grid grid-cols-[1fr_1fr_auto] gap-2 sm:grid-cols-3 sm:gap-2.5">
               <button onClick={rejectAll} className={PRIMARY_BUTTON}>{tr('Tout refuser')}</button>
-              <button onClick={() => setShowDetails(true)} className={cn(OUTLINE_BUTTON, 'col-span-2 order-last sm:col-span-1 sm:order-none')}>{tr('Personnaliser')}</button>
+              <button onClick={() => setShowDetails(true)} className={CUSTOMISE_BUTTON}>{tr('Personnaliser')}</button>
               <button onClick={acceptAll} className={PRIMARY_BUTTON}>{tr('Tout accepter')}</button>
             </div>
           </>

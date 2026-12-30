@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import bcrypt from 'bcryptjs'
+import { SESSION_COOKIE } from '@/auth'
 import { db } from '@/lib/db'
 
 export async function POST(req: NextRequest) {
@@ -25,8 +27,13 @@ export async function POST(req: NextRequest) {
 
   const hash = await bcrypt.hash(password, 12)
   // The link was received at that address: it proves as much as the confirmation email does.
-  await db.user.update({ where: { id: user.id }, data: { password: hash, emailVerified: user.emailVerified ?? new Date() } })
+  // Whoever was signed in with the old password is signed out, on every device (auth.ts).
+  const now = new Date()
+  await db.user.update({ where: { id: user.id }, data: { password: hash, emailVerified: user.emailVerified ?? now, sessionsValidFrom: now } })
   await db.verificationToken.delete({ where: { identifier_token: { identifier: `reset:${email}`, token } } })
 
+  // This browser's too: the sign-in page would otherwise send it straight back to the app.
+  const jar = await cookies()
+  jar.getAll().filter(c => SESSION_COOKIE.test(c.name)).forEach(c => jar.delete({ name: c.name, path: '/', secure: c.name.startsWith('__Secure-') }))
   return NextResponse.json({ ok: true })
 }

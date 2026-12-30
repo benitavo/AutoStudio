@@ -80,4 +80,4 @@ Nein. Das Titelbild holt weiterhin den Klick. Das Video überzeugt danach.
 
 ---
 
-*Ihre Fotos genügen für den Anfang: VirtuAuto macht daraus ein [Präsentationsvideo](/de/blog/praesentationsvideo-auto-mit-stimme) von 20 bis 35 Sekunden, auf Wunsch mit Text und Stimme. Die ersten Foto-Renderings sind kostenlos, ohne Kreditkarte.*
+*Ihre Fotos genügen für den Anfang: VirtuAuto macht daraus ein [Präsentationsvideo](/de/blog/praesentationsvideo-auto-mit-stimme) von 15 bis 60 Sekunden, auf Wunsch mit Text und Stimme. Die ersten Foto-Renderings sind kostenlos, ohne Kreditkarte.*

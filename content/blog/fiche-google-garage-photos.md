@@ -1,5 +1,6 @@
 ---
 title: "Fiche Google d'un garage : quelles photos publier, et à quel rythme"
+meta_title: "Fiche Google d'un garage : quelles photos publier ?"
 description: "Locaux, équipe, atelier, véhicules en stock : les photos à publier sur la fiche d'établissement Google d'un garage ou d'une concession, et celles à éviter."
 slug: fiche-google-garage-photos
 ref: google-business-profile

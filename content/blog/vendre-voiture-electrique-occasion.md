@@ -1,5 +1,6 @@
 ---
 title: "Vendre une voiture électrique d'occasion : ce que l'acheteur veut voir"
+meta_title: "Vendre une voiture électrique d'occasion : que montrer ?"
 description: "Batterie, autonomie, prise de recharge, câbles : ce que l'acheteur d'une voiture électrique d'occasion cherche dans l'annonce, et comment le photographier."
 slug: vendre-voiture-electrique-occasion
 ref: used-ev

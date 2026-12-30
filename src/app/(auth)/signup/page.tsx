@@ -10,6 +10,7 @@ import { GoogleSignInSection } from '@/components/auth/GoogleSignIn'
 import { hasPendingUpload } from '@/lib/pending-upload'
 import { useTr } from '@/i18n/tr'
 import { writtenPath } from '@/i18n/routing-config'
+import { afterSignup } from '@/lib/after-signup'
 import { normalizePhone } from '@/lib/phone'
 import { PLAN_NAMES, rememberChosenPlan } from '@/lib/chosen-plan'
 import { PasswordInput } from '@/components/auth/PasswordInput'
@@ -27,7 +28,11 @@ function validatePassword(pwd: string): string | null {
 function SignUpForm() {
   const tr = useTr()
   const router = useRouter()
-  const planId = useSearchParams().get('plan')
+  const params = useSearchParams()
+  const planId = params.get('plan')
+  const interval = params.get('interval')
+  const callbackUrl = params.get('callbackUrl')
+  const next = afterSignup(callbackUrl)
   const chosenPlan = PLAN_NAMES[planId ?? '']
   const [name, setName] = useState('')
   const [companyName, setCompanyName] = useState('')
@@ -38,8 +43,10 @@ function SignUpForm() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [freeCredits, setFreeCredits] = useState<number | null>(null)
+  const [photoWaiting, setPhotoWaiting] = useState(false)
 
-  useEffect(() => rememberChosenPlan(planId), [planId])
+  useEffect(() => rememberChosenPlan(planId, interval), [planId, interval])
+  useEffect(() => { void hasPendingUpload().then(setPhotoWaiting) }, [])
 
   useEffect(() => {
     fetch('/api/pricing')
@@ -97,14 +104,13 @@ function SignUpForm() {
       if (signInResult?.error) {
         setError(tr('Votre compte est créé : connectez-vous pour continuer.'))
         setLoading(false)
-        router.push('/signin')
+        router.push(`/signin?callbackUrl=${encodeURIComponent(next)}`)
         return
       }
 
       // A photo dropped on the home page waits in this browser: the new account goes straight to
-      // the editor, which opens it (one render is allowed before the email is confirmed).
-      router.push((await hasPendingUpload()) ? '/app/create' : '/check-email?new=1')
-      router.refresh()
+      // « Créer », which opens it (one render is allowed before the email is confirmed).
+      window.location.assign((await hasPendingUpload()) ? '/app/create?goal=photos' : `/check-email?new=1&callbackUrl=${encodeURIComponent(next)}`)
     } catch {
       setError(tr('Le compte n’a pas pu être créé. Vérifiez votre connexion et réessayez.'))
       setLoading(false)
@@ -116,8 +122,14 @@ function SignUpForm() {
       <h1 className="auth-title font-display">{tr('Créer votre compte')}</h1>
       <p className="mt-2 text-as-muted">
         {tr('Déjà un compte ?')}{' '}
-        <Link href="/signin" className="font-semibold text-as-amber underline underline-offset-4">{tr('Se connecter')}</Link>
+        <Link href={callbackUrl ? `/signin?callbackUrl=${encodeURIComponent(next)}` : '/signin'} className="font-semibold text-as-amber underline underline-offset-4">{tr('Se connecter')}</Link>
       </p>
+      {photoWaiting && (
+        <p role="status" className="mt-4 flex items-start gap-2 rounded-card border border-as-line bg-as-surface px-4 py-3 text-sm leading-relaxed text-as-ink">
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-as-amber" strokeWidth={2.5} aria-hidden="true" />
+          {tr('Votre photo est prête : créez votre compte pour voir le rendu.')}
+        </p>
+      )}
       {chosenPlan && (
         <p className="mt-4 rounded-card bg-as-surface px-4 py-3 text-sm leading-relaxed text-as-ink">
           {tr('Vous avez choisi l’offre')} <strong className="text-as-ink">{chosenPlan}</strong>. {tr('Créez votre compte et confirmez votre email : vous l’activerez ensuite depuis la page Facturation de votre espace.')}
@@ -127,7 +139,9 @@ function SignUpForm() {
       <div className="mt-8">
         <GoogleSignInSection
           label={tr('S\'inscrire avec Google')}
-          note={<p className="mt-2 text-center text-sm text-as-muted">{tr('Accès immédiat, sans email de confirmation.')}</p>}
+          callbackUrl={next}
+          // The number is asked by PhoneGate, right after Google.
+          note={<p className="mt-2 text-center text-sm text-as-muted">{tr('Sans e-mail de confirmation.')} {tr('Nous vous demanderons juste un numéro de téléphone.')}</p>}
         />
       </div>
 

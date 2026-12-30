@@ -80,4 +80,4 @@ No. La foto principal sigue decidiendo el clic. El vídeo convence a quien ya ha
 
 ---
 
-*Tus fotos bastan para empezar: VirtuAuto las convierte en un [vídeo de presentación](/es/blog/video-presentacion-coche-voz) de 20 a 35 segundos, con texto y voz si quieres. Los primeros renders de foto son gratis, sin tarjeta.*
+*Tus fotos bastan para empezar: VirtuAuto las convierte en un [vídeo de presentación](/es/blog/video-presentacion-coche-voz) de 15 a 60 segundos, con texto y voz si quieres. Los primeros renders de foto son gratis, sin tarjeta.*

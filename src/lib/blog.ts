@@ -27,6 +27,8 @@ const blogDir = (locale: Locale) => (locale === 'fr' ? BLOG_DIR : path.join(BLOG
 
 export interface BlogFrontmatter {
   title: string
+  /** The title for search results and shared links, when `title` is too long for them (65 characters). */
+  meta_title?: string
   description: string
   slug: string
   date: string
@@ -80,6 +82,9 @@ function validateFrontmatter(data: Record<string, unknown>, file: string, lang: 
   }
   if (data.ref !== undefined && (typeof data.ref !== 'string' || !/^[a-z0-9-]+$/.test(data.ref))) {
     throw new Error(`[blog] ${file}: "ref" doit être un identifiant en minuscules et tirets`)
+  }
+  if (data.meta_title !== undefined && (typeof data.meta_title !== 'string' || !data.meta_title || data.meta_title.length > 65)) {
+    throw new Error(`[blog] ${file}: "meta_title" doit être un texte de 65 caractères au plus`)
   }
   return {
     ...data,
@@ -321,4 +326,17 @@ export function articleTranslations(article: BlogArticle): Partial<Record<Locale
   const { ref, lang } = article.frontmatter
   if (!ref) return { [lang]: article }
   return Object.fromEntries(getAllArticlesUnfiltered().filter((a) => a.frontmatter.ref === ref).map((a) => [a.frontmatter.lang, a]))
+}
+
+/**
+ * Three other articles to read after one, for « À lire aussi » (blog and guides): the next two of
+ * its category, going round from its own place, then the next one of another category. Going round,
+ * rather than taking the newest, is what gives every article links, alone in its category or not.
+ */
+export function relatedArticles<T>(all: T[], current: T, categoryOf: (a: T) => string, n = 3): T[] {
+  const at = all.indexOf(current)
+  const others = [...all.slice(at + 1), ...all.slice(0, at)]
+  const same = others.filter((a) => categoryOf(a) === categoryOf(current))
+  const rest = others.filter((a) => categoryOf(a) !== categoryOf(current))
+  return [...same.slice(0, n - 1), ...rest, ...same.slice(n - 1)].slice(0, n)
 }

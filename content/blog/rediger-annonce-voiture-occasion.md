@@ -1,5 +1,6 @@
 ---
 title: "Rédiger une annonce de voiture d'occasion qui convertit : le modèle 2026"
+meta_title: "Rédiger une annonce de voiture d'occasion : modèle 2026"
 description: "Titre, premières lignes, équipements, historique, défauts, garantie : la structure d'annonce VO qui répond aux questions de l'acheteur dans l'ordre où il se les pose, avec un modèle à copier."
 slug: rediger-annonce-voiture-occasion
 ref: listing-writing

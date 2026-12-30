@@ -1,9 +1,11 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
-import { asLocale, editionAlternates, OG_LOCALE } from '@/lib/content-seo'
-import { getPublicPricing } from '@/lib/public-pricing'
-import { DECORS, EXAMPLES_NOTE } from '@/lib/showcase'
+import { asLocale, editionAlternates } from '@/lib/content-seo'
+import { socialMeta } from '@/lib/seo'
+import { DECOR_COUNT, DECORS_TEXT, getPublicPricing } from '@/lib/public-pricing'
+import { EXAMPLES_NOTE } from '@/lib/showcase'
 import { PageIntro } from '@/components/site/PageIntro'
 import { Band, SectionHeading } from '@/components/site/Section'
 import { CtaBand } from '@/components/site/CtaBand'
@@ -23,7 +25,7 @@ export const revalidate = 60
 
 type Params = Promise<{ locale: string }>
 
-const TITLE = trKey('Fonctionnalités')
+const TITLE = trKey('Changer le fond de vos photos de voiture par IA')
 const DESCRIPTION = trKey(
   "Rendu de showroom à partir d'une photo de parc, photos guidées, votre fond et votre logo, retouche en une phrase, vidéo avec voix : tout ce que fait VirtuAuto pour vos annonces.")
 
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     title: tr(TITLE),
     description: tr(DESCRIPTION),
     alternates,
-    openGraph: { title: `${tr(TITLE)} | VirtuAuto`, description: tr(DESCRIPTION), url: alternates.canonical as string, type: 'website', locale: OG_LOCALE[locale], images: [{ url: '/features/generation.webp' }] },
+    ...socialMeta(tr, { title: `${tr(TITLE)} | VirtuAuto`, description: tr(DESCRIPTION), url: alternates.canonical as string }),
   }
 }
 
@@ -51,11 +53,10 @@ const SECTIONS = [
 ]
 
 export default async function FeaturesPage({ params }: { params: Params }) {
+  setRequestLocale((await params).locale)
   const tr = await getTr(asLocale((await params).locale))
-  const { renderCost, retouchCost, videoCost, presentationCost, presentationTextCost, freeCredits } = await getPublicPricing()
+  const { renderCost, retouchCost, videoCost, presentationCost, presentationTextCost, freeCredits, videoNeedsPaidCredits } = await getPublicPricing()
   const freeRenders = Math.floor(freeCredits / renderCost)
-  // French writes the decors' names in lower case in a sentence; German keeps its nouns' capitals.
-  const decorNames = DECORS.map(d => (tr.locale === 'fr' ? d.name.toLowerCase() : tr(d.name))).join(', ')
 
   return (
     <>
@@ -82,9 +83,9 @@ export default async function FeaturesPage({ params }: { params: Params }) {
             level="h2"
             id="rendu"
             title={tr('Le décor change, la voiture reste.')}
-            body={tr("Importez la photo prise sur le parc, choisissez un décor : VirtuAuto remplace l'arrière-plan en moins d'une minute, avec les ombres et les reflets du nouveau lieu. La carrosserie, les jantes, les vitres et la plaque restent ceux de la photo.")}
+            body={tr("Importez la photo prise sur le parc, choisissez un décor : VirtuAuto remplace l'arrière-plan en moins d'une minute, avec les ombres et les reflets du nouveau lieu. VirtuAuto a pour consigne de garder la carrosserie, les jantes, les vitres et la plaque. Comparez avec votre photo avant de publier.")}
             points={[
-              tr('Quatre décors : {0}', [decorNames]),
+              tr(DECORS_TEXT, [DECOR_COUNT]),
               tr('Le cadrage de votre photo est conservé'),
               tr('{0} crédit{1} par rendu, rendu automatiquement si la génération échoue', [renderCost, renderCost > 1 ? 's' : '']),
             ]}
@@ -121,7 +122,7 @@ export default async function FeaturesPage({ params }: { params: Params }) {
           title={tr('Essayez sur nos exemples.')}
           lead={tr("Quatre voitures, quatre décors. Choisissez, puis faites glisser le curseur pour comparer avec la photo d'origine.")}
         />
-        <Showcase note={EXAMPLES_NOTE} />
+        <Showcase note={tr(EXAMPLES_NOTE)} />
       </Band>
 
       <Band labelledBy="fonctions-title">
@@ -129,21 +130,21 @@ export default async function FeaturesPage({ params }: { params: Params }) {
         <Features retouchCost={retouchCost} videoCost={videoCost} level="h3" />
       </Band>
 
-      {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} />}
+      {presentationCost != null && <PresentationVideo videoCost={presentationCost} textCost={presentationTextCost} needsPaidCredits={videoNeedsPaidCredits} />}
 
       <Band id="lot" tone="atelier" labelledBy="lot-title">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
           <SectionHeading
             id="lot-title"
-            title={tr("Toute l'annonce d'un coup, un seul fichier.")}
-            lead={tr("Glissez toutes les vues d'un véhicule, jusqu'à vingt photos. Elles sont rendues dans le même décor, quatre à la fois, en quelques minutes. Téléchargez ensuite tout le lot en un fichier zip.")}
+            title={tr("Jusqu'à {0} photos à la fois, dans le même décor.", [20])}
+            lead={tr('Déposez vos photos ensemble : elles sont rendues quatre à la fois, en quelques minutes. Dans « Mes rendus », téléchargez ensuite celles que vous choisissez en un seul fichier zip.')}
           />
           <BatchGrid />
         </div>
       </Band>
 
       <CtaBand
-        title={tr('Votre voiture ne change pas. Son décor, si.')}
+        title={tr('On change le décor, pas la voiture.')}
         body={tr('{0} rendus offerts chaque mois, sans carte bancaire.', [freeRenders])}
         location="features_final"
       />

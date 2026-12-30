@@ -1,3 +1,4 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { getAllArticles } from '@/lib/blog'
 import { BlogImage } from '@/components/blog/BlogImage'
@@ -5,10 +6,12 @@ import { PageIntro } from '@/components/site/PageIntro'
 import { ArticleCard, Breadcrumbs } from '@/components/site/Article'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
-import { asLocale, OG_LOCALE, sectionAlternates } from '@/lib/content-seo'
+import { asLocale, sectionAlternates } from '@/lib/content-seo'
+import { socialMeta } from '@/lib/seo'
 
 // The blog's index, in each language: that language's own articles (content/blog/<locale>).
 
+const TITLE = trKey("Blog : vendre plus de voitures d'occasion")
 const DESCRIPTION = trKey("Conseils terrain pour concessions : vendre plus vite, se conformer à l'AI Act sur les mentions IA, et publier de meilleures annonces.")
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -16,15 +19,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const tr = await getTr(locale)
   const alternates = sectionAlternates('/blog', locale)
   return {
-    title: 'Blog',
+    title: tr(TITLE),
     description: tr(DESCRIPTION),
     alternates,
-    openGraph: { title: 'Blog | VirtuAuto', description: tr(DESCRIPTION), url: alternates.canonical as string, type: 'website', locale: OG_LOCALE[locale] },
+    ...socialMeta(tr, { title: tr(TITLE), description: tr(DESCRIPTION), url: alternates.canonical as string }),
   }
 }
 
 export default async function BlogIndexPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = asLocale((await params).locale)
+  setRequestLocale(locale)
   const tr = await getTr(locale)
   const articles = getAllArticles(locale)
   // Featured articles first, then the rest, newest first as getAllArticles returns them.

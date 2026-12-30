@@ -22,6 +22,8 @@ test('chaque page publique répond, a un titre et un h1, sans erreur ni déborde
     const errors = collectErrors(page)
     const res = await page.goto(path, { waitUntil: 'load' })
     if (!res || res.status() !== 200) { problems.push(`${path} : HTTP ${res?.status()}`); continue }
+    // Drawn in the browser on /unsubscribe, which reads its link's parameters.
+    await page.locator('h1').first().waitFor({ timeout: 5_000 }).catch(() => {})
     const title = await page.title()
     if (!title.trim()) problems.push(`${path} : pas de <title>`)
     if ((await page.locator('h1').count()) !== 1) problems.push(`${path} : ${await page.locator('h1').count()} h1`)
@@ -133,7 +135,7 @@ test('fonctionnalités : le lien « tous les décors » de l’accueil ouvre la 
   const decor = gallery.getByRole('button', { name: /Studio blanc/ })
   await decor.click()
   await expect(decor).toHaveAttribute('aria-pressed', 'true')
-  await expect(gallery.getByRole('img', { name: /dans le décor studio blanc/i })).toBeVisible()
+  await expect(gallery.getByRole('img', { name: /décor studio blanc/i })).toBeVisible()
 })
 
 test('accueil : une ancre du menu tombe sous l’en-tête collant', async ({ page, isMobile }) => {

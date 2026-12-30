@@ -1,8 +1,11 @@
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { Link } from '@/i18n/routing'
 import { CALENDLY_URL, CONTACT_EMAIL } from '@/lib/site-config'
 import { alternatesFor, asLocale } from '@/lib/content-seo'
+import { socialMeta } from '@/lib/seo'
+import { getTr } from '@/i18n/tr.server'
 import { PageIntro } from '@/components/site/PageIntro'
 import { ContactForm } from './ContactForm'
 
@@ -20,12 +23,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const locale = await pageLocale(props)
   const { title, description } = META[locale]
   const alternates = alternatesFor(locale, { fr: '/contact', de: '/contact' })
-  return { title, description, alternates, openGraph: { title: `${title} | VirtuAuto`, description, url: alternates.canonical as string, type: 'website' } }
+  return { title, description, alternates, ...socialMeta(await getTr(locale), { title: `${title} | VirtuAuto`, description, url: alternates.canonical as string }) }
 }
 
 const LINK = 'font-medium text-as-amber underline underline-offset-4'
 
 export default async function ContactPage(props: Props) {
+  setRequestLocale((await props.params).locale)
   if ((await pageLocale(props)) === 'de') return <GermanContact />
   return (
     <PageIntro title="Une question ? Écrivez-nous." lead="Demande commerciale, support technique ou partenariat : décrivez votre besoin, nous vous répondons par email.">

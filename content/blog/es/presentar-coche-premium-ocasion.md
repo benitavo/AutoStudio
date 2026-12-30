@@ -1,5 +1,6 @@
 ---
 title: "Presentar un coche premium de ocasión: detalles, entorno, sobriedad"
+meta_title: "Cómo presentar un coche premium de ocasión"
 description: "Lo que revisa el comprador de un coche premium o de prestigio de ocasión, el entorno que le conviene y por qué la sobriedad vende mejor que el efecto."
 slug: presentar-coche-premium-ocasion
 ref: premium-cars

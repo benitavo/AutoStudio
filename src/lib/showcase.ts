@@ -16,11 +16,12 @@ export const DECORS: { slug: DecorSlug; name: string; desc: string }[] = ANGLED_
   desc: b.desc,
 }))
 
+// Names (cars and decors) are French keys, translated where they are shown (tr).
 export const SHOWCASE_CARS = [
-  { id: 'citadine', name: 'Citadine' },
-  { id: 'sportive', name: 'Compacte sportive' },
-  { id: 'berline', name: 'Berline électrique' },
-  { id: 'suv', name: 'SUV' },
+  { id: 'citadine', name: trKey('Citadine') },
+  { id: 'sportive', name: trKey('Compacte sportive') },
+  { id: 'berline', name: trKey('Berline électrique') },
+  { id: 'suv', name: trKey('SUV') },
 ] as const
 
 export type CarId = (typeof SHOWCASE_CARS)[number]['id']

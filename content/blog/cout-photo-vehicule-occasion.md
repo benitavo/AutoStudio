@@ -1,5 +1,6 @@
 ---
 title: "Combien coûte vraiment la photo d'un véhicule d'occasion ? Studio, photographe ou IA"
+meta_title: "Coût d'une photo de voiture : studio, photographe ou IA"
 description: "Studio intégré, photographe mobile, photos maison, remplacement de décor par IA : comparaison honnête des coûts visibles et cachés de la photo VO, pour choisir la méthode adaptée à votre volume."
 slug: cout-photo-vehicule-occasion
 ref: photo-cost

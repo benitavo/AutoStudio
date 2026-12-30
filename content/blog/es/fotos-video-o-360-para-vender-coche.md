@@ -37,7 +37,7 @@ No compiten entre sí. Cada formato responde a una pregunta distinta.
 
 Una foto carga rápido, se amplía y se compara. En un listado, consigue el clic. Sin una serie completa, ningún otro formato salvará el anuncio. Repasa la tuya con nuestra [lista de comprobación del anuncio](/es/blog/checklist-anuncio-coche-segunda-mano).
 
-***Basta una foto para juzgar.** Súbela, elige uno de los cuatro decorados y mira tu coche con otros ojos. Los primeros renders son gratis.*
+***Basta una foto para juzgar.** Súbela, elige uno de los doce fondos y mira tu coche con otros ojos. Los primeros renders son gratis.*
 
 ## El vídeo: emoción y ritmo
 

@@ -55,11 +55,11 @@ export default function VehicleList({ cars }: { cars: ListedCar[] }) {
             <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Mon parc')}</h1>
             <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Une fiche par voiture, remplie une fois : photos, vidéo, annonce et page pour l’acheteur.')}</p>
           </div>
-          {!adding && <button onClick={() => setAdding(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-as-action px-5 text-sm font-semibold hover:bg-as-action-hover"><Plus className="h-4 w-4" />{tr('Ajouter une voiture')}</button>}
+          {!adding && <button onClick={() => setAdding(true)} className="inline-flex min-h-11 items-center gap-2 rounded-card bg-as-action px-5 text-sm font-semibold hover:bg-as-action-hover"><Plus className="h-4 w-4" />{tr('Ajouter une voiture')}</button>}
         </div>
 
         {adding && (
-          <form onSubmit={add} className="mt-6 max-w-xl rounded-2xl border border-as-line bg-white p-5 shadow-sm">
+          <form onSubmit={add} className="mt-6 max-w-xl rounded-card border border-as-line bg-white p-5 shadow-sm">
             <h2 className="mb-4 font-display text-lg font-semibold">{cars.length ? tr('Ajouter une voiture') : tr('Ajoutez votre première voiture')}</h2>
             <div className="grid grid-cols-2 gap-3">
               <CarFields value={car} onChange={setCar} disabled={saving} />
@@ -74,8 +74,8 @@ export default function VehicleList({ cars }: { cars: ListedCar[] }) {
             </div>
             {error && <p role="alert" className="mt-3 text-sm text-rose-700">{error}</p>}
             <div className="mt-4 flex flex-wrap gap-2">
-              <button type="submit" disabled={saving} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-as-action px-5 text-sm font-semibold hover:bg-as-action-hover disabled:opacity-60">{saving && <Loader2 className="h-4 w-4 animate-spin" />}{tr('Créer la fiche')}</button>
-              {cars.length > 0 && <button type="button" onClick={() => setAdding(false)} className="min-h-11 rounded-xl px-4 text-sm font-medium text-as-muted hover:text-as-ink">{tr('Annuler')}</button>}
+              <button type="submit" disabled={saving} className="inline-flex min-h-11 items-center gap-2 rounded-card bg-as-action px-5 text-sm font-semibold hover:bg-as-action-hover disabled:opacity-60">{saving && <Loader2 className="h-4 w-4 animate-spin" />}{tr('Créer la fiche')}</button>
+              {cars.length > 0 && <button type="button" onClick={() => setAdding(false)} className="min-h-11 rounded-card px-4 text-sm font-medium text-as-muted hover:text-as-ink">{tr('Annuler')}</button>}
             </div>
           </form>
         )}
@@ -96,7 +96,7 @@ export default function VehicleList({ cars }: { cars: ListedCar[] }) {
         <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {shown.map(c => (
             <li key={c.id}>
-              <Link href={`/app/vehicles/${c.id}`} className="group block overflow-hidden rounded-2xl border border-as-line bg-white shadow-sm transition-colors hover:border-accent-300">
+              <Link href={`/app/vehicles/${c.id}`} className="group block overflow-hidden rounded-card border border-as-line bg-white shadow-sm transition-colors hover:border-accent-300">
                 <span className="relative flex aspect-[4/3] items-center justify-center bg-as-cream">
                   {!c.cover ? <CarFront className="h-10 w-10 text-as-line" strokeWidth={1.25} />
                     : c.cover.startsWith('data:')

@@ -1,5 +1,6 @@
 ---
 title: "Identità visiva degli annunci: farsi riconoscere da concessionario"
+meta_title: "Identità visiva degli annunci di un concessionario"
 description: "Stesso sfondo, stesse angolazioni, stesso ordine: perché un'identità visiva costante negli annunci del concessionario crea fiducia e come mantenerla."
 slug: identita-visiva-annunci-concessionario
 ref: stock-visual-identity
@@ -62,7 +63,7 @@ L'identità più forte è quella che nessun altro può copiare: il tuo salone, l
 
 Con VirtuAuto puoi caricare una foto del tuo showroom o del tuo piazzale vuoto come **sfondo personale**. Viene conservato per le volte successive, e ogni auto fotografata sul piazzale viene collocata in quello spazio, con luce, ombra a terra e riflessi coerenti. Il veicolo resta identico: cambia solo lo sfondo. Con l'elaborazione in blocco, tutte le viste di un'auto ricevono lo stesso sfondo in un solo passaggio.
 
-Se preferisci uno sfondo standard, i quattro disponibili (Showroom luminoso, Studio nero, Studio bianco, Showroom serale) servono allo stesso scopo: l'importante è sceglierne uno e tenerlo. L'immagine in cima all'articolo mostra una piccola berlina grigia nello sfondo Showroom luminoso.
+Se preferisci uno sfondo standard, i dodici disponibili (tra cui Showroom luminoso, Studio nero, Studio bianco e Showroom serale) servono allo stesso scopo: l'importante è sceglierne uno e tenerlo. L'immagine in cima all'articolo mostra una piccola berlina grigia nello sfondo Showroom luminoso.
 
 ![Cinque immagini di una Nissan X-Trail nello sfondo Studio nero e una foto della console centrale, nell'ordine di un annuncio](/examples/x-trail/serie-annonce.webp "L'inizio di una serie per l'annuncio: cinque viste esterne nello stesso sfondo Studio nero, poi la console centrale, tenuta come è stata fotografata. Foto: Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 

@@ -40,10 +40,10 @@ interface Props {
   credits: number | null
 }
 
-const CARD = 'rounded-2xl border border-as-line bg-white p-5 shadow-sm'
+const CARD = 'rounded-card border border-as-line bg-white p-5 shadow-sm'
 const H2 = 'font-display text-lg font-semibold'
-const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-as-action px-5 py-2.5 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover disabled:cursor-not-allowed disabled:opacity-60'
-const SECOND = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-as-ink px-4 text-sm font-semibold hover:bg-as-cream disabled:cursor-not-allowed disabled:border-as-line disabled:text-as-muted'
+const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-card bg-as-action px-5 py-2.5 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover disabled:cursor-not-allowed disabled:opacity-60'
+const SECOND = 'inline-flex min-h-11 items-center justify-center gap-2 rounded-card border border-as-ink px-4 text-sm font-semibold hover:bg-as-cream disabled:cursor-not-allowed disabled:border-as-line disabled:text-as-muted'
 const OFFLINE = trKey('Connexion au serveur impossible. Réessayez.')
 const FAILED = trKey('Une erreur est survenue. Réessayez.')
 
@@ -289,7 +289,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
 
   const announcement: Announcement = asked ?? (car.status === 'SOLD' ? 'sold' : car.status === 'RESERVED' ? 'reserved' : car.previousPrice !== null ? 'price' : 'new')
   const announcements = (Object.keys(ANNOUNCEMENTS) as Announcement[]).filter(a => a !== 'price' || car.previousPrice !== null)
-  const alert = (at: NonNullable<typeof error>['at']) => error?.at === at && <p role="alert" className="mt-3 rounded-lg border border-rose-100 bg-rose-50 px-3 py-2 text-sm text-rose-700">{error.text}</p>
+  const alert = (at: NonNullable<typeof error>['at']) => error?.at === at && <p role="alert" className="mt-3 rounded-card border border-rose-100 bg-rose-50 px-3 py-2 text-sm text-rose-700">{error.text}</p>
   const steps = [
     { done: pictures.length > 0, label: tr('Photos') },
     { done: !!car.adText, label: tr('Textes') },
@@ -341,7 +341,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
               : pictures.length === 0 ? tr('Photographiez la voiture, guidé pas à pas : ses rendus arrivent directement sur cette fiche.')
                 : tr('À partir de la fiche et des photos. Remplissez la fiche d’abord : les textes ne disent que ce qu’elle contient.')}
           </p>
-          {missing && <p role="alert" className="mt-3 rounded-lg border border-rose-100 bg-rose-50 px-3 py-2.5 text-sm text-rose-700">{tr('La vidéo demande {0} crédit{1}.', [film.cost, plural(film.cost)])} <Link href="/app/billing?topup=1" className="font-semibold underline underline-offset-2">{tr('Obtenir des crédits →')}</Link></p>}
+          {missing && <p role="alert" className="mt-3 rounded-card border border-rose-100 bg-rose-50 px-3 py-2.5 text-sm text-rose-700">{tr('La vidéo demande {0} crédit{1}.', [film.cost, plural(film.cost)])} <Link href="/app/billing?topup=1" className="font-semibold underline underline-offset-2">{tr('Obtenir des crédits →')}</Link></p>}
           {alert('prepare')}
         </section>
 
@@ -397,14 +397,14 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
                 </div>
               </div>
               {picking && (
-                <div className="mb-5 rounded-xl border border-as-line bg-as-cream p-3">
+                <div className="mb-5 rounded-card border border-as-line bg-as-cream p-3">
                   <p className="mb-3 text-sm text-as-muted">{tr('Touchez les rendus de cette voiture, puis ajoutez-les.')}</p>
                   <ul className="grid max-h-[26rem] grid-cols-3 gap-2 overflow-y-auto sm:grid-cols-5">
                     {library.map(p => {
                       const on = picked.includes(p.id)
                       return (
                         <li key={p.id}>
-                          <button type="button" aria-pressed={on} aria-label={p.video ? tr('Vidéo') : viewName(p)} onClick={() => setPicked(on ? picked.filter(x => x !== p.id) : [...picked, p.id])} className={cn('relative block w-full overflow-hidden rounded-lg border-2', on ? 'border-as-action' : 'border-transparent')}>
+                          <button type="button" aria-pressed={on} aria-label={p.video ? tr('Vidéo') : viewName(p)} onClick={() => setPicked(on ? picked.filter(x => x !== p.id) : [...picked, p.id])} className={cn('relative block w-full overflow-hidden rounded-card border-2', on ? 'border-as-action' : 'border-transparent')}>
                             <Picture url={p.thumb} className="aspect-[4/3]" />
                             {p.video && <Clapperboard className="absolute left-1.5 top-1.5 h-4 w-4 text-white drop-shadow" />}
                             {on && <span className="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-as-action"><Check className="h-4 w-4" /></span>}
@@ -417,13 +417,13 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
                 </div>
               )}
               {pictures.length === 0
-                ? <p className="rounded-xl border border-dashed border-as-line px-4 py-8 text-center text-sm text-as-muted">{tr('Aucune photo sur cette fiche pour l’instant.')}</p>
+                ? <p className="rounded-card border border-dashed border-as-line px-4 py-8 text-center text-sm text-as-muted">{tr('Aucune photo sur cette fiche pour l’instant.')}</p>
                 : (
                   <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                     {pictures.map(p => {
                       const main = p.id === cover?.id
                       return (
-                        <li key={p.id} className="overflow-hidden rounded-xl border border-as-line">
+                        <li key={p.id} className="overflow-hidden rounded-card border border-as-line">
                           <Picture url={p.thumb} className="aspect-[4/3]" />
                           <span className="flex items-center justify-between gap-1 pl-2.5">
                             <span className="min-w-0 truncate text-xs text-as-muted">{main ? <strong className="font-semibold text-as-ink">{tr('Photo principale')}</strong> : viewName(p)}</span>
@@ -507,7 +507,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
               <h2 id="film" className={H2}>{tr('La vidéo')}</h2>
               {video ? (
                 <>
-                  <video key={video.id} src={video.url} poster={video.thumb} controls playsInline preload="none" className="mx-auto mt-4 max-h-[60vh] max-w-full rounded-xl bg-as-ink" />
+                  <video key={video.id} src={video.url} poster={video.thumb} controls playsInline preload="none" className="mx-auto mt-4 max-h-[60vh] max-w-full rounded-card bg-as-ink" />
                   <div className="mt-3 grid grid-cols-2 gap-2">
                     <button onClick={() => void downloadRender({ id: video.id, url: video.url, filename: `video-${slugForFile(`${title} ${car.year}`)}.mp4` }).catch(() => {})} className={SECOND}><Download className="h-4 w-4" />{tr('Télécharger')}</button>
                     <Link href={`/app/video?correct=${video.id}`} className={SECOND}><PenLine className="h-4 w-4" />{tr('Corriger')}</Link>

@@ -10,6 +10,11 @@ import PhotoGrid from '@/components/app/PhotoGrid'
 import { failStaleGenerations } from '@/lib/stale-generations'
 import { getTr } from '@/i18n/tr.server'
 
+export async function generateMetadata() {
+  const tr = await getTr()
+  return { title: tr('Mes rendus') }
+}
+
 export default async function LibraryPage() {
   const tr = await getTr()
   const session = await getSessionOrDevBypass()
@@ -37,11 +42,10 @@ export default async function LibraryPage() {
   return (
     <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
       {/* Hero */}
-      <section className="border-b border-as-line bg-gradient-to-b from-as-cream to-transparent">
+      <section className="border-b border-as-line">
         <div className="mx-auto px-6 lg:px-10 py-8 max-w-[1480px]">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Médiathèque')}</div>
               <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">{tr('Mes rendus.')}</h1>
               <p className="text-as-muted mt-2 text-[15px]">
                 {photos.length === 0
@@ -52,7 +56,7 @@ export default async function LibraryPage() {
             </div>
             <Link
               href="/app/create"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
+              className="btn btn-primary text-sm"
             >
               <Plus className="w-4 h-4" strokeWidth={2.5} />{' '}{tr('Nouveau rendu')}</Link>
           </div>
@@ -68,6 +72,7 @@ export default async function LibraryPage() {
         status:       p.status,
         createdAt:    p.createdAt.toISOString(),
         processingMs: p.processingMs ?? null,
+        isSaved:      !!p.downloadedAt || !!p.vehicleId,
         isVideo:      isVideoRender(p.toolsUsed),
         isPresentation: isPresentationVideo(p.toolsUsed),
         isKept:       isKeptPhoto(p.toolsUsed),

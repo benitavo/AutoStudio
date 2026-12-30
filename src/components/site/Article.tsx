@@ -91,6 +91,21 @@ export function ArticleCard({
   )
 }
 
+/** « À lire aussi », under an article or a guide. */
+export function RelatedArticles({ title, items }: { title: string; items: { href: string; title: string; description: string; meta: string; image: ReactNode }[] }) {
+  if (items.length === 0) return null
+  return (
+    <aside aria-labelledby="a-lire-aussi" className="border-t border-as-line bg-as-surface py-16">
+      <div className="page-container">
+        <h2 id="a-lire-aussi" className="font-display text-[1.875rem] font-extrabold text-ink">{title}</h2>
+        <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-3">
+          {items.map(item => <li key={item.href}><ArticleCard {...item} /></li>)}
+        </ul>
+      </div>
+    </aside>
+  )
+}
+
 export function formatDateFr(iso: string) {
   return formatDate(iso, 'fr-FR')
 }

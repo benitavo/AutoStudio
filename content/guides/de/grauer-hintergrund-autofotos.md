@@ -50,7 +50,7 @@ Sichtbeton ist ein fertiger grauer Hintergrund, wenn Licht und Ordnung stimmen.
 
 ### Ein ausgetauschter Hintergrund
 
-Sie laden in VirtuAuto ein Foto Ihrer grauen Wand als eigenen Hintergrund hoch, und jedes Auto wird davorgestellt. Die vier mitgelieferten Kulissen sind heller Showroom, Showroom am Abend, weißes und schwarzes Studio.
+Sie laden in VirtuAuto ein Foto Ihrer grauen Wand als eigenen Hintergrund hoch, und jedes Auto wird davorgestellt. Unter den zwölf mitgelieferten Kulissen sind heller Showroom, Showroom am Abend, weißes und schwarzes Studio, aber keine eigens graue.
 
 ## Damit Grau glaubwürdig wirkt
 

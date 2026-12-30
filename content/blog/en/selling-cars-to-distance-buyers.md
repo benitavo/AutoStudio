@@ -1,5 +1,6 @@
 ---
 title: "Selling cars to distance buyers: answer everything before they travel"
+meta_title: "Selling cars to distance buyers: what to answer first"
 description: "Selling cars to distance buyers means answering every question in the listing: the photos, documents and information that make a long journey or delivery feel safe."
 slug: selling-cars-to-distance-buyers
 ref: remote-buyers

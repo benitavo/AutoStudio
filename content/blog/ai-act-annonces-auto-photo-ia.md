@@ -1,5 +1,6 @@
 ---
 title: "AI Act et annonces auto : faut-il signaler une photo retouchée par IA ?"
+meta_title: "AI Act et annonces auto : faut-il signaler une photo IA ?"
 description: "Décor généré, fond remplacé, retouche automatique : ce que le règlement européen sur l'IA et le droit de la consommation impliquent pour les photos d'annonces de véhicules, et la mention simple à adopter."
 slug: ai-act-annonces-auto-photo-ia
 ref: ai-act

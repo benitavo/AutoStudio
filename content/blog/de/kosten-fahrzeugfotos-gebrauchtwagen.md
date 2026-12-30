@@ -1,5 +1,6 @@
 ---
 title: "Was kosten Fotos eines Gebrauchtwagens wirklich? Studio, Fotograf oder KI"
+meta_title: "Was kosten Autofotos? Studio, Fotograf oder KI"
 description: "Eigenes Studio, mobiler Fotograf, eigene Fotos, KI-Hintergrund: ein ehrlicher Vergleich der sichtbaren und versteckten Kosten von Gebrauchtwagenfotos."
 slug: kosten-fahrzeugfotos-gebrauchtwagen
 ref: photo-cost

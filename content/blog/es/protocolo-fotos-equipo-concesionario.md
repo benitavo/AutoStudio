@@ -93,7 +93,7 @@ Adapta la lista a tu stock, pero que sea la misma para todos. Las guías de [fot
 
 Si el fondo se cambia después, el protocolo se simplifica: el lugar de la toma deja de ser crítico. Quien hace las fotos se concentra en el coche y en los ángulos.
 
-Con VirtuAuto, el paso 5 es: subir todas las vistas del coche (hasta 20 fotos) en un lote, con el fondo definido para el concesionario (uno de los cuatro, o tu propio fondo guardado), descargar todo en un archivo. Las fotos de interior no tienen fondo que cambiar y se quedan como son, sin gastar crédito. El logo del concesionario, si lo usas, se coloca en la esquina elegida en todas las fotos.
+Con VirtuAuto, el paso 5 es: subir todas las vistas del coche (hasta 20 fotos) en un lote, con el fondo definido para el concesionario (uno de los doce, o tu propio fondo guardado), descargar todo en un archivo. Las fotos de interior no tienen fondo que cambiar y se quedan como son, sin gastar crédito. El logo del concesionario, si lo usas, se coloca en la esquina elegida en todas las fotos.
 
 La imagen de arriba es una foto de ejemplo generada, tomada como la haría un vendedor en la campa: es el tipo de foto que el protocolo produce y que la herramienta transforma.
 

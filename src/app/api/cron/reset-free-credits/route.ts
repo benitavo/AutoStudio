@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { rejectUnauthorizedCron } from '@/lib/cron-auth'
 import { db } from '@/lib/db'
 import { resetMonthlyCredits } from '@/lib/credits'
-import { sendCreditsResetEmail } from '@/lib/email'
+import { asLocale, sendCreditsResetEmail } from '@/lib/email'
 
 // Scheduled daily via vercel.json (Vercel Cron sends `Authorization: Bearer $CRON_SECRET`).
 //
@@ -31,12 +31,12 @@ export async function GET(req: NextRequest) {
 
     const owner = await db.workspaceMember.findFirst({
       where: { workspaceId: ws.id, role: 'OWNER' },
-      select: { user: { select: { email: true, name: true } } },
+      select: { user: { select: { email: true, name: true, locale: true } } },
     })
     if (owner?.user.email) {
       // Awaited one at a time: un-awaited sends can be cut off once the response is returned,
       // and firing them all at once trips Resend's per-second rate limit. Never throws.
-      await sendCreditsResetEmail(owner.user.email, { credits: balance.monthly, name: owner.user.name ?? undefined })
+      await sendCreditsResetEmail(owner.user.email, { credits: balance.monthly, name: owner.user.name ?? undefined }, asLocale(owner.user.locale))
     }
   }
 

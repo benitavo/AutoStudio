@@ -1,5 +1,6 @@
 ---
 title: "Vos annonces VO sont vues mais ne génèrent pas d'appels : les vraies raisons"
+meta_title: "Annonce de voiture vue mais sans appels : les vraies raisons"
 description: "Beaucoup de vues, peu de contacts : diagnostic des causes les plus fréquentes, de la photo principale au prix en passant par la réactivité, et ce qu'il faut corriger en premier."
 slug: annonces-vo-pas-assez-d-appels
 ref: few-calls

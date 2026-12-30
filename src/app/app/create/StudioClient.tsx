@@ -1,7 +1,6 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ChevronDown, ChevronUp, Clapperboard, Copy, Download, ImageIcon, Loader2, PenLine, RefreshCw, Share2, Sparkles, Undo2, X } from 'lucide-react'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
@@ -10,6 +9,7 @@ import { Select } from '@/components/app/Select'
 import { trKey } from '@/i18n/tr-core'
 import { useTr } from '@/i18n/tr'
 import { bulkDownload, slugForFile } from '@/lib/bulk-download'
+import { ANALYTICS_EVENTS, trackEvent } from '@/lib/analytics/client'
 import { announceCredits } from '@/lib/credits-events'
 import { downloadRender, downloadUrlAsFile, markDownloaded } from '@/lib/download-file'
 import { MAX_CORRECTIONS } from '@/lib/presentation-video/correction'
@@ -28,7 +28,7 @@ import { CARD, FIELD, ICON_BUTTON, NO_CAR, PRIMARY, Thumb, toForm, type Car, typ
 import { AddPhotos } from './AddPhotos'
 import { useBackground } from './Background'
 import { CarSearch } from './CarSearch'
-import { FIRST, type Choices, type Goal, type SectionId } from './choices'
+import { FIRST, GOALS, type Choices, type Goal, type SectionId } from './choices'
 import { addPhoto, type Decor } from './photos'
 import { Making, type Job, type Step } from './Making'
 import { BackgroundSection, BrandSection, CHIP, GoalSection, TITLE, VideoSection } from './Sections'
@@ -51,6 +51,9 @@ type StudioProps = Omit<Props, 'vehicle' | 'correction'> & {
   retouchCost: number
   retouchEnabled: boolean
   initialGoal: Goal | null
+  /** On a paid plan: out of credits, it tops up where a free account subscribes. */
+  paying: boolean
+  emailVerified: boolean
 }
 
 const MOVES: { id: ShotMove; label: string; use: string }[] = [
@@ -84,7 +87,7 @@ type Result = { photoId?: string; enhancedUrl?: string; coverUrl?: string; error
 /** Pictures already made shown at first: an account holds hundreds, of other cars mostly. */
 const READY_SHOWN = 12
 
-export default function StudioClient({ userId, photos: stored, initialSelection, workspaceId, logoUrl, imageCost, imageEnabled, retouchCost, retouchEnabled, initialGoal, costs, enabled, textEnabled, hasLogo, initialCredits, vehicle: stockCar = null, correction: reopened = null }: StudioProps) {
+export default function StudioClient({ userId, photos: stored, initialSelection, workspaceId, logoUrl, imageCost, imageEnabled, retouchCost, retouchEnabled, initialGoal, paying, emailVerified, costs, enabled, textEnabled, hasLogo, initialCredits, vehicle: stockCar = null, correction: reopened = null }: StudioProps) {
   const tr = useTr()
   const router = useRouter()
   // The photos put in on this very page, then the library's.
@@ -101,7 +104,9 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   })).slice(0, MAX_PHOTOS))
   const [car, setCar] = useState<Car>(() => (stockCar ? toForm(stockCar) : reopened ? toForm(reopened.car) : NO_CAR))
   const [price, setPrice] = useState(stockCar?.price ?? reopened?.price ?? '')
-  const start: Choices = { ...FIRST, video: enabled, voice: textEnabled, captions: textEnabled, ...(initialGoal === 'photos' ? { goal: 'photos', video: false } : {}) }
+  const asGoal: Partial<Choices> = initialGoal ? { goal: initialGoal, ...GOALS.find(g => g.id === initialGoal)!.sets } : {}
+  const wanted: Partial<Choices> = { ...asGoal, ...(asGoal.video ? { video: enabled } : {}) }
+  const start: Choices = { ...FIRST, video: enabled, voice: textEnabled, captions: textEnabled, ...wanted }
   const [choices, setChoices] = useState<Choices>(() => (reopened ? {
     ...FIRST, goal: 'reseaux', background: false,
     destination: DESTINATIONS.find(d => d.format === reopened.format)!.id, music: reopened.music, voice: reopened.voice && reopened.withText, captions: reopened.captions && reopened.withText,
@@ -147,7 +152,8 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   /** The button was pressed with something missing: it is said in red, until it is there. */
   const [asked, setAsked] = useState(false)
   const [credits, setCredits] = useState(initialCredits)
-  const [short, setShort] = useState<{ available: number; required: number } | null>(null)
+  const [short, setMissing] = useState<{ available: number; required: number } | null>(null)
+  const [account, setAccount] = useState({ paying, verified: emailVerified })
   const [video, setVideo] = useState<{ id: string; url: string; coverUrl: string | null } | null>(null)
   const [correction, setCorrection] = useState<Correction | null>(reopened?.state ?? null)
   const [showVerify, setShowVerify] = useState(false)
@@ -170,13 +176,15 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     try {
       const usual = JSON.parse(localStorage.getItem(HABITS_KEY) ?? 'null') as { userId: string; choices: Choices } | null
       if (usual?.userId === userId) {
-        setChoices(prev => ({ ...prev, ...usual.choices, video: enabled && usual.choices.video !== false, ...(initialGoal === 'photos' ? { goal: 'photos' as const, video: false } : {}) }))
+        setChoices(prev => ({ ...prev, ...usual.choices, video: enabled && usual.choices.video !== false, ...wanted }))
         setUsual(true)
       }
       // A film already made is not begun again; pictures sent from elsewhere are another film, unless
       // they are some of this one's (back from buying credits).
       const kept = readDraft<Draft>(draftKey, userId)
-      const draft = kept && !kept.done && (!initialSelection.length || kept.lines.some(l => initialSelection.includes(l.photoId))) ? kept : null
+      // A form left blank is no project: it does not bring back a film its account cannot pay.
+      const begun = !!kept && (kept.lines.length > 0 || !!kept.car?.make)
+      const draft = kept && !kept.done && (begun || !initialGoal) && (!initialSelection.length || kept.lines.some(l => initialSelection.includes(l.photoId))) ? kept : null
       if (draft) {
         if (initialSelection.length) setLines(prev => prev.map(l => draft.lines.find(d => d.photoId === l.photoId) ?? l))
         else {
@@ -256,8 +264,30 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   const refreshCredits = async () => {
     if (credits === null) return
     const me = await fetch('/api/me').then(r => r.json()).catch(() => null)
-    if (typeof me?.creditsRemaining === 'number') { setCredits(me.creditsRemaining); announceCredits(me.creditsRemaining) }
+    if (typeof me?.creditsRemaining !== 'number') return
+    setCredits(me.creditsRemaining)
+    announceCredits(me.creditsRemaining)
+    setAccount({ paying: me.plan !== 'FREE', verified: !!me.emailVerified })
+    setMissing(prev => (prev && me.creditsRemaining >= prev.required ? null : prev))
   }
+  /** Not enough credits. `here`: stopped by this page, where the server sees nothing of it. */
+  const setShort = (missing: { available: number; required: number } | null, here = false) => {
+    if (missing && here) trackEvent(ANALYTICS_EVENTS.OUT_OF_CREDITS, { workspaceId, featureKey: film ? 'presentationVideo' : 'imageGeneration', ...missing, remainingCredits: missing.available })
+    // Buying is refused to an address not confirmed: that comes first.
+    if (missing && !account.verified) { setShowVerify(true); return }
+    setMissing(missing)
+  }
+  // Credits are bought in another tab, this one keeping its photos: the balance is read again on return.
+  const waitingForCredits = !!short || !account.verified
+  const refresh = useRef(refreshCredits)
+  useEffect(() => { refresh.current = refreshCredits })
+  useEffect(() => {
+    if (!waitingForCredits) return
+    const back = () => { if (document.visibilityState === 'visible') void refresh.current() }
+    document.addEventListener('visibilitychange', back)
+    window.addEventListener('focus', back)
+    return () => { document.removeEventListener('visibilitychange', back); window.removeEventListener('focus', back) }
+  }, [waitingForCredits])
 
   const viewName = (line: Pick<Line, 'view' | 'kind'>) => {
     const view = viewOf(line.view)
@@ -300,7 +330,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   }
   /** The image model over one of our pictures: a change the dealer describes, or the cover's scene. */
   const drawOver = async (photoId: string, ask: { instruction: string } | { cover: true }): Promise<{ id: string; url: string } | { error: string | null }> => {
-    if (credits !== null && credits < retouchCost) { setShort({ available: credits, required: retouchCost }); return { error: null } }
+    if (credits !== null && credits < retouchCost) { setShort({ available: credits, required: retouchCost }, true); return { error: null } }
     try {
       const res = await fetch('/api/retouch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ workspaceId, photoId, ...ask }) })
       const data = await res.json().catch(() => null) as { photoId?: string; enhancedUrl?: string; error?: string; available?: number; required?: number } | null
@@ -341,7 +371,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     if (!source || redoing) return
     setRedoError(null)
     setShort(null)
-    if (credits !== null && credits < imageCost) { setShort({ available: credits, required: imageCost }); return }
+    if (credits !== null && credits < imageCost) { setShort({ available: credits, required: imageCost }, true); return }
     setRedoing(line.photoId)
     const made = await addPhoto(source.file, source.decor, workspaceId, stockCar?.id)
     setRedoing(null)
@@ -443,7 +473,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     if (blockers.length) { stopAt(blockers[0]); return }
     setError(null)
     setShort(null)
-    if (credits !== null && credits < cost) { setShort({ available: credits, required: cost }); return }
+    if (credits !== null && credits < cost) { setShort({ available: credits, required: cost }, true); return }
     setCreating(true)
     // Drawn first: the film carries it, and nothing else is paid if it fails.
     const sceneId = !coverAi ? null : scene?.id ?? await drawCover()
@@ -496,7 +526,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     if (blockers.length) { stopAt(blockers[0]); return }
     setAsked(false)
     // All of it is asked of the balance first: photos paid for a film that cannot follow help nobody.
-    if (credits !== null && credits < total) { setShort({ available: credits, required: total }); return }
+    if (credits !== null && credits < total) { setShort({ available: credits, required: total }, true); return }
     const drawn = () => new Promise(done => window.setTimeout(done, 60))
     const steps: Step[] = [...(waiting.count ? ['photos' as const] : []), ...(wordsDue ? ['words' as const] : []), ...(coverDue ? ['cover' as const] : []), ...(film ? ['film' as const] : [])]
     setJob({ steps, photos: waiting.count, from: Date.now() })
@@ -879,7 +909,8 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
               {(error || (asked && blockers.length > 0)) && <p role="alert" className="mb-2 text-sm font-medium text-rose-700">{error ?? blockers[0].text}</p>}
               {short && (
                 <p role="alert" className="mb-2 text-sm text-rose-700">{tr('Il vous faut {0} crédit{1} pour cette action, il vous en reste {2}.', [short.required, plural(short.required), short.available])}{' '}
-                  <Link href="/app/billing?topup=1" className="font-semibold underline underline-offset-2">{tr('Obtenir des crédits →')}</Link></p>
+                  <a href={account.paying ? '/app/billing?topup=1' : '/app/billing?upgrade=1'} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center font-semibold underline underline-offset-2">{tr('Obtenir des crédits →')}</a>
+                  <span className="block text-xs text-as-muted">{tr('S’ouvre dans un autre onglet : vos photos restent ici.')}</span></p>
               )}
               <div className="flex items-center justify-between gap-3 lg:block">
                 <p className="text-sm font-semibold tabular-nums lg:mb-3" aria-live="polite">{progress ?? (total ? tr('Total : {0} crédit{1}', [total, plural(total)]) : tr('Gratuit'))}</p>

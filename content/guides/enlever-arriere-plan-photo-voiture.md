@@ -59,7 +59,7 @@ La carrosserie reflète l'environnement d'origine. Sur un fond de studio, une vo
 
 Les étapes 3, 4 et 5 sont celles où le détourage atteint ses limites. C'est pour cela que les outils d'IA générative procèdent autrement : au lieu de découper la voiture et de la coller sur un fond, ils **redessinent le décor autour d'elle**, avec la lumière, l'ombre et les reflets du nouvel environnement.
 
-L'image en tête de ce guide montre la différence : à gauche, la photo d'origine ; à droite, le rendu VirtuAuto de la même photo. La ligne qui sépare les deux traverse la voiture sans la couper : elle n'a pas bougé. Ce qui a changé, c'est le parking, remplacé par un garage, avec une ombre et un reflet au sol qui correspondent.
+L'image en tête de ce guide montre la différence : à gauche, la photo d'origine ; à droite, le rendu VirtuAuto de la même photo. La ligne qui sépare les deux traverse la voiture sans la couper : elle n'a pas bougé. Ce qui a changé, c'est le parking, remplacé par un garage, avec une ombre et un reflet au sol qui correspondent. D'autres voitures et d'autres décors sont sur la page [ce que fait VirtuAuto](/features).
 
 ![À gauche, l'avant d'un Nissan X-Trail avec une plaque d'exposition, à droite la même voiture dans le décor Studio noir, plaque inchangée](/examples/x-trail/avant-apres-2.webp "La voiture est exposée au Japon avec une plaque « NISSAN » à la place de l'immatriculation. Sur le rendu VirtuAuto (à droite, décor Studio noir), la plaque est restée telle qu'elle a été photographiée (passants floutés sur la photo). Photo : Tokumeigakarinoaoshima, Wikimedia Commons, CC0.")
 

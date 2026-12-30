@@ -66,7 +66,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${SITE_URL}${page.path}`,
       changeFrequency: page.changeFrequency,
       priority: page.priority,
-      alternates: isTranslatedPath(page.path, 'de') && !TRANSLATED_PATHS.includes(page.path) ? languagesOf(alternatesFor('fr', { fr: page.path, de: page.path })) : undefined,
+      alternates: TRANSLATED_PATHS.includes(page.path)
+        ? languagesOf(localeAlternates(page.path, 'fr'))
+        : isTranslatedPath(page.path, 'de') ? languagesOf(alternatesFor('fr', { fr: page.path, de: page.path })) : undefined,
     })),
     ...articles.map((article) => ({
       url: `${SITE_URL}${articlePath(article)}`,

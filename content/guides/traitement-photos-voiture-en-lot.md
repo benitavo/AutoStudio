@@ -57,7 +57,7 @@ Un lot propre au départ évite de payer ou d'attendre pour des images qu'on ne 
 
 Choisissez le décor une fois, pour toutes les vues extérieures de la voiture, et idéalement pour toute la famille de véhicules. Notre article sur [le choix du décor](/blog/choisir-fond-photo-voiture) aide à décider.
 
-Avec VirtuAuto, vous déposez toutes les vues d'un véhicule d'un coup, jusqu'à vingt photos. Elles reçoivent le même décor (l'un des quatre proposés, ou votre propre décor) et sont traitées quatre par quatre, soit environ cinq minutes pour vingt photos. Les photos d'intérieur n'ont pas d'arrière-plan à remplacer : elles sont conservées telles quelles, sans crédit utilisé. Si vous avez enregistré un logo, il est placé sur chaque rendu au coin choisi.
+Avec VirtuAuto, vous déposez toutes les vues d'un véhicule d'un coup, jusqu'à vingt photos. Elles reçoivent le même décor (l'un des douze proposés, ou votre propre décor) et sont traitées quatre par quatre, soit environ cinq minutes pour vingt photos. Les photos d'intérieur n'ont pas d'arrière-plan à remplacer : elles sont conservées telles quelles, sans crédit utilisé. Si vous avez enregistré un logo, il est placé sur chaque rendu au coin choisi.
 
 L'image en tête de ce guide montre le résultat d'un même décor, le Studio noir, appliqué à quatre voitures différentes : la logique est la même à l'échelle d'un stock.
 

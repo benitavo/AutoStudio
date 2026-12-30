@@ -97,3 +97,12 @@ export async function pickIn(list: Locator, line: string) {
   await list.page().getByRole('option', { name: line, exact: true }).click()
   await expect(list).toContainText(line)
 }
+
+/** Waits until React answers on the page: signing in and out load a whole new document, whose buttons
+ *  show a moment before they work (seconds on the dev server, which compiles as it goes). */
+export async function ready(page: Page, selector = '#contenu :is(button, input, a)'): Promise<void> {
+  await page.waitForFunction(s => {
+    const el = document.querySelector(s)
+    return !!el && Object.keys(el).some(k => k.startsWith('__reactProps'))
+  }, selector, { timeout: 60_000 })
+}

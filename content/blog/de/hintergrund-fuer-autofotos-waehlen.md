@@ -1,5 +1,6 @@
 ---
 title: "Showroom oder Studio: welcher Hintergrund für welchen Gebrauchtwagen?"
+meta_title: "Hintergrund für Autofotos: Showroom oder Studio?"
 description: "Der Hintergrund eines Inseratsfotos ist nicht neutral: Er positioniert das Fahrzeug. So wählen Sie ihn nach Modell, Preisklasse und Kanal."
 slug: hintergrund-fuer-autofotos-waehlen
 ref: choose-background
@@ -81,7 +82,7 @@ Ein ersetzter Hintergrund ist ein Werkzeug der Präsentation, kein Make-up. Drei
 
 ## So testen Sie den richtigen Hintergrund für Ihren Bestand
 
-Am einfachsten nehmen Sie drei typische Fahrzeuge Ihres Bestands (einen Kleinwagen, einen SUV, ein höherwertiges Fahrzeug) und erzeugen jedes in allen vier Hintergründen. Legen Sie die zwölf Bilder nebeneinander: Die richtige Wahl springt meist ins Auge, und es ist selten die, die man sich vorgestellt hatte.
+Am einfachsten nehmen Sie drei typische Fahrzeuge Ihres Bestands (einen Kleinwagen, einen SUV, ein höherwertiges Fahrzeug) und erzeugen jedes in diesen vier Hintergründen. Legen Sie die zwölf Bilder nebeneinander: Die richtige Wahl springt meist ins Auge, und es ist selten die, die man sich vorgestellt hatte.
 
 Für das Ausgangsfoto gilt unabhängig vom Hintergrund dieselbe Regel: schräg von vorn, das ganze Fahrzeug, auf Höhe der Scheinwerfer. Welche Winkel dazugehören, steht in [die Reihenfolge der Fotos im Gebrauchtwageninserat](/de/blog/reihenfolge-fotos-gebrauchtwageninserat).
 
@@ -98,4 +99,4 @@ Er beeinflusst vor allem das Vertrauen. Ein sauber präsentiertes Fahrzeug in ei
 
 ---
 
-*Mit VirtuAuto laden Sie das Foto von Ihrem Hof hoch und wählen einen der vier Hintergründe oder ein Foto Ihres eigenen Showrooms: Das Fahrzeug bleibt, wie es ist, nur der Hintergrund ändert sich. Ihr erstes Bild ist kostenlos.*
+*Mit VirtuAuto laden Sie das Foto von Ihrem Hof hoch und wählen einen der zwölf Hintergründe oder ein Foto Ihres eigenen Showrooms: Das Fahrzeug bleibt, wie es ist, nur der Hintergrund ändert sich. Ihr erstes Bild ist kostenlos.*
