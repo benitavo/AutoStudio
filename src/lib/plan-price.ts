@@ -53,6 +53,19 @@ export function pricePerRender(plan: { price: number; credits: number }, renderC
   return (plan.price / plan.credits) * renderCost
 }
 
+/** The photos one car's listing takes, in every price « par voiture » the site shows. */
+export const PHOTOS_PER_CAR = 5
+
+/** What one car costs on a plan or a pack, in euros to the cent, all its credits used; 0 when free. */
+export function pricePerCar(plan: { price: number; credits: number }, renderCost: number): number {
+  return Math.round(pricePerRender(plan, renderCost) * PHOTOS_PER_CAR * 100) / 100
+}
+
+/** The whole cars a number of credits covers. */
+export function carsFor(credits: number, renderCost: number): number {
+  return Math.floor(credits / (renderCost * PHOTOS_PER_CAR))
+}
+
 export function creditsText(shown: ShownPrice, tr: Tr): string {
   const n = shown.credits.toLocaleString(tr.intl)
   return tr(shown.interval === 'year' ? '{0} crédits / an, donnés en une fois' : '{0} crédits / mois', [n])
