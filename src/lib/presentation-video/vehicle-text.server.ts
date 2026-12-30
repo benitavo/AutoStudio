@@ -3,7 +3,8 @@ import { generateJson, KNOWLEDGE_MODEL } from '@/lib/gemini'
 import type { Locale } from '@/i18n/routing-config'
 import { DEALER_CHARS, DEFAULT_LIMITS, estimate, MAX_DETAILS, MAX_SENTENCE_CHARS, sentenceBudget, type Limits } from './plan'
 import { assignTopics, sceneOf, type ScenePicture, type Topic } from './scenario'
-import { DEFAULT_STYLE, type TextStyle } from './voices'
+import { DEFAULT_BUSINESS, DEFAULT_STYLE, type Business, type TextStyle } from './voices'
+import { MAX_COVER_CHARS } from './signature'
 
 // The commentary proposed for a presentation video, in the manner of a car programme: one sentence
 // over each picture, about what that picture shows. It is a draft the dealer reads and corrects. The
@@ -34,12 +35,20 @@ const STYLE_RULE: Record<TextStyle, string> = {
   social: 'Style: for social networks: very short sentences, eight words at most, direct, one idea each.',
 }
 
+/** What the one who speaks does with the car; nothing for those who simply sell it. */
+const BUSINESS_RULE: Partial<Record<Business, string>> = {
+  concession: 'The speaker is a car dealership: the invitation is to come to the showroom.',
+  mandataire: 'The speaker is a car broker who finds the car for the buyer: the invitation is to get in touch, never to visit a showroom.',
+  location: 'The speaker rents this car out: it is not for sale. The invitation is to book it, and no sentence speaks of buying or selling.',
+}
+
 const LANGUAGE: Record<Locale, string> = { fr: 'French', en: 'British English', es: 'European Spanish', pt: 'European Portuguese', it: 'Italian', de: 'German' }
 
 const SCHEMA = {
   type: 'OBJECT',
   properties: {
     known: { type: 'BOOLEAN' },
+    cover: { type: 'STRING' },
     pictures: {
       type: 'ARRAY',
       items: { type: 'OBJECT', properties: { sentences: { type: 'ARRAY', items: { type: 'STRING' } } }, required: ['sentences'] },
@@ -82,7 +91,7 @@ export interface ScenarioPicture extends ScenePicture {
   image: Buffer
 }
 
-export function scenarioPrompt(vehicle: Vehicle, pictures: readonly ScenePicture[], locale: Locale, budget: number, style: TextStyle = DEFAULT_STYLE): string {
+export function scenarioPrompt(vehicle: Vehicle, pictures: readonly ScenePicture[], locale: Locale, budget: number, style: TextStyle = DEFAULT_STYLE, business: Business = DEFAULT_BUSINESS): string {
   const topics = assignTopics(pictures, { mileage: !!vehicle.mileage, highlights: !!vehicle.highlights })
   const mileageSaid = topics.slice(0, -1).some(t => t.includes('mileage')) || topics[topics.length - 1]?.[0] === 'mileage'
   const plan = topics.map((line, i) => {
@@ -96,6 +105,7 @@ ${JSON.stringify(vehicle)}
 
 Answer in JSON:
 - known: false if you do not know this model as sold that year, in Europe or anywhere else.
+- cover: the words written on the video's cover, in ${LANGUAGE[locale]}: ${COVER_IDEA_CHARS} characters at most, two to five words with the model's name among them, that make one want to press play. No figure except one that is part of the model's name, no price, no superlative, no promise, no full stop.
 - pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${budget} characters at most each unless said otherwise:
 ${plan}
 
@@ -107,7 +117,7 @@ Rules:
 - Leave out anything you are not sure of: an empty sentence ("") is better than a wrong figure. If you do not know this model, still write the sentences that need no knowledge of it (the opening line, what the pictures show, the dealer's words, the invitation) and leave the others empty.
 - About this particular car (mileage, condition, history, options, price, warranty), say only what the data gives in "mileage" and "highlights". Never name its colour.
 - No superlative, no promise, no exclamation mark, no emoji. Never name or imitate an existing programme or presenter.
-- Each sentence stands on its own and ends with a full stop. Two sentences in a row never start the same way. It has to sound natural when read aloud: no brackets, no slashes, no codes.${STYLE_RULE[style] ? `\n- ${STYLE_RULE[style]}` : ''}`
+- Each sentence stands on its own and ends with a full stop. Two sentences in a row never start the same way. It has to sound natural when read aloud: no brackets, no slashes, no codes.${[STYLE_RULE[style], BUSINESS_RULE[business]].filter(Boolean).map(rule => `\n- ${rule}`).join('')}`
 }
 
 /** A sentence as it can be shown and read: one line of text, ended, without its quotes. */
@@ -128,6 +138,16 @@ export interface Scenario {
   known: boolean
   /** Each picture's sentences, in the order of the pictures. */
   lines: string[][]
+  /** The words proposed for the cover, or empty. */
+  cover: string
+}
+
+const COVER_IDEA_CHARS = 32
+/** The cover's words, refused when they are too long or bring in a figure the car's name does not have. */
+export function readCoverIdea(raw: unknown, model: string): string {
+  const s = typeof raw === 'string' ? raw.replace(/[\u0000-\u001f\u007f<>{}"«»“”]/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '').trim() : ''
+  const figures: string[] = s.match(/\d+/g) ?? []
+  return s.length > MAX_COVER_CHARS || figures.some(f => !model.includes(f)) ? '' : s
 }
 
 /** What is given up first when the text is too long: the opening line and the invitation, last. */
@@ -138,8 +158,8 @@ const DRAFT_TEMPO = 1.1
 const WRITING_MS = 70_000
 
 /** The writer's answer made into a scenario that fits the video. Exported for the offline check. */
-export function readScenario(answer: unknown, topics: readonly (readonly Topic[])[], card: boolean | number, limits: Limits = DEFAULT_LIMITS): Scenario | null {
-  const { known, pictures } = (answer ?? {}) as { known?: unknown; pictures?: unknown }
+export function readScenario(answer: unknown, topics: readonly (readonly Topic[])[], card: boolean | number, limits: Limits = DEFAULT_LIMITS, model = ''): Scenario | null {
+  const { known, pictures, cover } = (answer ?? {}) as { known?: unknown; pictures?: unknown; cover?: unknown }
   if (!Array.isArray(pictures)) return null
   const entries = topics.map((line, i) => {
     const said = (pictures[i] as { sentences?: unknown } | undefined)?.sentences
@@ -161,15 +181,15 @@ export function readScenario(answer: unknown, topics: readonly (readonly Topic[]
     if (line < 0) break
     entries[line].splice(sentence, 1)
   }
-  return { known: known !== false, lines: lines() }
+  return { known: known !== false, lines: lines(), cover: readCoverIdea(cover, model) }
 }
 
 /**
  * The scenario of a video, or null when the model did not answer. The pictures go to the writer in
  * the order of the video, small, so that each sentence speaks of what its picture shows.
  */
-export async function writeScenario(apiKey: string, request: { vehicle: Vehicle; pictures: readonly ScenarioPicture[]; locale: Locale; card: boolean | number; style?: TextStyle; limits?: Limits }): Promise<Scenario | null> {
-  const { vehicle, pictures, locale, card, style, limits = DEFAULT_LIMITS } = request
+export async function writeScenario(apiKey: string, request: { vehicle: Vehicle; pictures: readonly ScenarioPicture[]; locale: Locale; card: boolean | number; style?: TextStyle; business?: Business; limits?: Limits }): Promise<Scenario | null> {
+  const { vehicle, pictures, locale, card, style, business, limits = DEFAULT_LIMITS } = request
   const topics = assignTopics(pictures, { mileage: !!vehicle.mileage, highlights: !!vehicle.highlights })
   const budget = sentenceBudget(topics.flat().length, pictures.length, card, topics.flat().filter(t => t === 'dealer').length, limits.max)
   const images = (await Promise.all(pictures.map(p => sharp(p.image).rotate().resize(640, 640, { fit: 'inside' }).jpeg({ quality: 80 }).toBuffer())))
@@ -178,12 +198,12 @@ export async function writeScenario(apiKey: string, request: { vehicle: Vehicle;
   const started = Date.now()
   const left = (ms: number) => Math.max(2_000, Math.min(ms, WRITING_MS - (Date.now() - started)))
   const ask = async (chars: number) => {
-    const parts = [...images, { text: scenarioPrompt(vehicle, pictures, locale, chars, style) }]
+    const parts = [...images, { text: scenarioPrompt(vehicle, pictures, locale, chars, style, business) }]
     // Figures ask for a model that knows more than the usual one, which still answers if it cannot.
     // Thinking long, it takes more than 40 s for ten pictures; thinking little, under 15 s.
     const answer = await generateJson(apiKey, parts, SCHEMA, { timeoutMs: left(40_000), model: KNOWLEDGE_MODEL, thinking: 'LOW' })
       ?? await generateJson(apiKey, parts, SCHEMA, { timeoutMs: left(18_000) })
-    return answer ? readScenario(answer, topics, card, limits) : null
+    return answer ? readScenario(answer, topics, card, limits, vehicle.model) : null
   }
   const first = await ask(budget)
   // Sentences much longer than asked would make a hurried voice: asked once more, shorter, when

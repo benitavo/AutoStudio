@@ -15,6 +15,17 @@ export type VoiceId = typeof VOICES[number]['id']
 export const DEFAULT_VOICE: VoiceId = 'Charon'
 export const isVoiceId = (v: unknown): v is VoiceId => VOICES.some(x => x.id === v)
 
+/** Who is speaking: what the voice-over invites the viewer to do depends on it. */
+export const BUSINESSES = [
+  { id: 'garage', label: trKey('Garage indépendant') },
+  { id: 'concession', label: trKey('Concession') },
+  { id: 'mandataire', label: trKey('Mandataire') },
+  { id: 'location', label: trKey('Location') },
+] as const
+export type Business = typeof BUSINESSES[number]['id']
+export const DEFAULT_BUSINESS: Business = 'garage'
+export const isBusiness = (v: unknown): v is Business => BUSINESSES.some(x => x.id === v)
+
 /** How the sentences are written. */
 export const TEXT_STYLES = [
   { id: 'reportage', label: trKey('Reportage'), about: trKey('Vivant, comme une émission auto') },

@@ -9,7 +9,7 @@
  */
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
@@ -23,7 +23,8 @@ import { renderPresentationVideo, runsOf, wrapRuns, type VideoPicture } from '..
 import { assignTopics, insertAt, proposeOrder, sceneOf, VIDEO_VIEWS, viewOf, type ScenePicture } from '../src/lib/presentation-video/scenario'
 import { readBox } from '../src/lib/presentation-video/car-box.server'
 import { alignScreens, prepareVoice, readAloud, spokenText, VoiceFailedError } from '../src/lib/presentation-video/voice.server'
-import { cleanField, cleanSentence, readScenario, readVehicle, scenarioPrompt, writeScenario } from '../src/lib/presentation-video/vehicle-text.server'
+import { MUSICS, musicPreview } from '../src/lib/presentation-video/music'
+import { cleanField, cleanSentence, readCoverIdea, readScenario, readVehicle, scenarioPrompt, writeScenario } from '../src/lib/presentation-video/vehicle-text.server'
 import { MAKES, modelsOf, yearsOf } from '../src/lib/vehicle-catalog'
 
 const near = (a: number, b: number, tolerance = 1e-6) => Math.abs(a - b) <= tolerance
@@ -139,6 +140,14 @@ const topics = assignTopics(order.slice(0, 4), { mileage: false, highlights: fal
 const read = readScenario({ known: true, pictures: [{ sentences: ['La Peugeot 308 de 2022.', 'Moteur 1.2 PureTech.'] }, { sentences: ['Une face avant affûtée.', 'De trop.'] }, { sentences: [] }, { sentences: ['Boîte automatique à huit rapports.', 'Venez la découvrir.'] }] }, topics, false)!
 assert.deepEqual(read.lines, [['La Peugeot 308 de 2022.'], ['Une face avant affûtée.'], [], ['Boîte automatique à huit rapports.', 'Venez la découvrir.']], 'as many sentences as subjects, no more')
 assert.equal(readScenario('non', topics, false), null)
+// The cover's words: no figure the car's name does not have, nothing too long; the invitation follows the business.
+assert.equal(readCoverIdea('« Peugeot 308, prête ! »', '308'), 'Peugeot 308, prête')
+assert.equal(readCoverIdea('308 à 9 990 euros', '308'), '')
+assert.equal(readCoverIdea('x'.repeat(60), '308'), '')
+assert.ok(scenarioPrompt(car, order, 'fr', 40, 'reportage', 'location').includes('not for sale') && !scenarioPrompt(car, order, 'fr', 40).includes('not for sale'), 'a rental is never sold')
+for (const m of MUSICS) {
+  assert.ok(existsSync(path.join('src/lib/presentation-video', m.file)) && existsSync(path.join('public', musicPreview(m.id))), `the piece « ${m.id} » and its preview`)
+}
 const wordy = readScenario({ known: true, pictures: order.map((_, i) => ({ sentences: i === order.length - 1 ? ['Première main, carnet à jour, toit ouvrant panoramique.', 'Venez la voir.'] : ['Une phrase de soixante caractères, ou presque, encore là.'] })) }, assignTopics(order, { mileage: true, highlights: true }), true)!
 assert.deepEqual(wordy.lines.at(-1), ['Venez la voir.'], 'too long: the second sentences go first, the invitation stays')
 assert.ok(wordy.lines.every(l => l.length === 1))

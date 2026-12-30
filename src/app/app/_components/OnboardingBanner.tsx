@@ -30,9 +30,9 @@ export default function OnboardingBanner({ photoCount, hasVideo, hasDownloaded, 
 
   const steps = [
     { id: 'account', label: tr('Créer votre compte'),          done: true,           href: null },
-    { id: 'first',   label: tr('Générer votre premier rendu'), done: photoCount > 0, href: '/app/editor' },
-    { id: 'video',   label: tr('Créer votre première vidéo'),  done: hasVideo,       href: '/app/video/studio' },
-    { id: 'save',    label: tr('Télécharger un rendu pour votre annonce'), done: hasDownloaded, href: photoCount > 0 ? '/app/library' : '/app/editor' },
+    { id: 'first',   label: tr('Générer votre premier rendu'), done: photoCount > 0, href: '/app/create?goal=photos' },
+    { id: 'video',   label: tr('Créer votre première vidéo'),  done: hasVideo,       href: '/app/create' },
+    { id: 'save',    label: tr('Télécharger un rendu pour votre annonce'), done: hasDownloaded, href: photoCount > 0 ? '/app/library' : '/app/create' },
     { id: 'logo',    label: tr('Ajouter votre logo'),          done: hasLogo,        href: '/app/brand-kit' },
   ]
 

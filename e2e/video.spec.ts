@@ -86,9 +86,11 @@ test('depuis « Mes rendus » : les photos choisies arrivent dans l’ordre d’
   await cards.nth(2).click()
   await page.getByRole('link', { name: 'Créer une vidéo' }).click()
   // The full-screen film opens with them; the simple one, this file's subject, takes the same address.
-  await expect(page).toHaveURL(/\/app\/video\/studio\?photos=/)
+  await expect(page).toHaveURL(/\/app\/create\?photos=/)
+  await expect(page.getByText('Vos 2 photos vous attendent à l’étape Photos.')).toBeVisible({ timeout: 60_000 })
+  await page.getByRole('navigation', { name: 'Étapes' }).getByRole('button', { name: 'Photos' }).click()
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
-  await page.goto(page.url().replace('/studio', ''))
+  await page.goto(page.url().replace('/app/create?', '/app/video?simple=1&'))
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
   await expect(photo('3/4 avant droit')).toContainText('1')
   await expect(photo('Face avant')).toContainText('2')
@@ -112,9 +114,9 @@ test('depuis le générateur : les rendus d’un lot mènent à la vidéo, déj�
   await page.locator('input[type="file"][multiple]').setInputFiles([file, file])
   await page.getByRole('button', { name: /^Générer/ }).last().click()
   await page.getByRole('link', { name: 'Créer une vidéo' }).click({ timeout: 60_000 })
-  await expect(page).toHaveURL(/\/app\/video\/studio\?photos=/)
+  await expect(page).toHaveURL(/\/app\/create\?photos=/)
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2)
-  await page.goto(`/app/video?photos=${id('trois-quarts-avant-droit')},${id('avant')}`)
+  await page.goto(`/app/video?simple=1&photos=${id('trois-quarts-avant-droit')},${id('avant')}`)
 })
 
 test('un seul décor pour l’extérieur : en changer vide la sélection', async () => {
@@ -132,7 +134,7 @@ test('un seul décor pour l’extérieur : en changer vide la sélection', async
   expect(res.status()).toBe(400)
   expect(await total()).toBe(12)
   // Arriving with both keeps the first one's decor, and says so.
-  await page.goto(`/app/video?photos=${id('trois-quarts-avant-droit')},${id('ailleurs')},${id('avant')}`)
+  await page.goto(`/app/video?simple=1&photos=${id('trois-quarts-avant-droit')},${id('ailleurs')},${id('avant')}`)
   await expect(page.getByText('L’extérieur garde un seul décor')).toBeVisible()
   await expect(photo('Face avant')).toContainText('2')
   // A picture added takes its place in the road test, not the last one.
@@ -276,7 +278,7 @@ test('la photo d’un autre garage est refusée', async () => {
 
 test('plus assez de crédits : c’est dit avant de lancer, et le travail est gardé', async () => {
   await query(`UPDATE "Workspace" SET "monthlyCredits" = 0, "bonusCredits" = 1 WHERE id = $1`, [workspace])
-  await page.goto('/app/video')
+  await page.goto('/app/video?simple=1')
   // The scenario comes back as it was left: pictures, sentences and vehicle.
   await expect(sentenceOf(4)).toHaveValue(/Venez le voir/)
   await expect(viewOfLine(4)).toHaveValue('cockpit-conducteur')
@@ -299,7 +301,7 @@ test('un brouillon de l’ancienne page s’ouvre encore : son texte est répart
     car: { make: 'Land Rover', model: 'Range Rover', year: '2019' }, text: 'Le Range Rover de 2019.\nBoîte automatique à 8 rapports.', music: true, voice: true,
   }
   await page.evaluate(d => sessionStorage.setItem('virtuauto-video-draft', JSON.stringify(d)), draft)
-  await page.goto('/app/video')
+  await page.goto('/app/video?simple=1')
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2)
   await expect(sentenceOf(1)).toHaveValue('Le Range Rover de 2019.')
   await expect(sentenceOf(2)).toHaveValue('Boîte automatique à 8 rapports.')
@@ -309,7 +311,7 @@ test('un brouillon de l’ancienne page s’ouvre encore : son texte est répart
 
 test('sur un grand écran : deux colonnes, rien ne déborde', async () => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/app/video')
+  await page.goto('/app/video?simple=1')
   await expect(viewOfLine(1)).toBeVisible()
   expect(await overflow()).toBeLessThanOrEqual(0)
   // The scenario beside the text and the format, not under them.

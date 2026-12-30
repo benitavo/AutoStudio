@@ -150,7 +150,7 @@ export async function sendWelcomeEmail(to: string, name: string, imageUrl?: stri
       ${imageUrl ? `<div style="text-align:center;margin:0 0 20px"><img src="${imageUrl}" alt="Votre rendu" style="max-width:100%;border-radius:12px;border:1px solid rgba(20,22,26,0.08)"></div>` : ''}
       ${p('Votre véhicule avec un nouvel arrière-plan, généré en quelques secondes. Téléchargez-le pour votre annonce, ou essayez un autre décor.')}
       <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/editor`, 'Créer un nouveau rendu →')}
+        ${btn(`${SITE_URL}/app/create`, 'Créer un nouveau rendu →')}
       </div>
       ${p('Si vous avez des questions, répondez simplement à cet email.')}
       <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
@@ -253,13 +253,13 @@ export async function sendCreditsResetEmail(to: string, opts: { credits: number;
     to,
     marketing: true,
     subject: `Vos ${credits} crédits du mois sont disponibles`,
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos ${credits} crédits gratuits du mois viennent d'être renouvelés.\n\nGénérer un rendu → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVos ${credits} crédits gratuits du mois viennent d'être renouvelés.\n\nGénérer un rendu → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1(`${credits} crédits vous attendent`)}
       ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vos crédits gratuits du mois viennent d'être renouvelés.`)}
       ${p('Profitez-en pour générer un nouveau rendu ou essayer un style que vous n\'avez pas encore testé.')}
       <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/editor`, 'Générer un rendu →')}
+        ${btn(`${SITE_URL}/app/create`, 'Générer un rendu →')}
       </div>
       <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
@@ -277,13 +277,13 @@ export async function sendReactivationEmail(to: string, opts: { name?: string })
     to,
     marketing: true,
     subject: 'Votre stock mérite de meilleures photos',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nÇa fait un moment que vous n'avez pas généré de rendu sur VirtuAuto. Vos crédits du mois sont peut-être encore disponibles.\n\nGénérer un rendu → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nÇa fait un moment que vous n'avez pas généré de rendu sur VirtuAuto. Vos crédits du mois sont peut-être encore disponibles.\n\nGénérer un rendu → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('On ne vous a pas revu récemment')}
       ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, ça fait un moment que vous n'avez pas généré de rendu sur VirtuAuto.`)}
       ${p('Si vous avez de nouveaux véhicules à mettre en ligne, vos crédits du mois sont peut-être encore disponibles.')}
       <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/editor`, 'Générer un rendu →')}
+        ${btn(`${SITE_URL}/app/create`, 'Générer un rendu →')}
       </div>
       <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
@@ -325,13 +325,13 @@ export async function sendFeatureDiscoveryEmail(to: string, opts: { name?: strin
     to,
     marketing: true,
     subject: 'Et si vous transformiez ce rendu en vidéo ?',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez déjà généré 2 rendus — essayez maintenant la vidéo avant/après ou le kit marketing pour publier directement sur vos réseaux.\n\nDécouvrir → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous avez déjà généré 2 rendus — essayez maintenant la vidéo avant/après ou le kit marketing pour publier directement sur vos réseaux.\n\nDécouvrir → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Deux rendus déjà — allons plus loin')}
       ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous commencez à prendre en main VirtuAuto.`)}
       ${p('Saviez-vous que vous pouvez aussi générer une vidéo avant/après, ou transformer un rendu en contenu prêt à publier sur Instagram et Facebook ?')}
       <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/editor`, 'Essayer maintenant →')}
+        ${btn(`${SITE_URL}/app/create`, 'Essayer maintenant →')}
       </div>
       <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),
@@ -396,13 +396,13 @@ export async function sendActivationNudgeEmail(to: string, opts: { name?: string
     to,
     marketing: true,
     subject: 'Une photo suffit pour commencer',
-    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous vous êtes inscrit sur VirtuAuto mais n'avez pas encore essayé — une seule photo de véhicule suffit pour voir le résultat en 60 secondes.\n\nEssayer maintenant → ${SITE_URL}/app/editor\n\nL'équipe VirtuAuto`,
+    text: `Bonjour${displayName ? ` ${displayName}` : ''},\n\nVous vous êtes inscrit sur VirtuAuto mais n'avez pas encore essayé — une seule photo de véhicule suffit pour voir le résultat en 60 secondes.\n\nEssayer maintenant → ${SITE_URL}/app/create\n\nL'équipe VirtuAuto`,
     html: layout(`
       ${h1('Une photo suffit pour commencer')}
       ${p(`Bonjour${displayName ? ` ${displayName}` : ''}, vous vous êtes inscrit sur VirtuAuto mais n'avez pas encore essayé.`)}
       ${p('Une seule photo de véhicule suffit pour voir un rendu transformé en 60 secondes — sans engagement, gratuitement.')}
       <div style="text-align:center;margin:28px 0">
-        ${btn(`${SITE_URL}/app/editor`, 'Essayer maintenant →')}
+        ${btn(`${SITE_URL}/app/create`, 'Essayer maintenant →')}
       </div>
       <p style="margin:24px 0 0;font-size:14px;color:#666">L'équipe VirtuAuto</p>
     `),

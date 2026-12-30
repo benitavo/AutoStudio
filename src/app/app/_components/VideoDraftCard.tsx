@@ -28,7 +28,7 @@ export function VideoDraftCard({ userId }: { userId: string }) {
       </div>
       <div className="flex items-center justify-between gap-2">
         <button type="button" onClick={() => { dropDraft(draftKeyOf()); setDraft(null) }} className="min-h-11 px-2 text-sm font-medium text-as-amber hover:text-as-ink">{tr('Supprimer')}</button>
-        <Link href="/app/video/studio" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-as-line px-4 text-sm font-semibold text-as-ink hover:border-accent-300">{tr('Reprendre')}<ArrowRight className="h-4 w-4" /></Link>
+        <Link href="/app/create" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-as-line px-4 text-sm font-semibold text-as-ink hover:border-accent-300">{tr('Reprendre')}<ArrowRight className="h-4 w-4" /></Link>
       </div>
     </section>
   )

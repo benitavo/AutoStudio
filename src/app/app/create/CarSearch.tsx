@@ -6,7 +6,7 @@ import { useTr } from '@/i18n/tr'
 import { MAKES } from '@/lib/vehicle-catalog'
 import { FUELS, GEARBOXES, plain, searchCars, type FoundCar, type OwnCar } from '@/lib/vehicle-search'
 import { cn } from '@/lib/utils'
-import { FIELD, PRIMARY } from '../VideoClient'
+import { FIELD, PRIMARY } from '../video/VideoClient'
 
 const BLANK = { make: '', model: '', year: '', engine: '', fuel: '', gearbox: '' }
 

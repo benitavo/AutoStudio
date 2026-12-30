@@ -6,7 +6,7 @@ import { db } from '@/lib/db'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { videoInput } from '@/lib/presentation-video/correction'
 import { correctable } from '@/lib/presentation-video/correction.server'
-import { DEFAULT_CAMERA, isCameraStyle, isInsidePicture, isVideoFormat, isVideoRender, PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE } from '@/lib/presentation-video/plan'
+import { DEFAULT_CAMERA, isCameraStyle, isCoverPicture, isInsidePicture, isVideoFormat, isVideoRender, PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE } from '@/lib/presentation-video/plan'
 import { isVideoView } from '@/lib/presentation-video/scenario'
 import { getAiFeature } from '@/lib/pricing'
 import { isSuperuserAccount } from '@/lib/superusers'
@@ -15,11 +15,18 @@ import { carTitle, formatMileage } from '@/lib/vehicles'
 import { ensureWorkspaceId } from '@/lib/workspace'
 import type { SourcePhoto } from './VideoClient'
 import { isFilmLength, isMusicLevel, readCover, readSettings } from '@/lib/presentation-video/signature'
+import { DEFAULT_MUSIC, isMusicId } from '@/lib/presentation-video/music'
 import { DEFAULT_VOICE, isVoiceId } from '@/lib/presentation-video/voices'
 
 const SHOWN = 60
 
-export type VideoQuery = Promise<{ photos?: string | string[]; vehicle?: string | string[]; correct?: string | string[] }>
+export type VideoQuery = Promise<{ photos?: string | string[]; vehicle?: string | string[]; correct?: string | string[]; goal?: string | string[]; simple?: string | string[] }>
+
+/** The same question put to another address. */
+export function queryOf(query: Awaited<VideoQuery>): string {
+  const kept = new URLSearchParams(Object.entries(query).flatMap(([k, v]) => (typeof v === 'string' && v ? [[k, v]] : [])))
+  return kept.size ? `?${kept}` : ''
+}
 
 /** What both forms of the video open with: the report's (VideoClient) and the guided one (studio). */
 export async function loadVideoForm(searchParams: VideoQuery) {
@@ -38,13 +45,17 @@ export async function loadVideoForm(searchParams: VideoQuery) {
 
   const asked = corrected ? input.photoIds ?? [] : String(query.photos ?? '').split(',').filter(Boolean).slice(0, 20)
   const select = { id: true, enhancedUrl: true, thumbnailUrl: true, styleUsed: true, toolsUsed: true, generationInput: true }
-  const [recent, chosen, film, text, image, credits, unlimited, kit] = await Promise.all([
+  const coverId = readCover(input.cover)?.photoId
+  const [recent, chosen, film, text, image, retouch, coverRow, credits, unlimited, kit] = await Promise.all([
     db.photo.findMany({ where: { workspaceId, status: 'ENHANCED', enhancedUrl: { not: null }, ...(car ? { vehicleId: car.id } : {}) }, orderBy: { createdAt: 'desc' }, take: SHOWN, select }),
     // Picked in the library or the editor, maybe older than the latest ones.
     asked.length ? db.photo.findMany({ where: { workspaceId, status: 'ENHANCED', enhancedUrl: { not: null }, id: { in: asked } }, select }) : [],
     getAiFeature(PRESENTATION_FEATURE),
     getAiFeature(PRESENTATION_TEXT_FEATURE),
     getAiFeature('imageGeneration'),
+    getAiFeature('imageRetouch'),
+    // A cover drawn for the video is not one of its pictures.
+    coverId && !asked.includes(coverId) ? db.photo.findFirst({ where: { id: coverId, workspaceId, status: 'ENHANCED', enhancedUrl: { not: null } }, select }) : null,
     getAvailableCredits(workspaceId),
     isSuperuserAccount(session.user),
     getDefaultBrandKit(workspaceId),
@@ -52,7 +63,7 @@ export async function loadVideoForm(searchParams: VideoQuery) {
 
   const seen = new Set<string>()
   const photos: SourcePhoto[] = [...recent, ...chosen]
-    .filter(p => !isVideoRender(p.toolsUsed) && !seen.has(p.id) && seen.add(p.id))
+    .filter(p => !isVideoRender(p.toolsUsed) && !isCoverPicture(p.toolsUsed) && !seen.has(p.id) && seen.add(p.id))
     .map(p => {
       const kind = isInsidePicture(p.toolsUsed) ? 'interior' : 'exterior'
       const input = (p.generationInput ?? {}) as { roomView?: unknown; shot?: unknown }
@@ -60,6 +71,7 @@ export async function loadVideoForm(searchParams: VideoQuery) {
       return {
         id: p.id,
         url: p.thumbnailUrl ?? p.enhancedUrl!,
+        ...(p.thumbnailUrl && p.thumbnailUrl !== p.enhancedUrl ? { full: p.enhancedUrl! } : {}),
         view: isVideoView(view, kind) ? view : null,
         kind,
         decor: kind === 'exterior' ? decorName(p.styleUsed) : null,
@@ -73,7 +85,7 @@ export async function loadVideoForm(searchParams: VideoQuery) {
     key: corrected?.id ?? car?.id ?? 'new',
     template: input.template,
     // For the studio alone, which takes the photos in itself.
-    studio: { workspaceId, logoUrl: kit.logoUrl ?? null, imageCost: image?.creditCost ?? 1, imageEnabled: image?.enabled !== false },
+    studio: { workspaceId, logoUrl: kit.logoUrl ?? null, imageCost: image?.creditCost ?? 1, imageEnabled: image?.enabled !== false, retouchCost: retouch?.creditCost ?? 1, retouchEnabled: retouch?.enabled !== false },
     props: {
       vehicle: car && car.make && car.model && car.year ? {
         id: car.id, title: `${carTitle(car)} ${car.year}`, make: car.make, model: car.model, year: car.year,
@@ -98,6 +110,9 @@ export async function loadVideoForm(searchParams: VideoQuery) {
         voiceId: isVoiceId(input.voiceId) ? input.voiceId : DEFAULT_VOICE,
         musicLevel: isMusicLevel(input.musicLevel) ? input.musicLevel : 'normale' as const,
         cover: readCover(input.cover),
+        coverScene: coverRow && isCoverPicture(coverRow.toolsUsed) ? { id: coverRow.id, url: coverRow.enhancedUrl! } : null,
+        musicId: isMusicId(input.musicId) ? input.musicId : DEFAULT_MUSIC,
+        brand: input.brand !== false,
       } : null,
       userId: session.user.id,
       photos,

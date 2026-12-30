@@ -28,7 +28,9 @@ export interface SignatureRequest extends Omit<VideoRequest, 'camera'> {
   /** The music's level, 1 as usual. */
   musicLevel?: number
   /** The cover: which picture, what it says. Without it, the poster is the film's opening. */
-  cover?: { index: number; title: string; price: string | null } | null
+  cover?: { index: number; title: string; price: string | null; /** Its own picture, when it is not one of the film's. */ picture?: Pick<VideoRequest['pictures'][number], 'image' | 'box'> | null } | null
+  /** Which piece is played (music.ts). */
+  musicFile?: string
 }
 
 const n = (v: number) => v.toFixed(4)
@@ -40,6 +42,12 @@ const hex = ([r, g, b]: Rgb) => `rgb(${r},${g},${b})`
 const luminance = ([r, g, b]: Rgb) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
 
 interface Plate { image: Buffer; place: Rect; light: boolean; floor: string }
+
+/** A picture as every drawing here expects it: upright, bounded, in plain colours. */
+async function readPicture(file: Buffer): Promise<{ image: Buffer; width: number; height: number }> {
+  const { data, info } = await sharp(file).rotate().resize(2400, 2400, { fit: 'inside', withoutEnlargement: true }).toColourspace('srgb').removeAlpha().png({ compressionLevel: 1 }).toBuffer({ resolveWithObject: true })
+  return { image: data, width: info.width, height: info.height }
+}
 
 /** The colour a side of the picture melts into: its edge's own, pushed towards ink when it is dark. */
 async function edgeColour(image: Buffer, region: { left: number; top: number; width: number; height: number }): Promise<Rgb> {
@@ -353,12 +361,15 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
     let cover: Buffer | null = null
     for (const [i, shot] of timeline.shots.entries()) {
       const picture = request.pictures[i]
-      const { data, info } = await sharp(picture.image).rotate().resize(2400, 2400, { fit: 'inside', withoutEnlargement: true }).toColourspace('srgb').removeAlpha().png({ compressionLevel: 1 }).toBuffer({ resolveWithObject: true })
+      const read = await readPicture(picture.image)
       const interior = picture.scene.kind === 'interior'
-      const plate = await drawPlate({ image: data, width: info.width, height: info.height }, picture.box, interior, format)
+      const plate = await drawPlate(read, picture.box, interior, format)
       signal?.throwIfAborted()
       if (!hero && !interior) hero = plate.image
-      if (request.cover?.index === i) cover = await drawCover(face, plate, request.cover, request.brand ?? null, format)
+      if (request.cover?.index === i) {
+        const own = request.cover.picture
+        cover = await drawCover(face, own ? await drawPlate(await readPicture(own.image), own.box, false, format) : plate, request.cover, request.brand ?? null, format)
+      }
       const ink = plate.light ? ON_LIGHT : ON_DARK
       const at = settings[i].point ? pointInFrame(settings[i].point!, plate.place, format) : null
       const start = i === 0 ? 0 : shot.start - DISSOLVE / 2
@@ -471,7 +482,7 @@ async function soundOf(request: SignatureRequest, timeline: RenderedVideo['timel
       ? `,volume=eval=frame:volume='1-${n(1 - MUSIC_UNDER)}*min(clip((t-${n(said[0].at - 0.5)})/0.4,0,1),clip((${n(last.at + last.to - last.from + 0.9)}-t)/0.7,0,1))'` : ''
     filters.push(`[${first}:a]atrim=0:${n(timeline.seconds)}${request.musicLevel ? `,volume=${n(request.musicLevel)}` : ''}${under},afade=t=in:d=0.02,afade=t=out:st=${n(Math.max(0, timeline.seconds - MUSIC_FADE))}:d=${MUSIC_FADE}[music]`)
     // Looped: a film of a minute outlasts the piece.
-    args.push('-stream_loop', '-1', '-i', MUSIC)
+    args.push('-stream_loop', '-1', '-i', request.musicFile ? path.join(path.dirname(MUSIC), request.musicFile) : MUSIC)
     labels.push('[music]')
   }
   if (said) {

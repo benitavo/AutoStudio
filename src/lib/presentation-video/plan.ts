@@ -29,6 +29,9 @@ export function isInteriorPhoto(toolsUsed: unknown): boolean {
 }
 /** The same for a photo of the outside whose background the dealer keeps, for the full-screen film. */
 export const ORIGINAL_PHOTO_TOOL = 'original_photo'
+/** A cover scene drawn by the image model (api/retouch, `cover`): never a picture of the film itself. */
+export const COVER_TOOL = 'gemini_cover'
+export const isCoverPicture = (toolsUsed: unknown) => Array.isArray(toolsUsed) && toolsUsed.includes(COVER_TOOL)
 /** A photo kept as it was taken, inside or outside: nothing was rendered. */
 export function isKeptPhoto(toolsUsed: unknown): boolean {
   return isInteriorPhoto(toolsUsed) || (Array.isArray(toolsUsed) && toolsUsed.includes(ORIGINAL_PHOTO_TOOL))

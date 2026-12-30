@@ -23,6 +23,8 @@ import { MAKES, modelsOf, OTHER } from '@/lib/vehicle-catalog'
 export interface SourcePhoto {
   id: string
   url: string
+  /** The file to download, when `url` is a smaller copy. */
+  full?: string
   /** The view of an outside render, or the step of a picture of the inside; null when unknown. */
   view: string | null
   kind: ViewKind
@@ -351,7 +353,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     void downloadRender({ id: video.id, url: video.url, filename: `virtuauto-video-${name}.mp4` }).catch(() => setError(tr('Le téléchargement a échoué. Réessayez.')))
   }
 
-  const editorHref = stockCar ? `/app/editor?vehicle=${stockCar.id}` : '/app/editor'
+  const editorHref = stockCar ? `/app/create?vehicle=${stockCar.id}&goal=photos` : '/app/create?goal=photos'
   if (photos.length === 0 || !enabled) {
     return (
       <div className="mx-auto flex max-w-sm flex-col items-center px-6 py-24 text-center">
@@ -360,7 +362,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         <p className="mb-6 text-sm text-as-muted">
           {enabled ? tr('La vidéo se fait à partir de vos rendus. Commencez par photographier la voiture sous plusieurs angles et choisir son fond.') : tr('La création de vidéos est momentanément indisponible.')}
         </p>
-        {enabled && <Link href={`/app/video/studio${stockCar ? `?vehicle=${stockCar.id}` : ''}`} className={PRIMARY}>{tr('Ajouter des photos')}</Link>}
+        {enabled && <Link href={`/app/create${stockCar ? `?vehicle=${stockCar.id}` : ''}`} className={PRIMARY}>{tr('Ajouter des photos')}</Link>}
         {enabled && <Link href={editorHref} className="mt-2 min-h-11 content-center text-sm font-medium text-as-amber hover:text-as-ink">{tr('Créer mes rendus')}</Link>}
       </div>
     )
@@ -396,7 +398,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         {stockCar && <Link href={`/app/vehicles/${stockCar.id}`} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-as-amber hover:text-as-ink"><ArrowLeft className="h-4 w-4" />{stockCar.title}</Link>}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Vidéo de présentation')}</h1>
-          {!reopened && <Link href={`/app/video/studio${stockCar ? `?vehicle=${stockCar.id}` : lines.length ? `?photos=${lines.map(l => l.photoId).join(',')}` : ''}`} className={PRIMARY}><Clapperboard className="h-4 w-4" />{tr('Essayer le montage plein écran')}</Link>}
+          {!reopened && <Link href={`/app/create${stockCar ? `?vehicle=${stockCar.id}` : lines.length ? `?photos=${lines.map(l => l.photoId).join(',')}` : ''}`} className={PRIMARY}><Clapperboard className="h-4 w-4" />{tr('Essayer le montage plein écran')}</Link>}
         </div>
         <p className="mt-2 max-w-xl text-[15px] text-as-muted">{tr('Un reportage sur la voiture : chaque image passe avec sa phrase, dite par une voix pendant qu’elle est à l’écran. De 20 à 35 secondes, prête à publier.')}</p>
 

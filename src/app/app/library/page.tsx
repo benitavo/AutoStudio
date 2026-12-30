@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { ensureWorkspaceId } from '@/lib/workspace'
-import { isKeptPhoto, isPresentationVideo, isVideoRender } from '@/lib/presentation-video/plan'
+import { COVER_TOOL, isKeptPhoto, isPresentationVideo, isVideoRender } from '@/lib/presentation-video/plan'
 import { isRealHostedUrl } from '@/lib/photo-url'
 import PhotoGrid from '@/components/app/PhotoGrid'
 import { failStaleGenerations } from '@/lib/stale-generations'
@@ -51,7 +51,7 @@ export default async function LibraryPage() {
               </p>
             </div>
             <Link
-              href="/app/editor"
+              href="/app/create"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
             >
               <Plus className="w-4 h-4" strokeWidth={2.5} />{' '}{tr('Nouveau rendu')}</Link>
@@ -71,7 +71,7 @@ export default async function LibraryPage() {
         isVideo:      isVideoRender(p.toolsUsed),
         isPresentation: isPresentationVideo(p.toolsUsed),
         isKept:       isKeptPhoto(p.toolsUsed),
-        isRetouch:    Array.isArray(p.toolsUsed) && p.toolsUsed.includes('gemini_image_retouch'),
+        isRetouch:    Array.isArray(p.toolsUsed) && (p.toolsUsed.includes('gemini_image_retouch') || p.toolsUsed.includes(COVER_TOOL)),
       }))} />
     </div>
   )

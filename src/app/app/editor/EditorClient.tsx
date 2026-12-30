@@ -1051,7 +1051,7 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
                   </button>
                 ) : videoPhotos.length >= MIN_VIDEO_PHOTOS && (
                   <Link
-                    href={`/app/video/studio?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
+                    href={`/app/create?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
                     className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream"
                   >
                     <Film className="w-4 h-4" />{tr('Créer la vidéo')}
@@ -1143,7 +1143,7 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
                   )}
                   {videoPhotos.length >= MIN_VIDEO_PHOTOS && (
                     <Link
-                      href={`/app/video/studio?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
+                      href={`/app/create?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
                       className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-as-line text-as-amber hover:bg-as-cream text-xs font-semibold whitespace-nowrap transition-all"
                     >
                       <Film className="w-3.5 h-3.5" />{tr('Créer une vidéo')}</Link>

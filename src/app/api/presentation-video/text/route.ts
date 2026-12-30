@@ -8,7 +8,7 @@ import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { isOwnBlobUrl } from '@/lib/photo-url'
 import { isInsidePicture, isVideoRender, MAX_PHOTOS, MIN_PHOTOS } from '@/lib/presentation-video/plan'
 import { isFilmLength, limitsOf, SHEET_SECONDS } from '@/lib/presentation-video/signature'
-import { isTextStyle } from '@/lib/presentation-video/voices'
+import { isBusiness, isTextStyle } from '@/lib/presentation-video/voices'
 import { isVideoView, type ViewKind } from '@/lib/presentation-video/scenario'
 import { readVehicle, writeScenario } from '@/lib/presentation-video/vehicle-text.server'
 import { checkRateLimit, tooManyRequests, DAY } from '@/lib/rate-limit'
@@ -75,6 +75,7 @@ export async function POST(req: NextRequest) {
         // The end card takes two seconds of the video, when the dealer has a logo.
         card: signature ? (body?.sheet !== false ? SHEET_SECONDS : 0) : !!kit.logoUrl,
         style: isTextStyle(body?.style) ? body.style : undefined,
+        business: isBusiness(body?.business) ? body.business : undefined,
         limits: signature && isFilmLength(body?.length) ? limitsOf(body.length) : undefined,
         pictures: photos.map((p, i) => {
           const input = (p.generationInput ?? {}) as { roomView?: unknown; shot?: unknown }
@@ -93,5 +94,5 @@ export async function POST(req: NextRequest) {
   if (scenario.lines.every(l => l.length === 0)) {
     return NextResponse.json({ error: trKey('Nous n’avons pas de données fiables sur ce véhicule. Écrivez votre texte.') }, { status: 422 })
   }
-  return NextResponse.json({ known: scenario.known, lines: scenario.lines.map(l => l.join(' ')) })
+  return NextResponse.json({ known: scenario.known, lines: scenario.lines.map(l => l.join(' ')), cover: scenario.cover })
 }

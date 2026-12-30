@@ -328,7 +328,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
             </div>
             <div className="max-sm:w-full">
               {pictures.length === 0
-                ? <Link href={`/app/editor?vehicle=${car.id}`} className={cn(PRIMARY, 'max-sm:w-full')}><Camera className="h-4 w-4" />{tr('Commencer par les photos')}</Link>
+                ? <Link href={`/app/create?vehicle=${car.id}&goal=photos`} className={cn(PRIMARY, 'max-sm:w-full')}><Camera className="h-4 w-4" />{tr('Commencer par les photos')}</Link>
                 : (
                   <button onClick={() => void prepare()} disabled={!!busy} className={cn(PRIMARY, 'max-sm:w-full')}>
                     {busy && busy !== 'photos' && busy !== 'page' ? <Loader2 className="h-4 w-4 animate-spin" /> : <WandSparkles className="h-4 w-4" />}
@@ -395,7 +395,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
                 <h2 id="photos" className={H2}>{tr('Les photos')} <span className="font-normal tabular-nums text-as-muted">{pictures.length}</span></h2>
                 <div className="flex flex-wrap gap-2">
                   {library.length > 0 && <button onClick={() => setPicking(!picking)} aria-expanded={picking} className={SECOND}><Images className="h-4 w-4" />{tr('Prendre dans mes rendus')}</button>}
-                  <Link href={`/app/editor?vehicle=${car.id}`} className={SECOND}><Camera className="h-4 w-4" />{tr('Nouvelles photos')}</Link>
+                  <Link href={`/app/create?vehicle=${car.id}&goal=photos`} className={SECOND}><Camera className="h-4 w-4" />{tr('Nouvelles photos')}</Link>
                 </div>
               </div>
               {picking && (
@@ -518,7 +518,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
               ) : (
                 <>
                   <p className="mt-1 text-sm text-as-muted">{tr('Verticale, avec voix et texte, à partir des photos de cette fiche.')}</p>
-                  {pictures.length > 0 && film.enabled && <Link href={`/app/video/studio?vehicle=${car.id}`} className={cn(SECOND, 'mt-3 w-full')}><Clapperboard className="h-4 w-4" />{tr('Composer la vidéo moi-même')}</Link>}
+                  {pictures.length > 0 && film.enabled && <Link href={`/app/create?vehicle=${car.id}`} className={cn(SECOND, 'mt-3 w-full')}><Clapperboard className="h-4 w-4" />{tr('Composer la vidéo moi-même')}</Link>}
                 </>
               )}
             </section>

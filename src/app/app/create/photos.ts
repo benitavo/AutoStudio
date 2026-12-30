@@ -1,6 +1,6 @@
-import { interiorShotOfFileName, isInteriorFileName, viewOfFileName } from '@/lib/car-view'
+import { interiorShotOfFileName, isInteriorFileName, outsideOfFileName, viewOfFileName } from '@/lib/car-view'
 import { decorName } from '@/lib/carBackgrounds'
-import type { SourcePhoto } from '../VideoClient'
+import type { SourcePhoto } from '../video/VideoClient'
 import { isVideoView } from '@/lib/presentation-video/scenario'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { prepareImageForUpload, splitDataUrl } from '@/lib/upload-image'
@@ -11,7 +11,10 @@ import { prepareImageForUpload, splitDataUrl } from '@/lib/upload-image'
 /** The place of a photo kept with its own background (api/photos/interior, OUTSIDE_LABEL). */
 export const OWN_PLACE = 'Photo d’origine'
 
-export interface Decor { slug: string; custom: string | null; logo: string | null }
+export interface Decor { slug: string; custom: string | null; logo: string | null; /** The decor behind the glass of the photos of the inside, a credit each. */ inside?: boolean }
+
+/** Whether a photo is put in the decor, and paid for, or kept as it is. */
+export const rendered = (file: File, decor: Decor) => !isInteriorFileName(file.name) || (!!decor.inside && !!outsideOfFileName(file.name))
 export interface Added { photo?: SourcePhoto; error?: string; code?: string; reason?: string; available?: number; required?: number }
 
 /** Renders whose answer was lost: asked for again under the same name, they are found, not paid twice. */
@@ -36,7 +39,7 @@ async function keep(file: File, workspaceId: string, vehicleId: string | undefin
 interface SwapResult { photoId?: string; enhancedUrl?: string; view?: string; error?: string; code?: string; reason?: string; available?: number; required?: number }
 
 async function render(file: File, decor: Decor, workspaceId: string, vehicleId: string | undefined): Promise<Added> {
-  const settings = JSON.stringify([decor.slug, decor.custom?.length, decor.logo])
+  const settings = JSON.stringify([decor.slug, decor.custom?.length, decor.logo, decor.inside])
   const known = lost.get(file)
   const renderId = known?.settings === settings ? known.id : newRenderId()
   lost.set(file, { id: renderId, settings })
@@ -46,7 +49,8 @@ async function render(file: File, decor: Decor, workspaceId: string, vehicleId: 
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        images: [{ base64, mimeType, view: viewOfFileName(file.name), renderId }],
+        images: [{ base64, mimeType, view: viewOfFileName(file.name), renderId, outside: outsideOfFileName(file.name), shot: interiorShotOfFileName(file.name) }],
+        decorInside: !!decor.inside,
         backgroundSlug: decor.slug, workspaceId, vehicleId,
         ...(decor.slug === 'custom' && decor.custom ? { customBackground: splitDataUrl(decor.custom) } : {}),
         ...(decor.logo ? { logo: { corner: decor.logo } } : {}),
@@ -59,6 +63,11 @@ async function render(file: File, decor: Decor, workspaceId: string, vehicleId: 
   const data = answer.kind === 'response' ? answer.data as (SwapResult & { message?: string; results?: SwapResult[] }) | null : null
   const result = answer.kind === 'recovered' ? answer.result : data?.results?.[0]
   if (result?.photoId && result.enhancedUrl) {
+    // The route says the side of a car seen from outside, and nothing for its inside.
+    if (isInteriorFileName(file.name) || (decor.inside && answer.kind === 'response' && !result.view)) {
+      const shot = interiorShotOfFileName(file.name) ?? null
+      return { photo: { id: result.photoId, url: result.enhancedUrl, kind: 'interior', view: isVideoView(shot, 'interior') ? shot : null, decor: null } }
+    }
     const view = result.view ?? viewOfFileName(file.name) ?? null
     return { photo: { id: result.photoId, url: result.enhancedUrl, kind: 'exterior', view: isVideoView(view, 'exterior') ? view : null, decor: decorName(decor.slug) } }
   }
@@ -76,7 +85,7 @@ export async function addPhoto(file: File, decor: Decor | null, workspaceId: str
   const inside = isInteriorFileName(file.name)
   const once = async (): Promise<Added> => {
     try {
-      if (!decor || inside) return await keep(file, workspaceId, vehicleId, inside)
+      if (!decor || !rendered(file, decor)) return await keep(file, workspaceId, vehicleId, inside)
       const made = await render(file, decor, workspaceId, vehicleId)
       return made.code === 'unsuitable_photo' && made.reason === 'interior' ? await keep(file, workspaceId, vehicleId, true) : made
     } catch {

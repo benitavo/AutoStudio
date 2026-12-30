@@ -244,6 +244,17 @@ OUTPUT: a single photorealistic image, same resolution/aspect ratio as IMAGE 1, 
 photo of the same cabin with the place of IMAGE 2 outside.`
 }
 
+/**
+ * The scene of a video's cover (api/retouch, `cover`): the place and the light around the car change,
+ * never the car. The words are laid on top by signature.server.ts, so none are asked for here.
+ */
+export const COVER_INSTRUCTION = `Turn this picture into the cover image of a short film about this very
+car. Keep the place recognisable, but light it like a cinema still: a low, warm light from one side,
+long soft shadows, a light haze behind the car, a sober and darker background that calms down towards
+the top and the bottom of the picture. The car stays exactly the same car, whole, sharp, at the same
+size and in the same place in the frame: same shape, same colour, same wheels, same lights, same badges,
+same plate. Nobody in the picture, no other vehicle, no text, no letter, no logo, no frame added.`
+
 export function buildRetouchPrompt(instruction: string) {
   return `Edit this already-rendered vehicle photo with one specific, targeted change.
 

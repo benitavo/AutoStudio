@@ -103,7 +103,7 @@ function SignUpForm() {
 
       // A photo dropped on the home page waits in this browser: the new account goes straight to
       // the editor, which opens it (one render is allowed before the email is confirmed).
-      router.push((await hasPendingUpload()) ? '/app/editor' : '/check-email?new=1')
+      router.push((await hasPendingUpload()) ? '/app/create' : '/check-email?new=1')
       router.refresh()
     } catch {
       setError(tr('Le compte n’a pas pu être créé. Vérifiez votre connexion et réessayez.'))

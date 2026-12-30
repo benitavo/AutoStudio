@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { deleteAccount, refuseCookies, resetSignupLimit } from './helpers'
 
 // The photo dropped on the home page waits through sign-up or sign-in (IndexedDB) and opens in
-// the editor; a file that is not a usable photo is refused under the zone, without leaving the
+// the journey (/app/create); a file that is not a usable photo is refused under the zone, without leaving the
 // page. Local database, no render. The account is deleted at the end.
 test.describe.configure({ mode: 'serial' })
 
@@ -29,7 +29,7 @@ async function dropOnHero(p: Page, files: Parameters<Page['setInputFiles']>[1]) 
   await p.locator('input[type="file"]').first().setInputFiles(files)
 }
 
-test('photo déposée → inscription → la photo est dans l’éditeur', async () => {
+test('photo déposée → inscription → la photo est dans « Créer »', async () => {
   await dropOnHero(page, photo)
   await expect(page).toHaveURL(/\/signup/)
   await page.getByLabel('Nom complet').fill('Dépôt Test')
@@ -37,12 +37,13 @@ test('photo déposée → inscription → la photo est dans l’éditeur', async
   await page.getByLabel('Téléphone').fill('06 12 34 56 78')
   await page.getByLabel(/Mot de passe/).fill(password)
   await page.getByRole('button', { name: /Créer mon compte/ }).click()
-  await expect(page).toHaveURL(/\/app\/editor/, { timeout: 30_000 })
+  await expect(page).toHaveURL(/\/app\/create/, { timeout: 30_000 })
+  await page.getByRole('navigation', { name: 'Étapes' }).getByRole('button', { name: 'Photos' }).click()
   await expect(page.getByRole('img', { name: 'Photo 1' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Photo 2' })).toHaveCount(0)
 })
 
-test('photo déposée → connexion à un compte existant → la photo est dans l’éditeur', async () => {
+test('photo déposée → connexion à un compte existant → la photo est dans « Créer »', async () => {
   await page.context().clearCookies()
   await dropOnHero(page, photo)
   await expect(page).toHaveURL(/\/signup/)
@@ -51,7 +52,8 @@ test('photo déposée → connexion à un compte existant → la photo est dans 
   await page.getByLabel('Email').fill(email)
   await page.getByLabel('Mot de passe', { exact: true }).fill(password)
   await page.getByRole('button', { name: 'Se connecter' }).click()
-  await expect(page).toHaveURL(/\/app\/editor/, { timeout: 30_000 })
+  await expect(page).toHaveURL(/\/app\/create/, { timeout: 30_000 })
+  await page.getByRole('navigation', { name: 'Étapes' }).getByRole('button', { name: 'Photos' }).click()
   await expect(page.getByRole('img', { name: 'Photo 1' })).toBeVisible()
   // Read once: a later visit to the workspace does not bring the photo back.
   await page.goto('/app')

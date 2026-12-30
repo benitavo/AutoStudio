@@ -41,7 +41,7 @@ export function HeroPhotoDrop({ className }: { className?: string }) {
     // Stored or not (private browsing may refuse it), the visitor goes on: without the photo, the
     // editor simply asks for it again.
     await putPendingUpload(file)
-    router.push(status === 'authenticated' ? '/app/editor' : '/signup')
+    router.push(status === 'authenticated' ? '/app/create' : '/signup')
   }
 
   const onDrop = (e: DragEvent<HTMLDivElement>) => {

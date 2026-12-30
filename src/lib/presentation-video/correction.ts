@@ -24,6 +24,9 @@ export interface VideoInput {
   length?: string
   voiceId?: string
   musicLevel?: string
+  musicId?: string
+  /** The dealer's logo and phone number are shown. */
+  brand?: boolean
   cover?: { photoId: string; title: string } | null
   /** The first video, when this one corrects it. */
   correctionOf?: string

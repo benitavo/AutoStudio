@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useSession } from 'next-auth/react'
 import {
-  CarFront, Clapperboard, LayoutDashboard, Wand2, FolderOpen,
+  CarFront, LayoutDashboard, Wand2, FolderOpen,
   CreditCard, LogOut, Palette,
   AlertCircle, Loader2, RefreshCw, X,
 } from 'lucide-react'
@@ -86,8 +86,7 @@ function VerifyReminderBanner() {
 const NAV = [
   { label: 'Tableau de bord', href: '/app',           icon: LayoutDashboard },
   { label: trKey('Mon parc'), href: '/app/vehicles',  icon: CarFront },
-  { label: 'Générateur',      href: '/app/editor',    icon: Wand2 },
-  { label: trKey('Vidéo'),    href: '/app/video/studio',     icon: Clapperboard },
+  { label: trKey('Créer'),    href: '/app/create',    icon: Wand2 },
   { label: 'Mes rendus',      href: '/app/library',   icon: FolderOpen },
   { label: 'Marque',          href: '/app/brand-kit', icon: Palette },
   { label: 'Abonnement',      href: '/app/billing',   icon: CreditCard },
@@ -96,8 +95,7 @@ const NAV = [
 const NAV_MOBILE = [
   { label: 'Accueil',  href: '/app',           icon: LayoutDashboard },
   { label: trKey('Parc'), href: '/app/vehicles', icon: CarFront },
-  { label: 'Générer',  href: '/app/editor',    icon: Wand2 },
-  { label: 'Vidéo',    href: '/app/video/studio',     icon: Clapperboard },
+  { label: 'Créer',    href: '/app/create',    icon: Wand2 },
   { label: 'Rendus',   href: '/app/library',   icon: FolderOpen },
   { label: 'Plan',     href: '/app/billing',   icon: CreditCard },
 ]
@@ -197,7 +195,7 @@ export default function AppLayoutClient({
           {nav.map(item => {
             const active = item.href === '/app'
               ? pathname === '/app'
-              : !!pathname?.startsWith(item.href.replace('/studio', ''))
+              : !!pathname?.startsWith(item.href)
             return (
               <Link key={item.href} href={item.href}
                 className={cn(

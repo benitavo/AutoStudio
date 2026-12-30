@@ -1,4 +1,4 @@
-// The film being prepared (src/app/app/video/studio), kept on this device until it is made: closing
+// The film being prepared (src/app/app/create), kept on this device until it is made: closing
 // the tab, or coming back the next day, loses nothing. Browser only.
 
 const DRAFT_KEY = 'virtuauto-studio-draft'

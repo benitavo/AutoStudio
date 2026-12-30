@@ -131,15 +131,22 @@ y redirige.
     est une `Photo` marquée `presentation_video`. ffmpeg, la police et la musique sont joints à la
     fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
     sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
-    Montage « plein écran » (`/app/video/studio`, 30/12/2026, `template: 'signature'` de la même route,
-    même prix ; le menu, l'accueil de l'espace, la bibliothèque et l'éditeur y mènent, l'ancien
-    formulaire reste sous `/app/video`) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
+    Montage « plein écran » (`/app/create`, 30/12/2026, `template: 'signature'` de la même route,
+    même prix ; le menu, l'accueil de l'espace et la bibliothèque y mènent) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
     `signature.server.ts` (dessin). La voiture remplit l'écran, ses bords prolongés jusqu'à un fond uni ;
     une annotation suit un détail que le client a touché, puis la caméra s'en approche ; fiche finale de
     4 s avec prix, kilométrage, logo et téléphone, chaque champ vide absent. Même minutage et même voix
     que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Exemple :
     `scripts/marketing/signature_demo.ts`. 10 images : 82 s de calcul sur un cœur, 166 s pour 60 s de film.
-    Le parcours tient dans cette page (`studio/`) : `AddPhotos` et `photos.ts` déposent ou prennent les
+    **Une seule entrée, « Créer »** (`src/app/app/create/`), pour les photos, la vidéo ou les deux :
+    `choices.ts` (objectif, activité, interrupteurs, et `stepsOf` : ce qui est éteint n'est pas demandé),
+    `ProjectSteps.tsx` (écrans Projet et Options), `Background.tsx` (décor, logo). `/app/video` et
+    `/app/video/studio` y renvoient ; l'ancien formulaire ne s'ouvre plus que pour corriger une vidéo
+    « reportage » (`?correct=`) ou avec `?simple=1` ; l'ancien générateur `/app/editor` marche encore, sans
+    lien vers lui. Musiques : `music.ts` (quatre morceaux originaux, `scripts/marketing/video_music*.py`,
+    extraits dans `public/music`). Couverture par IA : `api/retouch` avec `cover: true` (coût d'une
+    retouche, `Photo` marquée `gemini_cover`, jamais une image du film) ; le titre est posé par notre code.
+    Dans cette page : `AddPhotos` et `photos.ts` déposent ou prennent les
     photos et changent leur fond par `api/background-swap` (un crédit chacune), ou les gardent telles
     quelles, gratuitement (`api/photos/interior` avec `outside: true`, `Photo` marquée `original_photo`,
     « Photo d’origine » comme décor) ; `CarSearch` cherche la voiture (`vehicle-search.ts`) et ajoute
@@ -153,7 +160,7 @@ y redirige.
     années » acceptent tout le reste. Menus partagés : `MakeOptions`, `YearOptions` (`CarFields.tsx`).
   - `vehicles.ts`, `vehicles.server.ts`, `vehicle-ad*.ts` : « Mon parc » (`/app/vehicles`, 29/12/2026).
     Une fiche par voiture (`Vehicle`), enregistrée champ par champ à la sortie de chacun ; ses rendus lui
-    sont rattachés (`/app/editor?vehicle=`, ou depuis la bibliothèque) et échappent alors à la purge
+    sont rattachés (`/app/create?vehicle=`, ou depuis la bibliothèque) et échappent alors à la purge
     des 30 jours. « Tout préparer » enchaîne les routes existantes : textes (gratuits), texte de la
     vidéo, vidéo. L'annonce et le post sont écrits par le modèle texte, et refusés au profit d'un texte
     composé depuis la fiche dès qu'un chiffre n'y figure pas (`inventsFigures`). Prix barré : seulement

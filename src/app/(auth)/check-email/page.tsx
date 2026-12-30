@@ -109,7 +109,7 @@ function CheckEmailContent() {
 
       {/* One render is allowed before the address is confirmed (api/background-swap): a new customer
           sees the result now rather than waiting for an email. */}
-      <Link href={isNew ? '/app/editor' : '/app'} className={`btn ${isNew ? 'btn-primary btn-lg' : 'btn-secondary'} mb-6 w-full text-center`}>
+      <Link href={isNew ? '/app/create' : '/app'} className={`btn ${isNew ? 'btn-primary btn-lg' : 'btn-secondary'} mb-6 w-full text-center`}>
         {isNew ? tr('Faire mon premier rendu sans attendre') : tr('Retour à mon espace')}
       </Link>
 

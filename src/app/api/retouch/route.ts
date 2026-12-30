@@ -8,6 +8,10 @@ import { uploadBase64WithFallback } from '@/lib/blob-storage'
 import { deductCredits, refundCredits, getAvailableCredits, InsufficientCreditsError } from '@/lib/credits'
 import { trackServerEvent, captureServerException } from '@/lib/analytics/server'
 import { ANALYTICS_EVENTS } from '@/lib/analytics/events'
+import { trKey } from '@/i18n/tr-core'
+import { COVER_INSTRUCTION } from '@/lib/carPrompts'
+import type { Prisma } from '@/generated/prisma/client'
+import { COVER_TOOL, isInsidePicture, isVideoRender } from '@/lib/presentation-video/plan'
 import { isEmailVerified } from '@/lib/auth-guards'
 import { isOwnBlobUrl } from '@/lib/photo-url'
 import { base64PhotoType, sniffImageType, InvalidImageError, MAX_UPLOAD_BYTES } from '@/lib/image-validation'
@@ -20,6 +24,8 @@ const GEMINI_TIMEOUT_MS = 200_000
 const STORE_MARGIN_MS = 30_000
 
 const FEATURE_KEY = 'imageRetouch'
+/** What the library shows of a cover. */
+const COVER_STYLE = trKey('Couverture de vidéo')
 const MAX_INSTRUCTION_LENGTH = 1000
 
 export async function POST(req: NextRequest) {
@@ -30,15 +36,21 @@ export async function POST(req: NextRequest) {
   }
 
   const body = await req.json()
-  const { imageData, imageUrl, instruction, workspaceId, styleSlug } = body as {
+  const { imageData, imageUrl, instruction: asked, workspaceId, styleSlug, cover, photoId } = body as {
     imageData?: string
     imageUrl?: string
-    instruction: string
+    instruction?: string
+    /** The scene of a video's cover rather than a change the dealer describes. */
+    cover?: boolean
+    /** One of the workspace's own pictures, instead of its file or address. */
+    photoId?: string
     workspaceId: string
     styleSlug?: string
   }
 
-  if ((!imageData && !imageUrl) || !workspaceId || !instruction?.trim()) {
+  const instruction = cover === true ? COVER_INSTRUCTION : typeof asked === 'string' ? asked : ''
+
+  if ((!imageData && !imageUrl && typeof photoId !== 'string') || !workspaceId || !instruction?.trim()) {
     return NextResponse.json({ error: 'imageData (ou imageUrl), workspaceId et instruction sont requis' }, { status: 400 })
   }
   if (instruction.length > MAX_INSTRUCTION_LENGTH) {
@@ -74,21 +86,39 @@ export async function POST(req: NextRequest) {
   let reusableOriginalUrl: string | null = null
   // The retouch of a car's picture stays with the car.
   let vehicleId: string | null = null
+  // What the picture shows stays known: the video orders by it (its decor, its side, inside or not).
+  let source: { styleUsed: string | null; inside: boolean; view: Record<string, unknown> } | null = null
 
   try {
-    if (imageData) {
+    const known = typeof photoId === 'string'
+      ? await db.photo.findFirst({ where: { id: photoId, workspaceId, status: 'ENHANCED' }, select: { enhancedUrl: true, vehicleId: true, styleUsed: true, toolsUsed: true, generationInput: true } }) : null
+    if (typeof photoId === 'string' && (!known?.enhancedUrl || isVideoRender(known.toolsUsed))) {
+      return NextResponse.json({ error: 'Ce rendu est introuvable dans votre espace.' }, { status: 400 })
+    }
+    if (known) {
+      const { roomView, shot } = (known.generationInput ?? {}) as { roomView?: unknown; shot?: unknown }
+      source = { styleUsed: known.styleUsed, inside: isInsidePicture(known.toolsUsed), view: { ...(typeof roomView === 'string' ? { roomView } : {}), ...(typeof shot === 'string' ? { shot } : {}) } }
+      if (cover !== true) vehicleId = known.vehicleId
+    }
+    const address = known?.enhancedUrl ?? imageUrl
+    if (known?.enhancedUrl?.startsWith('data:image/')) {
+      // Kept in the row where there is no Blob store (local development).
+      resolvedImageData = known.enhancedUrl.slice(known.enhancedUrl.indexOf(',') + 1)
+      resolvedMimeType = base64PhotoType(resolvedImageData)
+    } else if (imageData) {
       resolvedImageData = imageData
       resolvedMimeType = base64PhotoType(imageData)
     } else {
-      const ownPhoto = isOwnBlobUrl(imageUrl) && await db.photo.findFirst({
+      const ownPhoto = known ? isOwnBlobUrl(address) && { vehicleId: known.vehicleId } : isOwnBlobUrl(imageUrl) && await db.photo.findFirst({
         where: { workspaceId, OR: [{ enhancedUrl: imageUrl }, { originalUrl: imageUrl }] },
         select: { id: true, vehicleId: true },
       })
       if (!ownPhoto) {
         return NextResponse.json({ error: 'Ce rendu est introuvable dans votre espace.' }, { status: 400 })
       }
-      vehicleId = ownPhoto.vehicleId
-      const imgRes = await fetch(imageUrl!)
+      // A cover is no picture of the car for its buyers: it stays out of its sheet.
+      if (cover !== true) vehicleId = ownPhoto.vehicleId
+      const imgRes = await fetch(address!)
       const declaredLength = Number(imgRes.headers.get('content-length') ?? 0)
       if (!imgRes.ok || declaredLength > MAX_UPLOAD_BYTES) {
         return NextResponse.json({ error: 'Impossible de récupérer le rendu à retoucher.' }, { status: 400 })
@@ -100,7 +130,7 @@ export async function POST(req: NextRequest) {
       }
       resolvedImageData = buffer.toString('base64')
       resolvedMimeType = sniffed
-      reusableOriginalUrl = imageUrl!
+      reusableOriginalUrl = address!
     }
   } catch (err) {
     if (err instanceof InvalidImageError) return NextResponse.json({ error: err.message }, { status: 400 })
@@ -137,8 +167,8 @@ export async function POST(req: NextRequest) {
       vehicleId,
       originalUrl: 'car-retouche',
       status: 'PROCESSING',
-      styleUsed: styleSlug,
-      toolsUsed: ['gemini_image_retouch'],
+      styleUsed: cover === true ? COVER_STYLE : source?.styleUsed ?? styleSlug,
+      toolsUsed: cover === true ? [COVER_TOOL] : ['gemini_image_retouch', ...(source?.inside ? ['interior'] : [])],
       createdById: session.user.id,
     },
   }).catch(async err => {
@@ -178,7 +208,7 @@ export async function POST(req: NextRequest) {
       where: { id: photo.id },
       data: {
         originalUrl, enhancedUrl, thumbnailUrl: enhancedUrl, status: 'ENHANCED', processingMs,
-        generationInput: { imageModel: IMAGE_MODEL, instruction: instruction.trim() },
+        generationInput: { imageModel: IMAGE_MODEL, instruction: instruction.trim(), ...(cover === true ? {} : source?.view) } as Prisma.InputJsonObject,
       },
     })
     return { originalUrl, enhancedUrl, processingMs }

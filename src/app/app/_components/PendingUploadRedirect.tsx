@@ -12,7 +12,7 @@ export function PendingUploadRedirect() {
   const router = useRouter()
   useEffect(() => {
     let live = true
-    void hasPendingUpload().then(pending => { if (pending && live) router.replace('/app/editor') })
+    void hasPendingUpload().then(pending => { if (pending && live) router.replace('/app/create') })
     return () => { live = false }
   }, [router])
   return null

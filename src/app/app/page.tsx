@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ImageIcon, ArrowRight, AlertCircle, CreditCard, Sparkles, Clock3, Clapperboard } from 'lucide-react'
+import { ImageIcon, ArrowRight, AlertCircle, CreditCard, Sparkles, Clock3 } from 'lucide-react'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { ensureWorkspaceId } from '@/lib/workspace'
@@ -89,14 +89,7 @@ export default async function DashboardPage() {
                   : <><span className="text-as-amber font-semibold">{creditsRemaining.toLocaleString(tr.intl)}</span>{' '}{creditsRemaining === 1 ? tr('crédit restant') : tr('crédits restants')}</>}
               </p>
             </div>
-            <div className="flex flex-col gap-2 sm:flex-row">
-            <Link href="/app/video/studio" className="inline-flex items-center justify-center gap-2 rounded-xl bg-as-action px-5 py-3 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover"><Clapperboard className="h-4 w-4" />{tr('Nouvelle vidéo')}</Link>
-            <Link
-              href="/app/editor"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-as-line bg-white px-5 py-3 text-sm font-semibold text-as-ink transition-colors hover:border-accent-300"
-            >
-              <Sparkles className="w-4 h-4" />{' '}{tr('Générer un rendu')}</Link>
-            </div>
+            <Link href="/app/create" className="inline-flex items-center justify-center gap-2 rounded-xl bg-as-action px-6 py-3 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover"><Sparkles className="h-4 w-4" />{tr('Créer')}</Link>
           </div>
         </div>
       </section>

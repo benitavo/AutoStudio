@@ -16,7 +16,7 @@ import { MAX_CORRECTIONS, samePictures } from '@/lib/presentation-video/correcti
 import { correctable } from '@/lib/presentation-video/correction.server'
 import { readCarBox } from '@/lib/presentation-video/car-box.server'
 import {
-  DEFAULT_CAMERA, isCameraStyle, isInsidePicture, isTooLong, isVideoFormat, isVideoRender, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, MIN_PHOTOS,
+  DEFAULT_CAMERA, isCameraStyle, isCoverPicture, isInsidePicture, isTooLong, isVideoFormat, isVideoRender, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, MIN_PHOTOS,
   PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE, PRESENTATION_TOOL, splitSentences, TimelineTooLongError,
 } from '@/lib/presentation-video/plan'
 import { renderPresentationVideo, type Brand } from '@/lib/presentation-video/render.server'
@@ -25,6 +25,7 @@ import { renderSignatureVideo } from '@/lib/presentation-video/signature.server'
 import { isVideoView, sceneOf, type ViewKind } from '@/lib/presentation-video/scenario'
 import { readVehicle } from '@/lib/presentation-video/vehicle-text.server'
 import { readAloud, VoiceFailedError } from '@/lib/presentation-video/voice.server'
+import { DEFAULT_MUSIC, isMusicId, MUSICS } from '@/lib/presentation-video/music'
 import { DEFAULT_VOICE, isVoiceId } from '@/lib/presentation-video/voices'
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
@@ -130,8 +131,10 @@ export async function POST(req: NextRequest) {
   const limits = limitsOf(length)
   const voiceId = signature && isVoiceId(body?.voiceId) ? body.voiceId : DEFAULT_VOICE
   const musicLevel = signature && isMusicLevel(body?.musicLevel) ? body.musicLevel : 'normale'
+  const musicId = signature && isMusicId(body?.musicId) ? body.musicId : DEFAULT_MUSIC
+  // The logo and the phone number, wherever they are shown.
+  const branded = !signature || body?.brand !== false
   const cover = signature ? readCover(body?.cover) : null
-  const coverAt = cover ? asked.findIndex(l => l.photoId === cover.photoId) : -1
 
   const found = await db.photo.findMany({
     where: { id: { in: asked.map(l => l.photoId) }, status: 'ENHANCED', workspace: { members: { some: { userId } } } },
@@ -154,6 +157,11 @@ export async function POST(req: NextRequest) {
     return isVideoView(asked[i].view, kinds[i]) ? asked[i].view! : isVideoView(own, kinds[i]) ? own : null
   })
   const { workspaceId } = photos[0]
+  // The cover is one of the film's pictures, or the scene drawn for it (api/retouch, `cover`).
+  const coverScene = cover && !asked.some(l => l.photoId === cover.photoId)
+    ? await db.photo.findFirst({ where: { id: cover.photoId, workspaceId, status: 'ENHANCED' }, select: { enhancedUrl: true, toolsUsed: true } }) : null
+  const drawnCover = coverScene?.enhancedUrl && isCoverPicture(coverScene.toolsUsed) ? coverScene.enhancedUrl : null
+  const coverAt = !cover ? -1 : drawnCover ? 0 : asked.findIndex(l => l.photoId === cover.photoId)
 
   // The same video asked for again, its first answer lost on the way: never made nor paid twice.
   const known = renderStatus(await db.photo.findFirst({ where: { id: renderId, workspaceId } }))
@@ -182,7 +190,8 @@ export async function POST(req: NextRequest) {
   // The end card needs the dealer's logo. The name goes with it unless it is only the account's
   // own (a workspace is first named after the person who opened it).
   const cardName = kit.businessName && kit.businessName !== 'My Workspace' && kit.businessName !== session.user.name ? kit.businessName : ''
-  const card = !!kit.logoUrl
+  const card = branded && !!kit.logoUrl
+  const contact = branded ? workspace.publicPhone : null
   const withSheet = signature && closing && (!!vehicle || card)
   const cardSeconds = signature ? (withSheet ? SHEET_SECONDS : 0) : card
   const holds = signature ? asked.map(l => l.settings.hold) : undefined
@@ -239,11 +248,14 @@ export async function POST(req: NextRequest) {
     if (deduction) await db.creditTransaction.updateMany({ where: { id: { in: deduction.transactionIds } }, data: { photoId: renderId } })
     const images = Promise.all(photos.map(p => loadFile(p.enhancedUrl!)))
     // The voice, the car's place on each outside picture and the logo, all at once.
-    const [files, spoken, boxes, logo] = await Promise.all([
+    // A cover that cannot be read is left out: the film is made all the same, with a cover of its own.
+    const scene = drawnCover ? loadFile(drawnCover).then(async image => ({ image, box: await readCarBox(apiKey, image) })).catch(() => null) : null
+    const [files, spoken, boxes, logo, coverPicture] = await Promise.all([
       images,
       voice ? readAloud(apiKey, sentences.flat(), voiceId) : undefined,
       images.then(all => Promise.all(all.map((file, i) => (kinds[i] === 'exterior' ? readCarBox(apiKey, file) : null)))),
       card ? loadFile(kit.logoUrl!).catch(() => null) : null,
+      scene,
     ])
     const brand: Brand | null = card && (logo || cardName) ? { logo, name: cardName } : null
     const pictures = files.map((image, i) => ({ image, scene: { ...sceneOf({ view: views[i], kind: kinds[i] }), kind: kinds[i] }, box: boxes[i] }))
@@ -255,11 +267,12 @@ export async function POST(req: NextRequest) {
         settings: asked.map(l => l.settings),
         limits,
         musicLevel: MUSIC_LEVELS[musicLevel],
-        cover: cover && coverAt >= 0 ? { index: coverAt, title: cover.title, price: price ? formatPrice(price, tr) : null } : null,
+        cover: cover && coverAt >= 0 ? { index: coverAt, title: cover.title, price: price ? formatPrice(price, tr) : null, picture: coverPicture } : null,
+        musicFile: MUSICS.find(m => m.id === musicId)!.file,
         brand: closing ? brand : null,
         sheet: !withSheet ? null : vehicle
-          ? sheetOf({ ...vehicle, fuel: vehicle.fuel && tr(vehicle.fuel), gearbox: vehicle.gearbox && tr(vehicle.gearbox) }, { year: tr('Année'), mileage: tr('Kilométrage'), engine: tr('Motorisation'), more: tr('Points forts'), gearbox: tr('Boîte') }, { price: price ? formatPrice(price, tr) : null, contact: workspace.publicPhone, showMileage })
-          : { title: cardName, rows: [], price: null, contact: workspace.publicPhone },
+          ? sheetOf({ ...vehicle, fuel: vehicle.fuel && tr(vehicle.fuel), gearbox: vehicle.gearbox && tr(vehicle.gearbox) }, { year: tr('Année'), mileage: tr('Kilométrage'), engine: tr('Motorisation'), more: tr('Points forts'), gearbox: tr('Boîte') }, { price: price ? formatPrice(price, tr) : null, contact, showMileage })
+          : { title: cardName, rows: [], price: null, contact },
       }, stop.signal)
     }
     const film = signature ? await drawSignature() : await renderPresentationVideo({
@@ -291,7 +304,7 @@ export async function POST(req: NextRequest) {
           format, seconds: film.timeline.seconds, tempo: film.timeline.tempo, card: !!brand, music, camera, voice,
           vehicle: vehicle ? { ...vehicle } : null,
           textPaid: withText || !!correcting?.textPaid,
-          ...(signature ? { template, captions, showMileage, sheet: closing, price: price ?? null, length, voiceId, musicLevel, cover: coverAt >= 0 ? cover : null } : {}),
+          ...(signature ? { template, captions, showMileage, sheet: closing, price: price ?? null, length, voiceId, musicLevel, musicId, brand: branded, cover: coverAt >= 0 ? cover : null } : {}),
           ...(correcting ? { correctionOf: correcting.rootId } : {}),
         },
       },
