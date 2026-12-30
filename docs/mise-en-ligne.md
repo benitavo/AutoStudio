@@ -107,7 +107,8 @@ Vercel ne déploie que les commits dont l'auteur est accepté par l'équipe. Une
 depuis GitHub prend pour auteur le compte qui l'a ouverte : s'il n'est pas membre de l'équipe Vercel,
 le déploiement est refusé (« Deployment failed », lien vers la page des membres, constaté le
 25/12/2026 sur 326fd90) et le site reste sur la version précédente. Remède durable : ajouter ce
-compte à l'équipe Vercel. Même refus les 27, 28 et 29/12/2026 (pull requests 3, 4 et 5) : en
+compte à l'équipe Vercel. Même refus les 27, 28, 29 et 30/12/2026 (pull requests 3, 4, 5 et 11,
+cette dernière en « squash » ; les 7, 9 et 10, au commit resté signé Claude, sont passées) : en
 attendant, et seulement avec l'accord explicite d'Antoine ou de Benoit, un commit poussé directement
 sur `main` par Claude est accepté et publie aussi ce qui était resté bloqué.
 
