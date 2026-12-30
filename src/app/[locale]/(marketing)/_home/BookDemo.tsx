@@ -12,9 +12,9 @@ export async function BookDemo() {
   const tr = await getTr()
   if (!CALENDLY_URL) return null
   const points = [
+    tr('Votre projet d’abord : votre stock, vos annonces, vos équipes'),
     tr('Une démonstration sur vos propres photos, en direct'),
     tr('Un tarif sur mesure au-delà du forfait Business'),
-    tr('Une prise en main pour vos équipes, sur un ou plusieurs sites'),
   ]
   return (
     <section id="reserver" aria-labelledby="reserver-title" className="on-ink relative isolate overflow-hidden bg-as-night text-as-cream">
@@ -22,10 +22,10 @@ export async function BookDemo() {
       <img src="/compare/suv/studio-noir.webp" srcSet="/compare/suv/studio-noir-md.webp 720w, /compare/suv/studio-noir.webp 2000w" sizes="(min-width: 1024px) 60vw, 100vw" alt="" width={2000} height={1500} loading="lazy" decoding="async"
         className="block w-full [mask-image:linear-gradient(#000_70%,transparent)] lg:absolute lg:right-0 lg:top-1/2 lg:-z-10 lg:w-[min(58%,60rem)] lg:-translate-y-1/2 lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(90deg,transparent,#000_22%),linear-gradient(transparent,#000_12%,#000_85%,transparent)]" />
       <div className="page-container flex flex-col justify-center pb-14 lg:min-h-[38rem] lg:py-12">
-        <div className="lg:w-1/2">
+        <div className="lg:w-[46%]">
           <h2 id="reserver-title" className={H2_HOME}>{fr(tr('Voyez VirtuAuto sur vos propres voitures.'))}</h2>
-          <p className="mt-6 max-w-[34em] text-base text-as-cream/80 md:text-lg">
-            {fr(tr('Réservez un échange de 30 minutes : vous choisissez le jour et l’heure, nous traitons quelques-unes de vos photos avec vous.'))}
+          <p className="mt-6 max-w-[28em] text-lg font-medium leading-snug text-as-cream md:text-[22px]">
+            {fr(tr('Prenez rendez-vous avec quelqu’un de l’équipe et discutez de votre projet. 30 minutes en direct, au jour et à l’heure que vous choisissez.'))}
           </p>
         </div>
         <div className="mt-8 lg:w-5/12">
@@ -33,8 +33,8 @@ export async function BookDemo() {
             {points.map(p => <li key={p} className="flex gap-3"><span className="font-bold text-as-sand" aria-hidden>✓</span>{p}</li>)}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
-            <TrackedLink href={CALENDLY_URL} newTab ctaId="home_book_slot" label="Choisir un créneau" location="home_book_demo" className="btn btn-primary btn-lg">
-              {tr('Choisir un créneau')}<span className="sr-only"> {tr('(nouvel onglet)')}</span>
+            <TrackedLink href={CALENDLY_URL} newTab ctaId="home_book_slot" label="Prendre rendez-vous" location="home_book_demo" className="btn btn-primary btn-lg">
+              {tr('Prendre rendez-vous')}<span className="sr-only"> {tr('(nouvel onglet)')}</span>
             </TrackedLink>
             {(tr.locale === 'fr' || isEditionPath('/book-a-demo', tr.locale)) && (
               <TrackedLink href="/book-a-demo" ctaId="home_book_details" label="En savoir plus sur la démo" location="home_book_demo" className="btn btn-ghost-light btn-lg">

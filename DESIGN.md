@@ -28,8 +28,11 @@ autres pages restent sur le papier.
   fondent dans la pièce par un masque sur leurs bords (haut de page, prise de rendez-vous). C'est le
   seul usage permis des dégradés, avec le voile qui rend lisible un texte posé sur une photo.
 - **Les titres** : `H2_HOME`, 80 px sur ordinateur, 44 px sur téléphone, interlignage 0,95.
-- **Le chemin** (`Journey`) : la vidéo dans un téléphone, debout dans le showroom du soir, puis cinq
-  étapes sur une seule ligne ambre qui traverse l'écran. Sur téléphone, la ligne se fait glisser.
+- **Le haut de page** (`Hero`, revu le 30/12/2026) : une phrase qui vend, une phrase qui dit tout l'outil,
+  un bouton. Le reste se montre : un film (`HeroFilm`) où la voiture reste en place pendant qu'un trait
+  de lumière change la pièce, et par-dessus une vraie vidéo du produit dans la langue du visiteur.
+- **Le chemin** (`Journey`) : la vidéo dans un téléphone, debout dans le showroom du soir, puis quatre
+  étapes d'une ligne chacune, en ton commercial, sur une seule ligne ambre qui traverse l'écran. Sur téléphone, la ligne se fait glisser.
 - Toujours interdits : néon, glitch, halo coloré, voiture flottante, bloc vide affiché au visiteur.
 
 ## Palette (`as-*`, `tailwind.config.ts`)
@@ -80,7 +83,7 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 ## Composants croquis (`src/components/croquis/`)
 
 - `HandArrow` : flèche au stylo, dans quatre directions, décorative (`aria-hidden`).
-- `HeroPhotoDrop` : la zone de dépôt du haut de l'accueil.
+- `HeroPhotoDrop` : la zone de dépôt, dans l'appel final de l'accueil.
   - La photo est vérifiée (`validatePhotoFile`, 20 Mo au plus) puis gardée dans le navigateur
     (`pending-upload.ts`, IndexedDB, 24 h, lue une fois).
   - L'éditeur l'ouvre après l'inscription ou la connexion.
@@ -108,10 +111,9 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 
 ## Animation
 
-Trois mouvements automatiques, coupés en `prefers-reduced-motion` :
+Mouvements automatiques, coupés en `prefers-reduced-motion` :
 
-- le curseur avant/après du haut de l'accueil fait un aller-retour de 1,8 s, une fois (`sweep` de
-  `BeforeAfter`), et s'arrête dès que le visiteur y touche ;
+- le film du haut de l'accueil (13 s, en boucle, sans le son, bouton pour l'arrêter) ;
 - la vidéo d'exemple (`PresentationPlayer`, section `#video` des fonctionnalités), et la vidéo
   récapitulative de l'accueil français (`Journey`, `#parcours`, 30/12/2026),
   tournent en boucle sans le son quand la moitié est à l'écran, et s'arrêtent quand elle en sort
