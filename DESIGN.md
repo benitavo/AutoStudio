@@ -25,12 +25,13 @@ autres pages restent sur le papier.
 - **La pièce** : `as-night` (`#0B0C0F`), en-tête compris (`SiteHeader`, seulement sur `/`). Le papier
   revient pour ce qui se lit : tarifs, questions, guides.
 - **Les voitures** : très grandes, jusqu'au bord de l'écran, sans cadre. Les rendus en studio noir se
-  fondent dans la pièce par un masque sur leurs bords (haut de page, prise de rendez-vous). C'est le
+  fondent dans la pièce par un masque sur leurs bords (prise de rendez-vous). C'est le
   seul usage permis des dégradés, avec le voile qui rend lisible un texte posé sur une photo.
 - **Les titres** : `H2_HOME`, 80 px sur ordinateur, 44 px sur téléphone, interlignage 0,95.
-- **Le haut de page** (`Hero`, revu le 30/12/2026) : une phrase qui vend, une phrase qui dit tout l'outil,
-  un bouton. Le reste se montre : un film (`HeroFilm`) où la voiture reste en place pendant qu'un trait
-  de lumière change la pièce, et par-dessus une vraie vidéo du produit dans la langue du visiteur.
+- **Le haut de page** (`Hero`, revu le 30/12/2026) : tout est centré, une phrase qui vend, une phrase qui
+  dit tout l'outil, un bouton ; dessous, trois images fixes bord à bord, la même voiture coupée en deux
+  (parc, showroom) entre deux autres qui la regardent. Ni vidéo ni bouton de lecture ici : un film et
+  une composition tassée à droite ont été refusés.
 - **Le chemin** (`Journey`) : la vidéo dans un téléphone, debout dans le showroom du soir, puis quatre
   étapes d'une ligne chacune, en ton commercial, sur une seule ligne ambre qui traverse l'écran. Sur téléphone, la ligne se fait glisser.
 - Toujours interdits : néon, glitch, halo coloré, voiture flottante, bloc vide affiché au visiteur.
@@ -113,9 +114,8 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 
 Mouvements automatiques, coupés en `prefers-reduced-motion` :
 
-- le film du haut de l'accueil (13 s, en boucle, sans le son, bouton pour l'arrêter) ;
 - la vidéo d'exemple (`PresentationPlayer`, section `#video` des fonctionnalités), et la vidéo
-  récapitulative de l'accueil français (`Journey`, `#parcours`, 30/12/2026),
+  récapitulative de l'accueil (`Journey`, `#parcours`, 30/12/2026),
   tournent en boucle sans le son quand la moitié est à l'écran, et s'arrêtent quand elle en sort
   (29/12/2026). Une affiche derrière un bouton de lecture ne montrait pas ce que fait la vidéo.
   Le bouton « Écouter avec le son » la reprend du début avec la voix et les commandes.
