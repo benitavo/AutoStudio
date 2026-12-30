@@ -20,11 +20,12 @@ import {
   PRESENTATION_FEATURE, PRESENTATION_TEXT_FEATURE, PRESENTATION_TOOL, splitSentences, TimelineTooLongError,
 } from '@/lib/presentation-video/plan'
 import { renderPresentationVideo, type Brand } from '@/lib/presentation-video/render.server'
-import { DEFAULT_TEMPLATE, isVideoTemplate, readSettings, SHEET_SECONDS, sheetOf, type ShotSettings } from '@/lib/presentation-video/signature'
+import { DEFAULT_TEMPLATE, isVideoTemplate, isFilmLength, isMusicLevel, limitsOf, MUSIC_LEVELS, readCover, readSettings, SHEET_SECONDS, sheetOf, type ShotSettings } from '@/lib/presentation-video/signature'
 import { renderSignatureVideo } from '@/lib/presentation-video/signature.server'
 import { isVideoView, sceneOf, type ViewKind } from '@/lib/presentation-video/scenario'
 import { readVehicle } from '@/lib/presentation-video/vehicle-text.server'
 import { readAloud, VoiceFailedError } from '@/lib/presentation-video/voice.server'
+import { DEFAULT_VOICE, isVoiceId } from '@/lib/presentation-video/voices'
 import { isRenderId } from '@/lib/render-request'
 import { renderStatus } from '@/lib/render-status.server'
 import { isSuperuserAccount } from '@/lib/superusers'
@@ -39,6 +40,7 @@ export const maxDuration = 300
 const WATCHDOG_MS = 270_000
 const FAILED_MESSAGE = trKey('La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.')
 const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 35 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
+const TOO_LONG_FOR_LENGTH = trKey('Trop d’images ou de texte pour la durée choisie. Retirez-en, ou choisissez une durée plus longue. Aucun crédit n’a été consommé.')
 const NO_VOICE_MESSAGE = trKey('La voix n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez, ou décochez « Voix ».')
 /** What the library shows as the video's style. */
 const STYLE_LABEL = trKey('Vidéo de présentation')
@@ -124,6 +126,12 @@ export async function POST(req: NextRequest) {
   // Words that are neither written nor said would be paid for nothing.
   if (signature && withText && !captions && !voice) return refuse(trKey('Gardez les sous-titres ou la voix, ou retirez le texte.'))
   const closing = body?.sheet !== false
+  const length = signature && isFilmLength(body?.length) ? body.length : 'auto'
+  const limits = limitsOf(length)
+  const voiceId = signature && isVoiceId(body?.voiceId) ? body.voiceId : DEFAULT_VOICE
+  const musicLevel = signature && isMusicLevel(body?.musicLevel) ? body.musicLevel : 'normale'
+  const cover = signature ? readCover(body?.cover) : null
+  const coverAt = cover ? asked.findIndex(l => l.photoId === cover.photoId) : -1
 
   const found = await db.photo.findMany({
     where: { id: { in: asked.map(l => l.photoId) }, status: 'ENHANCED', workspace: { members: { some: { userId } } } },
@@ -179,7 +187,8 @@ export async function POST(req: NextRequest) {
   const cardSeconds = signature ? (withSheet ? SHEET_SECONDS : 0) : card
   const holds = signature ? asked.map(l => l.settings.hold) : undefined
   // Clearly too long, before anything is paid: the real voice decides afterwards.
-  if ((withText || holds?.some(Boolean)) && isTooLong(sentences, cardSeconds, holds)) return refuse(trKey('Ce texte dure plus de 35 secondes. Raccourcissez-le.'))
+  if (length !== 'auto' && isTooLong(sentences, cardSeconds, holds, limits)) return refuse(TOO_LONG_FOR_LENGTH)
+  if ((withText || holds?.some(Boolean)) && isTooLong(sentences, cardSeconds, holds, limits)) return refuse(trKey('Ce texte dure plus de 35 secondes. Raccourcissez-le.'))
 
   const analytics = { userId, email: session.user.email ?? null, plan: workspace.plan, workspaceId }
   let deduction: DeductResult | null = null
@@ -232,7 +241,7 @@ export async function POST(req: NextRequest) {
     // The voice, the car's place on each outside picture and the logo, all at once.
     const [files, spoken, boxes, logo] = await Promise.all([
       images,
-      voice ? readAloud(apiKey, sentences.flat()) : undefined,
+      voice ? readAloud(apiKey, sentences.flat(), voiceId) : undefined,
       images.then(all => Promise.all(all.map((file, i) => (kinds[i] === 'exterior' ? readCarBox(apiKey, file) : null)))),
       card ? loadFile(kit.logoUrl!).catch(() => null) : null,
     ])
@@ -244,9 +253,12 @@ export async function POST(req: NextRequest) {
         pictures, lines: sentences, format, music, voice: spoken, captions,
         car: vehicle,
         settings: asked.map(l => l.settings),
+        limits,
+        musicLevel: MUSIC_LEVELS[musicLevel],
+        cover: cover && coverAt >= 0 ? { index: coverAt, title: cover.title, price: price ? formatPrice(price, tr) : null } : null,
         brand: closing ? brand : null,
         sheet: !withSheet ? null : vehicle
-          ? sheetOf(vehicle, { year: tr('Année'), mileage: tr('Kilométrage'), engine: tr('Motorisation'), more: tr('Points forts') }, { price: price ? formatPrice(price, tr) : null, contact: workspace.publicPhone, showMileage })
+          ? sheetOf({ ...vehicle, fuel: vehicle.fuel && tr(vehicle.fuel), gearbox: vehicle.gearbox && tr(vehicle.gearbox) }, { year: tr('Année'), mileage: tr('Kilométrage'), engine: tr('Motorisation'), more: tr('Points forts'), gearbox: tr('Boîte') }, { price: price ? formatPrice(price, tr) : null, contact: workspace.publicPhone, showMileage })
           : { title: cardName, rows: [], price: null, contact: workspace.publicPhone },
       }, stop.signal)
     }
@@ -279,16 +291,16 @@ export async function POST(req: NextRequest) {
           format, seconds: film.timeline.seconds, tempo: film.timeline.tempo, card: !!brand, music, camera, voice,
           vehicle: vehicle ? { ...vehicle } : null,
           textPaid: withText || !!correcting?.textPaid,
-          ...(signature ? { template, captions, showMileage, sheet: closing, price: price ?? null } : {}),
+          ...(signature ? { template, captions, showMileage, sheet: closing, price: price ?? null, length, voiceId, musicLevel, cover: coverAt >= 0 ? cover : null } : {}),
           ...(correcting ? { correctionOf: correcting.rootId } : {}),
         },
       },
     })
-    return { photoId: renderId, enhancedUrl, processingMs }
+    return { photoId: renderId, enhancedUrl, processingMs, coverUrl: thumbnailUrl }
   }
 
   const fail = async (err: unknown, reason: 'timeout' | 'error', status: number) => {
-    const message = err instanceof TimelineTooLongError ? TOO_LONG_MESSAGE : err instanceof VoiceFailedError ? NO_VOICE_MESSAGE : FAILED_MESSAGE
+    const message = err instanceof TimelineTooLongError ? (length === 'auto' ? TOO_LONG_MESSAGE : TOO_LONG_FOR_LENGTH) : err instanceof VoiceFailedError ? NO_VOICE_MESSAGE : FAILED_MESSAGE
     stop.abort()
     const detail = err instanceof Error ? err.message : String(err)
     console.error('[presentation-video]', detail)

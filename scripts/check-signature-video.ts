@@ -13,9 +13,9 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import ffmpeg from '@ffmpeg-installer/ffmpeg'
 import sharp from 'sharp'
-import { buildTimeline, MAX_SECONDS, MIN_SECONDS, SOCIAL_SAFE, VIDEO_FORMATS, type Box, type VideoFormat } from '../src/lib/presentation-video/plan'
+import { buildTimeline, isTooLong, MAX_SECONDS, MIN_SECONDS, SOCIAL_SAFE, VIDEO_FORMATS, type Box, type VideoFormat } from '../src/lib/presentation-video/plan'
 import { sceneOf } from '../src/lib/presentation-video/scenario'
-import { DESTINATIONS, MAX_NOTE_CHARS, NO_SETTINGS, placePicture, pointInFrame, readSettings, SHEET_SECONDS, sheetOf, SHOT_MOVES, SIGNATURE_LAYOUTS, takesOf, type ShotSettings } from '../src/lib/presentation-video/signature'
+import { DESTINATIONS, LENGTHS, limitsOf, MAX_COVER_CHARS, MAX_NOTE_CHARS, MAX_ROWS, NO_SETTINGS, placePicture, pointInFrame, readCover, readSettings, SHEET_SECONDS, sheetOf, SHOT_MOVES, SIGNATURE_LAYOUTS, takesOf, type ShotSettings } from '../src/lib/presentation-video/signature'
 import { renderSignatureVideo } from '../src/lib/presentation-video/signature.server'
 
 const FORMATS = Object.keys(VIDEO_FORMATS) as VideoFormat[]
@@ -33,6 +33,29 @@ const labels = { year: 'Année', mileage: 'Kilométrage', engine: 'Motorisation'
 const bare = sheetOf({ make: 'Fiat', model: '500', year: 2019 }, labels, {})
 assert.deepEqual(bare, { title: 'Fiat 500', rows: [{ label: 'Année', value: '2019' }], price: null, contact: null })
 assert.deepEqual(sheetOf({ make: 'Fiat', model: '500', year: 2019, engine: ' ', mileage: '42 000 km' }, labels, { showMileage: false }).rows.map(r => r.label), ['Année'])
+
+const full = sheetOf({ make: 'Fiat', model: '500', year: 2019, engine: '1.2 69', fuel: 'Essence', gearbox: 'Manuelle', mileage: '42 000 km', highlights: 'Toit ouvrant' }, { ...labels, gearbox: 'Boîte' }, {})
+assert.equal(full.rows.length, MAX_ROWS)
+assert.ok(full.rows.some(r => r.value === '1.2 69 · Essence') && full.rows.some(r => r.label === 'Boîte'))
+// The fuel is not said twice.
+assert.ok(sheetOf({ make: 'Fiat', model: '500', year: 2019, engine: '1.3 Diesel 95', fuel: 'Diesel' }, labels, {}).rows.some(r => r.value === '1.3 Diesel 95'))
+
+// ── The cover: a picture and a short title, nothing else ──
+assert.equal(readCover({ title: 'x' }), null)
+assert.deepEqual(readCover({ photoId: 'a', title: ' <Fiat>\n500 ' }), { photoId: 'a', title: 'Fiat 500' })
+assert.equal(readCover({ photoId: 'a', title: 'x'.repeat(90) })!.title.length, MAX_COVER_CHARS)
+
+// ── The length asked for is kept to, or refused before anything is paid ──
+for (const length of LENGTHS.filter(l => l !== 'auto')) {
+  const limits = limitsOf(length)
+  for (const said of [true, false]) {
+    const lines = Array.from({ length: Math.min(10, Math.round(Number(length) / 5)) }, () => (said ? ['Une phrase courte ici.'] : []))
+    const { seconds } = buildTimeline(lines, { card: SHEET_SECONDS, limits })
+    assert.ok(seconds <= limits.max + 0.01 && seconds >= limits.min - 0.01, `${length} s asked, ${seconds} s made`)
+  }
+}
+assert.ok(isTooLong(Array.from({ length: 10 }, () => []), SHEET_SECONDS, undefined, limitsOf('15')), 'ten pictures do not fit in 15 seconds')
+assert.ok(!isTooLong(Array.from({ length: 10 }, () => []), SHEET_SECONDS, undefined, limitsOf('30')))
 
 // ── The frame: the words clear of the car and of the apps' buttons ──
 for (const format of FORMATS) {
@@ -110,11 +133,17 @@ async function film(dir: string, format: VideoFormat, ground: string) {
     lines: [['La Peugeot 308 de 2022.'], ['Sous le capot, 130 chevaux.']], format, music: true, captions: true, settings,
     car: { make: 'Peugeot', model: '308', year: 2022 }, brand: { logo: null, name: 'Garage des Essais' },
     sheet: sheetOf({ make: 'Peugeot', model: '308', year: 2022, mileage: '42 000 km' }, labels, { price: '12 990 €' }),
+    musicLevel: 1.4, cover: { index: 1, title: 'Peugeot 308 Allure Pack', price: '12 990 €' },
   })
   const file = path.join(dir, `${format}.mp4`)
   writeFileSync(file, video)
   const size = await sharp(poster).metadata()
   assert.deepEqual([size.width, size.height], [width, height])
+  const front = await sharp(poster).removeAlpha().raw().toBuffer()
+  const shown = carIn(front, width)
+  assert.ok(contrast(front, width, SIGNATURE_LAYOUTS[format].text) > 110, `${format}: the cover's title cannot be read`)
+  assert.ok(format === 'landscape' ? shown.x0 > SIGNATURE_LAYOUTS[format].text.x + SIGNATURE_LAYOUTS[format].text.width - 60 : shown.y1 < SIGNATURE_LAYOUTS[format].text.y, `${format}: the cover's title over the car`)
+  if (process.env.COVERS) writeFileSync(path.join(process.env.COVERS, `cover-${format}.jpg`), poster)
   assert.ok(timeline.seconds >= MIN_SECONDS && timeline.seconds <= MAX_SECONDS, `${format}: ${timeline.seconds} s`)
   const { text } = SIGNATURE_LAYOUTS[format]
   for (const [i, shot] of timeline.shots.entries()) {

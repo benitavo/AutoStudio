@@ -186,7 +186,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
               >
                 <Download className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Télécharger plusieurs rendus')}</button>
               <Link
-                href="/app/video"
+                href="/app/video/studio"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-muted hover:border-accent-300"
               >
                 <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>
@@ -209,7 +209,7 @@ export default function PhotoGrid({ photos }: { photos: Photo[] }) {
                 </button>
                 {videoSources.length >= MIN_PHOTOS && videoSources.length <= MAX_PHOTOS && !zipProgress && (
                   <Link
-                    href={`/app/video?photos=${videoSources.join(',')}`}
+                    href={`/app/video/studio?photos=${videoSources.join(',')}`}
                     className="inline-flex items-center gap-1.5 rounded-lg border border-as-line bg-white px-3 py-1.5 font-medium text-as-ink hover:border-accent-300"
                   >
                     <Clapperboard className="w-3.5 h-3.5" strokeWidth={2} />{' '}{tr('Créer une vidéo')}</Link>

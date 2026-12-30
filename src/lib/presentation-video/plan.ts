@@ -27,6 +27,12 @@ export const INTERIOR_PHOTO_TOOL = 'interior_photo'
 export function isInteriorPhoto(toolsUsed: unknown): boolean {
   return Array.isArray(toolsUsed) && toolsUsed.includes(INTERIOR_PHOTO_TOOL)
 }
+/** The same for a photo of the outside whose background the dealer keeps, for the full-screen film. */
+export const ORIGINAL_PHOTO_TOOL = 'original_photo'
+/** A photo kept as it was taken, inside or outside: nothing was rendered. */
+export function isKeptPhoto(toolsUsed: unknown): boolean {
+  return isInteriorPhoto(toolsUsed) || (Array.isArray(toolsUsed) && toolsUsed.includes(ORIGINAL_PHOTO_TOOL))
+}
 /** A picture of the inside: rendered with the decor behind its glass, or kept as it is. */
 export function isInsidePicture(toolsUsed: unknown): boolean {
   return isInteriorPhoto(toolsUsed) || (Array.isArray(toolsUsed) && toolsUsed.includes('interior'))
@@ -85,6 +91,9 @@ export const SOCIAL_SAFE = { top: 240, bottom: 1920 - 480, right: 1080 - 150 } a
 /** The video, end card included. */
 export const MIN_SECONDS = 20
 export const MAX_SECONDS = 35
+/** How long a film may last, end card included. */
+export interface Limits { min: number; max: number }
+export const DEFAULT_LIMITS: Limits = { min: MIN_SECONDS, max: MAX_SECONDS }
 /** What the writer is asked for at most: two short lines on a phone. */
 export const SENTENCE_CHARS = 60
 /** A sentence the dealer types: still two lines, drawn a little smaller. */
@@ -92,7 +101,7 @@ export const MAX_SENTENCE_CHARS = 80
 /** What the line of one picture may hold: a sentence or two. */
 export const MAX_LINE_CHARS = 180
 /** What the dealer may add about the car, in characters. */
-export const MAX_DETAILS = { engine: 60, mileage: 20, highlights: 200 } as const
+export const MAX_DETAILS = { engine: 60, mileage: 20, highlights: 200, fuel: 24, gearbox: 24 } as const
 
 /** Characters a voice reads per second, used until the voice itself is known: the reportage voice
  *  (voice.server.ts) read 17 to 20 a second, pauses included, on four scenarios of 1 to 10 pictures. */
@@ -120,9 +129,9 @@ export const DEALER_CHARS = 50
  * many pictures. `sentences` is how many will be said, `pictures` how many shots carry them, `long`
  * how many of them may take DEALER_CHARS: they take their room first.
  */
-export function sentenceBudget(sentences: number, pictures: number, card: boolean, long = 0): number {
+export function sentenceBudget(sentences: number, pictures: number, card: boolean | number, long = 0, max = MAX_SECONDS): number {
   if (sentences === 0) return SENTENCE_CHARS
-  const room = MAX_SECONDS - (card ? END_CARD_SECONDS : 0) - TAIL - VOICE_LEAD - pictures * (BREATH + CUT_LEAD) - sentences * PAUSE
+  const room = max - (typeof card === 'number' ? card : card ? END_CARD_SECONDS : 0) - TAIL - VOICE_LEAD - pictures * (BREATH + CUT_LEAD) - sentences * PAUSE
   const chars = room * SPEAKING_SPEED
   const even = Math.floor(chars / sentences)
   const others = long > 0 && long < sentences && even < DEALER_CHARS ? Math.floor((chars - long * DEALER_CHARS) / (sentences - long)) : even
@@ -183,6 +192,8 @@ export interface TimelineOptions {
   card?: boolean | number
   /** The least time the dealer asked for on each picture, in seconds; null or absent: as needed. */
   holds?: readonly (number | null)[]
+  /** 20 to 35 seconds unless the dealer chose another length. */
+  limits?: Limits
 }
 
 /**
@@ -194,6 +205,7 @@ export interface TimelineOptions {
  */
 export function buildTimeline(lines: readonly (readonly string[])[], options: TimelineOptions = {}): Timeline {
   const count = lines.length
+  const { min, max } = options.limits ?? DEFAULT_LIMITS
   const card = typeof options.card === 'number' ? options.card : options.card ? END_CARD_SECONDS : 0
   const held = (i: number) => options.holds?.[i] ?? 0
   const sentences = lines.flat()
@@ -220,13 +232,13 @@ export function buildTimeline(lines: readonly (readonly string[])[], options: Ti
 
   let tempo = 1
   let lengths = shotsAt(tempo)
-  if (total(lengths) > MAX_SECONDS && !silent) {
+  if (total(lengths) > max && !silent) {
     // The voice a little faster, never more than MAX_TEMPO.
     let [low, high] = [1, MAX_TEMPO]
-    if (total(shotsAt(high)) > MAX_SECONDS) throw new TimelineTooLongError(total(shotsAt(high)))
+    if (total(shotsAt(high)) > max) throw new TimelineTooLongError(total(shotsAt(high)))
     for (let step = 0; step < 20; step++) {
       const middle = (low + high) / 2
-      if (total(shotsAt(middle)) > MAX_SECONDS) low = middle
+      if (total(shotsAt(middle)) > max) low = middle
       else high = middle
     }
     tempo = high
@@ -234,16 +246,16 @@ export function buildTimeline(lines: readonly (readonly string[])[], options: Ti
   }
   if (silent) {
     // Without text the pictures share the video evenly, 20 to 35 seconds.
-    const each = Math.max(MIN_SHOT_SECONDS, Math.min(MAX_SECONDS - card, Math.max(MIN_SECONDS - card, count * SILENT_SHOT)) / count)
+    const each = Math.max(MIN_SHOT_SECONDS, Math.min(max - card, Math.max(min - card, count * SILENT_SHOT)) / count)
     if (lines.every((_, i) => !held(i))) lengths = lines.map(() => each)
-    else if (total(lengths) > MAX_SECONDS) throw new TimelineTooLongError(total(lengths))
+    if (total(lengths) > max + 0.001) throw new TimelineTooLongError(total(lengths))
   }
   // A short text: the music opens a moment longer, the voice breathes between the sentences of a
   // picture, and what is still missing leaves each picture on a while after its own sentences.
   let lead = 0
   let gap = 0
-  if (!silent && total(lengths) < MIN_SECONDS) {
-    let extra = MIN_SECONDS - total(lengths)
+  if (!silent && total(lengths) < min) {
+    let extra = min - total(lengths)
     lead = Math.min(MAX_EXTRA_LEAD, extra)
     extra -= lead
     const gaps = lines.reduce((sum, line) => sum + Math.max(0, line.length - 1), 0)
@@ -287,9 +299,9 @@ export function buildTimeline(lines: readonly (readonly string[])[], options: Ti
  * How a scenario fits the video before its voice exists, for the form and the server's first check:
  * its length, how much faster the voice would be played, and whether even that is not enough.
  */
-export function estimate(lines: readonly (readonly string[])[], card: boolean | number = false, holds?: readonly (number | null)[]): { seconds: number; tempo: number; tooLong: boolean } {
+export function estimate(lines: readonly (readonly string[])[], card: boolean | number = false, holds?: readonly (number | null)[], limits?: Limits): { seconds: number; tempo: number; tooLong: boolean } {
   try {
-    const { seconds, tempo } = buildTimeline(lines, { card, holds })
+    const { seconds, tempo } = buildTimeline(lines, { card, holds, limits })
     return { seconds, tempo, tooLong: false }
   } catch (err) {
     if (err instanceof TimelineTooLongError) return { seconds: err.seconds, tempo: MAX_TEMPO, tooLong: true }
@@ -300,9 +312,9 @@ export function estimate(lines: readonly (readonly string[])[], card: boolean | 
  * Too long even read a little faster: said to the dealer before anything is paid. The estimate is
  * rough, so the server only refuses clearly too much; the real voice decides afterwards.
  */
-export const isTooLong = (lines: readonly (readonly string[])[], card: boolean | number = false, holds?: readonly (number | null)[]) => {
-  const fit = estimate(lines, card, holds)
-  return fit.tooLong && fit.seconds > MAX_SECONDS * 1.08
+export const isTooLong = (lines: readonly (readonly string[])[], card: boolean | number = false, holds?: readonly (number | null)[], limits: Limits = DEFAULT_LIMITS) => {
+  const fit = estimate(lines, card, holds, limits)
+  return fit.tooLong && fit.seconds > limits.max * (lines.some(l => l.length) ? 1.08 : 1)
 }
 
 // ── The camera ──────────────────────────────────────────────────────────────

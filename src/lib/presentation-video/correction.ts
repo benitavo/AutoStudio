@@ -21,6 +21,10 @@ export interface VideoInput {
   showMileage?: boolean
   sheet?: boolean
   price?: number | null
+  length?: string
+  voiceId?: string
+  musicLevel?: string
+  cover?: { photoId: string; title: string } | null
   /** The first video, when this one corrects it. */
   correctionOf?: string
   /** The text was paid for with the first video, or added since. */

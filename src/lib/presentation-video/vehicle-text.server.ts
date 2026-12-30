@@ -1,8 +1,9 @@
 import sharp from 'sharp'
 import { generateJson, KNOWLEDGE_MODEL } from '@/lib/gemini'
 import type { Locale } from '@/i18n/routing-config'
-import { DEALER_CHARS, estimate, MAX_DETAILS, MAX_SENTENCE_CHARS, sentenceBudget } from './plan'
+import { DEALER_CHARS, DEFAULT_LIMITS, estimate, MAX_DETAILS, MAX_SENTENCE_CHARS, sentenceBudget, type Limits } from './plan'
 import { assignTopics, sceneOf, type ScenePicture, type Topic } from './scenario'
+import { DEFAULT_STYLE, type TextStyle } from './voices'
 
 // The commentary proposed for a presentation video, in the manner of a car programme: one sentence
 // over each picture, about what that picture shows. It is a draft the dealer reads and corrects. The
@@ -20,6 +21,17 @@ export interface Vehicle {
   mileage?: string
   /** What the dealer says of this very car: equipment, owners, servicing. */
   highlights?: string
+  fuel?: string
+  gearbox?: string
+}
+
+/** What the style the dealer chose changes; the facts and the rules stay the same. */
+const STYLE_RULE: Record<TextStyle, string> = {
+  reportage: '',
+  descriptif: 'Style: factual and sober, as a well-written listing: the facts first, no address to the viewer except in the invitation.',
+  vendeur: 'Style: a good salesperson speaking to the buyer: each fact is followed by what it is useful for in everyday life, only when that follows plainly from the fact.',
+  recit: 'Style: a short story that runs from one picture to the next, as if walking round the car then getting in, without inventing anything about its past or its owners.',
+  social: 'Style: for social networks: very short sentences, eight words at most, direct, one idea each.',
 }
 
 const LANGUAGE: Record<Locale, string> = { fr: 'French', en: 'British English', es: 'European Spanish', pt: 'European Portuguese', it: 'Italian', de: 'German' }
@@ -43,8 +55,9 @@ function subject(topic: Topic, vehicle: Vehicle, mileageSaid: boolean): string {
     case 'front': return 'the style of this generation, as its front shows it: the lights, the grille'
     case 'engine': return vehicle.engine
       ? 'the engine of this car, "engine" in the data: its fuel and its power, with the torque if you are sure of it for that engine'
-      : 'the engines of the range that year: their fuel and the range of power'
-    case 'gearbox': return `${vehicle.engine ? 'the gearbox of that engine (both, if it came with two)' : 'the gearboxes'} and the driven wheels, or the fuel consumption, or the official WLTP range of an electric or plug-in hybrid car`
+      : vehicle.fuel ? 'the engines of the range that year that run on the "fuel" in the data, and their range of power'
+        : 'the engines of the range that year: their fuel and the range of power'
+    case 'gearbox': return `${vehicle.gearbox ? 'the gearbox of this car, "gearbox" in the data,' : vehicle.engine ? 'the gearbox of that engine (both, if it came with two)' : 'the gearboxes'} and the driven wheels, or the fuel consumption, or the official WLTP range of an electric or plug-in hybrid car`
     case 'rear': return 'what the rear shows of the car: the lights, the tailgate'
     case 'look': return "the car's lines as the picture shows them: its silhouette, its proportions, its wheels"
     case 'equipment': return 'what is clearly seen of the equipment: the steering wheel, the seats, the instruments'
@@ -69,7 +82,7 @@ export interface ScenarioPicture extends ScenePicture {
   image: Buffer
 }
 
-export function scenarioPrompt(vehicle: Vehicle, pictures: readonly ScenePicture[], locale: Locale, budget: number): string {
+export function scenarioPrompt(vehicle: Vehicle, pictures: readonly ScenePicture[], locale: Locale, budget: number, style: TextStyle = DEFAULT_STYLE): string {
   const topics = assignTopics(pictures, { mileage: !!vehicle.mileage, highlights: !!vehicle.highlights })
   const mileageSaid = topics.slice(0, -1).some(t => t.includes('mileage')) || topics[topics.length - 1]?.[0] === 'mileage'
   const plan = topics.map((line, i) => {
@@ -94,7 +107,7 @@ Rules:
 - Leave out anything you are not sure of: an empty sentence ("") is better than a wrong figure. If you do not know this model, still write the sentences that need no knowledge of it (the opening line, what the pictures show, the dealer's words, the invitation) and leave the others empty.
 - About this particular car (mileage, condition, history, options, price, warranty), say only what the data gives in "mileage" and "highlights". Never name its colour.
 - No superlative, no promise, no exclamation mark, no emoji. Never name or imitate an existing programme or presenter.
-- Each sentence stands on its own and ends with a full stop. Two sentences in a row never start the same way. It has to sound natural when read aloud: no brackets, no slashes, no codes.`
+- Each sentence stands on its own and ends with a full stop. Two sentences in a row never start the same way. It has to sound natural when read aloud: no brackets, no slashes, no codes.${STYLE_RULE[style] ? `\n- ${STYLE_RULE[style]}` : ''}`
 }
 
 /** A sentence as it can be shown and read: one line of text, ended, without its quotes. */
@@ -125,7 +138,7 @@ const DRAFT_TEMPO = 1.1
 const WRITING_MS = 70_000
 
 /** The writer's answer made into a scenario that fits the video. Exported for the offline check. */
-export function readScenario(answer: unknown, topics: readonly (readonly Topic[])[], card: boolean): Scenario | null {
+export function readScenario(answer: unknown, topics: readonly (readonly Topic[])[], card: boolean | number, limits: Limits = DEFAULT_LIMITS): Scenario | null {
   const { known, pictures } = (answer ?? {}) as { known?: unknown; pictures?: unknown }
   if (!Array.isArray(pictures)) return null
   const entries = topics.map((line, i) => {
@@ -135,7 +148,7 @@ export function readScenario(answer: unknown, topics: readonly (readonly Topic[]
   const lines = () => entries.map(line => line.map(e => e.text))
   // Too long for a natural voice: the second sentences of a picture go, the least needed first.
   for (;;) {
-    const fit = estimate(lines(), card)
+    const fit = estimate(lines(), card, undefined, limits)
     if (!fit.tooLong && fit.tempo <= DRAFT_TEMPO) break
     let [line, sentence, kept] = [-1, -1, Infinity]
     for (let i = 0; i < entries.length; i++) {
@@ -155,29 +168,30 @@ export function readScenario(answer: unknown, topics: readonly (readonly Topic[]
  * The scenario of a video, or null when the model did not answer. The pictures go to the writer in
  * the order of the video, small, so that each sentence speaks of what its picture shows.
  */
-export async function writeScenario(apiKey: string, request: { vehicle: Vehicle; pictures: readonly ScenarioPicture[]; locale: Locale; card: boolean }): Promise<Scenario | null> {
-  const { vehicle, pictures, locale, card } = request
+export async function writeScenario(apiKey: string, request: { vehicle: Vehicle; pictures: readonly ScenarioPicture[]; locale: Locale; card: boolean | number; style?: TextStyle; limits?: Limits }): Promise<Scenario | null> {
+  const { vehicle, pictures, locale, card, style, limits = DEFAULT_LIMITS } = request
   const topics = assignTopics(pictures, { mileage: !!vehicle.mileage, highlights: !!vehicle.highlights })
-  const budget = sentenceBudget(topics.flat().length, pictures.length, card, topics.flat().filter(t => t === 'dealer').length)
+  const budget = sentenceBudget(topics.flat().length, pictures.length, card, topics.flat().filter(t => t === 'dealer').length, limits.max)
   const images = (await Promise.all(pictures.map(p => sharp(p.image).rotate().resize(640, 640, { fit: 'inside' }).jpeg({ quality: 80 }).toBuffer())))
     .flatMap((image, i) => [{ text: `Picture ${i + 1}:` }, { inline_data: { mime_type: 'image/jpeg', data: image.toString('base64') } }])
   // The route that asks for it stops at 90 s: every call fits in what is left of 70.
   const started = Date.now()
   const left = (ms: number) => Math.max(2_000, Math.min(ms, WRITING_MS - (Date.now() - started)))
   const ask = async (chars: number) => {
-    const parts = [...images, { text: scenarioPrompt(vehicle, pictures, locale, chars) }]
+    const parts = [...images, { text: scenarioPrompt(vehicle, pictures, locale, chars, style) }]
     // Figures ask for a model that knows more than the usual one, which still answers if it cannot.
     // Thinking long, it takes more than 40 s for ten pictures; thinking little, under 15 s.
     const answer = await generateJson(apiKey, parts, SCHEMA, { timeoutMs: left(40_000), model: KNOWLEDGE_MODEL, thinking: 'LOW' })
       ?? await generateJson(apiKey, parts, SCHEMA, { timeoutMs: left(18_000) })
-    return answer ? readScenario(answer, topics, card) : null
+    return answer ? readScenario(answer, topics, card, limits) : null
   }
   const first = await ask(budget)
   // Sentences much longer than asked would make a hurried voice: asked once more, shorter, when
   // there is time for it.
-  if (first && estimate(first.lines, card).tempo > 1.2 && Date.now() - started < WRITING_MS / 2) {
+  const tempoOf = (s: Scenario) => estimate(s.lines, card, undefined, limits).tempo
+  if (first && tempoOf(first) > 1.2 && Date.now() - started < WRITING_MS / 2) {
     const second = await ask(Math.max(24, Math.round(budget * 0.7)))
-    if (second && estimate(second.lines, card).tempo < estimate(first.lines, card).tempo) return second
+    if (second && tempoOf(second) < tempoOf(first)) return second
   }
   return first
 }
@@ -204,6 +218,6 @@ export function readVehicle(input: unknown): Vehicle | null {
   if (!Number.isInteger(year) || year < 1900 || year > new Date().getFullYear() + 1) return null
   const details = Object.fromEntries(
     (Object.keys(MAX_DETAILS) as (keyof typeof MAX_DETAILS)[]).map(key => [key, cleanField(fields[key], MAX_DETAILS[key])]).filter(([, v]) => v),
-  ) as Pick<Vehicle, 'engine' | 'mileage' | 'highlights'>
+  ) as Pick<Vehicle, keyof typeof MAX_DETAILS>
   return { make, model, year, ...details }
 }

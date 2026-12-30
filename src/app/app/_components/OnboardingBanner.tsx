@@ -10,13 +10,14 @@ const DISMISS_KEY = 'virtuauto-onboarding-dismissed'
 
 interface Props {
   photoCount: number
+  hasVideo: boolean
   hasDownloaded: boolean
   hasLogo: boolean
 }
 
 // Only steps with a real, checkable signal end up here — a checklist item that can
 // never actually be marked done (no backing data) is worse than not showing one at all.
-export default function OnboardingBanner({ photoCount, hasDownloaded, hasLogo }: Props) {
+export default function OnboardingBanner({ photoCount, hasVideo, hasDownloaded, hasLogo }: Props) {
   const tr = useTr()
   const [dismissed, setDismissed] = useState(false)
   useEffect(() => {
@@ -30,6 +31,7 @@ export default function OnboardingBanner({ photoCount, hasDownloaded, hasLogo }:
   const steps = [
     { id: 'account', label: tr('Créer votre compte'),          done: true,           href: null },
     { id: 'first',   label: tr('Générer votre premier rendu'), done: photoCount > 0, href: '/app/editor' },
+    { id: 'video',   label: tr('Créer votre première vidéo'),  done: hasVideo,       href: '/app/video/studio' },
     { id: 'save',    label: tr('Télécharger un rendu pour votre annonce'), done: hasDownloaded, href: photoCount > 0 ? '/app/library' : '/app/editor' },
     { id: 'logo',    label: tr('Ajouter votre logo'),          done: hasLogo,        href: '/app/brand-kit' },
   ]

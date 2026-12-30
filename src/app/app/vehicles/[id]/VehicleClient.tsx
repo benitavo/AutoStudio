@@ -518,7 +518,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
               ) : (
                 <>
                   <p className="mt-1 text-sm text-as-muted">{tr('Verticale, avec voix et texte, à partir des photos de cette fiche.')}</p>
-                  {pictures.length > 0 && film.enabled && <Link href={`/app/video?vehicle=${car.id}`} className={cn(SECOND, 'mt-3 w-full')}><Clapperboard className="h-4 w-4" />{tr('Composer la vidéo moi-même')}</Link>}
+                  {pictures.length > 0 && film.enabled && <Link href={`/app/video/studio?vehicle=${car.id}`} className={cn(SECOND, 'mt-3 w-full')}><Clapperboard className="h-4 w-4" />{tr('Composer la vidéo moi-même')}</Link>}
                 </>
               )}
             </section>

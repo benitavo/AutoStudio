@@ -27,6 +27,7 @@ import { announceCredits } from '@/lib/credits-events'
 import { validatePhotoFile, PHOTO_ACCEPT, MAX_PHOTO_MB } from '@/lib/photo-file'
 import { takePendingUpload } from '@/lib/pending-upload'
 import { newRenderId, requestRender } from '@/lib/render-request'
+import { CUSTOM_BG_KEY, DECOR_KEY, LOGO_PREF_KEY, prepareImageForUpload, splitDataUrl } from '@/lib/upload-image'
 import { CAR_VIEWS, interiorShotOfFileName, isInteriorFileName, outsideOfFileName, viewOfFileName } from '@/lib/car-view'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
@@ -74,67 +75,6 @@ interface BatchFailures {
   }[]
 }
 
-function readFileAsDataUrl(file: File | Blob): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader()
-    reader.onload = () => resolve(reader.result as string)
-    reader.onerror = reject
-    reader.readAsDataURL(file)
-  })
-}
-
-// Real bug (a user's upload failed with a raw "Request Entity Too Large" — Vercel hard-caps
-// serverless function request bodies at 4.5 Mo, and a phone photo sent at full resolution
-// blows well past that once base64-encoded, which inflates size by ~33%). Downscaling here
-// means the 20 Mo the dropzone advertises is honest — the actual upload the AI receives stays
-// small regardless of the source photo's resolution, since a background swap doesn't benefit
-// from more than ~2000px on the long edge anyway.
-const MAX_UPLOAD_DIMENSION = 2000
-const UPLOAD_JPEG_QUALITY = 0.85
-
-async function prepareImageForUpload(file: File): Promise<{ base64: string; mimeType: string }> {
-  try {
-    const dataUrl = await readFileAsDataUrl(file)
-    const img = new window.Image()
-    await new Promise<void>((resolve, reject) => {
-      img.onload = () => resolve()
-      img.onerror = () => reject(new Error('decode failed'))
-      img.src = dataUrl
-    })
-
-    const scale = Math.min(1, MAX_UPLOAD_DIMENSION / Math.max(img.naturalWidth, img.naturalHeight))
-    const width  = Math.round(img.naturalWidth * scale)
-    const height = Math.round(img.naturalHeight * scale)
-
-    const canvas = document.createElement('canvas')
-    canvas.width = width
-    canvas.height = height
-    const ctx = canvas.getContext('2d')
-    if (!ctx) throw new Error('no canvas context')
-    ctx.drawImage(img, 0, 0, width, height)
-
-    const resizedDataUrl = canvas.toDataURL('image/jpeg', UPLOAD_JPEG_QUALITY)
-    return { base64: resizedDataUrl.split(',')[1], mimeType: 'image/jpeg' }
-  } catch {
-    // HEIC in particular can't be decoded into a canvas by every browser (Safari can, Chrome
-    // generally can't) — fall back to sending the original file untouched rather than fail the
-    // whole generation over a resize step that's a nice-to-have, not a requirement.
-    const dataUrl = await readFileAsDataUrl(file)
-    return { base64: dataUrl.split(',')[1], mimeType: file.type || 'image/jpeg' }
-  }
-}
-
-function splitDataUrl(dataUrl: string): { base64: string; mimeType: string } {
-  const match = dataUrl.match(/^data:(.+);base64,(.+)$/)
-  if (!match) throw new Error('Format image invalide')
-  return { mimeType: match[1], base64: match[2] }
-}
-
-// The dealer's own background (showroom, workshop) is kept on this device so it is there at the
-// next visit. A downscaled JPEG data URI fits easily in localStorage; if the browser refuses
-// (private window, full storage) the background simply lasts for the session.
-const CUSTOM_BG_KEY = 'virtuauto-custom-background'
-const LOGO_PREF_KEY = 'virtuauto-logo-on-renders'
 /** « on » once the dealer asks for the decor behind the glass of his photos of the inside. */
 const INSIDE_PREF_KEY = 'virtuauto-decor-inside'
 const TOUR_KEY = 'virtuauto-tour-seen'
@@ -143,7 +83,6 @@ const TOUR_KEY = 'virtuauto-tour-seen'
 const TOUR_DELAY_MS = 20_000
 // A car photo of the home page, for a visitor with none at hand.
 const EXAMPLE_PHOTO = '/compare/coupe/before.webp'
-const DECOR_KEY = 'virtuauto-decor'
 type BackgroundChoice = typeof CAR_BACKGROUNDS[number]['slug'] | 'custom'
 type LogoCorner = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left'
 type LogoPlace = LogoCorner | 'wall'
@@ -1112,7 +1051,7 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
                   </button>
                 ) : videoPhotos.length >= MIN_VIDEO_PHOTOS && (
                   <Link
-                    href={`/app/video?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
+                    href={`/app/video/studio?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
                     className="inline-flex items-center gap-1.5 min-h-11 px-4 rounded-xl border border-as-line font-semibold text-as-amber hover:bg-as-cream"
                   >
                     <Film className="w-4 h-4" />{tr('Créer la vidéo')}
@@ -1204,7 +1143,7 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
                   )}
                   {videoPhotos.length >= MIN_VIDEO_PHOTOS && (
                     <Link
-                      href={`/app/video?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
+                      href={`/app/video/studio?${vehicleId ? `vehicle=${vehicleId}&` : ''}photos=${videoPhotos.join(',')}`}
                       className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-as-line text-as-amber hover:bg-as-cream text-xs font-semibold whitespace-nowrap transition-all"
                     >
                       <Film className="w-3.5 h-3.5" />{tr('Créer une vidéo')}</Link>

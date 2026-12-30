@@ -7,8 +7,10 @@ import { vehicleIn } from '@/lib/vehicles.server'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { INTERIOR_SHOTS } from '@/lib/guided-shots'
 import { base64PhotoType, InvalidImageError, MAX_UPLOAD_BYTES } from '@/lib/image-validation'
-import { INTERIOR_PHOTO_ORIGINAL } from '@/lib/photo-url'
-import { INTERIOR_PHOTO_TOOL } from '@/lib/presentation-video/plan'
+import { INTERIOR_PHOTO_ORIGINAL, KEPT_PHOTO_ORIGINAL } from '@/lib/photo-url'
+import { isCarView } from '@/lib/car-view'
+import { checkVehiclePhoto } from '@/lib/photo-check.server'
+import { INTERIOR_PHOTO_TOOL, isInteriorPhoto, ORIGINAL_PHOTO_TOOL } from '@/lib/presentation-video/plan'
 import { DAY, checkRateLimit, tooManyRequests } from '@/lib/rate-limit'
 import { isRenderId } from '@/lib/render-request'
 
@@ -18,6 +20,9 @@ export const maxDuration = 60
 const DAILY_PHOTOS = 200
 /** What the library shows as its style. */
 const STYLE_LABEL = trKey('Photo d’intérieur')
+/** A photo of the outside with its own background, for the full-screen film (`outside` in the request):
+ *  to the video, « Photo d’origine » is a decor like another, so it is never mixed with a rendered one. */
+const OUTSIDE_LABEL = trKey('Photo d’origine')
 /** As large as the video ever shows it, closely framed. */
 const MAX_SIDE = 2000
 
@@ -32,6 +37,7 @@ export async function POST(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null
   const { workspaceId, image, shot, renderId, vehicleId } = body ?? {}
+  let outside = body?.outside === true
   if (typeof workspaceId !== 'string' || !isRenderId(renderId)) return NextResponse.json({ error: trKey('Demande invalide. Rechargez la page.') }, { status: 400 })
   const base64 = (image as { base64?: unknown } | null)?.base64
   let file: Buffer
@@ -41,15 +47,27 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     return NextResponse.json({ error: err instanceof InvalidImageError ? err.message : trKey('Image invalide.') }, { status: 400 })
   }
-  const view = INTERIOR_SHOTS.find(s => s.id === shot)?.id ?? null
+  let view = outside ? (isCarView(shot) ? shot : null) : INTERIOR_SHOTS.find(s => s.id === shot)?.id ?? null
 
   const member = await db.workspaceMember.findUnique({ where: { workspaceId_userId: { workspaceId, userId } }, select: { userId: true } })
   if (!member) return NextResponse.json({ error: 'Accès refusé' }, { status: 403 })
 
   // Kept once only, even when the answer was lost on the way and the photo is sent again.
-  const kept = await db.photo.findFirst({ where: { id: renderId, workspaceId }, select: { id: true, enhancedUrl: true, thumbnailUrl: true } })
-  if (kept?.enhancedUrl) return NextResponse.json({ photoId: kept.id, url: kept.thumbnailUrl ?? kept.enhancedUrl })
+  const kept = await db.photo.findFirst({ where: { id: renderId, workspaceId }, select: { id: true, enhancedUrl: true, thumbnailUrl: true, toolsUsed: true, generationInput: true } })
+  if (kept?.enhancedUrl) {
+    const input = (kept.generationInput ?? {}) as { roomView?: string | null; shot?: string | null }
+    return NextResponse.json({ photoId: kept.id, url: kept.thumbnailUrl ?? kept.enhancedUrl, interior: isInteriorPhoto(kept.toolsUsed), view: input.roomView ?? input.shot ?? null })
+  }
   if (!(await checkRateLimit(`interior-photo:${userId}`, DAILY_PHOTOS, DAY))) return tooManyRequests(trKey('Limite quotidienne atteinte. Réessayez demain.'))
+
+  // Put in the film without the guided shoot: the same reading as before a render says which side of
+  // the car it shows, or that it is the inside. Unread, it is kept all the same.
+  if (outside && !view && process.env.GEMINI_API_KEY) {
+    const read = await checkVehiclePhoto(process.env.GEMINI_API_KEY, base64 as string)
+    if (!read.ok && read.reason === 'no_vehicle') return NextResponse.json({ error: trKey('Aucun véhicule n’a été reconnu sur cette photo. Importez une photo où la voiture est bien visible.') }, { status: 422 })
+    if (!read.ok) outside = false
+    else view = read.view
+  }
 
   let photo: { data: Buffer; width: number; height: number }
   let thumbnail: Buffer
@@ -81,22 +99,22 @@ export async function POST(req: NextRequest) {
         id: renderId,
         workspaceId,
         vehicleId: await vehicleIn(workspaceId, vehicleId),
-        originalUrl: INTERIOR_PHOTO_ORIGINAL,
+        originalUrl: outside ? KEPT_PHOTO_ORIGINAL : INTERIOR_PHOTO_ORIGINAL,
         enhancedUrl: urls[0],
         thumbnailUrl: urls[1],
         status: 'ENHANCED',
-        styleUsed: STYLE_LABEL,
-        toolsUsed: [INTERIOR_PHOTO_TOOL],
+        styleUsed: outside ? OUTSIDE_LABEL : STYLE_LABEL,
+        toolsUsed: [outside ? ORIGINAL_PHOTO_TOOL : INTERIOR_PHOTO_TOOL],
         createdById: userId,
         width: photo.width,
         height: photo.height,
         sizeBytes: photo.data.length,
-        generationInput: { interior: true, asIs: true, shot: view },
+        generationInput: outside ? { asIs: true, roomView: view } : { interior: true, asIs: true, shot: view },
       },
     })
   } catch (err) {
     // The same photo, sent twice at the same instant: the first one has the row.
     if ((err as { code?: unknown })?.code !== 'P2002') throw err
   }
-  return NextResponse.json({ photoId: renderId, url: urls[1] })
+  return NextResponse.json({ photoId: renderId, url: urls[1], interior: !outside, view })
 }

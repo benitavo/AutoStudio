@@ -56,6 +56,7 @@ y redirige.
 | `npm run check:presentation-video` | vidéo de présentation : 20 à 35 s, une phrase par image dans l'ordre d'un essai (images absentes sautées, une seule image, sans texte), champs du vendeur nettoyés et jamais pris pour une consigne, image changée sur les fins de phrase mesurées dans la voix (pièges : respirations, chiffres), deux lignes au plus sans ponctuation en début de ligne, texte jamais sur la voiture ni sous les boutons des réseaux, voiture entière dans le cadre, listes de véhicules, puis une vraie vidéo par format, avec et sans musique (ffmpeg, sans réseau) |
 | `npm run check:signature-video` | montage plein écran : réglages reçus nettoyés, voiture entière et jamais sous les mots quel que soit le format, champ vide absent de la fiche, puis un vrai film par format, dont un en décor clair (ffmpeg, sans réseau, environ 45 s) |
 | `npm run check:vehicle-catalog` | liste des voitures vendues depuis 1990 : format, doublons, une voiture témoin par marché, toute année possible |
+| `npm run check:vehicle-search` | recherche de voiture en un champ (année ou nom de modèle, accents), voitures ajoutées par le garage sans doublon |
 | `npm run check:vehicles` | « Mon parc » : champs de la fiche, prix barré, textes tirés de la fiche, chiffres inventés refusés, corrections gratuites d'une vidéo |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
@@ -129,13 +130,22 @@ y redirige.
     est une `Photo` marquée `presentation_video`. ffmpeg, la police et la musique sont joints à la
     fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
     sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
-    Montage « plein écran » (`/app/video/studio`, prototype du 30/12/2026, `template: 'signature'` de la
-    même route, même prix) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
+    Montage « plein écran » (`/app/video/studio`, 30/12/2026, `template: 'signature'` de la même route,
+    même prix ; le menu, l'accueil de l'espace, la bibliothèque et l'éditeur y mènent, l'ancien
+    formulaire reste sous `/app/video`) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
     `signature.server.ts` (dessin). La voiture remplit l'écran, ses bords prolongés jusqu'à un fond uni ;
     une annotation suit un détail que le client a touché, puis la caméra s'en approche ; fiche finale de
     4 s avec prix, kilométrage, logo et téléphone, chaque champ vide absent. Même minutage et même voix
     que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Exemple :
-    `scripts/marketing/signature_demo.ts`. 10 images : 82 s de calcul sur un cœur.
+    `scripts/marketing/signature_demo.ts`. 10 images : 82 s de calcul sur un cœur, 166 s pour 60 s de film.
+    Le parcours tient dans cette page (`studio/`) : `AddPhotos` et `photos.ts` déposent ou prennent les
+    photos et changent leur fond par `api/background-swap` (un crédit chacune), ou les gardent telles
+    quelles, gratuitement (`api/photos/interior` avec `outside: true`, `Photo` marquée `original_photo`,
+    « Photo d’origine » comme décor) ; `CarSearch` cherche la voiture (`vehicle-search.ts`) et ajoute
+    celle qui manque (`CarModel`, `api/car-models`, propre au garage) ; une image se refait seule, la
+    version précédente reste. Styles et voix : `voices.ts`. Durée (`limitsOf`), volume de la musique et
+    couverture (`drawCover`, vignette de la `Photo`) : `signature.ts`. Brouillon sur l'appareil, 14 jours
+    (`studio-draft.ts`), rappelé sur l'accueil de l'espace (`VideoDraftCard`).
   - `vehicle-catalog.ts` (marché européen) et `vehicle-catalog-world.ts` (reste du monde, 29/12/2026),
     fusionnés par `modelsOf` : marques, modèles et années depuis 1990, écrits à la main, sans service
     payant. Un modèle oublié s'ajoute sur une ligne ; « Autre marque », « Autre modèle » et « Autres

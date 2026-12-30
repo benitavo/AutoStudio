@@ -9,7 +9,9 @@ export const PRESENTATION_ORIGINAL = 'presentation-video'
 // A photo of the inside kept as it is: the photo itself is its render (enhancedUrl), so that the
 // 30-day purge erases it like any render; the cron keeps originals, which it must not be.
 export const INTERIOR_PHOTO_ORIGINAL = 'interior-photo'
-const PLACEHOLDERS = [PRESENTATION_ORIGINAL, INTERIOR_PHOTO_ORIGINAL, 'jardin-direct-upload', 'jardin-retouche', 'car-direct-upload', 'car-retouche']
+// The same for a photo of the outside whose background is kept.
+export const KEPT_PHOTO_ORIGINAL = 'kept-photo'
+const PLACEHOLDERS = [PRESENTATION_ORIGINAL, INTERIOR_PHOTO_ORIGINAL, KEPT_PHOTO_ORIGINAL, 'jardin-direct-upload', 'jardin-retouche', 'car-direct-upload', 'car-retouche']
 
 export function isRealHostedUrl(url: string | null | undefined): url is string {
   return !!url && !url.startsWith('data:') && !PLACEHOLDERS.includes(url)

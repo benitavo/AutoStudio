@@ -81,6 +81,8 @@ interface SwapResult {
   photoId?: string
   originalUrl?: string
   enhancedUrl?: string
+  /** The side the car was photographed from, as the decor was chosen: the video sorts by it. */
+  view?: string
   processingMs?: number
   /** For our own trials: the camera's angle measured on a photo of the inside (superusers only). */
   cabinPose?: object | null
@@ -371,7 +373,7 @@ export async function POST(req: NextRequest) {
           },
         },
       })
-      return { index, photoId: photo.id, originalUrl, enhancedUrl, processingMs, ...(isSuperuser && cabinPose ? { cabinPose } : {}) }
+      return { index, photoId: photo.id, originalUrl, enhancedUrl, processingMs, ...(inside ? {} : { view }), ...(isSuperuser && cabinPose ? { cabinPose } : {}) }
     }
 
     const fail = async (err: unknown, message: string, status: number, reason: 'refused' | 'unavailable' | 'timeout' | 'error'): Promise<SwapResult> => {

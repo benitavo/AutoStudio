@@ -181,6 +181,7 @@ model Workspace {
   members        WorkspaceMember[]
   invites        Invite[]
   vehicles       Vehicle[]
+  carModels      CarModel[]
   photos         Photo[]
   folders        Folder[]
   tags           Tag[]
@@ -337,6 +338,25 @@ model Folder {
   photos    Photo[]
 
   @@index([workspaceId, parentId])
+}
+
+/// A car the catalogue (src/lib/vehicle-catalog.ts) does not have, added by a dealer: offered to his
+/// workspace the next times. `key` is the make, the model and the engine without case nor accents.
+model CarModel {
+  id          String   @id @default(cuid())
+  workspaceId String
+  key         String
+  make        String
+  model       String
+  year        Int?
+  engine      String?
+  fuel        String?
+  gearbox     String?
+  createdAt   DateTime @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, key])
 }
 
 model Photo {

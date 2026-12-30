@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import type * as opentype from 'opentype.js'
 import sharp from 'sharp'
-import { buildTimeline, DISSOLVE, FPS, VIDEO_FORMATS, type Rect, type Window } from './plan'
+import { buildTimeline, DISSOLVE, FPS, VIDEO_FORMATS, type Limits, type Rect, type Window } from './plan'
 import {
   corners, CREAM, drawable, drawLogo, INK, lineWidth, loadFont, measurer, MUSIC, MUSIC_FADE, MUSIC_UNDER, prepareShot, runFfmpeg, runsOf, SAND, spacedPath, voiceTrack, wrapRuns,
   type Brand, type RenderedVideo, type VideoRequest,
@@ -23,6 +23,12 @@ export interface SignatureRequest extends Omit<VideoRequest, 'camera'> {
   car?: { make: string; model: string; year: number } | null
   /** Sentences written on screen; without it they are only said. */
   captions?: boolean
+  /** The length asked for; 20 to 35 seconds otherwise. */
+  limits?: Limits
+  /** The music's level, 1 as usual. */
+  musicLevel?: number
+  /** The cover: which picture, what it says. Without it, the poster is the film's opening. */
+  cover?: { index: number; title: string; price: string | null } | null
 }
 
 const n = (v: number) => v.toFixed(4)
@@ -297,7 +303,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
   if (lines.length !== request.pictures.length) throw new Error('signature video: one line per picture')
   const settings = request.pictures.map((_, i) => request.settings?.[i] ?? NO_SETTINGS)
   const sheet = request.sheet ?? (request.brand ? { title: request.brand.name || '', rows: [], price: null, contact: null } : null)
-  const timeline = buildTimeline(lines, { spoken: request.voice, card: sheet ? SHEET_SECONDS : 0, holds: settings.map(s => s.hold) })
+  const timeline = buildTimeline(lines, { spoken: request.voice, card: sheet ? SHEET_SECONDS : 0, holds: settings.map(s => s.hold), limits: request.limits })
   const face = await loadFont()
   const names = new Set([request.car?.make, request.car?.model].flatMap(name => (name ?? '').toLowerCase().split(/\s+/)).map(w => w.replace(/[^\p{L}\p{N}-]/gu, '')).filter(Boolean))
 
@@ -344,6 +350,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
 
     const words: (() => Promise<void>)[] = []
     let hero: Buffer | null = null
+    let cover: Buffer | null = null
     for (const [i, shot] of timeline.shots.entries()) {
       const picture = request.pictures[i]
       const { data, info } = await sharp(picture.image).rotate().resize(2400, 2400, { fit: 'inside', withoutEnlargement: true }).toColourspace('srgb').removeAlpha().png({ compressionLevel: 1 }).toBuffer({ resolveWithObject: true })
@@ -351,6 +358,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       const plate = await drawPlate({ image: data, width: info.width, height: info.height }, picture.box, interior, format)
       signal?.throwIfAborted()
       if (!hero && !interior) hero = plate.image
+      if (request.cover?.index === i) cover = await drawCover(face, plate, request.cover, request.brand ?? null, format)
       const ink = plate.light ? ON_LIGHT : ON_DARK
       const at = settings[i].point ? pointInFrame(settings[i].point!, plate.place, format) : null
       const start = i === 0 ? 0 : shot.start - DISSOLVE / 2
@@ -413,12 +421,35 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', output,
     ], signal)
     const still = path.join(dir, 'poster.png')
-    await runFfmpeg(['-ss', '0.8', '-i', output, '-frames:v', '1', '-vf', 'scale=in_color_matrix=bt709,format=rgb24', still], signal)
-    const poster = await sharp(still).jpeg({ quality: 86 }).toBuffer()
+    if (!cover) await runFfmpeg(['-ss', '0.8', '-i', output, '-frames:v', '1', '-vf', 'scale=in_color_matrix=bt709,format=rgb24', still], signal)
+    const poster = await sharp(cover ?? still).jpeg({ quality: 88 }).toBuffer()
     return { video: await readFile(output), poster, ...frame, timeline }
   } finally {
     await rm(dir, { recursive: true, force: true })
   }
+}
+
+/** The cover: the car in its decor, a title of two lines at most, the price, the dealer's logo. */
+async function drawCover(face: opentype.Font, plate: Plate, cover: NonNullable<SignatureRequest['cover']>, brand: Brand | null, format: VideoRequest['format']): Promise<Buffer> {
+  const frame = VIDEO_FORMATS[format]
+  const { text, headline: large } = SIGNATURE_LAYOUTS[format]
+  const ink = plate.light ? ON_LIGHT : ON_DARK
+  const words = drawable(face, cover.title).toLocaleUpperCase().split(/\s+/).filter(Boolean)
+  const widthOf = (line: string[]) => face.getAdvanceWidth(line.join(' '), 100)
+  // One line when it holds large, else cut in two where the halves are the most even.
+  let lines = words.length ? [words] : []
+  if (words.length > 1 && (widthOf(words) * large * 0.7) / 100 > text.width) {
+    const cuts = words.slice(1).map((_, i) => [words.slice(0, i + 1), words.slice(i + 1)])
+    lines = cuts.reduce((best, cut) => (Math.max(...cut.map(widthOf)) < Math.max(...best.map(widthOf)) ? cut : best))
+  }
+  const size = Math.min(large * (lines.length > 1 ? 0.8 : 1), ...lines.map(l => (100 * text.width) / widthOf(l)))
+  const parts = lines.map((l, i) => `<path d="${face.getPath(l.join(' '), text.x, text.y + size * (0.74 + i * 0.92), size).toPathData(2)}" fill="${ink.main}"/>`)
+  const under = text.y + size * 0.92 * lines.length + size * 0.1
+  if (cover.price) parts.push(headline(face, drawable(face, cover.price), large * 0.62, text.width * 0.7, text.x, under, ink.accent).svg)
+  const layers: { input: Buffer; left: number; top: number }[] = [{ input: svgOf(frame.width, frame.height, parts.join('')), left: 0, top: 0 }]
+  const logo = brand?.logo && !plate.light ? await drawLogo(brand.logo, { width: 260, height: 100 }) : null
+  if (logo) layers.push({ input: logo.png, left: text.x, top: format === 'vertical' ? 262 : format === 'square' ? 44 : 80 })
+  return sharp(plate.image).composite(layers).png({ compressionLevel: 1 }).toBuffer()
 }
 
 /** The opening picture again behind the sheet: higher up, or aside, to leave the sheet its room. */
@@ -438,8 +469,9 @@ async function soundOf(request: SignatureRequest, timeline: RenderedVideo['timel
     const last = said?.[said.length - 1]
     const under = said && last
       ? `,volume=eval=frame:volume='1-${n(1 - MUSIC_UNDER)}*min(clip((t-${n(said[0].at - 0.5)})/0.4,0,1),clip((${n(last.at + last.to - last.from + 0.9)}-t)/0.7,0,1))'` : ''
-    filters.push(`[${first}:a]atrim=0:${n(timeline.seconds)}${under},afade=t=in:d=0.02,afade=t=out:st=${n(Math.max(0, timeline.seconds - MUSIC_FADE))}:d=${MUSIC_FADE}[music]`)
-    args.push('-i', MUSIC)
+    filters.push(`[${first}:a]atrim=0:${n(timeline.seconds)}${request.musicLevel ? `,volume=${n(request.musicLevel)}` : ''}${under},afade=t=in:d=0.02,afade=t=out:st=${n(Math.max(0, timeline.seconds - MUSIC_FADE))}:d=${MUSIC_FADE}[music]`)
+    // Looped: a film of a minute outlasts the piece.
+    args.push('-stream_loop', '-1', '-i', MUSIC)
     labels.push('[music]')
   }
   if (said) {

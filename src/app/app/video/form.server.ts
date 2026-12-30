@@ -14,7 +14,8 @@ import { getTr } from '@/i18n/tr.server'
 import { carTitle, formatMileage } from '@/lib/vehicles'
 import { ensureWorkspaceId } from '@/lib/workspace'
 import type { SourcePhoto } from './VideoClient'
-import { readSettings } from '@/lib/presentation-video/signature'
+import { isFilmLength, isMusicLevel, readCover, readSettings } from '@/lib/presentation-video/signature'
+import { DEFAULT_VOICE, isVoiceId } from '@/lib/presentation-video/voices'
 
 const SHOWN = 60
 
@@ -37,12 +38,13 @@ export async function loadVideoForm(searchParams: VideoQuery) {
 
   const asked = corrected ? input.photoIds ?? [] : String(query.photos ?? '').split(',').filter(Boolean).slice(0, 20)
   const select = { id: true, enhancedUrl: true, thumbnailUrl: true, styleUsed: true, toolsUsed: true, generationInput: true }
-  const [recent, chosen, film, text, credits, unlimited, kit] = await Promise.all([
+  const [recent, chosen, film, text, image, credits, unlimited, kit] = await Promise.all([
     db.photo.findMany({ where: { workspaceId, status: 'ENHANCED', enhancedUrl: { not: null }, ...(car ? { vehicleId: car.id } : {}) }, orderBy: { createdAt: 'desc' }, take: SHOWN, select }),
     // Picked in the library or the editor, maybe older than the latest ones.
     asked.length ? db.photo.findMany({ where: { workspaceId, status: 'ENHANCED', enhancedUrl: { not: null }, id: { in: asked } }, select }) : [],
     getAiFeature(PRESENTATION_FEATURE),
     getAiFeature(PRESENTATION_TEXT_FEATURE),
+    getAiFeature('imageGeneration'),
     getAvailableCredits(workspaceId),
     isSuperuserAccount(session.user),
     getDefaultBrandKit(workspaceId),
@@ -70,6 +72,8 @@ export async function loadVideoForm(searchParams: VideoQuery) {
     // Another car or another video is another form: nothing carries over.
     key: corrected?.id ?? car?.id ?? 'new',
     template: input.template,
+    // For the studio alone, which takes the photos in itself.
+    studio: { workspaceId, logoUrl: kit.logoUrl ?? null, imageCost: image?.creditCost ?? 1, imageEnabled: image?.enabled !== false },
     props: {
       vehicle: car && car.make && car.model && car.year ? {
         id: car.id, title: `${carTitle(car)} ${car.year}`, make: car.make, model: car.model, year: car.year,
@@ -90,6 +94,10 @@ export async function loadVideoForm(searchParams: VideoQuery) {
         showMileage: input.showMileage !== false,
         sheet: input.sheet !== false,
         price: input.price ? String(input.price) : '',
+        length: isFilmLength(input.length) ? input.length : 'auto' as const,
+        voiceId: isVoiceId(input.voiceId) ? input.voiceId : DEFAULT_VOICE,
+        musicLevel: isMusicLevel(input.musicLevel) ? input.musicLevel : 'normale' as const,
+        cover: readCover(input.cover),
       } : null,
       userId: session.user.id,
       photos,

@@ -87,7 +87,7 @@ const NAV = [
   { label: 'Tableau de bord', href: '/app',           icon: LayoutDashboard },
   { label: trKey('Mon parc'), href: '/app/vehicles',  icon: CarFront },
   { label: 'Générateur',      href: '/app/editor',    icon: Wand2 },
-  { label: trKey('Vidéo'),    href: '/app/video',     icon: Clapperboard },
+  { label: trKey('Vidéo'),    href: '/app/video/studio',     icon: Clapperboard },
   { label: 'Mes rendus',      href: '/app/library',   icon: FolderOpen },
   { label: 'Marque',          href: '/app/brand-kit', icon: Palette },
   { label: 'Abonnement',      href: '/app/billing',   icon: CreditCard },
@@ -97,7 +97,7 @@ const NAV_MOBILE = [
   { label: 'Accueil',  href: '/app',           icon: LayoutDashboard },
   { label: trKey('Parc'), href: '/app/vehicles', icon: CarFront },
   { label: 'Générer',  href: '/app/editor',    icon: Wand2 },
-  { label: 'Vidéo',    href: '/app/video',     icon: Clapperboard },
+  { label: 'Vidéo',    href: '/app/video/studio',     icon: Clapperboard },
   { label: 'Rendus',   href: '/app/library',   icon: FolderOpen },
   { label: 'Plan',     href: '/app/billing',   icon: CreditCard },
 ]
@@ -197,7 +197,7 @@ export default function AppLayoutClient({
           {nav.map(item => {
             const active = item.href === '/app'
               ? pathname === '/app'
-              : !!pathname?.startsWith(item.href)
+              : !!pathname?.startsWith(item.href.replace('/studio', ''))
             return (
               <Link key={item.href} href={item.href}
                 className={cn(
@@ -268,7 +268,7 @@ export default function AppLayoutClient({
 
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-20 h-16 bg-white border-t border-as-line flex">
         {NAV_MOBILE.map(it => {
-          const active = it.href === '/app' ? pathname === '/app' : !!pathname?.startsWith(it.href)
+          const active = it.href === '/app' ? pathname === '/app' : !!pathname?.startsWith(it.href.replace('/studio', ''))
           return (
             <Link key={it.href} href={it.href}
               className={cn('flex-1 flex flex-col items-center justify-center gap-0.5 transition-colors',

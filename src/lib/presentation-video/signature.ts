@@ -4,8 +4,7 @@
 // buildTimeline). Pure functions, shared by the form and the server, checked offline by
 // scripts/check-signature-video.ts. The drawing is in signature.server.ts.
 import { trKey } from '@/i18n/tr-core'
-import type { Box, Rect, VideoFormat, Window } from './plan'
-import { VIDEO_FORMATS } from './plan'
+import { DEFAULT_LIMITS, VIDEO_FORMATS, type Box, type Limits, type Rect, type VideoFormat, type Window } from './plan'
 
 export const VIDEO_TEMPLATES = ['reportage', 'signature'] as const
 export type VideoTemplate = typeof VIDEO_TEMPLATES[number]
@@ -28,6 +27,27 @@ export const DESTINATIONS = [
   { id: 'page', label: trKey('Page du véhicule'), format: 'landscape' },
 ] as const satisfies readonly { id: string; label: string; format: VideoFormat }[]
 export type Destination = typeof DESTINATIONS[number]['id']
+
+/** How long the film lasts. `auto`: as the pictures and the text ask, 20 to 35 seconds. */
+export const LENGTHS = ['auto', '15', '30', '45', '60'] as const
+export type FilmLength = typeof LENGTHS[number]
+export const isFilmLength = (v: unknown): v is FilmLength => typeof v === 'string' && (LENGTHS as readonly string[]).includes(v)
+/** A length asked for is the most the film lasts, and it comes close to it. */
+export const limitsOf = (length: FilmLength): Limits => (length === 'auto' ? DEFAULT_LIMITS : { min: Number(length) - (length === '15' ? 1 : 3), max: Number(length) })
+
+/** The music beside the voice, in parts of its usual level. */
+export const MUSIC_LEVELS = { douce: 0.6, normale: 1, forte: 1.4 } as const
+export type MusicLevel = keyof typeof MUSIC_LEVELS
+export const isMusicLevel = (v: unknown): v is MusicLevel => typeof v === 'string' && Object.hasOwn(MUSIC_LEVELS, v)
+
+/** The film's cover: one of its pictures, a few words. */
+export const MAX_COVER_CHARS = 48
+export type Cover = { photoId: string; title: string }
+export function readCover(raw: unknown): Cover | null {
+  const { photoId, title } = (raw ?? {}) as Record<string, unknown>
+  if (typeof photoId !== 'string') return null
+  return { photoId, title: typeof title === 'string' ? title.replace(/[\u0000-\u001f\u007f<>{}]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, MAX_COVER_CHARS) : '' }
+}
 
 /** A note on a picture: a few words, tied to the detail they speak of. */
 export const MAX_NOTE_CHARS = 28
@@ -59,19 +79,21 @@ export function readSettings(raw: unknown): ShotSettings {
 
 /** The car's sheet closing the film. Only what the dealer gave: a missing line is not drawn. */
 export interface Sheet { title: string; rows: { label: string; value: string }[]; price: string | null; contact: string | null }
-export const MAX_ROWS = 4
+export const MAX_ROWS = 5
 export const SHEET_SECONDS = 4
 
 /** The sheet of a car. `null` when there is nothing to show beyond its name. */
 export function sheetOf(
-  car: { make: string; model: string; year: number; engine?: string; mileage?: string; highlights?: string },
-  labels: { year: string; mileage: string; engine: string; more: string },
+  car: { make: string; model: string; year: number; engine?: string; mileage?: string; highlights?: string; fuel?: string; gearbox?: string },
+  labels: { year: string; mileage: string; engine: string; more: string; gearbox?: string },
   extra: { price?: string | null; contact?: string | null; showMileage?: boolean },
 ): Sheet {
   const rows = [
     { label: labels.year, value: String(car.year) },
     { label: labels.mileage, value: extra.showMileage === false ? '' : car.mileage ?? '' },
-    { label: labels.engine, value: car.engine ?? '' },
+    // « 1.5 dCi 115 · Diesel »: the fuel is left out when the engine already says it.
+    { label: labels.engine, value: [car.engine, car.fuel && !car.engine?.toLowerCase().includes(car.fuel.toLowerCase()) && car.fuel].filter(Boolean).join(' · ') },
+    { label: labels.gearbox ?? '', value: car.gearbox ?? '' },
     { label: labels.more, value: car.highlights ?? '' },
   ].filter(r => r.value.trim())
   return { title: `${car.make} ${car.model}`, rows: rows.slice(0, MAX_ROWS), price: extra.price || null, contact: extra.contact || null }

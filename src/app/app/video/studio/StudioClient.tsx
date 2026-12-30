@@ -2,23 +2,32 @@
 
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react'
 import Link from 'next/link'
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ChevronUp, Clapperboard, Download, ImageIcon, Loader2, PenLine, X } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { ArrowLeft, ArrowRight, CarFront, Check, ChevronDown, ChevronUp, Clapperboard, Copy, Download, ImageIcon, Loader2, PenLine, RefreshCw, Share2, Undo2, X } from 'lucide-react'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
 import { MakeOptions, YearOptions } from '@/components/app/CarFields'
 import { trKey } from '@/i18n/tr-core'
 import { useTr } from '@/i18n/tr'
+import { LOCALE_NAMES, routing, type Locale } from '@/i18n/routing-config'
 import { slugForFile } from '@/lib/bulk-download'
 import { announceCredits } from '@/lib/credits-events'
-import { downloadRender } from '@/lib/download-file'
+import { downloadRender, downloadUrlAsFile } from '@/lib/download-file'
 import { MAX_CORRECTIONS } from '@/lib/presentation-video/correction'
 import { estimate, isTooLong, MAX_DETAILS, MAX_LINE_CHARS, MAX_PHOTOS, MAX_SENTENCE_CHARS, splitSentences, VIDEO_FORMATS } from '@/lib/presentation-video/plan'
 import { insertAt, proposeOrder, VIDEO_VIEWS, viewOf } from '@/lib/presentation-video/scenario'
-import { DESTINATIONS, HOLDS, MAX_NOTE_CHARS, NO_SETTINGS, SHEET_SECONDS, type Destination, type Point, type ShotMove, type ShotSettings } from '@/lib/presentation-video/signature'
+import { DESTINATIONS, HOLDS, LENGTHS, limitsOf, MAX_COVER_CHARS, MAX_NOTE_CHARS, NO_SETTINGS, SHEET_SECONDS, type Cover, type Destination, type FilmLength, type MusicLevel, type Point, type ShotMove, type ShotSettings } from '@/lib/presentation-video/signature'
+import { DEFAULT_STYLE, DEFAULT_VOICE, TEXT_STYLES, VOICES, type TextStyle, type VoiceId } from '@/lib/presentation-video/voices'
 import { newRenderId, requestRender } from '@/lib/render-request'
+import { draftKeyOf, readDraft, writeDraft } from '@/lib/studio-draft'
 import { cn } from '@/lib/utils'
 import { modelsOf, OTHER } from '@/lib/vehicle-catalog'
+import { FUELS, GEARBOXES, type FoundCar, type OwnCar } from '@/lib/vehicle-search'
 import { formatPrice, wholeNumber } from '@/lib/vehicles'
 import { CARD, FIELD, ICON_BUTTON, NO_CAR, PRIMARY, Thumb, toForm, type Car, type Correction, type Line, type Props, type SourcePhoto } from '../VideoClient'
+import { AddPhotos } from './AddPhotos'
+import { CarSearch } from './CarSearch'
+import { addPhoto, type Decor } from './photos'
+import { Switch } from './Switch'
 
 // The signature film, one screen per question: the dealer never fills in a technical form. Every
 // choice has a sensible answer already, only the pictures and the car are asked for, and what it
@@ -27,7 +36,11 @@ import { CARD, FIELD, ICON_BUTTON, NO_CAR, PRIMARY, Thumb, toForm, type Car, typ
 interface StudioLine extends Line { settings: ShotSettings }
 type StudioProps = Omit<Props, 'vehicle' | 'correction'> & {
   vehicle?: (NonNullable<Props['vehicle']> & { price: string }) | null
-  correction?: (Omit<NonNullable<Props['correction']>, 'lines'> & { lines: StudioLine[]; captions: boolean; showMileage: boolean; sheet: boolean; price: string }) | null
+  correction?: (Omit<NonNullable<Props['correction']>, 'lines'> & { lines: StudioLine[]; captions: boolean; showMileage: boolean; sheet: boolean; price: string; length: FilmLength; voiceId: VoiceId; musicLevel: MusicLevel; cover: Cover | null }) | null
+  workspaceId: string
+  logoUrl: string | null
+  imageCost: number
+  imageEnabled: boolean
 }
 
 const STEPS = [trKey('Photos'), trKey('Voiture'), trKey('Textes'), trKey('Images'), trKey('Son'), trKey('Destination')] as const
@@ -46,29 +59,25 @@ const EXPECTED: { label: string; views: string[] }[] = [
   { label: trKey('arrière'), views: ['arriere', 'trois-quarts-arriere-gauche', 'trois-quarts-arriere-droit'] },
 ]
 
-interface Choices { destination: Destination; music: boolean; voice: boolean; captions: boolean; showMileage: boolean; showPrice: boolean; sheet: boolean }
-const FIRST: Choices = { destination: 'reel', music: true, voice: true, captions: true, showMileage: true, showPrice: true, sheet: true }
-const DRAFT_KEY = 'virtuauto-studio-draft'
+interface Choices { destination: Destination; music: boolean; voice: boolean; captions: boolean; showMileage: boolean; showPrice: boolean; sheet: boolean; style: TextStyle; language: Locale | null; voiceId: VoiceId; musicLevel: MusicLevel; length: FilmLength }
+const FIRST: Choices = { destination: 'reel', music: true, voice: true, captions: true, showMileage: true, showPrice: true, sheet: true, style: DEFAULT_STYLE, language: null, voiceId: DEFAULT_VOICE, musicLevel: 'normale', length: 'auto' }
+const LEVELS: { id: MusicLevel; label: string }[] = [{ id: 'douce', label: trKey('Douce') }, { id: 'normale', label: trKey('Normale') }, { id: 'forte', label: trKey('Forte') }]
+const SECOND = 'inline-flex min-h-11 items-center gap-2 rounded-xl border border-as-line bg-white px-4 text-sm font-semibold hover:border-accent-300 disabled:opacity-60'
+/** A picture held longer than this bores: a long film asks for enough pictures. */
+const LONGEST_SHOT = 8
+/** What is said and shown of a chip chosen among a few. */
+const CHIP = (on: boolean) => cn('min-h-11 cursor-pointer rounded-xl border px-3 py-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', on ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')
 const HABITS_KEY = 'virtuauto-studio-habits'
-interface Draft { userId: string; lines: StudioLine[]; decor: string | null; car: Car; price: string; choices: Choices; step: number }
+interface Draft { userId: string; done?: boolean; lines: StudioLine[]; decor: string | null; car: Car; price: string; choices: Choices; step: number; cover?: { photoId: string | null; title: string | null } }
 
-type Result = { photoId?: string; enhancedUrl?: string; error?: string }
+type Result = { photoId?: string; enhancedUrl?: string; coverUrl?: string; error?: string }
 
-function Switch({ on, onChange, title, children, disabled }: { on: boolean; onChange: (on: boolean) => void; title: string; children?: ReactNode; disabled?: boolean }) {
-  return (
-    <label className={cn('flex min-h-14 cursor-pointer items-center justify-between gap-4 border-b border-as-line py-3 last:border-0', disabled && 'cursor-not-allowed opacity-50')}>
-      <span>
-        <span className="block text-[15px] font-semibold">{title}</span>
-        {children && <span className="mt-0.5 block text-sm text-as-muted">{children}</span>}
-      </span>
-      <input type="checkbox" role="switch" checked={on} disabled={disabled} onChange={e => onChange(e.target.checked)} aria-label={title} className="peer sr-only" />
-      <span aria-hidden className="relative h-7 w-12 shrink-0 rounded-full bg-as-line transition-colors after:absolute after:left-1 after:top-1 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition-transform peer-checked:bg-as-ink peer-checked:after:translate-x-5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-as-ink" />
-    </label>
-  )
-}
-
-export default function StudioClient({ userId, photos, initialSelection, costs, enabled, textEnabled, hasLogo, initialCredits, vehicle: stockCar = null, correction: reopened = null }: StudioProps) {
+export default function StudioClient({ userId, photos: stored, initialSelection, workspaceId, logoUrl, imageCost, imageEnabled, costs, enabled, textEnabled, hasLogo, initialCredits, vehicle: stockCar = null, correction: reopened = null }: StudioProps) {
   const tr = useTr()
+  const router = useRouter()
+  // The photos put in on this very page, then the library's.
+  const [added, setAdded] = useState<SourcePhoto[]>([])
+  const photos = useMemo(() => [...added, ...stored.filter(p => !added.some(a => a.id === p.id))], [added, stored])
   const photoOf = (id: string) => photos.find(p => p.id === id)
   const decors = useMemo(() => [...new Set(photos.flatMap(p => (p.decor ? [p.decor] : [])))], [photos])
   const firstDecor = initialSelection.map(id => photoOf(id)?.decor).find(Boolean) ?? decors[0] ?? null
@@ -84,10 +93,26 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
   const [choices, setChoices] = useState<Choices>(() => (reopened ? {
     destination: DESTINATIONS.find(d => d.format === reopened.format)!.id, music: reopened.music, voice: reopened.voice && reopened.withText, captions: reopened.captions && reopened.withText,
     showMileage: reopened.showMileage, showPrice: !!reopened.price, sheet: reopened.sheet,
+    style: DEFAULT_STYLE, language: null, voiceId: reopened.voiceId, musicLevel: reopened.musicLevel, length: reopened.length,
   } : { ...FIRST, voice: textEnabled, captions: textEnabled }))
   const [habits, setHabits] = useState<Choices | null>(null)
   const [useHabits, setUseHabits] = useState(false)
   const [current, setCurrent] = useState(0)
+  // The cover: null means our own choice, the first picture of the outside and the car's name.
+  const [cover, setCover] = useState<{ photoId: string | null; title: string | null }>({ photoId: reopened?.cover?.photoId ?? null, title: reopened?.cover?.title ?? null })
+  const [ownCars, setOwnCars] = useState<OwnCar[]>([])
+  const [byList, setByList] = useState(false)
+  const [addingCar, setAddingCar] = useState(false)
+  const [preparing, setPreparing] = useState(false)
+  const [waitingPhotos, setWaitingPhotos] = useState(0)
+  // A picture made again: the photo it comes from, and the version it replaced.
+  const sources = useRef(new Map<string, { file: File; decor: Decor }>())
+  const decorOf = useRef(new Map(stored.map(p => [p.id, p.decor])))
+  const [before, setBefore] = useState<Record<string, string>>({})
+  const [redoing, setRedoing] = useState<string | null>(null)
+  const [redoError, setRedoError] = useState<string | null>(null)
+  const [shared, setShared] = useState(false)
+  const [sheeting, setSheeting] = useState(false)
 
   const [writing, setWriting] = useState(false)
   const [textError, setTextError] = useState<string | null>(null)
@@ -95,7 +120,7 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
   const [error, setError] = useState<string | null>(null)
   const [credits, setCredits] = useState(initialCredits)
   const [short, setShort] = useState<{ available: number; required: number } | null>(null)
-  const [video, setVideo] = useState<{ id: string; url: string } | null>(null)
+  const [video, setVideo] = useState<{ id: string; url: string; coverUrl: string | null } | null>(null)
   const [correction, setCorrection] = useState<Correction | null>(reopened?.state ?? null)
   const [showVerify, setShowVerify] = useState(false)
   const resultRef = useRef<HTMLElement>(null)
@@ -111,24 +136,29 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
     if (nav && on) nav.scrollTo({ left: nav.scrollLeft + on.getBoundingClientRect().left - nav.getBoundingClientRect().left - 60 })
   }, [step])
 
-  const draftKey = stockCar ? `${DRAFT_KEY}-${stockCar.id}` : DRAFT_KEY
+  const draftKey = draftKeyOf(stockCar?.id)
+  const [resumed, setResumed] = useState(false)
   const [draftRead, setDraftRead] = useState(false)
   useEffect(() => {
     if (reopened) return
     try {
-      const kept = JSON.parse(localStorage.getItem(HABITS_KEY) ?? 'null') as { userId: string; choices: Choices } | null
-      if (kept?.userId === userId) setHabits({ ...FIRST, ...kept.choices })
-      const draft = JSON.parse(sessionStorage.getItem(draftKey) ?? 'null') as Draft | null
-      if (draft?.userId === userId && !initialSelection.length) {
-        setDecor(draft.decor)
-        setLines(draft.lines.filter(l => photoOf(l.photoId)))
-      }
-      if (draft?.userId === userId) {
+      const usual = JSON.parse(localStorage.getItem(HABITS_KEY) ?? 'null') as { userId: string; choices: Choices } | null
+      if (usual?.userId === userId) setHabits({ ...FIRST, ...usual.choices })
+      // A film already made is not begun again; pictures sent from elsewhere are another film, unless
+      // they are some of this one's (back from buying credits).
+      const kept = readDraft<Draft>(draftKey, userId)
+      const draft = kept && !kept.done && (!initialSelection.length || kept.lines.some(l => initialSelection.includes(l.photoId))) ? kept : null
+      if (draft) {
         if (initialSelection.length) setLines(prev => prev.map(l => draft.lines.find(d => d.photoId === l.photoId) ?? l))
+        else {
+          setDecor(draft.decor)
+          setLines(draft.lines.filter(l => photoOf(l.photoId)))
+        }
         if (!stockCar) { setCar({ ...NO_CAR, ...draft.car }); setPrice(draft.price) }
         setChoices({ ...FIRST, ...draft.choices })
-        // Back from buying credits: the same screen.
+        if (draft.cover) setCover(draft.cover)
         if (draft.lines.length) setStep(Math.min(STEPS.length - 1, draft.step))
+        setResumed(!initialSelection.length && (draft.lines.length > 0 || !!draft.car.make))
       }
     } catch { /* unreadable: a blank form */ }
     setDraftRead(true)
@@ -136,8 +166,11 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
   }, [])
   useEffect(() => {
     if (!draftRead) return
-    try { sessionStorage.setItem(draftKey, JSON.stringify({ userId, lines, decor, car, price, choices, step } satisfies Draft)) } catch { /* private mode: nothing kept */ }
-  }, [draftRead, draftKey, userId, lines, decor, car, price, choices, step])
+    writeDraft(draftKey, { userId, done: !!video, lines, decor, car, price, choices, step, cover } satisfies Draft)
+  }, [draftRead, draftKey, userId, video, lines, decor, car, price, choices, step, cover])
+  useEffect(() => {
+    void fetch('/api/car-models').then(r => (r.ok ? r.json() : null)).then(d => { if (Array.isArray(d?.cars)) setOwnCars(d.cars as OwnCar[]) }).catch(() => {})
+  }, [])
 
   const models = useMemo(() => modelsOf(car.make), [car.make])
   const vehicle = {
@@ -147,6 +180,8 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
     engine: car.engine.trim() || undefined,
     mileage: car.mileage.trim() || undefined,
     highlights: car.highlights.trim() || undefined,
+    fuel: car.fuel || undefined,
+    gearbox: car.gearbox || undefined,
   }
   const hasVehicle = !!(vehicle.make && vehicle.model && vehicle.year)
   const amount = wholeNumber(price)
@@ -154,8 +189,9 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
   const sentences = lines.map(l => (withText ? splitSentences(l.text) : []))
   const closing = choices.sheet && (hasVehicle || hasLogo)
   const holds = lines.map(l => l.settings.hold)
-  const fit = estimate(sentences, closing ? SHEET_SECONDS : 0, holds)
-  const tooLong = isTooLong(sentences, closing ? SHEET_SECONDS : 0, holds)
+  const limits = limitsOf(choices.length)
+  const fit = estimate(sentences, closing ? SHEET_SECONDS : 0, holds, limits)
+  const tooLong = lines.length > 0 && isTooLong(sentences, closing ? SHEET_SECONDS : 0, holds, limits)
   const tooWide = sentences.flat().some(s => s.length > MAX_SENTENCE_CHARS)
   const free = !!correction && correction.left > 0 && lines.length > 0 && lines.every(l => correction.photoIds.includes(l.photoId))
   const cost = free ? (withText && !correction.textPaid ? costs.text : 0) : costs.video + (withText ? costs.text : 0)
@@ -163,6 +199,15 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
   const destination = DESTINATIONS.find(d => d.id === choices.destination) ?? DESTINATIONS[0]
   const format = destination.format
   const choose = (patch: Partial<Choices>) => setChoices(prev => ({ ...prev, ...patch }))
+
+  const coverLine = lines.find(l => l.photoId === cover.photoId) ?? lines.find(l => l.kind === 'exterior') ?? lines[0]
+  const coverTitle = cover.title ?? (hasVehicle ? `${vehicle.make} ${vehicle.model}`.slice(0, MAX_COVER_CHARS) : '')
+  const language = choices.language ?? tr.locale
+  const refreshCredits = async () => {
+    if (credits === null) return
+    const me = await fetch('/api/me').then(r => r.json()).catch(() => null)
+    if (typeof me?.creditsRemaining === 'number') { setCredits(me.creditsRemaining); announceCredits(me.creditsRemaining) }
+  }
 
   const viewName = (line: Pick<Line, 'view' | 'kind'>) => {
     const view = viewOf(line.view)
@@ -175,6 +220,58 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
     const at = insertAt(prev, line)
     return [...prev.slice(0, at), line, ...prev.slice(at)]
   })
+  /** A photo just prepared joins the film, in its place; another decor starts the outside over. */
+  const join = (p: SourcePhoto, file: File, made: Decor | null) => {
+    if (made && p.kind === 'exterior') sources.current.set(p.id, { file, decor: made })
+    decorOf.current.set(p.id, p.decor)
+    setAdded(prev => [p, ...prev])
+    if (p.kind === 'exterior') setDecor(p.decor)
+    setLines(prev => {
+      const kept = p.kind === 'interior' ? prev : prev.filter(l => l.kind === 'interior' || decorOf.current.get(l.photoId) === p.decor)
+      if (kept.length >= MAX_PHOTOS || kept.some(l => l.photoId === p.id)) return kept
+      const line: StudioLine = { photoId: p.id, view: p.view, kind: p.kind, text: '', settings: NO_SETTINGS }
+      const at = insertAt(kept, line)
+      return [...kept.slice(0, at), line, ...kept.slice(at)]
+    })
+  }
+  /** One picture rendered again from its photo, the others untouched; the one before stays at hand. */
+  const redo = async (line: StudioLine) => {
+    const source = sources.current.get(line.photoId)
+    if (!source || redoing) return
+    setRedoError(null)
+    setShort(null)
+    if (credits !== null && credits < imageCost) { setShort({ available: credits, required: imageCost }); return }
+    setRedoing(line.photoId)
+    const made = await addPhoto(source.file, source.decor, workspaceId, stockCar?.id)
+    setRedoing(null)
+    if (made.photo) {
+      const { photo } = made
+      sources.current.set(photo.id, source)
+      decorOf.current.set(photo.id, photo.decor)
+      setAdded(prev => [photo, ...prev])
+      setBefore(prev => ({ ...prev, [photo.id]: line.photoId }))
+      setLines(prev => prev.map(l => (l.photoId === line.photoId ? { ...l, photoId: photo.id } : l)))
+      if (cover.photoId === line.photoId) setCover(prev => ({ ...prev, photoId: photo.id }))
+    } else if (made.code === 'insufficient_credits') setShort({ available: made.available ?? 0, required: made.required ?? imageCost })
+    else if (made.code === 'email_not_verified') setShowVerify(true)
+    else setRedoError(tr(made.error ?? 'Cette photo n’a pas pu être préparée, aucun crédit n’a été consommé.'))
+    void refreshCredits()
+  }
+  /** The two versions change places: either can come back. */
+  const swapBack = (line: StudioLine) => {
+    const other = before[line.photoId]
+    if (!other) return
+    setBefore(prev => { const next = { ...prev, [other]: line.photoId }; delete next[line.photoId]; return next })
+    setLines(prev => prev.map(l => (l.photoId === line.photoId ? { ...l, photoId: other } : l)))
+    if (cover.photoId === line.photoId) setCover(prev => ({ ...prev, photoId: other }))
+  }
+  const pickCar = (found: FoundCar) => {
+    const { own } = found
+    setCar(prev => ({
+      ...toForm({ make: found.make, model: found.model, year: found.year ?? '', engine: own?.engine ?? '', fuel: own?.fuel ?? '', gearbox: own?.gearbox ?? '' }),
+      mileage: prev.mileage, highlights: prev.highlights,
+    }))
+  }
   const move = (i: number, by: -1 | 1) => { setLines(prev => { const next = [...prev]; [next[i], next[i + by]] = [next[i + by], next[i]]; return next }); setCurrent(i + by) }
   const change = (i: number, patch: Partial<StudioLine>) => setLines(prev => prev.map((l, j) => (j === i ? { ...l, ...patch } : l)))
   const set = (i: number, patch: Partial<ShotSettings>) => setLines(prev => prev.map((l, j) => (j === i ? { ...l, settings: { ...l.settings, ...patch } } : l)))
@@ -182,11 +279,12 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
 
   // What keeps the film from being made, and the screen where it is put right.
   const blockers: { step: number; text: string }[] = [
-    ...(lines.length ? [] : [{ step: 0, text: tr('Choisissez au moins une photo de la voiture.') }]),
+    ...(preparing ? [{ step: 0, text: tr('Des photos sont encore en préparation.') }] : []),
+    ...(lines.length || preparing ? [] : [{ step: 0, text: waitingPhotos ? tr('Préparez les photos choisies pour continuer.') : tr('Choisissez au moins une photo de la voiture.') }]),
     ...(hasVehicle ? [] : [{ step: 1, text: tr('Choisissez la marque, le modèle et l’année.') }]),
     ...(amount === undefined ? [{ step: 1, text: tr('Le prix n’est pas valide.') }] : []),
     ...(tooWide ? [{ step: 2, text: tr('Une phrase est trop longue pour l’écran d’un téléphone. Raccourcissez-la.') }] : []),
-    ...(tooLong ? [{ step: 2, text: tr('Ce texte dure plus de 35 secondes. Raccourcissez-le.') }] : []),
+    ...(tooLong ? [{ step: 2, text: tr('Ce texte dure plus de 35 secondes. Raccourcissez-le.') }].map(b => (choices.length === 'auto' ? b : { step: 5, text: tr('Trop d’images ou de texte pour {0} secondes. Retirez-en, ou choisissez une durée plus longue.', [choices.length]) })) : []),
   ]
   const here = blockers.find(b => b.step === step)
   const go = (to: number) => { setStep(to); setError(null); topRef.current?.scrollIntoView({ block: 'start' }) }
@@ -198,7 +296,7 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
       const res = await fetch('/api/presentation-video/text', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ vehicle, lines: lines.map(l => ({ photoId: l.photoId, view: l.view })), locale: tr.locale }),
+        body: JSON.stringify({ vehicle, lines: lines.map(l => ({ photoId: l.photoId, view: l.view })), locale: language, template: 'signature', style: choices.style, length: choices.length, sheet: choices.sheet }),
       })
       const data = await res.json().catch(() => null) as { error?: string; lines?: unknown } | null
       if (data?.error === 'email_not_verified') setShowVerify(true)
@@ -224,7 +322,8 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
       template: 'signature',
       lines: lines.map(l => ({ photoId: l.photoId, view: l.view, text: withText ? l.text.trim() : '', settings: l.settings })),
       format, music: choices.music, voice: withText && choices.voice, captions: choices.captions,
-      vehicle, vehicleId: stockCar?.id, locale: tr.locale,
+      vehicle, vehicleId: stockCar?.id, locale: language,
+      length: choices.length, voiceId: choices.voiceId, musicLevel: choices.musicLevel, cover: coverLine ? { photoId: coverLine.photoId, title: coverTitle } : null,
       price: choices.showPrice ? amount ?? null : null, showMileage: choices.showMileage, sheet: choices.sheet,
       correctionOf: free ? correction.videoId : undefined,
     }
@@ -242,17 +341,15 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
       if (data?.error === 'email_not_verified') { setShowVerify(true); return }
       const result = answer.kind === 'recovered' ? answer.result : data?.results?.[0]
       if (!result?.enhancedUrl || !result.photoId) { setError(tr(result?.error ?? data?.error ?? 'La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.')); return }
-      setVideo({ id: result.photoId, url: result.enhancedUrl })
+      setVideo({ id: result.photoId, url: result.enhancedUrl, coverUrl: result.coverUrl ?? null })
+      setShared(false)
       setCorrection({
         videoId: result.photoId, photoIds: free ? correction.photoIds : lines.map(l => l.photoId),
         textPaid: withText || (free && correction.textPaid), left: data?.correctionsLeft ?? (free ? correction.left - 1 : MAX_CORRECTIONS),
       })
       try { localStorage.setItem(HABITS_KEY, JSON.stringify({ userId, choices })) } catch { /* private mode */ }
       window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100)
-      if (credits !== null) {
-        const me = await fetch('/api/me').then(r => r.json()).catch(() => null)
-        if (typeof me?.creditsRemaining === 'number') { setCredits(me.creditsRemaining); announceCredits(me.creditsRemaining) }
-      }
+      await refreshCredits()
     } finally {
       setCreating(false)
     }
@@ -263,14 +360,60 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
     void downloadRender({ id: video.id, url: video.url, filename: `virtuauto-video-${slugForFile(`${vehicle.make} ${vehicle.model} ${vehicle.year}`)}.mp4` }).catch(() => setError(tr('Le téléchargement a échoué. Réessayez.')))
   }
 
-  const editorHref = stockCar ? `/app/editor?vehicle=${stockCar.id}` : '/app/editor'
-  if (photos.length === 0 || !enabled) {
+  const saveCover = () => {
+    if (!video?.coverUrl) return
+    void downloadUrlAsFile(video.coverUrl, `virtuauto-couverture-${slugForFile(`${vehicle.make} ${vehicle.model} ${vehicle.year}`)}.jpg`).catch(() => setError(tr('Le téléchargement a échoué. Réessayez.')))
+  }
+  const share = async () => {
+    if (!video) return
+    try {
+      if (navigator.share) await navigator.share({ title: `${vehicle.make} ${vehicle.model} ${vehicle.year}`, url: video.url })
+      else { await navigator.clipboard.writeText(video.url); setShared(true) }
+    } catch (err) {
+      // Closed without choosing: nothing to say.
+      if ((err as Error)?.name !== 'AbortError') setError(tr('Le partage a échoué. Téléchargez la vidéo, puis envoyez-la.'))
+    }
+  }
+  /** The car's sheet, from which its page for buyers is put online: its pictures and its film go with it. */
+  const makeSheet = async () => {
+    if (!video || sheeting) return
+    setSheeting(true)
+    try {
+      const post = (url: string, body: unknown) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      const res = await post('/api/vehicles', {
+        make: vehicle.make, model: vehicle.model, year: vehicle.year, engine: vehicle.engine ?? '', highlights: vehicle.highlights ?? '', price: amount ?? null, mileage: wholeNumber(car.mileage) ?? null,
+      })
+      const data = await res.json().catch(() => null) as { id?: string; error?: string } | null
+      if (!res.ok || !data?.id) { setError(tr(data?.error ?? 'La fiche n’a pas pu être créée. Réessayez.')); return }
+      const attached = await post(`/api/vehicles/${data.id}/photos`, { add: [...lines.map(l => l.photoId), video.id], cover: coverLine?.photoId })
+      if (!attached.ok) { setError(tr('La fiche est créée, mais ses photos n’ont pas pu y être jointes. Ajoutez-les depuis « Mon parc ».')); return }
+      router.push(`/app/vehicles/${data.id}`)
+    } catch {
+      setError(tr('Connexion au serveur impossible. Réessayez.'))
+    } finally {
+      setSheeting(false)
+    }
+  }
+  /** The next car with the same settings: only its photos and its name are asked for. */
+  const another = () => {
+    if (stockCar || reopened) {
+      writeDraft(draftKeyOf(), { userId, lines: [], decor, car: NO_CAR, price: '', choices, step: 0 } satisfies Draft)
+      router.push('/app/video/studio')
+      return
+    }
+    blank()
+    go(0)
+  }
+  const blank = () => {
+    setVideo(null); setCorrection(null); setLines([]); setCar(NO_CAR); setPrice(''); setCover({ photoId: null, title: null }); setByList(false); setCurrent(0); setBefore({}); setResumed(false)
+  }
+
+  if (!enabled) {
     return (
       <div className="mx-auto flex max-w-sm flex-col items-center px-6 py-24 text-center">
         <Clapperboard className="mb-5 h-8 w-8 text-as-amber" strokeWidth={1.5} />
         <h1 className="mb-2 font-display text-xl font-bold text-as-ink">{tr('Nouvelle vidéo')}</h1>
-        <p className="mb-6 text-sm text-as-muted">{enabled ? tr('La vidéo se fait à partir de vos rendus. Commencez par photographier la voiture sous plusieurs angles et choisir son fond.') : tr('La création de vidéos est momentanément indisponible.')}</p>
-        {enabled && <Link href={editorHref} className={PRIMARY}>{tr('Créer mes rendus')}</Link>}
+        <p className="mb-6 text-sm text-as-muted">{tr('La création de vidéos est momentanément indisponible.')}</p>
       </div>
     )
   }
@@ -324,30 +467,25 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
   const screens: ReactNode[] = [
     // 1. Photos
     <div key="photos">
-      <h2 className="font-display text-2xl font-bold">{tr('Quelles photos dans la vidéo ?')}</h2>
-      <p className="mt-1 text-[15px] text-as-muted">{tr('Jusqu’à 10 images de la même voiture, dans un seul décor. Elles se rangent toutes seules.')}</p>
-      {habits && (
-        <div className="mt-4 rounded-xl bg-as-cream px-4">
-          <Switch on={useHabits} onChange={on => { setUseHabits(on); if (on) setChoices(habits) }} title={tr('Reprendre mes réglages habituels')}>{tr('Destination, voix, musique et fiche de votre dernière vidéo.')}</Switch>
-        </div>
-      )}
+      {photos.length > 0 && <h3 className="mt-7 font-display text-lg font-bold">{tr('Vos images prêtes')}</h3>}
       {decors.length > 1 && (
-        <div role="group" aria-label={tr('Décor de l’extérieur')} className="mt-4 flex flex-wrap gap-2">
+        <div role="group" aria-label={tr('Décor des images prêtes')} className="mt-3 flex flex-wrap gap-2">
           {decors.map(name => (
             <button key={name} type="button" aria-pressed={decor === name} onClick={() => { if (name !== decor) { setDecor(name); setLines(prev => prev.filter(l => l.kind === 'interior')) } }} className={cn('min-h-11 rounded-full border px-4 text-sm font-medium', decor === name ? 'border-as-ink bg-as-ink text-as-cream' : 'border-as-line hover:border-accent-300')}>{tr(name)}</button>
           ))}
         </div>
       )}
-      <ul className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">{photos.filter(p => p.kind === 'interior' || p.decor === decor).map(tile)}</ul>
+      <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">{photos.filter(p => p.kind === 'interior' || p.decor === decor).map(tile)}</ul>
       {lines.length > 0 && missing.length > 0 && <p role="status" className="mt-4 text-sm text-as-muted">{tr('Il manque une vue : {0}. La vidéo se fait quand même.', [missing.join(', ')])}</p>}
-      <Link href={editorHref} className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-as-amber hover:text-as-ink"><ImageIcon className="h-4 w-4" />{tr('Ajouter des photos ou changer le fond')}</Link>
     </div>,
 
     // 2. The car
     <div key="car">
       <h2 className="font-display text-2xl font-bold">{tr('Quelle est cette voiture ?')}</h2>
       <p className="mt-1 text-[15px] text-as-muted">{tr('Un champ laissé vide n’apparaît pas dans la vidéo. Rien n’est inventé.')}</p>
-      <div className="mt-4 grid grid-cols-2 gap-3">
+      <div className="mt-4"><CarSearch own={ownCars} adding={addingCar} onAdding={setAddingCar} onOwn={added => setOwnCars(prev => [added, ...prev.filter(c => c.make !== added.make || c.model !== added.model || c.engine !== added.engine)])} onPick={pickCar} /></div>
+      {!car.make && !byList && !addingCar && <button type="button" onClick={() => setByList(true)} className="mt-2 min-h-11 text-sm font-medium text-as-amber hover:text-as-ink">{tr('Choisir dans les listes')}</button>}
+      {(car.make || byList) && !addingCar && <div className="mt-4 grid grid-cols-2 gap-3 border-t border-as-line pt-4">
         <label className="col-span-2 text-sm font-medium">{tr('Marque')}
           <select value={car.make} onChange={e => setCar({ ...car, make: e.target.value, model: '', otherModel: '', year: '' })} className={cn(FIELD, 'mt-1.5')}><MakeOptions /></select>
           {car.make === OTHER && <input value={car.otherMake} maxLength={40} onChange={e => setCar({ ...car, otherMake: e.target.value })} aria-label={tr('Autre marque')} placeholder={tr('Autre marque')} className={cn(FIELD, 'mt-2')} />}
@@ -366,10 +504,12 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
           <select value={car.year} disabled={!car.model && car.make !== OTHER} onChange={e => setCar({ ...car, year: e.target.value })} className={cn(FIELD, 'mt-1.5')}><YearOptions make={car.make} model={car.model} /></select>
         </label>
         <label className="col-span-2 text-sm font-medium">{tr('Motorisation')}<input value={car.engine} maxLength={MAX_DETAILS.engine} onChange={e => setCar({ ...car, engine: e.target.value })} placeholder={tr('1.5 BlueHDi 130')} className={cn(FIELD, 'mt-1.5')} /></label>
+        <label className="text-sm font-medium">{tr('Carburant')}<select value={car.fuel} onChange={e => setCar({ ...car, fuel: e.target.value })} className={cn(FIELD, 'mt-1.5')}><option value="">–</option>{FUELS.map(f => <option key={f} value={f}>{tr(f)}</option>)}</select></label>
+        <label className="text-sm font-medium">{tr('Boîte')}<select value={car.gearbox} onChange={e => setCar({ ...car, gearbox: e.target.value })} className={cn(FIELD, 'mt-1.5')}><option value="">–</option>{GEARBOXES.map(g => <option key={g} value={g}>{tr(g)}</option>)}</select></label>
         <label className="text-sm font-medium">{tr('Kilométrage')}<input value={car.mileage} maxLength={MAX_DETAILS.mileage} onChange={e => setCar({ ...car, mileage: e.target.value })} placeholder={tr('42 000 km')} className={cn(FIELD, 'mt-1.5')} /></label>
         <label className="text-sm font-medium">{tr('Prix')}<input value={price} inputMode="numeric" maxLength={12} onChange={e => setPrice(e.target.value)} placeholder="12 990 €" className={cn(FIELD, 'mt-1.5')} /></label>
         <label className="col-span-2 text-sm font-medium">{tr('Points forts de cette voiture')}<textarea rows={2} value={car.highlights} maxLength={MAX_DETAILS.highlights} onChange={e => setCar({ ...car, highlights: e.target.value })} placeholder={tr('Première main, toit ouvrant, carnet à jour')} className={cn(FIELD, 'mt-1.5 h-auto py-2.5 leading-snug')} /></label>
-      </div>
+      </div>}
     </div>,
 
     // 3. Words
@@ -378,6 +518,18 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
       <p className="mt-1 text-[15px] text-as-muted">{tr('Une phrase courte par image, écrite d’après la voiture. Corrigez ce que vous voulez.')}</p>
       {textEnabled ? (
         <>
+          <div role="radiogroup" aria-label={tr('Style du texte')} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {TEXT_STYLES.map(t => (
+              <label key={t.id} className={CHIP(choices.style === t.id)}>
+                <input type="radio" name="text-style" checked={choices.style === t.id} onChange={() => choose({ style: t.id })} className="sr-only" />
+                <span className="block text-sm font-semibold">{tr(t.label)}</span>
+                <span className="block text-xs leading-tight text-as-muted">{tr(t.about)}</span>
+              </label>
+            ))}
+          </div>
+          <label className="mt-3 block max-w-[15rem] text-sm font-medium">{tr('Langue de la vidéo')}
+            <select value={language} onChange={e => choose({ language: e.target.value as Locale })} className={cn(FIELD, 'mt-1.5')}>{routing.locales.map(l => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}</select>
+          </label>
           <button type="button" onClick={() => void writeText()} disabled={!hasVehicle || !lines.length || writing} className={cn(PRIMARY, 'mt-4')}>
             {writing ? <Loader2 className="h-4 w-4 animate-spin" /> : <PenLine className="h-4 w-4" />}
             {writing ? tr('Rédaction en cours…') : lines.some(l => l.text.trim()) ? tr('Proposer un autre texte') : tr('Générer le texte')}
@@ -426,6 +578,18 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
               <button type="button" onClick={() => setLines(prev => prev.filter((_, j) => j !== index))} aria-label={tr('Retirer l’image {0}', [index + 1])} className={ICON_BUTTON}><X className="h-5 w-5" /></button>
             </span>
           </div>
+          {(sources.current.has(shown.photoId) || before[shown.photoId]) && (
+            <div className="mt-2 flex flex-wrap items-center gap-x-4">
+              {sources.current.has(shown.photoId) && (
+                <button type="button" onClick={() => void redo(shown)} disabled={!!redoing} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-as-amber hover:text-as-ink disabled:opacity-60">
+                  {redoing === shown.photoId ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}{redoing === shown.photoId ? tr('Image en cours…') : tr('Refaire cette image · {0} crédit{1}', [imageCost, plural(imageCost)])}
+                </button>
+              )}
+              {before[shown.photoId] && <button type="button" onClick={() => swapBack(shown)} disabled={!!redoing} className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-as-amber hover:text-as-ink disabled:opacity-60"><Undo2 className="h-4 w-4" />{tr('Reprendre l’autre version')}</button>}
+              {correction && sources.current.has(shown.photoId) && <p className="w-full text-xs text-as-muted">{tr('Avec une nouvelle image, la vidéo refaite compte comme une nouvelle vidéo.')}</p>}
+              {redoError && <p role="alert" className="w-full text-sm text-rose-700">{redoError}</p>}
+            </div>
+          )}
           <div role="radiogroup" aria-label={tr('Mouvement de la caméra')} className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {MOVES.map(m => (
               <label key={m.id} className={cn('cursor-pointer rounded-xl border px-3 py-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', shown.settings.move === m.id ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')}>
@@ -460,8 +624,28 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
     <div key="sound">
       <h2 className="font-display text-2xl font-bold">{tr('Avec quel son ?')}</h2>
       <div className="mt-3">
-        <Switch on={choices.voice} disabled={!textEnabled} onChange={voice => choose({ voice })} title={tr('Voix')}>{tr('Une voix de reportage dit chaque phrase au-dessus de la musique, dans la langue où elle est écrite.')}</Switch>
+        <Switch on={choices.voice} disabled={!textEnabled} onChange={voice => choose({ voice })} title={tr('Voix')}>{tr('Elle dit chaque phrase au-dessus de la musique, dans la langue où elle est écrite.')}</Switch>
+        {choices.voice && textEnabled && (
+          <div role="radiogroup" aria-label={tr('Choix de la voix')} className="grid grid-cols-2 gap-2 border-b border-as-line py-3 sm:grid-cols-3">
+            {VOICES.map(v => (
+              <label key={v.id} className={CHIP(choices.voiceId === v.id)}>
+                <input type="radio" name="voice" checked={choices.voiceId === v.id} onChange={() => choose({ voiceId: v.id })} className="sr-only" />
+                <span className="block text-sm font-semibold leading-tight">{tr(v.label)}</span>
+              </label>
+            ))}
+          </div>
+        )}
         <Switch on={choices.music} onChange={music => choose({ music })} title={tr('Musique')}>{tr('Libre de droits, elle baisse d’elle-même sous la voix.')}</Switch>
+        {choices.music && (
+          <div role="radiogroup" aria-label={tr('Volume de la musique')} className="grid grid-cols-3 gap-2 py-3">
+            {LEVELS.map(l => (
+              <label key={l.id} className={cn(CHIP(choices.musicLevel === l.id), 'text-center')}>
+                <input type="radio" name="music-level" checked={choices.musicLevel === l.id} onChange={() => choose({ musicLevel: l.id })} className="sr-only" />
+                <span className="text-sm font-semibold">{tr(l.label)}</span>
+              </label>
+            ))}
+          </div>
+        )}
       </div>
     </div>,
 
@@ -481,6 +665,33 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
           )
         })}
       </div>
+      <div role="radiogroup" aria-label={tr('Durée de la vidéo')} className="mt-5">
+        <p className="text-sm font-semibold">{tr('Durée')}</p>
+        <div className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5">
+          {LENGTHS.map(l => {
+            const few = l !== 'auto' && Number(l) > lines.length * LONGEST_SHOT + (closing ? SHEET_SECONDS : 0)
+            return (
+              <label key={l} className={cn(CHIP(choices.length === l), 'px-1 text-center', few && 'cursor-not-allowed opacity-45')}>
+                <input type="radio" name="length" checked={choices.length === l} disabled={few && choices.length !== l} onChange={() => choose({ length: l })} className="sr-only" />
+                <span className="text-sm font-semibold tabular-nums">{l === 'auto' ? tr('Automatique') : tr('{0} s', [l])}</span>
+              </label>
+            )
+          })}
+        </div>
+        <p className="mt-1.5 text-xs text-as-muted">{tr('Une vidéo longue demande plus d’images. En automatique : 20 à 35 secondes.')}</p>
+      </div>
+      {coverLine && (
+        <div className="mt-5">
+          <p className="text-sm font-semibold">{tr('Couverture')}</p>
+          <p className="mb-2 text-sm text-as-muted">{tr('L’image que l’on voit avant de lancer la vidéo. Le prix s’y ajoute si vous l’affichez.')}</p>
+          <div role="group" aria-label={tr('Image de couverture')} className="flex gap-2 overflow-x-auto pb-2">
+            {lines.map((l, i) => (
+              <button key={l.photoId} type="button" onClick={() => setCover(prev => ({ ...prev, photoId: l.photoId }))} aria-pressed={l === coverLine} aria-label={tr('Image {0} : {1}', [i + 1, viewName(l)])} className={cn('relative block h-16 w-[5.4rem] shrink-0 overflow-hidden rounded-lg border-2', l === coverLine ? 'border-as-action' : 'border-transparent')}><Thumb url={photoOf(l.photoId)!.url} className="absolute inset-0" /></button>
+            ))}
+          </div>
+          <label className="mt-1 block text-sm font-medium">{tr('Titre de la couverture')}<input value={coverTitle} maxLength={MAX_COVER_CHARS} onChange={e => setCover(prev => ({ ...prev, title: e.target.value }))} className={cn(FIELD, 'mt-1.5')} /></label>
+        </div>
+      )}
       <dl className="mt-5 divide-y divide-as-line border-y border-as-line text-sm">
         {([
           [tr('Images'), String(lines.length)],
@@ -511,6 +722,11 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
           <Link href="/app/video" className="min-h-11 content-center text-sm font-medium text-as-amber hover:text-as-ink">{tr('Revenir au montage simple')}</Link>
         </div>
 
+        {resumed && !video && (
+          <p role="status" className="mt-1 text-sm text-as-muted">{tr('Votre vidéo commencée est reprise.')}{' '}
+            <button type="button" onClick={() => { blank(); setChoices({ ...FIRST, voice: textEnabled, captions: textEnabled }); go(0) }} className="min-h-11 font-medium text-as-amber underline underline-offset-2 hover:text-as-ink">{tr('Repartir de zéro')}</button>
+          </p>
+        )}
         <nav ref={stepsRef} aria-label={tr('Étapes de la vidéo')} className="mt-3 overflow-x-auto">
           <ol className="flex min-w-max gap-1.5">
             {STEPS.map((name, i) => {
@@ -530,16 +746,40 @@ export default function StudioClient({ userId, photos, initialSelection, costs, 
           <section ref={resultRef} aria-label={tr('Votre vidéo')} className={cn(CARD, 'mt-5 scroll-mt-4')}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-display text-lg font-semibold">{tr('Votre vidéo est prête')}</h2>
-              <button onClick={download} className={PRIMARY}><Download className="h-4 w-4" />{tr('Télécharger la vidéo')}</button>
+              <button type="button" onClick={download} className={PRIMARY}><Download className="h-4 w-4" />{tr('Télécharger la vidéo')}</button>
             </div>
-            <video key={video.id} src={video.url} controls autoPlay muted loop playsInline className="mx-auto mt-4 max-h-[70vh] max-w-full rounded-img bg-as-ink" />
+            <video key={video.id} src={video.url} poster={video.coverUrl ?? undefined} controls autoPlay muted loop playsInline className="mx-auto mt-4 max-h-[70vh] max-w-full rounded-img bg-as-ink" />
+            <div className="mt-4 flex flex-wrap justify-center gap-2">
+              {video.coverUrl && <button type="button" onClick={saveCover} className={SECOND}><ImageIcon className="h-4 w-4" />{tr('Télécharger la couverture')}</button>}
+              {video.url.startsWith('https:') && <button type="button" onClick={() => void share()} className={SECOND}><Share2 className="h-4 w-4" />{shared ? tr('Lien copié') : tr('Partager')}</button>}
+              {stockCar ? <Link href={`/app/vehicles/${stockCar.id}`} className={SECOND}><CarFront className="h-4 w-4" />{tr('Ouvrir la fiche de la voiture')}</Link>
+                : <button type="button" onClick={() => void makeSheet()} disabled={sheeting} className={SECOND}>{sheeting ? <Loader2 className="h-4 w-4 animate-spin" /> : <CarFront className="h-4 w-4" />}{tr('Créer la page de la voiture')}</button>}
+              <button type="button" onClick={another} className={SECOND}><Copy className="h-4 w-4" />{tr('Dupliquer pour une autre voiture')}</button>
+            </div>
             {correction && correction.left > 0 && <p className="mt-3 text-center text-sm font-medium">{tr('Un mot, un mouvement ou le format à changer ? Revenez à l’étape voulue et refaites-la gratuitement : {0} correction{1} possible{1}.', [correction.left, plural(correction.left)])}</p>}
           </section>
         )}
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_300px] lg:items-start">
           <section className={cn(CARD, 'min-w-0')}>
-            <fieldset disabled={creating} className="min-w-0">{screens[step]}</fieldset>
+            <fieldset disabled={creating} className="min-w-0">
+              {step === 0 && (
+                <>
+                  <h2 className="font-display text-2xl font-bold">{tr('Quelles photos dans la vidéo ?')}</h2>
+                  <p className="mt-1 text-[15px] text-as-muted">{tr('Jusqu’à 10 images de la même voiture, dans un seul décor. Elles se rangent toutes seules.')}</p>
+                  {habits && (
+                    <div className="mt-4 rounded-xl bg-as-cream px-4">
+                      <Switch on={useHabits} onChange={on => { setUseHabits(on); if (on) setChoices(habits) }} title={tr('Reprendre mes réglages habituels')}>{tr('Destination, voix, musique et fiche de votre dernière vidéo.')}</Switch>
+                    </div>
+                  )}
+                </>
+              )}
+              {/* Kept in place from one screen to the next: its photos go on being prepared. */}
+              <div hidden={step !== 0} className="mt-4">
+                <AddPhotos workspaceId={workspaceId} vehicleId={stockCar?.id} logoUrl={logoUrl} imageCost={imageCost} imageEnabled={imageEnabled} credits={credits} onAdded={join} onShort={setShort} onVerify={() => setShowVerify(true)} onBusy={setPreparing} onWaiting={setWaitingPhotos} onSpent={() => void refreshCredits()} />
+              </div>
+              {screens[step]}
+            </fieldset>
           </section>
 
           <aside aria-label={tr('Aperçu')} className="lg:sticky lg:top-6">

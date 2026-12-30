@@ -1,14 +1,15 @@
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import { ImageIcon, ArrowRight, AlertCircle, CreditCard, Sparkles, Clock3 } from 'lucide-react'
+import { ImageIcon, ArrowRight, AlertCircle, CreditCard, Sparkles, Clock3, Clapperboard } from 'lucide-react'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { ensureWorkspaceId } from '@/lib/workspace'
 import { getDefaultBrandKit } from '@/lib/brand-kit'
-import { isInteriorPhoto, isPresentationVideo, isVideoRender } from '@/lib/presentation-video/plan'
+import { isKeptPhoto, isPresentationVideo, isVideoRender, PRESENTATION_TOOL } from '@/lib/presentation-video/plan'
 import { isRealHostedUrl } from '@/lib/photo-url'
 import PhotoGrid from '@/components/app/PhotoGrid'
 import OnboardingBanner from '@/app/app/_components/OnboardingBanner'
+import { VideoDraftCard } from '@/app/app/_components/VideoDraftCard'
 import { PendingUploadRedirect } from '@/app/app/_components/PendingUploadRedirect'
 import { getTr } from '@/i18n/tr.server'
 import { LanguageSelect } from '@/components/LanguageSelect'
@@ -34,7 +35,7 @@ export default async function DashboardPage() {
 
   const wsId = workspace.id
 
-  const [recentPhotos, totalRenders, downloaded, brandKit, summary] = await Promise.all([
+  const [recentPhotos, totalRenders, downloaded, film, brandKit, summary] = await Promise.all([
     db.photo.findMany({
       where:   { workspaceId: wsId, status: 'ENHANCED' },
       orderBy: { createdAt: 'desc' },
@@ -43,6 +44,7 @@ export default async function DashboardPage() {
     }),
     db.photo.count({ where: { workspaceId: wsId, status: { in: ['ENHANCED', 'EXPIRED'] } } }),
     db.photo.findFirst({ where: { workspaceId: wsId, downloadedAt: { not: null } }, select: { id: true } }),
+    db.photo.findFirst({ where: { workspaceId: wsId, status: { in: ['ENHANCED', 'EXPIRED'] }, toolsUsed: { array_contains: [PRESENTATION_TOOL] } }, select: { id: true } }),
     getDefaultBrandKit(wsId),
     getWorkspaceSummary(userId, session.user.email, session.user.name),
   ])
@@ -87,19 +89,23 @@ export default async function DashboardPage() {
                   : <><span className="text-as-amber font-semibold">{creditsRemaining.toLocaleString(tr.intl)}</span>{' '}{creditsRemaining === 1 ? tr('crédit restant') : tr('crédits restants')}</>}
               </p>
             </div>
+            <div className="flex flex-col gap-2 sm:flex-row">
+            <Link href="/app/video/studio" className="inline-flex items-center justify-center gap-2 rounded-xl bg-as-action px-5 py-3 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover"><Clapperboard className="h-4 w-4" />{tr('Nouvelle vidéo')}</Link>
             <Link
               href="/app/editor"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-as-action hover:bg-as-action-hover text-as-ink font-semibold text-sm transition-all"
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-as-line bg-white px-5 py-3 text-sm font-semibold text-as-ink transition-colors hover:border-accent-300"
             >
               <Sparkles className="w-4 h-4" />{' '}{tr('Générer un rendu')}</Link>
+            </div>
           </div>
         </div>
       </section>
 
       <div className="px-6 lg:px-10 py-8 max-w-[1480px]">
+        <VideoDraftCard userId={userId} />
         {/* Getting started checklist — hides itself once every real step is done */}
         <div className="mb-6 empty:hidden">
-          <OnboardingBanner photoCount={totalRenders} hasDownloaded={!!downloaded} hasLogo={!!brandKit.logoUrl} />
+          <OnboardingBanner photoCount={totalRenders} hasVideo={!!film} hasDownloaded={!!downloaded} hasLogo={!!brandKit.logoUrl} />
         </div>
 
         {/* Stats */}
@@ -146,7 +152,7 @@ export default async function DashboardPage() {
             processingMs: p.processingMs ?? null,
             isVideo:      isVideoRender(p.toolsUsed),
             isPresentation: isPresentationVideo(p.toolsUsed),
-            isKept:       isInteriorPhoto(p.toolsUsed),
+            isKept:       isKeptPhoto(p.toolsUsed),
             isRetouch:    Array.isArray(p.toolsUsed) && p.toolsUsed.includes('gemini_image_retouch'),
           }))} />
         </section>

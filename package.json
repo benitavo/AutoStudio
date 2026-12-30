@@ -35,7 +35,8 @@
     "check:signature-video": "tsx scripts/check-signature-video.ts",
     "check:content": "tsx scripts/check-content.ts",
     "check:vehicle-catalog": "tsx scripts/check-vehicle-catalog.ts",
-    "check:vehicles": "tsx scripts/check-vehicles.ts"
+    "check:vehicles": "tsx scripts/check-vehicles.ts",
+    "check:vehicle-search": "tsx scripts/check-vehicle-search.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

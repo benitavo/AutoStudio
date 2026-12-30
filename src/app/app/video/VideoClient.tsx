@@ -63,8 +63,8 @@ const CAMERAS: { id: CameraStyle; label: string; use: string }[] = [
   { id: 'serre', label: trKey('Rapproché'), use: trKey('Jusqu’aux détails, comme une publicité') },
 ]
 
-export interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string; engine: string; mileage: string; highlights: string }
-export const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '', engine: '', mileage: '', highlights: '' }
+export interface Car { make: string; model: string; otherMake: string; otherModel: string; year: string; engine: string; mileage: string; highlights: string; fuel: string; gearbox: string }
+export const NO_CAR: Car = { make: '', model: '', otherMake: '', otherModel: '', year: '', engine: '', mileage: '', highlights: '', fuel: '', gearbox: '' }
 
 /** One picture of the scenario, with the sentence said while it is on screen. */
 export interface Line { photoId: string; view: string | null; kind: ViewKind; text: string }
@@ -83,10 +83,10 @@ export const PRIMARY = 'inline-flex min-h-11 items-center justify-center gap-2 r
 export const ICON_BUTTON = 'inline-flex h-11 w-11 items-center justify-center rounded-xl border border-as-line text-as-ink hover:bg-as-cream disabled:cursor-not-allowed disabled:opacity-35'
 
 /** A car's make and model as the form's lists hold them, or typed under « Autre ». */
-export function toForm(car: { make?: string; model?: string; year?: number | string; engine?: string; mileage?: string; highlights?: string }): Car {
+export function toForm(car: { make?: string; model?: string; year?: number | string; engine?: string; mileage?: string; highlights?: string; fuel?: string; gearbox?: string }): Car {
   const make = car.make ?? ''
   const model = car.model ?? ''
-  const rest = { year: car.year ? String(car.year) : '', engine: car.engine ?? '', mileage: car.mileage ?? '', highlights: car.highlights ?? '' }
+  const rest = { year: car.year ? String(car.year) : '', engine: car.engine ?? '', mileage: car.mileage ?? '', highlights: car.highlights ?? '', fuel: car.fuel ?? '', gearbox: car.gearbox ?? '' }
   if (!make) return { ...NO_CAR, ...rest }
   if (!MAKES.includes(make)) return { ...NO_CAR, ...rest, make: OTHER, otherMake: make, otherModel: model }
   const listed = modelsOf(make).some(m => m.name === model)
@@ -360,7 +360,8 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
         <p className="mb-6 text-sm text-as-muted">
           {enabled ? tr('La vidéo se fait à partir de vos rendus. Commencez par photographier la voiture sous plusieurs angles et choisir son fond.') : tr('La création de vidéos est momentanément indisponible.')}
         </p>
-        {enabled && <Link href={editorHref} className={PRIMARY}>{tr('Créer mes rendus')}</Link>}
+        {enabled && <Link href={`/app/video/studio${stockCar ? `?vehicle=${stockCar.id}` : ''}`} className={PRIMARY}>{tr('Ajouter des photos')}</Link>}
+        {enabled && <Link href={editorHref} className="mt-2 min-h-11 content-center text-sm font-medium text-as-amber hover:text-as-ink">{tr('Créer mes rendus')}</Link>}
       </div>
     )
   }

@@ -1,5 +1,6 @@
 import { generateSpeech } from '@/lib/gemini'
 import { sentenceSeconds, type SpokenText } from './plan'
+import { DEFAULT_VOICE, type VoiceId } from './voices'
 
 // The voice-over of the presentation video. The whole scenario is read in one go, so that it
 // sounds like one commentary; the recording then says where each sentence ends, and the pictures
@@ -15,7 +16,6 @@ export interface Voice extends SpokenText {
 export class VoiceFailedError extends Error {}
 
 const STYLE = 'Voice-over of a television car programme: warm, confident, enthusiastic about the car. Lively, natural pace with energy on the key figures, clear articulation, no long pauses.'
-const VOICE = 'Charon'
 const WINDOW_SECONDS = 0.02
 /** Average level of the voice, out of 1: well above the music under it. */
 const LEVEL = 0.16
@@ -144,9 +144,9 @@ export function prepareVoice(wav: Buffer, sentences: readonly string[]): Voice {
   return { samples: kept, rate, seconds: spoken.length * WINDOW_SECONDS, ends }
 }
 
-export async function readAloud(apiKey: string, sentences: readonly string[]): Promise<Voice> {
+export async function readAloud(apiKey: string, sentences: readonly string[], voice: VoiceId = DEFAULT_VOICE): Promise<Voice> {
   try {
-    return prepareVoice(await generateSpeech(apiKey, spokenText(sentences), { voice: VOICE, style: STYLE, timeoutMs: 60_000 }), sentences)
+    return prepareVoice(await generateSpeech(apiKey, spokenText(sentences), { voice, style: STYLE, timeoutMs: 60_000 }), sentences)
   } catch (err) {
     throw new VoiceFailedError(err instanceof Error ? err.message : String(err))
   }

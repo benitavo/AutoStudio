@@ -31,5 +31,9 @@ globalThis.fetch = async (input, init) => {
   if (body.includes('Find the car this photo shows')) {
     return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ found: true, box_2d: [250, 120, 860, 880] }) }] } }] }))
   }
+  // An imported photo looked at before it is kept (photo-check.server.ts): a car, from its right side.
+  if (body.includes('You check a picture uploaded to a tool')) {
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify({ vehicle_present: true, is_photograph: true, near_end_side: 'none', visible_end: 'none', front_side: 'right', inside_view: false }) }] } }] }))
+  }
   return real(input, init)
 }
