@@ -61,10 +61,10 @@ test('les liens internes de l’accueil, des tarifs et du pied de page mènent q
 test('accueil : le titre, l’essai gratuit et la voiture sont visibles dès l’arrivée, sans vidéo', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Vos voitures méritent mieux')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Donnez envie')
   const hero = page.locator('section[aria-labelledby="hero-title"]')
   await expect(hero.locator('video, button')).toHaveCount(0)
-  await expect(hero.getByRole('img', { name: /La même compacte rouge/ })).toBeInViewport()
+  await expect(hero.getByRole('img', { name: /la même compacte rouge/ })).toBeInViewport()
   const cta = page.locator('#contenu').getByRole('link', { name: 'Essayer gratuitement' }).first()
   await expect(cta).toBeInViewport()
   await expect(page.getByRole('banner').getByRole('link', { name: 'Essai gratuit' }).first()).toBeInViewport()

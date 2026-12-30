@@ -28,10 +28,10 @@ autres pages restent sur le papier.
   fondent dans la pièce par un masque sur leurs bords (prise de rendez-vous). C'est le
   seul usage permis des dégradés, avec le voile qui rend lisible un texte posé sur une photo.
 - **Les titres** : `H2_HOME`, 80 px sur ordinateur, 44 px sur téléphone, interlignage 0,95.
-- **Le haut de page** (`Hero`, revu le 30/12/2026) : tout est centré, une phrase qui vend, une phrase qui
-  dit tout l'outil, un bouton ; dessous, trois images fixes bord à bord, la même voiture coupée en deux
-  (parc, showroom) entre deux autres qui la regardent. Ni vidéo ni bouton de lecture ici : un film et
-  une composition tassée à droite ont été refusés.
+- **Le haut de page** (`Hero`, revu le 30/12/2026) : à gauche, une phrase qui vend, une phrase qui dit
+  tout l'outil, un bouton ; à droite, une seule voiture, photo et rendu sous la poignée du comparateur,
+  les quatre bords fondus dans la pièce. L'image s'arrête avant le bord de l'écran, voiture entière.
+  Refusés ici : un film, une image collée au bord droit de l'écran, une rangée de trois photos.
 - **Le chemin** (`Journey`) : la vidéo dans un téléphone, debout dans le showroom du soir, puis quatre
   étapes d'une ligne chacune, en ton commercial, sur une seule ligne ambre qui traverse l'écran. Sur téléphone, la ligne se fait glisser.
 - Toujours interdits : néon, glitch, halo coloré, voiture flottante, bloc vide affiché au visiteur.
