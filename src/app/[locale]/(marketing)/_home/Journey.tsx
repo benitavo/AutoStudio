@@ -8,9 +8,12 @@ import { Link } from '@/i18n/routing'
 import { isTranslatedPath } from '@/i18n/routing-config'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
+import { TrackedLink } from '../_components/TrackedLink'
 
 // The whole journey, from the car park to the video (30/12/2026). It replaced, on the home, the
-// guided shoot's fourteen views (still on the features page) and the annotated render. First the
+// guided shoot's fourteen views, the annotated render, the retouch, the dealer's own showroom, the
+// batch and the presentation video, all but the annotated render still told in full on the features
+// page: the home stays simple, one sentence a step. First the
 // recap video of the app's screens, then the same steps as a path: pictures left and right in turn,
 // joined by a dashed line, the layout videotour.ai gives its own steps.
 //
@@ -38,7 +41,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
     },
     {
       title: tr('Un décor de concession'),
-      body: tr('Le fond change. La carrosserie, les jantes et la plaque restent celles de votre photo.'),
+      body: tr('Choisissez un décor prêt, ou une photo de votre propre showroom. Seul le fond change, pas la voiture. Jusqu’à vingt photos d’un coup.'),
       visual: (
         <Picture
           src="/features/generation.webp"
@@ -50,7 +53,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
       title: tr('La retouche en une phrase'),
       body: tr('Écrivez ce que vous voulez, par exemple une lumière plus chaude.'),
       visual: (
-        // A closer view of the real retouch, the whole of it being in the section below.
+        // A closer view of the real retouch.
         <Picture
           src="/features/retouche.webp"
           alt={tr('Le rendu d’une citadine grise après la retouche, dans une lumière plus chaude')}
@@ -76,7 +79,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
     ...(withVideo ? [{
       title: tr('La vidéo de vente'),
       body: withVoice
-        ? tr('Vos images montées, avec une phrase pour chacune et une voix qui la dit.')
+        ? tr('Vos images montées, avec une phrase pour chacune et une voix qui la dit. Prête pour vos annonces et vos réseaux.')
         : tr('Vos images montées en musique, prêtes à publier.'),
       visual: (
         <PresentationPlayer
@@ -100,9 +103,12 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
             </h2>
             <p className={cn('mt-4 max-w-[34em] text-base md:text-xl', SOFT)}>
               {recap
-                ? fr(tr('Regardez les écrans de l’application en 48 secondes, puis suivez le chemin étape par étape.'))
-                : fr(tr('Suivez le chemin étape par étape, avec votre téléphone.'))}
+                ? fr(tr('Un téléphone suffit. Regardez l’application en 48 secondes, puis suivez le chemin : au bout, votre véhicule est prêt à publier.'))
+                : fr(tr('Un téléphone suffit. Suivez le chemin : au bout, votre véhicule est prêt à publier.'))}
             </p>
+            <TrackedLink href="/signup" ctaId="journey_signup" label="Essayer avec vos photos" location="journey" className="btn btn-primary btn-lg mt-8">
+              {tr('Essayer avec vos photos')}
+            </TrackedLink>
           </div>
           {recap && (
             <figure className="mx-auto w-full max-w-[20rem] lg:col-span-5">

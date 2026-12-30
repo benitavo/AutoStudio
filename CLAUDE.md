@@ -73,7 +73,7 @@ y redirige.
   vers les pages françaises, l'accueil les guides et les avis.
   Accueil, `Journey` (30/12/2026) : chemin des étapes dans toutes les langues, précédé d'une vidéo
   récapitulative en français ; une langue ne la reçoit qu'avec sa propre vidéo (`RECAP_LOCALES`).
-  Photos guidées (fonctionnalités) et vidéo de présentation (accueil et fonctionnalités) : sections
+  Le détail (photos guidées, retouche, fond et logo, lot, vidéo) est sur les fonctionnalités : sections
   (`GuidedPhotos`, `PresentationVideo` ; gabarits de l'éditeur, vidéos d'exemple par langue écrites par
   `scripts/marketing/guided_and_video_assets.ts`).
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,

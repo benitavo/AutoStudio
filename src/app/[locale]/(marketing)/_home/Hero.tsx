@@ -13,7 +13,7 @@ import { getTr } from '@/i18n/tr.server'
 // first screen. From lg up the text column sits left and the comparator right, centred on it.
 const SIZES = '(min-width: 1280px) 600px, (min-width: 1024px) 48vw, calc(100vw - 40px)'
 
-// withVideo: the presentation video is on sale, so the lead points to its example (#video), the
+// withVideo: the presentation video is on sale, so the lead points to the journey that ends with it (#parcours), the
 // second thing the same photos give.
 export async function Hero({ freeRenders, withVideo = false }: { freeRenders: number; withVideo?: boolean }) {
   const tr = await getTr()
@@ -60,7 +60,7 @@ export async function Hero({ freeRenders, withVideo = false }: { freeRenders: nu
               {tr('Photographiez la voiture là où elle est garée. VirtuAuto remplace le parking, le grillage et le ciel gris par un décor de concession, sans toucher à la voiture, en moins d\'une minute.')}
             </p>
             {withVideo && (
-              <a href="#video" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-img text-base font-semibold text-as-sand underline decoration-as-sand/40 underline-offset-4 hover:decoration-as-sand">
+              <a href="#parcours" className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-img text-base font-semibold text-as-sand underline decoration-as-sand/40 underline-offset-4 hover:decoration-as-sand">
                 <Play className="h-4 w-4 fill-current" aria-hidden />
                 {fr(tr('Et avec les mêmes photos, une vidéo d’annonce : voir l’exemple'))}
               </a>

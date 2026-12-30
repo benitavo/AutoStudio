@@ -101,6 +101,7 @@ test('les notes sont dans la police du site, en vraie italique, sur le site comm
 test('accueil : le chemin des étapes, avec la vidéo récapitulative en français', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('#photos-guidees, #annote-title')).toHaveCount(0)
+  await expect(page.locator('#video, #retouche, #votre-fond, #lot')).toHaveCount(0)
   await expect(page.locator('#parcours ol h3')).toHaveText(['14 photos guidées', 'Un décor de concession', 'La retouche en une phrase', 'Votre logo', 'La vidéo de vente'])
   const video = page.locator('#parcours figure video')
   await video.scrollIntoViewIfNeeded()
