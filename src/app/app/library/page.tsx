@@ -38,7 +38,7 @@ export default async function LibraryPage() {
     <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
       {/* Hero */}
       <section className="border-b border-as-line bg-gradient-to-b from-as-cream to-transparent">
-        <div className="px-6 lg:px-10 py-8 max-w-[1480px]">
+        <div className="mx-auto px-6 lg:px-10 py-8 max-w-[1480px]">
           <div className="flex items-end justify-between gap-4">
             <div>
               <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Médiathèque')}</div>

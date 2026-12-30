@@ -3,7 +3,7 @@ import path from 'node:path'
 import bcrypt from 'bcryptjs'
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
-import { collectErrors, creditsOf, deleteAccount, query, refuseCookies } from './helpers'
+import { collectErrors, creditsOf, deleteAccount, query, refuseCookies, pickIn } from './helpers'
 
 // The presentation video, from the library to the downloaded file, on a phone: pictures picked
 // outside and inside, put in the order of a road test, one sentence each, credits taken once, given
@@ -29,7 +29,7 @@ async function addRender(name: string, url: string, view: string, decor = 'studi
 /** A picture of the outside, by its view; one of the inside, by its step. */
 const photo = (view: string) => page.getByRole('button', { name: new RegExp(`^${view}, `) })
 const inside = (step: string) => page.getByRole('button', { name: step, exact: true })
-const viewOfLine = (n: number) => page.getByLabel(`Vue de l’image ${n}`)
+const viewOfLine = (n: number) => page.getByRole('combobox', { name: `Vue de l’image ${n}` })
 const sentenceOf = (n: number) => page.getByLabel(`Phrase de l’image ${n}`)
 const total = async () => { const { monthly, bonus } = await creditsOf(email); return monthly + bonus }
 const createButton = () => page.getByRole('button', { name: /^Créer la vidéo/ })
@@ -92,8 +92,8 @@ test('depuis « Mes rendus » : les photos choisies arrivent dans l’ordre d’
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(2, { timeout: 60_000 })
   await expect(photo('3/4 avant droit')).toContainText('1')
   await expect(photo('Face avant')).toContainText('2')
-  await expect(viewOfLine(1)).toHaveValue('trois-quarts-avant-droit')
-  await expect(viewOfLine(2)).toHaveValue('avant')
+  await expect(viewOfLine(1)).toHaveAttribute('data-value', 'trois-quarts-avant-droit')
+  await expect(viewOfLine(2)).toHaveAttribute('data-value', 'avant')
   await expect(createButton()).toContainText('5 crédits')
   // Nothing on the page runs past the phone's edge.
   expect(await overflow()).toBeLessThanOrEqual(0)
@@ -137,36 +137,39 @@ test('un seul décor pour l’extérieur : en changer vide la sélection', async
   await expect(photo('Face avant')).toContainText('2')
   // A picture added takes its place in the road test, not the last one.
   await photo('Profil gauche').click()
-  await expect(viewOfLine(3)).toHaveValue('profil-gauche')
+  await expect(viewOfLine(3)).toHaveAttribute('data-value', 'profil-gauche')
 })
 
 test('l’intérieur prend sa place, et l’ordre se change à la main', async () => {
   await inside('Cockpit, côté conducteur').click()
-  await expect(viewOfLine(4)).toHaveValue('cockpit-conducteur')
+  await expect(viewOfLine(4)).toHaveAttribute('data-value', 'cockpit-conducteur')
   await page.getByRole('button', { name: 'Monter l’image 4' }).click()
-  await expect(viewOfLine(3)).toHaveValue('cockpit-conducteur')
+  await expect(viewOfLine(3)).toHaveAttribute('data-value', 'cockpit-conducteur')
   await page.getByRole('button', { name: 'Remettre dans l’ordre conseillé' }).click()
-  await expect(viewOfLine(4)).toHaveValue('cockpit-conducteur')
+  await expect(viewOfLine(4)).toHaveAttribute('data-value', 'cockpit-conducteur')
   await expect(page.getByRole('button', { name: 'Remettre dans l’ordre conseillé' })).toHaveCount(0)
   // Its view can be told again, from the views of the inside only.
-  await expect(viewOfLine(4).locator('option[value="avant"]')).toHaveCount(0)
-  await viewOfLine(4).selectOption('console-centrale')
-  await expect(viewOfLine(4)).toHaveValue('console-centrale')
-  await viewOfLine(4).selectOption('cockpit-conducteur')
+  await viewOfLine(4).click()
+  await expect(page.getByRole('option', { name: 'Cockpit, côté conducteur' })).toBeVisible()
+  await expect(page.getByRole('option', { name: 'Avant', exact: true })).toHaveCount(0)
+  await viewOfLine(4).press('Escape')
+  await pickIn(viewOfLine(4), 'Écran et console centrale')
+  await expect(viewOfLine(4)).toHaveAttribute('data-value', 'console-centrale')
+  await pickIn(viewOfLine(4), 'Cockpit, côté conducteur')
   await page.getByRole('button', { name: 'Retirer l’image 4' }).click()
   await expect(viewOfLine(4)).toHaveCount(0)
   await inside('Cockpit, côté conducteur').click()
-  await expect(viewOfLine(4)).toHaveValue('cockpit-conducteur')
+  await expect(viewOfLine(4)).toHaveAttribute('data-value', 'cockpit-conducteur')
   expect(await overflow()).toBeLessThanOrEqual(0)
 })
 
 test('le texte : une phrase par image, proposée puis modifiée, 35 secondes au plus', async () => {
   await page.getByLabel('Ajouter un texte sur la vidéo').check()
   await expect(createButton()).toContainText('6 crédits')
-  await expect(page.getByLabel('Modèle', { exact: true })).toBeDisabled()
-  await page.getByLabel('Marque', { exact: true }).selectOption('Land Rover')
-  await page.getByLabel('Modèle', { exact: true }).selectOption('Range Rover')
-  await page.getByLabel('Année', { exact: true }).selectOption('2019')
+  await expect(page.getByRole('combobox', { name: 'Modèle', exact: true })).toBeDisabled()
+  await pickIn(page.getByRole('combobox', { name: 'Marque', exact: true }), 'Land Rover')
+  await pickIn(page.getByRole('combobox', { name: 'Modèle', exact: true }), 'Range Rover')
+  await pickIn(page.getByRole('combobox', { name: 'Année', exact: true }), '2019')
   await page.getByLabel('Motorisation').fill('P400e')
   await page.getByLabel('Kilométrage').fill('68 000 km')
   await page.getByLabel('Points forts de cette voiture').fill('Première main')
@@ -279,8 +282,8 @@ test('plus assez de crédits : c’est dit avant de lancer, et le travail est ga
   await page.goto('/app/video?simple=1')
   // The scenario comes back as it was left: pictures, sentences and vehicle.
   await expect(sentenceOf(4)).toHaveValue(/Venez le voir/)
-  await expect(viewOfLine(4)).toHaveValue('cockpit-conducteur')
-  await expect(page.getByLabel('Modèle', { exact: true })).toHaveValue('Range Rover')
+  await expect(viewOfLine(4)).toHaveAttribute('data-value', 'cockpit-conducteur')
+  await expect(page.getByRole('combobox', { name: 'Modèle', exact: true })).toContainText('Range Rover')
   await expect(page.getByLabel('Motorisation')).toHaveValue('P400e')
   await expect(page.locator('main li [aria-pressed="true"]')).toHaveCount(4)
   await createButton().click()

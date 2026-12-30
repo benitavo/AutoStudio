@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { Select } from '@/components/app/Select'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, Camera, Check, Clapperboard, Copy, Download, ExternalLink, Images, Loader2, Mail, PenLine, Phone, Printer, Share2, Star, Trash2, WandSparkles, X } from 'lucide-react'
 import { CarFields, chosen, FIELD, LABEL, type CarChoice } from '@/components/app/CarFields'
@@ -299,7 +300,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
 
   return (
     <div className="min-h-screen bg-as-cream pb-24 text-as-ink lg:pb-12">
-      <div className="max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
         <Link href="/app/vehicles" className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-as-amber hover:text-as-ink"><ArrowLeft className="h-4 w-4" />{tr('Mon parc')}</Link>
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div className="min-w-0">
@@ -311,10 +312,7 @@ export default function VehicleClient({ siteUrl, car: initial, dealer: initialDe
             </p>
           </div>
           <div>
-            <label htmlFor="car-status" className="sr-only">{tr('Statut')}</label>
-            <select id="car-status" value={car.status} onChange={e => { const status = e.target.value as Status; setCar({ ...car, status }); setAsked(null); void save({ status }) }} className={cn(FIELD, 'bg-white pr-8 font-semibold')}>
-              {STATUSES.map(s => <option key={s.id} value={s.id}>{tr(s.label)}</option>)}
-            </select>
+            <Select label={tr('Statut')} value={car.status} onChange={value => { const status = value as Status; setCar({ ...car, status }); setAsked(null); void save({ status }) }} groups={[{ options: STATUSES.map(s => ({ value: s.id, label: tr(s.label) })) }]} className="min-w-[11rem]" />
           </div>
         </div>
 

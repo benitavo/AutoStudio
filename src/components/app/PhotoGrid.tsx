@@ -203,7 +203,7 @@ export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /**
                   <img
                     src={p.thumbnailUrl}
                     alt={p.vehicleName ?? tr('Rendu véhicule')}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={cn('absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-105', p.isVideo ? 'bg-as-ink object-contain' : 'object-cover')}
                   />
                 ) : (
                   <Image
@@ -211,7 +211,8 @@ export default function PhotoGrid({ photos, latest = 0 }: { photos: Photo[]; /**
                     alt={p.vehicleName ?? tr('Rendu véhicule')}
                     fill
                     sizes="(min-width: 1536px) 20vw, (min-width: 1280px) 25vw, (min-width: 768px) 33vw, 50vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    // A video's cover is whole: its title was cut by the square of the grid.
+                    className={cn('transition-transform duration-500 group-hover:scale-105', p.isVideo ? 'bg-as-ink object-contain' : 'object-cover')}
                   />
                 )
               ) : (

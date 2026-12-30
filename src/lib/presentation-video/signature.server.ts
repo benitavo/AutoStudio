@@ -243,12 +243,16 @@ async function drawNote(face: opentype.Font, text: string, up: boolean, reach: n
  * The sheet that closes the film: the car, its name, what the dealer gave of it, its price, his logo
  * and number. Everything stays where the apps lay nothing on a vertical film.
  */
-async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null, format: VideoRequest['format']): Promise<Drawn> {
+async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null, format: VideoRequest['format']): Promise<Drawn & { down: number }> {
   const frame = VIDEO_FORMATS[format]
   const side = format === 'landscape'
   const area = format === 'vertical' ? { x: 64, y: 800, width: 850, bottom: 1440 } : side ? { x: 96, y: 150, width: 740, bottom: 940 } : { x: 56, y: 470, width: 968, bottom: 1030 }
   const unit = format === 'square' ? 0.8 : 1
   const parts: string[] = []
+  // A short sheet comes down, and the car with it (sheetCar): no empty half screen under one line.
+  const tall = 100 * unit + sheet.rows.length * 68 * unit + (sheet.price || sheet.contact || brand ? 160 * unit : 30 * unit)
+  const down = side ? 0 : Math.round(Math.min(sheetLift(format), Math.max(0, area.bottom - area.y - tall) / 2))
+  area.y += down
   let y = area.y
   const title = headline(face, drawable(face, sheet.title).toLocaleUpperCase(), 92 * unit, area.width, area.x, y, CREAM)
   parts.push(title.svg)
@@ -295,8 +299,11 @@ async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null,
     ? `<linearGradient id="v" x1="0" x2="1"><stop offset=".3" stop-color="${INK}" stop-opacity=".97"/><stop offset=".62" stop-color="${INK}" stop-opacity="0"/></linearGradient>`
     : `<linearGradient id="v" x1="0" x2="0" y1="0" y2="1"><stop offset="${n((area.y - 130 * unit) / frame.height - 0.1)}" stop-color="${INK}" stop-opacity="0"/><stop offset="${n((area.y - 30) / frame.height)}" stop-color="${INK}" stop-opacity=".97"/></linearGradient>`
   const png = await sharp(svgOf(frame.width, frame.height, `${veil}<rect width="100%" height="100%" fill="url(#v)"/>${parts.join('')}`)).composite(layers).png().toBuffer()
-  return { png, width: frame.width, height: frame.height }
+  return { png, width: frame.width, height: frame.height, down }
 }
+
+/** How far up the car goes to leave a full sheet its room. */
+const sheetLift = (format: VideoRequest['format']) => Math.round(VIDEO_FORMATS[format].height * (format === 'vertical' ? 0.085 : 0.13))
 
 // ── The film ────────────────────────────────────────────────────────────────
 
@@ -414,8 +421,8 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       }
     }
     if (timeline.card !== null && sheet) {
-      if (hero) await film_(await sheetCar(hero, format), { x: 0, y: 0, width: 1, height: 1 }, { x: 0.02, y: 0.015, width: 0.96, height: 0.96 }, timeline.card - DISSOLVE / 2, timeline.seconds, true)
       const drawing = await drawSheet(face, sheet, request.brand ?? null, format)
+      if (hero) await film_(await sheetCar(hero, format, drawing.down), { x: 0, y: 0, width: 1, height: 1 }, { x: 0.02, y: 0.015, width: 0.96, height: 0.96 }, timeline.card - DISSOLVE / 2, timeline.seconds, true)
       words.push(() => lay(drawing.png, timeline.card! - DISSOLVE / 2, timeline.seconds, '0', '0', DISSOLVE, 0))
     } else words.push(async () => {
       filters.push(`[${film}]fade=t=out:st=${n(timeline.seconds - 0.5)}:d=0.5:c=0x${INK.slice(1)}[ending]`)
@@ -428,7 +435,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
     await runFfmpeg([
       ...inputs.flatMap(file => ['-framerate', String(FPS), '-i', file]), ...args,
       '-filter_complex', filters.join(';'), '-map', `[${film}]`, ...(label ? ['-map', label, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-r', String(FPS),
-      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
+      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-x264-params', 'aq-mode=3', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', output,
     ], signal)
     const still = path.join(dir, 'poster.png')
@@ -464,10 +471,10 @@ async function drawCover(face: opentype.Font, plate: Plate, cover: NonNullable<S
 }
 
 /** The opening picture again behind the sheet: higher up, or aside, to leave the sheet its room. */
-async function sheetCar(plate: Buffer, format: VideoRequest['format']): Promise<Buffer> {
+async function sheetCar(plate: Buffer, format: VideoRequest['format'], down: number): Promise<Buffer> {
   const frame = VIDEO_FORMATS[format]
   if (format === 'landscape') return plate
-  const up = Math.round(frame.height * (format === 'vertical' ? 0.085 : 0.13))
+  const up = sheetLift(format) - down
   return sharp({ create: { ...frame, channels: 3, background: INK } }).composite([{ input: await sharp(plate).extract({ left: 0, top: up, width: frame.width, height: frame.height - up }).toBuffer(), left: 0, top: 0 }]).png({ compressionLevel: 1 }).toBuffer()
 }
 

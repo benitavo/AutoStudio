@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 import dotenv from 'dotenv'
 import { Client } from 'pg'
 
@@ -88,4 +88,12 @@ export function collectErrors(page: Page): string[] {
     errors.push(text)
   })
   return errors
+}
+
+/** Chooses in one of our lists (Select.tsx): it opens, then the line is pressed. */
+export async function pickIn(list: Locator, line: string) {
+  await list.click()
+  await expect(list).toHaveAttribute('aria-expanded', 'true')
+  await list.page().getByRole('option', { name: line, exact: true }).click()
+  await expect(list).toContainText(line)
 }

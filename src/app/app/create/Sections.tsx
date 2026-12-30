@@ -9,7 +9,7 @@ import { VIDEO_FORMATS } from '@/lib/presentation-video/plan'
 import { DESTINATIONS, LENGTHS, type MusicLevel } from '@/lib/presentation-video/signature'
 import { BUSINESSES, VOICES } from '@/lib/presentation-video/voices'
 import { cn } from '@/lib/utils'
-import { FIELD } from '../video/VideoClient'
+import { Select } from '@/components/app/Select'
 import { BackgroundPicker, type Background } from './Background'
 import { GOALS, type Choices } from './choices'
 import { MusicPicker } from './MusicPicker'
@@ -123,7 +123,7 @@ export function VideoSection({ choices, choose, language, videoEnabled, textEnab
               <Destinations choices={choices} choose={choose} />
         <div className="mt-6 grid gap-5 sm:grid-cols-[13rem_1fr]">
           <label className="block text-sm font-semibold">{tr('Langue de la vidéo')}
-            <select value={language} onChange={e => choose({ language: e.target.value as Locale })} className={cn(FIELD, 'mt-2 font-normal')}>{routing.locales.map(l => <option key={l} value={l} lang={l}>{LOCALE_NAMES[l]}</option>)}</select>
+            <Select label={tr('Langue de la vidéo')} value={language} onChange={l => choose({ language: l as Locale })} groups={[{ options: routing.locales.map(l => ({ value: l, label: LOCALE_NAMES[l], lang: l })) }]} className="mt-2" />
           </label>
           <div>
             <p className="text-sm font-semibold">{tr('Durée de la vidéo')}</p>

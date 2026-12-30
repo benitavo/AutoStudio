@@ -85,6 +85,13 @@ for (const format of FORMATS) {
     }
   }
 }
+// Without a detail, however long the picture stays, the car never comes down over the words.
+for (const format of ['vertical', 'square'] as const) {
+  const { car, text } = SIGNATURE_LAYOUTS[format]
+  for (const move of SHOT_MOVES) for (const index of [0, 1, 2]) for (const t of move === 'detail' ? [] : takesOf({ move }, index, null, car, 0, 12)) for (const w of [t.from, t.to]) {
+    assert.ok(((car.y + car.height / 2 - w.y) / w.height) * VIDEO_FORMATS[format].height <= text.y, `${format} ${move} ${index}: the car over the words`)
+  }
+}
 // A picture held longer than its sentence stays that long, the film within its limits.
 const held = buildTimeline([['Une phrase.'], ['Une autre.']], { card: SHEET_SECONDS, holds: [null, 6] })
 assert.ok(held.shots[1].end - held.shots[1].start >= 6 - 1e-6)
@@ -127,7 +134,7 @@ function contrast(frame: Buffer, width: number, z: { x: number; y: number; width
 
 async function film(dir: string, format: VideoFormat, ground: string) {
   const { width, height } = VIDEO_FORMATS[format]
-  const settings: ShotSettings[] = [NO_SETTINGS, { ...NO_SETTINGS, move: 'fixe', point: { x: 0.5, y: 0.5 }, note: 'Un détail' }]
+  const settings: ShotSettings[] = [{ ...NO_SETTINGS, point: { x: 0.5, y: 0.5 } }, { ...NO_SETTINGS, move: 'fixe', point: { x: 0.5, y: 0.5 }, note: 'Un détail' }]
   const { video, poster, timeline } = await renderSignatureVideo({
     pictures: await Promise.all(BOXES.slice(0, 2).map(async (box, i) => ({ image: await carPicture(box, ground), scene: { ...sceneOf({ view: i ? 'profil-gauche' : 'trois-quarts-avant-gauche', kind: 'exterior' }), kind: 'exterior' as const }, box }))),
     lines: [['La Peugeot 308 de 2022.'], ['Sous le capot, 130 chevaux.']], format, music: true, captions: true, settings,
@@ -147,7 +154,7 @@ async function film(dir: string, format: VideoFormat, ground: string) {
   assert.ok(timeline.seconds >= MIN_SECONDS && timeline.seconds <= MAX_SECONDS, `${format}: ${timeline.seconds} s`)
   const { text } = SIGNATURE_LAYOUTS[format]
   for (const [i, shot] of timeline.shots.entries()) {
-    const takes = takesOf(settings[i], i, i ? { x: 0.5, y: 0.5 } : null, { x: 0.5, y: 0.5 }, shot.start, shot.end)
+    const takes = takesOf(settings[i], i, { x: 0.5, y: 0.5 }, { x: 0.5, y: 0.5 }, shot.start, shot.end)
     const wideEnd = takes.find(t => t.close)?.start ?? shot.end
     for (const at of [shot.start + 0.9, (shot.start + 0.9 + wideEnd - 0.6) / 2]) {
       const car = carIn(frameAt(file, at, width, height), width)
@@ -159,8 +166,8 @@ async function film(dir: string, format: VideoFormat, ground: string) {
   }
   const screen = timeline.screens[1]
   assert.ok(contrast(frameAt(file, (screen.start + screen.end) / 2, width, height), width, text) > 110, `${format}: the sentence cannot be read`)
-  // Long on one picture, the camera comes closer: the same words stay readable over the car.
-  const near = takesOf(settings[0], 0, null, { x: 0.5, y: 0.5 }, 0, timeline.shots[0].end).find(t => t.close)
+  // Closer to a detail, the same words stay readable over the car.
+  const near = takesOf(settings[0], 0, { x: 0.5, y: 0.5 }, { x: 0.5, y: 0.5 }, 0, timeline.shots[0].end).find(t => t.close)
   assert.ok(near, 'the first picture is held long enough for two takes')
   const words = { ...text, height: Math.round(text.height * 0.45) }
   assert.ok(contrast(frameAt(file, near.start + 0.5, width, height), width, words) > 110, `${format}: the words are lost over the close take`)

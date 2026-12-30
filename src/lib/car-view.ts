@@ -83,10 +83,12 @@ export function viewFromReading(reading: { nearEndSide?: unknown; visibleEnd?: u
     return `trois-quarts-${end === 'back' ? 'arriere' : 'avant'}-${side}`
   }
   if (near !== 'none') return null
-  if (end === 'front') return 'avant'
-  if (end === 'back') return 'arriere'
+  // Before the end that is seen: a car whose front points to a side, neither end nearer, is in
+  // profile, even when its headlights show (30/12/2026: a profile was named « Face avant »).
   if (frontSide === 'left') return 'profil-gauche'
   if (frontSide === 'right') return 'profil-droit'
+  if (end === 'front') return 'avant'
+  if (end === 'back') return 'arriere'
   return null
 }
 

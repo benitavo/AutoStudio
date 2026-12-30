@@ -380,7 +380,7 @@ export default function BillingPage() {
     <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
       {/* Header */}
       <section className="border-b border-as-line bg-gradient-to-b from-as-cream to-transparent">
-        <div className="px-6 lg:px-10 py-8 lg:py-10 max-w-[1480px]">
+        <div className="mx-auto px-6 lg:px-10 py-8 lg:py-10 max-w-[1480px]">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div>
               <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Abonnement & facturation')}</div>
@@ -406,7 +406,7 @@ export default function BillingPage() {
         </div>
       </section>
 
-      <section className="px-6 lg:px-10 py-8 max-w-[1480px] space-y-8">
+      <section className="mx-auto px-6 lg:px-10 py-8 max-w-[1480px] space-y-8">
         {(paidNotice || searchParams.get('checkout') === 'success') && (
           <p role="status" className={cn('rounded-2xl border px-5 py-4 text-sm font-medium', paidNotice && !paidNotice.ok ? 'border-amber-200 bg-amber-50 text-amber-900' : 'border-emerald-200 bg-emerald-50 text-emerald-800')}>
             {!paidNotice

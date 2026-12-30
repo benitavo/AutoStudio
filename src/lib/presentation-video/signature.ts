@@ -148,7 +148,6 @@ const CLOSE_FROM = 1.55
 const CLOSE_TO = 1.75
 /** A picture cut in two, wide then close, needs this long. */
 const TWO_TAKES = 3.6
-const LONG_TAKE = 7
 /** What `auto` does, picture after picture: never twice the same in a row. */
 const TURN: readonly Exclude<ShotMove, 'auto' | 'detail'>[] = ['avant', 'travelling', 'arriere']
 
@@ -165,7 +164,8 @@ export function windowAt(zoom: number, cx: number, cy: number): Window {
  */
 export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at: Point | null, car: Point, start: number, end: number): Take[] {
   const move = settings.move === 'auto' ? TURN[index % TURN.length] : settings.move
-  const around = (zoom: number, dx = 0) => windowAt(zoom, car.x + dx, car.y)
+  // The car grows where it stands: brought to the middle, it would come down over the words.
+  const around = (zoom: number, dx = 0) => windowAt(zoom, car.x + dx + (0.5 - car.x) / zoom, car.y + (0.5 - car.y) / zoom)
   const close = (s: number, e: number): Take => {
     const p = at ?? car
     // The detail comes where the car was: clear of the words.
@@ -177,7 +177,7 @@ export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at:
     const side = index % 2 ? 1 : -1
     switch (move) {
       case 'fixe': return { start: s, end: e, from: around(1), to: around(1), close: false }
-      case 'travelling': return { start: s, end: e, from: around(1.08, -0.035 * side), to: around(1.08, 0.035 * side), close: false }
+      case 'travelling': return { start: s, end: e, from: around(1.08, -0.022 * side), to: around(1.08, 0.022 * side), close: false }
       case 'arriere': return { start: s, end: e, from: around(1.1), to: around(1), close: false }
       default: return { start: s, end: e, from: around(1), to: around(1.1), close: false }
     }
@@ -185,11 +185,6 @@ export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at:
   if (settings.move === 'auto' && at && end - start >= TWO_TAKES) {
     const cut = start + (end - start) * 0.58
     return [wide(start, cut), close(cut, end)]
-  }
-  // Long on one picture (the last one, where the voice says goodbye): the camera comes closer once.
-  if (settings.move === 'auto' && end - start >= LONG_TAKE) {
-    const cut = start + (end - start) / 2
-    return [wide(start, cut), { start: cut, end, from: around(1.24), to: around(1.32), close: true }]
   }
   return [wide(start, end)]
 }
