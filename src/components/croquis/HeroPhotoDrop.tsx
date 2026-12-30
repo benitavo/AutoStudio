@@ -10,11 +10,11 @@ import { putPendingUpload } from '@/lib/pending-upload'
 import { trackEvent, ANALYTICS_EVENTS } from '@/lib/analytics/client'
 import { useTr } from '@/i18n/tr'
 
-// The home hero's entry, ported from Florelis (14/12/2026): the visitor drops the photo of a car
+// The home's drop zone, ported from Florelis (14/12/2026), in the last call since 30/12/2026: the visitor drops the photo of a car
 // here instead of clicking a generic button. The photo waits in the browser (pending-upload.ts)
 // while the account is created, and the editor opens it, ready to render. Signed in, the zone
 // goes straight to the editor. Same formats, size limit and messages as the editor's dropzone.
-// Set on the ink band: cream strokes and text.
+// Set on a dark band: cream strokes and text.
 export function HeroPhotoDrop({ className }: { className?: string }) {
   const tr = useTr()
   const LABELS = {
@@ -37,7 +37,7 @@ export function HeroPhotoDrop({ className }: { className?: string }) {
     if (problem) { setError(problem); return }
     setError(null)
     setSaving(true)
-    trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId: 'hero_drop', label: "Déposez la photo d'une voiture", location: 'hero' })
+    trackEvent(ANALYTICS_EVENTS.CTA_CLICKED, { ctaId: 'hero_drop', label: "Déposez la photo d'une voiture", location: 'home_final' })
     // Stored or not (private browsing may refuse it), the visitor goes on: without the photo, the
     // editor simply asks for it again.
     await putPendingUpload(file)

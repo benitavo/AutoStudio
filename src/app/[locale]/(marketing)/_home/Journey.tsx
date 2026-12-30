@@ -2,19 +2,17 @@ import type { ReactNode } from 'react'
 import Image from 'next/image'
 import { Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { H2_HOME, H3, NOTE, TEXT_LINK_DARK } from '@/components/croquis/styles'
+import { H2_HOME, H3, NOTE } from '@/components/croquis/styles'
 import { OUTLINES } from '@/components/app/guided-shoot-outlines'
 import { GuidedScreen } from '@/components/site/GuidedAngles'
 import { PresentationDemo } from '@/components/site/PresentationDemo'
 import { PresentationPlayer } from '@/components/site/PresentationPlayer'
-import { Link } from '@/i18n/routing'
-import { isTranslatedPath } from '@/i18n/routing-config'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { TrackedLink } from '../_components/TrackedLink'
 
 // The whole journey, from the car park to the video (30/12/2026): the video playing on a phone that
-// stands in the evening showroom, then the five steps along one road that crosses the page from edge
+// stands in the evening showroom, then its four steps, a line each: what the dealer will live, not everything the app does, along one road that crosses the page from edge
 // to edge. On a phone the road is swiped sideways, one step after the other, so the page stays short.
 //
 // The recap's texts and app are in the picture, so an edition shows it only once a video exists in
@@ -23,7 +21,7 @@ import { TrackedLink } from '../_components/TrackedLink'
 // it here.
 const RECAP_LOCALES: readonly string[] = ['fr']
 
-interface Step { title: string; body: string; picture: ReactNode; link?: ReactNode }
+interface Step { title: string; body: string; picture: ReactNode }
 
 /** withVideo, withVoice: whether the presentation video and its voice are on sale. */
 export async function Journey({ withVideo, withVoice }: { withVideo: boolean; withVoice: boolean }) {
@@ -31,8 +29,8 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
   const recap = withVideo && RECAP_LOCALES.includes(tr.locale) ? `/features/video/recap-${tr.locale}` : null
   const steps: Step[] = [
     {
-      title: tr('14 photos guidées'),
-      body: tr('7 autour de la voiture, 7 dans l’habitacle. Un gabarit montre où vous placer, et le téléphone prévient s’il est trop haut ou trop bas.'),
+      title: tr('Photographiez'),
+      body: tr('Votre téléphone vous guide, angle par angle.'),
       picture: (
         <Picture src="/features/photo-guidee.webp" alt={tr('Écran des photos guidées : le gabarit d’une voiture vue de trois quarts avant, posé sur une citadine grise')}>
           <svg viewBox="0 0 400 300" aria-hidden className="absolute inset-0 h-full w-full" fill="none" stroke="#fff" strokeWidth={5} strokeLinejoin="round">
@@ -40,15 +38,10 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
           </svg>
         </Picture>
       ),
-      link: (tr.locale === 'fr' || isTranslatedPath('/features', tr.locale)) && (
-        <Link href="/features#photos-guidees" className={cn(TEXT_LINK_DARK, 'inline-flex min-h-11 items-center rounded-img text-[15px]')}>
-          {tr('Voir les 14 angles un par un')}
-        </Link>
-      ),
     },
     {
-      title: tr('Un décor de concession'),
-      body: tr('Choisissez un décor prêt, ou une photo de votre propre showroom. Seul le fond change, pas la voiture. Jusqu’à vingt photos d’un coup.'),
+      title: tr('Entrez en showroom'),
+      body: tr('Le parking disparaît, votre voiture reste la même.'),
       picture: (
         <Picture
           src="/features/generation.webp"
@@ -57,18 +50,8 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
       ),
     },
     {
-      title: tr('La retouche en une phrase'),
-      body: tr('Écrivez ce que vous voulez, par exemple une lumière plus chaude.'),
-      picture: (
-        <Picture
-          src="/features/retouche.webp"
-          alt={tr('Une citadine grise en showroom : à gauche le rendu, à droite le même après une retouche de la lumière, plus chaude')}
-        />
-      ),
-    },
-    {
-      title: tr('Votre logo'),
-      body: tr('Sur le mur du décor ou dans un coin de l’image.'),
+      title: tr('Signez vos annonces'),
+      body: tr('Votre logo sur vos images : on reconnaît votre garage.'),
       picture: (
         // Close on the corner: at this size the logo would not be seen on the whole render.
         <Picture
@@ -78,11 +61,11 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
         />
       ),
     },
-    ...(withVideo ? [{
-      title: tr('La vidéo de vente'),
+    withVideo ? {
+      title: tr('Publiez la vidéo'),
       body: withVoice
-        ? tr('Vos images montées, avec une phrase pour chacune et une voix qui la dit. Prête pour vos annonces et vos réseaux.')
-        : tr('Vos images montées en musique, prêtes à publier.'),
+        ? tr('Montée, racontée par une voix, prête pour vos réseaux.')
+        : tr('Montée en musique, prête pour vos réseaux.'),
       picture: (
         <Picture
           src="/features/etape-video.webp"
@@ -93,7 +76,11 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
           </span>
         </Picture>
       ),
-    }] : []),
+    } : {
+      title: tr('Publiez l’annonce'),
+      body: tr('Vos images sont prêtes pour vos sites et vos réseaux.'),
+      picture: <Picture src="/compare/suv/studio-noir-sm.webp" alt={tr('Rendu VirtuAuto : un SUV noir en studio noir')} />,
+    },
   ]
   return (
     <section id="parcours" aria-labelledby="parcours-title" className="on-ink bg-as-night text-as-cream">
@@ -108,8 +95,8 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
             </h2>
             <p className="mt-6 max-w-[32em] text-base text-as-cream/85 md:text-xl">
               {recap
-                ? fr(tr('Un téléphone suffit. Regardez l’application en 48 secondes, puis suivez le chemin : au bout, votre véhicule est prêt à publier.'))
-                : fr(tr('Un téléphone suffit. Suivez le chemin : au bout, votre véhicule est prêt à publier.'))}
+                ? fr(tr('Un téléphone suffit. Regardez l’application en action, puis suivez le chemin jusqu’à l’annonce.'))
+                : fr(tr('Un téléphone suffit. Suivez le chemin jusqu’à l’annonce.'))}
             </p>
             <TrackedLink href="/signup" ctaId="journey_signup" label="Essayer avec vos photos" location="journey" className="btn btn-primary btn-lg mt-8">
               {tr('Essayer avec vos photos')}
@@ -133,7 +120,9 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
       </div>
 
       <ol
-        // Focusable only by its links; the row scrolls sideways under 1024 px.
+        // Focusable, so the keyboard can scroll it sideways under 1024 px.
+        tabIndex={0}
+        aria-labelledby="parcours-title"
         className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(20px,4vw,48px)] pb-14 pt-2 [scrollbar-width:none] md:pb-16 lg:gap-6 lg:overflow-visible"
       >
         {steps.map((s, i) => (
@@ -142,9 +131,8 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
             <span aria-hidden className={cn('absolute top-[1.375rem] h-0.5 bg-as-action', i === 0 ? '-left-[clamp(20px,4vw,48px)]' : '-left-6', i === steps.length - 1 ? '-right-[clamp(20px,4vw,48px)]' : 'right-0')} />
             <p className="relative inline-flex h-11 items-center rounded-full bg-as-action px-4 text-[15px] font-bold text-as-ink">{tr('Étape {0}', [i + 1])}</p>
             <div className="mt-5">{s.picture}</div>
-            <h3 className={cn(H3, 'mt-5 text-as-cream')}>{s.title}</h3>
-            <p className="mt-2 text-base text-as-cream/75">{fr(s.body)}</p>
-            {s.link}
+            <h3 className={cn(H3, 'mt-5 text-as-cream md:text-[36px]')}>{s.title}</h3>
+            <p className="mt-2 max-w-[22em] text-lg leading-snug text-as-cream/75">{fr(s.body)}</p>
           </li>
         ))}
       </ol>

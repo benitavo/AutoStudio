@@ -58,11 +58,15 @@ test('les liens internes de l’accueil, des tarifs et du pied de page mènent q
   expect(broken).toEqual([])
 })
 
-test('accueil : la zone de dépôt et l’essai sans photo sont visibles dès l’arrivée', async ({ page }) => {
+test('accueil : le film et l’essai gratuit sont visibles dès l’arrivée, et le film s’arrête', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)
-  await expect(page.getByRole('button', { name: /Déposez la photo d'une voiture/ })).toBeInViewport()
-  const cta = page.getByRole('link', { name: 'Ou commencer sans photo' })
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Vos voitures méritent mieux')
+  const film = page.locator('video[src="/features/video/accueil.mp4"]')
+  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true)
+  await page.getByRole('button', { name: 'Arrêter le film' }).click()
+  expect(await film.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
+  const cta = page.locator('#contenu').getByRole('link', { name: 'Essayer gratuitement' }).first()
   await expect(cta).toBeInViewport()
   await expect(page.getByRole('banner').getByRole('link', { name: 'Essai gratuit' }).first()).toBeInViewport()
   await cta.click()
@@ -93,18 +97,18 @@ test('accueil : le chemin des étapes, avec la vidéo récapitulative en frança
   await page.goto('/')
   await expect(page.locator('#photos-guidees, #annote-title')).toHaveCount(0)
   await expect(page.locator('#comment-ca-marche, #video, #retouche, #votre-fond, #lot')).toHaveCount(0)
-  await expect(page.locator('#parcours ol h3')).toHaveText(['14 photos guidées', 'Un décor de concession', 'La retouche en une phrase', 'Votre logo', 'La vidéo de vente'])
+  await expect(page.locator('#parcours ol h3')).toHaveText(['Photographiez', 'Entrez en showroom', 'Signez vos annonces', 'Publiez la vidéo'])
   const video = page.locator('#parcours figure video')
   await video.scrollIntoViewIfNeeded()
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true)
   await expect(video).toHaveAttribute('src', '/features/video/recap-fr.mp4')
   // The recap's texts are in the picture: the other languages show their own example video instead.
   await page.goto('/en')
-  await expect(page.locator('#parcours ol h3')).toHaveCount(5)
+  await expect(page.locator('#parcours ol h3')).toHaveCount(4)
   await expect(page.locator('#parcours figure video')).toHaveAttribute('src', '/features/video/presentation-en.mp4')
 })
 
-test('accueil : le comparateur du haut se pilote au clavier', async ({ page }) => {
+test('accueil : un comparateur se pilote au clavier', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)
   const slider = page.getByRole('slider', { name: "Comparer la photo d'origine et le rendu" }).first()

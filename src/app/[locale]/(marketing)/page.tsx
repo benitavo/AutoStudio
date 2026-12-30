@@ -25,9 +25,10 @@ import { FinalCall } from './_home/FinalCall'
 import { homeFaq } from './_home/home-faq'
 import { fr } from '@/lib/typo'
 
-// The home as a dark showroom (30/12/2026): the hero where the photo of a car is dropped, the whole
-// journey (a video on a phone, then the road of its five steps), two more cars edge to edge, the
-// example videos; then the paper for prices, a slot to book, questions, guides, and a last call. Kept short on purpose. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
+// The home as a dark showroom (30/12/2026): a line and a film, the whole journey (a
+// video on a phone, then the road of its four steps), the example videos, a slot to book, two more
+// cars edge to edge; then the paper for prices, questions, guides, and a last call where the photo of
+// a car is dropped. Kept short on purpose. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
 // every language (/en, /es, /pt, /it, /de): its texts go through tr(), and the blocks about pages
 // written in French only (the guides) or in French words (the reviews) show on the French one.
@@ -36,8 +37,8 @@ export const revalidate = 60
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = parseLocale((await params).locale) ?? 'fr'
   const tr = await getTr(locale)
-  const title = tr('VirtuAuto : vos photos de voitures en photos de showroom')
-  const description = tr("Prenez la voiture sur votre parc, VirtuAuto la place dans un décor de concession en moins d'une minute, sans la modifier. Pour les garages et concessions. Essai gratuit, sans carte bancaire.")
+  const title = tr('VirtuAuto : photos de showroom et vidéos pour vendre vos voitures')
+  const description = tr('Photographiez la voiture sur votre parc : VirtuAuto la place en showroom sans la modifier, ajoute votre logo et en fait une vidéo de vente. Pour les garages et concessions. Essai gratuit.')
   const alternates = localeAlternates('/', locale)
   return {
     title: { absolute: title },
@@ -59,10 +60,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <LandingViewedTracker />
-      <Hero freeRenders={freeRenders} withVideo={presentationCost != null} />
+      <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
-      <TwoExamples />
       {presentationCost != null && <VideoGallery />}
+      <BookDemo />
+      <TwoExamples />
 
       <section id="tarifs" aria-labelledby="tarifs-title" className={'py-14 md:py-16'}>
         <div className="page-container">
@@ -88,8 +90,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           are written in French: the other editions leave them out. */}
       <CustomerStories items={CUSTOMER_STORIES} />
       {CUSTOMER_STORIES.length === 0 && locale === 'fr' && <Testimonials items={testimonials} />}
-
-      <BookDemo />
 
       <section id="faq" aria-labelledby="faq-title" className={'py-14 md:py-16'}>
         <div className="page-container">

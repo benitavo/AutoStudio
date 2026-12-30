@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { NOTE } from '@/components/croquis/styles'
+import { HeroPhotoDrop } from '@/components/croquis/HeroPhotoDrop'
 import { fr } from '@/lib/typo'
 import { TrackedLink } from '../_components/TrackedLink'
 import { getTr } from '@/i18n/tr.server'
@@ -20,7 +20,9 @@ export async function FinalCall({ freeRenders }: { freeRenders: number }) {
         <p className="mx-auto mt-6 max-w-[34em] text-base text-as-cream/90 md:text-xl">
           {fr(tr('{0} rendus offerts chaque mois, sans carte bancaire. Votre premier rendu dès l’inscription.', [freeRenders]))}
         </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
+        {/* The photo of a car dropped right here opens in the editor once the account exists. */}
+        <HeroPhotoDrop className="mx-auto mt-8 max-w-[34rem]" />
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
           <TrackedLink href="/signup" ctaId="home_final_signup" label="Essayer gratuitement" location="home_final" className="btn btn-primary btn-lg">
             {tr('Essayer gratuitement')}
           </TrackedLink>
@@ -28,7 +30,6 @@ export async function FinalCall({ freeRenders }: { freeRenders: number }) {
             {tr('Nous écrire')}
           </TrackedLink>
         </div>
-        <p className={`${NOTE} mt-5 text-[20px] text-as-sand`}>{tr('Une photo de votre parc suffit pour voir le résultat.')}</p>
       </div>
     </section>
   )
