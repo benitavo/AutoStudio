@@ -1,12 +1,11 @@
-import { cn } from '@/lib/utils'
-import { H2 } from '@/components/croquis/styles'
+import { H2_HOME } from '@/components/croquis/styles'
 import { CALENDLY_URL } from '@/lib/site-config'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { TrackedLink } from '../_components/TrackedLink'
 import { isEditionPath } from '@/i18n/routing-config'
 
-// A slot with the team, booked on VirtuAuto's own Calendly, on an ink band above the prices. A link and not Calendly's embedded
+// A slot with the team, booked on VirtuAuto's own Calendly, in the dark room, beside a car lit in the black studio. A link and not Calendly's embedded
 // calendar: the embed would load its scripts and cookies on every visit to the home page, before
 // any consent. /book-a-demo is written in French only, so the other editions keep the button alone.
 export async function BookDemo() {
@@ -18,16 +17,19 @@ export async function BookDemo() {
     tr('Une prise en main pour vos équipes, sur un ou plusieurs sites'),
   ]
   return (
-    <section id="reserver" aria-labelledby="reserver-title" className="section-y on-ink bg-as-ink text-as-cream">
-      <div className="page-container grid grid-cols-1 gap-x-10 gap-y-8 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-7">
-          <h2 id="reserver-title" className={cn(H2, 'max-w-[12em] text-as-cream md:text-[72px]')}>{fr(tr('Voyez VirtuAuto sur vos propres voitures.'))}</h2>
-          <p className="mt-6 max-w-[34em] text-base text-as-cream/80 md:text-xl">
+    <section id="reserver" aria-labelledby="reserver-title" className="on-ink relative isolate overflow-hidden bg-as-night text-as-cream">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/compare/suv/studio-noir.webp" srcSet="/compare/suv/studio-noir-md.webp 720w, /compare/suv/studio-noir.webp 2000w" sizes="(min-width: 1024px) 60vw, 100vw" alt="" width={2000} height={1500} loading="lazy" decoding="async"
+        className="block w-full [mask-image:linear-gradient(#000_70%,transparent)] lg:absolute lg:right-0 lg:top-1/2 lg:-z-10 lg:w-[min(58%,60rem)] lg:-translate-y-1/2 lg:[mask-composite:intersect] lg:[mask-image:linear-gradient(90deg,transparent,#000_22%),linear-gradient(transparent,#000_12%,#000_85%,transparent)]" />
+      <div className="page-container flex flex-col justify-center pb-14 lg:min-h-[38rem] lg:py-12">
+        <div className="lg:w-1/2">
+          <h2 id="reserver-title" className={H2_HOME}>{fr(tr('Voyez VirtuAuto sur vos propres voitures.'))}</h2>
+          <p className="mt-6 max-w-[34em] text-base text-as-cream/80 md:text-lg">
             {fr(tr('Réservez un échange de 30 minutes : vous choisissez le jour et l’heure, nous traitons quelques-unes de vos photos avec vous.'))}
           </p>
         </div>
-        <div className="lg:col-span-5">
-          <ul className="flex flex-col gap-3 text-base md:text-lg">
+        <div className="mt-8 lg:w-5/12">
+          <ul className="flex flex-col gap-3 text-base">
             {points.map(p => <li key={p} className="flex gap-3"><span className="font-bold text-as-sand" aria-hidden>✓</span>{p}</li>)}
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">

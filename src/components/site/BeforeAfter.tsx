@@ -39,6 +39,9 @@ export function BeforeAfter({
   beforeLabel,
   afterLabel,
   className,
+  pictureClassName,
+  beforeLabelClassName,
+  rest = 0.5,
   rounded = 'rounded-img',
 }: {
   before: Picture
@@ -50,10 +53,16 @@ export function BeforeAfter({
   beforeLabel?: string
   afterLabel?: string
   className?: string
+  /** On the two pictures only, not on the handle or the labels (the home hero fades their edges). */
+  pictureClassName?: string
+  /** Moves the photo's label, where something lies over the corner. */
+  beforeLabelClassName?: string
+  /** Where the handle starts and comes back to, from 0 (render only) to 1 (photo only). */
+  rest?: number
   rounded?: string
 }) {
   const tr = useTr()
-  const [pos, setPos] = useState(0.5)
+  const [pos, setPos] = useState(rest)
   const frame = useRef<HTMLDivElement>(null)
   const dragging = useRef(false)
   const touched = useRef(false)
@@ -77,16 +86,16 @@ export function BeforeAfter({
       const step = (now: number) => {
         if (touched.current) return
         const k = Math.min(1, (now - t0) / 1800)
-        setPos(0.5 + 0.3 * Math.sin(Math.PI * 2 * k) * (1 - k))
+        setPos(rest + 0.3 * Math.sin(Math.PI * 2 * k) * (1 - k))
         if (k < 1) raf = requestAnimationFrame(step)
-        else setPos(0.5)
+        else setPos(rest)
       }
       // A short pause first: the visitor sees both halves before anything moves.
       window.setTimeout(() => { raf = requestAnimationFrame(step) }, 500)
     }, { threshold: 0.6 })
     io.observe(el)
     return () => { io.disconnect(); cancelAnimationFrame(raf) }
-  }, [sweep])
+  }, [sweep, rest])
 
   const onKey = (e: React.KeyboardEvent) => {
     const stepSize = e.shiftKey ? 0.2 : 0.05
@@ -131,15 +140,17 @@ export function BeforeAfter({
       onPointerCancel={() => { dragging.current = false }}
     >
       {/* The render underneath; the photo on top, clipped to the left of the handle. */}
+      <div className={cn('absolute inset-0', pictureClassName)}>
       {img(a.shown, { alt: a.shown.alt, className: 'absolute inset-0 h-full w-full object-cover', fetchPriority: priority ? 'high' : 'auto', loading: priority ? 'eager' : 'lazy' })}
       {a.pending && img(a.pending, { key: a.pending.src, alt: '', 'aria-hidden': true, onLoad: () => a.commit(a.pending!), className: 'absolute inset-0 h-full w-full object-cover opacity-0' })}
       <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos * 100}% 0 0)` }}>
         {img(b.shown, { alt: b.shown.alt, className: 'absolute inset-0 h-full w-full object-cover', fetchPriority: priority ? 'high' : 'auto', loading: priority ? 'eager' : 'lazy' })}
         {b.pending && img(b.pending, { key: b.pending.src, alt: '', 'aria-hidden': true, onLoad: () => b.commit(b.pending!), className: 'absolute inset-0 h-full w-full object-cover opacity-0' })}
       </div>
+      </div>
 
       <span
-        className="pointer-events-none absolute left-3 top-3 rounded-img bg-as-ink/85 px-2.5 py-1 text-xs font-semibold text-as-cream transition-opacity duration-200"
+        className={cn('pointer-events-none absolute left-3 top-3 rounded-img bg-as-ink/85 px-2.5 py-1 text-xs font-semibold text-as-cream transition-opacity duration-200', beforeLabelClassName)}
         style={{ opacity: pos > 0.2 ? 1 : 0 }}
       >
         {beforeLabel ?? tr("Photo d'origine")}

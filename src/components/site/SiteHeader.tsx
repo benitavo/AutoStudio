@@ -28,7 +28,7 @@ export const NAV_LINKS = [
   { href: '/book-a-demo', label: trKey('Démo'), frOnly: true },
 ] as const
 
-const LINK = 'rounded-img whitespace-nowrap px-2 py-2 xl:px-3 text-[0.9375rem] font-medium transition-colors hover:bg-as-ink/[0.05] hover:text-as-ink'
+const LINK = 'rounded-img whitespace-nowrap px-2 py-2 xl:px-3 text-[0.9375rem] font-medium transition-colors'
 
 export function SiteHeader() {
   const tr = useTr()
@@ -36,6 +36,10 @@ export function SiteHeader() {
   const signedIn = status === 'authenticated' && !!session?.user
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  // The home is a dark room (30/12/2026): its header is part of it. Every other page keeps the paper.
+  const dark = pathname === '/'
+  const hover = dark ? 'hover:bg-as-cream/10 hover:text-as-cream' : 'hover:bg-as-ink/[0.05] hover:text-as-ink'
+  const outline = dark ? 'btn-ghost-light' : 'btn-secondary'
 
   // The menu closes on navigation and with Escape.
   useEffect(() => { setOpen(false) }, [pathname])
@@ -51,11 +55,11 @@ export function SiteHeader() {
   const links = NAV_LINKS.filter(item => tr.locale === 'fr' || !('frOnly' in item) || isEditionPath(item.href, tr.locale))
 
   return (
-    <header className="sticky top-0 z-50 border-b border-as-line bg-as-cream">
+    <header className={cn('sticky top-0 z-50 border-b', dark ? 'on-ink border-as-cream/10 bg-as-night text-as-cream' : 'border-as-line bg-as-cream')}>
       <PromoBanner ctaHref="/pricing" />
       <div className="page-container flex h-16 items-center justify-between gap-6 lg:gap-3 xl:gap-6">
         <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="shrink-0">
-          <Logo className="h-5 sm:h-6" />
+          <Logo tone={dark ? 'light' : 'dark'} className="h-5 sm:h-6" />
         </Link>
 
         <nav aria-label={tr('Navigation principale')} className="hidden lg:block">
@@ -66,7 +70,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={cn(LINK, isActive(item.href) ? 'text-as-ink underline decoration-as-action decoration-2 underline-offset-[6px]' : 'text-as-muted')}
+                  className={cn(LINK, hover, dark ? 'text-as-cream/75' : isActive(item.href) ? 'text-as-ink underline decoration-as-action decoration-2 underline-offset-[6px]' : 'text-as-muted')}
                 >
                   {tr(item.label)}
                 </Link>
@@ -76,12 +80,12 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSelect />
+          <LanguageSelect dark={dark} />
           {signedIn ? (
-            <RouteLink href="/app" className="btn btn-dark">{tr('Mon espace')}</RouteLink>
+            <RouteLink href="/app" className={cn('btn', dark ? 'btn-ghost-light' : 'btn-dark')}>{tr('Mon espace')}</RouteLink>
           ) : (
             <>
-              <RouteLink href="/signin" className="btn btn-secondary">
+              <RouteLink href="/signin" className={cn('btn', outline)}>
                 {tr('Se connecter')}
               </RouteLink>
               <RouteLink href="/signup" onClick={trial('nav_desktop')} className="btn btn-primary">
@@ -99,7 +103,7 @@ export function SiteHeader() {
           )}
           <button
             type="button"
-            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-card text-as-ink hover:bg-as-ink/[0.05]"
+            className={cn('-mr-2 flex h-11 w-11 items-center justify-center rounded-card', hover)}
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -111,26 +115,26 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-as-line bg-as-cream lg:hidden">
+        <div id="mobile-menu" className={cn('border-t lg:hidden', dark ? 'border-as-cream/10' : 'border-as-line')}>
           <nav aria-label={tr('Navigation principale')} className="page-container flex flex-col py-3">
             {links.map(item => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-card px-2 py-3 text-base font-medium text-as-ink hover:bg-as-ink/[0.05]"
+                className={cn('rounded-card px-2 py-3 text-base font-medium', hover)}
               >
                 {tr(item.label)}
               </Link>
             ))}
-            <LanguageSelect className="mt-1 self-start" />
-            <div className="mt-3 flex flex-col gap-2 border-t border-as-line pt-4">
+            <LanguageSelect dark={dark} className="mt-1 self-start" />
+            <div className={cn('mt-3 flex flex-col gap-2 border-t pt-4', dark ? 'border-as-cream/10' : 'border-as-line')}>
               {signedIn ? (
-                <RouteLink href="/app" className="btn btn-dark w-full">{tr('Mon espace')}</RouteLink>
+                <RouteLink href="/app" className={cn('btn w-full', dark ? 'btn-ghost-light' : 'btn-dark')}>{tr('Mon espace')}</RouteLink>
               ) : (
                 <>
                   <RouteLink href="/signup" onClick={trial('nav_mobile')} className="btn btn-primary w-full">{tr('Essai gratuit')}</RouteLink>
-                  <RouteLink href="/signin" className="btn btn-secondary w-full">{tr('Se connecter')}</RouteLink>
+                  <RouteLink href="/signin" className={cn('btn w-full', outline)}>{tr('Se connecter')}</RouteLink>
                 </>
               )}
             </div>

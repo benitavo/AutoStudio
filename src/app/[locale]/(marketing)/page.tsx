@@ -7,7 +7,7 @@ import { parseLocale } from '@/i18n/detect'
 import { getTr } from '@/i18n/tr.server'
 import { getPublicPricing, euros } from '@/lib/public-pricing'
 import { getPublicTestimonials } from '@/lib/reviews'
-import { H2, RULE, SOFT, TEXT_LINK } from '@/components/croquis/styles'
+import { H2_HOME, SOFT, TEXT_LINK } from '@/components/croquis/styles'
 import { PricingPlans } from '@/components/site/PricingPlans'
 import { Faq } from '@/components/site/Faq'
 import { Testimonials } from '@/components/site/Testimonials'
@@ -25,9 +25,9 @@ import { FinalCall } from './_home/FinalCall'
 import { homeFaq } from './_home/home-faq'
 import { fr } from '@/lib/typo'
 
-// The home on Florelis' "Croquis" model (14/12/2026): the ink hero where the photo of a car is
-// dropped, the whole journey (a video beside a short path of steps), two more cars, then a slot to
-// book, prices, questions, guides and a last call over a showroom. Kept short on purpose. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
+// The home as a dark showroom (30/12/2026): the hero where the photo of a car is dropped, the whole
+// journey (a video on a phone, then the road of its five steps), two more cars edge to edge, the
+// example videos; then the paper for prices, a slot to book, questions, guides, and a last call. Kept short on purpose. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
 // every language (/en, /es, /pt, /it, /de): its texts go through tr(), and the blocks about pages
 // written in French only (the guides) or in French words (the reviews) show on the French one.
@@ -62,11 +62,11 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <Hero freeRenders={freeRenders} withVideo={presentationCost != null} />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
       <TwoExamples />
-      <BookDemo />
+      {presentationCost != null && <VideoGallery />}
 
-      <section id="tarifs" aria-labelledby="tarifs-title" className={cn('section-y', RULE)}>
+      <section id="tarifs" aria-labelledby="tarifs-title" className={'py-14 md:py-16'}>
         <div className="page-container">
-          <h2 id="tarifs-title" className={cn(H2, 'max-w-[14em]')}>{tr('Des prix affichés, sans engagement.')}</h2>
+          <h2 id="tarifs-title" className={cn(H2_HOME, 'max-w-[12em] text-as-ink')}>{tr('Des prix affichés, sans engagement.')}</h2>
           <p className={cn('mt-4 max-w-[38em] text-base md:text-xl', SOFT)}>
             {tr('Commencez avec {0} rendus offerts chaque mois. Passez à un abonnement quand vos annonces le demandent, résiliable à tout moment.', [freeRenders])}
           </p>
@@ -89,12 +89,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <CustomerStories items={CUSTOMER_STORIES} />
       {CUSTOMER_STORIES.length === 0 && locale === 'fr' && <Testimonials items={testimonials} />}
 
-      {presentationCost != null && <VideoGallery />}
+      <BookDemo />
 
-      <section id="faq" aria-labelledby="faq-title" className={cn('section-y', RULE)}>
+      <section id="faq" aria-labelledby="faq-title" className={'py-14 md:py-16'}>
         <div className="page-container">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <h2 id="faq-title" className={cn(H2, 'max-w-[14em]')}>{tr('Vos questions, avant d\'essayer.')}</h2>
+            <h2 id="faq-title" className={cn(H2_HOME, 'max-w-[12em] text-as-ink')}>{tr('Vos questions, avant d\'essayer.')}</h2>
             <p className={SOFT}>
               {fr(tr('Une autre question ?'))} <Link href="/contact" className={TEXT_LINK}>{tr('Écrivez-nous')}</Link>.
             </p>

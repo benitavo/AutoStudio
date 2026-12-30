@@ -22,19 +22,19 @@ export interface StripExample { slug: string; label: string; detail: string; alt
 
 const WIDTH: Record<StripFormat, string> = {
   vertical: 'w-[clamp(9.5rem,38vw,13.5rem)]',
-  landscape: 'w-[clamp(16rem,70vw,21rem)]',
+  landscape: 'w-[clamp(17rem,76vw,27rem)]',
 }
 // About 45 pixels a second: slow enough to read a card's label as it passes.
-const SECONDS: Record<StripFormat, number> = { vertical: 50, landscape: 75 }
+const SECONDS: Record<StripFormat, number> = { vertical: 50, landscape: 95 }
 
 export function VideoStrip({ examples }: { examples: StripExample[] }) {
   const tr = useTr()
-  const [format, setFormat] = useState<StripFormat>('vertical')
+  const [format, setFormat] = useState<StripFormat>('landscape')
   const [stopped, setStopped] = useState(false)
 
   const formats: { id: StripFormat; label: string; use: string }[] = [
-    { id: 'vertical', label: tr('Vertical'), use: 'Reel, TikTok, Story' },
     { id: 'landscape', label: tr('Paysage'), use: 'YouTube, Facebook' },
+    { id: 'vertical', label: tr('Vertical'), use: 'Reel, TikTok, Story' },
   ]
 
   const card = (e: StripExample, copy: boolean) => (

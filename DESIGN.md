@@ -17,11 +17,27 @@ comme un carnet d'atelier :
 L'ambre du logo ne sert qu'à l'action. Les galeries de voitures, l'appel final et le pied de
 page sont sur l'encre.
 
+## L'accueil : un showroom sombre (30/12/2026)
+
+L'accueil a sa propre mise en scène, demandée le 30/12/2026 (« bien stylée », niveau premium) ; les
+autres pages restent sur le papier.
+
+- **La pièce** : `as-night` (`#0B0C0F`), en-tête compris (`SiteHeader`, seulement sur `/`). Le papier
+  revient pour ce qui se lit : tarifs, questions, guides.
+- **Les voitures** : très grandes, jusqu'au bord de l'écran, sans cadre. Les rendus en studio noir se
+  fondent dans la pièce par un masque sur leurs bords (haut de page, prise de rendez-vous). C'est le
+  seul usage permis des dégradés, avec le voile qui rend lisible un texte posé sur une photo.
+- **Les titres** : `H2_HOME`, 80 px sur ordinateur, 44 px sur téléphone, interlignage 0,95.
+- **Le chemin** (`Journey`) : la vidéo dans un téléphone, debout dans le showroom du soir, puis cinq
+  étapes sur une seule ligne ambre qui traverse l'écran. Sur téléphone, la ligne se fait glisser.
+- Toujours interdits : néon, glitch, halo coloré, voiture flottante, bloc vide affiché au visiteur.
+
 ## Palette (`as-*`, `tailwind.config.ts`)
 
 | Rôle | Jeton | Valeur | Usage |
 |---|---|---|---|
 | Encre | `as-ink` | `#15171A` | texte, bandes sombres, pied de page |
+| Pièce sombre | `as-night` | `#0B0C0F` | accueil : en-tête et bandes sombres |
 | Papier | `as-cream` | `#F2EFE6` | fond des pages |
 | Surface | `as-surface` | `#FFFFFF` | cartes, formulaires, bandes claires |
 | Filet | `as-line` | `#DEDAD0` | bordures, séparations entre sections |
@@ -64,9 +80,6 @@ les variables shadcn (`--primary`, `--border`…) y renvoient.
 ## Composants croquis (`src/components/croquis/`)
 
 - `HandArrow` : flèche au stylo, dans quatre directions, décorative (`aria-hidden`).
-- Chemin des étapes (`Journey`, `#parcours` de l'accueil, 30/12/2026) : la vidéo d'un côté, les cinq
-  étapes de l'autre, une petite image et une ou deux phrases chacune, reliées par un trait en tirets
-  ambre, comme videotour.ai relie les siennes. Volontairement court.
 - `HeroPhotoDrop` : la zone de dépôt du haut de l'accueil.
   - La photo est vérifiée (`validatePhotoFile`, 20 Mo au plus) puis gardée dans le navigateur
     (`pending-upload.ts`, IndexedDB, 24 h, lue une fois).
@@ -137,7 +150,7 @@ Le reste répond à une action du visiteur.
   - « le plus choisi », « Recommandé » (on écrit « Notre conseil ») ;
   - « HT » ;
   - durée de promotion inventée.
-- Dégradés, halos, glassmorphism, grain, emojis, étincelles « IA ».
+- Dégradés (sauf les masques et voiles de l'accueil, plus haut), halos, glassmorphism, grain, emojis, étincelles « IA ».
 - Animations d'apparition à chaque section, sections collantes géantes.
 - Une police manuscrite ou « marqueur » ; l'italique des notes pour un paragraphe, un bouton ou
   un prix.

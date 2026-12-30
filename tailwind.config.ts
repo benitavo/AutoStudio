@@ -74,6 +74,7 @@ const config: Config = {
         //    sand on ink 11.5, cream on ink 15.6. Action and sand are never text on cream. ──
         as: {
           ink: '#15171A',
+          night: '#0B0C0F', // the home's dark room (30/12/2026): the studio renders melt into it
           cream: '#F2EFE6',
           surface: '#FFFFFF',
           line: '#DEDAD0',
