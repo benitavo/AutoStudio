@@ -72,9 +72,8 @@ y redirige.
   français et y redirigent (`middleware.ts`, `TRANSLATED_PATHS` dans `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
   vers les pages françaises, l'accueil les guides et les avis.
   Accueil en showroom sombre depuis le 30/12/2026 (DESIGN.md), en-tête compris ; le reste du site est
-  sur papier crème. Haut de page : `HeroFilm`
-  (`scripts/marketing/hero_film.py`). `Journey` : une vidéo, puis le chemin des étapes : la récapitulative en
-  français (`RECAP_LOCALES`), la vidéo d'exemple de la langue ailleurs. Accueil voulu court.
+  sur papier crème. `Journey` : une vidéo, puis le chemin des étapes : la récapitulative,
+  une par langue (`public/features/video/recap-<langue>.mp4` et `.webp`). Accueil voulu court.
   Le détail (photos guidées, retouche, fond et logo, lot, vidéo) est sur les fonctionnalités : sections
   (`GuidedPhotos`, `PresentationVideo` ; gabarits de l'éditeur, vidéos d'exemple par langue écrites par
   `scripts/marketing/guided_and_video_assets.ts`).

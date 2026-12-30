@@ -58,14 +58,13 @@ test('les liens internes de l’accueil, des tarifs et du pied de page mènent q
   expect(broken).toEqual([])
 })
 
-test('accueil : le film et l’essai gratuit sont visibles dès l’arrivée, et le film s’arrête', async ({ page }) => {
+test('accueil : le titre, l’essai gratuit et la voiture sont visibles dès l’arrivée, sans vidéo', async ({ page }) => {
   await page.goto('/')
   await refuseCookies(page)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Vos voitures méritent mieux')
-  const film = page.locator('video[src="/features/video/accueil.mp4"]')
-  await expect.poll(() => film.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true)
-  await page.getByRole('button', { name: 'Arrêter le film' }).click()
-  expect(await film.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true)
+  const hero = page.locator('section[aria-labelledby="hero-title"]')
+  await expect(hero.locator('video, button')).toHaveCount(0)
+  await expect(hero.getByRole('img', { name: /La même compacte rouge/ })).toBeInViewport()
   const cta = page.locator('#contenu').getByRole('link', { name: 'Essayer gratuitement' }).first()
   await expect(cta).toBeInViewport()
   await expect(page.getByRole('banner').getByRole('link', { name: 'Essai gratuit' }).first()).toBeInViewport()
@@ -93,7 +92,7 @@ test('les notes sont dans la police du site, en vraie italique, sur le site comm
   }
 })
 
-test('accueil : le chemin des étapes, avec la vidéo récapitulative en français', async ({ page }) => {
+test('accueil : le chemin des étapes, avec la vidéo récapitulative de chaque langue', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('#photos-guidees, #annote-title')).toHaveCount(0)
   await expect(page.locator('#comment-ca-marche, #video, #retouche, #votre-fond, #lot')).toHaveCount(0)
@@ -102,10 +101,15 @@ test('accueil : le chemin des étapes, avec la vidéo récapitulative en frança
   await video.scrollIntoViewIfNeeded()
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true)
   await expect(video).toHaveAttribute('src', '/features/video/recap-fr.mp4')
-  // The recap's texts are in the picture: the other languages show their own example video instead.
-  await page.goto('/en')
-  await expect(page.locator('#parcours ol h3')).toHaveCount(4)
-  await expect(page.locator('#parcours figure video')).toHaveAttribute('src', '/features/video/presentation-en.mp4')
+  // The recap's texts are in the picture: every language has its own.
+  for (const locale of ['en', 'es', 'pt', 'it', 'de']) {
+    await page.goto(`/${locale}`)
+    await expect(page.locator('#parcours ol h3')).toHaveCount(4)
+    const own = page.locator('#parcours figure video')
+    await expect(own).toHaveAttribute('src', `/features/video/recap-${locale}.mp4`)
+    await own.scrollIntoViewIfNeeded()
+    await expect.poll(() => own.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true)
+  }
 })
 
 test('accueil : un comparateur se pilote au clavier', async ({ page }) => {
