@@ -10,7 +10,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { MAX_PHOTOS as MAX_VIDEO_PHOTOS, MIN_PHOTOS as MIN_VIDEO_PHOTOS } from '@/lib/presentation-video/plan'
-import { CAR_BACKGROUNDS, hasAngles } from '@/lib/carBackgrounds'
+import { CAR_BACKGROUNDS, hasAngles, isModelledRoom } from '@/lib/carBackgrounds'
 import { downloadRender, markDownloaded } from '@/lib/download-file'
 import { bulkDownload } from '@/lib/bulk-download'
 import { MarketingKitModal } from '@/components/app/MarketingKitModal'
@@ -282,7 +282,7 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
 
   // The chosen decor with the logo on its wall (api/brand-kit/wall-preview), while that is asked
   // for; the end of the logo's address changes with the logo, and refreshes the picture.
-  const wallPreview = (view: string) => logoOn && brandLogo && logoPlace === 'wall' && hasAngles(backgroundSlug)
+  const wallPreview = (view: string) => logoOn && brandLogo && logoPlace === 'wall' && isModelledRoom(backgroundSlug)
     ? `/api/brand-kit/wall-preview?decor=${backgroundSlug}&view=${view}&v=${encodeURIComponent(brandLogo.slice(-24))}`
     : null
 
@@ -1448,7 +1448,8 @@ export default function EditorClient({ userId, hasRendered, vehicle = null }: { 
               })}
 
               {/* The chosen decor from every side: the photo of the rear gets the wall behind the rear.
-                  The decors with one picture only have no such views (carBackgrounds.ts). */}
+                  The decors with one picture only have no such views; the logo is shown on the wall
+                  of the 3D rooms only, the model hangs it in the others (carBackgrounds.ts). */}
               {hasAngles(backgroundSlug) && (
                 <div data-angles className="col-span-2 rounded-xl bg-as-cream p-2.5">
                   <p className="text-[13px] font-semibold text-as-ink">{tr('Un fond pour chaque angle')}</p>

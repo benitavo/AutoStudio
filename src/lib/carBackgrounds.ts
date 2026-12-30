@@ -49,9 +49,12 @@ const ANGLED = [
   },
 ] as const
 
-// Added on 2026-12-29 from pictures Benoit chose. They exist as one picture only, three of them
-// outdoors, which the 3D rooms of decor_views.py cannot model: the model gets that picture, as it
-// gets a dealer's own background, whatever side the car is seen from. Their `example` is the city car
+// Added on 2026-12-29 from pictures Benoit chose. Three of them are outdoors, which the 3D rooms of
+// decor_views.py cannot model: the model gets the decor's picture, as it gets a dealer's own
+// background, whatever side the car is seen from. Those with `views` were also drawn from every side
+// of the car by an image tool (Muse, 2026-12-30), public/background/angles/<slug>/<view>.jpg: each
+// photo then gets the one of its own side. Not being 3D rooms, they have no cabin view nor a measured
+// wall for the logo: the model hangs it, as on a dealer's background. Their `example` is the city car
 // rendered in it by the product's prompt (render.ts citadine <slug> --tag=s1, 2026-12-29), the whole
 // render: not framed on the photo like the comparator's. They stay out of the site's examples and comparator
 // (carStyles.ts, showcase.ts), which show real renders in the four decors above.
@@ -62,6 +65,7 @@ const SINGLE = [
     desc: 'Mur blanc arrondi, sol de béton clair, lumière douce',
     image: '/background/galerie-blanche.jpg',
     example: '/background/example-galerie-blanche.webp',
+    views: true,
     seamless: true,
   },
   {
@@ -70,6 +74,7 @@ const SINGLE = [
     desc: 'Fond arrondi beige, lumière chaude et douce',
     image: '/background/studio-sable.jpg',
     example: '/background/example-studio-sable.webp',
+    views: true,
     seamless: true,
   },
   {
@@ -78,6 +83,7 @@ const SINGLE = [
     desc: 'Studio noir, lignes de lumière au plafond, sol brillant',
     image: '/background/studio-led.jpg',
     example: '/background/example-studio-led.webp',
+    views: true,
     seamless: false,
   },
   {
@@ -86,6 +92,7 @@ const SINGLE = [
     desc: 'Grand hall, baies vitrées sur un jardin, bois clair',
     image: '/background/hall-jardin.jpg',
     example: '/background/example-hall-jardin.webp',
+    views: true,
     seamless: false,
   },
   {
@@ -94,6 +101,7 @@ const SINGLE = [
     desc: 'Briques blanches, établi, grandes fenêtres sur la verdure',
     image: '/background/atelier-blanc.jpg',
     example: '/background/example-atelier-blanc.webp',
+    views: true,
     seamless: false,
   },
   {
@@ -102,6 +110,7 @@ const SINGLE = [
     desc: 'Dalles de pierre devant un bâtiment vitré, en plein jour',
     image: '/background/parvis-moderne.jpg',
     example: '/background/example-parvis-moderne.webp',
+    views: true,
     seamless: false,
   },
   {
@@ -110,6 +119,7 @@ const SINGLE = [
     desc: 'Parking arboré au pied d’immeubles de bureaux',
     image: '/background/parking-affaires.jpg',
     example: '/background/example-parking-affaires.webp',
+    views: true,
     seamless: false,
   },
   {
@@ -118,11 +128,13 @@ const SINGLE = [
     desc: 'Terrasse de pierre claire face à la Méditerranée',
     image: '/background/terrasse-mer.jpg',
     example: '/background/example-terrasse-mer.webp',
+    views: true,
     seamless: false,
   },
 ] as const
 
-/** The decors with a picture for every side of the car (background/angles/<slug>/<view>.jpg). */
+/** The decors modelled in 3D (decor_views.py): a picture for every side of the car, a cabin view and
+ *  a measured wall for the logo. */
 export const ANGLED_BACKGROUNDS = ANGLED
 /** Every decor the editor offers. */
 export const CAR_BACKGROUNDS = [...ANGLED, ...SINGLE] as const
@@ -130,9 +142,15 @@ export const CAR_BACKGROUNDS = [...ANGLED, ...SINGLE] as const
 export type CarBackground = (typeof CAR_BACKGROUNDS)[number]
 export type AngledBackground = (typeof ANGLED)[number]
 
-/** Whether this decor exists seen from every side of the car, or as one picture only. */
-export function hasAngles(slug: string): boolean {
+/** Whether this decor is one of the 3D rooms (cabin view, logo on a measured wall). */
+export function isModelledRoom(slug: string): boolean {
   return ANGLED.some(b => b.slug === slug)
+}
+
+/** Whether this decor exists seen from every side of the car (background/angles/<slug>/<view>.jpg),
+ *  modelled in 3D or drawn, or as one picture only. */
+export function hasAngles(slug: string): boolean {
+  return isModelledRoom(slug) || SINGLE.some(b => b.slug === slug && 'views' in b && b.views)
 }
 
 // The decors offered until 2026-11-24. Renders made then still carry their slug: the video page

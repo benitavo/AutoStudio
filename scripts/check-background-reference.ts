@@ -4,8 +4,8 @@
 //   npm run check:backgrounds
 import assert from 'node:assert/strict'
 import sharp from 'sharp'
-import { ANGLED_BACKGROUNDS, CAR_BACKGROUNDS, hasAngles } from '../src/lib/carBackgrounds'
-import { loadBackgroundReference, loadSingleDecor } from '../src/lib/background-reference.server'
+import { ANGLED_BACKGROUNDS, CAR_BACKGROUNDS, hasAngles, isModelledRoom } from '../src/lib/carBackgrounds'
+import { loadBackgroundReference, loadFlatDecor } from '../src/lib/background-reference.server'
 import { CAR_VIEWS, chooseView, guidedFileName, viewFromReading, viewOfFileName } from '../src/lib/car-view'
 import { putLogoOnWall } from '../src/lib/logo-wall.server'
 import { GUIDED_SHOTS } from '../src/lib/guided-shots'
@@ -50,18 +50,35 @@ async function main() {
     assert.equal(strays, 0, `${at} : le reste du décor intact`)
   }
 
-  // The decors with one picture only: a JPEG, big enough, sent alone; never asked for by side.
-  const single = CAR_BACKGROUNDS.filter(b => !hasAngles(b.slug))
-  assert.ok(single.length >= 8)
-  for (const b of single) {
-    const r = await loadSingleDecor(b.slug)
-    const { width = 0, format } = await sharp(Buffer.from(r.base64, 'base64')).metadata()
-    assert.equal(format, 'jpeg', b.slug)
-    assert.ok(width >= 1200, `${b.slug} : ${width}`)
+  // The decors that are not 3D rooms: never asked for as one. Those drawn from every side send the
+  // picture of the photo's own side, one per side, each a 4:3 JPEG; the others their one picture,
+  // big enough, whatever the side.
+  const flat = CAR_BACKGROUNDS.filter(b => !isModelledRoom(b.slug))
+  assert.ok(flat.length >= 8)
+  assert.ok(flat.filter(b => hasAngles(b.slug)).length >= 2)
+  for (const b of flat) {
     await assert.rejects(loadBackgroundReference(b.slug, 'avant'))
+    const seen = new Set<string>()
+    for (const { id } of CAR_VIEWS) {
+      const r = await loadFlatDecor(b.slug, id)
+      const { width = 0, height = 0, format } = await sharp(Buffer.from(r.base64, 'base64')).metadata()
+      assert.equal(format, 'jpeg', `${b.slug}/${id}`)
+      if (hasAngles(b.slug)) {
+        assert.equal(r.view, id)
+        assert.ok(width >= 1200 && Math.abs(width / height - 4 / 3) < .01, `${b.slug}/${id} : ${width}x${height}`)
+      } else {
+        assert.equal(r.view, null)
+        assert.ok(width >= 1200, `${b.slug} : ${width}`)
+      }
+      seen.add(r.base64)
+    }
+    assert.equal(seen.size, hasAngles(b.slug) ? CAR_VIEWS.length : 1, `${b.slug} : une image par angle, ou une seule`)
+    // No side given, or a side that is not one: the decor's own picture.
+    assert.equal((await loadFlatDecor(b.slug)).view, null)
+    assert.equal((await loadFlatDecor(b.slug, '../../secret')).view, null)
   }
-  for (const b of ANGLED_BACKGROUNDS) await assert.rejects(loadSingleDecor(b.slug))
-  await assert.rejects(loadSingleDecor('inconnu'))
+  for (const b of ANGLED_BACKGROUNDS) await assert.rejects(loadFlatDecor(b.slug, 'avant'))
+  await assert.rejects(loadFlatDecor('inconnu'))
 
   await assert.rejects(loadBackgroundReference('inconnu', 'avant'))
   await assert.rejects(loadBackgroundReference('studio-noir', '../../secret'))

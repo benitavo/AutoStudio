@@ -3,8 +3,8 @@ import sharp from 'sharp'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { vehicleIn } from '@/lib/vehicles.server'
-import { CAR_BACKGROUNDS, hasAngles } from '@/lib/carBackgrounds'
-import { loadBackgroundReference, loadSingleDecor } from '@/lib/background-reference.server'
+import { CAR_BACKGROUNDS, isModelledRoom } from '@/lib/carBackgrounds'
+import { loadBackgroundReference, loadFlatDecor } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
 import { INTERIOR_SHOTS } from '@/lib/guided-shots'
 import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
@@ -142,14 +142,15 @@ export async function POST(req: NextRequest) {
   // dealer's own background photo.
   let photos: { base64: string; mimeType: PhotoMimeType }[]
   let ownBackground: { base64: string; mimeType: PhotoMimeType } | null = null
+  // A decor that is not a 3D room goes the way of the dealer's own background: its picture from the
+  // car's side when it was drawn from every side, else its one picture, and a logo on the wall hung
+  // by the model (carBackgrounds.ts).
+  const flatDecor = !isCustom && !isModelledRoom(backgroundSlug)
   try {
     photos = images.map(image => ({ base64: image?.base64, mimeType: base64PhotoType(image?.base64) }))
     if (isCustom) {
       ownBackground = { base64: customBackground?.base64 as string, mimeType: base64PhotoType(customBackground?.base64, MAX_BACKGROUND_BYTES) }
     }
-    // A decor with one picture only goes the way of the dealer's own background: same picture for
-    // every side of the car, a logo on the wall hung by the model (carBackgrounds.ts).
-    else if (!hasAngles(backgroundSlug)) ownBackground = await loadSingleDecor(backgroundSlug)
   } catch (err) {
     if (err instanceof InvalidImageError) return NextResponse.json({ error: err.message }, { status: 400 })
     throw err
@@ -226,8 +227,9 @@ export async function POST(req: NextRequest) {
     const inside = !!photoCheck.inside
     const guidedView = images[index]?.view
     const view = inside ? photoCheck.view! : chooseView(isCarView(guidedView) ? guidedView : undefined, photoCheck.view)
-    const reference = ownBackground ? null : await loadBackgroundReference(backgroundSlug, view)
-    const background = ownBackground ?? reference!
+    const flat = flatDecor ? await loadFlatDecor(backgroundSlug, view) : null
+    const reference = ownBackground || flat ? null : await loadBackgroundReference(backgroundSlug, view)
+    const background = ownBackground ?? flat ?? reference!
     // A seamless studio has no wall to park the car square to: its prompt leaves walls out.
     const room = CAR_BACKGROUNDS.find(b => b.slug === backgroundSlug)?.seamless ? 'seamless' : 'walls'
 
@@ -352,7 +354,7 @@ export async function POST(req: NextRequest) {
             backgroundSlug,
             customBackground: isCustom,
             // The side the room was sent from (a preset decor).
-            roomView: inside ? null : reference?.view ?? null,
+            roomView: inside ? null : reference?.view ?? flat?.view ?? null,
             // A photo of the inside: the view of the decor behind its glass, and what the photo shows
             // (the step of the guided shoot), which the presentation video speaks of.
             ...(inside ? {

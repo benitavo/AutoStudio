@@ -22,8 +22,8 @@ import path from 'node:path'
 import dotenv from 'dotenv'
 import sharp from 'sharp'
 import { buildBackgroundSwapPrompt, buildRetouchPrompt } from '../../src/lib/carPrompts'
-import { CAR_BACKGROUNDS, hasAngles } from '../../src/lib/carBackgrounds'
-import { loadBackgroundReference, loadSingleDecor } from '../../src/lib/background-reference.server'
+import { CAR_BACKGROUNDS, isModelledRoom } from '../../src/lib/carBackgrounds'
+import { loadBackgroundReference, loadFlatDecor } from '../../src/lib/background-reference.server'
 import { isCarView } from '../../src/lib/car-view'
 
 dotenv.config({ quiet: true })
@@ -113,7 +113,7 @@ async function main() {
     { inline_data: { mime_type: 'image/jpeg', data: await jpegBase64(carFile) } },
     // A preset goes as the product sends it: seen from the side the car is photographed from (--view=),
     // or its one picture for a decor that has no angles.
-    { inline_data: { mime_type: 'image/jpeg', data: decorFile ? await jpegBase64(decorFile) : hasAngles(decor) ? (await loadBackgroundReference(decor, view)).base64 : (await loadSingleDecor(decor)).base64 } },
+    { inline_data: { mime_type: 'image/jpeg', data: decorFile ? await jpegBase64(decorFile) : isModelledRoom(decor) ? (await loadBackgroundReference(decor, view)).base64 : (await loadFlatDecor(decor, view)).base64 } },
   ]
   const generationConfig: Record<string, unknown> = { responseModalities: ['IMAGE', 'TEXT'], imageConfig: { aspectRatio: '4:3', ...(size ? { imageSize: size } : {}) } }
 
