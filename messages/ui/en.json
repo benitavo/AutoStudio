@@ -1641,5 +1641,17 @@
   "Gérer mon abonnement": "Manage my subscription",
   "Mes fiches de voitures ({0})": "My car pages ({0})",
   "Vos {0} derniers rendus": "Your last {0} renders",
-  "Les précédents": "Earlier ones"
+  "Les précédents": "Earlier ones",
+  "{0}/5 sur {1} avis de clients": "{0}/5 from {1} customer reviews",
+  "{0} sur 5": "{0} out of 5",
+  "Lire tous les avis": "Read all reviews",
+  "Chaque avis est montré dans la langue du client.": "Each review is shown in the customer's own language.",
+  "Avis clients": "Customer reviews",
+  "Ce que les garages et concessions disent de VirtuAuto : leurs avis, laissés depuis leur compte client.": "What garages and dealerships say about VirtuAuto: their reviews, left from their customer account.",
+  "Ce que nos clients en disent.": "What our customers say.",
+  "Des avis laissés par des garages et des concessions depuis leur compte VirtuAuto.": "Reviews left by garages and dealerships from their VirtuAuto account.",
+  "Seul un compte client peut laisser un avis. Nous relisons chaque avis avant de le publier, dans la langue et avec les mots du client. La note est la moyenne des avis publiés, un par client.": "Only a customer account can leave a review. We read each review before publishing it, in the customer's own language and words. The rating is the average of the published reviews, one per customer.",
+  "Essayez sur une voiture de votre parc : les premiers rendus sont offerts, sans carte bancaire.": "Try it on a car from your stock: the first renders are free, no bank card needed.",
+  "Ce qui a changé pour vous (optionnel)": "What changed for you (optional)",
+  "Garage ou concession (optionnel)": "Garage or dealership (optional)"
 }

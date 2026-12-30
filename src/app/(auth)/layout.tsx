@@ -18,7 +18,7 @@ import { writtenPath, localizedPath } from '@/i18n/routing'
 export default async function AuthLayout({ children }: { children: React.ReactNode }) {
   const tr = await getTr()
   const testimonials = await getPublicTestimonials()
-  const quote = testimonials[0]
+  const quote = testimonials.find(t => t.locale === tr.locale)
 
   return (
     <div className={`${note.variable} flex min-h-screen bg-as-cream text-as-ink`}>
@@ -77,12 +77,12 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           </figcaption>
         </figure>
 
-        {quote && tr.locale === 'fr' && (
+        {quote && (
           <blockquote className="max-w-lg border-l-4 border-as-action pl-4">
-            <p className="leading-relaxed text-as-ink">« {quote.quote} »</p>
+            <p className="leading-relaxed text-as-ink">{tr('« {0} »', [quote.quote])}</p>
             <footer className={`${NOTE} mt-2 text-as-muted`}>
               {quote.name}
-              {(quote.role || quote.location) && `, ${[quote.role, quote.location].filter(Boolean).join(', ')}`}
+              {(quote.role || quote.company || quote.location) && `, ${[quote.role, quote.company, quote.location].filter(Boolean).join(', ')}`}
             </footer>
           </blockquote>
         )}

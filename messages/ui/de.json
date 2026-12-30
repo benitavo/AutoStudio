@@ -1819,5 +1819,17 @@
   "Gérer mon abonnement": "Mein Abonnement verwalten",
   "Mes fiches de voitures ({0})": "Meine Fahrzeugseiten ({0})",
   "Vos {0} derniers rendus": "Ihre letzten {0} Renderings",
-  "Les précédents": "Frühere"
+  "Les précédents": "Frühere",
+  "{0}/5 sur {1} avis de clients": "{0}/5 aus {1} Kundenbewertungen",
+  "{0} sur 5": "{0} von 5",
+  "Lire tous les avis": "Alle Bewertungen lesen",
+  "Chaque avis est montré dans la langue du client.": "Jede Bewertung erscheint in der Sprache des Kunden.",
+  "Avis clients": "Kundenbewertungen",
+  "Ce que les garages et concessions disent de VirtuAuto : leurs avis, laissés depuis leur compte client.": "Was Werkstätten und Autohäuser über VirtuAuto sagen: ihre Bewertungen, abgegeben über ihr Kundenkonto.",
+  "Ce que nos clients en disent.": "Was unsere Kunden sagen.",
+  "Des avis laissés par des garages et des concessions depuis leur compte VirtuAuto.": "Bewertungen von Werkstätten und Autohäusern, abgegeben über ihr VirtuAuto-Konto.",
+  "Seul un compte client peut laisser un avis. Nous relisons chaque avis avant de le publier, dans la langue et avec les mots du client. La note est la moyenne des avis publiés, un par client.": "Nur ein Kundenkonto kann eine Bewertung abgeben. Wir lesen jede Bewertung vor der Veröffentlichung und zeigen sie in der Sprache und den Worten des Kunden. Die Note ist der Durchschnitt der veröffentlichten Bewertungen, eine pro Kunde.",
+  "Essayez sur une voiture de votre parc : les premiers rendus sont offerts, sans carte bancaire.": "Testen Sie es mit einem Auto aus Ihrem Bestand: Die ersten Renderings sind kostenlos, ohne Kreditkarte.",
+  "Ce qui a changé pour vous (optionnel)": "Was sich für Sie geändert hat (optional)",
+  "Garage ou concession (optionnel)": "Werkstatt oder Autohaus (optional)"
 }

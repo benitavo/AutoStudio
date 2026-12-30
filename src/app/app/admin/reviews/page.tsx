@@ -11,6 +11,8 @@ interface ReviewRow {
   displayName: string
   role: string | null
   location: string | null
+  company: string | null
+  result: string | null
   approved: boolean
   createdAt: string
   email: string
@@ -80,6 +82,9 @@ export default function AdminReviewsPage() {
           <p className="text-as-muted mt-2 text-[15px]">
             {pending.length} en attente · {approved.length} publié{approved.length > 1 ? 's' : ''}
           </p>
+          <p className="text-as-muted mt-1 text-sm max-w-[60ch]">
+            Publiez tout avis sincère, même critique, et ne supprimez que le hors sujet : la note du site est la moyenne des avis publiés. Elle s&apos;affiche à partir de 5 clients.
+          </p>
         </div>
       </section>
 
@@ -132,11 +137,13 @@ function ReviewCard({ r, onApprove, onUnpublish, onRemove }: {
           {r.approved ? 'Publié' : 'En attente'}
         </span>
       </div>
+      {r.result && <p className="text-sm font-semibold text-as-ink mb-1">{r.result}</p>}
       <p className="text-sm text-as-muted leading-relaxed mb-3">&ldquo;{r.quote}&rdquo;</p>
       <div className="flex items-center justify-between gap-4">
         <div className="text-xs text-as-muted">
           <span className="font-semibold text-as-muted">{r.displayName}</span>
           {r.role && <> · {r.role}</>}
+          {r.company && <> · {r.company}</>}
           {r.location && <> · {r.location}</>}
           <span className="block mt-0.5">{r.email} · {new Date(r.createdAt).toLocaleDateString('fr-FR')}</span>
         </div>

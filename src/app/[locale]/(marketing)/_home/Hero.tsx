@@ -1,6 +1,8 @@
 import { BeforeAfter } from '@/components/site/BeforeAfter'
 import { comparePicture } from '@/lib/showcase'
 import { fr } from '@/lib/typo'
+import { RatingLine } from '@/components/site/Testimonials'
+import type { ReviewSummary } from '@/lib/reviews'
 import { TrackedLink } from '../_components/TrackedLink'
 import { getTr } from '@/i18n/tr.server'
 
@@ -13,8 +15,11 @@ import { getTr } from '@/i18n/tr.server'
 const SIZES = '(min-width: 1024px) 64vw, 100vw'
 const FADE = '[mask-composite:intersect] [mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.55)_9%,#000_20%,#000_82%,transparent_99%),linear-gradient(transparent,rgba(0,0,0,.5)_9%,#000_22%,#000_74%,transparent_98%)]'
 
-/** withVideo, withVoice: whether the presentation video and its voice are on sale. */
-export async function Hero({ withVideo, withVoice }: { withVideo: boolean; withVoice: boolean }) {
+/**
+ * withVideo, withVoice: whether the presentation video and its voice are on sale.
+ * summary: the rating computed from the published reviews, null while there are too few.
+ */
+export async function Hero({ withVideo, withVoice, summary }: { withVideo: boolean; withVoice: boolean; summary: ReviewSummary | null }) {
   const tr = await getTr()
   return (
     <section aria-labelledby="hero-title" className="on-ink relative isolate overflow-hidden bg-as-night text-as-cream">
@@ -34,6 +39,13 @@ export async function Hero({ withVideo, withVoice }: { withVideo: boolean; withV
           <TrackedLink href="/signup" ctaId="hero_signup" label="Essayer gratuitement" location="hero" className="btn btn-primary btn-lg mt-7 px-8 text-lg">
             {tr('Essayer gratuitement')}
           </TrackedLink>
+          {summary && (
+            <p className="mt-3">
+              <TrackedLink href="/reviews" ctaId="hero_reviews" label="Note des clients" location="hero" className="inline-flex min-h-11 items-center rounded-img text-base text-as-cream/90 underline-offset-4 hover:underline">
+                <RatingLine summary={summary} dark />
+              </TrackedLink>
+            </p>
+          )}
         </div>
         <div className="-mx-[clamp(20px,4vw,48px)] lg:col-span-8 lg:col-start-5 lg:row-start-1 lg:mx-0 lg:ml-auto lg:w-full lg:max-w-[calc((100svh-var(--header-h)-4rem)*1.5)] lg:translate-x-[2vw]">
           <BeforeAfter

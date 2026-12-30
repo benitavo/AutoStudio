@@ -237,6 +237,9 @@ model Review {
   displayName String
   role        String?
   location    String?
+  company     String? // the garage, shown beside the name
+  result      String? // what changed for them, in their words
+  locale      String? // the language they wrote in (fr, en…); null on the first reviews: French
   approved    Boolean  @default(false) // shown publicly only once an admin approves it
   createdAt   DateTime @default(now())
 

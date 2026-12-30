@@ -15,6 +15,8 @@ export default function ReviewPage() {
   const [displayName, setDisplayName] = useState('')
   const [role, setRole]               = useState('')
   const [location, setLocation]       = useState('')
+  const [company, setCompany]         = useState('')
+  const [result, setResult]           = useState('')
   const [consent, setConsent]         = useState(false)
 
   const [saving, setSaving] = useState(false)
@@ -42,7 +44,7 @@ export default function ReviewPage() {
       const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ workspaceId, quote, stars, displayName, role, location }),
+        body: JSON.stringify({ workspaceId, quote, stars, displayName, role, location, company, result, locale: tr.locale }),
       })
       const data = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(tr(data.error ?? 'Erreur inconnue'))
@@ -103,6 +105,9 @@ export default function ReviewPage() {
                 className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-3 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors resize-none"
               />
               <p className="text-xs text-as-muted mt-1.5 text-right">{quote.length}/600</p>
+              <label htmlFor="review-result" className="text-xs font-semibold text-as-muted uppercase tracking-widest mt-3 mb-1.5 block">{tr('Ce qui a changé pour vous (optionnel)')}</label>
+              <input id="review-result" type="text" value={result} onChange={e => setResult(e.target.value)} maxLength={120}
+                className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
             </div>
 
             <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6 space-y-4">
@@ -121,11 +126,18 @@ export default function ReviewPage() {
                     className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
                 </div>
               </div>
-              <div>
-                <label className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">{tr('Ville (optionnel)')}</label>
-                <input type="text" value={location} onChange={e => setLocation(e.target.value)}
-                  placeholder={tr('Lyon, 69')}
-                  className="w-full sm:w-1/2 bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="review-company" className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">{tr('Garage ou concession (optionnel)')}</label>
+                  <input id="review-company" type="text" value={company} onChange={e => setCompany(e.target.value)} maxLength={80}
+                    className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
+                </div>
+                <div>
+                  <label htmlFor="review-city" className="text-xs font-semibold text-as-muted uppercase tracking-widest mb-1.5 block">{tr('Ville (optionnel)')}</label>
+                  <input id="review-city" type="text" value={location} onChange={e => setLocation(e.target.value)} maxLength={80}
+                    placeholder={tr('Lyon, 69')}
+                    className="w-full bg-as-cream border border-as-line rounded-xl px-4 py-2.5 text-sm text-as-ink placeholder:text-as-muted focus:outline-none focus:border-accent-400 focus:bg-white transition-colors" />
+                </div>
               </div>
             </div>
 

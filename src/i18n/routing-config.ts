@@ -25,7 +25,7 @@ export type Locale = (typeof routing.locales)[number]
 export const LOCALE_NAMES: Record<Locale, string> = { fr: 'Français', en: 'English', es: 'Español', pt: 'Português', it: 'Italiano', de: 'Deutsch' }
 
 /** The marketing pages that exist in every language. */
-export const TRANSLATED_PATHS: readonly string[] = ['/', '/pricing']
+export const TRANSLATED_PATHS: readonly string[] = ['/', '/pricing', '/reviews']
 
 /**
  * The sections written in every language: their index exists everywhere, their articles are each

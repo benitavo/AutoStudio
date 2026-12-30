@@ -6,7 +6,7 @@ import { localeAlternates } from '@/lib/seo'
 import { parseLocale } from '@/i18n/detect'
 import { getTr } from '@/i18n/tr.server'
 import { getPublicPricing, euros } from '@/lib/public-pricing'
-import { getPublicTestimonials } from '@/lib/reviews'
+import { forReader, getPublicTestimonials, summarize } from '@/lib/reviews'
 import { H2_HOME, SOFT, TEXT_LINK } from '@/components/croquis/styles'
 import { PricingPlans } from '@/components/site/PricingPlans'
 import { Faq } from '@/components/site/Faq'
@@ -60,7 +60,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   return (
     <>
       <LandingViewedTracker />
-      <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
+      <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} summary={summarize(testimonials)} />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
       {presentationCost != null && <VideoGallery />}
       <BookDemo />
@@ -86,10 +86,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* The named customers, in every language. Until there are some, the approved reviews, which
-          are written in French: the other editions leave them out. */}
+      {/* The named customers, in every language. Then the approved reviews, as their
+          authors wrote them. Neither shows anything while it has nothing real to show. */}
       <CustomerStories items={CUSTOMER_STORIES} />
-      {CUSTOMER_STORIES.length === 0 && locale === 'fr' && <Testimonials items={testimonials} />}
+      <Testimonials items={forReader(testimonials, locale)} summary={summarize(testimonials)} />
 
       <section id="faq" aria-labelledby="faq-title" className={'py-14 md:py-16'}>
         <div className="page-container">

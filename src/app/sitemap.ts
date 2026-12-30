@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { getPublicTestimonials } from '@/lib/reviews'
 import { getAllArticles, articlePath, articleTranslations, SITE_URL } from '@/lib/blog'
 import { getGuide } from '@/lib/guide'
 import { getPublishedGuides, guidePath, guideTranslations } from '@/lib/guides'
@@ -6,7 +7,12 @@ import { localeAlternates } from '@/lib/seo'
 import { alternatesFor, sectionAlternates } from '@/lib/content-seo'
 import { isTranslatedPath, routing, TRANSLATED_PATHS } from '@/i18n/routing-config'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+// Rebuilt every hour: the reviews' page is listed once a first review is published.
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const hasReviews = (await getPublicTestimonials()).length > 0
+  const translated = TRANSLATED_PATHS.filter((p) => p !== '/reviews' || hasReviews)
   const articles = routing.locales.flatMap((l) => getAllArticles(l))
   const guide = getGuide()
   const guides = routing.locales.flatMap((l) => getPublishedGuides(l))
@@ -15,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const marketingPages: { path: string; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency']; priority: number }[] = [
     { path: '/pricing', changeFrequency: 'weekly', priority: 0.9 },
+    ...(hasReviews ? [{ path: '/reviews', changeFrequency: 'weekly' as const, priority: 0.7 }] : []),
     { path: '/features', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/about', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/contact', changeFrequency: 'monthly', priority: 0.6 },
@@ -31,9 +38,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: SITE_URL, changeFrequency: 'weekly', priority: 1, alternates: { languages: localeAlternates('/', 'fr').languages } },
-    // The two pages that exist in every language.
+    // The pages that exist in every language.
     ...routing.locales.filter((l) => l !== routing.defaultLocale).flatMap((l) =>
-      TRANSLATED_PATHS.map((path) => ({
+      translated.map((path) => ({
         url: localeAlternates(path, l).canonical,
         changeFrequency: 'weekly' as const,
         priority: path === '/' ? 0.9 : 0.7,

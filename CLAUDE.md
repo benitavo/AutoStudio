@@ -47,6 +47,7 @@ y redirige.
 | `npm run build`, `npm run lint`, `npx tsc --noEmit` | build, lint, types |
 | `npm run check:watchdog`, `npm run check:vehicle-protection`, `npm run check:photo-check` | tests hors ligne (`node:assert`, sans réseau ni base) |
 | `npm run check:fulfillment` | attribution des plans et crédits sur la base locale (refuse toute autre), idempotence |
+| `npm run check:stripe-webhook` | événements Stripe signés passés à la vraie route, base locale, sans appel à Stripe : ceux de Florelis (même compte Stripe) répondent 200 sans rien changer |
 | `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
 | `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; un fond par angle pour chaque décor, choisi selon le côté photographié ; logo du client entier, à l'endroit et visible sur chaque mur |
 | `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les cinq langues (en allemand seulement pour un texte des seules pages de `GERMAN_PATHS`) ; formules annuelles et Mini (prix, crédits, clés de période) |
@@ -238,6 +239,10 @@ y redirige.
 - Coûts et allocations dans `AiFeature` et `PricingConfig` (page admin) : jamais en dur.
 - Prix « par voiture » du site (cartes, packs, comparatif, FAQ) : calculé sur 5 photos par voiture
   (`PHOTOS_PER_CAR`, `pricePerCar`, `plan-price.ts`), forfait entièrement utilisé.
+- Avis : `reviews.ts`. Un client écrit le sien dans `/app/review` (demandé par e-mail après 3 rendus),
+  un administrateur le publie. La page `/reviews` (six langues), la section de l'accueil et la note de la
+  première section n'existent que s'il y en a ; note calculée, un avis par client, à partir de 5. Clients
+  nommés avec accord écrit : `customer-stories.ts`. Jamais d'avis, de note ni de nombre inventé.
 - `fulfillment.ts` est le **seul** endroit qui accorde un plan ou des crédits payés, idempotent
   (colonne unique `fulfillmentKey`), appelé par le webhook ET par `/api/billing/fulfill` au retour
   de Stripe.

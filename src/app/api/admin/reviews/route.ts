@@ -23,6 +23,8 @@ export async function GET() {
       displayName: r.displayName,
       role: r.role,
       location: r.location,
+      company: r.company,
+      result: r.result,
       approved: r.approved,
       createdAt: r.createdAt,
       email: r.user.email,
