@@ -203,3 +203,32 @@ test('ancien nom : ce que le navigateur gardait passe sous le nouveau, sans rede
   await page.waitForLoadState('networkidle')
   await expect(page.getByRole('button', { name: /accepter/i })).toHaveCount(0)
 })
+
+test('le menu des langues s’ouvre, se parcourt au clavier et change la langue du site', async ({ page, context, baseURL, isMobile }) => {
+  await context.addCookies([{ name: 'NEXT_LOCALE', value: 'fr', url: baseURL! }])
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Tout refuser' }).click()
+  // Again until the page answers: the server sends the button before its script is ready.
+  if (isMobile) await expect(async () => {
+    await page.getByRole('button', { name: 'Ouvrir le menu' }).click({ timeout: 1_000 })
+    await expect(page.locator('#mobile-menu')).toBeVisible({ timeout: 1_000 })
+  }).toPass()
+  const button = page.locator('header [data-language]:visible')
+  const list = page.locator('header').getByRole('menu', { name: 'Langue' })
+  await expect(async () => {
+    await button.click({ timeout: 1_000 })
+    await expect(list).toBeVisible({ timeout: 1_000 })
+  }).toPass()
+  await expect(list.getByRole('menuitemradio')).toHaveCount(6)
+  await expect(list.getByRole('menuitemradio', { name: 'Français' })).toBeFocused()
+  // Escape closes the list only: on a phone, the menu around it stays open.
+  await page.keyboard.press('Escape')
+  await expect(list).toHaveCount(0)
+  await expect(button).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await page.keyboard.press('d')
+  await expect(list.getByRole('menuitemradio', { name: 'Deutsch' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await page.waitForURL('**/de')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'de')
+})

@@ -80,7 +80,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <LanguageSelect dark={dark} />
+          <LanguageSelect dark={dark} compact />
           {signedIn ? (
             <RouteLink href="/app" className={cn('btn', dark ? 'btn-ghost-light' : 'btn-dark')}>{tr('Mon espace')}</RouteLink>
           ) : (
