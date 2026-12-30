@@ -71,8 +71,8 @@ y redirige.
   passent par `tr()` (`messages/ui/de.json`). Pour les autres langues, ces pages n'existent qu'en
   français et y redirigent (`middleware.ts`, `TRANSLATED_PATHS` dans `src/i18n/routing-config.ts`). Hors du français, l'en-tête et le pied de page taisent les liens
   vers les pages françaises, l'accueil les guides et les avis.
-  Accueil, `Journey` (30/12/2026) : chemin des étapes dans toutes les langues, précédé d'une vidéo
-  récapitulative en français ; une langue ne la reçoit qu'avec sa propre vidéo (`RECAP_LOCALES`).
+  Accueil, `Journey` (30/12/2026) : chemin des étapes à côté d'une vidéo : la récapitulative en
+  français (`RECAP_LOCALES`), la vidéo d'exemple de la langue ailleurs. Accueil voulu court.
   Le détail (photos guidées, retouche, fond et logo, lot, vidéo) est sur les fonctionnalités : sections
   (`GuidedPhotos`, `PresentationVideo` ; gabarits de l'éditeur, vidéos d'exemple par langue écrites par
   `scripts/marketing/guided_and_video_assets.ts`).

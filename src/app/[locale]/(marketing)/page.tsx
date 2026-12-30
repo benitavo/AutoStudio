@@ -16,7 +16,6 @@ import { CUSTOMER_STORIES } from '@/lib/customer-stories'
 import { LandingViewedTracker } from './_components/LandingViewedTracker'
 import { TrackedLink } from './_components/TrackedLink'
 import { Hero } from './_home/Hero'
-import { ThreeSteps } from './_home/ThreeSteps'
 import { VideoGallery } from '@/components/site/VideoGallery'
 import { Journey } from './_home/Journey'
 import { TwoExamples } from './_home/TwoExamples'
@@ -27,9 +26,8 @@ import { homeFaq } from './_home/home-faq'
 import { fr } from '@/lib/typo'
 
 // The home on Florelis' "Croquis" model (14/12/2026): the ink hero where the photo of a car is
-// dropped, three steps drawn with pen arrows, the whole journey as a recap video
-// (in French) and a path of steps, two more cars, then a slot to book, prices, questions, guides and a last
-// call over a showroom. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
+// dropped, the whole journey (a video beside a short path of steps), two more cars, then a slot to
+// book, prices, questions, guides and a last call over a showroom. Kept short on purpose. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
 // every language (/en, /es, /pt, /it, /de): its texts go through tr(), and the blocks about pages
 // written in French only (the guides) or in French words (the reviews) show on the French one.
@@ -62,7 +60,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     <>
       <LandingViewedTracker />
       <Hero freeRenders={freeRenders} withVideo={presentationCost != null} />
-      <ThreeSteps />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
       <TwoExamples />
       <BookDemo />
