@@ -20,6 +20,7 @@
     "check:photo-check": "tsx scripts/check-photo-check.ts",
     "check:cabin": "tsx scripts/check-cabin.ts",
     "check:letterbox": "tsx scripts/check-letterbox.ts",
+    "check:stripe-webhook": "tsx scripts/check-stripe-webhook.ts",
     "check:fulfillment": "tsx scripts/check-fulfillment.ts",
     "check:safe-callback": "tsx scripts/check-safe-callback.ts",
     "check:prompts": "tsx scripts/check-prompts.ts",
