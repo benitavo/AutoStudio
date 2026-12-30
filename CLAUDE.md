@@ -131,15 +131,18 @@ y redirige.
     fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
     sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
     Montage « plein écran » (`/app/create`, 30/12/2026, `template: 'signature'` de la même route,
-    même prix ; le menu, l'accueil de l'espace et la bibliothèque y mènent) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
+    même prix ; le menu et la bibliothèque y mènent) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
     `signature.server.ts` (dessin). La voiture remplit l'écran, ses bords prolongés jusqu'à un fond uni ;
     une annotation suit un détail que le client a touché, puis la caméra s'en approche ; fiche finale de
     4 s avec prix, kilométrage, logo et téléphone, chaque champ vide absent. Même minutage et même voix
     que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Exemple :
     `scripts/marketing/signature_demo.ts`. 10 images : 82 s de calcul sur un cœur, 166 s pour 60 s de film.
-    **Une seule entrée, « Créer »** (`src/app/app/create/`), pour les photos, la vidéo ou les deux :
-    `choices.ts` (objectif, activité, interrupteurs, et `stepsOf` : ce qui est éteint n'est pas demandé),
-    `ProjectSteps.tsx` (écrans Projet et Options), `Background.tsx` (décor, logo). `/app/video` et
+    **Une seule entrée, « Créer »** (`src/app/app/create/`), où arrive toute connexion (`/app` y renvoie),
+    pour les photos, la vidéo ou les deux, sur une seule page : `choices.ts` (objectif, activité,
+    interrupteurs : ce qui est éteint n'est pas demandé), `Sections.tsx` (objectif, fond, vidéo, marque),
+    `Background.tsx` (décor, logo). Un seul bouton (`run`) prépare les photos, écrit les textes manquants
+    puis monte le film ; les réglages fins sont repliés. Plus de tableau de bord ni de parc dans le menu
+    (30/12/2026) : compte sur `/app/account`, qui mène aux fiches de voitures de ceux qui en ont. `/app/video` et
     `/app/video/studio` y renvoient ; l'ancien formulaire ne s'ouvre plus que pour corriger une vidéo
     « reportage » (`?correct=`) ou avec `?simple=1` ; l'ancien générateur `/app/editor` marche encore, sans
     lien vers lui. Musiques : `music.ts` (quatre morceaux originaux, `scripts/marketing/video_music*.py`,
@@ -152,12 +155,12 @@ y redirige.
     celle qui manque (`CarModel`, `api/car-models`, propre au garage) ; une image se refait seule, la
     version précédente reste. Styles et voix : `voices.ts`. Durée (`limitsOf`), volume de la musique et
     couverture (`drawCover`, vignette de la `Photo`) : `signature.ts`. Brouillon sur l'appareil, 14 jours
-    (`studio-draft.ts`), rappelé sur l'accueil de l'espace (`VideoDraftCard`).
+    (`studio-draft.ts`), repris à l'ouverture de « Créer ».
   - `vehicle-catalog.ts` (marché européen) et `vehicle-catalog-world.ts` (reste du monde, 29/12/2026),
     fusionnés par `modelsOf` : marques, modèles et années depuis 1990, écrits à la main, sans service
     payant. Un modèle oublié s'ajoute sur une ligne ; « Autre marque », « Autre modèle » et « Autres
     années » acceptent tout le reste. Menus partagés : `MakeOptions`, `YearOptions` (`CarFields.tsx`).
-  - `vehicles.ts`, `vehicles.server.ts`, `vehicle-ad*.ts` : « Mon parc » (`/app/vehicles`, 29/12/2026).
+  - `vehicles.ts`, `vehicles.server.ts`, `vehicle-ad*.ts` : les fiches de voitures (`/app/vehicles`, 29/12/2026 ; hors du menu depuis le 30/12/2026).
     Une fiche par voiture (`Vehicle`), enregistrée champ par champ à la sortie de chacun ; ses rendus lui
     sont rattachés (`/app/create?vehicle=`, ou depuis la bibliothèque) et échappent alors à la purge
     des 30 jours. « Tout préparer » enchaîne les routes existantes : textes (gratuits), texte de la

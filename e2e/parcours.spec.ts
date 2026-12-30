@@ -54,7 +54,7 @@ test('espace : il s’ouvre sur « Créer », les crédits offerts sont affiché
   await page.goto('/app')
   await expect(page).toHaveURL(/\/app\/create$/)
   await expect(page.getByRole('heading', { level: 1, name: 'Créer' })).toBeVisible()
-  await page.getByRole('link', { name: 'Mon compte' }).click()
+  await page.getByRole('link', { name: 'Mon compte' }).press('Enter')
   await expect(page.getByRole('region', { name: 'Mon compte' })).toContainText(`Crédits restants${monthly + bonus}`)
 })
 

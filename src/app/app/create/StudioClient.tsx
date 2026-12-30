@@ -853,19 +853,6 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
           </fieldset>
 
           <aside aria-label={tr('Aperçu et prix')} className="lg:sticky lg:top-6">
-            {preview && <div className="mb-4 max-lg:hidden">
-            <div className="relative mx-auto max-h-[62vh] overflow-hidden rounded-2xl bg-as-ink max-lg:max-w-[240px]" style={{ aspectRatio: `${frame.width} / ${frame.height}` }}>
-              {shownPhoto && (
-                // eslint-disable-next-line @next/next/no-img-element -- a sketch of the frame, its own proportions kept
-                <img src={shownPhoto.url} alt="" className={cn('absolute', format === 'landscape' ? 'right-0 top-0 h-full w-[72%] object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)]' : 'left-0 w-full [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_72%,transparent)]', format === 'vertical' && 'top-[14%] scale-[1.12]', format === 'square' && 'top-0')} />
-              )}
-              <div className={cn('absolute text-as-cream', format === 'vertical' ? 'left-[6%] right-[15%] top-[59%]' : format === 'square' ? 'inset-x-[5%] top-[71%]' : 'left-[5%] top-[37%] w-[30%]')}>
-                {index === 0 && hasVehicle && <p className="font-display text-2xl font-extrabold uppercase leading-none">{vehicle.model}</p>}
-                {choices.captions && said && <p className="mt-1.5 font-display text-sm font-bold leading-tight">{said}</p>}
-              </div>
-            </div>
-            <p className="mt-2 text-center text-xs text-as-muted">{tr('Aperçu de la mise en page')}</p>
-            </div>}
             <div className={cn(CARD, 'max-lg:fixed max-lg:inset-x-0 max-lg:bottom-16 max-lg:z-10 max-lg:rounded-none max-lg:border-x-0 max-lg:border-b-0 max-lg:px-4 max-lg:py-2.5')}>
               <dl className="mb-3 space-y-1.5 border-b border-as-line pb-3 text-sm max-lg:hidden">
                 {([
@@ -887,6 +874,19 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
               {!busy && !error && !asked && blockers.length > 0 && <p className="mt-2 text-xs text-as-muted max-lg:hidden">{tr('Il reste à faire : {0}', [blockers[0].text])}</p>}
               <p className="mt-2 text-xs text-as-muted max-lg:hidden">{tr('En cas d’échec, vos crédits vous sont rendus automatiquement.')}</p>
             </div>
+            {preview && <div className="mt-4 max-lg:hidden">
+            <div className="relative mx-auto max-h-[46vh] overflow-hidden rounded-2xl bg-as-ink" style={{ aspectRatio: `${frame.width} / ${frame.height}` }}>
+              {shownPhoto && (
+                // eslint-disable-next-line @next/next/no-img-element -- a sketch of the frame, its own proportions kept
+                <img src={shownPhoto.url} alt="" className={cn('absolute', format === 'landscape' ? 'right-0 top-0 h-full w-[72%] object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)]' : 'left-0 w-full [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_72%,transparent)]', format === 'vertical' && 'top-[14%] scale-[1.12]', format === 'square' && 'top-0')} />
+              )}
+              <div className={cn('absolute text-as-cream', format === 'vertical' ? 'left-[6%] right-[15%] top-[59%]' : format === 'square' ? 'inset-x-[5%] top-[71%]' : 'left-[5%] top-[37%] w-[30%]')}>
+                {index === 0 && hasVehicle && <p className="font-display text-2xl font-extrabold uppercase leading-none">{vehicle.model}</p>}
+                {choices.captions && said && <p className="mt-1.5 font-display text-sm font-bold leading-tight">{said}</p>}
+              </div>
+            </div>
+            <p className="mt-2 text-center text-xs text-as-muted">{tr('Aperçu de la mise en page')}</p>
+            </div>}
           </aside>
         </div>
       </div>
