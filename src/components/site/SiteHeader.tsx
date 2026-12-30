@@ -36,7 +36,8 @@ export function SiteHeader() {
   const signedIn = status === 'authenticated' && !!session?.user
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
-  // The home is a dark room (30/12/2026): its header is part of it. Every other page keeps the paper.
+  // The home is a dark room (30/12/2026): its header is part of it, and as
+  // wide as its first section, so the logo stands above the title. Every other page keeps the paper.
   const dark = pathname === '/'
   const hover = dark ? 'hover:bg-as-cream/10 hover:text-as-cream' : 'hover:bg-as-ink/[0.05] hover:text-as-ink'
   const outline = dark ? 'btn-ghost-light' : 'btn-secondary'
@@ -57,7 +58,7 @@ export function SiteHeader() {
   return (
     <header className={cn('sticky top-0 z-50 border-b', dark ? 'on-ink border-as-cream/10 bg-as-night text-as-cream' : 'border-as-line bg-as-cream')}>
       <PromoBanner ctaHref="/pricing" />
-      <div className="page-container flex h-16 items-center justify-between gap-6 lg:gap-3 xl:gap-6">
+      <div className={cn('page-container flex h-16 items-center justify-between gap-6 lg:gap-3 xl:gap-6', dark && 'lg:max-w-[120rem]')}>
         <Link href="/" aria-label={tr('VirtuAuto, accueil')} className="shrink-0">
           <Logo tone={dark ? 'light' : 'dark'} className="h-5 sm:h-6" />
         </Link>
