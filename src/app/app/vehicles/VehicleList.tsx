@@ -49,7 +49,7 @@ export default function VehicleList({ cars }: { cars: ListedCar[] }) {
 
   return (
     <div className="min-h-screen bg-as-cream pb-24 text-as-ink lg:pb-12">
-      <div className="max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Mon parc')}</h1>

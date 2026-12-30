@@ -148,6 +148,10 @@ y redirige.
     lien vers lui. Musiques : `music.ts` (quatre morceaux originaux, `scripts/marketing/video_music*.py`,
     extraits dans `public/music`). Couverture par IA : `api/retouch` avec `cover: true` (coût d'une
     retouche, `Photo` marquée `gemini_cover`, jamais une image du film) ; le titre est posé par notre code.
+    La voiture se demande juste après les photos, seul autre champ obligatoire. Pendant le travail, `Making.tsx` prend la place du
+    résultat (étapes, avancement au temps mesuré). Toute liste déroulante de l'espace est `components/app/Select.tsx`, jamais un
+    `<select>` natif. Sans motorisation ni boîte saisies, la voix n'en dit rien (ni les puissances de la gamme), et la couverture
+    ne dit jamais « nouveau » : essai réel du 30/12/2026.
     Dans cette page : `AddPhotos` et `photos.ts` déposent ou prennent les
     photos et changent leur fond par `api/background-swap` (un crédit chacune), ou les gardent telles
     quelles, gratuitement (`api/photos/interior` avec `outside: true`, `Photo` marquée `original_photo`,

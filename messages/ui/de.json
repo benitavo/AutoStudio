@@ -1819,5 +1819,14 @@
   "Gérer mon abonnement": "Mein Abonnement verwalten",
   "Mes fiches de voitures ({0})": "Meine Fahrzeugseiten ({0})",
   "Vos {0} derniers rendus": "Ihre letzten {0} Renderings",
-  "Les précédents": "Frühere"
+  "Les précédents": "Frühere",
+  "Non précisé": "Keine Angabe",
+  "Les images de la vidéo": "Die Bilder des Videos",
+  "Voir toutes les images ({0})": "Alle Bilder ansehen ({0})",
+  "Photos dans leur décor : {0} sur {1}": "Fotos vor ihrem Hintergrund: {0} von {1}",
+  "Photos dans leur décor": "Fotos vor ihrem Hintergrund",
+  "Montage de la vidéo": "Schnitt des Videos",
+  "Création en cours": "Wird erstellt",
+  "Environ {0} minutes. Gardez cette page ouverte.": "Etwa {0} Minuten. Lassen Sie diese Seite geöffnet.",
+  "Environ une minute. Gardez cette page ouverte.": "Etwa eine Minute. Lassen Sie diese Seite geöffnet."
 }

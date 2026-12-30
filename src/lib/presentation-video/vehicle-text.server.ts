@@ -35,8 +35,9 @@ const STYLE_RULE: Record<TextStyle, string> = {
   social: 'Style: for social networks: very short sentences, eight words at most, direct, one idea each.',
 }
 
-/** What the one who speaks does with the car; nothing for those who simply sell it. */
-const BUSINESS_RULE: Partial<Record<Business, string>> = {
+/** What the one who speaks does with the car. */
+const BUSINESS_RULE: Record<Business, string> = {
+  garage: 'The speaker is an independent garage, not a dealership: the invitation is to come and see the car at the garage, and never uses the word for a dealership or a showroom.',
   concession: 'The speaker is a car dealership: the invitation is to come to the showroom.',
   mandataire: 'The speaker is a car broker who finds the car for the buyer: the invitation is to get in touch, never to visit a showroom.',
   location: 'The speaker rents this car out: it is not for sale. The invitation is to book it, and no sentence speaks of buying or selling.',
@@ -57,6 +58,13 @@ const SCHEMA = {
   required: ['known', 'pictures'],
 }
 
+/**
+ * In place of an engine or a gearbox the dealer has not given. The range's own (« from 163 to 213
+ * horsepower », « two or four driven wheels ») was heard as this car's: a buyer would hold the
+ * dealer to it.
+ */
+const SEEN = "another thing this very picture clearly shows of the car's outside or inside, not said by any other sentence; never its engine, its power, its gearbox or its driven wheels"
+
 /** What a sentence on that subject says, for the writer. */
 function subject(topic: Topic, vehicle: Vehicle, mileageSaid: boolean): string {
   switch (topic) {
@@ -64,9 +72,10 @@ function subject(topic: Topic, vehicle: Vehicle, mileageSaid: boolean): string {
     case 'front': return 'the style of this generation, as its front shows it: the lights, the grille'
     case 'engine': return vehicle.engine
       ? 'the engine of this car, "engine" in the data: its fuel and its power, with the torque if you are sure of it for that engine'
-      : vehicle.fuel ? 'the engines of the range that year that run on the "fuel" in the data, and their range of power'
-        : 'the engines of the range that year: their fuel and the range of power'
-    case 'gearbox': return `${vehicle.gearbox ? 'the gearbox of this car, "gearbox" in the data,' : vehicle.engine ? 'the gearbox of that engine (both, if it came with two)' : 'the gearboxes'} and the driven wheels, or the fuel consumption, or the official WLTP range of an electric or plug-in hybrid car`
+      : vehicle.fuel ? 'what this car runs on, "fuel" in the data, and nothing else of its engine: no power, no size'
+        : SEEN
+    case 'gearbox': return vehicle.engine ? `${vehicle.gearbox ? 'the gearbox of this car, "gearbox" in the data,' : 'the gearbox of that engine, if it came with only one,'} or its driven wheels, or its fuel consumption, or the official WLTP range of an electric or plug-in hybrid car`
+      : vehicle.gearbox ? 'the gearbox of this car, "gearbox" in the data, and nothing else of its mechanics' : SEEN
     case 'rear': return 'what the rear shows of the car: the lights, the tailgate'
     case 'look': return "the car's lines as the picture shows them: its silhouette, its proportions, its wheels"
     case 'equipment': return 'what is clearly seen of the equipment: the steering wheel, the seats, the instruments'
@@ -105,14 +114,14 @@ ${JSON.stringify(vehicle)}
 
 Answer in JSON:
 - known: false if you do not know this model as sold that year, in Europe or anywhere else.
-- cover: the words written on the video's cover, in ${LANGUAGE[locale]}: ${COVER_IDEA_CHARS} characters at most, two to five words with the model's name among them, that make one want to press play. No figure except one that is part of the model's name, no price, no superlative, no promise, no full stop.
+- cover: the words written on the video's cover, in ${LANGUAGE[locale]}: ${COVER_IDEA_CHARS} characters at most, two to five words with the model's name among them, that make one want to press play. No figure except one that is part of the model's name, no price, no superlative, no promise, no full stop. Never the word "new": the car is second-hand.
 - pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${budget} characters at most each unless said otherwise:
 ${plan}
 
 Rules:
-- A sentence speaks only of what its own picture shows, except the engine, the gearbox and the consumption, which may be said over any picture. Name an equipment only if it is clearly seen on that picture.
+- A sentence speaks only of what its own picture shows, except the engine, the gearbox and the consumption, which may be said over any picture when the data gives them. Name an equipment only if it is clearly seen on that picture.
 - Figures rather than adjectives, two figures at most per sentence. The liveliness comes from the rhythm and from plain, exact words, never from praise or far-fetched images: each sentence tells something concrete about the car.
-- ${vehicle.engine ? 'Only facts true of the version given in "engine"; if you are not sure of one for that version, leave it out.' : 'Only facts true of the whole range sold that year, in Europe or, for a model never sold there, on its home market; when versions differ, give the range ("from 75 to 130 horsepower") or say "depending on version".'}
+- ${vehicle.engine ? 'Only facts true of the version given in "engine"; if you are not sure of one for that version, leave it out.' : 'The data gives no version: never tell what changes from one to another (power, engine size, gearbox, driven wheels, consumption, trim), not even as a range or with "depending on version". Only what holds for every car of this model that year.'}
 - Write every number in digits, never in words, with the separators of ${LANGUAGE[locale]}: figures are picked out on screen. Write units in full words as they are said (horsepower, litres, newton metres, kilometres), never abbreviated: the text is read aloud. An engine is told by its size in litres and its power, not by its code.
 - Leave out anything you are not sure of: an empty sentence ("") is better than a wrong figure. If you do not know this model, still write the sentences that need no knowledge of it (the opening line, what the pictures show, the dealer's words, the invitation) and leave the others empty.
 - About this particular car (mileage, condition, history, options, price, warranty), say only what the data gives in "mileage" and "highlights". Never name its colour.
@@ -143,11 +152,13 @@ export interface Scenario {
 }
 
 const COVER_IDEA_CHARS = 32
+/** « Nouveau Nissan X-Trail » was proposed for a second-hand one. */
+const SAID_NEW = /(?<!\p{L})(nouveau|nouvel|nouvelle|neuf|neuve|new|nuevo|nueva|novo|nova|nuovo|nuova|neu|neue|neuer|neues)(?!\p{L})/iu
 /** The cover's words, refused when they are too long or bring in a figure the car's name does not have. */
 export function readCoverIdea(raw: unknown, model: string): string {
   const s = typeof raw === 'string' ? raw.replace(/[\u0000-\u001f\u007f<>{}"«»“”]/g, ' ').replace(/\s+/g, ' ').trim().replace(/[.!]+$/, '').trim() : ''
   const figures: string[] = s.match(/\d+/g) ?? []
-  return s.length > MAX_COVER_CHARS || figures.some(f => !model.includes(f)) ? '' : s
+  return s.length > MAX_COVER_CHARS || (SAID_NEW.test(s) && !SAID_NEW.test(model)) || figures.some(f => !model.includes(f)) ? '' : s
 }
 
 /** What is given up first when the text is too long: the opening line and the invitation, last. */

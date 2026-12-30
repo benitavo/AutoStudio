@@ -99,6 +99,9 @@ async function main() {
   assert.equal(read('none', 'back'), 'arriere')
   assert.equal(read('none', 'none', 'left'), 'profil-gauche')
   assert.equal(read('none', 'none', 'right'), 'profil-droit')
+  // A profile whose headlights show is a profile all the same.
+  assert.equal(read('none', 'front', 'left'), 'profil-gauche')
+  assert.equal(read('none', 'back', 'right'), 'profil-droit')
   // Half an answer keeps the right slant; no answer says nothing.
   assert.equal(read('left'), 'trois-quarts-avant-gauche')
   assert.equal(read('right', 'none'), 'trois-quarts-avant-droit')

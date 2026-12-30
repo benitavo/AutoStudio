@@ -73,7 +73,7 @@ export default function BrandKitPage() {
   return (
     <div className="pb-24 lg:pb-12 bg-as-cream min-h-screen">
       <section className="border-b border-as-line bg-gradient-to-b from-as-cream to-transparent">
-        <div className="px-6 lg:px-10 py-8 max-w-[900px]">
+        <div className="mx-auto px-6 lg:px-10 py-8 max-w-[900px]">
           <div className="text-[11px] font-semibold tracking-[0.16em] uppercase text-as-amber mb-2">{tr('Kit de marque')}</div>
           <h1 className="font-display font-bold text-[clamp(1.9rem,4vw,2.6rem)] leading-[1.1] text-as-ink">{tr('Votre marque.')}</h1>
           <p className="text-as-muted mt-2 text-[15px]">
@@ -82,7 +82,7 @@ export default function BrandKitPage() {
         </div>
       </section>
 
-      <div className="px-6 lg:px-10 py-8 max-w-[900px] space-y-6">
+      <div className="mx-auto px-6 lg:px-10 py-8 max-w-[900px] space-y-6">
         {/* Business name */}
         <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
           <h2 id="brand-name-title" className="font-display font-semibold text-base text-as-ink mb-4">{tr('Nom de l\'entreprise')}</h2>

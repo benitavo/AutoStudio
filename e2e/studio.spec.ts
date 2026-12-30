@@ -3,7 +3,7 @@ import path from 'node:path'
 import bcrypt from 'bcryptjs'
 import { expect, test, type Page } from '@playwright/test'
 import sharp from 'sharp'
-import { collectErrors, creditsOf, deleteAccount, query, refuseCookies } from './helpers'
+import { collectErrors, creditsOf, deleteAccount, query, refuseCookies, pickIn } from './helpers'
 
 // The one page for photos and video, on a phone: what for, the pictures, what to turn on, then one
 // button and the downloaded file, photos alone or with their film, then a free correction, a failure that gives the credits back, and the sheet that never
@@ -119,9 +119,9 @@ test('partir d’images déjà faites : elles se rangent seules, puis la voiture
   await page.getByRole('button', { name: 'Créer la vidéo' }).click()
   await expect(page.getByRole('alert').filter({ hasText: 'Choisissez la marque, le modèle et l’année.' })).toBeVisible()
   await page.getByRole('button', { name: 'Choisir dans les listes' }).click()
-  await page.getByRole('combobox', { name: 'Marque' }).selectOption('Nissan')
-  await page.getByRole('combobox', { name: 'Modèle', exact: true }).selectOption('X-Trail')
-  await page.getByRole('combobox', { name: 'Année' }).selectOption('2023')
+  await pickIn(page.getByRole('combobox', { name: 'Marque' }), 'Nissan')
+  await pickIn(page.getByRole('combobox', { name: 'Modèle', exact: true }), 'X-Trail')
+  await pickIn(page.getByRole('combobox', { name: 'Année' }), '2023')
   await page.getByRole('textbox', { name: 'Kilométrage' }).fill('18 500 km')
   await page.getByRole('textbox', { name: 'Prix' }).fill('38 900 €')
   await expect(page.getByRole('switch', { name: 'Afficher le prix' })).toBeChecked()
@@ -237,6 +237,9 @@ test('des photos déposées reçoivent le même décor, l’intérieur reste tel
   await expect(add().getByRole('img', { name: /^Photo \d/ })).toHaveCount(0, { timeout: 60_000 })
   expect(renders.map(r => r.view).sort()).toEqual(['avant', 'trois-quarts-avant-gauche'])
   expect(new Set(renders.map(r => r.slug))).toEqual(new Set(['hall-jardin']))
+  // The pictures of the video are shown on their own; the others stay folded away.
+  await expect(page.getByRole('heading', { name: 'Les images de la vidéo' })).toBeVisible()
+  await unfold('library')
   await expect(page.getByRole('group', { name: 'Décor des images prêtes' }).getByRole('button', { name: 'Hall sur jardin' })).toHaveAttribute('aria-pressed', 'true')
   await unfold('pictures')
   await expect(at('pictures').getByRole('button', { name: /^Image \d : / })).toHaveCount(3)
@@ -254,6 +257,8 @@ test('sans changer le fond, les photos sont gardées gratuitement et rangées se
   await add().locator('input[type=file][multiple]').setInputFiles([file('IMG_2041.jpg', '3-profil-droit')])
   await option('Remplacer le fond').press('Space')
   await add().getByRole('button', { name: 'Voir d’abord les photos · gratuit' }).click()
+  await expect(add().getByRole('img', { name: /^Photo \d/ })).toHaveCount(0, { timeout: 60_000 })
+  await unfold('library')
   await expect(page.getByRole('group', { name: 'Décor des images prêtes' }).getByRole('button', { name: 'Photo d’origine' })).toHaveAttribute('aria-pressed', 'true', { timeout: 60_000 })
   await expect(page.getByRole('button', { name: 'Profil droit', exact: true })).toContainText('1')
   expect(await total()).toBe(start)
@@ -265,21 +270,23 @@ test('la voiture se cherche en un champ, une voiture absente s’ajoute une fois
   const search = page.getByRole('combobox', { name: 'Modèle de la voiture' })
   await search.fill('clio 2019')
   await search.press('Enter')
-  await expect(page.getByRole('combobox', { name: 'Marque' })).toHaveValue('Renault')
-  await expect(page.getByRole('combobox', { name: 'Modèle', exact: true })).toHaveValue('Clio')
-  await expect(page.getByRole('combobox', { name: 'Année' })).toHaveValue('2019')
+  await expect(page.getByRole('combobox', { name: 'Marque' })).toContainText('Renault')
+  await expect(page.getByRole('combobox', { name: 'Modèle', exact: true })).toContainText('Clio')
+  await expect(page.getByRole('combobox', { name: 'Année' })).toContainText('2019')
   await search.fill('Renault Fusée 2022')
   await shot('10-recherche')
   await page.getByRole('option', { name: 'Ajouter ce modèle' }).click()
   const form = page.getByRole('group', { name: 'Ajouter ce modèle' })
   await expect(form.getByLabel('Modèle')).toHaveValue('Fusée')
   await form.getByLabel('Motorisation').fill('E-Tech 200')
-  await form.getByLabel('Carburant').selectOption('Hybride')
-  await form.getByLabel('Boîte').selectOption('Automatique')
+  await pickIn(form.getByRole('combobox', { name: 'Carburant' }), 'Hybride')
+  await pickIn(form.getByRole('combobox', { name: 'Boîte' }), 'Automatique')
   await shot('11-ajouter-modele')
   await form.getByRole('button', { name: 'Ajouter', exact: true }).click()
+  // Its own fields have the same names: gone first.
+  await expect(form).toHaveCount(0)
   await expect(page.getByLabel('Motorisation')).toHaveValue('E-Tech 200')
-  await expect(page.getByLabel('Carburant')).toHaveValue('Hybride')
+  await expect(page.getByRole('combobox', { name: 'Carburant' })).toContainText('Hybride')
   const again = await page.request.post('/api/car-models', { data: { make: 'RENAULT', model: 'fusee', year: 2022, engine: 'e-tech 200' } })
   expect(again.ok()).toBe(true)
   expect(await query(`SELECT id FROM "CarModel" WHERE "workspaceId" = $1`, [workspace])).toHaveLength(1)
@@ -304,7 +311,7 @@ test('voix, durée et couverture suivent dans le film, puis le film suivant', as
   for (const name of ['Face avant', '3/4 avant gauche']) await page.getByRole('button', { name, exact: true }).first().click()
   const count = await page.locator('#creer-library li [aria-pressed="true"]').count()
   expect(count).toBeGreaterThan(1)
-  await page.getByLabel('Langue de la vidéo').selectOption('es')
+  await pickIn(page.getByRole('combobox', { name: 'Langue de la vidéo' }), 'Español')
   await page.getByRole('radio', { name: '15 s' }).press('Space')
   await unfold('words')
   await page.getByRole('radio', { name: /^Vendeur/ }).press('Space')
@@ -374,6 +381,12 @@ test('d’une traite : deux photos déposées, un seul bouton, et la vidéo est 
   await search.press('Enter')
   await expect(page.getByText('Total : 8 crédits')).toBeVisible()
   await page.getByRole('button', { name: 'Tout créer' }).click()
+  // The wait takes the place of the result, its steps told.
+  const wait = page.getByRole('region', { name: 'Création en cours' })
+  await expect(wait).toBeInViewport()
+  await expect(wait.getByRole('listitem')).toHaveCount(3)
+  await expect(wait.getByText('Montage de la vidéo')).toHaveAttribute('aria-current', 'step', { timeout: 60_000 })
+  await shot('19-attente')
   await expect(page.getByRole('heading', { name: 'Votre vidéo est prête' })).toBeVisible({ timeout: 280_000 })
   expect(asks).toHaveLength(1)
   const { input } = (await films()).at(-1)!
@@ -381,6 +394,83 @@ test('d’une traite : deux photos déposées, un seul bouton, et la vidéo est 
   expect(input).toMatchObject({ voice: true, captions: true })
   // The renders are played here, without their debit: the film and its text alone are charged.
   expect(await total()).toBe(start - 6)
+})
+
+test('chaque réglage de la vidéo part avec la demande', async () => {
+  test.setTimeout(240_000)
+  await page.evaluate(() => localStorage.removeItem('virtuauto-studio-draft'))
+  await page.goto('/app/create')
+  await unfold('library')
+  // Enough of them for a film of 30 seconds.
+  await page.getByRole('group', { name: 'Décor des images prêtes' }).getByRole('button', { name: 'Hall sur jardin' }).click()
+  for (const name of ['Face avant', '3/4 avant gauche', 'Intérieur : console centrale']) {
+    const tile = page.locator('#creer-library').getByRole('button', { name, exact: true }).first()
+    if (await tile.count() && await tile.getAttribute('aria-pressed') === 'false') await tile.click()
+  }
+  expect(await page.locator('#creer-library li [aria-pressed="true"]').count()).toBeGreaterThan(1)
+  const search = page.getByRole('combobox', { name: 'Modèle de la voiture' })
+  await search.fill('clio 2019')
+  await search.press('Enter')
+  const sent: Record<string, unknown>[] = []
+  await page.route('**/api/presentation-video', async route => { sent.push(route.request().postDataJSON()); await route.fulfill({ json: { error: 'La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.' } }) })
+  const music = ['Calme', 'Élégante', 'Énergique', 'Cinéma']
+  const [level, voices] = [['Douce', 'Normale', 'Forte'], ['Homme, voix de reportage', 'Homme, ton ferme', 'Homme, ton enjoué', 'Femme, ton assuré', 'Femme, ton léger', 'Femme, voix jeune']]
+  const languages: [string, string][] = [['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['pt', 'Português'], ['it', 'Italiano'], ['de', 'Deutsch']]
+  const lengths = ['auto', '15', 'auto', '15', 'auto', '15']
+  const places: [string, string][] = [['Instagram Reel', 'vertical'], ['TikTok', 'vertical'], ['YouTube Short', 'vertical'], ['Facebook', 'square'], ['Annonce en ligne', 'landscape'], ['Page du véhicule', 'landscape']]
+  for (let i = 0; i < 6; i++) {
+    await page.getByRole('radio', { name: places[i][0], exact: true }).press('Space')
+    await page.getByRole('radio', { name: lengths[i] === 'auto' ? 'Auto' : `${lengths[i]} s`, exact: true }).press('Space')
+    await page.getByRole('radio', { name: voices[i], exact: true }).press('Space')
+    await page.getByRole('radiogroup', { name: 'Musique' }).getByRole('radio', { name: new RegExp(`^${music[i % 4]}`) }).press('Space')
+    await page.getByRole('radio', { name: level[i % 3], exact: true }).press('Space')
+    await pickIn(page.getByRole('combobox', { name: 'Langue de la vidéo' }), languages[i][1])
+    await page.getByRole('button', { name: 'Créer la vidéo' }).click()
+    await expect.poll(() => sent.length).toBe(i + 1)
+    await expect(page.getByRole('alert').filter({ hasText: 'aucun crédit' })).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Création en cours' })).toHaveCount(0)
+    expect(sent[i]).toMatchObject({ format: places[i][1], length: lengths[i], locale: languages[i][0], voice: true, captions: true, music: true, musicId: ['calme', 'elegante', 'energique', 'cinema'][i % 4], musicLevel: ['douce', 'normale', 'forte'][i % 3] })
+  }
+  expect(new Set(sent.map(r => r.voiceId)).size).toBe(6)
+  // Everything off: the pictures alone, without a word nor a sound.
+  for (const name of ['Voix', 'Textes à l’écran', 'Musique']) await option(name).press('Space')
+  await page.getByRole('button', { name: 'Créer la vidéo' }).click()
+  await expect.poll(() => sent.length).toBe(7)
+  expect(sent[6]).toMatchObject({ voice: false, captions: false, music: false })
+  await page.unroute('**/api/presentation-video')
+})
+
+test('les listes : au clavier, à la première lettre, et jamais sous la barre du téléphone', async () => {
+  await page.evaluate(() => localStorage.removeItem('virtuauto-studio-draft'))
+  await page.goto('/app/create')
+  const wide = page.viewportSize()!
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.getByRole('button', { name: 'Choisir dans les listes' }).click()
+  const make = page.getByRole('combobox', { name: 'Marque' })
+  await make.focus()
+  await page.keyboard.type('toy')
+  await expect(page.getByRole('option', { name: 'Toyota' })).toBeInViewport()
+  await page.keyboard.press('Enter')
+  await expect(make).toContainText('Toyota')
+  await expect(make).toBeFocused()
+  const model = page.getByRole('combobox', { name: 'Modèle', exact: true })
+  await model.press('ArrowDown')
+  await page.keyboard.press('End')
+  await expect(page.getByRole('option', { name: 'Autre modèle' })).toBeInViewport()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('listbox', { name: 'Modèle' })).toHaveCount(0)
+  await expect(model).toContainText('Choisir')
+  // Low on the screen, it opens upwards, whole and above the bar with the price.
+  const language = page.getByRole('combobox', { name: 'Langue de la vidéo' })
+  await language.evaluate(el => window.scrollBy(0, el.getBoundingClientRect().bottom - 640))
+  await language.click()
+  const list = (await page.getByRole('listbox', { name: 'Langue de la vidéo' }).boundingBox())!
+  expect(list.y).toBeGreaterThan(0)
+  expect(list.y + list.height).toBeLessThan((await language.boundingBox())!.y)
+  await shot('20-liste-langue')
+  await page.getByRole('heading', { name: 'Quel est votre objectif ?' }).dispatchEvent('pointerdown')
+  await expect(page.getByRole('listbox')).toHaveCount(0)
+  await page.setViewportSize(wide)
 })
 
 test('sans vidéo : les photos seules, une retouche, puis tout le lot téléchargé', async () => {

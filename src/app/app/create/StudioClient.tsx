@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ChevronDown, ChevronUp, Clapperboard, Copy, Download, ImageIcon, Loader2, PenLine, RefreshCw, Share2, Sparkles, Undo2, X } from 'lucide-react'
 import { VerifyEmailModal } from '@/components/app/VerifyEmailModal'
-import { MakeOptions, YearOptions } from '@/components/app/CarFields'
+import { makeGroups, modelGroups, yearGroups } from '@/components/app/CarFields'
+import { Select } from '@/components/app/Select'
 import { trKey } from '@/i18n/tr-core'
 import { useTr } from '@/i18n/tr'
 import { bulkDownload, slugForFile } from '@/lib/bulk-download'
@@ -20,7 +21,7 @@ import { TEXT_STYLES, type VoiceId } from '@/lib/presentation-video/voices'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { draftKeyOf, readDraft, writeDraft } from '@/lib/studio-draft'
 import { cn } from '@/lib/utils'
-import { modelsOf, OTHER } from '@/lib/vehicle-catalog'
+import { OTHER } from '@/lib/vehicle-catalog'
 import { FUELS, GEARBOXES, type FoundCar, type OwnCar } from '@/lib/vehicle-search'
 import { formatPrice, wholeNumber } from '@/lib/vehicles'
 import { CARD, FIELD, ICON_BUTTON, NO_CAR, PRIMARY, Thumb, toForm, type Car, type Correction, type Line, type Props, type SourcePhoto } from '../video/VideoClient'
@@ -29,6 +30,7 @@ import { useBackground } from './Background'
 import { CarSearch } from './CarSearch'
 import { FIRST, type Choices, type Goal, type SectionId } from './choices'
 import { addPhoto, type Decor } from './photos'
+import { Making, type Job, type Step } from './Making'
 import { BackgroundSection, BrandSection, CHIP, GoalSection, TITLE, VideoSection } from './Sections'
 import { Switch } from './Switch'
 
@@ -79,6 +81,9 @@ const NO_COVER: CoverChoice = { photoId: null, title: null }
 
 type Result = { photoId?: string; enhancedUrl?: string; coverUrl?: string; error?: string }
 
+/** Pictures already made shown at first: an account holds hundreds, of other cars mostly. */
+const READY_SHOWN = 12
+
 export default function StudioClient({ userId, photos: stored, initialSelection, workspaceId, logoUrl, imageCost, imageEnabled, retouchCost, retouchEnabled, initialGoal, costs, enabled, textEnabled, hasLogo, initialCredits, vehicle: stockCar = null, correction: reopened = null }: StudioProps) {
   const tr = useTr()
   const router = useRouter()
@@ -123,7 +128,9 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   const [waiting, setWaiting] = useState({ count: 0, cost: 0 })
   const sendPhotos = useRef<(() => Promise<boolean>) | null>(null)
   /** What the one button is doing: the photos, then the texts, then the film. */
+  const [job, setJob] = useState<Job | null>(null)
   const [stage, setStage] = useState<'photos' | 'words' | 'film' | null>(null)
+  const [allReady, setAllReady] = useState(false)
   const [opened, setOpened] = useState<Set<string>>(new Set(initialSelection.length || reopened ? ['library'] : []))
   // A picture made again: the photo it comes from, and the version it replaced.
   const sources = useRef(new Map<string, { file: File; decor: Decor }>())
@@ -194,7 +201,6 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     void fetch('/api/car-models').then(r => (r.ok ? r.json() : null)).then(d => { if (Array.isArray(d?.cars)) setOwnCars(d.cars as OwnCar[]) }).catch(() => {})
   }, [])
 
-  const models = useMemo(() => modelsOf(car.make), [car.make])
   const vehicle = {
     make: (car.make === OTHER ? car.otherMake : car.make).trim(),
     model: (car.make === OTHER || car.model === OTHER ? car.otherModel : car.model).trim(),
@@ -237,7 +243,9 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   // Drawn for the picture still chosen, and of the car seen from outside: a cabin has no scene to light.
   const coverAi = film && choices.coverAi && retouchEnabled && coverLine?.kind === 'exterior'
   const scene = coverAi && cover.scene && (cover.scene.from === null || cover.scene.from === coverLine.photoId) ? cover.scene : null
-  const cost = film ? filmCost + (coverAi && !scene ? retouchCost : 0) : 0
+  // Photos not prepared yet will give one its picture: its price is announced before, not on the way.
+  const coverDue = film && choices.coverAi && retouchEnabled && (!coverLine || coverLine.kind === 'exterior') && !scene
+  const cost = film ? filmCost + (coverDue ? retouchCost : 0) : 0
   // The text asked for and not written yet is announced all the same: the price never rises on the way.
   const wordsDue = film && textEnabled && (choices.voice || choices.captions) && !withText
   const filmDue = cost + (wordsDue && !(free && correction?.textPaid) ? costs.text : 0)
@@ -269,7 +277,6 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     if (made && p.kind === 'exterior') sources.current.set(p.id, { file, decor: made })
     decorOf.current.set(p.id, p.decor)
     setAdded(prev => [p, ...prev])
-    unfold('library')
     if (p.kind === 'exterior') setDecor(p.decor)
     setDelivered(false)
     setLines(prev => {
@@ -491,6 +498,9 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     // All of it is asked of the balance first: photos paid for a film that cannot follow help nobody.
     if (credits !== null && credits < total) { setShort({ available: credits, required: total }); return }
     const drawn = () => new Promise(done => window.setTimeout(done, 60))
+    const steps: Step[] = [...(waiting.count ? ['photos' as const] : []), ...(wordsDue ? ['words' as const] : []), ...(coverDue ? ['cover' as const] : []), ...(film ? ['film' as const] : [])]
+    setJob({ steps, photos: waiting.count, from: Date.now() })
+    window.setTimeout(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
     try {
       if (waiting.count) {
         setStage('photos')
@@ -507,6 +517,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
       await now.current.create()
     } finally {
       setStage(null)
+      setJob(null)
     }
   }
 
@@ -554,12 +565,16 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
       <li key={p.id}>
         <button type="button" onClick={() => toggle(p)} disabled={full} aria-pressed={!!position} aria-label={name} className={cn('relative block aspect-[4/3] w-full overflow-hidden rounded-xl border-2 bg-as-cream', position ? 'border-as-action' : 'border-transparent hover:border-as-line', full && 'opacity-40')}>
           <Thumb url={p.url} className="absolute inset-0" />
-          <span className="absolute bottom-1.5 left-1.5 rounded bg-as-ink/80 px-1.5 py-0.5 text-[11px] font-medium text-as-cream">{name}</span>
+          <span className="absolute bottom-1.5 left-1.5 mr-1.5 rounded bg-as-ink/80 px-1.5 py-0.5 text-left text-[11px] font-medium text-as-cream">{name}</span>
           <span className={cn('absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full border-2 text-sm font-bold tabular-nums', position ? 'border-as-action bg-as-action text-as-ink' : 'border-white bg-as-ink/30')}>{position || ''}</span>
         </button>
       </li>
     )
   }
+
+  const missingViews = film && lines.length > 0 && missing.length > 0 && <p role="status" className="mt-4 text-sm text-as-muted">{tr('Il manque une vue : {0}. La vidéo se fait quand même.', [missing.join(', ')])}</p>
+  /** The pictures already made that this film can take: the latest first, the others on demand. */
+  const ready = photos.filter(p => !film || p.kind === 'interior' || p.decor === decor)
 
   /** The pictures of the film in their order, to choose the one being worked on. */
   const strip = (
@@ -632,7 +647,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   const said = shown ? splitSentences(shown.text)[0] : ''
   return (
     <div className="min-h-screen bg-as-cream pb-40 text-as-ink lg:pb-12">
-      <div ref={topRef} className="max-w-[1200px] scroll-mt-4 px-4 py-6 sm:px-6 lg:px-10">
+      <div ref={topRef} className="mx-auto max-w-[1400px] scroll-mt-4 px-4 py-6 sm:px-6 lg:px-10">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <h1 className="font-display text-[clamp(1.7rem,4vw,2.4rem)] font-bold leading-[1.1]">{stockCar ? tr('Photos et vidéo : {0}', [stockCar.title]) : tr('Créer')}</h1>
         </div>
@@ -647,7 +662,12 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
             <button type="button" onClick={() => { setChoices(start); setUsual(false) }} className="min-h-11 font-medium text-as-amber underline underline-offset-2 hover:text-as-ink">{tr('Réglages de départ')}</button>
           </p>
         )}
-        {video && (
+        {job && (
+          <section aria-label={tr('Création en cours')} className={cn(CARD, 'mt-5')}>
+            <Making job={job} now={drawing ? 'cover' : stage ?? job.steps[0]} left={waiting.count} pictures={lines.map(l => photoOf(l.photoId)?.url).filter(url => !!url) as string[]} />
+          </section>
+        )}
+        {video && !job && (
           <section ref={resultRef} aria-label={tr('Votre vidéo')} className={cn(CARD, 'mt-5 scroll-mt-4')}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-display text-lg font-semibold">{tr('Votre vidéo est prête')}</h2>
@@ -663,7 +683,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
           </section>
         )}
 
-        <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start">
+        <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-start xl:grid-cols-[minmax(0,1fr)_360px]">
           <fieldset disabled={busy} className="min-w-0 space-y-4">
             {part('goal', tr('Objectif'), <GoalSection choices={choices} choose={choose} videoEnabled={enabled} />)}
 
@@ -671,6 +691,13 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
               <h2 className={TITLE}>{tr('Les photos de la voiture')}</h2>
               <p className="mb-3 mt-1 text-sm text-as-muted">{film ? tr('Jusqu’à 10 images de la même voiture, dans un seul décor. Elles se rangent toutes seules.') : tr('Toutes celles de votre annonce, extérieur et intérieur.')}</p>
               <AddPhotos workspaceId={workspaceId} vehicleId={stockCar?.id} decor={decorChoice} imageCost={imageCost} credits={credits} sender={sendPhotos} alone={film} onAdded={join} onShort={setShort} onVerify={() => setShowVerify(true)} onBusy={setPreparing} onWaiting={setWaiting} onSpent={() => void refreshCredits()} />
+              {lines.length > 0 && film && !opened.has('library') && (
+                <div className="mt-5">
+                  <h3 className="text-[15px] font-semibold">{tr('Les images de la vidéo')}</h3>
+                  <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4">{lines.map(l => photoOf(l.photoId)).filter(p => !!p).map(tile)}</ul>
+                  {missingViews}
+                </div>
+              )}
               {photos.length > 0 && folded('library', tr('Ou partir d’images déjà faites'), lines.length ? tr('{0} image{1} choisie{1}', [lines.length, plural(lines.length)]) : tr('Sans rien déposer : touchez celles à utiliser.'), <>
       {film && decors.length > 1 && (
         <div role="group" aria-label={tr('Décor des images prêtes')} className="mt-3 flex flex-wrap gap-2">
@@ -679,8 +706,9 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
           ))}
         </div>
       )}
-      <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">{photos.filter(p => !film || p.kind === 'interior' || p.decor === decor).map(tile)}</ul>
-      {film && lines.length > 0 && missing.length > 0 && <p role="status" className="mt-4 text-sm text-as-muted">{tr('Il manque une vue : {0}. La vidéo se fait quand même.', [missing.join(', ')])}</p>}
+      <ul className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 xl:grid-cols-4">{(allReady ? ready : ready.filter((p, i) => i < READY_SHOWN || lines.some(l => l.photoId === p.id))).map(tile)}</ul>
+      {!allReady && ready.length > READY_SHOWN && <button type="button" onClick={() => setAllReady(true)} className={cn(SECOND, 'mt-3 w-full justify-center')}>{tr('Voir toutes les images ({0})', [ready.length])}</button>}
+      {missingViews}
       {film && length !== choices.length && <p role="status" className="mt-1 text-sm text-as-muted">{tr('Pour {0} secondes, ajoutez des images : avec {1}, la vidéo sera plus courte.', [choices.length, lines.length])}</p>}
               </>, false)}
             </>)}
@@ -705,8 +733,6 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
         )}
             </>)}
 
-            {part('background', tr('Fond'), <BackgroundSection choices={choices} choose={choose} background={background} imageEnabled={imageEnabled} imageCost={imageCost} locked={preparing} />)}
-            {part('video', tr('Vidéo'), <VideoSection choices={choices} choose={choose} language={language} videoEnabled={enabled} textEnabled={textEnabled} coverEnabled={retouchEnabled} costs={{ video: costs.video, text: costs.text, cover: retouchCost }} />)}
             {film && part('car', tr('Voiture'), <>
       <h2 className={TITLE}>{tr('Quelle est cette voiture ?')}</h2>
       <p className="mt-1 text-sm text-as-muted">{tr('Un champ laissé vide n’apparaît pas dans la vidéo. Rien n’est inventé.')}</p>
@@ -714,25 +740,19 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
       {!car.make && !byList && !addingCar && <button type="button" onClick={() => setByList(true)} className="mt-2 min-h-11 text-sm font-medium text-as-amber hover:text-as-ink">{tr('Choisir dans les listes')}</button>}
       {(car.make || byList) && !addingCar && <div className="mt-4 grid grid-cols-2 gap-3 border-t border-as-line pt-4">
         <label className="col-span-2 text-sm font-medium">{tr('Marque')}
-          <select value={car.make} onChange={e => setCar({ ...car, make: e.target.value, model: '', otherModel: '', year: '' })} className={cn(FIELD, 'mt-1.5')}><MakeOptions /></select>
+          <Select label={tr('Marque')} value={car.make} onChange={make => setCar({ ...car, make, model: '', otherModel: '', year: '' })} groups={makeGroups(tr)} placeholder={tr('Choisir')} className="mt-1.5" />
           {car.make === OTHER && <input value={car.otherMake} maxLength={40} onChange={e => setCar({ ...car, otherMake: e.target.value })} aria-label={tr('Autre marque')} placeholder={tr('Autre marque')} className={cn(FIELD, 'mt-2')} />}
         </label>
         <label className="text-sm font-medium">{tr('Modèle')}
-          {car.make !== OTHER && (
-            <select value={car.model} disabled={!car.make} onChange={e => setCar({ ...car, model: e.target.value, otherModel: '', year: '' })} className={cn(FIELD, 'mt-1.5')}>
-              <option value="">{tr('Choisir')}</option>
-              {models.map(m => <option key={m.name}>{m.name}</option>)}
-              <option value={OTHER}>{tr('Autre modèle')}</option>
-            </select>
-          )}
+          {car.make !== OTHER && <Select label={tr('Modèle')} value={car.model} disabled={!car.make} onChange={model => setCar({ ...car, model, otherModel: '', year: '' })} groups={modelGroups(tr, car.make)} placeholder={tr('Choisir')} className="mt-1.5" />}
           {(car.make === OTHER || car.model === OTHER) && <input value={car.otherModel} maxLength={40} onChange={e => setCar({ ...car, otherModel: e.target.value })} aria-label={tr('Autre modèle')} placeholder={tr('Autre modèle')} className={cn(FIELD, 'mt-2')} />}
         </label>
         <label className="text-sm font-medium">{tr('Année')}
-          <select value={car.year} disabled={!car.model && car.make !== OTHER} onChange={e => setCar({ ...car, year: e.target.value })} className={cn(FIELD, 'mt-1.5')}><YearOptions make={car.make} model={car.model} /></select>
+          <Select label={tr('Année')} value={car.year} disabled={!car.model && car.make !== OTHER} onChange={year => setCar({ ...car, year })} groups={yearGroups(tr, car.make, car.model)} placeholder={tr('Choisir')} className="mt-1.5" />
         </label>
         <label className="col-span-2 text-sm font-medium">{tr('Motorisation')}<input value={car.engine} maxLength={MAX_DETAILS.engine} onChange={e => setCar({ ...car, engine: e.target.value })} placeholder={tr('1.5 BlueHDi 130')} className={cn(FIELD, 'mt-1.5')} /></label>
-        <label className="text-sm font-medium">{tr('Carburant')}<select value={car.fuel} onChange={e => setCar({ ...car, fuel: e.target.value })} className={cn(FIELD, 'mt-1.5')}><option value="">–</option>{FUELS.map(f => <option key={f} value={f}>{tr(f)}</option>)}</select></label>
-        <label className="text-sm font-medium">{tr('Boîte')}<select value={car.gearbox} onChange={e => setCar({ ...car, gearbox: e.target.value })} className={cn(FIELD, 'mt-1.5')}><option value="">–</option>{GEARBOXES.map(g => <option key={g} value={g}>{tr(g)}</option>)}</select></label>
+        <label className="text-sm font-medium">{tr('Carburant')}<Select label={tr('Carburant')} value={car.fuel} onChange={fuel => setCar({ ...car, fuel })} groups={[{ options: [{ value: '', label: tr('Non précisé') }, ...FUELS.map(v => ({ value: v, label: tr(v) }))] }]} className="mt-1.5" /></label>
+        <label className="text-sm font-medium">{tr('Boîte')}<Select label={tr('Boîte')} value={car.gearbox} onChange={gearbox => setCar({ ...car, gearbox })} groups={[{ options: [{ value: '', label: tr('Non précisé') }, ...GEARBOXES.map(v => ({ value: v, label: tr(v) }))] }]} className="mt-1.5" /></label>
         <label className="text-sm font-medium">{tr('Kilométrage')}<input value={car.mileage} maxLength={MAX_DETAILS.mileage} onChange={e => setCar({ ...car, mileage: e.target.value })} placeholder={tr('42 000 km')} className={cn(FIELD, 'mt-1.5')} /></label>
         <label className="text-sm font-medium">{tr('Prix')}<input value={price} inputMode="numeric" maxLength={12} onChange={e => setPrice(e.target.value)} placeholder="12 990 €" className={cn(FIELD, 'mt-1.5')} /></label>
         <label className="col-span-2 text-sm font-medium">{tr('Points forts de cette voiture')}<textarea rows={2} value={car.highlights} maxLength={MAX_DETAILS.highlights} onChange={e => setCar({ ...car, highlights: e.target.value })} placeholder={tr('Première main, toit ouvrant, carnet à jour')} className={cn(FIELD, 'mt-1.5 h-auto py-2.5 leading-snug')} /></label>
@@ -745,6 +765,8 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
         </div>
       )}
             </>)}
+            {part('background', tr('Fond'), <BackgroundSection choices={choices} choose={choose} background={background} imageEnabled={imageEnabled} imageCost={imageCost} locked={preparing} />)}
+            {part('video', tr('Vidéo'), <VideoSection choices={choices} choose={choose} language={language} videoEnabled={enabled} textEnabled={textEnabled} coverEnabled={retouchEnabled} costs={{ video: costs.video, text: costs.text, cover: retouchCost }} />)}
             {part('brand', tr('Marque'), <BrandSection choices={choices} choose={choose} background={background} logoUrl={logoUrl} changing={!!decorChoice} film={film} locked={preparing} />)}
 
             {wordsWanted && folded('words', tr('Textes de la vidéo'), withText ? tr('Une phrase par image. Corrigez ce que vous voulez.') : tr('Écrits tout seuls à la création, d’après la voiture. Ouvrez pour les lire avant.'), <>
@@ -787,10 +809,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
       {shown && shownPhoto && (
         <div className="mt-3">
           <div className="flex items-center justify-between gap-2">
-            <select value={VIDEO_VIEWS.some(v => v.id === shown.view && v.kind === shown.kind) ? shown.view! : ''} onChange={e => change(index, { view: e.target.value || null })} aria-label={tr('Vue de l’image {0}', [index + 1])} className={cn(FIELD, 'max-w-[15rem]')}>
-              <option value="">{tr('Choisir la vue')}</option>
-              {VIDEO_VIEWS.filter(v => v.kind === shown.kind).map(v => <option key={v.id} value={v.id}>{tr(v.label)}</option>)}
-            </select>
+            <Select label={tr('Vue de l’image {0}', [index + 1])} value={VIDEO_VIEWS.some(v => v.id === shown.view && v.kind === shown.kind) ? shown.view! : ''} onChange={view => change(index, { view })} groups={[{ options: VIDEO_VIEWS.filter(v => v.kind === shown.kind).map(v => ({ value: v.id, label: tr(v.label) })) }]} placeholder={tr('Choisir la vue')} className="min-w-0 max-w-[15rem] flex-1" />
             <span className="flex gap-1.5">
               <button type="button" onClick={() => move(index, -1)} disabled={index === 0} aria-label={tr('Monter l’image {0}', [index + 1])} className={ICON_BUTTON}><ChevronUp className="h-5 w-5 -rotate-90" /></button>
               <button type="button" onClick={() => move(index, 1)} disabled={index === lines.length - 1} aria-label={tr('Descendre l’image {0}', [index + 1])} className={ICON_BUTTON}><ChevronDown className="h-5 w-5 -rotate-90" /></button>
@@ -816,10 +835,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
           <div className="mt-3 grid items-end gap-3 sm:grid-cols-[1fr_auto]">
             <label className="text-sm font-medium">{tr('Annotation')}<input value={shown.settings.note} maxLength={MAX_NOTE_CHARS} disabled={!shown.settings.point} onChange={e => set(index, { note: e.target.value })} placeholder={shown.settings.point ? tr('Jantes 19 pouces') : tr('Placez d’abord le détail')} className={cn(FIELD, 'mt-1.5')} /></label>
             <label className="text-sm font-medium">{tr('Durée')}
-              <select value={shown.settings.hold ?? ''} onChange={e => set(index, { hold: e.target.value ? Number(e.target.value) : null })} className={cn(FIELD, 'mt-1.5')}>
-                <option value="">{tr('Automatique')}</option>
-                {HOLDS.map(h => <option key={h} value={h}>{tr('{0} s au moins', [h])}</option>)}
-              </select>
+              <Select label={tr('Durée')} value={String(shown.settings.hold ?? '')} onChange={hold => set(index, { hold: hold ? Number(hold) : null })} groups={[{ options: [{ value: '', label: tr('Automatique') }, ...HOLDS.map(h => ({ value: String(h), label: tr('{0} s au moins', [h]) }))] }]} className="mt-1.5 min-w-[10rem]" />
             </label>
           </div>
           {shown.settings.point && <button type="button" onClick={() => set(index, { point: null, note: '' })} className="mt-1 min-h-11 text-sm font-medium text-as-amber hover:text-as-ink">{tr('Retirer le détail')}</button>}

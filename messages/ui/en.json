@@ -1641,5 +1641,14 @@
   "Gérer mon abonnement": "Manage my subscription",
   "Mes fiches de voitures ({0})": "My car pages ({0})",
   "Vos {0} derniers rendus": "Your last {0} renders",
-  "Les précédents": "Earlier ones"
+  "Les précédents": "Earlier ones",
+  "Non précisé": "Not specified",
+  "Les images de la vidéo": "The video’s pictures",
+  "Voir toutes les images ({0})": "See all pictures ({0})",
+  "Photos dans leur décor : {0} sur {1}": "Photos in their setting: {0} of {1}",
+  "Photos dans leur décor": "Photos in their setting",
+  "Montage de la vidéo": "Editing the video",
+  "Création en cours": "Being created",
+  "Environ {0} minutes. Gardez cette page ouverte.": "About {0} minutes. Keep this page open.",
+  "Environ une minute. Gardez cette page ouverte.": "About a minute. Keep this page open."
 }

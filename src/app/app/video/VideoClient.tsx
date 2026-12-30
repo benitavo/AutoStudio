@@ -17,7 +17,8 @@ import { MAX_CORRECTIONS } from '@/lib/presentation-video/correction'
 import { insertAt, proposeOrder, VIDEO_VIEWS, viewOf, type ViewKind } from '@/lib/presentation-video/scenario'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { cn } from '@/lib/utils'
-import { MakeOptions, YearOptions } from '@/components/app/CarFields'
+import { makeGroups, modelGroups, yearGroups } from '@/components/app/CarFields'
+import { Select } from '@/components/app/Select'
 import { MAKES, modelsOf, OTHER } from '@/lib/vehicle-catalog'
 
 export interface SourcePhoto {
@@ -210,7 +211,6 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
     } catch { /* private mode: nothing kept */ }
   }, [draftRead, draftKey, userId, decor, lines, format, withText, car, music, voice, camera])
 
-  const models = useMemo(() => modelsOf(car.make), [car.make])
   const vehicle = {
     make: (car.make === OTHER ? car.otherMake : car.make).trim(),
     model: (car.make === OTHER || car.model === OTHER ? car.otherModel : car.model).trim(),
@@ -394,7 +394,7 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
 
   return (
     <div className="min-h-screen bg-as-cream pb-24 text-as-ink lg:pb-12">
-      <div className="max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
+      <div className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-10">
         {stockCar && <Link href={`/app/vehicles/${stockCar.id}`} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-as-amber hover:text-as-ink"><ArrowLeft className="h-4 w-4" />{stockCar.title}</Link>}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="font-display text-[clamp(1.9rem,4vw,2.6rem)] font-bold leading-[1.1]">{tr('Vidéo de présentation')}</h1>
@@ -480,16 +480,15 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                             <button type="button" onClick={() => setLines(prev => prev.filter((_, j) => j !== i))} disabled={creating} aria-label={tr('Retirer l’image {0}', [i + 1])} className={ICON_BUTTON}><X className="h-5 w-5" /></button>
                           </span>
                         </div>
-                        <select
+                        <Select
+                          label={tr('Vue de l’image {0}', [i + 1])}
                           value={views.some(v => v.id === line.view) ? line.view! : ''}
                           disabled={creating}
-                          onChange={e => change(i, { view: e.target.value || null })}
-                          aria-label={tr('Vue de l’image {0}', [i + 1])}
-                          className={cn(FIELD, 'mt-2')}
-                        >
-                          {!views.some(v => v.id === line.view) && <option value="">{tr('Choisir la vue')}</option>}
-                          {views.map(v => <option key={v.id} value={v.id}>{tr(v.label)}</option>)}
-                        </select>
+                          onChange={view => change(i, { view })}
+                          groups={[{ options: views.map(v => ({ value: v.id, label: tr(v.label) })) }]}
+                          placeholder={tr('Choisir la vue')}
+                          className="mt-2"
+                        />
                         {withText && (
                           <textarea
                             rows={2}
@@ -534,27 +533,17 @@ export default function VideoClient({ userId, photos, initialSelection, costs, e
                     <div className="grid grid-cols-2 gap-3">
                       <div className="col-span-2">
                         {label('video-make', tr('Marque'))}
-                        <select id="video-make" value={car.make} onChange={e => setCar({ ...car, make: e.target.value, model: '', otherModel: '', year: '' })} className={FIELD}>
-                          <MakeOptions />
-                        </select>
+                        <Select id="video-make" label={tr('Marque')} value={car.make} onChange={make => setCar({ ...car, make, model: '', otherModel: '', year: '' })} groups={makeGroups(tr)} placeholder={tr('Choisir')} />
                         {car.make === OTHER && <input value={car.otherMake} maxLength={40} onChange={e => setCar({ ...car, otherMake: e.target.value })} aria-label={tr('Autre marque')} placeholder={tr('Autre marque')} className={cn(FIELD, 'mt-2')} />}
                       </div>
                       <div>
                         {label(car.make === OTHER ? 'video-other-model' : 'video-model', tr('Modèle'))}
-                        {car.make !== OTHER && (
-                          <select id="video-model" value={car.model} disabled={!car.make} onChange={e => setCar({ ...car, model: e.target.value, otherModel: '', year: '' })} className={FIELD}>
-                            <option value="">{tr('Choisir')}</option>
-                            {models.map(m => <option key={m.name}>{m.name}</option>)}
-                            <option value={OTHER}>{tr('Autre modèle')}</option>
-                          </select>
-                        )}
+                        {car.make !== OTHER && <Select id="video-model" label={tr('Modèle')} value={car.model} disabled={!car.make} onChange={model => setCar({ ...car, model, otherModel: '', year: '' })} groups={modelGroups(tr, car.make)} placeholder={tr('Choisir')} />}
                         {(car.make === OTHER || car.model === OTHER) && <input id="video-other-model" value={car.otherModel} maxLength={40} onChange={e => setCar({ ...car, otherModel: e.target.value })} aria-label={tr('Autre modèle')} placeholder={tr('Autre modèle')} className={cn(FIELD, car.make !== OTHER && 'mt-2')} />}
                       </div>
                       <div>
                         {label('video-year', tr('Année'))}
-                        <select id="video-year" value={car.year} disabled={!car.model && car.make !== OTHER} onChange={e => setCar({ ...car, year: e.target.value })} className={FIELD}>
-                          <YearOptions make={car.make} model={car.model} />
-                        </select>
+                        <Select id="video-year" label={tr('Année')} value={car.year} disabled={!car.model && car.make !== OTHER} onChange={year => setCar({ ...car, year })} groups={yearGroups(tr, car.make, car.model)} placeholder={tr('Choisir')} />
                       </div>
                       <div className="col-span-2">
                         {label('video-engine', tr('Motorisation'))}

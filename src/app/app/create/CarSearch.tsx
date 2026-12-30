@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState, type KeyboardEvent } from 'react'
 import { Loader2, Plus, Search } from 'lucide-react'
+import { Select } from '@/components/app/Select'
 import { useTr } from '@/i18n/tr'
 import { MAKES } from '@/lib/vehicle-catalog'
 import { FUELS, GEARBOXES, plain, searchCars, type FoundCar, type OwnCar } from '@/lib/vehicle-search'
@@ -73,8 +74,8 @@ export function CarSearch({ own, adding: isAdding, onAdding, onOwn, onPick }: { 
           <label className="text-sm font-medium">{tr('Modèle')}<input value={adding.model} maxLength={40} onChange={e => set({ model: e.target.value })} className={cn(FIELD, 'mt-1.5 bg-white')} /></label>
           <label className="text-sm font-medium">{tr('Année')}<input value={adding.year} inputMode="numeric" maxLength={4} onChange={e => set({ year: e.target.value.replace(/\D/g, '') })} className={cn(FIELD, 'mt-1.5 bg-white')} /></label>
           <label className="text-sm font-medium">{tr('Motorisation')}<input value={adding.engine} maxLength={60} onChange={e => set({ engine: e.target.value })} className={cn(FIELD, 'mt-1.5 bg-white')} /></label>
-          <label className="text-sm font-medium">{tr('Carburant')}<select value={adding.fuel} onChange={e => set({ fuel: e.target.value })} className={cn(FIELD, 'mt-1.5 bg-white')}><option value="">–</option>{FUELS.map(f => <option key={f} value={f}>{tr(f)}</option>)}</select></label>
-          <label className="text-sm font-medium">{tr('Boîte')}<select value={adding.gearbox} onChange={e => set({ gearbox: e.target.value })} className={cn(FIELD, 'mt-1.5 bg-white')}><option value="">–</option>{GEARBOXES.map(g => <option key={g} value={g}>{tr(g)}</option>)}</select></label>
+          <label className="text-sm font-medium">{tr('Carburant')}<Select label={tr('Carburant')} value={adding.fuel} onChange={fuel => set({ fuel })} groups={[{ options: [{ value: '', label: tr('Non précisé') }, ...FUELS.map(v => ({ value: v, label: tr(v) }))] }]} className="mt-1.5 [&>button]:bg-white" /></label>
+          <label className="text-sm font-medium">{tr('Boîte')}<Select label={tr('Boîte')} value={adding.gearbox} onChange={gearbox => set({ gearbox })} groups={[{ options: [{ value: '', label: tr('Non précisé') }, ...GEARBOXES.map(v => ({ value: v, label: tr(v) }))] }]} className="mt-1.5 [&>button]:bg-white" /></label>
         </div>
         {error && <p role="alert" className="mt-2 text-sm font-medium text-rose-700">{error}</p>}
         <div className="mt-4 flex gap-2">
