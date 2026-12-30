@@ -9,7 +9,12 @@ import { GoogleSignInProvider } from '@/components/auth/GoogleSignIn'
 import { Logo } from '@/components/Logo'
 import { LanguageSelect } from '@/components/LanguageSelect'
 import { getTr } from '@/i18n/tr.server'
+import { RootDocument, rootMetadata } from '@/components/RootDocument'
 import { writtenPath, localizedPath } from '@/i18n/routing'
+
+// Never a search result: /signup?plan=… would be one page per plan. Left out of robots.txt, or
+// Google could not read this.
+export const metadata = { ...rootMetadata, robots: { index: false, follow: true } }
 
 // Sign-in, sign-up and password pages, on the site's cream paper: the form on the left, and on the
 // right what the account is for, shown on a real VirtuAuto render beside its original photo, with
@@ -21,6 +26,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
   const quote = testimonials.find(t => t.locale === tr.locale)
 
   return (
+    <RootDocument locale={tr.locale}>
     <div className={`${note.variable} flex min-h-screen bg-as-cream text-as-ink`}>
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center justify-between gap-4 border-b border-as-line px-6 lg:px-10">
@@ -88,5 +94,6 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
         )}
       </aside>
     </div>
+    </RootDocument>
   )
 }

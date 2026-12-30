@@ -6,6 +6,10 @@ import { db } from '@/lib/db'
 import { needsPhone } from '@/lib/phone'
 import { PhoneGate } from '@/components/app/PhoneGate'
 import AppLayoutClient from '@/components/AppLayoutClient'
+import { RootDocument, rootMetadata } from '@/components/RootDocument'
+import { getTr } from '@/i18n/tr.server'
+
+export const metadata = { ...rootMetadata, robots: { index: false, follow: false } }
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const session = await getSessionOrDevBypass()
@@ -25,13 +29,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   await ensureWorkspaceId(session.user.id, session.user.name)
   const workspaceSummary = await getWorkspaceSummary(session.user.id, session.user.email, session.user.name)
 
+  const { locale } = await getTr()
   // An account made with Google gives its phone number once, before anything else.
   const account = await db.user.findUnique({ where: { id: session.user.id }, select: { phone: true, createdAt: true } })
-  if (account && needsPhone(account)) return <PhoneGate />
+  if (account && needsPhone(account)) return <RootDocument locale={locale}><PhoneGate /></RootDocument>
 
   return (
-    <AppLayoutClient initialWorkspace={workspaceSummary} emailVerified={!!workspaceSummary?.emailVerified}>
-      {children}
-    </AppLayoutClient>
+    <RootDocument locale={locale}>
+      <AppLayoutClient initialWorkspace={workspaceSummary} emailVerified={!!workspaceSummary?.emailVerified}>
+        {children}
+      </AppLayoutClient>
+    </RootDocument>
   )
 }

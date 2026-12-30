@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { getLocale } from 'next-intl/server'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Providers } from '@/components/Providers'
 import { BrandStorageMigration } from '@/components/BrandStorageMigration'
@@ -10,10 +9,16 @@ import { SITE_URL } from '@/lib/site-config'
 import { archivo, inter } from '@/lib/fonts'
 import { TrProvider } from '@/i18n/tr'
 import { loadUiMessages } from '@/i18n/ui-messages'
-import { parseLocale } from '@/i18n/detect'
-import './globals.css'
+import type { Locale } from '@/i18n/routing-config'
+import PUBLIC_KEYS from '@/i18n/public-texts.json'
+import '@/app/globals.css'
 
-export const metadata: Metadata = {
+// The document of every page, given by each of the four root layouts: src/app/[locale] (public site),
+// (auth), app and v. There is no single src/app/layout.tsx on purpose: it cannot know the language in
+// the address, and asking for it (getLocale) read the request's headers, which stopped every public
+// page from being prerendered (30/12/2026: each visit recomputed the page, half a second or more).
+
+export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: 'VirtuAuto : vos photos de voitures en photos de showroom',
@@ -31,9 +36,13 @@ export const metadata: Metadata = {
     : {}),
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const locale = parseLocale(await getLocale()) ?? 'fr'
-  const messages = await loadUiMessages(locale)
+/**
+ * `publicTexts`: only the texts the public site's client components show go to the browser
+ * (public-texts.json, written by scripts/check-translations.ts --write), not the whole application's.
+ */
+export async function RootDocument({ locale, publicTexts = false, children }: { locale: Locale; publicTexts?: boolean; children: React.ReactNode }) {
+  const all = await loadUiMessages(locale)
+  const messages = publicTexts ? Object.fromEntries(PUBLIC_KEYS.flatMap(k => (k in all ? [[k, all[k]]] : []))) : all
   return (
     <html lang={locale} className={`${inter.variable} ${archivo.variable}`} suppressHydrationWarning>
       <head>

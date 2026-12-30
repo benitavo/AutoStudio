@@ -116,11 +116,18 @@ model User {
   name              String?
   image             String?
   password          String?
-  locale            String   @default("en")
+  // The language of the site when the account was made, then of its last visit to the app: emails sent
+  // outside a visit (renewals, reminders) are written in it.
+  locale            String   @default("fr")
+  // Sign-ins older than this are refused: set by a password reset, and when Google takes over an
+  // account made with a password (src/auth.ts).
+  sessionsValidFrom DateTime?
   role              UserRole @default(USER)
   twoFactorEnabled  Boolean  @default(false)
   twoFactorSecret   String?
   lastLoginAt       DateTime?
+  // One-shot marker of the « what you left » email (api/cron/reactivation-email).
+  reactivationSentAt DateTime?
   // Set when the user opts out of commercial email (lifecycle nudges, review requests…) from
   // the link in those emails or the mail client's one-click button. Transactional email
   // (verification, password reset, receipts) is never affected. See src/lib/unsubscribe.ts.
@@ -536,6 +543,7 @@ model CreditTransaction {
   photo     Photo?    @relation(fields: [photoId], references: [id], onDelete: SetNull)
 
   @@index([workspaceId, createdAt(sort: Desc)])
+  @@index([photoId])
 }
 
 // Singleton row (id = "global") holding every tunable pricing number in the app.

@@ -2,6 +2,9 @@ import { notFound } from 'next/navigation'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { setRequestLocale } from 'next-intl/server'
 import { routing } from '@/i18n/routing'
+import { RootDocument, rootMetadata } from '@/components/RootDocument'
+
+export const metadata = rootMetadata
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -24,8 +27,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   return (
-    <NextIntlClientProvider>
-      {children}
-    </NextIntlClientProvider>
+    <RootDocument locale={locale} publicTexts>
+      <NextIntlClientProvider>
+        {children}
+      </NextIntlClientProvider>
+    </RootDocument>
   )
 }

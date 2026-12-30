@@ -1662,5 +1662,11 @@
   "Seul un compte client peut laisser un avis. Nous relisons chaque avis avant de le publier, dans la langue et avec les mots du client. La note est la moyenne des avis publiés, un par client.": "Solo una cuenta de cliente puede dejar una opinión. Leemos cada opinión antes de publicarla, en el idioma y con las palabras del cliente. La nota es la media de las opiniones publicadas, una por cliente.",
   "Essayez sur une voiture de votre parc : les premiers rendus sont offerts, sans carte bancaire.": "Pruébalo con un coche de tu stock: las primeras imágenes son gratis, sin tarjeta bancaria.",
   "Ce qui a changé pour vous (optionnel)": "Qué ha cambiado para ti (opcional)",
-  "Garage ou concession (optionnel)": "Taller o concesionario (opcional)"
+  "Garage ou concession (optionnel)": "Taller o concesionario (opcional)",
+  "Cette page n'existe pas ou plus.": "Esta página no existe o ya no existe.",
+  "L'adresse a peut-être changé. Repartez de l'accueil, ou parcourez nos guides photo.": "Puede que la dirección haya cambiado. Vuelva al inicio o consulte nuestras guías de fotografía.",
+  "Retour à l'accueil": "Volver al inicio",
+  "Voir les guides photo": "Ver las guías de fotografía",
+  "Cette annonce n'est pas disponible.": "Este anuncio no está disponible.",
+  "La voiture a peut-être été vendue. Contactez directement le garage.": "Puede que el coche se haya vendido. Contacte directamente con el concesionario."
 }

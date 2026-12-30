@@ -4,8 +4,9 @@
 // messages (messages/*.json). No network, no database.
 //   npx tsx scripts/check-translations.ts            the check
 //   npx tsx scripts/check-translations.ts --missing  the texts to translate, as JSON
-import { readFileSync, readdirSync } from 'node:fs'
-import { join, sep } from 'node:path'
+//   npx tsx scripts/check-translations.ts --write    updates src/i18n/public-texts.json, then checks
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, join, sep } from 'node:path'
 import ts from 'typescript'
 import { GERMAN_PATHS, routing } from '../src/i18n/routing-config'
 
@@ -36,6 +37,33 @@ for (const file of sources('src')) {
   visit(sf)
 }
 
+// The texts sent to the browser on the public site (src/i18n/public-texts.json, read by
+// RootDocument): those of the client components its pages reach, and of the routes they call. The
+// others are translated on the server. The browser used to receive the whole application's: half of
+// the weight of every page outside French.
+const resolveImport = (from: string, name: string): string | null => {
+  const base = name.startsWith('@/') ? join('src', name.slice(2)) : name.startsWith('.') ? join(dirname(from), name) : null
+  return base && ([base, `${base}.ts`, `${base}.tsx`, join(base, 'index.ts'), join(base, 'index.tsx')].find(p => existsSync(p) && statSync(p).isFile() && /\.tsx?$/.test(p)) ?? null)
+}
+const onClient = new Map<string, boolean>()
+const walk = (file: string, client: boolean) => {
+  const code = readFileSync(file, 'utf8')
+  client ||= /^\s*(\/\/.*\n\s*)*['"]use client['"]/.test(code)
+  if (onClient.get(file) === true || onClient.get(file) === client) return
+  onClient.set(file, client)
+  for (const m of code.matchAll(/(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)) {
+    const next = resolveImport(file, m[1])
+    if (next) walk(next, client)
+  }
+}
+for (const file of [...sources(join('src', 'app', '[locale]')), join('src', 'components', 'RootDocument.tsx'), ...sources(join('src', 'app', 'v'))]) walk(file, false)
+const ROUTES = ['contact', 'unsubscribe', 'v'].map(r => join('src', 'app', 'api', r) + sep)
+// A server file's trKey('…') lists may be handed to a client component that translates them.
+const lists = (file: string) => onClient.get(file) === false && /\btrKey\(/.test(readFileSync(file, 'utf8'))
+const PUBLIC_TEXTS = join('src', 'i18n', 'public-texts.json')
+const publicTexts = [...used].filter(([, files]) => [...files].some(f => onClient.get(f) || lists(f) || ROUTES.some(r => f.startsWith(r)))).map(([k]) => k).sort()
+if (process.argv.includes('--write')) writeFileSync(PUBLIC_TEXTS, JSON.stringify(publicTexts, null, 1) + '\n')
+
 const languages = routing.locales.filter(l => l !== 'fr')
 
 // The pages written in French only for the other languages, that the German edition has too
@@ -59,6 +87,7 @@ if (process.argv.includes('--missing')) {
 }
 
 const problems: string[] = []
+if (JSON.stringify(read(PUBLIC_TEXTS)) !== JSON.stringify(publicTexts)) problems.push(`${PUBLIC_TEXTS} n'est plus à jour : npx tsx scripts/check-translations.ts --write`)
 const placeholders = (s: string) => new Set(s.match(/\{\d\}/g) ?? [])
 const all = new Set([...used.keys(), ...languages.flatMap(l => Object.keys(dicts[l]))])
 for (const l of languages) {
