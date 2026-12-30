@@ -99,7 +99,7 @@ Trois mouvements automatiques, coupés en `prefers-reduced-motion` :
 
 - le curseur avant/après du haut de l'accueil fait un aller-retour de 1,8 s, une fois (`sweep` de
   `BeforeAfter`), et s'arrête dès que le visiteur y touche ;
-- la vidéo d'exemple (`PresentationPlayer`, section `#video` de l'accueil et des fonctionnalités), et la vidéo
+- la vidéo d'exemple (`PresentationPlayer`, section `#video` des fonctionnalités), et la vidéo
   récapitulative de l'accueil français (`Journey`, `#parcours`, 30/12/2026),
   tournent en boucle sans le son quand la moitié est à l'écran, et s'arrêtent quand elle en sort
   (29/12/2026). Une affiche derrière un bouton de lecture ne montrait pas ce que fait la vidéo.
