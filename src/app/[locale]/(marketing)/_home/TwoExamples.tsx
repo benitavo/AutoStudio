@@ -1,14 +1,14 @@
 import { cn } from '@/lib/utils'
 import { Link } from '@/i18n/routing'
 import { BeforeAfter } from '@/components/site/BeforeAfter'
-import { H2, NOTE, RULE, SOFT, TEXT_LINK } from '@/components/croquis/styles'
+import { H2_HOME, NOTE, TEXT_LINK_DARK } from '@/components/croquis/styles'
 import { comparePicture, EXAMPLES_NOTE, type CarId, type DecorSlug } from '@/lib/showcase'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
 import { isEditionPath } from '@/i18n/routing-config'
 
-// Two more cars, captioned by hand (car, background), as Florelis shows two more projects. The
+// Two more cars, edge to edge and side by side: the renders are the section, nothing frames them. The
 // whole gallery (every car on every background) is on the features page.
 const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string; afterAlt: string; sizes: string }[] = [
   {
@@ -17,7 +17,7 @@ const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string;
     note: trKey('Berline électrique · showroom du soir'),
     beforeAlt: trKey("Photo d'origine : une berline blanche sur un parc d'occasion mouillé"),
     afterAlt: trKey('Rendu VirtuAuto : la même berline dans un showroom du soir, sol brillant, mur de lattes de bois et baies vitrées'),
-    sizes: '(min-width: 1280px) 670px, (min-width: 768px) 56vw, calc(100vw - 40px)',
+    sizes: '(min-width: 768px) 50vw, 100vw',
   },
   {
     car: 'suv',
@@ -25,35 +25,37 @@ const EXAMPLES: { car: CarId; decor: DecorSlug; note: string; beforeAlt: string;
     note: trKey('SUV · studio blanc'),
     beforeAlt: trKey("Photo d'origine : un SUV noir sur un parc mouillé, à côté d'un grillage"),
     afterAlt: trKey('Rendu VirtuAuto : le même SUV dans un studio blanc, sol clair'),
-    sizes: '(min-width: 1280px) 500px, (min-width: 768px) 42vw, calc(100vw - 40px)',
+    sizes: '(min-width: 768px) 50vw, 100vw',
   },
 ]
 
 export async function TwoExamples() {
   const tr = await getTr()
   return (
-    <section id="exemples" aria-labelledby="exemples-title" className={cn('section-y', RULE)}>
-      <div className="page-container">
-        <h2 id="exemples-title" className={cn(H2, 'max-w-[14em]')}>{tr('D\'autres voitures, rendues telles quelles.')}</h2>
-        <p className={cn('mt-4 max-w-[38em] text-base md:text-lg', SOFT)}>{fr(tr(EXAMPLES_NOTE))}</p>
-        <div className="mt-10 grid grid-cols-1 items-start gap-x-8 gap-y-12 md:grid-cols-[minmax(0,4fr)_minmax(0,3fr)]">
-          {EXAMPLES.map(e => (
-            <figure key={e.car}>
-              <BeforeAfter
-                before={{ ...comparePicture(e.car, 'before'), alt: tr(e.beforeAlt) }}
-                after={{ ...comparePicture(e.car, e.decor), alt: tr(e.afterAlt) }}
-                sizes={e.sizes}
-              />
-              <figcaption className={cn(NOTE, 'mt-3')}>{tr(e.note)}</figcaption>
-            </figure>
-          ))}
-        </div>
+    <section id="exemples" aria-labelledby="exemples-title" className="on-ink bg-as-night pt-8 text-as-cream md:pt-10">
+      <div className="page-container flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+        <h2 id="exemples-title" className={H2_HOME}>{tr('D\'autres voitures, rendues telles quelles.')}</h2>
         {(tr.locale === 'fr' || isEditionPath('/features', tr.locale)) && (
-          <Link href="/features#exemples" className={cn(TEXT_LINK, 'mt-10 inline-flex min-h-11 items-center rounded-img text-base')}>
+          <Link href="/features#exemples" className={cn(TEXT_LINK_DARK, 'inline-flex min-h-11 items-center rounded-img text-base')}>
             {tr('Essayer toutes les voitures sur tous les décors')}
           </Link>
         )}
       </div>
+      <div className="mt-10 grid grid-cols-1 gap-1 md:mt-10 md:grid-cols-2">
+        {EXAMPLES.map(e => (
+          <figure key={e.car} className="relative">
+            <BeforeAfter
+              before={{ ...comparePicture(e.car, 'before'), alt: tr(e.beforeAlt) }}
+              after={{ ...comparePicture(e.car, e.decor), alt: tr(e.afterAlt) }}
+              sizes={e.sizes}
+              rounded="rounded-none"
+              className="md:aspect-[3/2]"
+            />
+            <figcaption className="pointer-events-none absolute bottom-4 left-4 rounded-img bg-as-night/80 px-3 py-1.5 text-sm font-semibold text-as-cream">{tr(e.note)}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p className={cn(NOTE, 'page-container py-5 text-[15px] text-as-cream/70')}>{fr(tr(EXAMPLES_NOTE))}</p>
     </section>
   )
 }

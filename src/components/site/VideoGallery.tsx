@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { NOTE } from '@/components/croquis/styles'
+import { H2_HOME, NOTE } from '@/components/croquis/styles'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { trKey } from '@/i18n/tr-core'
@@ -30,9 +30,9 @@ const EXAMPLES: Example[] = [
 export async function VideoGallery() {
   const tr = await getTr()
   return (
-    <section id="exemples-videos" aria-labelledby="exemples-videos-title" className="section-y on-ink bg-as-ink text-as-cream">
+    <section id="exemples-videos" aria-labelledby="exemples-videos-title" className="section-y on-ink bg-as-night text-as-cream">
       <div className="page-container">
-        <h2 id="exemples-videos-title" className="max-w-[16em] font-display text-[40px] font-extrabold leading-[1] text-balance md:text-[56px]">
+        <h2 id="exemples-videos-title" className={cn(H2_HOME, 'max-w-[12em]')}>
           {tr('Neuf voitures, neuf vidéos faites avec VirtuAuto.')}
         </h2>
         <p className="mt-4 max-w-[40em] text-base text-as-cream/80 md:text-xl">
@@ -48,7 +48,7 @@ export async function VideoGallery() {
         }))}
       />
       <div className="page-container">
-        <p className={cn(NOTE, 'mt-6 text-center text-as-cream/70')}>
+        <p className={cn(NOTE, 'mt-6 text-center text-[15px] text-as-cream/70')}>
           {fr(tr('Voitures d’exemple générées pour la démonstration, sans marque : kilométrages et équipements d’exemple. Les vidéos, elles, sont faites par VirtuAuto, comme les vôtres.'))}
         </p>
       </div>

@@ -11,3 +11,8 @@ export const SOFT = 'text-as-muted'
 export const RULE = 'border-t border-as-line'
 /** A text link in the action's dark amber, readable on cream. */
 export const TEXT_LINK = 'font-semibold text-as-amber underline decoration-as-amber/30 underline-offset-4 hover:decoration-as-amber'
+
+/** The home's titles (30/12/2026): the same lettering, larger, on the dark room. */
+export const H2_HOME = 'font-display text-[44px] font-extrabold leading-[0.95] text-balance sm:text-[56px] lg:text-[80px]'
+/** A text link on the dark room. */
+export const TEXT_LINK_DARK = 'font-semibold text-as-sand underline decoration-as-sand/40 underline-offset-4 hover:decoration-as-sand'

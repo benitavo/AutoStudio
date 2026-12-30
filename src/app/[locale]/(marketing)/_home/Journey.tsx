@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import Image from 'next/image'
+import { Play } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { H2, H3, NOTE, RULE, SOFT, TEXT_LINK } from '@/components/croquis/styles'
+import { H2_HOME, H3, NOTE, TEXT_LINK_DARK } from '@/components/croquis/styles'
 import { OUTLINES } from '@/components/app/guided-shoot-outlines'
 import { GuidedScreen } from '@/components/site/GuidedAngles'
 import { PresentationDemo } from '@/components/site/PresentationDemo'
@@ -11,10 +13,9 @@ import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
 import { TrackedLink } from '../_components/TrackedLink'
 
-// The whole journey, from the car park to the video (30/12/2026): the video on one side, and beside
-// it the five steps as a short path, one picture and a sentence or two each, joined by a dashed line
-// (videotour.ai links its own steps that way). It replaced seven sections of the home, which had to
-// be short and simple; the features page still tells most of them in full.
+// The whole journey, from the car park to the video (30/12/2026): the video playing on a phone that
+// stands in the evening showroom, then the five steps along one road that crosses the page from edge
+// to edge. On a phone the road is swiped sideways, one step after the other, so the page stays short.
 //
 // The recap's texts and app are in the picture, so an edition shows it only once a video exists in
 // its language (public/features/video/recap-<locale>.mp4 and .webp): the others show the example
@@ -40,7 +41,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
         </Picture>
       ),
       link: (tr.locale === 'fr' || isTranslatedPath('/features', tr.locale)) && (
-        <Link href="/features#photos-guidees" className={cn(TEXT_LINK, 'inline-flex min-h-11 items-center rounded-img text-base')}>
+        <Link href="/features#photos-guidees" className={cn(TEXT_LINK_DARK, 'inline-flex min-h-11 items-center rounded-img text-[15px]')}>
           {tr('Voir les 14 angles un par un')}
         </Link>
       ),
@@ -84,70 +85,79 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
         : tr('Vos images montées en musique, prêtes à publier.'),
       picture: (
         <Picture
-          src={`/exemples/suv-gris-landscape-${tr.locale}.webp`}
-          alt={tr('Vidéo d’exemple : un SUV gris dans le showroom du soir')}
-        />
+          src="/features/etape-video.webp"
+          alt={tr('Vidéo d’exemple : une muscle car jaune en studio noir')}
+        >
+          <span aria-hidden className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-full bg-as-cream text-as-ink">
+            <Play className="ml-0.5 h-4 w-4 fill-current" />
+          </span>
+        </Picture>
       ),
     }] : []),
   ]
   return (
-    <section id="parcours" aria-labelledby="parcours-title" className={cn('section-y', RULE)}>
-      <div className="page-container">
-        <h2 id="parcours-title" className={H2}>
-          {withVideo ? tr('Tout le parcours, du parking à la vidéo.') : tr('Tout le parcours, du parking à l’annonce.')}
-        </h2>
-        <p className={cn('mt-4 max-w-[38em] text-base md:text-xl', SOFT)}>
-          {recap
-            ? fr(tr('Un téléphone suffit. Regardez l’application en 48 secondes, puis suivez le chemin : au bout, votre véhicule est prêt à publier.'))
-            : fr(tr('Un téléphone suffit. Suivez le chemin : au bout, votre véhicule est prêt à publier.'))}
-        </p>
-
-        <div className="mt-10 grid grid-cols-1 items-center gap-x-14 gap-y-10 lg:grid-cols-12">
+    <section id="parcours" aria-labelledby="parcours-title" className="on-ink bg-as-night text-as-cream">
+      <div className="relative isolate overflow-hidden">
+        <Image src="/background/showroom-nuit.jpg" alt="" fill sizes="100vw" quality={70} className="-z-20 object-cover object-[50%_62%]" />
+        {/* Darker under the text, and closing on the room's own black above and below. */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(#0B0C0F,transparent_22%,transparent_70%,#0B0C0F),linear-gradient(90deg,rgba(11,12,15,.88),rgba(11,12,15,.62)_50%,rgba(11,12,15,.15))]" />
+        <div className="page-container grid grid-cols-1 items-center gap-x-14 gap-y-10 py-14 md:py-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 id="parcours-title" className={H2_HOME}>
+              {withVideo ? tr('Tout le parcours, du parking à la vidéo.') : tr('Tout le parcours, du parking à l’annonce.')}
+            </h2>
+            <p className="mt-6 max-w-[32em] text-base text-as-cream/85 md:text-xl">
+              {recap
+                ? fr(tr('Un téléphone suffit. Regardez l’application en 48 secondes, puis suivez le chemin : au bout, votre véhicule est prêt à publier.'))
+                : fr(tr('Un téléphone suffit. Suivez le chemin : au bout, votre véhicule est prêt à publier.'))}
+            </p>
+            <TrackedLink href="/signup" ctaId="journey_signup" label="Essayer avec vos photos" location="journey" className="btn btn-primary btn-lg mt-8">
+              {tr('Essayer avec vos photos')}
+            </TrackedLink>
+          </div>
           <div className="lg:col-span-5">
             {recap ? (
-              <figure className="mx-auto w-full max-w-[18rem] sm:max-w-[23rem]">
+              <figure className="mx-auto w-full max-w-[17rem] lg:max-w-[19rem]">
                 <PresentationPlayer
                   src={`${recap}.mp4`}
                   poster={`${recap}.webp`}
                   label={tr('Vidéo récapitulative : les photos guidées, le décor, la retouche, le logo et la vidéo avec voix, dans l’application')}
                   soundLabel={tr('Écouter avec le son')}
+                  className={PHONE}
                 />
-                <figcaption className={cn(NOTE, 'mt-3 text-center')}>{fr(tr('Voitures et garage d’exemple.'))}</figcaption>
+                <figcaption className={cn(NOTE, 'mt-4 text-center text-[15px] text-as-cream/80')}>{fr(tr('Voitures et garage d’exemple.'))}</figcaption>
               </figure>
-            ) : withVideo ? <PresentationDemo /> : <GuidedScreen />}
-          </div>
-
-          <div className="lg:col-span-7">
-            <ol>
-              {steps.map((s, i) => (
-                <li key={s.title} className="relative grid grid-cols-[7rem_1fr] items-start gap-x-5 pb-7 last:pb-0 sm:grid-cols-[10.5rem_1fr] sm:gap-x-7">
-                  {/* The dashed path, from this picture down to the next: the pictures cover the rest. */}
-                  {i < steps.length - 1 && (
-                    <span aria-hidden className="absolute bottom-0 left-14 top-0 border-l-2 border-dashed border-as-amber sm:left-[5.25rem]" />
-                  )}
-                  <div className="relative">{s.picture}</div>
-                  <div>
-                    <p className="text-sm font-semibold text-as-amber">{tr('Étape {0}', [i + 1])}</p>
-                    <h3 className={cn(H3, 'text-[22px] leading-tight md:text-[26px]')}>{s.title}</h3>
-                    <p className={cn('mt-1 text-base', SOFT)}>{fr(s.body)}</p>
-                    {s.link}
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <TrackedLink href="/signup" ctaId="journey_signup" label="Essayer avec vos photos" location="journey" className="btn btn-primary btn-lg mt-8">
-              {tr('Essayer avec vos photos')}
-            </TrackedLink>
+            ) : withVideo ? <PresentationDemo playerClassName={PHONE} captionClassName="mt-4 text-as-cream/80" /> : <GuidedScreen />}
           </div>
         </div>
       </div>
+
+      <ol
+        // Focusable only by its links; the row scrolls sideways under 1024 px.
+        className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(20px,4vw,48px)] pb-14 pt-2 [scrollbar-width:none] md:pb-16 lg:gap-6 lg:overflow-visible"
+      >
+        {steps.map((s, i) => (
+          <li key={s.title} className="relative w-[74vw] max-w-[20rem] shrink-0 snap-center lg:w-auto lg:max-w-none lg:flex-1 lg:shrink">
+            {/* The road: one line from the left edge of the screen to the right one, a stop per step. */}
+            <span aria-hidden className={cn('absolute top-[1.375rem] h-0.5 bg-as-action', i === 0 ? '-left-[clamp(20px,4vw,48px)]' : '-left-6', i === steps.length - 1 ? '-right-[clamp(20px,4vw,48px)]' : 'right-0')} />
+            <p className="relative inline-flex h-11 items-center rounded-full bg-as-action px-4 text-[15px] font-bold text-as-ink">{tr('Étape {0}', [i + 1])}</p>
+            <div className="mt-5">{s.picture}</div>
+            <h3 className={cn(H3, 'mt-5 text-as-cream')}>{s.title}</h3>
+            <p className="mt-2 text-base text-as-cream/75">{fr(s.body)}</p>
+            {s.link}
+          </li>
+        ))}
+      </ol>
     </section>
   )
 }
 
+/** The video's box as a phone: a thick dark case and a thin light edge, nothing more. */
+const PHONE = 'rounded-[2.25rem] bg-as-night p-2.5 ring-1 ring-as-cream/30 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.9)] [&_video]:rounded-[1.75rem] [&_video]:ring-0'
+
 function Picture({ src, alt, className, children }: { src: string; alt: string; className?: string; children?: ReactNode }) {
   return (
-    <div className="relative aspect-[4/3] overflow-hidden rounded-img bg-as-line">
+    <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-as-ink">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={alt} width={800} height={600} loading="lazy" decoding="async" className={cn('block h-full w-full object-cover', className)} />
       {children}
