@@ -1326,9 +1326,6 @@
   "Photos de showroom et logo de votre garage : toute l’annonce, depuis votre téléphone.": "Showroom photos and your dealership’s logo: the whole listing, from your phone.",
   "Photos de showroom, logo de votre garage, vidéo avec voix : toute l’annonce, depuis votre téléphone.": "Showroom photos, your dealership’s logo, a video with a voice: the whole listing, from your phone.",
   "Photos de showroom, logo de votre garage, vidéo en musique : toute l’annonce, depuis votre téléphone.": "Showroom photos, your dealership’s logo, a video with music: the whole listing, from your phone.",
-  "Trois voitures photographiées sur un parc : leur décor devient un studio, puis un showroom, sans que la voiture change": "Three cars photographed on a lot: their background becomes a studio, then a showroom, while the car stays the same",
-  "Arrêter le film": "Pause the film",
-  "Lancer le film": "Play the film",
   "Photographiez": "Take the photos",
   "Votre téléphone vous guide, angle par angle.": "Your phone guides you, angle by angle.",
   "Entrez en showroom": "Step into the showroom",
@@ -1610,5 +1607,6 @@
   "Concession": "Dealership",
   "Mandataire": "Car broker",
   "Location": "Rental",
-  "Aucun texte n’est écrit : la vidéo se fera sans voix ni textes.": "No text is written: the video will have no voice and no text."
+  "Aucun texte n’est écrit : la vidéo se fera sans voix ni textes.": "No text is written: the video will have no voice and no text.",
+  "La même compacte rouge : à gauche la photo prise sur un parc, à droite le rendu VirtuAuto dans un showroom": "The same red hatchback: on the left the photo taken on a lot, on the right the VirtuAuto render in a showroom"
 }

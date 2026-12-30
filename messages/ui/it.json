@@ -1326,9 +1326,6 @@
   "Photos de showroom et logo de votre garage : toute l’annonce, depuis votre téléphone.": "Foto da showroom e il logo della tua concessionaria: tutto l’annuncio, dal telefono.",
   "Photos de showroom, logo de votre garage, vidéo avec voix : toute l’annonce, depuis votre téléphone.": "Foto da showroom, il logo della tua concessionaria, video con voce: tutto l’annuncio, dal telefono.",
   "Photos de showroom, logo de votre garage, vidéo en musique : toute l’annonce, depuis votre téléphone.": "Foto da showroom, il logo della tua concessionaria, video con musica: tutto l’annuncio, dal telefono.",
-  "Trois voitures photographiées sur un parc : leur décor devient un studio, puis un showroom, sans que la voiture change": "Tre auto fotografate su un piazzale: lo sfondo diventa uno studio, poi uno showroom, senza che l’auto cambi",
-  "Arrêter le film": "Ferma il filmato",
-  "Lancer le film": "Avvia il filmato",
   "Photographiez": "Scatta le foto",
   "Votre téléphone vous guide, angle par angle.": "Il telefono ti guida, angolo dopo angolo.",
   "Entrez en showroom": "Entra in showroom",
@@ -1610,5 +1607,6 @@
   "Concession": "Concessionaria",
   "Mandataire": "Intermediario",
   "Location": "Noleggio",
-  "Aucun texte n’est écrit : la vidéo se fera sans voix ni textes.": "Nessun testo è scritto: il video sarà senza voce né testi."
+  "Aucun texte n’est écrit : la vidéo se fera sans voix ni textes.": "Nessun testo è scritto: il video sarà senza voce né testi.",
+  "La même compacte rouge : à gauche la photo prise sur un parc, à droite le rendu VirtuAuto dans un showroom": "La stessa compatta rossa: a sinistra la foto scattata su un piazzale, a destra l’immagine VirtuAuto in uno showroom"
 }

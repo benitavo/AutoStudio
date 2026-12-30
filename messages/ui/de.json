@@ -1504,9 +1504,6 @@
   "Photos de showroom et logo de votre garage : toute l’annonce, depuis votre téléphone.": "Showroom-Fotos und das Logo Ihres Autohauses: das ganze Inserat, vom Handy aus.",
   "Photos de showroom, logo de votre garage, vidéo avec voix : toute l’annonce, depuis votre téléphone.": "Showroom-Fotos, das Logo Ihres Autohauses, Video mit Stimme: das ganze Inserat, vom Handy aus.",
   "Photos de showroom, logo de votre garage, vidéo en musique : toute l’annonce, depuis votre téléphone.": "Showroom-Fotos, das Logo Ihres Autohauses, Video mit Musik: das ganze Inserat, vom Handy aus.",
-  "Trois voitures photographiées sur un parc : leur décor devient un studio, puis un showroom, sans que la voiture change": "Drei auf einem Hof fotografierte Autos: Der Hintergrund wird zum Studio, dann zum Showroom, das Auto bleibt unverändert",
-  "Arrêter le film": "Film anhalten",
-  "Lancer le film": "Film abspielen",
   "Photographiez": "Fotografieren",
   "Votre téléphone vous guide, angle par angle.": "Ihr Handy führt Sie, Winkel für Winkel.",
   "Entrez en showroom": "Ab in den Showroom",
@@ -1788,5 +1785,6 @@
   "Concession": "Autohaus",
   "Mandataire": "Vermittler",
   "Location": "Vermietung",
-  "Aucun texte n’est écrit : la vidéo se fera sans voix ni textes.": "Es ist kein Text geschrieben: Das Video wird ohne Stimme und Text erstellt."
+  "Aucun texte n’est écrit : la vidéo se fera sans voix ni textes.": "Es ist kein Text geschrieben: Das Video wird ohne Stimme und Text erstellt.",
+  "La même compacte rouge : à gauche la photo prise sur un parc, à droite le rendu VirtuAuto dans un showroom": "Derselbe rote Kompaktwagen: links das Foto vom Hof, rechts das VirtuAuto-Rendering in einem Showroom"
 }

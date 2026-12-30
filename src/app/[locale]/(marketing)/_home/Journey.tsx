@@ -5,7 +5,6 @@ import { cn } from '@/lib/utils'
 import { H2_HOME, H3, NOTE } from '@/components/croquis/styles'
 import { OUTLINES } from '@/components/app/guided-shoot-outlines'
 import { GuidedScreen } from '@/components/site/GuidedAngles'
-import { PresentationDemo } from '@/components/site/PresentationDemo'
 import { PresentationPlayer } from '@/components/site/PresentationPlayer'
 import { fr } from '@/lib/typo'
 import { getTr } from '@/i18n/tr.server'
@@ -15,18 +14,15 @@ import { TrackedLink } from '../_components/TrackedLink'
 // stands in the evening showroom, then its four steps, a line each: what the dealer will live, not everything the app does, along one road that crosses the page from edge
 // to edge. On a phone the road is swiped sideways, one step after the other, so the page stays short.
 //
-// The recap's texts and app are in the picture, so an edition shows it only once a video exists in
-// its language (public/features/video/recap-<locale>.mp4 and .webp): the others show the example
-// presentation video, which has one file per language. To add a recap, drop its two files and list
-// it here.
-const RECAP_LOCALES: readonly string[] = ['fr']
+// The recap's texts, app and voice are in the picture and the sound, so there is one per language of
+// the site: public/features/video/recap-<locale>.mp4 and .webp. A new language needs both files.
 
 interface Step { title: string; body: string; picture: ReactNode }
 
 /** withVideo, withVoice: whether the presentation video and its voice are on sale. */
 export async function Journey({ withVideo, withVoice }: { withVideo: boolean; withVoice: boolean }) {
   const tr = await getTr()
-  const recap = withVideo && RECAP_LOCALES.includes(tr.locale) ? `/features/video/recap-${tr.locale}` : null
+  const recap = withVideo ? `/features/video/recap-${tr.locale}` : null
   const steps: Step[] = [
     {
       title: tr('Photographiez'),
@@ -114,7 +110,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
                 />
                 <figcaption className={cn(NOTE, 'mt-4 text-center text-[15px] text-as-cream/80')}>{fr(tr('Voitures et garage d’exemple.'))}</figcaption>
               </figure>
-            ) : withVideo ? <PresentationDemo playerClassName={PHONE} captionClassName="mt-4 text-as-cream/80" /> : <GuidedScreen />}
+            ) : <GuidedScreen />}
           </div>
         </div>
       </div>
