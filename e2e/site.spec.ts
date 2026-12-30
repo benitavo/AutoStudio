@@ -98,14 +98,17 @@ test('les notes sont dans la police du site, en vraie italique, sur le site comm
   }
 })
 
-test('accueil : le rendu annoté montre le reflet, l’ombre, les vitres et la plaque', async ({ page }) => {
-  // Each note was checked against the citadine's photo and render on 14/12/2026: the wheel mirrored
-  // in the tiles, the dark line where each tyre meets the floor, the showroom seen through the
-  // windscreen where the photo showed the car park, the plate blank on both. VirtuAuto never blurs
-  // a plate itself: the note says the plate was masked on the photo.
+test('accueil : le chemin des étapes, avec la vidéo récapitulative en français', async ({ page }) => {
   await page.goto('/')
-  const legend = page.locator('section[aria-labelledby="annote-title"] figure ol > li')
-  await expect(legend).toHaveText([/^1\s*Reflet/, /^2\s*Ombre de contact/, /^3\s*Vitres/, /^4\s*Plaque masquée sur la photo/])
+  await expect(page.locator('#photos-guidees, #annote-title')).toHaveCount(0)
+  await expect(page.locator('#parcours ol h3')).toHaveText(['14 photos guidées', 'Un décor de concession', 'La retouche en une phrase', 'Votre logo', 'La vidéo de vente'])
+  const video = page.locator('#parcours figure video')
+  await video.scrollIntoViewIfNeeded()
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused && v.currentTime > 0)).toBe(true)
+  // The recap's texts are in the picture: the other languages show the path without it.
+  await page.goto('/en')
+  await expect(page.locator('#parcours ol h3')).toHaveCount(5)
+  await expect(page.locator('#parcours figure video')).toHaveCount(0)
 })
 
 test('accueil : le comparateur du haut se pilote au clavier', async ({ page }) => {
