@@ -258,6 +258,7 @@ export async function POST(req: NextRequest) {
       card ? loadFile(kit.logoUrl!).catch(() => null) : null,
       scene,
     ])
+    console.info('[presentation-video] sources', Date.now() - start, 'ms')
     const brand: Brand | null = card && (logo || cardName) ? { logo, name: cardName } : null
     const pictures = files.map((image, i) => ({ image, scene: { ...sceneOf({ view: views[i], kind: kinds[i] }), kind: kinds[i] }, box: boxes[i] }))
     const drawSignature = async () => {

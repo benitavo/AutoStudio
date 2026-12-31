@@ -392,9 +392,13 @@ async function drawCard(face: opentype.Font, brand: Brand, frame: { width: numbe
 
 // ── Sound ───────────────────────────────────────────────────────────────────
 
+// ffmpeg counts the cores of the machine, not the share the function is given: left to itself it
+// starts far more threads than can run, each with its own frames in memory.
+const THREADS = '2'
+
 export function runFfmpeg(args: string[], signal?: AbortSignal): Promise<void> {
   return new Promise((resolve, reject) => {
-    const child = spawn(ffmpeg.path, ['-hide_banner', '-loglevel', 'error', '-y', ...args], { signal, stdio: ['ignore', 'ignore', 'pipe'] })
+    const child = spawn(ffmpeg.path, ['-hide_banner', '-loglevel', 'error', '-y', '-filter_threads', THREADS, '-filter_complex_threads', THREADS, ...args.slice(0, -1), '-threads', THREADS, ...args.slice(-1)], { signal, stdio: ['ignore', 'ignore', 'pipe'] })
     let errors = ''
     child.stderr.on('data', chunk => { errors = (errors + chunk).slice(-2000) })
     child.on('error', reject)

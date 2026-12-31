@@ -1,5 +1,5 @@
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
-import { tmpdir } from 'node:os'
+import { availableParallelism, freemem, tmpdir } from 'node:os'
 import path from 'node:path'
 import type * as opentype from 'opentype.js'
 import sharp from 'sharp'
@@ -256,6 +256,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
   const face = await loadFont()
   const names = new Set([request.car?.make, request.car?.model].flatMap(name => (name ?? '').toLowerCase().split(/\s+/)).map(w => w.replace(/[^\p{L}\p{N}-]/gu, '')).filter(Boolean))
 
+  const started = Date.now()
   const dir = await mkdtemp(path.join(tmpdir(), 'signature-'))
   try {
     // Every still of the film, back to front, with the time it is on screen. They are drawn stretch
@@ -368,6 +369,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
     }
     for (const word of words) await word()
 
+    const drawnMs = Date.now() - started
     const total = Math.round(timeline.seconds * FPS)
     const edges = [...new Set([0, ...cuts.map(cut => Math.ceil(cut * FPS - 1e-6)).filter(f => f > 0 && f < total - 1), total])].sort((a, b) => a - b)
     const parts: string[] = []
@@ -378,6 +380,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       await drawStretch(layers, frame, edges[k], edges[k + 1], closing, part, signal)
       parts.push(part)
     }
+    const partsMs = Date.now() - started - drawnMs
     const list = path.join(dir, 'parts.txt')
     await writeFile(list, parts.map(part => `file '${part}'`).join('\n'))
     const filters: string[] = []
@@ -387,6 +390,8 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       '-f', 'concat', '-safe', '0', '-i', list, ...args, ...(filters.length ? ['-filter_complex', filters.join(';')] : []), '-map', '0:v', '-c:v', 'copy',
       ...(label ? ['-map', label, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-movflags', '+faststart', output,
     ], signal)
+    // Where the time goes: a film took four times longer online than on the same bench (31/12/2026).
+    console.info('[presentation-video] film', JSON.stringify({ format, seconds: timeline.seconds, parts: parts.length, drawnMs, partsMs, soundMs: Date.now() - started - drawnMs - partsMs, cores: availableParallelism(), freeMb: Math.round(freemem() / 1e6) }))
     const still = path.join(dir, 'poster.png')
     if (!cover) await runFfmpeg(['-ss', '0.8', '-i', output, '-frames:v', '1', '-vf', 'scale=in_color_matrix=bt709,format=rgb24', still], signal)
     const poster = await sharp(cover ?? still).jpeg({ quality: 88 }).toBuffer()
