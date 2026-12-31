@@ -211,11 +211,15 @@ async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null,
 }
 
 /** Behind the sheet, the opening picture nearer, seen from lower down: the car goes up, or aside. */
-const SHEET_ZOOM: Record<VideoRequest['format'], number> = { vertical: 1.14, square: 1.14, landscape: 1.2 }
+const SHEET_ZOOM: Record<VideoRequest['format'], number> = { vertical: 1.07, square: 1.14, landscape: 1.2 }
 function sheetWindow(zoom: number, middle: number, format: VideoRequest['format']): Window {
   const size = 1 / zoom
   return format === 'landscape' ? { x: 0, y: (1 - size) / 2, width: size, height: size } : { ...windowAt(zoom, middle, 1) }
 }
+
+/** How low words may end when the car leaves them no room above. Upright, a little past the zone kept
+ *  for the apps' buttons (SOCIAL_SAFE), still above the name and the caption of a post. */
+const LOWEST: Record<VideoRequest['format'], number> = { vertical: 1540, square: 1050, landscape: 1050 }
 
 // ── The film ────────────────────────────────────────────────────────────────
 
@@ -352,13 +356,18 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
         const caption = await drawCaption(face, screen.text, names, layout, ink)
         if (caption) captions.push({ screen, drawn: caption })
       }
-      let top = layout.text.y
+      // Where the car comes lowest while the camera moves: a render may stand lower than its layout.
+      const foot = interior || !picture.box ? 0 : Math.max(...takes.filter(t => !t.close).flatMap(t => [t.from, t.to]).map(w => ((plate.place.y + picture.box!.y1 * plate.place.height) / frame.height - w.y) / w.height * frame.height), 0)
+      /** The top of a block of words: under the car when it can be, never under the apps' buttons. */
+      const clear = (wanted: number, tall: number) => Math.max(wanted, Math.min(foot + 16, wanted + 120, LOWEST[format] - tall))
+      const deepest = captions.length ? Math.max(...captions.map(c => c.drawn.height)) : 0
+      let top = clear(layout.text.y, deepest)
       if (i === 0 && request.car) {
         const opening = await drawOpening(face, request.car, layout, ink)
         // The name and a sentence of two lines go up together rather than touch the foot of the frame.
         const under = layout.size * 0.55
-        const tall = opening.height + (captions.length ? under + Math.max(...captions.map(c => c.drawn.height)) : 0)
-        top -= Math.max(0, tall - layout.text.height)
+        const tall = opening.height + (captions.length ? under + deepest : 0)
+        top = clear(layout.text.y - Math.max(0, tall - layout.text.height), tall)
         const at = top
         words.push(() => lay(opening.png, start, end - 0.1, String(layout.text.x), rise(at, 0), 0.01))
         top += opening.height + under
@@ -371,7 +380,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       if (hero) {
         const { plate, middle } = hero
         const near = SHEET_ZOOM[format]
-        await film_(plate, sheetWindow(near, middle, format), sheetWindow(near * 1.05, middle, format), timeline.card - DISSOLVE / 2, timeline.seconds, true, false)
+        await film_(plate, sheetWindow(near, middle, format), sheetWindow(near * (format === 'vertical' ? 1.03 : 1.05), middle, format), timeline.card - DISSOLVE / 2, timeline.seconds, true, false)
       }
       words.push(() => lay(drawing.png, timeline.card! - DISSOLVE / 2, timeline.seconds, '0', '0', DISSOLVE, 0))
     }
