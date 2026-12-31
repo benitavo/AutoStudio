@@ -23,6 +23,7 @@ import { LanguageSelect } from '@/components/LanguageSelect'
 import { ADMIN_NAV, PLAN_LABELS, useSignOut } from '@/components/app/account'
 
 const VERIFY_DISMISS_KEY = 'virtuauto-verify-reminder-dismissed'
+const PRO_PREVIEW_KEY = 'virtuauto-pro-preview'
 
 // Non-blocking reminder for accounts that used their one free unverified generation
 // (see /api/background-swap) — everything past that (second render, video, retouch, kit
@@ -218,8 +219,21 @@ export default function AppLayoutClient({
   const paymentLate = paying && ['past_due', 'unpaid'].includes(ws.subscriptionStatus)
   // Said while there is still time to top up, to those whose credits come back on a date.
   const renewal = ws?.renewalDate ? new Date(ws.renewalDate).toLocaleDateString(tr.intl, { day: 'numeric', month: 'long', year: 'numeric' }) : ''
+  // A superuser sees neither (unlimited credits), except in preview: ?apercu-pro=1 shows them what a
+  // free account sees, kept for the session across pages; ?apercu-pro=0 ends it.
+  const [proPreview, setProPreview] = useState(false)
+  useEffect(() => {
+    try {
+      const asked = new URLSearchParams(window.location.search).get('apercu-pro')
+      if (asked === '1') sessionStorage.setItem(PRO_PREVIEW_KEY, '1')
+      if (asked === '0') sessionStorage.removeItem(PRO_PREVIEW_KEY)
+      setProPreview(sessionStorage.getItem(PRO_PREVIEW_KEY) === '1')
+    } catch { /* storage unavailable: no preview */ }
+  }, [pathname])
+  const previewingPro = proPreview && !!ws?.isSuperuser
   // Below Pro, the sidebar offers it; a free account also sees the band above every page.
-  const belowPro = !!ws && !ws.isSuperuser && ['FREE', 'MINI', 'ESSENTIAL'].includes(ws.plan)
+  const belowPro = previewingPro || (!!ws && !ws.isSuperuser && ['FREE', 'MINI', 'ESSENTIAL'].includes(ws.plan))
+  const showsProBanner = previewingPro || (ws?.plan === 'FREE' && !ws.isSuperuser)
   const runningLow = paying && !paymentLate && !outOfCredits && !!ws.renewalDate && ws.creditsRemaining <= ws.creditsPerMonth * 0.1
 
   return (
@@ -302,7 +316,7 @@ export default function AppLayoutClient({
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
-        {ws?.plan === 'FREE' && !ws.isSuperuser && <ProBanner />}
+        {showsProBanner && <ProBanner />}
         {/* No fixed header to account for here (unlike the marketing Nav) — this layout is a
             plain flex column, so the banners just push `main` down normally. */}
         {!emailVerified && <VerifyReminderBanner />}
