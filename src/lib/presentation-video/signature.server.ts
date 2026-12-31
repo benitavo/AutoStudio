@@ -5,7 +5,7 @@ import type * as opentype from 'opentype.js'
 import sharp from 'sharp'
 import { buildTimeline, DISSOLVE, FPS, VIDEO_FORMATS, type Limits, type Rect, type Window } from './plan'
 import {
-  corners, CREAM, drawable, drawLogo, INK, lineWidth, loadFont, measurer, MUSIC, MUSIC_FADE, MUSIC_UNDER, prepareShot, runFfmpeg, runsOf, SAND, spacedPath, voiceTrack, wrapRuns,
+  cameraFilter, CREAM, drawable, drawLogo, INK, lineWidth, loadFont, measurer, MUSIC, MUSIC_FADE, MUSIC_UNDER, prepareShot, runFfmpeg, runsOf, SAND, spacedPath, voiceTrack, wrapRuns,
   type Brand, type RenderedVideo, type VideoRequest,
 } from './render.server'
 import { NO_SETTINGS, placePicture, pointInFrame, SHEET_SECONDS, SIGNATURE_LAYOUTS, sweepOf, takesOf, windowAt, type Point, type Sheet, type ShotSettings, type SignatureLayout } from './signature'
@@ -56,12 +56,17 @@ async function drawPlate(picture: { image: Buffer; width: number; height: number
 /** What the frame shows of a plate when the camera does not move. */
 const inFrame = (plate: Plate, format: VideoRequest['format']) => sharp(plate.image).extract({ left: plate.left, top: 0, ...VIDEO_FORMATS[format] })
 
-/** A shade under the words, through which the decor is still seen. */
-function shade(format: VideoRequest['format']): Buffer {
-  const { width, height } = VIDEO_FORMATS[format]
-  const top = SIGNATURE_LAYOUTS[format].text.y / height
-  const stops = [[top - 0.13, 0], [top - 0.02, 0.42], [top + 0.08, 0.62], [1, 0.7]].map(([at, o]) => `<stop offset="${n(at)}" stop-color="${INK}" stop-opacity="${o}"/>`).join('')
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><linearGradient id="g" x1="0" x2="0" y1="0" y2="1">${stops}</linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`)
+/**
+ * A shade behind the words, light enough for the decor to be seen through it and lighter again below
+ * them: the bottom of a Reel must not look like an empty black band. Drawn on the picture itself, where
+ * the camera's window will be: laid over the film instead, it nearly doubled the time to make it.
+ */
+function shade(format: VideoRequest['format'], size: { width: number; height: number } = VIDEO_FORMATS[format], window = { y: 0, height: 1 }): Buffer {
+  const { text } = SIGNATURE_LAYOUTS[format]
+  const [top, bottom] = [text.y / VIDEO_FORMATS[format].height, (text.y + text.height) / VIDEO_FORMATS[format].height]
+  const stops = [[top - 0.12, 0], [top - 0.01, 0.42], [(top + bottom) / 2, 0.56], [Math.min(0.98, bottom), 0.46], [1, 0.3]]
+    .map(([at, o]) => `<stop offset="${n(Math.min(1, window.y + at * window.height))}" stop-color="${INK}" stop-opacity="${o}"/>`).join('')
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size.width}" height="${size.height}"><linearGradient id="g" x1="0" x2="0" y1="0" y2="1">${stops}</linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`)
 }
 
 // ── Words ───────────────────────────────────────────────────────────────────
@@ -152,7 +157,7 @@ async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null,
   const unit = format === 'square' ? 0.66 : side ? 1 : 0.88
   const parts: string[] = []
   // It stands on the bottom of its area, as low as it can: the car is above it.
-  const tall = 100 * unit + sheet.rows.length * 68 * unit + (sheet.price || sheet.contact || brand ? 160 * unit : 30 * unit)
+  const tall = 100 * unit + sheet.rows.length * 68 * unit + (sheet.price || sheet.contact || brand ? 200 * unit : 30 * unit)
   area.y += Math.max(0, area.bottom - area.y - tall) * (side ? 0.5 : 1)
   let y = area.y
   const title = headline(face, drawable(face, sheet.title).toLocaleUpperCase(), 92 * unit, area.width, area.x, y, CREAM)
@@ -183,7 +188,7 @@ async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null,
   }
   const layers: { input: Buffer; left: number; top: number }[] = []
   let contactY = foot
-  const logo = brand?.logo ? await drawLogo(brand.logo, { width: Math.round((area.width - priceWidth) * 0.8), height: Math.round((sheet.contact ? 84 : 110) * unit) }) : null
+  const logo = brand?.logo ? await drawLogo(brand.logo, { width: Math.round((area.width - priceWidth) * 0.8), height: Math.round((sheet.contact ? 110 : 170) * unit) }) : null
   if (logo) {
     layers.push({ input: logo.png, left: Math.round(area.x + area.width - logo.width), top: Math.round(foot) })
     contactY += logo.height + 14 * unit
@@ -257,19 +262,28 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
 
     /** A take on screen; `soft` dissolves it into the one before. */
     let shots = 0
-    const film_ = async (plate: Plate, from: Window, to: Window, start: number, end: number, soft: boolean) => {
+    const film_ = async (plate: Plate, from: Window, to: Window, start: number, end: number, soft: boolean, shaded: boolean) => {
       const frames = Math.max(2, Math.round((end - start) * FPS))
       // The camera speaks in fractions of the frame; the plate may be wider.
       const on = (w: Window): Window => ({ x: (plate.left + w.x * frame.width) / plate.width, y: w.y, width: (w.width * frame.width) / plate.width, height: w.height })
-      const prepared = await prepareShot(plate, frame, { from: on(from), to: on(to), fills: true })
+      const window = { y: (from.y + to.y) / 2, height: (from.height + to.height) / 2 }
+      const image = shaded ? await sharp(plate.image).composite([{ input: shade(format, plate, window) }]).removeAlpha().png({ compressionLevel: 1 }).toBuffer() : plate.image
+      const prepared = await prepareShot({ ...plate, image }, frame, { from: on(from), to: on(to), fills: true })
       const label = `s${shots++}`
       filters.push([
         `[${await add(prepared.png)}:v]format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`, `loop=loop=${frames - 1}:size=1:start=0`, `setpts=N/${FPS}/TB`,
-        `perspective=${corners(prepared, frame, frames)}:interpolation=cubic:sense=source:eval=frame`, `crop=${frame.width}:${frame.height}:0:0`,
-        ...(soft ? ['format=yuva420p', `fade=t=in:st=0:d=${DISSOLVE}:alpha=1`] : []), `setpts=PTS+${n(start)}/TB`,
+        cameraFilter(prepared, frame, frames),
       ].join(',') + `[${label}]`)
-      filters.push(`[${film}][${label}]overlay=x=0:y=0:eof_action=pass[${label}on]`)
-      film = `${label}on`
+      const put = (stream: string) => { filters.push(`[${film}][${stream}]overlay=x=0:y=0:eof_action=pass[${stream}on]`); film = `${stream}on` }
+      // Only the dissolve is blended: the rest of the take, opaque, is laid at a fraction of the cost.
+      const blended = soft ? Math.min(frames, Math.ceil(DISSOLVE * FPS)) : 0
+      const later = `setpts=PTS+${n(start)}/TB`
+      if (!blended) { filters.push(`[${label}]${later}[${label}a]`); put(`${label}a`); return }
+      filters.push(`[${label}]split[${label}x][${label}y]`,
+        `[${label}x]trim=end_frame=${blended},format=yuva420p,fade=t=in:st=0:d=${DISSOLVE}:alpha=1,${later}[${label}a]`,
+        `[${label}y]trim=start_frame=${blended},${later}[${label}b]`)
+      put(`${label}a`)
+      if (frames > blended) put(`${label}b`)
     }
 
     const words: (() => Promise<void>)[] = []
@@ -293,7 +307,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       const middle = interior || !seen ? { x: 0.5, y: 0.45 } : { x: Math.min(0.75, Math.max(0.25, seen.x)), y: seen.y }
       if (!hero && !interior) hero = { plate, middle: middle.x }
       const takes = takesOf(settings[i], i, at, middle, start, end, sweepOf(plate.place, picture.box, format, end - start))
-      for (const [k, take] of takes.entries()) await film_(plate, take.from, take.to, take.start, take.end, i > 0 && k === 0)
+      for (const [k, take] of takes.entries()) await film_(plate, take.from, take.to, take.start, take.end, i > 0 && k === 0, request.captions !== false || (i === 0 && !!request.car))
 
       // The note follows its detail as the camera moves.
       if (at && settings[i].note) {
@@ -333,16 +347,13 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       if (hero) {
         const { plate, middle } = hero
         const near = SHEET_ZOOM[format]
-        await film_(plate, sheetWindow(near, middle, format), sheetWindow(near * 1.05, middle, format), timeline.card - DISSOLVE / 2, timeline.seconds, true)
+        await film_(plate, sheetWindow(near, middle, format), sheetWindow(near * 1.05, middle, format), timeline.card - DISSOLVE / 2, timeline.seconds, true, false)
       }
       words.push(() => lay(drawing.png, timeline.card! - DISSOLVE / 2, timeline.seconds, '0', '0', DISSOLVE, 0))
     } else words.push(async () => {
       filters.push(`[${film}]fade=t=out:st=${n(timeline.seconds - 0.5)}:d=0.5:c=0x${INK.slice(1)}[ending]`)
       film = 'ending'
     })
-    // The shade is the film's, not a picture's: it does not blink at every cut.
-    const spoken = request.captions === false ? timeline.shots[0].end : timeline.card ?? timeline.seconds
-    if (request.captions !== false || request.car) await lay(await sharp(shade(format)).png().toBuffer(), 0, spoken, '0', '0', 0, TEXT_FADE)
     for (const word of words) await word()
 
     const { args, label } = await soundOf(request, timeline, inputs.length, filters, dir, signal)
@@ -350,7 +361,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
     await runFfmpeg([
       ...inputs.flatMap(file => ['-framerate', String(FPS), '-i', file]), ...args,
       '-filter_complex', filters.join(';'), '-map', `[${film}]`, ...(label ? ['-map', label, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-r', String(FPS),
-      '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-x264-params', 'aq-mode=3', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
+      '-c:v', 'libx264', '-preset', 'superfast', '-crf', '19', '-x264-params', 'aq-mode=3', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
       '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', output,
     ], signal)
     const still = path.join(dir, 'poster.png')

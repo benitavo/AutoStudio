@@ -238,7 +238,8 @@ export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at:
       const x = run.left + share * (run.right + 1 - size - run.left)
       return { ...windowAt(zoom, 0.5, car.y + (0.5 - car.y) / zoom), x }
     }
-    const [from, to] = index % 2 ? [0.12, 0.6] : [0.88, 0.4]
+    // Around the middle: at the ends there is only a seat or a wall.
+    const [from, to] = index % 2 ? [0.3, 0.56] : [0.7, 0.44]
     return [wide(start, cut), { start: cut, end, from: near(NEARER[0], from), to: near(NEARER[1], to), close: true }]
   }
   return [wide(start, end)]

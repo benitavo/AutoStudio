@@ -136,6 +136,8 @@
   "Les achats ponctuels n'expirent jamais.": "As compras pontuais nunca expiram.",
   "Crédits": "Créditos",
   "Prix": "Preço",
+  "Prix par jour": "Preço por dia",
+  "{0} / jour": "{0} / dia",
   "Prix / crédit": "Preço / crédito",
   "Paiement sécurisé par Stripe": "Pagamento seguro com Stripe",
   "Annuler": "Cancelar",

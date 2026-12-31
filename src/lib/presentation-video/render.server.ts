@@ -130,6 +130,31 @@ export function corners({ from, to, width, height }: PreparedShot, band: { width
   return `x0='${left}':y0='${top}':x1='${right}':y1='${top}':x2='${left}':y2='${bottom}':x3='${right}':y3='${bottom}'`
 }
 
+/**
+ * The same move for a picture much larger than the frame: `perspective` works out every pixel it is
+ * given, seen or not, and a picture run along took most of the film's time. The part in view is cut
+ * out first, at whole pixels (even ones, for the colours), and the move done within it is less than two.
+ */
+export function cameraFilter(shot: PreparedShot, band: { width: number; height: number }, frames: number): string {
+  const view = {
+    width: Math.min(shot.width, even(Math.max(band.width, Math.max(shot.from.width, shot.to.width) + 4))),
+    height: Math.min(shot.height, even(Math.max(band.height, Math.max(shot.from.height, shot.to.height) + 4))),
+  }
+  const finish = `crop=${band.width}:${band.height}:0:0`
+  if (view.width > shot.width * 0.92 && view.height > shot.height * 0.92) return `perspective=${corners(shot, band, frames)}:interpolation=cubic:sense=source:eval=frame,${finish}`
+  // `crop` counts its frames from 0, `perspective` from 1.
+  const done = (frame: string) => `(1-cos(PI*min(${frame}/${Math.max(1, frames - 1)},1)))/2`
+  const move = (a: number, b: number, frame: string) => `(${n(a)}+${n(b - a)}*${done(frame)})`
+  const cut = (a: number, b: number, room: number, frame: string) => `min(${room},2*floor(max(0,${move(a, b, frame)})/2))`
+  const [roomX, roomY] = [Math.floor((shot.width - view.width) / 2) * 2, Math.floor((shot.height - view.height) / 2) * 2]
+  const left = `${move(shot.from.x, shot.to.x, 'on')}-${cut(shot.from.x, shot.to.x, roomX, 'on')}`
+  const top = `${move(shot.from.y, shot.to.y, 'on')}-${cut(shot.from.y, shot.to.y, roomY, 'on')}`
+  const width = move((shot.from.width * view.width) / band.width, (shot.to.width * view.width) / band.width, 'on')
+  const height = move((shot.from.height * view.height) / band.height, (shot.to.height * view.height) / band.height, 'on')
+  return `crop=${view.width}:${view.height}:x='${cut(shot.from.x, shot.to.x, roomX, '(n+1)')}':y='${cut(shot.from.y, shot.to.y, roomY, '(n+1)')}',`
+    + `perspective=x0='${left}':y0='${top}':x1='${left}+${width}':y1='${top}':x2='${left}':y2='${top}+${height}':x3='${left}+${width}':y3='${top}+${height}':interpolation=cubic:sense=source:eval=frame,${finish}`
+}
+
 // ── Text ────────────────────────────────────────────────────────────────────
 
 // Drawn as outlines from the site's own title face (Archivo condensed, src/lib/fonts.ts, here as a
@@ -318,8 +343,10 @@ export async function drawLogo(file: Buffer, box: { width: number; height: numbe
     }
     const transparent = clear > info.width * info.height * 0.05
     const dark = weight > 0 && light / weight < 0.45
-    if (transparent && dark) {
-      const padding = Math.round(Math.min(fitted.info.width, fitted.info.height) * 0.18 + 24)
+    // A badge full of its own colour (a round logo) stands by itself; only thin dark marks need a ground.
+    const full = clear < info.width * info.height * 0.4
+    if (transparent && dark && !full) {
+      const padding = Math.round(Math.min(fitted.info.width, fitted.info.height) * 0.1 + 10)
       const plate = { width: fitted.info.width + 2 * padding, height: fitted.info.height + 2 * padding }
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${plate.width}" height="${plate.height}"><rect width="${plate.width}" height="${plate.height}" rx="14" fill="${CREAM}"/></svg>`
       return { png: await sharp(Buffer.from(svg)).composite([{ input: fitted.data, left: padding, top: padding }]).png().toBuffer(), ...plate }

@@ -262,17 +262,19 @@ export async function POST(req: NextRequest) {
     const pictures = files.map((image, i) => ({ image, scene: { ...sceneOf({ view: views[i], kind: kinds[i] }), kind: kinds[i] }, box: boxes[i] }))
     const drawSignature = async () => {
       const tr = await getTr(routing.locales.includes(body?.locale as Locale) ? body!.locale as Locale : 'fr')
+      // A rental's price is a day's: « 149 € » alone read as the price of the car.
+      const priced = price ? (body?.perDay === true ? tr('{0} / jour', [formatPrice(price, tr)]) : formatPrice(price, tr)) : null
       return renderSignatureVideo({
         pictures, lines: sentences, format, music, voice: spoken, captions,
         car: vehicle,
         settings: asked.map(l => l.settings),
         limits,
         musicLevel: MUSIC_LEVELS[musicLevel],
-        cover: cover && coverAt >= 0 ? { index: coverAt, title: cover.title, price: price ? formatPrice(price, tr) : null, picture: coverPicture } : null,
+        cover: cover && coverAt >= 0 ? { index: coverAt, title: cover.title, price: priced, picture: coverPicture } : null,
         musicFile: MUSICS.find(m => m.id === musicId)!.file,
         brand: closing ? brand : null,
         sheet: !withSheet ? null : vehicle
-          ? sheetOf({ ...vehicle, fuel: vehicle.fuel && tr(vehicle.fuel), gearbox: vehicle.gearbox && tr(vehicle.gearbox) }, { year: tr('Année'), mileage: tr('Kilométrage'), engine: tr('Motorisation'), more: tr('Points forts'), gearbox: tr('Boîte') }, { price: price ? formatPrice(price, tr) : null, contact, showMileage })
+          ? sheetOf({ ...vehicle, fuel: vehicle.fuel && tr(vehicle.fuel), gearbox: vehicle.gearbox && tr(vehicle.gearbox) }, { year: tr('Année'), mileage: tr('Kilométrage'), engine: tr('Motorisation'), more: tr('Points forts'), gearbox: tr('Boîte') }, { price: priced, contact, showMileage })
           : { title: cardName, rows: [], price: null, contact },
       }, stop.signal)
     }

@@ -484,7 +484,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
       format, music: choices.music, voice: withText && choices.voice, captions: choices.captions,
       vehicle, vehicleId: stockCar?.id, locale: language,
       length, voiceId: choices.voiceId, musicLevel: choices.musicLevel, musicId: choices.musicId, brand: choices.brand, cover: coverLine ? { photoId: sceneId ?? coverLine.photoId, title: coverTitle } : null,
-      price: choices.showPrice ? amount ?? null : null, showMileage: choices.showMileage, sheet: choices.sheet,
+      price: choices.showPrice ? amount ?? null : null, perDay: choices.business === 'location', showMileage: choices.showMileage, sheet: choices.sheet,
       correctionOf: free ? correction.videoId : undefined,
     }
     const settings = JSON.stringify(request)
@@ -784,13 +784,13 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
         <label className="text-sm font-medium">{tr('Carburant')}<Select label={tr('Carburant')} value={car.fuel} onChange={fuel => setCar({ ...car, fuel })} groups={[{ options: [{ value: '', label: tr('Non précisé') }, ...FUELS.map(v => ({ value: v, label: tr(v) }))] }]} className="mt-1.5" /></label>
         <label className="text-sm font-medium">{tr('Boîte')}<Select label={tr('Boîte')} value={car.gearbox} onChange={gearbox => setCar({ ...car, gearbox })} groups={[{ options: [{ value: '', label: tr('Non précisé') }, ...GEARBOXES.map(v => ({ value: v, label: tr(v) }))] }]} className="mt-1.5" /></label>
         <label className="text-sm font-medium">{tr('Kilométrage')}<input value={car.mileage} maxLength={MAX_DETAILS.mileage} onChange={e => setCar({ ...car, mileage: e.target.value })} placeholder={tr('42 000 km')} className={cn(FIELD, 'mt-1.5')} /></label>
-        <label className="text-sm font-medium">{tr('Prix')}<input value={price} inputMode="numeric" maxLength={12} onChange={e => setPrice(e.target.value)} placeholder="12 990 €" className={cn(FIELD, 'mt-1.5')} /></label>
+        <label className="text-sm font-medium">{choices.business === 'location' ? tr('Prix par jour') : tr('Prix')}<input value={price} inputMode="numeric" maxLength={12} onChange={e => setPrice(e.target.value)} placeholder="12 990 €" className={cn(FIELD, 'mt-1.5')} /></label>
         <label className="col-span-2 text-sm font-medium">{tr('Points forts de cette voiture')}<textarea rows={2} value={car.highlights} maxLength={MAX_DETAILS.highlights} onChange={e => setCar({ ...car, highlights: e.target.value })} placeholder={tr('Première main, toit ouvrant, carnet à jour')} className={cn(FIELD, 'mt-1.5 h-auto py-2.5 leading-snug')} /></label>
       </div>}
       {hasVehicle && !addingCar && (
         <div className="mt-4 border-t border-as-line">
       <Switch on={choices.sheet} onChange={sheet => choose({ sheet })} title={tr('Fiche de la voiture à la fin')}>{choices.brand ? tr('Ses caractéristiques, votre logo et votre téléphone.') : tr('Ses caractéristiques, sans votre marque.')}</Switch>
-      <Switch on={choices.showPrice} disabled={!choices.sheet || !amount} onChange={showPrice => choose({ showPrice })} title={tr('Afficher le prix')}>{amount ? formatPrice(amount, tr) : tr('Aucun prix saisi')}</Switch>
+      <Switch on={choices.showPrice} disabled={!choices.sheet || !amount} onChange={showPrice => choose({ showPrice })} title={tr('Afficher le prix')}>{amount ? (choices.business === 'location' ? tr('{0} / jour', [formatPrice(amount, tr)]) : formatPrice(amount, tr)) : tr('Aucun prix saisi')}</Switch>
       <Switch on={choices.showMileage} disabled={!choices.sheet || !vehicle.mileage} onChange={showMileage => choose({ showMileage })} title={tr('Afficher le kilométrage')}>{vehicle.mileage ?? tr('Aucun kilométrage saisi')}</Switch>
         </div>
       )}

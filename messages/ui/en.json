@@ -136,6 +136,8 @@
   "Les achats ponctuels n'expirent jamais.": "One-off purchases never expire.",
   "Crédits": "Credits",
   "Prix": "Price",
+  "Prix par jour": "Price per day",
+  "{0} / jour": "{0} / day",
   "Prix / crédit": "Price / credit",
   "Paiement sécurisé par Stripe": "Secure payment by Stripe",
   "Annuler": "Cancel",

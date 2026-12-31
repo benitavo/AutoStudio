@@ -136,6 +136,8 @@
   "Les achats ponctuels n'expirent jamais.": "Gli acquisti singoli non scadono mai.",
   "Crédits": "Crediti",
   "Prix": "Prezzo",
+  "Prix par jour": "Prezzo al giorno",
+  "{0} / jour": "{0} / giorno",
   "Prix / crédit": "Prezzo / credito",
   "Paiement sécurisé par Stripe": "Pagamento sicuro con Stripe",
   "Annuler": "Annulla",
