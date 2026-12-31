@@ -23,9 +23,11 @@ const nextConfig: NextConfig = {
     reactCompiler: false,
   },
   serverExternalPackages: ['sharp', '@ffmpeg-installer/ffmpeg'],
-  // Files the presentation video reads by path, which Next cannot see: its ffmpeg, its font and its music.
+  // Files read by path, which Next cannot see: the presentation video's ffmpeg, font and music, the sitemap's texts.
   outputFileTracingIncludes: {
     '/api/presentation-video': ['./node_modules/@ffmpeg-installer/linux-x64/**', './src/lib/presentation-video/*.{ttf,m4a}'],
+    // Rebuilt every hour on the server, where it reads the guides and the articles again.
+    '/sitemap.xml': ['./content/**/*.md'],
   },
   // Baseline hardening on every response. No Content-Security-Policy yet: PostHog, the Meta
   // Pixel and the Calendly embed would each need allow-listing, and a wrong policy silently
