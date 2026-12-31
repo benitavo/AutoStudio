@@ -75,8 +75,11 @@ export function outsideFromReading(reading: { insideFacing?: unknown; frontSide?
 
 /** The view, from what is seen on a photo (the questions of photo-check.server.ts). Null when the
  *  answers do not say. */
-export function viewFromReading(reading: { nearEndSide?: unknown; visibleEnd?: unknown; frontSide?: unknown }): string | null {
-  const { nearEndSide: near, visibleEnd: end, frontSide } = reading
+export function viewFromReading(reading: { sideOn?: unknown; nearEndSide?: unknown; visibleEnd?: unknown; frontSide?: unknown }): string | null {
+  const { sideOn, nearEndSide: near, visibleEnd: end, frontSide } = reading
+  // A profile a little off the middle has a « nearer end » too: two in two were named front
+  // three-quarter (31/12/2026), and opened or closed the film.
+  if (sideOn === true && (frontSide === 'left' || frontSide === 'right')) return frontSide === 'left' ? 'profil-gauche' : 'profil-droit'
   if (near === 'left' || near === 'right') {
     // An unknown end counts as the front: the room is at the right angle all the same.
     const side = (near === 'left') === (end !== 'back') ? 'gauche' : 'droit'

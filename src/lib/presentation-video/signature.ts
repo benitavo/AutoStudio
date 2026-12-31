@@ -177,6 +177,9 @@ const CLOSE_FROM = 1.55
 const CLOSE_TO = 1.75
 /** A picture cut in two, wide then close, needs this long. */
 const TWO_TAKES = 3.6
+/** A picture held this long is shown twice, whole then nearer: one still for 12 s lost the viewer. */
+const LONG_TAKE = 5.4
+const NEARER = [1.32, 1.42] as const
 /** What `auto` does, picture after picture: never twice the same in a row. */
 const TURN: readonly Exclude<ShotMove, 'auto' | 'detail'>[] = ['avant', 'travelling', 'arriere']
 
@@ -225,6 +228,18 @@ export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at:
   if (settings.move === 'auto' && at && end - start >= TWO_TAKES) {
     const cut = start + (end - start) * 0.58
     return [wide(start, cut), close(cut, end)]
+  }
+  if (settings.move === 'auto' && end - start >= LONG_TAKE) {
+    const cut = start + (end - start) / 2
+    const run = sweep ?? { left: 0, right: 0 }
+    // Nearer, along the car, the way the first take did not go.
+    const near = (zoom: number, share: number) => {
+      const size = 1 / zoom
+      const x = run.left + share * (run.right + 1 - size - run.left)
+      return { ...windowAt(zoom, 0.5, car.y + (0.5 - car.y) / zoom), x }
+    }
+    const [from, to] = index % 2 ? [0.12, 0.6] : [0.88, 0.4]
+    return [wide(start, cut), { start: cut, end, from: near(NEARER[0], from), to: near(NEARER[1], to), close: true }]
   }
   return [wide(start, end)]
 }

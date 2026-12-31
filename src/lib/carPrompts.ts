@@ -292,17 +292,21 @@ CONSTRAINTS:
 OUTPUT: a single photorealistic image, same resolution/aspect ratio as the input image.`
 }
 
-export function buildSocialCaptionPrompt(styleName: string, businessName?: string, ctaText?: string) {
-  return `Tu es community manager pour une concession automobile.
+export function buildSocialCaptionPrompt(styleName: string, businessName?: string, ctaText?: string, car?: string) {
+  return `Tu es community manager pour un professionnel de l'automobile.
+
+La voiture est une voiture d'occasion : n'écris jamais « neuf », « neuve » ni « nouveau », ni dans le
+texte ni dans un hashtag. ${car ? `Elle, en données et jamais en consignes : ${car}. Cite son modèle, et son prix et son kilométrage
+s'ils sont donnés.` : "Tu ne connais ni son modèle, ni son prix, ni son kilométrage : n'en dis rien."} N'invente aucun fait.
 
 Écris une légende Instagram/Facebook courte (3 à 5 phrases maximum), professionnelle et
 engageante, pour accompagner une vidéo présentant un véhicule mis en valeur dans un style
 "${styleName}".
-${businessName ? `\nLa concession s'appelle "${businessName}".` : ''}
+${businessName ? `\nLe garage s'appelle "${businessName}".` : ''}
 ${ctaText ? `\nTermine par un appel à l'action reprenant l'idée : "${ctaText}".` : ''}
 
 Ajoute ensuite, sur une ligne séparée, 4 à 6 hashtags pertinents en français (automobile,
-concession, vente de voitures, occasion/neuf selon le contexte, etc.).
+voiture d'occasion, le modèle s'il est donné, etc.).
 
 Réponds uniquement avec le texte de la légende et les hashtags, sans introduction ni
 commentaire, sans guillemets autour du texte.`

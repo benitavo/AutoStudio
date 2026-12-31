@@ -90,6 +90,9 @@ async function main() {
 
   // What is seen on an imported photo. From the car's left front, its nose is on the left of the
   // picture; from its left back, its tail is on the right.
+  assert.equal(viewFromReading({ sideOn: true, nearEndSide: 'left', visibleEnd: 'front', frontSide: 'left' }), 'profil-gauche')
+  assert.equal(viewFromReading({ sideOn: true, nearEndSide: 'right', visibleEnd: 'back', frontSide: 'left' }), 'profil-gauche')
+  assert.equal(viewFromReading({ sideOn: false, nearEndSide: 'left', visibleEnd: 'front', frontSide: 'left' }), 'trois-quarts-avant-gauche')
   const read = (nearEndSide: unknown, visibleEnd?: unknown, frontSide?: unknown) => viewFromReading({ nearEndSide, visibleEnd, frontSide })
   assert.equal(read('left', 'front'), 'trois-quarts-avant-gauche')
   assert.equal(read('right', 'front'), 'trois-quarts-avant-droit')

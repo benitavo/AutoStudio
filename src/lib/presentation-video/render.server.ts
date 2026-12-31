@@ -300,6 +300,8 @@ async function drawTitle(face: opentype.Font, title: string, layout: Layout, loc
  */
 export async function drawLogo(file: Buffer, box: { width: number; height: number }): Promise<{ png: Buffer; width: number; height: number } | null> {
   try {
+    // A logo saved with wide margins came out tiny in a white square: its even margins are cut.
+    file = await sharp(await sharp(file).rotate().png().toBuffer()).trim({ threshold: 12 }).toBuffer().catch(() => file)
     const own = await sharp(file).rotate().metadata()
     const turned = (own.orientation ?? 1) >= 5
     const [ownWidth, ownHeight] = turned ? [own.height ?? 0, own.width ?? 0] : [own.width ?? 0, own.height ?? 0]

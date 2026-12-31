@@ -68,7 +68,7 @@ const SEEN = "another thing this very picture clearly shows of the car's outside
 /** What a sentence on that subject says, for the writer. */
 function subject(topic: Topic, vehicle: Vehicle, mileageSaid: boolean): string {
   switch (topic) {
-    case 'intro': return 'an opening line that introduces the car: the make, the model and the year of this car (never told as the year the model came out), with the body type and the generation when it has a known name'
+    case 'intro': return 'an opening line that introduces the car: the make, the model and the year of this car (never told as the year the model came out), with the body type; never the code or the number of its generation'
     case 'front': return 'the style of this generation, as its front shows it: the lights, the grille'
     case 'engine': return vehicle.engine
       ? 'the engine of this car, "engine" in the data: its fuel and its power, with the torque if you are sure of it for that engine'
@@ -123,7 +123,8 @@ Rules:
 - Figures rather than adjectives, two figures at most per sentence. The liveliness comes from the rhythm and from plain, exact words, never from praise or far-fetched images: each sentence tells something concrete about the car.
 - ${vehicle.engine ? 'Only facts true of the version given in "engine"; if you are not sure of one for that version, leave it out.' : 'The data gives no version: never tell what changes from one to another (power, engine size, gearbox, driven wheels, consumption, trim), not even as a range or with "depending on version". Only what holds for every car of this model that year.'}
 - Write every number in digits, never in words, with the separators of ${LANGUAGE[locale]}: figures are picked out on screen. Write units in full words as they are said (horsepower, litres, newton metres, kilometres), never abbreviated: the text is read aloud. An engine is told by its size in litres and its power, not by its code.
-- Leave out anything you are not sure of: an empty sentence ("") is better than a wrong figure. If you do not know this model, still write the sentences that need no knowledge of it (the opening line, what the pictures show, the dealer's words, the invitation) and leave the others empty.
+- Leave out anything you are not sure of: no figure is better than a wrong one. But no picture stays silent: when you cannot say the subject asked for, or do not know this model, say instead one thing that picture plainly shows and no other sentence says (a shape, the wheels, the lights, a control).
+- Look at the picture before naming a finish or a material: chrome, carbon, leather, aluminium, LED only when it is unmistakable there. A black grille is not chrome.
 - About this particular car (mileage, condition, history, options, price, warranty), say only what the data gives in "mileage" and "highlights". Never name its colour.
 - No superlative, no promise, no exclamation mark, no emoji. Never name or imitate an existing programme or presenter.
 - Each sentence stands on its own and ends with a full stop. Two sentences in a row never start the same way. It has to sound natural when read aloud: no brackets, no slashes, no codes.${[STYLE_RULE[style], BUSINESS_RULE[business]].filter(Boolean).map(rule => `\n- ${rule}`).join('')}`

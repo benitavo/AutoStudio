@@ -31,6 +31,7 @@ const SCHEMA = {
     near_end_side: { type: 'STRING', enum: ['left', 'right', 'none'] },
     visible_end: { type: 'STRING', enum: ['front', 'back', 'none'] },
     front_side: { type: 'STRING', enum: ['left', 'right', 'none'] },
+    side_on: { type: 'BOOLEAN' },
     inside_view: { type: 'BOOLEAN' },
     outside_visible: { type: 'BOOLEAN' },
     inside_facing: { type: 'STRING', enum: ['front', 'front_left', 'front_right', 'rear', 'side', 'none'] },
@@ -53,6 +54,10 @@ Answer in JSON:
   "back" (tail lights, boot lid). "none" when only its side is seen, or when there is no vehicle.
 - front_side: towards which side of the picture does the vehicle's front point: "left" or "right"?
   "none" when it points straight at the camera or straight away from it, or when there is no vehicle.
+- side_on: true when the vehicle is photographed from its side, in profile: both wheels of that side
+  look round and about the same size, the doors face the camera, and neither the grille nor the boot
+  lid shows its face, even if a headlight or a tail light can be seen at an end. False in
+  three-quarter view, where the wheels of the far end look narrower or smaller.
 - inside_view: true if the inside of a vehicle (seats, dashboard, steering wheel, boot space) fills
   most of the picture. It is still true when the photographer stands outside and shoots through an
   open door or an open boot, with the door frame, the sill, a pillar or some of the body around the
@@ -115,7 +120,7 @@ export async function checkVehiclePhoto(apiKey: string, base64: string, { decorI
     [{ text: PROMPT }, { inline_data: { mime_type: 'image/jpeg', data: small.toString('base64') } }],
     SCHEMA,
     { timeoutMs: CHECK_TIMEOUT_MS },
-  ) as { vehicle_present?: unknown; is_photograph?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown; outside_visible?: unknown; inside_facing?: unknown; openings?: unknown } | null
+  ) as { vehicle_present?: unknown; is_photograph?: unknown; side_on?: unknown; near_end_side?: unknown; visible_end?: unknown; front_side?: unknown; inside_view?: unknown; outside_visible?: unknown; inside_facing?: unknown; openings?: unknown } | null
 
   if (!answer || typeof answer.vehicle_present !== 'boolean') return unread
   // A seat or an empty boot from the guided shoot may not read as a vehicle: its step says what it is.
@@ -126,5 +131,5 @@ export async function checkVehiclePhoto(apiKey: string, base64: string, { decorI
     const band = bandFromBoxes(Array.isArray(answer.openings) ? answer.openings.map(o => (o as { box_2d?: unknown } | null)?.box_2d) : undefined)
     return { ok: true, checked: true, ...(band ? { band } : {}), inside: true, view: outside ?? outsideFromReading({ insideFacing: answer.inside_facing, frontSide: answer.front_side }) }
   }
-  return { ok: true, checked: true, view: viewFromReading({ nearEndSide: answer.near_end_side, visibleEnd: answer.visible_end, frontSide: answer.front_side }) }
+  return { ok: true, checked: true, view: viewFromReading({ nearEndSide: answer.near_end_side, visibleEnd: answer.visible_end, frontSide: answer.front_side, sideOn: answer.side_on }) }
 }

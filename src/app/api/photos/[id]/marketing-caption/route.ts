@@ -33,6 +33,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     select: {
       workspaceId: true,
       styleUsed: true,
+      vehicle: { select: { make: true, model: true, year: true, mileage: true, price: true } },
       workspace: { select: { members: { where: { userId: session.user.id }, select: { userId: true } } } },
     },
   })
@@ -59,7 +60,9 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     // Renders from the editor record the background slug; older ones a CAR_STYLES slug.
     const styleName = (photo.styleUsed && (CAR_STYLES[photo.styleUsed]?.name
       ?? CAR_BACKGROUNDS.find(bg => bg.slug === photo.styleUsed)?.name)) || photo.styleUsed || 'véhicule'
-    const prompt = buildSocialCaptionPrompt(styleName, brandKit.businessName?.slice(0, MAX_NAME_LENGTH), ctaText)
+    const v = photo.vehicle
+    const car = v?.model ? JSON.stringify({ make: v.make, model: v.model, year: v.year, ...(v.mileage ? { mileage: `${v.mileage} km` } : {}), ...(v.price ? { price: `${v.price} €` } : {}) }) : undefined
+    const prompt = buildSocialCaptionPrompt(styleName, brandKit.businessName?.slice(0, MAX_NAME_LENGTH), ctaText, car)
     const caption = await generateText(apiKey, prompt)
     return NextResponse.json({ caption })
   } catch (err) {
