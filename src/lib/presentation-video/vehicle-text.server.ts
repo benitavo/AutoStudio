@@ -100,6 +100,7 @@ export interface ScenarioPicture extends ScenePicture {
   image: Buffer
 }
 
+/** `budget`: what fits the film. The writer always stays under the length named (45 to 55 written for 60), so a little more is named. */
 export function scenarioPrompt(vehicle: Vehicle, pictures: readonly ScenePicture[], locale: Locale, budget: number, style: TextStyle = DEFAULT_STYLE, business: Business = DEFAULT_BUSINESS): string {
   const topics = assignTopics(pictures, { mileage: !!vehicle.mileage, highlights: !!vehicle.highlights })
   const mileageSaid = topics.slice(0, -1).some(t => t.includes('mileage')) || topics[topics.length - 1]?.[0] === 'mileage'
@@ -115,7 +116,7 @@ ${JSON.stringify(vehicle)}
 Answer in JSON:
 - known: false if you do not know this model as sold that year, in Europe or anywhere else.
 - cover: the words written on the video's cover, in ${LANGUAGE[locale]}: ${COVER_IDEA_CHARS} characters at most, two to five words with the model's name among them, that make one want to press play. No figure except one that is part of the model's name, no price, no superlative, no promise, no full stop. Never the word "new": the car is second-hand.
-- pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${style === 'social' ? '' : `about ${Math.round(budget * 0.85)} characters each, `}${budget} characters at most, unless said otherwise. A sentence joins one plain fact to what it looks like or what it is for, when that comes naturally:
+- pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${style === 'social' ? `${budget} characters at most` : `about ${Math.round(budget * 1.1)} characters each, ${Math.round(budget * 1.25)} at most`}, unless said otherwise. A sentence joins one plain fact to what it looks like or what it is for, when that comes naturally:
 ${plan}
 
 Rules:
