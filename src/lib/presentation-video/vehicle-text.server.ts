@@ -1,7 +1,7 @@
 import sharp from 'sharp'
 import { generateJson, KNOWLEDGE_MODEL } from '@/lib/gemini'
 import type { Locale } from '@/i18n/routing-config'
-import { DEALER_CHARS, DEFAULT_LIMITS, estimate, MAX_DETAILS, MAX_SENTENCE_CHARS, sentenceBudget, type Limits } from './plan'
+import { DEALER_CHARS, DEFAULT_LIMITS, estimate, MAX_DETAILS, MAX_SENTENCE_CHARS, sentenceBudget, splitSentences, type Limits } from './plan'
 import { assignTopics, sceneOf, type ScenePicture, type Topic } from './scenario'
 import { DEFAULT_BUSINESS, DEFAULT_STYLE, type Business, type TextStyle } from './voices'
 import { MAX_COVER_CHARS } from './signature'
@@ -175,7 +175,10 @@ export function readScenario(answer: unknown, topics: readonly (readonly Topic[]
   if (!Array.isArray(pictures)) return null
   const entries = topics.map((line, i) => {
     const said = (pictures[i] as { sentences?: unknown } | undefined)?.sentences
-    return line.map((topic, j) => ({ topic, text: cleanSentence(Array.isArray(said) ? said[j] : '') })).filter(e => e.text)
+    const given: unknown[] = Array.isArray(said) ? said : []
+    // Two sentences answered as one string were too long to be one, and left the picture silent.
+    const each = given.length < line.length ? given.flatMap(one => (typeof one === 'string' ? splitSentences(one) : [])) : given
+    return line.map((topic, j) => ({ topic, text: cleanSentence(each[j]) })).filter(e => e.text)
   })
   const lines = () => entries.map(line => line.map(e => e.text))
   // Too long for a natural voice: the second sentences of a picture go, the least needed first.
@@ -223,9 +226,25 @@ export async function writeScenario(apiKey: string, request: { vehicle: Vehicle;
   const tempoOf = (s: Scenario) => estimate(s.lines, card, undefined, limits).tempo
   if (first && tempoOf(first) > 1.2 && Date.now() - started < WRITING_MS / 2) {
     const second = await ask(Math.max(24, Math.round(budget * 0.7)))
-    if (second && tempoOf(second) < tempoOf(first)) return second
+    if (second && tempoOf(second) < tempoOf(first)) return spoken(second, locale)
   }
-  return first
+  // A picture left without a word is asked for again: the other sentences stay as they are.
+  if (first?.lines.some(l => !l.length) && Date.now() - started < WRITING_MS / 2) {
+    const second = await ask(Math.max(24, Math.round(budget * 0.8)))
+    if (second) return spoken({ ...first, lines: first.lines.map((l, i) => (l.length ? l : second.lines[i] ?? [])) }, locale)
+  }
+  return first && spoken(first, locale)
+}
+
+const INVITE: Record<Locale, string> = {
+  fr: 'Contactez-nous pour en savoir plus.', en: 'Get in touch to find out more.', es: 'Contacte con nosotros para saber más.',
+  pt: 'Contacte-nos para saber mais.', it: 'Contattateci per saperne di più.', de: 'Kontaktieren Sie uns für mehr Informationen.',
+}
+/** The film never ends on a silent picture (31/12/2026): at worst, on an invitation. */
+export function spoken(scenario: Scenario, locale: Locale): Scenario {
+  const last = scenario.lines.length - 1
+  if (last < 0 || scenario.lines[last].length || scenario.lines.every(l => !l.length)) return scenario
+  return { ...scenario, lines: scenario.lines.map((l, i) => (i === last ? [INVITE[locale]] : l)) }
 }
 
 const MAX_NAME = 40

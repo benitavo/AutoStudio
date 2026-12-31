@@ -71,7 +71,7 @@ export function BackgroundSection({ choices, choose, background, film, imageEnab
   const changing = choices.background && imageEnabled
   return (
     <div>
-        <Switch on={changing} disabled={!imageEnabled || locked} onChange={on => choose({ background: on })} title={tr('Remplacer le fond')} price={tr('{0} par photo', [credits(imageCost)])}>{changing ? tr('Toutes les photos dans le même décor, chacune sous son angle. La voiture ne change pas.') : tr('Vos photos restent comme elles sont, gratuitement.')}</Switch>
+        <Switch on={changing} disabled={!imageEnabled || locked} onChange={on => choose({ background: on })} title={tr('Remplacer le fond')} price={tr('{0} par photo', [credits(imageCost)])}>{changing ? tr('Toutes les photos dans le même décor, chacune sous son angle. La voiture ne change pas.') : film && choices.whole ? tr('Vos photos gardent leur lieu.') : tr('Vos photos restent comme elles sont, gratuitement.')}</Switch>
         {changing && (
           <>
             <Under><BackgroundPicker background={background} disabled={locked} /></Under>

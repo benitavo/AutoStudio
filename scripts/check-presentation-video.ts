@@ -24,7 +24,7 @@ import { assignTopics, insertAt, proposeOrder, sceneOf, VIDEO_VIEWS, viewOf, typ
 import { readBox } from '../src/lib/presentation-video/car-box.server'
 import { alignScreens, prepareVoice, readAloud, spokenText, VoiceFailedError } from '../src/lib/presentation-video/voice.server'
 import { MUSICS, musicPreview } from '../src/lib/presentation-video/music'
-import { cleanField, cleanSentence, readCoverIdea, readScenario, readVehicle, scenarioPrompt, writeScenario } from '../src/lib/presentation-video/vehicle-text.server'
+import { cleanField, cleanSentence, readCoverIdea, readScenario, spoken, readVehicle, scenarioPrompt, writeScenario } from '../src/lib/presentation-video/vehicle-text.server'
 import { MAKES, modelsOf, yearsOf } from '../src/lib/vehicle-catalog'
 
 const near = (a: number, b: number, tolerance = 1e-6) => Math.abs(a - b) <= tolerance
@@ -138,6 +138,11 @@ assert.equal(cleanSentence('130 chevaux et 230 newton mètres'), '130 chevaux et
 assert.equal(cleanSentence('230 Newton metres of torque.'), '230 Newton-metres of torque.')
 assert.equal(cleanSentence('x'.repeat(MAX_SENTENCE_CHARS + 1)), '', 'too long for two lines')
 const topics = assignTopics(order.slice(0, 4), { mileage: false, highlights: false })
+{ // Two sentences given as one string: neither is lost, and the last picture never stays silent.
+  const one = readScenario({ known: true, pictures: [{ sentences: ['Voici la voiture de 2022, une berline à quatre portes. Sa planche de bord porte un écran central bien visible. Venez la voir au garage.'] }] }, [['intro', 'cabin', 'invite']], 0)
+  assert.equal(one?.lines[0].length, 3)
+  assert.equal(spoken({ known: true, cover: '', lines: [['Un.'], []] }, 'fr').lines[1].length, 1)
+}
 const read = readScenario({ known: true, pictures: [{ sentences: ['La Peugeot 308 de 2022.', 'Moteur 1.2 PureTech.'] }, { sentences: ['Une face avant affûtée.', 'De trop.'] }, { sentences: [] }, { sentences: ['Boîte automatique à huit rapports.', 'Venez la découvrir.'] }] }, topics, false)!
 assert.deepEqual(read.lines, [['La Peugeot 308 de 2022.'], ['Une face avant affûtée.'], [], ['Boîte automatique à huit rapports.', 'Venez la découvrir.']], 'as many sentences as subjects, no more')
 assert.equal(readScenario('non', topics, false), null)
