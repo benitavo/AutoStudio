@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { CHECK_IMAGES } from '@/lib/check-images'
 import { parseArticleBody, getAllArticlesUnfiltered, contentLocales, type BlogSegment, type LinkTargets } from './blog'
 import type { FaqItem } from './markdown'
 import { routing, localizedPath, type Locale } from '@/i18n/routing-config'
@@ -74,7 +75,7 @@ function validate(data: Record<string, unknown>, file: string, name: string, lan
   if ((data.meta_title as string).length > 70) fail(file, `meta_title de ${(data.meta_title as string).length} caractères (70 maximum)`)
   if ((data.description as string).length > 165) fail(file, `description de ${(data.description as string).length} caractères (165 maximum)`)
   if (!GUIDE_CATEGORIES.includes(data.categorie as GuideCategory)) fail(file, `catégorie inconnue "${data.categorie}"`)
-  if (!fs.existsSync(path.join(process.cwd(), 'public', data.image as string))) fail(file, `image introuvable : public${data.image}`)
+  if (CHECK_IMAGES && !fs.existsSync(path.join(process.cwd(), 'public', data.image as string))) fail(file, `image introuvable : public${data.image}`)
   return { ...data, date, lang } as unknown as GuideFrontmatter
 }
 

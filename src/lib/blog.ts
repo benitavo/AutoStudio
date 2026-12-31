@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
+import { CHECK_IMAGES } from '@/lib/check-images'
 import type { RootContent, Paragraph, Blockquote, Heading, PhrasingContent } from 'mdast'
 import { parseMarkdown, textContent, nodesToHtml, inlineToHtml, collectLinks, splitLeadingStrong, SITE_URL } from '@/lib/markdown'
 import type { ContentSegment, FaqItem } from '@/lib/markdown'
@@ -145,7 +146,7 @@ function mediaOf(node: RootContent, file: string): Extract<BlogSegment, { type: 
   const { url, alt, title } = node.children[0]
   if (!alt) throw new Error(`[content] ${file}: image sans texte alternatif (${url})`)
   for (const needed of url.endsWith('.mp4') ? [url, url.replace(/\.mp4$/, '.webp')] : [url]) {
-    if (!fs.existsSync(path.join(process.cwd(), 'public', needed))) throw new Error(`[content] ${file}: image introuvable public${needed}`)
+    if (CHECK_IMAGES && !fs.existsSync(path.join(process.cwd(), 'public', needed))) throw new Error(`[content] ${file}: image introuvable public${needed}`)
   }
   return { type: 'media', src: url, alt, caption: title ?? '' }
 }
