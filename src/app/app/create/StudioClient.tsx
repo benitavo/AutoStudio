@@ -301,7 +301,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     return [...prev.slice(0, at), line, ...prev.slice(at)]
   })
   const decorChoice: Decor | null = choices.background && imageEnabled
-    ? { slug: background.slug, custom: background.slug === 'custom' ? background.custom : null, logo: choices.brand && background.logo && logoUrl ? background.place : null, inside: choices.inside } : null
+    ? { slug: background.slug, custom: background.slug === 'custom' ? background.custom : null, logo: choices.brand && background.logo && logoUrl ? background.place : null, inside: choices.inside, ...(film ? { frame: format } : {}) } : null
   /** A photo just prepared joins the film, in its place; another decor starts the outside over. */
   const join = (p: SourcePhoto, file: File, made: Decor | null) => {
     if (made && p.kind === 'exterior') sources.current.set(p.id, { file, decor: made })
@@ -925,9 +925,10 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
             <div className="relative mx-auto max-h-[46vh] overflow-hidden rounded-2xl bg-as-ink" style={{ aspectRatio: `${frame.width} / ${frame.height}` }}>
               {shownPhoto && (
                 // eslint-disable-next-line @next/next/no-img-element -- a sketch of the frame, its own proportions kept
-                <img src={shownPhoto.url} alt="" className={cn('absolute', format === 'landscape' ? 'right-0 top-0 h-full w-[72%] object-cover [mask-image:linear-gradient(to_right,transparent,black_35%)]' : 'left-0 w-full [mask-image:linear-gradient(to_bottom,transparent,black_25%,black_72%,transparent)]', format === 'vertical' && 'top-[14%] scale-[1.12]', format === 'square' && 'top-0')} />
+                <img src={shownPhoto.url} alt="" className="absolute inset-0 h-full w-full object-cover" />
               )}
-              <div className={cn('absolute text-as-cream', format === 'vertical' ? 'left-[6%] right-[15%] top-[59%]' : format === 'square' ? 'inset-x-[5%] top-[71%]' : 'left-[5%] top-[37%] w-[30%]')}>
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-as-ink/75 to-transparent" />
+              <div className={cn('absolute text-as-cream', format === 'vertical' ? 'left-[6%] right-[15%] top-[61%]' : 'inset-x-[5%] top-[72%]')}>
                 {index === 0 && hasVehicle && <p className="font-display text-2xl font-extrabold uppercase leading-none">{vehicle.model}</p>}
                 {choices.captions && said && <p className="mt-1.5 font-display text-sm font-bold leading-tight">{said}</p>}
               </div>

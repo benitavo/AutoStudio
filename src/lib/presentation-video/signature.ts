@@ -111,26 +111,55 @@ export interface SignatureLayout {
   kicker: number
 }
 
-/** The words are never over the car, nor, on a vertical film, under the apps' buttons (SOCIAL_SAFE). */
+/**
+ * The words go at the bottom, over the decor's own floor, and on a vertical film never under the
+ * apps' buttons (SOCIAL_SAFE). Nothing of the frame is a plain ground: the picture fills it all.
+ */
 export const SIGNATURE_LAYOUTS: Record<VideoFormat, SignatureLayout> = {
-  vertical: { car: { x: 0.5, y: 0.375, width: 0.86, height: 0.35 }, text: { x: 64, y: 1130, width: 850, height: 310 }, size: 58, headline: 150, kicker: 32 },
-  square: { car: { x: 0.5, y: 0.37, width: 0.84, height: 0.52 }, text: { x: 56, y: 772, width: 968, height: 260 }, size: 50, headline: 104, kicker: 26 },
-  landscape: { car: { x: 0.68, y: 0.5, width: 0.54, height: 0.7 }, text: { x: 96, y: 400, width: 530, height: 420 }, size: 54, headline: 120, kicker: 28 },
+  vertical: { car: { x: 0.5, y: 0.42, width: 0.9, height: 0.36 }, text: { x: 64, y: 1180, width: 850, height: 260 }, size: 60, headline: 130, kicker: 34 },
+  square: { car: { x: 0.5, y: 0.43, width: 0.88, height: 0.56 }, text: { x: 56, y: 800, width: 968, height: 236 }, size: 50, headline: 92, kicker: 28 },
+  landscape: { car: { x: 0.5, y: 0.43, width: 0.66, height: 0.58 }, text: { x: 96, y: 800, width: 1300, height: 230 }, size: 56, headline: 96, kicker: 30 },
 }
+/** Beyond the size that just covers the frame, a picture is enlarged this much at most. */
+const MAX_ENLARGED = 1.2
 
-/** The picture laid in the frame, in the frame's pixels: larger than it, or smaller and carried on. */
+/**
+ * The picture laid in the frame, in the frame's pixels. It always covers it: a photo made for the film
+ * (film-frame.server.ts) has its shape; any other is cut by the frame, and the camera runs along it
+ * (sweepOf).
+ */
 export function placePicture(photo: { width: number; height: number }, box: Box | null, format: VideoFormat): Rect {
   const frame = VIDEO_FORMATS[format]
   const { car } = SIGNATURE_LAYOUTS[format]
   // Without the car's place, the whole picture stands for it.
   const b = box ?? { x0: 0.04, y0: 0.12, x1: 0.96, y1: 0.9 }
-  const scale = Math.min((car.width * frame.width) / ((b.x1 - b.x0) * photo.width), (car.height * frame.height) / ((b.y1 - b.y0) * photo.height))
+  const covers = Math.max(frame.width / photo.width, frame.height / photo.height)
+  const wanted = Math.min((car.width * frame.width) / ((b.x1 - b.x0) * photo.width), (car.height * frame.height) / ((b.y1 - b.y0) * photo.height))
+  const scale = Math.max(covers, Math.min(wanted, covers * MAX_ENLARGED))
   const [width, height] = [photo.width * scale, photo.height * scale]
-  let x = car.x * frame.width - ((b.x0 + b.x1) / 2) * width
-  // Never a bare side when the picture can cover the frame; on a landscape film the words' side may
-  // be bare (it is carried on), the car must not slide under them.
-  if (width >= frame.width) x = Math.max(frame.width - width, format === 'landscape' ? x : Math.min(0, x))
-  return { x, y: car.y * frame.height - ((b.y0 + b.y1) / 2) * height, width, height }
+  const within = (at: number, size: number, room: number) => Math.min(0, Math.max(room - size, at))
+  return {
+    x: within(car.x * frame.width - ((b.x0 + b.x1) / 2) * width, width, frame.width),
+    y: within(car.y * frame.height - ((b.y0 + b.y1) / 2) * height, height, frame.height), width, height,
+  }
+}
+
+/** How fast the camera runs along a car wider than the frame, in frames' widths a second. */
+const SWEEP_SPEED = 0.24
+/**
+ * When the subject is wider than the frame, the two ends of the camera's run along it, as the left
+ * edge of the window in fractions of the frame; null when it is seen whole.
+ */
+export function sweepOf(place: Rect, box: Box | null, format: VideoFormat, seconds: number): { left: number; right: number } | null {
+  const frame = VIDEO_FORMATS[format]
+  const b = box ?? { x0: 0.08, y0: 0, x1: 0.92, y1: 1 }
+  const [a, z] = [(place.x + b.x0 * place.width) / frame.width, (place.x + b.x1 * place.width) / frame.width]
+  if (z - a <= 0.99) return null
+  const [low, high] = [place.x / frame.width, (place.x + place.width) / frame.width - 1]
+  let [left, right] = [Math.max(low, a - 0.04), Math.min(high, z + 0.04 - 1)]
+  const most = SWEEP_SPEED * seconds
+  if (right - left > most) { const middle = (left + right) / 2; left = middle - most / 2; right = middle + most / 2 }
+  return { left, right }
 }
 
 /** A point of the picture, in fractions of the frame. */
@@ -160,14 +189,21 @@ export function windowAt(zoom: number, cx: number, cy: number): Window {
 
 /**
  * What the camera does over one picture, from `start` to `end`: one take, or the whole car then its
- * detail. The car stays whole except in a close-up. `at` is the detail in the frame, `car` its middle.
+ * detail. The car stays whole except in a close-up, or when it is wider than the frame: the camera
+ * then runs along it. `at` is the detail in the frame, `car` its middle.
  */
-export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at: Point | null, car: Point, start: number, end: number): Take[] {
+export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at: Point | null, car: Point, start: number, end: number, sweep: { left: number; right: number } | null = null): Take[] {
   const move = settings.move === 'auto' ? TURN[index % TURN.length] : settings.move
   // The car grows where it stands: brought to the middle, it would come down over the words.
   const around = (zoom: number, dx = 0) => windowAt(zoom, car.x + dx + (0.5 - car.x) / zoom, car.y + (0.5 - car.y) / zoom)
   const close = (s: number, e: number): Take => {
     const p = at ?? car
+    // Along a picture wider than the frame, the window may leave the middle of it.
+    if (sweep && at) {
+      const x = (zoom: number) => Math.min(sweep.right + 1 - 1 / zoom, Math.max(sweep.left, at.x - 0.5 / zoom))
+      const on = (zoom: number) => ({ ...windowAt(zoom, 0.5, at.y + (0.5 - car.y) / zoom), x: x(zoom) })
+      return { start: s, end: e, from: on(1.1), to: on(1.25), close: true }
+    }
     // The detail comes where the car was: clear of the words.
     const on = (zoom: number) => windowAt(zoom, p.x + (0.5 - car.x) / zoom, p.y + (0.5 - car.y) / zoom)
     return { start: s, end: e, from: on(CLOSE_FROM), to: on(CLOSE_TO), close: true }
@@ -175,6 +211,10 @@ export function takesOf(settings: Pick<ShotSettings, 'move'>, index: number, at:
   if (move === 'detail') return [close(start, end)]
   const wide = (s: number, e: number): Take => {
     const side = index % 2 ? 1 : -1
+    if (sweep && move !== 'fixe') {
+      const ends = [sweep.left, sweep.right].map(x => ({ x, y: 0, width: 1, height: 1 }))
+      return { start: s, end: e, from: ends[side < 0 ? 0 : 1], to: ends[side < 0 ? 1 : 0], close: false }
+    }
     switch (move) {
       case 'fixe': return { start: s, end: e, from: around(1), to: around(1), close: false }
       case 'travelling': return { start: s, end: e, from: around(1.08, -0.022 * side), to: around(1.08, 0.022 * side), close: false }

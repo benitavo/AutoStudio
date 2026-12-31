@@ -69,6 +69,7 @@ function vehicleRules(photo: string) {
   badges, lights, and the license plate must be pixel-identical to ${photo} in shape and
   detail — only relighting/color-grading them to match the new scene's ambient light and
   reflections is allowed, never structural changes.
+- Never mirror or turn the vehicle: its front points to the same side of the picture as in the photo.
 - Do not add, remove, or move any part of the vehicle, and never invent or alter text on
   badges, plates, or dealership markings.
 - Never add a badge, emblem, logo, lettering or model name to the vehicle that is not clearly
@@ -106,6 +107,16 @@ mirrored, sharp and readable. It appears once, on that surface only: never on th
 plate or the floor.`
 }
 
+/** The photo was laid on a canvas of the film's shape (film-frame.server.ts). */
+const CANVAS = `
+
+CANVAS: IMAGE 1 was laid on a larger canvas. Its flat grey areas are not part of the photo nor of
+the place: they are empty canvas that you must paint. Continue the place of IMAGE 2 into them, as
+the same photograph taken with a wider frame: its ceiling or its sky above the car, its floor in
+front of it, its walls at the sides, in the same perspective, sharp and fully detailed up to every
+edge. No grey, no blur, no band, no border, no visible seam, no repeated or mirrored piece may
+remain anywhere. The vehicle keeps exactly the size and the place it has in the canvas.`
+
 /** A room with walls, glass and floor joints to park the car square to, or a seamless studio. */
 export type RoomKind = 'walls' | 'seamless'
 
@@ -117,8 +128,9 @@ export type RoomKind = 'walls' | 'seamless'
  * clause would invite the model to invent them, so it gets the instruction its site renders were
  * made with (24/11/2026), with the no-added-badge rule found since.
  */
-export function buildBackgroundSwapPrompt(characteristics?: string, room: RoomKind = 'walls', logo?: WallLogo) {
-  const prompt = room === 'seamless' ? seamlessStudioPrompt(characteristics) : walledRoomPrompt(characteristics)
+export function buildBackgroundSwapPrompt(characteristics?: string, room: RoomKind = 'walls', logo?: WallLogo, canvas = false) {
+  const base = room === 'seamless' ? seamlessStudioPrompt(characteristics) : walledRoomPrompt(characteristics)
+  const prompt = canvas ? base.replace('\n\nMOOD:', `${CANVAS}\n\nMOOD:`) : base
   if (!logo) return prompt
   return prompt
     .replace('You will receive two images.', 'You will receive three images.')
@@ -177,6 +189,7 @@ CONSTRAINTS (always apply):
   badges, lights, and the license plate must be pixel-identical to IMAGE 1 in shape and
   detail — only relighting/color-grading them to match the new scene's ambient light and
   reflections is allowed, never structural changes.
+- Never mirror or turn the vehicle: its front points to the same side of the picture as in the photo.
 - Do not add, remove, or move any part of the vehicle, and never invent or alter text on
   badges, plates, or dealership markings.
 - Never add a badge, emblem, logo, lettering or model name to the vehicle that is not clearly

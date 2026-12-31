@@ -8,12 +8,11 @@ import {
   corners, CREAM, drawable, drawLogo, INK, lineWidth, loadFont, measurer, MUSIC, MUSIC_FADE, MUSIC_UNDER, prepareShot, runFfmpeg, runsOf, SAND, spacedPath, voiceTrack, wrapRuns,
   type Brand, type RenderedVideo, type VideoRequest,
 } from './render.server'
-import { NO_SETTINGS, placePicture, pointInFrame, SHEET_SECONDS, SIGNATURE_LAYOUTS, takesOf, type Point, type Sheet, type ShotSettings, type SignatureLayout } from './signature'
+import { NO_SETTINGS, placePicture, pointInFrame, SHEET_SECONDS, SIGNATURE_LAYOUTS, sweepOf, takesOf, windowAt, type Point, type Sheet, type ShotSettings, type SignatureLayout } from './signature'
 
 // Draws the « signature » film (signature.ts says what the camera does). Like the report
 // (render.server.ts), it is ffmpeg over the dealer's own pictures: no video model, so the car is the
-// one photographed on every image. What is made up around the picture is only its own edges, carried
-// on and blurred until they melt into one plain colour.
+// one photographed on every image. The picture fills the whole frame, whatever its shape.
 
 export interface SignatureRequest extends Omit<VideoRequest, 'camera'> {
   /** One per picture. */
@@ -35,13 +34,9 @@ export interface SignatureRequest extends Omit<VideoRequest, 'camera'> {
 
 const n = (v: number) => v.toFixed(4)
 const TEXT_FADE = 0.3
-const SMALL = 8
 
-type Rgb = [number, number, number]
-const hex = ([r, g, b]: Rgb) => `rgb(${r},${g},${b})`
-const luminance = ([r, g, b]: Rgb) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255
-
-interface Plate { image: Buffer; place: Rect; light: boolean; floor: string }
+/** The picture as wide as it is, as high as the frame, which stands `left` pixels in. */
+interface Plate { image: Buffer; width: number; height: number; left: number; place: Rect }
 
 /** A picture as every drawing here expects it: upright, bounded, in plain colours. */
 async function readPicture(file: Buffer): Promise<{ image: Buffer; width: number; height: number }> {
@@ -49,116 +44,24 @@ async function readPicture(file: Buffer): Promise<{ image: Buffer; width: number
   return { image: data, width: info.width, height: info.height }
 }
 
-/** The colour a side of the picture melts into: its edge's own, pushed towards ink when it is dark. */
-async function edgeColour(image: Buffer, region: { left: number; top: number; width: number; height: number }): Promise<Rgb> {
-  const { data } = await sharp(image).extract(region).resize(1, 1, { fit: 'fill' }).removeAlpha().raw().toBuffer({ resolveWithObject: true })
-  return [data[0], data[1], data[2]]
-}
-
-/**
- * The picture laid in the whole frame. Outside, its edges are carried on: stretched, blurred, then
- * faded to one colour, and the picture's own rim is feathered into them, short of the car. Inside, a
- * picture that does not cover the frame lies over its own blurred, darkened enlargement.
- */
-async function drawPlate(picture: { image: Buffer; width: number; height: number }, box: VideoRequest['pictures'][number]['box'], interior: boolean, format: VideoRequest['format']): Promise<Plate> {
+/** The picture over the whole frame: no band, no plain ground, nothing made up around it. */
+async function drawPlate(picture: { image: Buffer; width: number; height: number }, box: VideoRequest['pictures'][number]['box'], format: VideoRequest['format']): Promise<Plate> {
   const frame = VIDEO_FORMATS[format]
-  if (interior) {
-    // As large as keeps two thirds of the picture, centred where the car would be.
-    const cover = Math.max(frame.width / picture.width, frame.height / picture.height)
-    const contain = Math.min(frame.width / picture.width, frame.height / picture.height)
-    const scale = Math.min(cover, contain * 1.5)
-    const [width, height] = [Math.round(picture.width * scale), Math.round(picture.height * scale)]
-    const covers = height >= frame.height && width >= frame.width
-    const x = Math.round((frame.width - width) / 2)
-    const y = Math.round(covers ? (frame.height - height) / 2 : Math.min(0.42 * frame.height, frame.height / 2) - height / 2)
-    const scaled = await sharp(picture.image).resize(width, height, { fit: 'fill' }).png({ compressionLevel: 1 }).toBuffer()
-    const crop = { left: Math.max(0, -x), top: Math.max(0, -y), width: Math.min(width, frame.width), height: Math.min(height, frame.height - Math.max(0, y)) }
-    const inner = await sharp(scaled).extract(crop).png({ compressionLevel: 1 }).toBuffer()
-    const feathered = covers ? inner : await feather(inner, crop.width, crop.height, { left: x > 0 ? 80 : 0, right: x > 0 ? 80 : 0, top: y > 0 ? 80 : 0, bottom: 80 })
-    const back = await sharp(picture.image).resize(Math.round(frame.width / SMALL), Math.round(frame.height / SMALL), { fit: 'cover' }).blur(9).modulate({ brightness: 0.4 }).png().toBuffer()
-    const image = await sharp(await sharp(back).resize(frame.width, frame.height, { fit: 'fill' }).png({ compressionLevel: 1 }).toBuffer())
-      .composite([{ input: feathered, left: Math.max(0, x), top: Math.max(0, y) }, { input: scrim(frame, format) }]).removeAlpha().png({ compressionLevel: 1 }).toBuffer()
-    return { image, place: { x, y, width, height }, light: false, floor: INK }
-  }
-
   const place = placePicture(picture, box, format)
-  const [x, y, width, height] = [Math.round(place.x), Math.round(place.y), Math.round(place.width), Math.round(place.height)]
-  const crop = { left: Math.max(0, -x), top: Math.max(0, -y), width: Math.min(frame.width, x + width) - Math.max(0, x), height: Math.min(frame.height, y + height) - Math.max(0, y) }
-  const [left, top] = [Math.max(0, x), Math.max(0, y)]
-  const room = { left, top, right: frame.width - left - crop.width, bottom: frame.height - top - crop.height }
-  const scaled = await sharp(picture.image).resize(width, height, { fit: 'fill', kernel: 'lanczos3' }).png({ compressionLevel: 1 }).toBuffer()
-  const inner = await sharp(scaled).extract(crop).png({ compressionLevel: 1 }).toBuffer()
-
-  // The edges carried on, at an eighth of the size: a wide blur there costs nothing.
-  const s = (v: number) => Math.max(0, Math.round(v / SMALL))
-  const small = { width: Math.round(frame.width / SMALL), height: Math.round(frame.height / SMALL) }
-  const core = { width: Math.max(1, small.width - s(room.left) - s(room.right)), height: Math.max(1, small.height - s(room.top) - s(room.bottom)) }
-  const shrunk = await sharp(inner).resize(core.width, core.height, { fit: 'fill' }).png().toBuffer()
-  const carried = await sharp(await sharp(shrunk).extend({ left: s(room.left), top: s(room.top), right: s(room.right), bottom: s(room.bottom), extendWith: 'copy' }).png().toBuffer()).blur(4).png().toBuffer()
-
-  const strip = (side: 'top' | 'bottom' | 'left' | 'right') => {
-    const depth = 12
-    return edgeColour(inner, side === 'top' ? { left: 0, top: 0, width: crop.width, height: depth } : side === 'bottom' ? { left: 0, top: crop.height - depth, width: crop.width, height: depth }
-      : side === 'left' ? { left: 0, top: 0, width: depth, height: crop.height } : { left: crop.width - depth, top: 0, width: depth, height: crop.height })
-  }
-  const floor = await strip('bottom')
-  const light = luminance(floor) > 0.5
-  // A dark room melts into ink; a light one stays the colour of its floor.
-  const towards = (c: Rgb): Rgb => (light ? c : [Math.round(c[0] * 0.35 + 21 * 0.5), Math.round(c[1] * 0.35 + 23 * 0.5), Math.round(c[2] * 0.35 + 26 * 0.5)])
-  // The rim melts into what carries it on, short of the car.
-  const b = box ?? { x0: 0.06, y0: 0.08, x1: 0.94, y1: 0.92 }
-  const rim = (gap: number, size: number) => Math.round(Math.min(size * 0.3, Math.max(0, gap * size) * 0.92))
-  const soft = {
-    left: room.left ? rim(b.x0, width) : 0, right: room.right ? rim(1 - b.x1, width) : 0,
-    top: room.top ? rim(b.y0, height) : 0, bottom: room.bottom ? rim(1 - b.y1, height) : 0,
-  }
-  const melts: string[] = []
-  // Nothing at the rim's inner edge, over half once past it: no line where it starts.
-  const half = (rect: Rect, over: number) => Math.max(0.12, over / Math.max(1, rect.width < frame.width ? rect.width : rect.height))
-  const melt = (id: string, colour: Rgb, rect: Rect, dir: string, over: number) => melts.push(
-    `<linearGradient id="${id}" ${dir}><stop offset="0" stop-color="${hex(colour)}" stop-opacity="0"/><stop offset="${n(half(rect, over))}" stop-color="${hex(colour)}" stop-opacity=".6"/><stop offset="${n(Math.min(0.95, half(rect, over) * 1.9 + 0.1))}" stop-color="${hex(colour)}" stop-opacity=".97"/><stop offset="1" stop-color="${hex(colour)}"/></linearGradient>`
-    + `<rect x="${rect.x}" y="${rect.y}" width="${rect.width}" height="${rect.height}" fill="url(#${id})"/>`)
-  if (room.left) melt('l', towards(await strip('left')), { x: 0, y: 0, width: room.left + soft.left, height: frame.height }, 'x1="1" x2="0" y1="0" y2="0"', soft.left)
-  if (room.right) melt('r', towards(await strip('right')), { x: frame.width - room.right - soft.right, y: 0, width: room.right + soft.right, height: frame.height }, 'x1="0" x2="1" y1="0" y2="0"', soft.right)
-  if (room.top) melt('t', towards(light ? await strip('top') : [16, 18, 21]), { x: 0, y: 0, width: frame.width, height: room.top + soft.top }, 'x1="0" x2="0" y1="1" y2="0"', soft.top)
-  if (room.bottom) melt('b', towards(floor), { x: 0, y: frame.height - room.bottom - soft.bottom, width: frame.width, height: room.bottom + soft.bottom }, 'x1="0" x2="0" y1="0" y2="1"', soft.bottom)
-  const melting = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${frame.width}" height="${frame.height}">${melts.join('')}</svg>`)
-
-  const ground = await sharp(carried).resize(frame.width, frame.height, { fit: 'fill', kernel: 'cubic' }).png({ compressionLevel: 1 }).toBuffer()
-  const laid = await sharp(ground).composite([{ input: melting }, { input: await feather(inner, crop.width, crop.height, soft), left, top }]).png({ compressionLevel: 1 }).toBuffer()
-  const image = await grain(laid, frame)
-  return { image, place: { x: place.x, y: place.y, width: place.width, height: place.height }, light, floor: light ? hex(floor) : INK }
+  const [width, height] = [Math.max(frame.width, Math.round(place.width)), Math.max(frame.height, Math.round(place.height))]
+  const image = await sharp(picture.image).resize(width, height, { fit: 'fill', kernel: 'lanczos3' })
+    .extract({ left: 0, top: Math.min(height - frame.height, Math.max(0, Math.round(-place.y))), width, height: frame.height }).png({ compressionLevel: 1 }).toBuffer()
+  return { image, width, height: frame.height, left: Math.min(width - frame.width, Math.max(0, Math.round(-place.x))), place }
 }
+/** What the frame shows of a plate when the camera does not move. */
+const inFrame = (plate: Plate, format: VideoRequest['format']) => sharp(plate.image).extract({ left: plate.left, top: 0, ...VIDEO_FORMATS[format] })
 
-/** A grain too fine to be seen, which keeps a dark gradient from showing as bands once encoded. */
-async function grain(image: Buffer, frame: { width: number; height: number }): Promise<Buffer> {
-  const data = await sharp(image).removeAlpha().raw().toBuffer()
-  let seed = 1
-  for (let i = 0; i < data.length; i += 3) {
-    seed = (seed * 48271) % 2147483647
-    const d = (seed % 5) - 2
-    for (let c = 0; c < 3; c++) data[i + c] = Math.min(255, Math.max(0, data[i + c] + d))
-  }
-  return sharp(data, { raw: { ...frame, channels: 3 } }).png({ compressionLevel: 1 }).toBuffer()
-}
-
-/** One plain colour where the words go, for a picture that fills the frame: ink, or a light room's floor. */
-function scrim(frame: { width: number; height: number }, format: VideoRequest['format'], colour: string = INK): Buffer {
-  const side = format === 'landscape'
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${frame.width}" height="${frame.height}"><linearGradient id="g" ${side ? 'x1="1" x2="0" y1="0" y2="0"' : 'x1="0" x2="0" y1="0" y2="1"'}><stop offset=".4" stop-color="${colour}" stop-opacity="0"/><stop offset=".66" stop-color="${colour}" stop-opacity=".82"/><stop offset="1" stop-color="${colour}" stop-opacity=".96"/></linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`)
-}
-
-/** The picture with its rims fading out over so many pixels. */
-async function feather(image: Buffer, width: number, height: number, soft: { left: number; right: number; top: number; bottom: number }): Promise<Buffer> {
-  const mask = Buffer.alloc(width * height)
-  const curve = (d: number, over: number) => { const t = over ? Math.min(1, d / over) : 1; return t * t * (3 - 2 * t) }
-  const across = Array.from({ length: width }, (_, i) => curve(i + 0.5, soft.left) * curve(width - i - 0.5, soft.right))
-  for (let j = 0; j < height; j++) {
-    const down = curve(j + 0.5, soft.top) * curve(height - j - 0.5, soft.bottom) * 255
-    for (let i = 0; i < width; i++) mask[j * width + i] = Math.round(down * across[i])
-  }
-  // `image` has no alpha: `removeAlpha` here would run after the join, and drop the mask.
-  return sharp(image).joinChannel(mask, { raw: { width, height, channels: 1 } }).png({ compressionLevel: 1 }).toBuffer()
+/** A shade under the words, through which the decor is still seen. */
+function shade(format: VideoRequest['format']): Buffer {
+  const { width, height } = VIDEO_FORMATS[format]
+  const top = SIGNATURE_LAYOUTS[format].text.y / height
+  const stops = [[top - 0.13, 0], [top - 0.02, 0.42], [top + 0.08, 0.62], [1, 0.7]].map(([at, o]) => `<stop offset="${n(at)}" stop-color="${INK}" stop-opacity="${o}"/>`).join('')
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><linearGradient id="g" x1="0" x2="0" y1="0" y2="1">${stops}</linearGradient><rect width="100%" height="100%" fill="url(#g)"/></svg>`)
 }
 
 // ── Words ───────────────────────────────────────────────────────────────────
@@ -166,7 +69,6 @@ async function feather(image: Buffer, width: number, height: number, soft: { lef
 interface Drawn { png: Buffer; width: number; height: number }
 interface Ink { main: string; accent: string }
 const ON_DARK: Ink = { main: CREAM, accent: SAND }
-const ON_LIGHT: Ink = { main: INK, accent: '#7A4505' }
 
 const svgOf = (width: number, height: number, body: string) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${Math.ceil(width)}" height="${Math.ceil(height)}">${body}</svg>`)
 const even = (v: number) => Math.ceil(v / 2) * 2
@@ -243,16 +145,15 @@ async function drawNote(face: opentype.Font, text: string, up: boolean, reach: n
  * The sheet that closes the film: the car, its name, what the dealer gave of it, its price, his logo
  * and number. Everything stays where the apps lay nothing on a vertical film.
  */
-async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null, format: VideoRequest['format']): Promise<Drawn & { down: number }> {
+async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null, format: VideoRequest['format']): Promise<Drawn> {
   const frame = VIDEO_FORMATS[format]
   const side = format === 'landscape'
-  const area = format === 'vertical' ? { x: 64, y: 800, width: 850, bottom: 1440 } : side ? { x: 96, y: 150, width: 740, bottom: 940 } : { x: 56, y: 470, width: 968, bottom: 1030 }
-  const unit = format === 'square' ? 0.8 : 1
+  const area = format === 'vertical' ? { x: 64, y: 940, width: 850, bottom: 1440 } : side ? { x: 96, y: 150, width: 740, bottom: 960 } : { x: 56, y: 600, width: 968, bottom: 1040 }
+  const unit = format === 'square' ? 0.66 : side ? 1 : 0.88
   const parts: string[] = []
-  // A short sheet comes down, and the car with it (sheetCar): no empty half screen under one line.
+  // It stands on the bottom of its area, as low as it can: the car is above it.
   const tall = 100 * unit + sheet.rows.length * 68 * unit + (sheet.price || sheet.contact || brand ? 160 * unit : 30 * unit)
-  const down = side ? 0 : Math.round(Math.min(sheetLift(format), Math.max(0, area.bottom - area.y - tall) / 2))
-  area.y += down
+  area.y += Math.max(0, area.bottom - area.y - tall) * (side ? 0.5 : 1)
   let y = area.y
   const title = headline(face, drawable(face, sheet.title).toLocaleUpperCase(), 92 * unit, area.width, area.x, y, CREAM)
   parts.push(title.svg)
@@ -260,12 +161,14 @@ async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null,
   for (const row of sheet.rows) {
     const height = 68 * unit
     parts.push(`<line x1="${area.x}" x2="${area.x + area.width}" y1="${y}" y2="${y}" stroke="${CREAM}" stroke-opacity=".22" stroke-width="2"/>`)
-    parts.push(kicker(face, drawable(face, row.label).toLocaleUpperCase(), 24 * unit, area.width * 0.32, area.x, y + 25 * unit, SAND))
-    // A long value is made smaller, then cut at a word: never under the label.
+    parts.push(kicker(face, drawable(face, row.label).toLocaleUpperCase(), 28 * unit, area.width * 0.34, area.x, y + 25 * unit, SAND))
+    // A long value is made smaller, then loses its last items, then words: never under the label. An
+    // item goes whole: « garantie 12 mois » cut at a word promised « garantie 12 ».
     const max = area.width * 0.64
     let value = drawable(face, row.value)
     const least = 28 * unit
-    while (face.getAdvanceWidth(value, least) > max && /[\s,;·]/.test(value)) value = value.replace(/[\s,;·]+[^\s,;·]*$/, '')
+    while (face.getAdvanceWidth(value, least) > max && /[,;·]/.test(value)) value = value.replace(/\s*[,;·][^,;·]*$/, '')
+    while (face.getAdvanceWidth(value, least) > max && /\s/.test(value)) value = value.replace(/[\s,;·]+[^\s,;·]*$/, '')
     const size = Math.max(least, Math.min(38 * unit, (38 * unit * max) / Math.max(1, face.getAdvanceWidth(value, 38 * unit))))
     parts.push(`<path d="${face.getPath(value, area.x + area.width - face.getAdvanceWidth(value, size), y + height / 2 + size * 0.36, size).toPathData(2)}" fill="${CREAM}"/>`)
     y += height
@@ -296,14 +199,18 @@ async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null,
     parts.push(`<path d="${face.getPath(text, area.x + area.width - face.getAdvanceWidth(text, size), contactY + size * 0.8, size).toPathData(2)}" fill="${CREAM}"/>`)
   }
   const veil = side
-    ? `<linearGradient id="v" x1="0" x2="1"><stop offset=".3" stop-color="${INK}" stop-opacity=".97"/><stop offset=".62" stop-color="${INK}" stop-opacity="0"/></linearGradient>`
-    : `<linearGradient id="v" x1="0" x2="0" y1="0" y2="1"><stop offset="${n((area.y - 130 * unit) / frame.height - 0.1)}" stop-color="${INK}" stop-opacity="0"/><stop offset="${n((area.y - 30) / frame.height)}" stop-color="${INK}" stop-opacity=".97"/></linearGradient>`
+    ? `<linearGradient id="v" x1="0" x2="1"><stop offset=".25" stop-color="${INK}" stop-opacity=".8"/><stop offset=".66" stop-color="${INK}" stop-opacity="0"/></linearGradient>`
+    : `<linearGradient id="v" x1="0" x2="0" y1="0" y2="1"><stop offset="${n((area.y - 190) / frame.height)}" stop-color="${INK}" stop-opacity="0"/><stop offset="${n((area.y + 20) / frame.height)}" stop-color="${INK}" stop-opacity=".74"/><stop offset="1" stop-color="${INK}" stop-opacity=".8"/></linearGradient>`
   const png = await sharp(svgOf(frame.width, frame.height, `${veil}<rect width="100%" height="100%" fill="url(#v)"/>${parts.join('')}`)).composite(layers).png().toBuffer()
-  return { png, width: frame.width, height: frame.height, down }
+  return { png, width: frame.width, height: frame.height }
 }
 
-/** How far up the car goes to leave a full sheet its room. */
-const sheetLift = (format: VideoRequest['format']) => Math.round(VIDEO_FORMATS[format].height * (format === 'vertical' ? 0.085 : 0.13))
+/** Behind the sheet, the opening picture nearer, seen from lower down: the car goes up, or aside. */
+const SHEET_ZOOM: Record<VideoRequest['format'], number> = { vertical: 1.14, square: 1.14, landscape: 1.2 }
+function sheetWindow(zoom: number, middle: number, format: VideoRequest['format']): Window {
+  const size = 1 / zoom
+  return format === 'landscape' ? { x: 0, y: (1 - size) / 2, width: size, height: size } : { ...windowAt(zoom, middle, 1) }
+}
 
 // ── The film ────────────────────────────────────────────────────────────────
 
@@ -350,9 +257,11 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
 
     /** A take on screen; `soft` dissolves it into the one before. */
     let shots = 0
-    const film_ = async (plate: Buffer, from: Window, to: Window, start: number, end: number, soft: boolean) => {
+    const film_ = async (plate: Plate, from: Window, to: Window, start: number, end: number, soft: boolean) => {
       const frames = Math.max(2, Math.round((end - start) * FPS))
-      const prepared = await prepareShot({ image: plate, ...frame }, frame, { from, to, fills: true })
+      // The camera speaks in fractions of the frame; the plate may be wider.
+      const on = (w: Window): Window => ({ x: (plate.left + w.x * frame.width) / plate.width, y: w.y, width: (w.width * frame.width) / plate.width, height: w.height })
+      const prepared = await prepareShot(plate, frame, { from: on(from), to: on(to), fills: true })
       const label = `s${shots++}`
       filters.push([
         `[${await add(prepared.png)}:v]format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`, `loop=loop=${frames - 1}:size=1:start=0`, `setpts=N/${FPS}/TB`,
@@ -364,28 +273,27 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
     }
 
     const words: (() => Promise<void>)[] = []
-    let hero: Buffer | null = null
+    let hero: { plate: Plate; middle: number } | null = null
     let cover: Buffer | null = null
     for (const [i, shot] of timeline.shots.entries()) {
       const picture = request.pictures[i]
       const read = await readPicture(picture.image)
       const interior = picture.scene.kind === 'interior'
-      const plate = await drawPlate(read, picture.box, interior, format)
+      const plate = await drawPlate(read, picture.box, format)
       signal?.throwIfAborted()
-      if (!hero && !interior) hero = plate.image
       if (request.cover?.index === i) {
         const own = request.cover.picture
-        cover = await drawCover(face, own ? await drawPlate(await readPicture(own.image), own.box, false, format) : plate, request.cover, request.brand ?? null, format)
+        cover = await drawCover(face, own ? await drawPlate(await readPicture(own.image), own.box, format) : plate, request.cover, request.brand ?? null, format)
       }
-      const ink = plate.light ? ON_LIGHT : ON_DARK
+      const ink = ON_DARK
       const at = settings[i].point ? pointInFrame(settings[i].point!, plate.place, format) : null
       const start = i === 0 ? 0 : shot.start - DISSOLVE / 2
       const end = i < timeline.shots.length - 1 || timeline.card !== null ? shot.end + DISSOLVE / 2 : timeline.seconds
-      const middle = interior ? { x: 0.5, y: 0.45 } : { x: layout.car.x, y: layout.car.y }
-      const takes = takesOf(settings[i], i, at, middle, start, end)
-      // The words over a close-up lie on the room's own ground.
-      for (const take of takes) if (take.close && !interior) words.push(async () => lay(await sharp(scrim(frame, format, plate.floor)).png().toBuffer(), take.start, take.end, '0', '0', take === takes[0] && i > 0 ? DISSOLVE : 0, 0))
-      for (const [k, take] of takes.entries()) await film_(plate.image, take.from, take.to, take.start, take.end, i > 0 && k === 0)
+      const seen = picture.box ? pointInFrame({ x: (picture.box.x0 + picture.box.x1) / 2, y: (picture.box.y0 + picture.box.y1) / 2 }, plate.place, format) : null
+      const middle = interior || !seen ? { x: 0.5, y: 0.45 } : { x: Math.min(0.75, Math.max(0.25, seen.x)), y: seen.y }
+      if (!hero && !interior) hero = { plate, middle: middle.x }
+      const takes = takesOf(settings[i], i, at, middle, start, end, sweepOf(plate.place, picture.box, format, end - start))
+      for (const [k, take] of takes.entries()) await film_(plate, take.from, take.to, take.start, take.end, i > 0 && k === 0)
 
       // The note follows its detail as the camera moves.
       if (at && settings[i].note) {
@@ -397,9 +305,9 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
         const carBottom = picture.box && !take.close ? plate.place.y + picture.box.y1 * plate.place.height : now.y + 190
         // Up from the detail, or down when it is low on the car and the words leave it the room.
         const below = layout.text.y - now.y - 110
-        const up = take.close || at.y <= layout.car.y + 0.02 || (format !== 'landscape' && below < 60)
-        const reach = Math.max(70, up ? (at.y <= layout.car.y + 0.02 ? now.y - carTop + 24 : 150) : Math.min(carBottom - now.y + 14, format === 'landscape' ? Infinity : below))
-        const toLeft = now.x > frame.width * (format === 'landscape' ? 0.7 : 0.5)
+        const up = take.close || at.y <= layout.car.y + 0.02 || below < 60
+        const reach = Math.max(70, up ? (at.y <= layout.car.y + 0.02 ? now.y - carTop + 24 : 150) : Math.min(carBottom - now.y + 14, below))
+        const toLeft = now.x > frame.width * 0.5
         const note = await drawNote(face, settings[i].note, up, reach, toLeft, scale)
         const [noteStart, noteEnd] = [take.start + (i === 0 ? 0.9 : 0.6), take.end - 0.05]
         const e = easing(take.start, take.end - take.start)
@@ -414,7 +322,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
         const opening = await drawOpening(face, request.car, layout, ink)
         words.push(() => lay(opening.png, start, end - 0.1, String(layout.text.x), rise(layout.text.y, 0), 0.01))
         top += opening.height + layout.size * 0.55
-      } else if (format === 'landscape') top += layout.kicker * 2.5
+      }
       for (const screenful of request.captions === false ? [] : timeline.screens.filter(s => s.line === i)) {
         const caption = await drawCaption(face, screenful.text, names, layout, ink)
         if (caption) words.push(() => lay(caption.png, screenful.start, screenful.end, String(layout.text.x), rise(top, screenful.start), screenful.start ? TEXT_FADE : 0.01))
@@ -422,13 +330,20 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
     }
     if (timeline.card !== null && sheet) {
       const drawing = await drawSheet(face, sheet, request.brand ?? null, format)
-      if (hero) await film_(await sheetCar(hero, format, drawing.down), { x: 0, y: 0, width: 1, height: 1 }, { x: 0.02, y: 0.015, width: 0.96, height: 0.96 }, timeline.card - DISSOLVE / 2, timeline.seconds, true)
+      if (hero) {
+        const { plate, middle } = hero
+        const near = SHEET_ZOOM[format]
+        await film_(plate, sheetWindow(near, middle, format), sheetWindow(near * 1.05, middle, format), timeline.card - DISSOLVE / 2, timeline.seconds, true)
+      }
       words.push(() => lay(drawing.png, timeline.card! - DISSOLVE / 2, timeline.seconds, '0', '0', DISSOLVE, 0))
     } else words.push(async () => {
       filters.push(`[${film}]fade=t=out:st=${n(timeline.seconds - 0.5)}:d=0.5:c=0x${INK.slice(1)}[ending]`)
       film = 'ending'
     })
-    for (const lay of words) await lay()
+    // The shade is the film's, not a picture's: it does not blink at every cut.
+    const spoken = request.captions === false ? timeline.shots[0].end : timeline.card ?? timeline.seconds
+    if (request.captions !== false || request.car) await lay(await sharp(shade(format)).png().toBuffer(), 0, spoken, '0', '0', 0, TEXT_FADE)
+    for (const word of words) await word()
 
     const { args, label } = await soundOf(request, timeline, inputs.length, filters, dir, signal)
     const output = path.join(dir, 'video.mp4')
@@ -451,7 +366,7 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
 async function drawCover(face: opentype.Font, plate: Plate, cover: NonNullable<SignatureRequest['cover']>, brand: Brand | null, format: VideoRequest['format']): Promise<Buffer> {
   const frame = VIDEO_FORMATS[format]
   const { text, headline: large } = SIGNATURE_LAYOUTS[format]
-  const ink = plate.light ? ON_LIGHT : ON_DARK
+  const ink = ON_DARK
   const words = drawable(face, cover.title).toLocaleUpperCase().split(/\s+/).filter(Boolean)
   const widthOf = (line: string[]) => face.getAdvanceWidth(line.join(' '), 100)
   // One line when it holds large, else cut in two where the halves are the most even.
@@ -464,18 +379,10 @@ async function drawCover(face: opentype.Font, plate: Plate, cover: NonNullable<S
   const parts = lines.map((l, i) => `<path d="${face.getPath(l.join(' '), text.x, text.y + size * (0.74 + i * 0.92), size).toPathData(2)}" fill="${ink.main}"/>`)
   const under = text.y + size * 0.92 * lines.length + size * 0.1
   if (cover.price) parts.push(headline(face, drawable(face, cover.price), large * 0.62, text.width * 0.7, text.x, under, ink.accent).svg)
-  const layers: { input: Buffer; left: number; top: number }[] = [{ input: svgOf(frame.width, frame.height, parts.join('')), left: 0, top: 0 }]
-  const logo = brand?.logo && !plate.light ? await drawLogo(brand.logo, { width: 260, height: 100 }) : null
+  const layers: { input: Buffer; left: number; top: number }[] = [{ input: shade(format), left: 0, top: 0 }, { input: svgOf(frame.width, frame.height, parts.join('')), left: 0, top: 0 }]
+  const logo = brand?.logo ? await drawLogo(brand.logo, { width: 260, height: 100 }) : null
   if (logo) layers.push({ input: logo.png, left: text.x, top: format === 'vertical' ? 262 : format === 'square' ? 44 : 80 })
-  return sharp(plate.image).composite(layers).png({ compressionLevel: 1 }).toBuffer()
-}
-
-/** The opening picture again behind the sheet: higher up, or aside, to leave the sheet its room. */
-async function sheetCar(plate: Buffer, format: VideoRequest['format'], down: number): Promise<Buffer> {
-  const frame = VIDEO_FORMATS[format]
-  if (format === 'landscape') return plate
-  const up = sheetLift(format) - down
-  return sharp({ create: { ...frame, channels: 3, background: INK } }).composite([{ input: await sharp(plate).extract({ left: 0, top: up, width: frame.width, height: frame.height - up }).toBuffer(), left: 0, top: 0 }]).png({ compressionLevel: 1 }).toBuffer()
+  return sharp(await inFrame(plate, format).png({ compressionLevel: 1 }).toBuffer()).composite(layers).png({ compressionLevel: 1 }).toBuffer()
 }
 
 /** The music, lower while the voice speaks, and the voice: the report's own mix (render.server.ts). */
