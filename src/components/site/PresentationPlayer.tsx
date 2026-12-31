@@ -71,7 +71,15 @@ export function PresentationPlayer({ src, poster, label, soundLabel, format = 'v
         width={SIZE[format][0]}
         height={SIZE[format][1]}
         aria-label={label}
-        className={cn('block w-full rounded-card bg-as-ink object-cover ring-1 ring-as-cream/20', ASPECT[format])}
+        className={cn(
+          'block w-full bg-as-ink object-cover',
+          // The gallery's cards stand on a showroom floor (VideoStrip), lifted off it by a shadow.
+          // No mirrored reflection: it showed the caption burnt into the video upside down.
+          compact
+            ? 'rounded-xl ring-1 ring-as-cream/15 shadow-[0_24px_50px_-18px_rgba(0,0,0,0.9)]'
+            : 'rounded-card ring-1 ring-as-cream/20',
+          ASPECT[format],
+        )}
       />
       {!withSound && (compact ? (
         <button

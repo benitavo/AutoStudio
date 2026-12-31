@@ -126,7 +126,12 @@ Mouvements automatiques, coupés en `prefers-reduced-motion` :
 - la galerie du bas de l'accueil (`VideoStrip`, `#exemples-videos`, 29/12/2026), présentée comme
   celle de videotour.ai : une rangée sans fin de cartes d'une seule taille qui défile seule (environ
   45 px par seconde), fondue aux deux bords, chaque vidéo sans le son, une étiquette dessous, et un
-  sélecteur Vertical / Paysage. Elle s'arrête sous la souris, au focus, quand une vidéo passe au son,
+  sélecteur Vertical / Paysage. Depuis le 31/12/2026, plus proche de son modèle et mise en showroom :
+  la pièce sombre de l'accueil éclairée d'en haut par une lumière chaude, titre centré, cartes aux
+  coins de 12 px posées sur un sol (un filet sable, une lumière sous chaque carte), une pastille par
+  voiture (« Citadine », « Pick-up »…) puis son décor et ses réglages, et un interrupteur « YouTube ⇄
+  Instagram / TikTok » (marques des réseaux en crème, interrupteur à l'ambre de l'action). Pas de
+  reflet en miroir : il retournait le texte incrusté dans les vidéos. Elle s'arrête sous la souris, au focus, quand une vidéo passe au son,
   et avec le bouton « Arrêter le défilement » (WCAG 2.2.2). En mouvement réduit, elle ne bouge pas
   et se fait défiler au doigt.
 

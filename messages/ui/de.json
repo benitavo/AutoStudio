@@ -2006,5 +2006,14 @@
   "Trop de tentatives. Réessayez dans un quart d'heure, ou réinitialisez votre mot de passe.": "Zu viele Versuche. Versuchen Sie es in einer Viertelstunde erneut oder setzen Sie Ihr Passwort zurück.",
   "Voiture entière à l’écran": "Ganzes Auto im Bild",
   "La photo est agrandie au format de la vidéo, au même endroit. Sinon, elle est recadrée et la caméra longe la voiture.": "Das Foto wird am selben Ort auf das Videoformat erweitert. Sonst wird es beschnitten und die Kamera fährt am Auto entlang.",
-  "Vos photos gardent leur lieu.": "Ihre Fotos behalten ihren Ort."
+  "Vos photos gardent leur lieu.": "Ihre Fotos behalten ihren Ort.",
+  "Format vertical, pour Instagram et TikTok": "Hochformat, für Instagram und TikTok",
+  "Hypercar": "Hypercar",
+  "Utilitaire": "Transporter",
+  "Berline": "Limousine",
+  "Pick-up": "Pick-up",
+  "Sportive": "Sportwagen",
+  "SUV familial": "Familien-SUV",
+  "Muscle car": "Muscle-Car",
+  "Grand SUV": "Großer SUV"
 }
