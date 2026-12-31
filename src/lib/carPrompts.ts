@@ -121,7 +121,10 @@ the place: they are empty canvas that you must paint. Continue the place of IMAG
 the same photograph taken with a wider frame: its ceiling or its sky above the car, its floor in
 front of it, its walls at the sides, in the same perspective, sharp and fully detailed up to every
 edge. No grey, no blur, no band, no border, no visible seam, no repeated or mirrored piece may
-remain anywhere. The vehicle keeps exactly the size and the place it has in the canvas.`
+remain anywhere. The vehicle keeps exactly the size and the place it has in the canvas.
+The floor is one continuous surface from the walls to the bottom edge: same material, same grain, same
+reflections, lit by one light. No straight line across it where one floor ends and another begins, no
+band, no copy of a piece of floor laid under another.`
 
 /**
  * The dealer's own photo, made as tall or as wide as the film (film-frame.server.ts): the place goes
