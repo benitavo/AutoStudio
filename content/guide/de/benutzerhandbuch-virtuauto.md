@@ -163,7 +163,7 @@ Schalten Sie ebenfalls unter **Erstellen** die Option **Video erstellen** ein: A
 4. **Musik und Schluss:** lizenzfreie Musik, die Sie ausschalten können, dann das Datenblatt des Autos, auf Wunsch mit Ihrem Logo und Ihrer Telefonnummer.
 5. **Einzelheiten, wenn Sie möchten:** Unter **Einstellungen: Reihenfolge, Bewegungen und Details** ändern Sie die Reihenfolge, entfernen ein Bild oder zeigen ein Detail, dem sich die Kamera nähert.
 
-Die Kosten in Credits stehen vor dem Start auf der Schaltfläche. Die Gratis-Credits des Monats reichen unter Umständen nicht: Ein Paket oder ein Tarif ergänzt sie. Das Video wird auch unter **Meine Renderings** gespeichert. Tipps und Beispiele unter [das Präsentationsvideo eines Autos](/de/blog/praesentationsvideo-auto-mit-stimme).
+Die Kosten in Credits stehen vor dem Start auf der Schaltfläche. Die Gratis-Credits der Anmeldung reichen für einige Bilder und ein erstes Video; danach übernimmt ein Paket oder ein Tarif. Das Video wird auch unter **Meine Renderings** gespeichert. Tipps und Beispiele unter [das Präsentationsvideo eines Autos](/de/blog/praesentationsvideo-auto-mit-stimme).
 
 ---
 

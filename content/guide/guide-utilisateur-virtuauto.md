@@ -163,7 +163,7 @@ Toujours dans **Créer**, allumez **Créer la vidéo** : les images d'une même 
 4. **La musique et la fin :** une musique libre de droits, que vous pouvez éteindre, puis la fiche de la voiture, avec votre logo et votre téléphone si vous le voulez.
 5. **Les détails, si vous le souhaitez :** dans **Plans : ordre, mouvements et détails**, changez l'ordre, retirez une image ou montrez un détail que la caméra vient chercher.
 
-Le coût en crédits est affiché sur le bouton avant de lancer. Les crédits gratuits du mois peuvent ne pas suffire : un pack ou un forfait les complète. La vidéo est aussi enregistrée dans **Mes rendus**. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
+Le coût en crédits est affiché sur le bouton avant de lancer. Les crédits offerts à l'inscription suffisent pour quelques rendus et une première vidéo ; au-delà, un pack ou un forfait prend le relais. La vidéo est aussi enregistrée dans **Mes rendus**. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
 
 ---
 
