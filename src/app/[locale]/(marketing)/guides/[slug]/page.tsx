@@ -118,7 +118,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         }))}
       />
 
-      <CtaBand body={tr('Essayez sur vos propres photos : premiers rendus offerts, sans carte bancaire.')} location="guide_article" />
+      <CtaBand body={tr('Essayez sur vos propres photos : essai gratuit, sans carte bancaire.')} location="guide_article" />
     </>
   )
 }

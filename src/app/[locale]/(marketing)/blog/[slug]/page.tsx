@@ -138,7 +138,7 @@ export default async function BlogArticlePage({ params }: { params: Params }) {
         }))}
       />
 
-      <CtaBand body={tr('Essayez sur vos propres photos : premiers rendus offerts, sans carte bancaire.')} location="blog_article" />
+      <CtaBand body={tr('Essayez sur vos propres photos : essai gratuit, sans carte bancaire.')} location="blog_article" />
     </>
   )
 }

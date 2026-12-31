@@ -57,9 +57,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale)
   const tr = await getTr(locale)
   const [pricing, testimonials] = await Promise.all([getPublicPricing(), getPublicTestimonials()])
-  const { plans, packs, freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits } = pricing
+  const { plans, packs, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits } = pricing
   const cheapestPack = packs.reduce((a, b) => (b.price < a.price ? b : a), packs[0])
-  const freeRenders = Math.floor(freeCredits / renderCost)
 
   return (
     <>
@@ -71,7 +70,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         ],
       })} />
       <LandingViewedTracker />
-      <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} freeRenders={freeRenders} summary={summarize(testimonials)} />
+      <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} summary={summarize(testimonials)} />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
       <VisibilitySells />
       {presentationCost != null && <VideoGallery />}
@@ -82,7 +81,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="page-container">
           <h2 id="tarifs-title" className={cn(H2_HOME, 'max-w-[12em] text-as-ink')}>{tr('Des prix affichés, sans engagement.')}</h2>
           <p className={cn('mt-4 max-w-[38em] text-base md:text-xl', SOFT)}>
-            {tr('Commencez avec {0} rendus offerts à l’inscription. Passez à un abonnement quand vos annonces le demandent, résiliable à tout moment.', [freeRenders])}
+            {tr('Commencez par un essai gratuit. Passez à un abonnement quand vos annonces le demandent, résiliable à tout moment.')}
           </p>
           <div className="mt-12">
             <PricingPlans plans={plans} renderCost={renderCost} location="home_pricing" />
@@ -111,12 +110,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               {fr(tr('Une autre question ?'))} <Link href="/contact" className={TEXT_LINK}>{tr('Écrivez-nous')}</Link>.
             </p>
           </div>
-          <Faq items={homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits }, tr)} columns={2} />
+          <Faq items={homeFaq({ renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits }, tr)} columns={2} />
         </div>
       </section>
 
       <GuidesTeaser />
-      <FinalCall freeRenders={freeRenders} />
+      <FinalCall />
     </>
   )
 }

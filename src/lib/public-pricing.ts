@@ -96,7 +96,7 @@ export async function getPublicPricing(): Promise<{
   const [config, features] = await Promise.all([getPricingConfig(), listAiFeatures()])
   const promo = activePromo(config)
   // At least 1 for display: an admin may set a cost to 0 (free renders for a while), and the
-  // pages divide by it ("x rendus offerts", price per render). They then show 1 credit, a
+  // pages divide by it (renders per plan, price per render). They then show 1 credit, a
   // figure in the customer's favour, rather than "Infinity".
   const cost = (key: string) => Math.max(1, features.find(f => f.key === key)?.creditCost ?? 1)
   const enabled = (key: string) => features.find(f => f.key === key)?.enabled !== false
@@ -107,9 +107,7 @@ export async function getPublicPricing(): Promise<{
     ...META[id],
     ...(id === 'FREE' && videoNeedsPaidCredits
       ? { features: [...META.FREE.features, { text: trKey('Vidéo de présentation ({0} crédits) : avec un pack ou un forfait'), args: [presentationCost!], notIncluded: true }] }
-      : id === 'FREE' && presentationCost != null
-        ? { features: [...META.FREE.features, { text: trKey('De quoi essayer la vidéo de présentation') }] }
-        : {}),
+      : {}),
     ...(promo && promo.plan === id ? { promoPrice: promo.discountedPrice, promoLabel: promo.label } : {}),
   }))
   return {

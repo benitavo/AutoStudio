@@ -55,8 +55,7 @@ const SECTIONS = [
 export default async function FeaturesPage({ params }: { params: Params }) {
   setRequestLocale((await params).locale)
   const tr = await getTr(asLocale((await params).locale))
-  const { renderCost, retouchCost, videoCost, presentationCost, presentationTextCost, freeCredits, videoNeedsPaidCredits } = await getPublicPricing()
-  const freeRenders = Math.floor(freeCredits / renderCost)
+  const { renderCost, retouchCost, videoCost, presentationCost, presentationTextCost, videoNeedsPaidCredits } = await getPublicPricing()
 
   return (
     <>
@@ -145,7 +144,7 @@ export default async function FeaturesPage({ params }: { params: Params }) {
 
       <CtaBand
         title={tr('On change le décor, pas la voiture.')}
-        body={tr('{0} rendus offerts à l’inscription, sans carte bancaire.', [freeRenders])}
+        body={tr('Essai gratuit, sans carte bancaire.')}
         location="features_final"
       />
     </>

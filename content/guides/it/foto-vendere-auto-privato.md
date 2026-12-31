@@ -74,7 +74,7 @@ Le foto del libretto dei tagliandi o delle fatture di manutenzione sono un ottim
 
 ## E lo sfondo?
 
-Se non trovi un posto ordinato, puoi fotografare l'auto dove si trova e sostituire lo sfondo dopo. Con VirtuAuto carichi la foto, come quella della coupé grigia sul piazzale bagnato in cima a questa guida, e scegli uno sfondo da studio o da showroom: l'auto resta identica, cambia solo quello che c'è dietro. Anche per un privato il piano gratuito offre crediti all'iscrizione, una sola volta, senza carta.
+Se non trovi un posto ordinato, puoi fotografare l'auto dove si trova e sostituire lo sfondo dopo. Con VirtuAuto carichi la foto, come quella della coupé grigia sul piazzale bagnato in cima a questa guida, e scegli uno sfondo da studio o da showroom: l'auto resta identica, cambia solo quello che c'è dietro. Anche per un privato la prova è gratuita, senza carta.
 
 Due avvertenze. La pulizia resta indispensabile: lo sfondo cambia, l'auto no. E, poiché l'acquirente vedrà l'auto in un posto diverso, indica nell'annuncio che lo sfondo è generato. Rileggi l'immagine prima di pubblicarla: cerchi, loghi, targa devono essere quelli della tua auto.
 

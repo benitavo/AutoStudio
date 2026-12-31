@@ -340,7 +340,7 @@ export async function sendCreditsExhaustedEmail(to: string, opts: { name?: strin
     name: opts.name,
     body: [opts.paying
       ? tr('Vous avez utilisé les crédits de votre formule. Rechargez, ou passez à la formule supérieure.')
-      : tr('Vous avez utilisé vos crédits offerts. Avec un forfait sans engagement ou un pack, vous continuez tout de suite.')],
+      : tr('Vous avez utilisé vos crédits d’essai. Avec un forfait sans engagement ou un pack, vous continuez tout de suite.')],
     button: opts.paying
       ? { url: `${SITE_URL}/app/billing?topup=1`, label: tr('Recharger mes crédits') }
       : { url: `${SITE_URL}/app/billing?upgrade=1`, label: tr('Voir les formules') },
@@ -392,7 +392,7 @@ export async function sendFinalActivationNudgeEmail(to: string, opts: { name?: s
     name: opts.name,
     body: [tr('Pas encore eu le temps d’essayer ? Regardez d’abord des voitures avant et après, sans importer de photo.')],
     button: { url: `${SITE_URL}${localizedPath('/', locale)}#exemples`, label: tr('Voir des exemples') },
-    after: tr('Vos crédits offerts vous attendent dans votre espace.'),
+    after: tr('Votre essai gratuit vous attend dans votre espace.'),
   })
 }
 

@@ -62,7 +62,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
           <ul className="mt-6 flex flex-col gap-2.5 text-as-muted">
             <li className="flex gap-2.5"><Check />{tr('Le décor change, la voiture reste la vôtre')}</li>
             <li className="flex gap-2.5"><Check />{tr('Un rendu en moins d\'une minute')}</li>
-            <li className="flex gap-2.5"><Check />{tr('Rendus offerts à l’inscription, sans carte bancaire')}</li>
+            <li className="flex gap-2.5"><Check />{tr('Essai gratuit, sans carte bancaire')}</li>
           </ul>
         </div>
 

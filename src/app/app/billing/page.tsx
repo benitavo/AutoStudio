@@ -488,7 +488,7 @@ export default function BillingPage() {
             <ul className="space-y-2 mb-5">
               <li className="flex items-center gap-2 text-sm text-as-muted">
                 <Check className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2.5} />
-                {unlimited ? tr('Crédits illimités') : plan === 'FREE' ? tr('Crédits offerts une seule fois, à l’inscription') : tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
+                {unlimited ? tr('Crédits illimités') : plan === 'FREE' ? tr('Un essai gratuit') : tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
               </li>
               {/* Not while a payment is late: the date would announce a renewal that did not happen.
                   Never on the free plan: its credits are given once (pricing.ts, trialCredits). */}
@@ -550,7 +550,7 @@ export default function BillingPage() {
           <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">{plan === 'FREE' ? tr('Crédits offerts') : yearlySub ? tr('Crédits de l’année') : tr('Crédits mensuels')}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">{plan === 'FREE' ? tr('Crédits d’essai') : yearlySub ? tr('Crédits de l’année') : tr('Crédits mensuels')}</div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display font-bold text-2xl tabular-nums text-as-ink">
                     {!workspace ? '…' : unlimited ? tr('Illimités') : monthlyCredits.toLocaleString(tr.intl)}
@@ -597,7 +597,7 @@ export default function BillingPage() {
             {cameFromUpgrade && totalCredits === 0 && (
               <div className="rounded-2xl border border-as-line bg-as-cream px-5 py-4 mb-4 flex items-start gap-3">
                 <Sparkles className="w-5 h-5 text-as-amber shrink-0 mt-0.5" strokeWidth={1.75} />
-                <p className="text-sm text-accent-800">{plan === 'FREE' ? tr('Vous avez utilisé tous vos crédits offerts : choisissez un forfait ou un pack pour continuer.') : tr('Vous avez utilisé tous vos crédits : rechargez, ou passez à une formule supérieure.')}</p>
+                <p className="text-sm text-accent-800">{plan === 'FREE' ? tr('Vous avez utilisé tous vos crédits d’essai : choisissez un forfait ou un pack pour continuer.') : tr('Vous avez utilisé tous vos crédits : rechargez, ou passez à une formule supérieure.')}</p>
               </div>
             )}
             <h2 id="changer-de-plan" tabIndex={-1} className="font-display font-bold text-lg text-as-ink mb-3 outline-none">{tr('Changer de plan')}</h2>

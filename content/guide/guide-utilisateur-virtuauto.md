@@ -163,7 +163,7 @@ Toujours dans **Créer**, allumez **Créer la vidéo** : les images d'une même 
 4. **La musique et la fin :** une musique libre de droits, que vous pouvez éteindre, puis la fiche de la voiture, avec votre logo et votre téléphone si vous le voulez.
 5. **Les détails, si vous le souhaitez :** dans **Plans : ordre, mouvements et détails**, changez l'ordre, retirez une image ou montrez un détail que la caméra vient chercher.
 
-Le coût en crédits est affiché sur le bouton avant de lancer. Les crédits offerts à l'inscription suffisent pour quelques rendus et une première vidéo ; au-delà, un pack ou un forfait prend le relais. La vidéo est aussi enregistrée dans **Mes rendus**. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
+Le coût en crédits est affiché sur le bouton avant de lancer. Si vos crédits ne suffisent pas, un pack ou un forfait les complète. La vidéo est aussi enregistrée dans **Mes rendus**. Conseils et exemples dans [la vidéo de présentation d'une voiture](/blog/video-presentation-voiture-voix).
 
 ---
 
@@ -202,7 +202,7 @@ Lorsque vous publiez un rendu, ajoutez à l'annonce : « Décor généré par IA
 
 Chaque action IA consomme des crédits : 1 par rendu, 1 par retouche, 1 par format vidéo du kit marketing. La vidéo de présentation en demande plus ; son coût s'affiche avant de lancer, et il est sur la page [Tarifs](/pricing).
 
-- l'offre **Découverte** donne des crédits gratuits une seule fois, à l'inscription, sans carte bancaire : de quoi faire quelques rendus et une vidéo de présentation ;
+- l'offre **Découverte** est un essai gratuit, sans carte bancaire ;
 - les abonnements renouvellent un volume de crédits chaque mois ; payés à l'année, ils donnent ceux des douze mois en une fois. Les crédits non utilisés ne sont pas reportés au renouvellement ;
 - les **packs de crédits** s'achètent ponctuellement et s'ajoutent à votre solde ;
 - les crédits du forfait sont consommés en premier, ceux des packs ensuite.

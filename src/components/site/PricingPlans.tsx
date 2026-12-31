@@ -93,7 +93,7 @@ export function PricingPlans({
               </div>
               <p className="mt-3 text-sm font-semibold text-as-ink">
                 {plan.price === 0
-                  ? tr('{0} rendu{1} offert{2} une seule fois', [renders, renders > 1 ? 's' : '', renders > 1 ? 's' : ''])
+                  ? tr('Un essai gratuit')
                   : shownAt.interval === 'year'
                   ? tr('{0} rendus par an, donnés en une fois', [renders])
                   : tr('{0} rendu{1} par mois', [renders, renders > 1 ? 's' : ''])}

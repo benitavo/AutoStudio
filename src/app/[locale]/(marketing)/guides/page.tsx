@@ -85,7 +85,7 @@ export default async function GuidesIndexPage({ params }: { params: Promise<{ lo
 
       <CtaBand
         title={tr('Votre voiture ne change pas. Son décor, si.')}
-        body={tr("Importez une photo prise au téléphone et recevez un rendu de showroom en moins d'une minute. Premiers rendus offerts, sans carte bancaire.")}
+        body={tr("Importez une photo prise au téléphone et recevez un rendu de showroom en moins d'une minute. Essai gratuit, sans carte bancaire.")}
         location="guides_index"
       />
     </>

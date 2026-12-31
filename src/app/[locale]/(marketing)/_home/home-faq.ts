@@ -3,7 +3,7 @@ import type { Tr } from '@/i18n/tr-core'
 
 // The objections a dealer raises before trying, answered with what the product really does
 // (credits and costs read from PricingConfig and AiFeature by the page).
-export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits }: { freeCredits: number; renderCost: number; retouchCost: number; presentationCost: number | null; presentationTextCost: number | null; videoNeedsPaidCredits: boolean }, tr: Tr): FaqItem[] {
+export function homeFaq({ renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits }: { renderCost: number; retouchCost: number; presentationCost: number | null; presentationTextCost: number | null; videoNeedsPaidCredits: boolean }, tr: Tr): FaqItem[] {
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
     // The home's argument first: the honest answer to "does it sell more", with the one sourced
@@ -59,9 +59,8 @@ export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost
     },
     {
       q: tr("L'essai gratuit, c'est vraiment gratuit ?"),
-      a: tr("Oui : l'offre Découverte donne {0} une seule fois, à l’inscription, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)])
-        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}`
-          : presentationCost != null ? ` ${tr('De quoi faire quelques rendus et essayer la vidéo de présentation ({0}).', [credits(presentationCost)])}` : ''),
+      a: tr("Oui : l'essai est gratuit, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.")
+        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}` : ''),
     },
     {
       q: tr('Puis-je arrêter quand je veux ?'),

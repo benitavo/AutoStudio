@@ -20,10 +20,9 @@ const FADE = '[mask-composite:intersect] [mask-image:linear-gradient(90deg,trans
 
 /**
  * withVideo, withVoice: whether the presentation video and its voice are on sale.
- * freeRenders: the photos offered once, at sign-up (PricingConfig.freeCredits).
  * summary: the rating computed from the published reviews, null while there are too few.
  */
-export async function Hero({ withVideo, withVoice, freeRenders, summary }: { withVideo: boolean; withVoice: boolean; freeRenders: number; summary: ReviewSummary | null }) {
+export async function Hero({ withVideo, withVoice, summary }: { withVideo: boolean; withVoice: boolean; summary: ReviewSummary | null }) {
   const tr = await getTr()
   return (
     <section aria-labelledby="hero-title" className="on-ink relative isolate overflow-hidden bg-as-night text-as-cream">
@@ -43,7 +42,7 @@ export async function Hero({ withVideo, withVoice, freeRenders, summary }: { wit
           <TrackedLink href="/signup" ctaId="hero_signup" label="Essayer gratuitement" location="hero" className="btn btn-primary btn-lg mt-7 px-8 text-lg">
             {tr('Essayer gratuitement')}
           </TrackedLink>
-          <p className="mt-3 text-base text-as-cream/85">{tr('{0} photos offertes, sans carte bancaire.', [freeRenders])}</p>
+          <p className="mt-3 text-base text-as-cream/85">{tr('Essai gratuit, sans carte bancaire.')}</p>
           {summary && (
             <p className="mt-1">
               <TrackedLink href="/reviews" ctaId="hero_reviews" label="Note des clients" location="hero" className="inline-flex min-h-11 items-center rounded-img text-base text-as-cream/90 underline-offset-4 hover:underline">

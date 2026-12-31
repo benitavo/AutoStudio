@@ -42,23 +42,14 @@ function SignUpForm() {
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [freeCredits, setFreeCredits] = useState<number | null>(null)
   const [photoWaiting, setPhotoWaiting] = useState(false)
 
   useEffect(() => rememberChosenPlan(planId, interval), [planId, interval])
   useEffect(() => { void hasPendingUpload().then(setPhotoWaiting) }, [])
 
-  useEffect(() => {
-    fetch('/api/pricing')
-      .then(r => r.json())
-      .then(d => setFreeCredits(d.plans?.find((p: { id: string }) => p.id === 'FREE')?.credits ?? null))
-      .catch(() => {})
-  }, [])
-
   const benefits = [
-    freeCredits
-      ? tr('{0} crédit{1} offert{2} à l’inscription, sans carte bancaire', [freeCredits, freeCredits === 1 ? '' : 's', freeCredits === 1 ? '' : 's'])
-      : tr('Des crédits offerts à l’inscription, sans carte bancaire'),
+    // The trial is said to be free, never what it holds (Benoit, 2026-12-31): simpler.
+    tr('Essai gratuit, sans carte bancaire'),
     tr('Votre premier rendu dès l’inscription'),
     tr('Sans engagement, résiliable à tout moment'),
   ]

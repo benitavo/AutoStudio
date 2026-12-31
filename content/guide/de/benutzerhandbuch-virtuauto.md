@@ -163,7 +163,7 @@ Schalten Sie ebenfalls unter **Erstellen** die Option **Video erstellen** ein: A
 4. **Musik und Schluss:** lizenzfreie Musik, die Sie ausschalten können, dann das Datenblatt des Autos, auf Wunsch mit Ihrem Logo und Ihrer Telefonnummer.
 5. **Einzelheiten, wenn Sie möchten:** Unter **Einstellungen: Reihenfolge, Bewegungen und Details** ändern Sie die Reihenfolge, entfernen ein Bild oder zeigen ein Detail, dem sich die Kamera nähert.
 
-Die Kosten in Credits stehen vor dem Start auf der Schaltfläche. Die Gratis-Credits der Anmeldung reichen für einige Bilder und ein erstes Video; danach übernimmt ein Paket oder ein Tarif. Das Video wird auch unter **Meine Renderings** gespeichert. Tipps und Beispiele unter [das Präsentationsvideo eines Autos](/de/blog/praesentationsvideo-auto-mit-stimme).
+Die Kosten in Credits stehen vor dem Start auf der Schaltfläche. Reichen Ihre Credits nicht, ergänzt sie ein Paket oder ein Tarif. Das Video wird auch unter **Meine Renderings** gespeichert. Tipps und Beispiele unter [das Präsentationsvideo eines Autos](/de/blog/praesentationsvideo-auto-mit-stimme).
 
 ---
 
@@ -202,7 +202,7 @@ Wenn Sie ein Bild veröffentlichen, ergänzen Sie im Inserat: „Hintergrund mit
 
 Jede KI-Aktion verbraucht Credits: 1 pro Bild, 1 pro Retusche, 1 pro Videoformat des Marketing-Kits. Das Präsentationsvideo braucht mehr; seine Kosten stehen vor dem Start auf der Schaltfläche und auf der Seite [Preise](/de/pricing).
 
-- der Tarif **Entdecken** bietet einmalig bei der Anmeldung Gratis-Credits, ohne Kreditkarte: genug für einige Bilder und ein Präsentationsvideo;
+- der Tarif **Entdecken** ist ein kostenloser Test, ohne Kreditkarte;
 - die Abonnements erneuern jeden Monat ein Credit-Volumen; bei jährlicher Zahlung erhalten Sie die Credits für zwölf Monate auf einmal. Nicht genutzte Credits werden bei der Verlängerung nicht übertragen;
 - **Credit-Pakete** kaufen Sie einmalig, sie kommen zu Ihrem Guthaben hinzu;
 - zuerst werden die Credits des Tarifs verbraucht, danach die der Pakete.
