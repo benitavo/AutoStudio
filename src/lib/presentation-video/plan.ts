@@ -97,12 +97,12 @@ export const MAX_SECONDS = 35
 /** How long a film may last, end card included. */
 export interface Limits { min: number; max: number }
 export const DEFAULT_LIMITS: Limits = { min: MIN_SECONDS, max: MAX_SECONDS }
-/** What the writer is asked for at most: two short lines on a phone. */
-export const SENTENCE_CHARS = 60
+/** What the writer is asked for at most: two full lines on a phone (60 until 31/12/2026, which said too little). */
+export const SENTENCE_CHARS = 76
 /** A sentence the dealer types: still two lines, drawn a little smaller. */
-export const MAX_SENTENCE_CHARS = 80
+export const MAX_SENTENCE_CHARS = 100
 /** What the line of one picture may hold: a sentence or two. */
-export const MAX_LINE_CHARS = 180
+export const MAX_LINE_CHARS = 220
 /** What the dealer may add about the car, in characters. */
 export const MAX_DETAILS = { engine: 60, mileage: 20, highlights: 200, fuel: 24, gearbox: 24 } as const
 
@@ -125,7 +125,7 @@ export const sentenceSeconds = (sentence: string) =>
   Math.max(MIN_SENTENCE_SECONDS, (sentence.length + (DIGIT_WEIGHT - 1) * (sentence.match(/\d/g)?.length ?? 0)) / SPEAKING_SPEED)
 
 /** The dealer's own sentence (his car's mileage and strong points) may take this many characters. */
-export const DEALER_CHARS = 50
+export const DEALER_CHARS = 60
 
 /**
  * The characters a sentence may have so that the whole text fits the video: fewer when there are

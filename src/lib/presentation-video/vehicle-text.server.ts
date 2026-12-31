@@ -32,7 +32,7 @@ const STYLE_RULE: Record<TextStyle, string> = {
   descriptif: 'Style: factual and sober, as a well-written listing: the facts first, no address to the viewer except in the invitation.',
   vendeur: 'Style: a good salesperson speaking to the buyer: each fact is followed by what it is useful for in everyday life, only when that follows plainly from the fact.',
   recit: 'Style: a short story that runs from one picture to the next, as if walking round the car then getting in, without inventing anything about its past or its owners.',
-  social: 'Style: for social networks: very short sentences, eight words at most, direct, one idea each.',
+  social: 'Style: for social networks: short sentences, ten words at most, direct, one idea each.',
 }
 
 /** What the one who speaks does with the car. */
@@ -115,7 +115,7 @@ ${JSON.stringify(vehicle)}
 Answer in JSON:
 - known: false if you do not know this model as sold that year, in Europe or anywhere else.
 - cover: the words written on the video's cover, in ${LANGUAGE[locale]}: ${COVER_IDEA_CHARS} characters at most, two to five words with the model's name among them, that make one want to press play. No figure except one that is part of the model's name, no price, no superlative, no promise, no full stop. Never the word "new": the car is second-hand.
-- pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${budget} characters at most each unless said otherwise:
+- pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${style === 'social' ? '' : `${Math.round(budget * 0.75)} to `}${budget} characters each, spaces included, unless said otherwise. Use that room: one plain fact, then what it looks like or what it is for, in the same sentence. Never pad with empty words to reach it:
 ${plan}
 
 Rules:
