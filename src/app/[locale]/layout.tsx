@@ -6,7 +6,11 @@ import { RootDocument, rootMetadata } from '@/components/RootDocument'
 
 export const metadata = rootMetadata
 
+// A Vercel preview has no database, and the home page or the prices can't be built without one: a
+// preview draws its pages on demand. In production a database out of reach must fail the build, so
+// that the version online stays there rather than one with wrong prices.
 export function generateStaticParams() {
+  if (process.env.VERCEL_ENV === 'preview') return []
   return routing.locales.map((locale) => ({ locale }))
 }
 
