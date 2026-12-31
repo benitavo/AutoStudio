@@ -30,6 +30,7 @@ import { trKey } from '@/i18n/tr-core'
 import { base64PhotoType, InvalidImageError, type PhotoMimeType } from '@/lib/image-validation'
 import { getDefaultBrandKit } from '@/lib/brand-kit'
 import { isRenderId } from '@/lib/render-request'
+import { settled } from '@/lib/stale-generations'
 import { renderStatus } from '@/lib/render-status.server'
 import { applyLogo, isLogoPlace, loadLogo, type LogoPlace } from '@/lib/logo-overlay.server'
 import { logoPicture, putLogoOnWall } from '@/lib/logo-wall.server'
@@ -188,7 +189,8 @@ export async function POST(req: NextRequest) {
   // The same render asked for again, its first answer lost on the way: told where it stands, never
   // charged twice.
   if (images.length === 1 && isRenderId(images[0].renderId)) {
-    const known = renderStatus(await db.photo.findFirst({ where: { id: images[0].renderId, workspaceId } }))
+    const row = () => db.photo.findFirst({ where: { id: images[0].renderId, workspaceId } })
+    const known = renderStatus(await settled(await row(), row))
     if (known.state === 'processing') return NextResponse.json({ results: [{ index: 0, pending: true }] })
     if (known.state !== 'unknown') return NextResponse.json({ results: [known.result] })
   }

@@ -33,6 +33,7 @@ import { renderStatus } from '@/lib/render-status.server'
 import { isSuperuserAccount } from '@/lib/superusers'
 import { formatPrice, MAX_PRICE, wholeNumber } from '@/lib/vehicles'
 import { vehicleIn } from '@/lib/vehicles.server'
+import { settled } from '@/lib/stale-generations'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 
 export const maxDuration = 300
@@ -165,7 +166,8 @@ export async function POST(req: NextRequest) {
   const coverAt = !cover ? -1 : drawnCover ? 0 : asked.findIndex(l => l.photoId === cover.photoId)
 
   // The same video asked for again, its first answer lost on the way: never made nor paid twice.
-  const known = renderStatus(await db.photo.findFirst({ where: { id: renderId, workspaceId } }))
+  const row = () => db.photo.findFirst({ where: { id: renderId, workspaceId } })
+  const known = renderStatus(await settled(await row(), row))
   if (known.state === 'processing') return NextResponse.json({ results: [{ pending: true }] })
   if (known.state !== 'unknown') return NextResponse.json({ results: [known.result] })
 

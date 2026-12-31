@@ -2,11 +2,12 @@ import { db } from '@/lib/db'
 import { refundCredits } from '@/lib/credits'
 
 // Every generating route stops within its maxDuration (5 minutes) and marks its row ENHANCED or
-// FAILED, refunding the credit itself on failure (watchdog.ts). A row still PROCESSING after 10
-// minutes is one whose function was killed anyway (deploy, crash): it will never finish, and
+// FAILED, refunding the credit itself on failure (watchdog.ts). A row still PROCESSING after 5
+// and a half minutes is one whose function was killed anyway (deploy, crash): it will never finish, and
 // nothing gave its credit back. The routes link their debit to the photo as soon as the row
 // exists, so the ledger says exactly what is still owed.
-export const STALE_GENERATION_MS = 10 * 60 * 1000
+// Ten minutes until 2026-12-31: whoever asked again meanwhile was made to wait for a dead render.
+export const STALE_GENERATION_MS = 5.5 * 60 * 1000
 
 const staleCutoff = () => new Date(Date.now() - STALE_GENERATION_MS)
 
@@ -64,6 +65,13 @@ export async function failStaleGenerations(workspaceId?: string): Promise<number
     }
   }
   return count
+}
+
+/** A render's row, given up first (and refunded) when its function can no longer be running. */
+export async function settled<P extends { id: string; workspaceId: string; status: string; createdAt: Date }>(photo: P | null, read: () => Promise<P | null>): Promise<P | null> {
+  if (photo?.status !== 'PROCESSING' || isActiveGeneration(photo)) return photo
+  await failStaleGenerations(photo.workspaceId)
+  return read()
 }
 
 /** Whether a row is a generation actually running now: PROCESSING and recent. */
