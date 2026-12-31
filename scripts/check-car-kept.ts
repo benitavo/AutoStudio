@@ -18,14 +18,19 @@ const spread = (p: number[]) => Math.max(...p) - Math.min(...p)
 async function main() {
   // A grey car that came back brown in front of wood is grey again; the wood stays wood.
   const photo = await scene('#6a6d70', '#90a0b0')
-  const brown = await keepPaint(photo, box, { data: await scene('#76685a', '#b98a55'), mimeType: 'image/png' }, box)
+  const brown = await keepPaint(photo, box, { data: await scene('#76685a', '#b98a55'), mimeType: 'image/png' }, async () => box)
   assert.ok(brown.corrected && brown.drift! > 5)
   assert.ok(spread(await pixel(brown.image, 400, 300)) < 14, 'grey again')
   assert.deepEqual(await pixel(brown.image, 40, 40), [0xb9, 0x8a, 0x55], 'the wall is untouched')
+  // A car drawn smaller than its box, or one its wall hides, colours nothing around it.
+  const wide = { x0: 0.05, y0: 0.05, x1: 0.95, y1: 0.95 }
+  const loose = await keepPaint(photo, box, { data: await scene('#76685a', '#b98a55'), mimeType: 'image/png' }, async () => wide)
+  assert.deepEqual(await pixel(loose.image, 90, 90), [0xb9, 0x8a, 0x55], 'no coloured rectangle')
+  assert.equal((await keepPaint(photo, box, { data: await scene('#76685a', '#77695b'), mimeType: 'image/png' }, async () => box)).corrected, false, 'a wall of its own hue')
   // The light of the room alone changes nothing, and a red car stays as red as it was.
-  assert.equal((await keepPaint(photo, box, { data: await scene('#55585a', '#b98a55'), mimeType: 'image/png' }, box)).corrected, false)
-  assert.equal((await keepPaint(await scene('#a01818', '#90a0b0'), box, { data: await scene('#a01818', '#fff'), mimeType: 'image/png' }, box)).corrected, false)
-  assert.equal((await keepPaint(photo, null, { data: photo, mimeType: 'image/png' }, null)).drift, null)
+  assert.equal((await keepPaint(photo, box, { data: await scene('#55585a', '#b98a55'), mimeType: 'image/png' }, async () => box)).corrected, false)
+  assert.equal((await keepPaint(await scene('#a01818', '#90a0b0'), box, { data: await scene('#a01818', '#fff'), mimeType: 'image/png' }, async () => box)).corrected, false)
+  assert.equal((await keepPaint(photo, null, { data: photo, mimeType: 'image/png' }, async () => null)).drift, null)
 
   // A photo made taller keeps its own pixels, unless the model moved them.
   const canvas = await toFilmFrame(photo, box, 'vertical')

@@ -372,7 +372,7 @@ export async function POST(req: NextRequest) {
       const raw = { data: Buffer.from(swapped.base64, 'base64'), mimeType: swapped.mimeType }
       // His own photo laid back over the larger one, or the colour of the car held to the photo's.
       const laid = ownPlace && canvas ? await keepPhoto(raw.data, canvas) : null
-      const paint = inside || laid ? null : await keepPaint(Buffer.from(image.base64, 'base64'), box, raw, canvas ? canvas.car : box)
+      const paint = inside || laid ? null : await keepPaint(Buffer.from(image.base64, 'base64'), box, raw, () => readCarBox(process.env.GEMINI_API_KEY ?? '', raw.data))
       const drawn = laid?.kept ? { data: laid.image, mimeType: 'image/jpeg' } : paint ? { data: paint.image, mimeType: paint.mimeType } : raw
       const protection: VehicleProtectionResult = inside || frame ? { image: drawn.data, mimeType: drawn.mimeType, protected: false, skipped: inside ? 'interior' : 'film_frame' } : await protectVehicle(
         Buffer.from(image.base64, 'base64'),
