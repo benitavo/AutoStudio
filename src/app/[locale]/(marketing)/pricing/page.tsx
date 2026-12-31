@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = parseLocale((await params).locale) ?? 'fr'
   const tr = await getTr(locale)
   const title = tr('Tarifs du logiciel photo pour garages et concessions')
-  const description = tr("Les prix de VirtuAuto : une offre gratuite chaque mois, des abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo.")
+  const description = tr("Les prix de VirtuAuto : des crédits offerts pour essayer, des abonnements sans engagement et des packs de crédits sans abonnement, débités photo par photo.")
   const alternates = localeAlternates('/pricing', locale)
   return {
     title,
@@ -85,8 +85,9 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     }] : []),
     {
       q: tr("Que contient l'offre Découverte ?"),
-      a: tr("{0} chaque mois, sans carte bancaire, avec les {1} décors, votre propre fond et votre logo. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits), DECOR_COUNT])
-        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}` : ''),
+      a: tr("{0} offerts une seule fois, à l’inscription, sans carte bancaire, avec les {1} décors, votre propre fond et votre logo. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits), DECOR_COUNT])
+        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}`
+          : presentationCost != null ? ` ${tr('De quoi faire quelques rendus et essayer la vidéo de présentation ({0}).', [credits(presentationCost)])}` : ''),
     },
     {
       q: tr('Puis-je changer de forfait ou résilier ?'),
@@ -134,7 +135,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
 
       <PageIntro
         title={tr('Des prix affichés, sans engagement.')}
-        lead={tr('Commencez avec {0} rendus offerts chaque mois, sans carte bancaire. Chaque forfait donne accès à tout : ils ne diffèrent que par le nombre de rendus et le niveau de support.', [freeRenders])}
+        lead={tr('Commencez avec {0} rendus offerts à l’inscription, sans carte bancaire. Chaque forfait donne accès à tout : ils ne diffèrent que par le nombre de rendus et le niveau de support.', [freeRenders])}
       />
 
       <section aria-labelledby="plans-title" className="pb-16 sm:pb-24">
@@ -223,7 +224,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
                   return <Cell key={p.id}>{p.yearlyOnly ? tr("À l'année seulement") : perCar > 0 ? <strong>{money(perCar)}</strong> : tr('Offert')}</Cell>
                 })}
               </Row>
-              <Row label={tr('Rendus par mois')}>{plans.map(p => <Cell key={p.id}>{Math.floor(p.credits / renderCost)}</Cell>)}</Row>
+              <Row label={tr('Rendus par mois')}>{plans.map(p => <Cell key={p.id}>{p.price > 0 ? Math.floor(p.credits / renderCost) : tr('{0}, une seule fois', [Math.floor(p.credits / renderCost)])}</Cell>)}</Row>
               {yearly && (
                 <Row label={tr("Prix par photo, payé à l'année")}>
                   {plans.map(p => (
@@ -271,7 +272,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         </div>
       </Band>
 
-      <CtaBand body={tr('{0} rendus offerts chaque mois, sans carte bancaire. Passez à un forfait quand vous voulez.', [freeRenders])} location="pricing_final" />
+      <CtaBand body={tr('{0} rendus offerts à l’inscription, sans carte bancaire. Passez à un forfait quand vous voulez.', [freeRenders])} location="pricing_final" />
     </>
   )
 }

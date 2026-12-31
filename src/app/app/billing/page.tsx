@@ -488,10 +488,11 @@ export default function BillingPage() {
             <ul className="space-y-2 mb-5">
               <li className="flex items-center gap-2 text-sm text-as-muted">
                 <Check className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2.5} />
-                {unlimited ? tr('Crédits illimités') : tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
+                {unlimited ? tr('Crédits illimités') : plan === 'FREE' ? tr('Crédits offerts une seule fois, à l’inscription') : tr('{0} crédit{1} / {2}', [monthlyAllotment.toLocaleString(tr.intl), monthlyAllotment === 1 ? '' : 's', yearlySub ? tr('an') : tr('mois')])}
               </li>
-              {/* Not while a payment is late: the date would announce a renewal that did not happen. */}
-              {renewalDateLabel && !paymentLate && (
+              {/* Not while a payment is late: the date would announce a renewal that did not happen.
+                  Never on the free plan: its credits are given once (pricing.ts, trialCredits). */}
+              {renewalDateLabel && !paymentLate && plan !== 'FREE' && (
                 <li className="flex items-center gap-2 text-sm text-as-muted">
                   <Clock className="w-3.5 h-3.5 text-as-amber flex-shrink-0" strokeWidth={2} />
                   {workspace?.cancelAtPeriodEnd && plan !== 'FREE'
@@ -549,12 +550,12 @@ export default function BillingPage() {
           <div className="rounded-2xl border border-as-line bg-white shadow-sm p-6">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">{yearlySub ? tr('Crédits de l’année') : tr('Crédits mensuels')}</div>
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-as-muted mb-1">{plan === 'FREE' ? tr('Crédits offerts') : yearlySub ? tr('Crédits de l’année') : tr('Crédits mensuels')}</div>
                 <div className="flex items-baseline gap-2">
                   <span className="font-display font-bold text-2xl tabular-nums text-as-ink">
                     {!workspace ? '…' : unlimited ? tr('Illimités') : monthlyCredits.toLocaleString(tr.intl)}
                   </span>
-                  {workspace && !unlimited && (
+                  {workspace && !unlimited && plan !== 'FREE' && (
                     <span className="text-as-muted text-sm tabular-nums">
                       / {monthlyAllotment.toLocaleString(tr.intl)}
                     </span>
@@ -569,7 +570,7 @@ export default function BillingPage() {
                 <Plus className="w-3 h-3" strokeWidth={2.5} />{tr('Recharger')}</button>
             </div>
 
-            <div className="space-y-1.5 mb-4">
+            {plan !== 'FREE' && <div className="space-y-1.5 mb-4">
               <div className="h-2 bg-accent-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-accent-500 to-accent-400 rounded-full transition-all"
@@ -580,7 +581,7 @@ export default function BillingPage() {
                 <span><span className="tabular-nums text-as-muted">{Math.min(100, Math.round(pct))} %</span>{' '}{tr('restants')}</span>
                 <span>{tr('Expirent en fin de cycle')}</span>
               </div>
-            </div>
+            </div>}
 
             <div className="pt-3 border-t border-as-line flex items-center justify-between">
               <div className="text-xs text-as-muted">{tr('Crédits achetés (n\'expirent jamais)')}</div>
@@ -596,7 +597,7 @@ export default function BillingPage() {
             {cameFromUpgrade && totalCredits === 0 && (
               <div className="rounded-2xl border border-as-line bg-as-cream px-5 py-4 mb-4 flex items-start gap-3">
                 <Sparkles className="w-5 h-5 text-as-amber shrink-0 mt-0.5" strokeWidth={1.75} />
-                <p className="text-sm text-accent-800">{plan === 'FREE' ? tr('Vous avez utilisé tous vos crédits ce mois-ci — abonnez-vous pour continuer à générer des rendus.') : tr('Vous avez utilisé tous vos crédits : rechargez, ou passez à une formule supérieure.')}</p>
+                <p className="text-sm text-accent-800">{plan === 'FREE' ? tr('Vous avez utilisé tous vos crédits offerts : choisissez un forfait ou un pack pour continuer.') : tr('Vous avez utilisé tous vos crédits : rechargez, ou passez à une formule supérieure.')}</p>
               </div>
             )}
             <h2 id="changer-de-plan" tabIndex={-1} className="font-display font-bold text-lg text-as-ink mb-3 outline-none">{tr('Changer de plan')}</h2>

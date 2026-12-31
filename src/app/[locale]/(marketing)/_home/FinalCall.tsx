@@ -18,7 +18,7 @@ export async function FinalCall({ freeRenders }: { freeRenders: number }) {
           {tr('Votre prochaine annonce, en showroom.')}
         </h2>
         <p className="mx-auto mt-6 max-w-[34em] text-base text-as-cream/90 md:text-xl">
-          {fr(tr('{0} rendus offerts chaque mois, sans carte bancaire. Votre premier rendu dès l’inscription.', [freeRenders]))}
+          {fr(tr('{0} rendus offerts, sans carte bancaire. Votre premier rendu dès l’inscription.', [freeRenders]))}
         </p>
         {/* The photo of a car dropped right here opens in the editor once the account exists. */}
         <HeroPhotoDrop className="mx-auto mt-8 max-w-[34rem]" />

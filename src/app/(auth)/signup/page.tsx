@@ -57,8 +57,8 @@ function SignUpForm() {
 
   const benefits = [
     freeCredits
-      ? tr('{0} crédit{1} offert{2} chaque mois, sans carte bancaire', [freeCredits, freeCredits === 1 ? '' : 's', freeCredits === 1 ? '' : 's'])
-      : tr('Des crédits offerts chaque mois, sans carte bancaire'),
+      ? tr('{0} crédit{1} offert{2} à l’inscription, sans carte bancaire', [freeCredits, freeCredits === 1 ? '' : 's', freeCredits === 1 ? '' : 's'])
+      : tr('Des crédits offerts à l’inscription, sans carte bancaire'),
     tr('Votre premier rendu dès l’inscription'),
     tr('Sans engagement, résiliable à tout moment'),
   ]

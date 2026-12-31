@@ -178,7 +178,7 @@ export default function AdminPricingPage() {
                 </tr>
               </thead>
               <tbody>
-                <ConfigRow label="Découverte (gratuit)" priceField={null} creditsField="freeCredits" config={config} onChange={updateConfigField} />
+                <ConfigRow label="Découverte (gratuit, une seule fois à l’inscription)" priceField={null} creditsField="freeCredits" config={config} onChange={updateConfigField} />
                 <ConfigRow label="Essentiel" priceField="essentialPrice" creditsField="essentialCredits" config={config} onChange={updateConfigField} />
                 <ConfigRow label="Pro" priceField="proPrice" creditsField="proCredits" config={config} onChange={updateConfigField} />
                 <ConfigRow label="Business" priceField="businessPrice" creditsField="businessCredits" config={config} onChange={updateConfigField} />

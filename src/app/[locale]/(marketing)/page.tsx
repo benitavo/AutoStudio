@@ -78,7 +78,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         <div className="page-container">
           <h2 id="tarifs-title" className={cn(H2_HOME, 'max-w-[12em] text-as-ink')}>{tr('Des prix affichés, sans engagement.')}</h2>
           <p className={cn('mt-4 max-w-[38em] text-base md:text-xl', SOFT)}>
-            {tr('Commencez avec {0} rendus offerts chaque mois. Passez à un abonnement quand vos annonces le demandent, résiliable à tout moment.', [freeRenders])}
+            {tr('Commencez avec {0} rendus offerts à l’inscription. Passez à un abonnement quand vos annonces le demandent, résiliable à tout moment.', [freeRenders])}
           </p>
           <div className="mt-12">
             <PricingPlans plans={plans} renderCost={renderCost} location="home_pricing" />

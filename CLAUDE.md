@@ -257,6 +257,10 @@ y redirige.
 - Crédits portés par le **Workspace** : `monthlyCredits` (dépensés d'abord) + `bonusCredits`
   (packs). Tout mouvement passe par `credits.ts` ou `fulfillment.ts` et crée une `CreditTransaction`.
 - Coûts et allocations dans `AiFeature` et `PricingConfig` (page admin) : jamais en dur.
+- Offre gratuite (31/12/2026) : `PricingConfig.freeCredits` (10) donnés une seule fois, à l'inscription
+  (`trialCredits`, `provisionWorkspace`), jamais renouvelés (plus de tâche mensuelle) ; de quoi essayer
+  la vidéo de présentation. Un abonnement terminé repasse en gratuit sans eux (`monthlyCreditsForPlan`
+  rend 0 pour `FREE`) : le client garde ses crédits achetés.
 - Prix « par voiture » du site (cartes, packs, comparatif, FAQ) : calculé sur 5 photos par voiture
   (`PHOTOS_PER_CAR`, `pricePerCar`, `plan-price.ts`), forfait entièrement utilisé.
 - Avis : `reviews.ts`. Un client écrit le sien dans `/app/review` (demandé par e-mail après 3 rendus),

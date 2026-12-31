@@ -112,7 +112,8 @@ async function periodIsPaid(subscription: Stripe.Subscription): Promise<boolean>
 }
 
 /**
- * The end of a workspace's subscription: back to the free plan and its credits, those bought kept.
+ * The end of a workspace's subscription: back to the free plan, whose trial credits are not given
+ * again (monthly credits to 0), those bought kept.
  * Its new balance; null when the workspace is on another subscription, or already back.
  */
 export async function endSubscription(workspaceId: string, subscriptionId: string): Promise<CreditBalance | null> {

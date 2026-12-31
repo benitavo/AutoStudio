@@ -92,7 +92,9 @@ export function PricingPlans({
                 )}
               </div>
               <p className="mt-3 text-sm font-semibold text-as-ink">
-                {shownAt.interval === 'year'
+                {plan.price === 0
+                  ? tr('{0} rendu{1} offert{2} une seule fois', [renders, renders > 1 ? 's' : '', renders > 1 ? 's' : ''])
+                  : shownAt.interval === 'year'
                   ? tr('{0} rendus par an, donnés en une fois', [renders])
                   : tr('{0} rendu{1} par mois', [renders, renders > 1 ? 's' : ''])}
                 {perRender > 0 && <span className="font-normal text-as-muted">{tr(', soit {0} la photo', [money(Math.round(perRender * 100) / 100)])}</span>}

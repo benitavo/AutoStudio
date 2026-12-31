@@ -551,7 +551,7 @@ model CreditTransaction {
 model PricingConfig {
   id               String   @id @default("global")
 
-  freeCredits      Int      @default(3) // FREE plan's monthly allotment, reset by /api/cron/reset-free-credits
+  freeCredits      Int      @default(10) // trial credits, granted once at sign-up and never renewed
 
   essentialPrice   Int      @default(39)
   essentialCredits Int      @default(50)

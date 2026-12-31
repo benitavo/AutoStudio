@@ -145,7 +145,7 @@ export default async function FeaturesPage({ params }: { params: Params }) {
 
       <CtaBand
         title={tr('On change le décor, pas la voiture.')}
-        body={tr('{0} rendus offerts chaque mois, sans carte bancaire.', [freeRenders])}
+        body={tr('{0} rendus offerts à l’inscription, sans carte bancaire.', [freeRenders])}
         location="features_final"
       />
     </>

@@ -202,7 +202,7 @@ Wenn Sie ein Bild veröffentlichen, ergänzen Sie im Inserat: „Hintergrund mit
 
 Jede KI-Aktion verbraucht Credits: 1 pro Bild, 1 pro Retusche, 1 pro Videoformat des Marketing-Kits. Das Präsentationsvideo braucht mehr; seine Kosten stehen vor dem Start auf der Schaltfläche und auf der Seite [Preise](/de/pricing).
 
-- der Tarif **Entdecken** bietet jeden Monat einige Gratis-Credits, ohne Kreditkarte;
+- der Tarif **Entdecken** bietet einmalig bei der Anmeldung Gratis-Credits, ohne Kreditkarte: genug für einige Bilder und ein Präsentationsvideo;
 - die Abonnements erneuern jeden Monat ein Credit-Volumen; bei jährlicher Zahlung erhalten Sie die Credits für zwölf Monate auf einmal. Nicht genutzte Credits werden bei der Verlängerung nicht übertragen;
 - **Credit-Pakete** kaufen Sie einmalig, sie kommen zu Ihrem Guthaben hinzu;
 - zuerst werden die Credits des Tarifs verbraucht, danach die der Pakete.

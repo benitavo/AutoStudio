@@ -107,7 +107,9 @@ export async function getPublicPricing(): Promise<{
     ...META[id],
     ...(id === 'FREE' && videoNeedsPaidCredits
       ? { features: [...META.FREE.features, { text: trKey('Vidéo de présentation ({0} crédits) : avec un pack ou un forfait'), args: [presentationCost!], notIncluded: true }] }
-      : {}),
+      : id === 'FREE' && presentationCost != null
+        ? { features: [...META.FREE.features, { text: trKey('De quoi essayer la vidéo de présentation') }] }
+        : {}),
     ...(promo && promo.plan === id ? { promoPrice: promo.discountedPrice, promoLabel: promo.label } : {}),
   }))
   return {

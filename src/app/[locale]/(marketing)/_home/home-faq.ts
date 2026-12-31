@@ -48,8 +48,9 @@ export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost
     },
     {
       q: tr("L'essai gratuit, c'est vraiment gratuit ?"),
-      a: tr("Oui : l'offre Découverte donne {0} chaque mois, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)])
-        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}` : ''),
+      a: tr("Oui : l'offre Découverte donne {0} une seule fois, à l’inscription, sans carte bancaire. Le premier rendu se fait dès l'inscription ; les suivants après la confirmation de votre adresse email.", [credits(freeCredits)])
+        + (videoNeedsPaidCredits ? ` ${tr('Une vidéo de présentation coûte {0} : il faut un pack ou un forfait.', [credits(presentationCost!)])}`
+          : presentationCost != null ? ` ${tr('De quoi faire quelques rendus et essayer la vidéo de présentation ({0}).', [credits(presentationCost)])}` : ''),
     },
     {
       q: tr('Puis-je arrêter quand je veux ?'),

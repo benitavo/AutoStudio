@@ -1,22 +1,19 @@
 import { Prisma } from '@/generated/prisma/client'
 import { db } from '@/lib/db'
-import { getPricingConfig, monthlyCreditsForPlan } from '@/lib/pricing'
+import { getPricingConfig, trialCredits } from '@/lib/pricing'
 
 // Every account owns a FREE workspace from the start: credits, photos and the brand kit hang
 // off it. Created at sign-up (password or Google), and by the app shell for an account that
 // somehow has none, so a user without a workspace never gets stuck bouncing between pages.
 //
-// FREE plan: the same "monthly allotment" model as paid plans. There's no Stripe subscription
-// to key a renewal off, so renewalDate is set here and /api/cron/reset-free-credits resets it
-// (and monthlyCredits) once it's due.
+// FREE plan: the trial credits, granted once here and never renewed (pricing.ts, trialCredits),
+// hence no renewalDate.
 export async function provisionWorkspace(
   userId: string,
   name: string,
   client: Prisma.TransactionClient = db,
 ): Promise<{ workspaceId: string; freeCredits: number }> {
-  const freeCredits = monthlyCreditsForPlan(await getPricingConfig(), 'FREE')
-  const renewalDate = new Date()
-  renewalDate.setMonth(renewalDate.getMonth() + 1)
+  const freeCredits = trialCredits(await getPricingConfig())
   const slug = `ws-${userId}`
 
   try {
@@ -26,7 +23,6 @@ export async function provisionWorkspace(
         slug,
         plan:           'FREE',
         monthlyCredits: freeCredits,
-        renewalDate,
         members: { create: { userId, role: 'OWNER' } },
       },
       select: { id: true },

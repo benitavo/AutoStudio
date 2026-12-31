@@ -54,13 +54,14 @@ export async function listAiFeatures(): Promise<AiFeature[]> {
   return db.aiFeature.findMany({ orderBy: { key: 'asc' } })
 }
 
-// Monthly recurring allotment for a plan, including FREE (PricingConfig.freeCredits, 3 by default).
-// Paid plans reset via the Stripe renewal webhook; FREE has no subscription to key off, so
-// it's reset by the /api/cron/reset-free-credits job instead — see that route for the cadence.
+// Recurring allotment of a plan, reset by the Stripe renewal webhook. FREE has none: its trial
+// credits (trialCredits below) are granted once, at sign-up, and never come back, so a dealer
+// whose subscription ends keeps the credits he bought and nothing more (Benoit, 2026-12-31:
+// 10 credits once, enough for a few renders and a presentation video, instead of 3 a month).
 export function monthlyCreditsForPlan(config: PricingConfig, plan: Plan): number {
   switch (plan) {
     case 'FREE':
-      return config.freeCredits
+      return 0
     case 'MINI':
       return config.miniCredits // granted twelve at a time: Mini is yearly only
     case 'ESSENTIAL':
@@ -72,6 +73,11 @@ export function monthlyCreditsForPlan(config: PricingConfig, plan: Plan): number
     case 'ENTERPRISE':
       return config.businessCredits // custom tier: real allotment is set per-workspace by an admin
   }
+}
+
+// The credits a new account receives, once (PricingConfig.freeCredits).
+export function trialCredits(config: PricingConfig): number {
+  return config.freeCredits
 }
 
 // What one Stripe subscription receives each billing period: the plan's monthly allotment, or

@@ -298,23 +298,6 @@ export async function sendPasswordResetEmail(to: string, resetLink: string) {
   })
 }
 
-// ── 5. The free plan's credits renewed ───────────────────────────────────────
-// Free plan only: a paid renewal has its own receipt.
-
-export async function sendCreditsResetEmail(to: string, opts: { credits: number; name?: string }, locale: Locale) {
-  const tr = await getTr(locale)
-  return sendLetter(to, tr, {
-    marketing: true,
-    subject: tr('Vos {0} crédits du mois sont disponibles', [opts.credits]),
-    name: opts.name,
-    body: [
-      tr('Vos crédits gratuits du mois viennent d’être renouvelés.'),
-      tr('Profitez-en pour mettre en valeur une nouvelle voiture, ou pour essayer un autre décor.'),
-    ],
-    button: { url: CREATE_URL, label: tr('Créer un rendu') },
-  })
-}
-
 // ── 6. Quiet for two weeks ───────────────────────────────────────────────────
 // Once per account (User.reactivationSentAt), and only with credits left to use.
 
@@ -357,7 +340,7 @@ export async function sendCreditsExhaustedEmail(to: string, opts: { name?: strin
     name: opts.name,
     body: [opts.paying
       ? tr('Vous avez utilisé les crédits de votre formule. Rechargez, ou passez à la formule supérieure.')
-      : tr('Vous avez utilisé vos crédits gratuits du mois. Avec un abonnement, vous continuez tout de suite, sans engagement.')],
+      : tr('Vous avez utilisé vos crédits offerts. Avec un forfait sans engagement ou un pack, vous continuez tout de suite.')],
     button: opts.paying
       ? { url: `${SITE_URL}/app/billing?topup=1`, label: tr('Recharger mes crédits') }
       : { url: `${SITE_URL}/app/billing?upgrade=1`, label: tr('Voir les formules') },

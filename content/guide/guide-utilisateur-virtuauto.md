@@ -202,7 +202,7 @@ Lorsque vous publiez un rendu, ajoutez à l'annonce : « Décor généré par IA
 
 Chaque action IA consomme des crédits : 1 par rendu, 1 par retouche, 1 par format vidéo du kit marketing. La vidéo de présentation en demande plus ; son coût s'affiche avant de lancer, et il est sur la page [Tarifs](/pricing).
 
-- l'offre **Découverte** donne quelques crédits gratuits chaque mois, sans carte bancaire ;
+- l'offre **Découverte** donne des crédits gratuits une seule fois, à l'inscription, sans carte bancaire : de quoi faire quelques rendus et une vidéo de présentation ;
 - les abonnements renouvellent un volume de crédits chaque mois ; payés à l'année, ils donnent ceux des douze mois en une fois. Les crédits non utilisés ne sont pas reportés au renouvellement ;
 - les **packs de crédits** s'achètent ponctuellement et s'ajoutent à votre solde ;
 - les crédits du forfait sont consommés en premier, ceux des packs ensuite.
