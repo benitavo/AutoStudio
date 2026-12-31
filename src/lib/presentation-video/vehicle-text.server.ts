@@ -115,7 +115,7 @@ ${JSON.stringify(vehicle)}
 Answer in JSON:
 - known: false if you do not know this model as sold that year, in Europe or anywhere else.
 - cover: the words written on the video's cover, in ${LANGUAGE[locale]}: ${COVER_IDEA_CHARS} characters at most, two to five words with the model's name among them, that make one want to press play. No figure except one that is part of the model's name, no price, no superlative, no promise, no full stop. Never the word "new": the car is second-hand.
-- pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${style === 'social' ? '' : `${Math.round(budget * 0.75)} to `}${budget} characters each, spaces included, unless said otherwise. Use that room: one plain fact, then what it looks like or what it is for, in the same sentence. Never pad with empty words to reach it:
+- pictures: exactly ${pictures.length} entries, one per picture in the same order, each holding its sentences in ${LANGUAGE[locale]}, ${style === 'social' ? '' : `about ${Math.round(budget * 0.85)} characters each, `}${budget} characters at most, unless said otherwise. A sentence joins one plain fact to what it looks like or what it is for, when that comes naturally:
 ${plan}
 
 Rules:
@@ -127,6 +127,7 @@ Rules:
 - Look at the picture before naming a finish or a material: chrome, carbon, leather, aluminium, LED only when it is unmistakable there. A black grille is not chrome.
 - About this particular car (mileage, condition, history, options, price, warranty), say only what the data gives in "mileage" and "highlights". Never name its colour.
 - No superlative, no promise, no exclamation mark, no emoji. Never name or imitate an existing programme or presenter.
+- Each sentence is whole and correct, as a native speaker would say it: every verb has its object, nothing is cut short nor added to reach a length. A shorter good sentence is better than one that falls exactly on the count.
 - Each sentence stands on its own and ends with a full stop. Two sentences in a row never start the same way. It has to sound natural when read aloud: no brackets, no slashes, no codes.${[STYLE_RULE[style], BUSINESS_RULE[business]].filter(Boolean).map(rule => `\n- ${rule}`).join('')}`
 }
 
