@@ -204,7 +204,7 @@ async function drawSheet(face: opentype.Font, sheet: Sheet, brand: Brand | null,
     parts.push(`<path d="${face.getPath(text, area.x + area.width - face.getAdvanceWidth(text, size), contactY + size * 0.8, size).toPathData(2)}" fill="${CREAM}"/>`)
   }
   const veil = side
-    ? `<linearGradient id="v" x1="0" x2="1"><stop offset=".25" stop-color="${INK}" stop-opacity=".8"/><stop offset=".66" stop-color="${INK}" stop-opacity="0"/></linearGradient>`
+    ? `<linearGradient id="v" x1="0" x2="1"><stop offset="0" stop-color="${INK}" stop-opacity=".84"/><stop offset=".3" stop-color="${INK}" stop-opacity=".74"/><stop offset=".45" stop-color="${INK}" stop-opacity=".56"/><stop offset=".62" stop-color="${INK}" stop-opacity=".2"/><stop offset=".8" stop-color="${INK}" stop-opacity="0"/></linearGradient>`
     : `<linearGradient id="v" x1="0" x2="0" y1="0" y2="1"><stop offset="${n((area.y - 190) / frame.height)}" stop-color="${INK}" stop-opacity="0"/><stop offset="${n((area.y + 20) / frame.height)}" stop-color="${INK}" stop-opacity=".74"/><stop offset="1" stop-color="${INK}" stop-opacity=".8"/></linearGradient>`
   const png = await sharp(svgOf(frame.width, frame.height, `${veil}<rect width="100%" height="100%" fill="url(#v)"/>${parts.join('')}`)).composite(layers).png().toBuffer()
   return { png, width: frame.width, height: frame.height }
