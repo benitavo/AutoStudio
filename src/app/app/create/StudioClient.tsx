@@ -260,6 +260,11 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   const total = waiting.cost + filmDue
   const coverTitle = cover.title ?? (cover.idea?.model === vehicle.model ? cover.idea.text : null) ?? (hasVehicle ? `${vehicle.make} ${vehicle.model}`.slice(0, MAX_COVER_CHARS) : '')
   const language = choices.language ?? tr.locale
+  // Written in one language, then another chosen: the sentences are written again before the film,
+  // which was read in French over a Portuguese choice (31/12/2026). A sentence typed since counts as
+  // the dealer's own, in the language he chose.
+  const [writtenIn, setWrittenIn] = useState<string | null>(null)
+  const otherLanguage = film && withText && writtenIn !== null && writtenIn !== language
   const unfold = (id: string) => setOpened(prev => (prev.has(id) ? prev : new Set(prev).add(id)))
   const refreshCredits = async () => {
     if (credits === null) return
@@ -435,6 +440,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
       else if (!res.ok || !Array.isArray(data?.lines)) setTextError(tr(data?.error ?? 'Le texte n’a pas pu être généré. Réessayez, ou écrivez le vôtre.'))
       else {
         const written = data.lines as unknown[]
+        if (only === undefined) setWrittenIn(language)
         if (typeof data.cover === 'string' && data.cover) { const text = data.cover; setCover(prev => ({ ...prev, idea: { model: vehicle.model, text } })) }
         setLines(prev => prev.map((l, i) => (only !== undefined && only !== i ? l : { ...l, text: typeof written[i] === 'string' ? written[i] as string : '' })))
         return true
@@ -516,8 +522,8 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
   }
 
   // Each part of the work starts from what the one before it left on the page.
-  const now = useRef({ film, wordsDue, writeText, create })
-  useEffect(() => { now.current = { film, wordsDue, writeText, create } })
+  const now = useRef({ film, wordsDue: wordsDue || otherLanguage, writeText, create })
+  useEffect(() => { now.current = { film, wordsDue: wordsDue || otherLanguage, writeText, create } })
   /** The one button: the photos, the texts not written yet, then the film. It stops at what fails. */
   const run = async () => {
     if (stage || creating || preparing) return
@@ -528,7 +534,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     // All of it is asked of the balance first: photos paid for a film that cannot follow help nobody.
     if (credits !== null && credits < total) { setShort({ available: credits, required: total }, true); return }
     const drawn = () => new Promise(done => window.setTimeout(done, 60))
-    const steps: Step[] = [...(waiting.count ? ['photos' as const] : []), ...(wordsDue ? ['words' as const] : []), ...(coverDue ? ['cover' as const] : []), ...(film ? ['film' as const] : [])]
+    const steps: Step[] = [...(waiting.count ? ['photos' as const] : []), ...(wordsDue || otherLanguage ? ['words' as const] : []), ...(coverDue ? ['cover' as const] : []), ...(film ? ['film' as const] : [])]
     setJob({ steps, photos: waiting.count, from: Date.now() })
     window.setTimeout(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
     try {
@@ -823,7 +829,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
                 <li key={l.photoId} className="flex gap-3">
                   <Thumb url={photoOf(l.photoId)!.url} className="h-[4.5rem] w-24 shrink-0 rounded-lg" />
                   <div className="min-w-0 flex-1">
-                    <textarea rows={2} value={l.text} maxLength={MAX_LINE_CHARS} onFocus={() => setCurrent(i)} onChange={e => change(i, { text: e.target.value })} aria-label={tr('Phrase de l’image {0}', [i + 1])} aria-invalid={long} placeholder={tr('La phrase dite sur cette image.')} className={cn(FIELD, 'h-auto py-2 leading-snug', long && 'border-rose-400')} />
+                    <textarea rows={2} value={l.text} maxLength={MAX_LINE_CHARS} onFocus={() => setCurrent(i)} onChange={e => { change(i, { text: e.target.value }); if (writtenIn) setWrittenIn(language) }} aria-label={tr('Phrase de l’image {0}', [i + 1])} aria-invalid={long} placeholder={tr('La phrase dite sur cette image.')} className={cn(FIELD, 'h-auto py-2 leading-snug', long && 'border-rose-400')} />
                     {long && <p className="mt-1 text-xs font-semibold text-rose-700">{tr('Phrase trop longue : {0} caractères au plus.', [MAX_SENTENCE_CHARS])}</p>}
                     {l.text.trim() && <button type="button" disabled={writing || !hasVehicle} onClick={() => void writeText(i)} className="mt-1 min-h-8 text-xs font-medium text-as-amber hover:text-as-ink disabled:opacity-50">{tr('Proposer une autre phrase')}</button>}
                   </div>
