@@ -1,6 +1,7 @@
 import { interiorShotOfFileName, isInteriorFileName, outsideOfFileName, viewOfFileName } from '@/lib/car-view'
 import { decorName } from '@/lib/carBackgrounds'
 import type { SourcePhoto } from '../video/VideoClient'
+import type { VideoFormat } from '@/lib/presentation-video/plan'
 import { isVideoView } from '@/lib/presentation-video/scenario'
 import { newRenderId, requestRender } from '@/lib/render-request'
 import { prepareImageForUpload, splitDataUrl } from '@/lib/upload-image'
@@ -11,7 +12,7 @@ import { prepareImageForUpload, splitDataUrl } from '@/lib/upload-image'
 /** The place of a photo kept with its own background (api/photos/interior, OUTSIDE_LABEL). */
 export const OWN_PLACE = 'Photo d’origine'
 
-export interface Decor { slug: string; custom: string | null; logo: string | null; /** The decor behind the glass of the photos of the inside, a credit each. */ inside?: boolean }
+export interface Decor { slug: string; custom: string | null; logo: string | null; /** The decor behind the glass of the photos of the inside, a credit each. */ inside?: boolean; /** The film's shape, when there is one: the car is rendered in it. */ frame?: VideoFormat }
 
 /** Whether a photo is put in the decor, and paid for, or kept as it is. */
 export const rendered = (file: File, decor: Decor) => !isInteriorFileName(file.name) || (!!decor.inside && !!outsideOfFileName(file.name))
@@ -39,7 +40,7 @@ async function keep(file: File, workspaceId: string, vehicleId: string | undefin
 interface SwapResult { photoId?: string; enhancedUrl?: string; view?: string; error?: string; code?: string; reason?: string; available?: number; required?: number }
 
 async function render(file: File, decor: Decor, workspaceId: string, vehicleId: string | undefined): Promise<Added> {
-  const settings = JSON.stringify([decor.slug, decor.custom?.length, decor.logo, decor.inside])
+  const settings = JSON.stringify([decor.slug, decor.custom?.length, decor.logo, decor.inside, decor.frame])
   const known = lost.get(file)
   const renderId = known?.settings === settings ? known.id : newRenderId()
   lost.set(file, { id: renderId, settings })
@@ -50,7 +51,7 @@ async function render(file: File, decor: Decor, workspaceId: string, vehicleId: 
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         images: [{ base64, mimeType, view: viewOfFileName(file.name), renderId, outside: outsideOfFileName(file.name), shot: interiorShotOfFileName(file.name) }],
-        decorInside: !!decor.inside,
+        decorInside: !!decor.inside, frame: decor.frame,
         backgroundSlug: decor.slug, workspaceId, vehicleId,
         ...(decor.slug === 'custom' && decor.custom ? { customBackground: splitDataUrl(decor.custom) } : {}),
         ...(decor.logo ? { logo: { corner: decor.logo } } : {}),

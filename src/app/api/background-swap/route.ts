@@ -7,6 +7,9 @@ import { CAR_BACKGROUNDS, isModelledRoom } from '@/lib/carBackgrounds'
 import { loadBackgroundReference, loadFlatDecor } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
 import { INTERIOR_SHOTS } from '@/lib/guided-shots'
+import { FILM_RATIO, toFilmFrame } from '@/lib/film-frame.server'
+import { readCarBox } from '@/lib/presentation-video/car-box.server'
+import type { VideoFormat } from '@/lib/presentation-video/plan'
 import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { CABIN_CHANGED, swapOutsideChecked } from '@/lib/cabin-check.server'
@@ -114,7 +117,7 @@ export async function POST(req: NextRequest) {
   const userId = session.user.id
 
   const body = (await req.json().catch(() => null)) ?? {}
-  const { images, backgroundSlug, workspaceId, characteristics, customBackground, logo, decorInside, vehicleId: askedVehicle } = body as {
+  const { images, backgroundSlug, workspaceId, characteristics, customBackground, logo, decorInside, frame: askedFrame, vehicleId: askedVehicle } = body as {
     images: ImagePayload[]
     backgroundSlug: string
     workspaceId: string
@@ -123,10 +126,13 @@ export async function POST(req: NextRequest) {
     logo?: { corner?: string }
     /** Photos of the inside get the decor behind their glass; otherwise they are set aside, free. */
     decorInside?: boolean
+    /** The film these photos are for: the outside is rendered in its shape. */
+    frame?: string
     /** The car of the stock these photos are of. */
     vehicleId?: string
   }
   const isCustom = backgroundSlug === CUSTOM_BACKGROUND
+  const frame = typeof askedFrame === 'string' && Object.hasOwn(FILM_RATIO, askedFrame) ? askedFrame as VideoFormat : null
 
   if (!Array.isArray(images) || images.length === 0 || images.length > MAX_PHOTOS) {
     return NextResponse.json({ error: `Envoyez entre 1 et ${MAX_PHOTOS} photos.` }, { status: 400 })
@@ -258,6 +264,8 @@ export async function POST(req: NextRequest) {
     // A seamless studio has no wall to park the car square to: its prompt leaves walls out.
     const room = CAR_BACKGROUNDS.find(b => b.slug === backgroundSlug)?.seamless ? 'seamless' : 'walls'
 
+    // Where the car is, to lay it in the film's frame.
+    const carBox = frame && !inside ? readCarBox(apiKey, Buffer.from(image.base64, 'base64')) : null
     // Which way the camera looks in the cabin, measured while the credit is taken.
     const poseReading = inside && reference ? readCabinPose(apiKey, Buffer.from(image.base64, 'base64')) : null
 
@@ -319,7 +327,7 @@ export async function POST(req: NextRequest) {
 
       const left = WATCHDOG_MS - (Date.now() - requestStart)
       const size = await photoSize(image.base64)
-      const aspectRatio: AspectRatio | undefined = size && nearestAspectRatio(size.width, size.height)
+      const aspectRatio: AspectRatio | undefined = frame && !inside ? FILM_RATIO[frame] : size && nearestAspectRatio(size.width, size.height)
       // A logo on the wall hangs in the room before the model sees it, so that the car, the light and
       // the shadows fall right; a corner logo is added at the end.
       const wallLogo = logoUrl && logoShown && logoPlace === 'wall' ? await loadLogo(logoUrl) : null
@@ -334,7 +342,9 @@ export async function POST(req: NextRequest) {
           // The dealer's own picture has one side only: just its horizon at the height of the windows.
           ? { base64: (await frameOutside(Buffer.from(background.base64, 'base64'), size, photoCheck.band)).toString('base64'), mimeType: 'image/jpeg' }
           : background
-      const photoSent = { data: image.base64, mimeType: image.mimeType }
+      const photoSent = frame && !inside
+        ? { data: (await toFilmFrame(Buffer.from(image.base64, 'base64'), await carBox, frame)).toString('base64'), mimeType: 'image/jpeg' }
+        : { data: image.base64, mimeType: image.mimeType }
       const decorSent = { data: roomSent.base64, mimeType: roomSent.mimeType }
       const callOptions = { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) }
       const [swapped, originalUrl] = await Promise.all([
@@ -346,6 +356,7 @@ export async function POST(req: NextRequest) {
           callOptions,
           room,
           wallLogo ? { image: { data: (await logoPicture(wallLogo)).toString('base64'), mimeType: 'image/png' }, kind: reference ? 'sign' : 'add' } : undefined,
+          !!frame,
         ),
         uploadBase64WithFallback(image.base64, image.mimeType, `original-${photo.id}.jpg`),
       ])
@@ -354,7 +365,7 @@ export async function POST(req: NextRequest) {
       // The photographed car put back over Gemini's redraw (badges, wheels, plate), when the
       // GPU service is configured; otherwise, or on any refusal, the render as drawn.
       const drawn = { data: Buffer.from(swapped.base64, 'base64'), mimeType: swapped.mimeType }
-      const protection: VehicleProtectionResult = inside ? { image: drawn.data, mimeType: drawn.mimeType, protected: false, skipped: 'interior' } : await protectVehicle(
+      const protection: VehicleProtectionResult = inside || frame ? { image: drawn.data, mimeType: drawn.mimeType, protected: false, skipped: inside ? 'interior' : 'film_frame' } : await protectVehicle(
         Buffer.from(image.base64, 'base64'),
         drawn,
         { mimeType: image.mimeType, requests: characteristics, remainingMs: WATCHDOG_MS - (Date.now() - requestStart) - STORE_MARGIN_MS },
@@ -389,6 +400,7 @@ export async function POST(req: NextRequest) {
             logoCorner: logoShown ? logoPlace : null,
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,
+            filmFrame: inside ? null : frame,
             characteristics: characteristics?.trim() || null,
             vehicleProtection: protection.protected
               ? { protected: true, ...(protection.diagnostics ? { diagnostics: protection.diagnostics } : {}) }

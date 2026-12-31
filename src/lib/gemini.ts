@@ -221,9 +221,11 @@ export async function swapBackground(
   opts: ImageCallOptions = {},
   room: RoomKind = 'walls',
   wallLogo?: { image: ImageInput; kind: WallLogo },
+  /** The car's photo was laid on a larger canvas, to be painted (film-frame.server.ts). */
+  canvas = false,
 ): Promise<StyledImage> {
   return callGeminiImage(apiKey, [
-    { text: buildBackgroundSwapPrompt(characteristics, room, wallLogo?.kind) },
+    { text: buildBackgroundSwapPrompt(characteristics, room, wallLogo?.kind, canvas) },
     imagePart(car), imagePart(background), ...(wallLogo ? [imagePart(wallLogo.image)] : []),
   ], opts)
 }

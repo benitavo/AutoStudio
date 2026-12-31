@@ -142,7 +142,9 @@ y redirige.
     sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
     Montage « plein écran » (`/app/create`, 30/12/2026, `template: 'signature'` de la même route,
     même prix ; le menu et la bibliothèque y mènent) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
-    `signature.server.ts` (dessin). La voiture remplit l'écran, ses bords prolongés jusqu'à un fond uni ;
+    `signature.server.ts` (dessin). L'image couvre tout le cadre, sans aplat ni bande (31/12/2026) : les photos faites pour un film sont
+    rendues à son format (`film-frame.server.ts`, champ `frame` de `api/background-swap`), les autres sont
+    coupées par le cadre et la caméra longe la voiture (`sweepOf`) ;
     une annotation suit un détail que le client a touché, puis la caméra s'en approche ; fiche finale de
     4 s avec prix, kilométrage, logo et téléphone, chaque champ vide absent. Même minutage et même voix
     que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Exemple :

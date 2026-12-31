@@ -27,7 +27,7 @@ export type VehicleProtectionSkip =
   | 'not_configured'
   | 'request_targets_vehicle'
   /** A photo of the inside: the service knows how to put back a car, not a cabin. */
-  | 'interior'
+  | 'interior' | 'film_frame'
   | 'no_time'
   | 'framing'
   | 'provider'
