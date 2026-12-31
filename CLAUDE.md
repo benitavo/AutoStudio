@@ -93,7 +93,7 @@ y redirige.
   Accueil en sections dans `_home/` ; en-tête, pied de page, comparateur avant/après, tarifs,
   FAQ partagés dans `src/components/site/` ; notes en italique, flèches et zone de
   dépôt de photo dans `src/components/croquis/` (charte « Croquis » reprise de Florelis le
-  14/12/2026). Logo « VirtuAuto. » (`src/components/Logo.tsx`, SVG, 28/12/2026). Règles
+  14/12/2026). Logo : symbole avant/après (31/12/2026, aussi l'icône de l'onglet, `src/app/icon.png`) suivi du nom « VirtuAuto. » en SVG (`src/components/Logo.tsx`, origine dans ASSETS.md). Règles
   visuelles : DESIGN.md ; origine des images : ASSETS.md (jamais d'avis, de logo client ni de
   chiffre inventé).
 - `scripts/marketing/` : images du site (`render.ts` avec registre et plafond de dépense Gemini,

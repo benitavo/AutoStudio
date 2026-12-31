@@ -225,7 +225,7 @@ export default function AppLayoutClient({
       {/* Sidebar */}
       <aside className="sticky top-0 hidden h-screen w-[210px] shrink-0 flex-col border-r border-as-line bg-white lg:flex">
         <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, site public')} className="flex items-center h-16 px-5 border-b border-as-line">
-          <Logo className="h-5" />
+          <Logo className="h-8" />
         </Link>
 
         <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-0.5">

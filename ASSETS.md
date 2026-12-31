@@ -74,7 +74,7 @@ Retirés parce que plus aucune page ne s'en servait :
 - les captures `howitworks-*`, `marketing/*` et `features/kit-marketing.webp` ;
 - l'ancien logo PNG.
 
-Le logo est maintenant un SVG (`src/components/site/Logo.tsx`). L'histoire de la scène 3D se
+Le logo (`src/components/Logo.tsx`) est le symbole « avant/après » (voiture mi-grise, mi-blanche dans un viseur ambre, 31/12/2026) suivi du nom « VirtuAuto. » en SVG. Le symbole a été fourni par le propriétaire (« Vorher-Nachher-App-Icon ») et découpé dans une capture d'écran à 735 px : `public/logo-virtuauto-icone.png` (icône entière), `public/logo-virtuauto-symbole.png` (recadré, coins arrondis, pour le logo et les e-mails), `src/app/icon.png`, `apple-icon.png` et `favicon.ico` (icône de l'onglet). Avec le fichier d'origine en plus grand, refaire ces cinq images. L'histoire de la scène 3D se
 trouve dans `docs/archive/`.
 
 ## Polices

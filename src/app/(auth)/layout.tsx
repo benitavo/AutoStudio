@@ -33,7 +33,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 items-center justify-between gap-4 border-b border-as-line px-6 lg:px-10">
           <Link href={localizedPath('/', tr.locale)} aria-label={tr('VirtuAuto, accueil')} className="inline-flex rounded-img">
-            <Logo className="h-5" />
+            <Logo className="h-8" />
           </Link>
           <LanguageSelect />
         </header>
