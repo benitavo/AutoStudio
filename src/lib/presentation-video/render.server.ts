@@ -141,7 +141,7 @@ export function cameraFilter(shot: PreparedShot, band: { width: number; height: 
     height: Math.min(shot.height, even(Math.max(band.height, Math.max(shot.from.height, shot.to.height) + 4))),
   }
   const finish = `crop=${band.width}:${band.height}:0:0`
-  if (view.width > shot.width * 0.92 && view.height > shot.height * 0.92) return `perspective=${corners(shot, band, frames)}:interpolation=cubic:sense=source:eval=frame,${finish}`
+  if (view.width > shot.width * 0.92 && view.height > shot.height * 0.92) return `perspective=${corners(shot, band, frames)}:interpolation=linear:sense=source:eval=frame,${finish}`
   // `crop` counts its frames from 0, `perspective` from 1.
   const done = (frame: string) => `(1-cos(PI*min(${frame}/${Math.max(1, frames - 1)},1)))/2`
   const move = (a: number, b: number, frame: string) => `(${n(a)}+${n(b - a)}*${done(frame)})`
@@ -152,7 +152,7 @@ export function cameraFilter(shot: PreparedShot, band: { width: number; height: 
   const width = move((shot.from.width * view.width) / band.width, (shot.to.width * view.width) / band.width, 'on')
   const height = move((shot.from.height * view.height) / band.height, (shot.to.height * view.height) / band.height, 'on')
   return `crop=${view.width}:${view.height}:x='${cut(shot.from.x, shot.to.x, roomX, '(n+1)')}':y='${cut(shot.from.y, shot.to.y, roomY, '(n+1)')}',`
-    + `perspective=x0='${left}':y0='${top}':x1='${left}+${width}':y1='${top}':x2='${left}':y2='${top}+${height}':x3='${left}+${width}':y3='${top}+${height}':interpolation=cubic:sense=source:eval=frame,${finish}`
+    + `perspective=x0='${left}':y0='${top}':x1='${left}+${width}':y1='${top}':x2='${left}':y2='${top}+${height}':x3='${left}+${width}':y3='${top}+${height}':interpolation=linear:sense=source:eval=frame,${finish}`
 }
 
 // ── Text ────────────────────────────────────────────────────────────────────

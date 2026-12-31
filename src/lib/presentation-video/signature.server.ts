@@ -222,6 +222,28 @@ function sheetWindow(zoom: number, middle: number, format: VideoRequest['format'
 /** The share of a move done at `t` seconds of the film, as ffmpeg reads it (plan.ts, ease). */
 const easing = (start: number, seconds: number) => `((1-cos(PI*clip((t-${n(start)})/${n(seconds)},0,1)))/2)`
 
+/** A still of the film: `chain` turns its file into frames at their time in the film, in seconds. */
+interface Layer { file: string; start: number; end: number; x: string; y: string; chain: string }
+
+/** The film between two frames, with only the stills seen in it. Times stay those of the whole film. */
+async function drawStretch(layers: Layer[], frame: { width: number; height: number }, from: number, to: number, closing: string, output: string, signal?: AbortSignal): Promise<void> {
+  const [a, b] = [from / FPS, to / FPS]
+  // A frame more on each side: `overlay` shows the last one at or before its time.
+  const seen = layers.filter(l => l.end > a && l.start < b)
+  const filters = [`color=c=0x${INK.slice(1)}:s=${frame.width}x${frame.height}:r=${FPS}:d=${n(b - a)},format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setpts=N+${from}[f0]`]
+  for (const [i, l] of seen.entries()) {
+    filters.push(`[${i}:v]${l.chain},trim=start=${n(Math.max(0, a - 1 / FPS))}:end=${n(b + 1 / FPS)}[l${i}]`)
+    filters.push(`[f${i}][l${i}]overlay=x='${l.x}':y='${l.y}':eof_action=pass[f${i + 1}]`)
+  }
+  filters.push(`[f${seen.length}]${closing}setpts=N[out]`)
+  await runFfmpeg([
+    ...seen.flatMap(l => ['-framerate', String(FPS), '-i', l.file]),
+    '-filter_complex', filters.join(';'), '-map', '[out]', '-frames:v', String(to - from), '-r', String(FPS),
+    '-c:v', 'libx264', '-preset', 'superfast', '-crf', '19', '-x264-params', 'aq-mode=3', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
+    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-video_track_timescale', '15360', output,
+  ], signal)
+}
+
 export async function renderSignatureVideo(request: SignatureRequest, signal?: AbortSignal): Promise<RenderedVideo> {
   const { format } = request
   const frame = VIDEO_FORMATS[format]
@@ -236,32 +258,28 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
 
   const dir = await mkdtemp(path.join(tmpdir(), 'signature-'))
   try {
-    const inputs: string[] = []
-    const filters: string[] = []
+    // Every still of the film, back to front, with the time it is on screen. They are drawn stretch
+    // by stretch below: all of them in one pass took more memory than the function has (31/12/2026,
+    // a film of 15 s killed in production).
+    const layers: Layer[] = []
+    const cuts: number[] = []
     const add = async (png: Buffer) => {
-      const file = path.join(dir, `${inputs.length}.png`)
+      const file = path.join(dir, `${layers.length}.png`)
       await writeFile(file, png)
-      return inputs.push(file) - 1
+      return file
     }
-    let film = 'ground'
-    let layer = 0
     /** Lays a still from `start` to `end`, at a place that may move with the time `t`. */
     const lay = async (image: Buffer, start: number, end: number, x: string, y: string, fadeIn = TEXT_FADE, fadeOut = TEXT_FADE) => {
       const frames = Math.max(2, Math.round((end - start) * FPS))
-      const label = `w${layer++}`
-      filters.push([
-        `[${await add(image)}:v]format=rgba,scale=out_color_matrix=bt709:out_range=tv,format=yuva420p`, `loop=loop=${frames - 1}:size=1:start=0`, `setpts=N/${FPS}/TB`,
+      layers.push({ file: await add(image), start, end: start + frames / FPS, x, y, chain: [
+        `format=rgba,scale=out_color_matrix=bt709:out_range=tv,format=yuva420p`, `loop=loop=${frames - 1}:size=1:start=0`, `setpts=N/${FPS}/TB`,
         ...(fadeIn ? [`fade=t=in:st=0:d=${n(fadeIn)}:alpha=1`] : []), ...(fadeOut ? [`fade=t=out:st=${n(frames / FPS - fadeOut)}:d=${n(fadeOut)}:alpha=1`] : []), `setpts=PTS+${n(start)}/TB`,
-      ].join(',') + `[${label}]`)
-      filters.push(`[${film}][${label}]overlay=x='${x}':y='${y}':eof_action=pass[${label}on]`)
-      film = `${label}on`
+      ].join(',') })
     }
     /** Words rise into place. */
     const rise = (y: number, start: number) => `${n(y)}+22*pow(1-clip((t-${n(start)})/0.55,0,1),3)`
-    filters.push(`color=c=0x${INK.slice(1)}:s=${frame.width}x${frame.height}:r=${FPS}:d=${n(timeline.seconds)},format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[ground]`)
 
     /** A take on screen; `soft` dissolves it into the one before. */
-    let shots = 0
     const film_ = async (plate: Plate, from: Window, to: Window, start: number, end: number, soft: boolean, shaded: boolean) => {
       const frames = Math.max(2, Math.round((end - start) * FPS))
       // The camera speaks in fractions of the frame; the plate may be wider.
@@ -269,21 +287,18 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
       const window = { y: (from.y + to.y) / 2, height: (from.height + to.height) / 2 }
       const image = shaded ? await sharp(plate.image).composite([{ input: shade(format, plate, window) }]).removeAlpha().png({ compressionLevel: 1 }).toBuffer() : plate.image
       const prepared = await prepareShot({ ...plate, image }, frame, { from: on(from), to: on(to), fills: true })
-      const label = `s${shots++}`
-      filters.push([
-        `[${await add(prepared.png)}:v]format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`, `loop=loop=${frames - 1}:size=1:start=0`, `setpts=N/${FPS}/TB`,
+      const file = await add(prepared.png)
+      const chain = [
+        'format=rgb24,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', `loop=loop=${frames - 1}:size=1:start=0`, `setpts=N/${FPS}/TB`,
         cameraFilter(prepared, frame, frames),
-      ].join(',') + `[${label}]`)
-      const put = (stream: string) => { filters.push(`[${film}][${stream}]overlay=x=0:y=0:eof_action=pass[${stream}on]`); film = `${stream}on` }
+      ].join(',')
+      const later = `setpts=PTS+${n(start)}/TB`
       // Only the dissolve is blended: the rest of the take, opaque, is laid at a fraction of the cost.
       const blended = soft ? Math.min(frames, Math.ceil(DISSOLVE * FPS)) : 0
-      const later = `setpts=PTS+${n(start)}/TB`
-      if (!blended) { filters.push(`[${label}]${later}[${label}a]`); put(`${label}a`); return }
-      filters.push(`[${label}]split[${label}x][${label}y]`,
-        `[${label}x]trim=end_frame=${blended},format=yuva420p,fade=t=in:st=0:d=${DISSOLVE}:alpha=1,${later}[${label}a]`,
-        `[${label}y]trim=start_frame=${blended},${later}[${label}b]`)
-      put(`${label}a`)
-      if (frames > blended) put(`${label}b`)
+      if (blended) layers.push({ file, start, end: start + blended / FPS, x: '0', y: '0', chain: `${chain},trim=end_frame=${blended},format=yuva420p,fade=t=in:st=0:d=${DISSOLVE}:alpha=1,${later}` })
+      if (frames > blended) layers.push({ file, start: start + blended / FPS, end: start + frames / FPS, x: '0', y: '0', chain: `${chain},${blended ? `trim=start_frame=${blended},` : ''}${later}` })
+      // A stretch begins once the take covers the frame: the one before is no longer needed.
+      if (start > 0) cuts.push(start + blended / FPS)
     }
 
     const words: (() => Promise<void>)[] = []
@@ -350,19 +365,27 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
         await film_(plate, sheetWindow(near, middle, format), sheetWindow(near * 1.05, middle, format), timeline.card - DISSOLVE / 2, timeline.seconds, true, false)
       }
       words.push(() => lay(drawing.png, timeline.card! - DISSOLVE / 2, timeline.seconds, '0', '0', DISSOLVE, 0))
-    } else words.push(async () => {
-      filters.push(`[${film}]fade=t=out:st=${n(timeline.seconds - 0.5)}:d=0.5:c=0x${INK.slice(1)}[ending]`)
-      film = 'ending'
-    })
+    }
     for (const word of words) await word()
 
-    const { args, label } = await soundOf(request, timeline, inputs.length, filters, dir, signal)
+    const total = Math.round(timeline.seconds * FPS)
+    const edges = [...new Set([0, ...cuts.map(cut => Math.ceil(cut * FPS - 1e-6)).filter(f => f > 0 && f < total - 1), total])].sort((a, b) => a - b)
+    const parts: string[] = []
+    for (let k = 0; k + 1 < edges.length; k++) {
+      signal?.throwIfAborted()
+      const part = path.join(dir, `part${k}.mp4`)
+      const closing = !sheet && k + 2 === edges.length ? `fade=t=out:st=${n(timeline.seconds - 0.5)}:d=0.5:c=0x${INK.slice(1)},` : ''
+      await drawStretch(layers, frame, edges[k], edges[k + 1], closing, part, signal)
+      parts.push(part)
+    }
+    const list = path.join(dir, 'parts.txt')
+    await writeFile(list, parts.map(part => `file '${part}'`).join('\n'))
+    const filters: string[] = []
+    const { args, label } = await soundOf(request, timeline, 1, filters, dir, signal)
     const output = path.join(dir, 'video.mp4')
     await runFfmpeg([
-      ...inputs.flatMap(file => ['-framerate', String(FPS), '-i', file]), ...args,
-      '-filter_complex', filters.join(';'), '-map', `[${film}]`, ...(label ? ['-map', label, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-r', String(FPS),
-      '-c:v', 'libx264', '-preset', 'superfast', '-crf', '19', '-x264-params', 'aq-mode=3', '-maxrate', '16M', '-bufsize', '32M', '-pix_fmt', 'yuv420p',
-      '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', output,
+      '-f', 'concat', '-safe', '0', '-i', list, ...args, ...(filters.length ? ['-filter_complex', filters.join(';')] : []), '-map', '0:v', '-c:v', 'copy',
+      ...(label ? ['-map', label, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000'] : []), '-t', n(timeline.seconds), '-movflags', '+faststart', output,
     ], signal)
     const still = path.join(dir, 'poster.png')
     if (!cover) await runFfmpeg(['-ss', '0.8', '-i', output, '-frames:v', '1', '-vf', 'scale=in_color_matrix=bt709,format=rgb24', still], signal)

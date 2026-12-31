@@ -147,7 +147,8 @@ y redirige.
     coupées par le cadre et la caméra longe la voiture (`sweepOf`) ;
     une annotation suit un détail que le client a touché, puis la caméra s'en approche ; fiche finale de
     4 s avec prix, kilométrage, logo et téléphone, chaque champ vide absent. Même minutage et même voix
-    que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Exemple :
+    que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Le film est dessiné plan par plan (`drawStretch`), puis les morceaux sont
+    mis bout à bout sans réencodage : en un seul passage, il dépassait la mémoire de la fonction (31/12/2026). Exemple :
     `scripts/marketing/signature_demo.ts`. 10 images : 82 s de calcul sur un cœur, 166 s pour 60 s de film.
     **Une seule entrée, « Créer »** (`src/app/app/create/`), où arrive toute connexion (`/app` y renvoie),
     pour les photos, la vidéo ou les deux, sur une seule page : `choices.ts` (objectif, activité,
