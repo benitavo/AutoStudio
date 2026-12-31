@@ -347,16 +347,24 @@ export async function renderSignatureVideo(request: SignatureRequest, signal?: A
         if (noteEnd - noteStart > 0.9) words.push(() => lay(note.png, noteStart, noteEnd, x, y, 0.25, 0.2))
       }
 
+      const captions: { screen: RenderedVideo['timeline']['screens'][number]; drawn: Drawn }[] = []
+      for (const screen of request.captions === false ? [] : timeline.screens.filter(s => s.line === i)) {
+        const caption = await drawCaption(face, screen.text, names, layout, ink)
+        if (caption) captions.push({ screen, drawn: caption })
+      }
       let top = layout.text.y
       if (i === 0 && request.car) {
         const opening = await drawOpening(face, request.car, layout, ink)
-        words.push(() => lay(opening.png, start, end - 0.1, String(layout.text.x), rise(layout.text.y, 0), 0.01))
-        top += opening.height + layout.size * 0.55
+        // The name and a sentence of two lines go up together rather than touch the foot of the frame.
+        const under = layout.size * 0.55
+        const tall = opening.height + (captions.length ? under + Math.max(...captions.map(c => c.drawn.height)) : 0)
+        top -= Math.max(0, tall - layout.text.height)
+        const at = top
+        words.push(() => lay(opening.png, start, end - 0.1, String(layout.text.x), rise(at, 0), 0.01))
+        top += opening.height + under
       }
-      for (const screenful of request.captions === false ? [] : timeline.screens.filter(s => s.line === i)) {
-        const caption = await drawCaption(face, screenful.text, names, layout, ink)
-        if (caption) words.push(() => lay(caption.png, screenful.start, screenful.end, String(layout.text.x), rise(top, screenful.start), screenful.start ? TEXT_FADE : 0.01))
-      }
+      const line = top
+      for (const { screen, drawn } of captions) words.push(() => lay(drawn.png, screen.start, screen.end, String(layout.text.x), rise(line, screen.start), screen.start ? TEXT_FADE : 0.01))
     }
     if (timeline.card !== null && sheet) {
       const drawing = await drawSheet(face, sheet, request.brand ?? null, format)
