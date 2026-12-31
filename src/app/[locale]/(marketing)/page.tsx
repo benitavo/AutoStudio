@@ -95,9 +95,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      {/* The named customers, in every language. Then the approved reviews, as their
-          authors wrote them. Neither shows anything while it has nothing real to show. */}
-      <CustomerStories items={CUSTOMER_STORIES} />
       <Testimonials items={forReader(testimonials, locale)} summary={summarize(testimonials)} />
 
       <section id="faq" aria-labelledby="faq-title" className={'py-14 md:py-16'}>
@@ -114,6 +111,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
       <GuidesTeaser />
       <FinalCall />
+      {/* The named customers, in every language, last on the page as asked (31/12/2026): nothing
+          while no customer has agreed in writing (src/lib/customer-stories.ts). */}
+      <CustomerStories items={CUSTOMER_STORIES} />
     </>
   )
 }
