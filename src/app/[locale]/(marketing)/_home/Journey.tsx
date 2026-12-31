@@ -61,10 +61,10 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
       ),
     },
     withVideo ? {
-      title: tr('Publiez la vidéo'),
+      title: tr('Publiez sur vos réseaux'),
       body: withVoice
-        ? tr('Montée, racontée par une voix, prête pour vos réseaux.')
-        : tr('Montée en musique, prête pour vos réseaux.'),
+        ? tr('La vidéo, racontée par une voix, prête pour Instagram, TikTok et Facebook.')
+        : tr('La vidéo, montée en musique, prête pour Instagram, TikTok et Facebook.'),
       picture: (
         <Picture
           src="/features/etape-video.webp"
@@ -90,7 +90,7 @@ export async function Journey({ withVideo, withVoice }: { withVideo: boolean; wi
         <div className="page-container grid grid-cols-1 items-center gap-x-14 gap-y-10 py-14 md:py-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 id="parcours-title" className={H2_HOME}>
-              {withVideo ? tr('Tout le parcours, du parking à la vidéo.') : tr('Tout le parcours, du parking à l’annonce.')}
+              {withVideo ? tr('Du parking à vos réseaux, en quelques minutes.') : tr('Du parking à vos annonces, en quelques minutes.')}
             </h2>
             <p className="mt-6 max-w-[32em] text-base text-as-cream/85 md:text-xl">
               {recap

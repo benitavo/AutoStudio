@@ -19,6 +19,7 @@ import { TrackedLink } from './_components/TrackedLink'
 import { Hero } from './_home/Hero'
 import { VideoGallery } from '@/components/site/VideoGallery'
 import { Journey } from './_home/Journey'
+import { VisibilitySells } from './_home/VisibilitySells'
 import { TwoExamples } from './_home/TwoExamples'
 import { BookDemo } from './_home/BookDemo'
 import { GuidesTeaser } from './_home/GuidesTeaser'
@@ -26,8 +27,10 @@ import { FinalCall } from './_home/FinalCall'
 import { homeFaq } from './_home/home-faq'
 import { fr } from '@/lib/typo'
 
-// The home as a dark showroom (30/12/2026): a line and a film, the whole journey (a
-// video on a phone, then the road of its four steps), the example videos, a slot to book, two more
+// The home as a dark showroom (30/12/2026), argued since 31/12/2026 around one idea: cars seen
+// more sell more, and showing each one on the social networks takes minutes. A line and a film, the
+// whole journey (a video on a phone, then the road of its four steps), why visibility sells (sourced
+// figures), the example videos, a slot to book, two more
 // cars edge to edge; then the paper for prices, questions, guides, and a last call where the photo of
 // a car is dropped. Kept short on purpose. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
@@ -39,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = parseLocale((await params).locale) ?? 'fr'
   const tr = await getTr(locale)
   const title = tr('Photos de voitures en showroom par IA pour garages | VirtuAuto')
-  const description = tr('Photographiez la voiture sur votre parc : VirtuAuto la place en showroom, ajoute votre logo et en fait une vidéo. Pour garages et concessions. Essai gratuit.')
+  const description = tr('Plus vos voitures sont vues, plus elles se vendent : VirtuAuto les met en showroom et en fait des vidéos pour vos réseaux, en quelques minutes. Pour garages et concessions. Essai gratuit.')
   const alternates = localeAlternates('/', locale)
   return {
     title: { absolute: title },
@@ -70,6 +73,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <LandingViewedTracker />
       <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} freeRenders={freeRenders} summary={summarize(testimonials)} />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
+      <VisibilitySells />
       {presentationCost != null && <VideoGallery />}
       <BookDemo />
       <TwoExamples />

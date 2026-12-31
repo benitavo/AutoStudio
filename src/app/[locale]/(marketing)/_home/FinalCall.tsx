@@ -15,10 +15,10 @@ export async function FinalCall({ freeRenders }: { freeRenders: number }) {
       <div className="absolute inset-0 -z-10 bg-as-night/60" />
       <div className="page-container py-24 md:py-32">
         <h2 id="final-title" className="mx-auto max-w-[13em] font-display text-[48px] font-extrabold leading-[0.95] text-balance sm:text-[64px] lg:text-[104px]">
-          {tr('Votre prochaine annonce, en showroom.')}
+          {tr('Montrez tout votre parc, dès aujourd’hui.')}
         </h2>
         <p className="mx-auto mt-6 max-w-[34em] text-base text-as-cream/90 md:text-xl">
-          {fr(tr('{0} rendus offerts, sans carte bancaire. Votre premier rendu dès l’inscription.', [freeRenders]))}
+          {fr(tr('{0} rendus offerts, sans carte bancaire. Photographiez une voiture ce matin, publiez-la cet après-midi.', [freeRenders]))}
         </p>
         {/* The photo of a car dropped right here opens in the editor once the account exists. */}
         <HeroPhotoDrop className="mx-auto mt-8 max-w-[34rem]" />

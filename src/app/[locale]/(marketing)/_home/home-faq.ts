@@ -6,6 +6,17 @@ import type { Tr } from '@/i18n/tr-core'
 export function homeFaq({ freeCredits, renderCost, retouchCost, presentationCost, presentationTextCost, videoNeedsPaidCredits }: { freeCredits: number; renderCost: number; retouchCost: number; presentationCost: number | null; presentationTextCost: number | null; videoNeedsPaidCredits: boolean }, tr: Tr): FaqItem[] {
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
+    // The home's argument first: the honest answer to "does it sell more", with the one sourced
+    // figure also shown in VisibilitySells, then the time it takes (render times as below; the
+    // video's "une à deux minutes" as Mon parc says it).
+    {
+      q: tr('La vidéo fait-elle vraiment vendre plus de voitures ?'),
+      a: tr('Aucune étude ne permet de promettre un chiffre de ventes, et nous ne le faisons pas. Celles qui existent vont dans le même sens : chez Cox Automotive, 26,9 % des contacts qui reçoivent une vidéo prennent rendez-vous, contre 20,6 % sans. Le plus sûr est de faire le test sur votre stock : publiez une partie de vos voitures avec une vidéo et comparez les demandes.'),
+    },
+    ...(presentationCost != null ? [{
+      q: tr('Combien de temps faut-il pour publier une voiture ?'),
+      a: tr('Les photos prennent en général moins d’une minute chacune, quatre à la fois. Depuis la fiche de la voiture, un seul bouton écrit l’annonce et le post, puis crée la vidéo en une à deux minutes. Il vous reste à relire et à publier.'),
+    }] : []),
     {
       q: tr('La voiture est-elle modifiée ?'),
       a: tr("Elle ne doit pas l'être : seul l'arrière-plan est remplacé, et l'IA a pour consigne de garder à l'identique la carrosserie, la peinture, les jantes, les vitres et la plaque. Comme pour toute photo d'annonce, relisez le rendu avant de le publier : si un détail a bougé, relancez le rendu ou corrigez-le avec la retouche."),
