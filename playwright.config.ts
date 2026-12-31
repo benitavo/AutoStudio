@@ -39,6 +39,8 @@ export default defineConfig({
       testMatch: /site\.spec\.ts/,
       use: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
     },
+    // « Créer » in each language; sizes are set by the test.
+    { name: 'langues', testMatch: /langues\.spec\.ts/ },
     { name: 'parcours', testMatch: /parcours\.spec\.ts/, use: { viewport: { width: 1440, height: 900 } } },
     {
       name: 'prise-guidee',

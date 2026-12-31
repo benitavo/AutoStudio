@@ -110,6 +110,11 @@ const nextAuth = NextAuth({
           const ok = await bcrypt.compare(password, user.password)
           if (!ok) return null
 
+          // The right password clears the account's count: a dealership signing in on several
+          // devices must never be locked out.
+          await db.rateLimitHit.deleteMany({ where: { key: `signin:email:${email}` } })
+            .catch(() => { /* non-fatal */ })
+
           await db.user.update({
             where: { id: user.id },
             data:  { lastLoginAt: new Date() },

@@ -91,10 +91,10 @@ function Destinations({ choices, choose }: Shared) {
         {DESTINATIONS.map(d => {
           const { width, height } = VIDEO_FORMATS[d.format]
           return (
-            <label key={d.id} className={cn('flex cursor-pointer items-center gap-3 rounded-xl border px-3 py-3 focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', choices.destination === d.id ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')}>
+            <label key={d.id} className={cn('flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 sm:gap-3 focus-within:outline focus-within:outline-2 focus-within:outline-as-ink', choices.destination === d.id ? 'border-as-action bg-as-cream' : 'border-as-line hover:border-accent-300')}>
               <input type="radio" name="destination" checked={choices.destination === d.id} onChange={() => choose({ destination: d.id })} className="sr-only" />
               <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center"><span className={cn('rounded-[3px] border-2', choices.destination === d.id ? 'border-as-ink bg-as-action' : 'border-as-muted')} style={{ height: height >= width ? 32 : 18, width: height > width ? 18 : 32 }} /></span>
-              <span className="text-sm font-semibold leading-tight">{tr(d.label)}</span>
+              <span className="min-w-0 hyphens-auto text-sm font-semibold leading-tight [overflow-wrap:anywhere]">{tr(d.label)}</span>
             </label>
           )
         })}
@@ -146,7 +146,7 @@ export function VideoSection({ choices, choose, language, videoEnabled, textEnab
                   {VOICES.map(v => (
                     <label key={v.id} className={cn(CHIP(choices.voiceId === v.id), 'flex items-center')}>
                       <input type="radio" name="voice" checked={choices.voiceId === v.id} onChange={() => choose({ voiceId: v.id })} className="sr-only" />
-                      <span className="text-sm font-semibold leading-tight">{tr(v.label)}</span>
+                      <span className="min-w-0 hyphens-auto text-sm font-semibold leading-tight [overflow-wrap:anywhere]">{tr(v.label)}</span>
                     </label>
                   ))}
                 </div>

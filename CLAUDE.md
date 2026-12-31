@@ -60,11 +60,20 @@ y redirige.
 | `npm run check:vehicle-search` | recherche de voiture en un champ (année ou nom de modèle, accents), voitures ajoutées par le garage sans doublon |
 | `npm run check:vehicles` | « Mon parc » : champs de la fiche, prix barré, textes tirés de la fiche, chiffres inventés refusés, corrections gratuites d'une vidéo |
 | `npm run test:e2e` | Playwright sur Chrome installé, contre `npm run dev` : chaque page publique à 1440 et 390 px, puis le parcours client complet et la photo déposée sur l'accueil jusqu'à l'éditeur, sur la base locale. `E2E_RENDER=1` ajoute un vrai rendu et un refus (~0,06 €) |
+| `npx playwright test --project=langues` | « Créer » dans les six langues, à 360 et 1440 px : chaque liste et chaque choix, texte coupé refusé ; un vrai film par langue avec une voix factice (aucun appel payant), contre `npm run dev` |
 | `python -m pytest services/vehicle-protection/tests -q` | composition du service GPU, sans GPU |
 | `npx tsx scripts/check-production.ts https://<domaine>` | état de la production vu de l'extérieur (lecture seule) |
 
 ## Architecture
 
+- Pas de `src/app/layout.tsx` : quatre mises en page racines (`[locale]`, `(auth)`, `app`, `v`) dessinées par
+  `src/components/RootDocument.tsx`. Les pages publiques sont construites d'avance (31/12/2026) : chaque page et
+  mise en page de `(marketing)` appelle `setRequestLocale`, et rien n'y lit `headers()` ni `cookies()`, sinon tout
+  le site redevient lent (`private, no-store`). Elles n'embarquent que leurs textes : `src/i18n/public-texts.json`,
+  écrit par `npm run check:translations -- --write`.
+- `scripts/patch-react.mjs` (`postinstall`) corrige l'erreur React #418 dans le React embarqué par Next 15.5 ; à
+  retirer au passage à Next 16.
+- Fenêtres de dialogue : `src/lib/use-dialog.ts` (focus, Échap). Langue d'un client pour ses e-mails : `User.locale`.
 - `src/app/[locale]/(marketing)/` : site public, blog, guides, guide, tarifs, pages légales,
   `/unsubscribe`. Accueil et tarifs aussi sous `/en`, `/es`, `/pt`, `/it`, `/de` (allemand
   depuis le 28/12/2026), comme le blog et les guides. L'allemand a aussi tout le reste du site
@@ -247,6 +256,8 @@ y redirige.
   un administrateur le publie. La page `/reviews` (six langues), la section de l'accueil et la note de la
   première section n'existent que s'il y en a ; note calculée, un avis par client, à partir de 5. Clients
   nommés avec accord écrit : `customer-stories.ts`. Jamais d'avis, de note ni de nombre inventé.
+- Un crédit n'est accordé qu'une fois la facture payée. Paiement refusé : bandeau dans l'espace et e-mail. La
+  résiliation (`billing/CancelDialog.tsx`) demande une raison facultative, jamais obligatoire.
 - `fulfillment.ts` est le **seul** endroit qui accorde un plan ou des crédits payés, idempotent
   (colonne unique `fulfillmentKey`), appelé par le webhook ET par `/api/billing/fulfill` au retour
   de Stripe.
