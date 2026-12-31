@@ -7,15 +7,15 @@ export function homeFaq({ renderCost, retouchCost, presentationCost, presentatio
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
     // The home's argument first: the honest answer to "does it sell more", with the one sourced
-    // figure it was checked against (31/12/2026), then the time it takes (render times as below; the
-    // video's "une à deux minutes" as Mon parc says it).
+    // figure it was checked against (31/12/2026), then the time it takes, along the one path every
+    // account lands on ("Créer": photos, the video's text, then the film; Making.tsx shows the time left).
     {
       q: tr('La vidéo fait-elle vraiment vendre plus de voitures ?'),
       a: tr('Aucune étude ne permet de promettre un chiffre de ventes, et nous ne le faisons pas. Celles qui existent vont dans le même sens : chez Cox Automotive, 26,9 % des contacts qui reçoivent une vidéo prennent rendez-vous, contre 20,6 % sans. Le plus sûr est de faire le test sur votre stock : publiez une partie de vos voitures avec une vidéo et comparez les demandes.'),
     },
     ...(presentationCost != null ? [{
       q: tr('Combien de temps faut-il pour publier une voiture ?'),
-      a: tr('Les photos prennent en général moins d’une minute chacune, quatre à la fois. Depuis la fiche de la voiture, un seul bouton écrit l’annonce et le post, puis crée la vidéo en une à deux minutes. Il vous reste à relire et à publier.'),
+      a: tr('Les photos prennent en général moins d’une minute chacune, quatre à la fois. Dans « Créer », un seul bouton les prépare, écrit le texte de la vidéo puis la monte : l’écran annonce le temps restant, en général quelques minutes. Il vous reste à relire et à publier.'),
     }] : []),
     {
       q: tr('La voiture est-elle modifiée ?'),

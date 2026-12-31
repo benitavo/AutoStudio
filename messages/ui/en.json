@@ -1816,13 +1816,9 @@
   "Plus vos voitures sont vues, plus elles se vendent : VirtuAuto les met en showroom et en fait des vidéos pour vos réseaux, en quelques minutes. Pour garages et concessions. Essai gratuit.": "The more your cars are seen, the more they sell: VirtuAuto puts them in a showroom and makes videos of them for social media, in a few minutes. For garages and dealerships. Free trial.",
   "Montrez tout votre parc, dès aujourd’hui.": "Show your whole forecourt, starting today.",
   "Plus vos voitures sont vues, plus elles se vendent.": "The more your cars are seen, the more they sell.",
-  "Photographiez la voiture sur le parking : VirtuAuto la met en showroom et ajoute votre logo. Vos annonces et vos réseaux sont servis en quelques minutes par voiture.": "Photograph the car in the car park: VirtuAuto puts it in a showroom and adds your logo. Your listings and social media are covered in a few minutes per car.",
-  "Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée la vidéo avec voix pour vos réseaux. Quelques minutes par voiture, et tout votre parc se montre.": "Photograph the car in the car park: VirtuAuto puts it in a showroom, adds your logo and makes the narrated video for your social media. A few minutes per car, and your whole forecourt is on show.",
-  "Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée la vidéo en musique pour vos réseaux. Quelques minutes par voiture, et tout votre parc se montre.": "Photograph the car in the car park: VirtuAuto puts it in a showroom, adds your logo and makes the video set to music for your social media. A few minutes per car, and your whole forecourt is on show.",
   "La vidéo fait-elle vraiment vendre plus de voitures ?": "Does video really sell more cars?",
   "Aucune étude ne permet de promettre un chiffre de ventes, et nous ne le faisons pas. Celles qui existent vont dans le même sens : chez Cox Automotive, 26,9 % des contacts qui reçoivent une vidéo prennent rendez-vous, contre 20,6 % sans. Le plus sûr est de faire le test sur votre stock : publiez une partie de vos voitures avec une vidéo et comparez les demandes.": "No study allows anyone to promise a sales figure, and we do not. The studies that exist point the same way: at Cox Automotive, 26.9% of leads who receive a video book an appointment, against 20.6% without. The safest test is your own stock: post some of your cars with a video and compare the enquiries.",
   "Combien de temps faut-il pour publier une voiture ?": "How long does it take to post a car?",
-  "Les photos prennent en général moins d’une minute chacune, quatre à la fois. Depuis la fiche de la voiture, un seul bouton écrit l’annonce et le post, puis crée la vidéo en une à deux minutes. Il vous reste à relire et à publier.": "Photos usually take less than a minute each, four at a time. From the car’s page, a single button writes the listing and the post, then makes the video in one to two minutes. All that is left is to read it over and post it.",
   "Publiez sur vos réseaux": "Post on social media",
   "La vidéo, racontée par une voix, prête pour Instagram, TikTok et Facebook.": "The video, narrated by a voice, ready for Instagram, TikTok and Facebook.",
   "La vidéo, montée en musique, prête pour Instagram, TikTok et Facebook.": "The video, set to music, ready for Instagram, TikTok and Facebook.",
@@ -1858,5 +1854,11 @@
   "({0} crédits par mois)": "({0} credits a month)",
   "Passer à la version Pro": "Upgrade to Pro",
   "Passer en Pro": "Upgrade to Pro",
-  "Appel client": "Customer call"
+  "Appel client": "Customer call",
+  "Chaque voiture sur vos réseaux, en quelques minutes.": "Every car on your social media, in a few minutes.",
+  "Photographiez la voiture sur le parking : VirtuAuto la met en showroom et ajoute votre logo. Ses photos sont prêtes pour Instagram, TikTok et Facebook.": "Photograph the car in the car park: VirtuAuto puts it in a showroom and adds your logo. Its photos are ready for Instagram, TikTok and Facebook.",
+  "Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée sa vidéo avec voix pour Instagram, TikTok et Facebook.": "Photograph the car in the car park: VirtuAuto puts it in a showroom, adds your logo and makes its narrated video for Instagram, TikTok and Facebook.",
+  "Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée sa vidéo en musique pour Instagram, TikTok et Facebook.": "Photograph the car in the car park: VirtuAuto puts it in a showroom, adds your logo and makes its video, set to music, for Instagram, TikTok and Facebook.",
+  "Préparer ma première voiture": "Get my first car ready",
+  "Les photos prennent en général moins d’une minute chacune, quatre à la fois. Dans « Créer », un seul bouton les prépare, écrit le texte de la vidéo puis la monte : l’écran annonce le temps restant, en général quelques minutes. Il vous reste à relire et à publier.": "Photos usually take less than a minute each, four at a time. In “Create”, a single button prepares them, writes the video’s text, then edits the video: the screen shows the time left, usually a few minutes. All that is left is to read it over and post it."
 }

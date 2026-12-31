@@ -6,9 +6,11 @@ import type { ReviewSummary } from '@/lib/reviews'
 import { TrackedLink } from '../_components/TrackedLink'
 import { getTr } from '@/i18n/tr.server'
 
-// The dark room that opens the home: on the left one line that sells (since 31/12/2026 the home's
-// argument: cars seen more sell more, and putting each one on the social networks takes minutes), one sentence that names the
-// whole tool (photos, logo, video) and one button; on the right one car, its photo and its render
+// The dark room that opens the home: on the left the promise in a small line (cars seen more sell
+// more), then the hook as the title: the minutes it takes to put each car on the social networks
+// (31/12/2026, asked for: the hook read last, at the end of the sentence, and the title only said a
+// general truth). Then one sentence that names the whole tool and the networks, and one button that
+// says what the visitor will do, the line under it saying that it is free; on the right one car, its photo and its render
 // under a handle, all four edges fading into the room (30/12/2026: a row of three pictures was
 // judged ugly). The section is wider than the rest of the page (asked for on 30/12/2026) and its
 // title grows with the screen; the picture's height is capped so that it fits a low screen. It stops
@@ -29,18 +31,22 @@ export async function Hero({ withVideo, withVoice, summary }: { withVideo: boole
       <div className="page-container grid grid-cols-1 items-center gap-y-4 pb-8 pt-8 lg:max-w-[120rem] lg:grid-cols-12 lg:py-8">
         {/* Above the picture, which runs a little under the text on a wide screen. */}
         <div className="relative z-10 lg:pointer-events-none lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:[&_a]:pointer-events-auto">
-          <h1 id="hero-title" className="max-w-[9em] lg:max-w-[6.7em] font-display text-[48px] font-extrabold leading-[0.95] text-balance sm:text-[68px] lg:text-[clamp(54px,5.4vw,104px)]">
+          <p className="mb-4 max-w-[26rem] text-lg font-semibold leading-snug text-balance text-as-sand md:text-xl">
             {fr(tr('Plus vos voitures sont vues, plus elles se vendent.'))}
+          </p>
+          <h1 id="hero-title" className="max-w-[9em] lg:max-w-[6.7em] font-display text-[48px] font-extrabold leading-[0.95] text-balance sm:text-[68px] lg:text-[clamp(54px,5.4vw,104px)]">
+            {fr(tr('Chaque voiture sur vos réseaux, en quelques minutes.'))}
           </h1>
           <p className="mt-5 max-w-[29rem] lg:max-w-[20rem] xl:max-w-[28rem] 2xl:max-w-[32rem] text-lg leading-snug text-pretty text-as-cream/85 md:text-xl 2xl:text-2xl 2xl:leading-snug">
-            {!withVideo
-              ? tr('Photographiez la voiture sur le parking : VirtuAuto la met en showroom et ajoute votre logo. Vos annonces et vos réseaux sont servis en quelques minutes par voiture.')
+            {fr(!withVideo
+              ? tr('Photographiez la voiture sur le parking : VirtuAuto la met en showroom et ajoute votre logo. Ses photos sont prêtes pour Instagram, TikTok et Facebook.')
               : withVoice
-                ? tr('Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée la vidéo avec voix pour vos réseaux. Quelques minutes par voiture, et tout votre parc se montre.')
-                : tr('Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée la vidéo en musique pour vos réseaux. Quelques minutes par voiture, et tout votre parc se montre.')}
+                ? tr('Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée sa vidéo avec voix pour Instagram, TikTok et Facebook.')
+                : tr('Photographiez la voiture sur le parking : VirtuAuto la met en showroom, ajoute votre logo et crée sa vidéo en musique pour Instagram, TikTok et Facebook.'))}
           </p>
-          <TrackedLink href="/signup" ctaId="hero_signup" label="Essayer gratuitement" location="hero" className="btn btn-primary btn-lg mt-7 px-8 text-lg">
-            {tr('Essayer gratuitement')}
+          {/* Same ctaId as before 31/12/2026, so the click series goes on across the change of words. */}
+          <TrackedLink href="/signup" ctaId="hero_signup" label="Préparer ma première voiture" location="hero" className="btn btn-primary btn-lg mt-7 px-8 text-lg">
+            {tr('Préparer ma première voiture')}
           </TrackedLink>
           <p className="mt-3 text-base text-as-cream/85">{tr('Essai gratuit, sans carte bancaire.')}</p>
           {summary && (

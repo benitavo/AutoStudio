@@ -28,8 +28,10 @@ autres pages restent sur le papier.
   fondent dans la pièce par un masque sur leurs bords (prise de rendez-vous). C'est le
   seul usage permis des dégradés, avec le voile qui rend lisible un texte posé sur une photo.
 - **Les titres** : `H2_HOME`, 80 px sur ordinateur, 44 px sur téléphone, interlignage 0,95.
-- **Le haut de page** (`Hero`, revu le 30/12/2026) : à gauche, une phrase qui vend, une phrase qui dit
-  tout l'outil, un bouton ; à droite, une seule voiture, photo et rendu sous la poignée du comparateur,
+- **Le haut de page** (`Hero`, revu le 30/12/2026, texte le 31/12/2026) : à gauche, la promesse en
+  petite ligne sable (« Plus vos voitures sont vues, plus elles se vendent. »), l'accroche en titre (le
+  temps pour mettre chaque voiture sur les réseaux), une phrase qui dit tout l'outil et les réseaux, un
+  bouton qui dit l'action (« Préparer ma première voiture »), la gratuité dessous ; à droite, une seule voiture, photo et rendu sous la poignée du comparateur,
   les quatre bords fondus dans la pièce. L'image s'arrête avant le bord de l'écran, voiture entière.
   Section et en-tête de l'accueil plus larges que le reste (jusqu'à 120 rem) ; le titre grandit avec l'écran.
   Refusés ici : un film, une image collée au bord droit de l'écran, une rangée de trois photos.
