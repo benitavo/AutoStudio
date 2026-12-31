@@ -173,6 +173,9 @@ REPLACEMENT ONLY — the vehicle itself must remain completely untouched.
 
 IMAGE 2 shows the PLACE (its floor, walls, glass, materials, colours and light), not a
 framing to copy. Do not paste IMAGE 2 behind the car as a flat backdrop.
+It is that very place, not one like it: this picture is shown beside others of the same car taken
+there. Same floor (material, colour, size and direction of its joints), same panels, same windows,
+same lamps. Add no door, no window, no counter, no furniture and no room that IMAGE 2 does not show.
 
 CAMERA: Keep the exact camera position, height, lens and framing of IMAGE 1, and the
 vehicle's position, size and pose in frame identical. Rebuild the place of IMAGE 2 as it
