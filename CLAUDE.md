@@ -140,7 +140,7 @@ y redirige.
     dans `sessionStorage` (version 2 ; l'ancien brouillon à texte unique s'ouvre encore). Le résultat
     est une `Photo` marquée `presentation_video`. ffmpeg, la police et la musique sont joints à la
     fonction par `outputFileTracingIncludes` (`next.config.ts`). 10 images : environ 50 s de rendu
-    sur un cœur, plus la voix et les positions demandées en parallèle (veille à 270 s).
+    sur un cœur, plus la voix et les positions demandées en parallèle (veille à 540 s).
     Montage « plein écran » (`/app/create`, 30/12/2026, `template: 'signature'` de la même route,
     même prix ; le menu et la bibliothèque y mènent) : `signature.ts` (réglages par image, destinations, caméra, fiche ; pur) et
     `signature.server.ts` (dessin). L'image couvre tout le cadre, sans aplat ni bande (31/12/2026) : les photos faites pour un film sont

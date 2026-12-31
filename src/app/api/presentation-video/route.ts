@@ -36,11 +36,13 @@ import { vehicleIn } from '@/lib/vehicles.server'
 import { settled } from '@/lib/stale-generations'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 
-export const maxDuration = 300
+export const maxDuration = 600
 
 // Under maxDuration, with the time left to refund (watchdog.ts). A video of ten pictures takes about
 // a minute and a half: the voice and the car's place on each picture are asked for at the same time.
-const WATCHDOG_MS = 270_000
+// Four asked for together land on one machine and share its two cores: each then passed the 270 s
+// it had (12 films out of 108, 31/12/2026).
+const WATCHDOG_MS = 540_000
 const FAILED_MESSAGE = trKey('La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.')
 const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 35 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
 const TOO_LONG_FILM = trKey('Lu à voix haute, ce texte dure plus de 40 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')

@@ -25,8 +25,8 @@ const MAX_UNREACHABLE = 15
 /** The server knows of no such render after this many tries: the photo never arrived. The row only
  *  exists after the photo check (8 s at most). */
 const MAX_UNKNOWN = 5
-/** The route ends within 285 s. */
-const MAX_PROCESSING = 80
+/** An image ends within 285 s, a film within 540 s. */
+const MAX_PROCESSING = 150
 
 export async function requestRender<R>(
   send: () => Promise<Response>,
