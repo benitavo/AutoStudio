@@ -8,11 +8,12 @@ import { useSession } from 'next-auth/react'
 import {
   UserRound, Wand2, FolderOpen,
   CreditCard, LogOut, Palette,
-  AlertCircle, Loader2, RefreshCw, X,
+  AlertCircle, Loader2, RefreshCw, X, CircleArrowUp,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { identifyUser } from '@/lib/analytics/client'
 import { PromoBanner } from './PromoBanner'
+import { ProBanner, PRO_UPGRADE_HREF } from './app/ProBanner'
 import { CREDITS_CHANGED_EVENT } from '@/lib/credits-events'
 import { Logo } from '@/components/Logo'
 import { useTr } from '@/i18n/tr'
@@ -217,6 +218,8 @@ export default function AppLayoutClient({
   const paymentLate = paying && ['past_due', 'unpaid'].includes(ws.subscriptionStatus)
   // Said while there is still time to top up, to those whose credits come back on a date.
   const renewal = ws?.renewalDate ? new Date(ws.renewalDate).toLocaleDateString(tr.intl, { day: 'numeric', month: 'long', year: 'numeric' }) : ''
+  // Below Pro, the sidebar offers it; a free account also sees the band above every page.
+  const belowPro = !!ws && !ws.isSuperuser && ['FREE', 'MINI', 'ESSENTIAL'].includes(ws.plan)
   const runningLow = paying && !paymentLate && !outOfCredits && !!ws.renewalDate && ws.creditsRemaining <= ws.creditsPerMonth * 0.1
 
   return (
@@ -248,6 +251,15 @@ export default function AppLayoutClient({
         </nav>
 
         <div className="border-t border-as-line p-3 space-y-2">
+          {belowPro && (
+            <Link
+              href={PRO_UPGRADE_HREF}
+              className="flex h-10 items-center justify-center gap-2 rounded-xl bg-as-action px-3 text-sm font-semibold text-as-ink transition-colors hover:bg-as-action-hover"
+            >
+              <CircleArrowUp className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden />
+              {tr('Passer en Pro')}
+            </Link>
+          )}
           {/* Present on every /app page (this is the persistent sidebar) — the single most
               reliable place to catch a user at 0 credits regardless of which page they're on. */}
           <Link
@@ -290,6 +302,7 @@ export default function AppLayoutClient({
       </aside>
 
       <div className="flex-1 flex flex-col min-w-0">
+        {ws?.plan === 'FREE' && !ws.isSuperuser && <ProBanner />}
         {/* No fixed header to account for here (unlike the marketing Nav) — this layout is a
             plain flex column, so the banners just push `main` down normally. */}
         {!emailVerified && <VerifyReminderBanner />}
