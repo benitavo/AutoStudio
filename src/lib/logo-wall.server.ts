@@ -55,10 +55,40 @@ function camera(azimuth: number) {
 
 const luminance = (r: number, g: number, b: number) => 0.2126 * r + 0.7152 * g + 0.0722 * b
 
+/**
+ * A logo saved on a white square, freed of it: the white that touches the edges goes, the white
+ * inside the logo stays. On a wall the square showed as a white card (31/12/2026). A coloured ground
+ * is part of the logo, and so is a white one its drawing touches on every side.
+ */
+export async function withoutWhiteGround(logo: Buffer): Promise<Buffer> {
+  const { data, info } = await sharp(logo, { density: 300 }).resize({ width: 1024, height: 1024, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })
+  const { width: w, height: h } = info
+  const whiteness = (i: number) => Math.min(data[i * 4], data[i * 4 + 1], data[i * 4 + 2])
+  const corners = [0, w - 1, (h - 1) * w, h * w - 1]
+  if (!corners.every(i => data[i * 4 + 3] > 250 && whiteness(i) > 238)) return sharp(data, { raw: info }).png().toBuffer()
+  const seen = new Uint8Array(w * h)
+  const queue: number[] = []
+  const reach = (i: number) => { if (!seen[i] && whiteness(i) > 200) { seen[i] = 1; queue.push(i) } }
+  for (let x = 0; x < w; x++) { reach(x); reach((h - 1) * w + x) }
+  for (let y = 0; y < h; y++) { reach(y * w); reach(y * w + w - 1) }
+  while (queue.length) {
+    const i = queue.pop()!
+    // The soft edge of a letter keeps a part of its ink: no white rim, no jagged outline.
+    data[i * 4 + 3] = Math.round(Math.min(1, (255 - whiteness(i)) / 55) * 255)
+    if (whiteness(i) <= 215) continue
+    const x = i % w
+    if (x > 0) reach(i - 1)
+    if (x < w - 1) reach(i + 1)
+    if (i >= w) reach(i - w)
+    if (i < (h - 1) * w) reach(i + w)
+  }
+  return sharp(data, { raw: info }).png().toBuffer()
+}
+
 /** The logo as the model receives it beside the room: a PNG, whatever was uploaded (SVG included),
  *  on a plain ground when it is transparent, so that a white logo is not sent on white. */
 export async function logoPicture(logo: Buffer): Promise<Buffer> {
-  const { data, info } = await sharp(logo, { density: 300 }).resize({ width: 1024, height: 1024, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })
+  const { data, info } = await sharp(await withoutWhiteGround(logo)).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })
   return sharp(data, { raw: info }).flatten({ background: inkOf(data).ink > 150 ? '#3A3C40' : '#FFFFFF' }).png().toBuffer()
 }
 
@@ -83,7 +113,7 @@ export async function putLogoOnWall(room: Buffer, logo: Buffer, slug: string, vi
 
   // Transparent margins off first, so the logo itself fills the sign (a plain colour stays: it is
   // part of the logo).
-  const trimmed = await sharp(logo, { density: 300 }).ensureAlpha().trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer().catch(() => logo)
+  const trimmed = await sharp(await withoutWhiteGround(logo)).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 } }).png().toBuffer().catch(() => logo)
   const art = await sharp(trimmed, { density: 300 })
     .resize({ width: 480, height: 320, fit: 'inside' }).ensureAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true })
   const { width: lw, height: lh } = art.info
@@ -121,7 +151,8 @@ export async function putLogoOnWall(room: Buffer, logo: Buffer, slug: string, vi
   for (let y = y0; y <= y1; y += 3) for (let x = x0; x <= x1; x += 3) { const i = (y * W + x) * 3; const l = luminance(pixels[i], pixels[i + 1], pixels[i + 2]); wall += l; squares += l * l; n++ }
   wall /= n
   const uneven = Math.sqrt(Math.max(0, squares / n - wall * wall)) > 30
-  const opaque = cover > 0.97
+  // A badge, a shield, a disc: solid enough to be a sign by itself.
+  const opaque = cover > 0.6
   const board = !opaque && (uneven || Math.abs(ink - wall) < 90) ? (ink < 128 ? [238, 237, 234] : [30, 31, 34]) : null
 
   // The logo's colour at a point of the wall, premultiplied; the board under it.

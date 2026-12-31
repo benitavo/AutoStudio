@@ -1,4 +1,4 @@
-import { buildRetouchPrompt, buildBackgroundSwapPrompt, buildInteriorDecorPrompt, type RoomKind, type WallLogo } from './carPrompts'
+import { buildRetouchPrompt, EXTEND_PROMPT, buildBackgroundSwapPrompt, buildInteriorDecorPrompt, type RoomKind, type WallLogo } from './carPrompts'
 
 // Gemini, called over REST (no SDK). Every image of the product goes through callGeminiImage,
 // which bounds the call in time, tells refusals from overloads, and retries once when a second
@@ -228,6 +228,11 @@ export async function swapBackground(
     { text: buildBackgroundSwapPrompt(characteristics, room, wallLogo?.kind, canvas) },
     imagePart(car), imagePart(background), ...(wallLogo ? [imagePart(wallLogo.image)] : []),
   ], opts)
+}
+
+/** The dealer's own photo, laid on the film's canvas, its place painted up to every edge. */
+export async function extendPhoto(apiKey: string, canvas: ImageInput, opts: ImageCallOptions = {}): Promise<StyledImage> {
+  return callGeminiImage(apiKey, [{ text: EXTEND_PROMPT }, imagePart(canvas)], opts)
 }
 
 /** The decor behind the glass of a photo of the inside. */

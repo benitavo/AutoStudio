@@ -10,7 +10,8 @@ import { DEFAULT_BUSINESS, DEFAULT_STYLE, DEFAULT_VOICE, type Business, type Tex
 export type Goal = 'reseaux' | 'annonce' | 'photos'
 export interface Choices {
   goal: Goal; business: Business; language: Locale | null; length: FilmLength
-  background: boolean; inside: boolean; video: boolean; brand: boolean
+  /** `whole`: the photos keep their place, made larger to fill the film with the whole car, a credit each. */
+  background: boolean; whole: boolean; inside: boolean; video: boolean; brand: boolean
   voice: boolean; voiceId: VoiceId; captions: boolean
   music: boolean; musicId: MusicId; musicLevel: MusicLevel
   /** The cover's scene drawn by the image model, a credit; otherwise it is one of the film's pictures. */
@@ -20,7 +21,7 @@ export interface Choices {
 }
 export const FIRST: Choices = {
   goal: 'reseaux', business: DEFAULT_BUSINESS, language: null, length: 'auto',
-  background: true, inside: false, video: true, brand: true,
+  background: true, whole: false, inside: false, video: true, brand: true,
   voice: true, voiceId: DEFAULT_VOICE, captions: true,
   music: true, musicId: DEFAULT_MUSIC, musicLevel: 'normale',
   coverAi: false,

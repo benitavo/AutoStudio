@@ -63,12 +63,17 @@ The floor is level under the car: all four wheels rest flat on it, with a soft c
 under each wheel and, on a glossy floor, a reflection of the car that follows the same
 perspective.`
 
+/** A grey Tiguan came back brown in front of a wooden wall (31/12/2026). */
+const PAINT = `- The paint keeps the hue it has in the photo: a grey, silver, black or white car stays neutral,
+  never brown, beige or gold. Warm light and coloured surroundings show on it only as soft reflections.`
+
 function vehicleRules(photo: string) {
   return `CONSTRAINTS (always apply):
 - Never alter the vehicle itself: body panels, paint color and finish, wheels, glass,
   badges, lights, and the license plate must be pixel-identical to ${photo} in shape and
   detail — only relighting/color-grading them to match the new scene's ambient light and
   reflections is allowed, never structural changes.
+${PAINT}
 - Never mirror or turn the vehicle: its front points to the same side of the picture as in the photo.
 - Do not add, remove, or move any part of the vehicle, and never invent or alter text on
   badges, plates, or dealership markings.
@@ -97,7 +102,8 @@ export type WallLogo = 'sign' | 'add'
 function wallLogoClause(logo: WallLogo) {
   return `
 
-DEALER'S LOGO: IMAGE 3 is the dealer's own logo. ${logo === 'sign'
+DEALER'S LOGO: IMAGE 3 is the dealer's own logo, laid on a plain ground that is not part of it:
+never draw that ground as a card, a square or a panel around the logo. ${logo === 'sign'
     ? 'It hangs as a sign on the surface behind the car in IMAGE 2: keep that sign.'
     : 'Hang it as a sign on the main vertical surface behind the car, above the car.'}
 It is flat against that surface, in its perspective and its light, at a discreet size. It must be
@@ -116,6 +122,27 @@ the same photograph taken with a wider frame: its ceiling or its sky above the c
 front of it, its walls at the sides, in the same perspective, sharp and fully detailed up to every
 edge. No grey, no blur, no band, no border, no visible seam, no repeated or mirrored piece may
 remain anywhere. The vehicle keeps exactly the size and the place it has in the canvas.`
+
+/**
+ * The dealer's own photo, made as tall or as wide as the film (film-frame.server.ts): the place goes
+ * on past the edges of the photo, which is itself laid back over the answer (keepPhoto).
+ */
+export const EXTEND_PROMPT = `You will receive one image: a photo of a vehicle, laid on a larger canvas. Its flat grey areas
+are not part of the photo: they are empty canvas that you must paint.
+
+TASK: Continue this very photograph into the grey areas, as if it had been taken with a wider frame,
+from the same spot, at the same moment: the same sky or the same ceiling above, the same ground in
+front, the same buildings, trees and walls going on at the sides, with the light, the colours, the
+grain and the perspective of the photo. Whatever the edge of the photo cuts (a building, a cloud, a
+line on the ground, a shadow, a parked car) goes on naturally past it.
+
+CONSTRAINTS:
+- Everything inside the photo stays pixel-identical, at the same size and at the same place in the
+  canvas: the vehicle first, and all that surrounds it.
+- No grey, no blur, no band, no border, no visible seam, no repeated or mirrored piece may remain.
+- Add no person, no vehicle, no text, no logo, no object that draws the eye: only more of the place.
+
+OUTPUT: a single photorealistic image that fills the whole canvas, same aspect ratio as the input.`
 
 /** A room with walls, glass and floor joints to park the car square to, or a seamless studio. */
 export type RoomKind = 'walls' | 'seamless'
@@ -189,6 +216,7 @@ CONSTRAINTS (always apply):
   badges, lights, and the license plate must be pixel-identical to IMAGE 1 in shape and
   detail — only relighting/color-grading them to match the new scene's ambient light and
   reflections is allowed, never structural changes.
+${PAINT}
 - Never mirror or turn the vehicle: its front points to the same side of the picture as in the photo.
 - Do not add, remove, or move any part of the vehicle, and never invent or alter text on
   badges, plates, or dealership markings.

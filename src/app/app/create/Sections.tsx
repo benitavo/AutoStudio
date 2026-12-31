@@ -58,8 +58,9 @@ export function GoalSection({ choices, choose, videoEnabled }: Shared & { videoE
 const Under = ({ children }: { children: ReactNode }) => <div className="border-b border-as-line py-3 last:border-0">{children}</div>
 
 /** The background of the photos, replaced or kept. */
-export function BackgroundSection({ choices, choose, background, imageEnabled, imageCost, locked }: Shared & {
+export function BackgroundSection({ choices, choose, background, film, imageEnabled, imageCost, locked }: Shared & {
   background: Background
+  film: boolean
   imageEnabled: boolean
   imageCost: number
   /** Photos are being prepared in the decor chosen: it stays until they are done. */
@@ -76,6 +77,9 @@ export function BackgroundSection({ choices, choose, background, imageEnabled, i
             <Under><BackgroundPicker background={background} disabled={locked} /></Under>
             <Switch on={choices.inside} disabled={locked} onChange={inside => choose({ inside })} title={tr('Aussi derrière les vitres')} price={tr('{0} par photo', [credits(imageCost)])}>{tr('Le décor se voit depuis l’habitacle. Sinon, les photos d’intérieur restent telles quelles, sans crédit.')}</Switch>
           </>
+        )}
+        {!changing && film && (
+          <Switch on={choices.whole && imageEnabled} disabled={!imageEnabled || locked} onChange={whole => choose({ whole })} title={tr('Voiture entière à l’écran')} price={tr('{0} par photo', [credits(imageCost)])}>{tr('La photo est agrandie au format de la vidéo, au même endroit. Sinon, elle est recadrée et la caméra longe la voiture.')}</Switch>
         )}
     </div>
   )

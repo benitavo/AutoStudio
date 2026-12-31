@@ -17,6 +17,7 @@
     "db:studio": "prisma studio",
     "check:watchdog": "tsx scripts/check-watchdog.ts",
     "check:vehicle-protection": "tsx scripts/check-vehicle-protection.ts",
+    "check:car-kept": "tsx scripts/check-car-kept.ts",
     "check:photo-check": "tsx scripts/check-photo-check.ts",
     "check:cabin": "tsx scripts/check-cabin.ts",
     "check:letterbox": "tsx scripts/check-letterbox.ts",

@@ -163,7 +163,13 @@ const FORMER_BACKGROUNDS: Record<string, string> = {
 }
 
 /** The place a render shows, to tell whether two renders share it. */
+/** Not a decor: the photo keeps its place, made larger to fill the film (background-swap, EXTEND_PROMPT). */
+export const OWN_PLACE_SLUG = 'lieu-origine'
+/** The decor of a photo kept in its own place, made larger or not (api/photos/interior). */
+export const OWN_PLACE = trKey('Photo d’origine')
+
 export function decorName(style: string | null | undefined): string {
+  if (style === OWN_PLACE_SLUG) return OWN_PLACE
   return backgroundName(style) ?? (style || trKey('Personnalisé'))
 }
 

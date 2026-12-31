@@ -1,5 +1,5 @@
 import { interiorShotOfFileName, isInteriorFileName, outsideOfFileName, viewOfFileName } from '@/lib/car-view'
-import { decorName } from '@/lib/carBackgrounds'
+import { decorName, OWN_PLACE } from '@/lib/carBackgrounds'
 import type { SourcePhoto } from '../video/VideoClient'
 import type { VideoFormat } from '@/lib/presentation-video/plan'
 import { isVideoView } from '@/lib/presentation-video/scenario'
@@ -8,9 +8,6 @@ import { prepareImageForUpload, splitDataUrl } from '@/lib/upload-image'
 
 // A photo of the dealer's phone made into a picture of the film: put in the chosen decor by the
 // editor's own route (a credit), or kept as it was taken (free). Browser only.
-
-/** The place of a photo kept with its own background (api/photos/interior, OUTSIDE_LABEL). */
-export const OWN_PLACE = 'Photo d’origine'
 
 export interface Decor { slug: string; custom: string | null; logo: string | null; /** The decor behind the glass of the photos of the inside, a credit each. */ inside?: boolean; /** The film's shape, when there is one: the car is rendered in it. */ frame?: VideoFormat }
 

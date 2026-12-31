@@ -51,6 +51,7 @@ y redirige.
 | `npm run check:safe-callback` | retour après connexion (`callbackUrl`) limité au site : tabulations, antislash, segments « . » refusés |
 | `npm run check:prompts`, `npm run check:backgrounds` | consigne de rendu (voiture droite dans la pièce, cadre imposé) ; un fond par angle pour chaque décor, choisi selon le côté photographié ; logo du client entier, à l'endroit et visible sur chaque mur |
 | `npm run check:translations`, `npm run check:yearly-plans` | chaque `tr('…')` traduit dans les cinq langues (en allemand seulement pour un texte des seules pages de `GERMAN_PATHS`) ; formules annuelles et Mini (prix, crédits, clés de période) |
+| `npm run check:car-kept` | couleur de la voiture tenue à celle de la photo, photo d'origine reposée sur sa version agrandie, logo débarrassé de son carré blanc (hors ligne) |
 | `npm run check:photo-file` | photo acceptée par l'accueil et l'éditeur (HEIC reconnu à l'extension, 20 Mo au plus) ; photo déposée gardée 24 h et lue une fois |
 | `npm run check:render-request` | rendu retrouvé après une coupure de connexion, jamais demandé ni payé deux fois |
 | `npm run check:guided-shots` | photos guidées : 7 angles, 7 vues d'intérieur, avis de hauteur selon l'inclinaison du téléphone, cadre 4:3 |
@@ -145,6 +146,7 @@ y redirige.
     `signature.server.ts` (dessin). L'image couvre tout le cadre, sans aplat ni bande (31/12/2026) : les photos faites pour un film sont
     rendues à son format (`film-frame.server.ts`, champ `frame` de `api/background-swap`), les autres sont
     coupées par le cadre et la caméra longe la voiture (`sweepOf`) ;
+    ou agrandies au même endroit si le client le demande (`choices.whole`, un crédit chacune, `OWN_PLACE_SLUG`, `extendPhoto` puis `keepPhoto` : ses pixels restent) ;
     une annotation suit un détail que le client a touché, puis la caméra s'en approche ; fiche finale de
     4 s avec prix, kilométrage, logo et téléphone, chaque champ vide absent. Même minutage et même voix
     que le reportage (`plan.ts`). Corrections : la page `/app/video?correct=` y renvoie. Le film est dessiné plan par plan (`drawStretch`), puis les morceaux sont
@@ -242,6 +244,8 @@ y redirige.
    (`logo-overlay.server.ts`), il est ajouté tel quel après le rendu. Aperçu sans crédit :
    `api/brand-kit/wall-preview`. Changer la caméra ou les murs de `decor_views.py` oblige à
    changer ceux de `logo-wall.server.ts`.
+   La teinte de la carrosserie est mesurée sur la photo et sur le rendu, et ramenée si elle a dérivé (`paint-color.server.ts`,
+   `paintDrift` dans `generationInput`). Studio blanc : ses vues passent par `scripts/marketing/studio_white.py` après `decor_views.py`.
 5. Rendu sur Blob, `Photo` en `ENHANCED` avec `generationInput` (modèle, décor, cadre, consigne,
    issue de la protection).
 6. En cas d'échec ou à 285 s : remboursement, `Photo` en `FAILED`, `Render Failed`, message en

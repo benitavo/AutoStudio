@@ -29,6 +29,7 @@ import { AddPhotos } from './AddPhotos'
 import { useBackground } from './Background'
 import { CarSearch } from './CarSearch'
 import { FIRST, GOALS, type Choices, type Goal, type SectionId } from './choices'
+import { OWN_PLACE_SLUG } from '@/lib/carBackgrounds'
 import { addPhoto, type Decor } from './photos'
 import { Making, type Job, type Step } from './Making'
 import { BackgroundSection, BrandSection, CHIP, GoalSection, TITLE, VideoSection } from './Sections'
@@ -306,7 +307,8 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
     return [...prev.slice(0, at), line, ...prev.slice(at)]
   })
   const decorChoice: Decor | null = choices.background && imageEnabled
-    ? { slug: background.slug, custom: background.slug === 'custom' ? background.custom : null, logo: choices.brand && background.logo && logoUrl ? background.place : null, inside: choices.inside, ...(film ? { frame: format } : {}) } : null
+    ? { slug: background.slug, custom: background.slug === 'custom' ? background.custom : null, logo: choices.brand && background.logo && logoUrl ? background.place : null, inside: choices.inside, ...(film ? { frame: format } : {}) }
+    : film && choices.whole && imageEnabled ? { slug: OWN_PLACE_SLUG, custom: null, logo: null, frame: format } : null
   /** A photo just prepared joins the film, in its place; another decor starts the outside over. */
   const join = (p: SourcePhoto, file: File, made: Decor | null) => {
     if (made && p.kind === 'exterior') sources.current.set(p.id, { file, decor: made })
@@ -801,9 +803,9 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
         </div>
       )}
             </>)}
-            {part('background', tr('Fond'), <BackgroundSection choices={choices} choose={choose} background={background} imageEnabled={imageEnabled} imageCost={imageCost} locked={preparing} />)}
+            {part('background', tr('Fond'), <BackgroundSection choices={choices} choose={choose} background={background} film={film} imageEnabled={imageEnabled} imageCost={imageCost} locked={preparing} />)}
             {part('video', tr('Vidéo'), <VideoSection choices={choices} choose={choose} language={language} videoEnabled={enabled} textEnabled={textEnabled} coverEnabled={retouchEnabled} costs={{ video: costs.video, text: costs.text, cover: retouchCost }} />)}
-            {part('brand', tr('Marque'), <BrandSection choices={choices} choose={choose} background={background} logoUrl={logoUrl} changing={!!decorChoice} film={film} locked={preparing} />)}
+            {part('brand', tr('Marque'), <BrandSection choices={choices} choose={choose} background={background} logoUrl={logoUrl} changing={!!decorChoice && choices.background} film={film} locked={preparing} />)}
 
             {wordsWanted && folded('words', tr('Textes de la vidéo'), withText ? tr('Une phrase par image. Corrigez ce que vous voulez.') : tr('Écrits tout seuls à la création, d’après la voiture. Ouvrez pour les lire avant.'), <>
       {textEnabled ? (

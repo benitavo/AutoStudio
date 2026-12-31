@@ -3,18 +3,19 @@ import sharp from 'sharp'
 import { getSessionOrDevBypass } from '@/lib/dev-auth'
 import { db } from '@/lib/db'
 import { vehicleIn } from '@/lib/vehicles.server'
-import { CAR_BACKGROUNDS, isModelledRoom } from '@/lib/carBackgrounds'
+import { CAR_BACKGROUNDS, OWN_PLACE, OWN_PLACE_SLUG, isModelledRoom } from '@/lib/carBackgrounds'
 import { loadBackgroundReference, loadFlatDecor } from '@/lib/background-reference.server'
 import { chooseView, isCarView } from '@/lib/car-view'
 import { INTERIOR_SHOTS } from '@/lib/guided-shots'
-import { FILM_RATIO, toFilmFrame } from '@/lib/film-frame.server'
+import { FILM_RATIO, keepPhoto, toFilmFrame } from '@/lib/film-frame.server'
 import { readCarBox } from '@/lib/presentation-video/car-box.server'
 import type { VideoFormat } from '@/lib/presentation-video/plan'
-import { GeminiBlockedError, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
+import { GeminiBlockedError, extendPhoto, swapBackground, describeRenderFailure, nearestAspectRatio, IMAGE_MODEL, type AspectRatio } from '@/lib/gemini'
 import { endWithin, type WatchedRun } from '@/lib/watchdog'
 import { CABIN_CHANGED, swapOutsideChecked } from '@/lib/cabin-check.server'
 import { readCabinPose, solvePose, yawOfView } from '@/lib/cabin-pose.server'
 import { decorFromCabin, frameOutside, horizonOf } from '@/lib/outside-view.server'
+import { keepPaint } from '@/lib/paint-color.server'
 import { protectVehicle, warmVehicleProtection, type VehicleProtectionResult } from '@/lib/vehicle-protection.server'
 import { checkVehiclePhoto } from '@/lib/photo-check.server'
 import { cropLetterbox } from '@/lib/letterbox.server'
@@ -138,7 +139,9 @@ export async function POST(req: NextRequest) {
   if (!Array.isArray(images) || images.length === 0 || images.length > MAX_PHOTOS) {
     return NextResponse.json({ error: `Envoyez entre 1 et ${MAX_PHOTOS} photos.` }, { status: 400 })
   }
-  if (!backgroundSlug || (!isCustom && !CAR_BACKGROUNDS.some(b => b.slug === backgroundSlug))) {
+  // The photo's own place, made larger to fill the film: there is no film without a frame.
+  const ownPlace = backgroundSlug === OWN_PLACE_SLUG && !!frame
+  if (!backgroundSlug || (!isCustom && !ownPlace && !CAR_BACKGROUNDS.some(b => b.slug === backgroundSlug))) {
     return NextResponse.json({ error: 'Fond invalide.' }, { status: 400 })
   }
   if (characteristics != null && (typeof characteristics !== 'string' || characteristics.length > MAX_CHARACTERISTICS_LENGTH)) {
@@ -160,7 +163,7 @@ export async function POST(req: NextRequest) {
   // A decor that is not a 3D room goes the way of the dealer's own background: its picture from the
   // car's side when it was drawn from every side, else its one picture, and a logo on the wall hung
   // by the model (carBackgrounds.ts).
-  const flatDecor = !isCustom && !isModelledRoom(backgroundSlug)
+  const flatDecor = !isCustom && !ownPlace && !isModelledRoom(backgroundSlug)
   try {
     photos = images.map(image => ({ base64: image?.base64, mimeType: base64PhotoType(image?.base64) }))
     if (isCustom) {
@@ -239,7 +242,7 @@ export async function POST(req: NextRequest) {
     }
   }
 
-  const styleLabel = isCustom ? CUSTOM_BACKGROUND_LABEL : backgroundSlug
+  const styleLabel = ownPlace ? OWN_PLACE : isCustom ? CUSTOM_BACKGROUND_LABEL : backgroundSlug
   // The GPU container wakes while Gemini draws, so its cold start is mostly hidden.
   if (images.some(i => !isCarView(i.outside))) warmVehicleProtection()
   // What the finished renders cost, in credits.
@@ -261,13 +264,13 @@ export async function POST(req: NextRequest) {
     const guidedView = images[index]?.view
     const view = inside ? photoCheck.view! : chooseView(isCarView(guidedView) ? guidedView : undefined, photoCheck.view)
     const flat = flatDecor ? await loadFlatDecor(backgroundSlug, view) : null
-    const reference = ownBackground || flat ? null : await loadBackgroundReference(backgroundSlug, view)
-    const background = ownBackground ?? flat ?? reference!
+    const reference = ownBackground || flat || ownPlace ? null : await loadBackgroundReference(backgroundSlug, view)
+    const background = ownBackground ?? flat ?? reference
     // A seamless studio has no wall to park the car square to: its prompt leaves walls out.
     const room = CAR_BACKGROUNDS.find(b => b.slug === backgroundSlug)?.seamless ? 'seamless' : 'walls'
 
-    // Where the car is, to lay it in the film's frame.
-    const carBox = frame && !inside ? readCarBox(apiKey, Buffer.from(image.base64, 'base64')) : null
+    // Where the car is, to lay it in the film's frame and to hold its colour.
+    const carBox = !inside ? readCarBox(apiKey, Buffer.from(image.base64, 'base64')) : null
     // Which way the camera looks in the cabin, measured while the credit is taken.
     const poseReading = inside && reference ? readCabinPose(apiKey, Buffer.from(image.base64, 'base64')) : null
 
@@ -293,7 +296,7 @@ export async function POST(req: NextRequest) {
 
     // Only on the car seen from outside: on a wall behind the glass of a cabin it looked badly set in
     // (Antoine, 2026-12-27).
-    const logoShown = !!logoUrl && !inside
+    const logoShown = !!logoUrl && !inside && !ownPlace
 
     const startMs = Date.now()
     let photoId: string | null = null
@@ -340,17 +343,17 @@ export async function POST(req: NextRequest) {
       const outside = inside && reference && size ? await decorFromCabin(backgroundSlug, pose, size) : null
       const roomSent = outside ? { base64: outside.toString('base64'), mimeType: 'image/jpeg' } : wallLogo && reference
         ? { base64: (await putLogoOnWall(Buffer.from(reference.base64, 'base64'), wallLogo, backgroundSlug, reference.view)).toString('base64'), mimeType: 'image/jpeg' }
-        : inside && size
+        : inside && size && background
           // The dealer's own picture has one side only: just its horizon at the height of the windows.
           ? { base64: (await frameOutside(Buffer.from(background.base64, 'base64'), size, photoCheck.band)).toString('base64'), mimeType: 'image/jpeg' }
           : background
-      const photoSent = frame && !inside
-        ? { data: (await toFilmFrame(Buffer.from(image.base64, 'base64'), await carBox, frame)).toString('base64'), mimeType: 'image/jpeg' }
-        : { data: image.base64, mimeType: image.mimeType }
-      const decorSent = { data: roomSent.base64, mimeType: roomSent.mimeType }
+      const box = await carBox
+      const canvas = frame && !inside ? await toFilmFrame(Buffer.from(image.base64, 'base64'), box, frame) : null
+      const photoSent = canvas ? { data: canvas.image.toString('base64'), mimeType: 'image/jpeg' } : { data: image.base64, mimeType: image.mimeType }
+      const decorSent = { data: roomSent?.base64 ?? '', mimeType: roomSent?.mimeType ?? '' }
       const callOptions = { aspectRatio, timeoutMs: Math.min(GEMINI_TIMEOUT_MS, left - STORE_MARGIN_MS) }
       const [swapped, originalUrl] = await Promise.all([
-        inside ? swapOutsideChecked(photoCheck.band?.lowest, apiKey, photoSent, decorSent, characteristics, callOptions, room) : swapBackground(
+        ownPlace && canvas ? extendPhoto(apiKey, photoSent, callOptions) : inside ? swapOutsideChecked(photoCheck.band?.lowest, apiKey, photoSent, decorSent, characteristics, callOptions, room) : swapBackground(
           apiKey,
           photoSent,
           decorSent,
@@ -366,7 +369,11 @@ export async function POST(req: NextRequest) {
 
       // The photographed car put back over Gemini's redraw (badges, wheels, plate), when the
       // GPU service is configured; otherwise, or on any refusal, the render as drawn.
-      const drawn = { data: Buffer.from(swapped.base64, 'base64'), mimeType: swapped.mimeType }
+      const raw = { data: Buffer.from(swapped.base64, 'base64'), mimeType: swapped.mimeType }
+      // His own photo laid back over the larger one, or the colour of the car held to the photo's.
+      const laid = ownPlace && canvas ? await keepPhoto(raw.data, canvas) : null
+      const paint = inside || laid ? null : await keepPaint(Buffer.from(image.base64, 'base64'), box, raw, canvas ? canvas.car : box)
+      const drawn = laid?.kept ? { data: laid.image, mimeType: 'image/jpeg' } : paint ? { data: paint.image, mimeType: paint.mimeType } : raw
       const protection: VehicleProtectionResult = inside || frame ? { image: drawn.data, mimeType: drawn.mimeType, protected: false, skipped: inside ? 'interior' : 'film_frame' } : await protectVehicle(
         Buffer.from(image.base64, 'base64'),
         drawn,
@@ -392,7 +399,7 @@ export async function POST(req: NextRequest) {
             backgroundSlug,
             customBackground: isCustom,
             // The side the room was sent from (a preset decor).
-            roomView: inside ? null : reference?.view ?? flat?.view ?? null,
+            roomView: inside ? null : ownPlace ? view : reference?.view ?? flat?.view ?? null,
             // A photo of the inside: the view of the decor behind its glass, and what the photo shows
             // (the step of the guided shoot), which the presentation video speaks of.
             ...(inside ? {
@@ -403,6 +410,8 @@ export async function POST(req: NextRequest) {
             photoChecked: photoCheck.checked,
             aspectRatio: aspectRatio ?? null,
             filmFrame: inside ? null : frame,
+            ...(laid ? { photoKept: laid.kept } : {}),
+            ...(paint ? { paintDrift: paint.drift === null ? null : Math.round(paint.drift * 10) / 10, paintCorrected: paint.corrected } : {}),
             characteristics: characteristics?.trim() || null,
             vehicleProtection: protection.protected
               ? { protected: true, ...(protection.diagnostics ? { diagnostics: protection.diagnostics } : {}) }
