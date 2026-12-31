@@ -68,4 +68,4 @@ Vengono da aziende di ogni dimensione. Il principio vale anche per un piccolo co
 
 ---
 
-*VirtuAuto trasforma le tue foto in un [video di presentazione](/it/blog/video-presentazione-auto-voce) verticale da 20 a 35 secondi. I primi render delle foto sono gratuiti, senza carta.*
+*VirtuAuto trasforma le tue foto in un [video di presentazione](/it/blog/video-presentazione-auto-voce) verticale da 20 a 40 secondi. I primi render delle foto sono gratuiti, senza carta.*

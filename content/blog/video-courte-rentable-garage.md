@@ -68,4 +68,4 @@ Ils viennent d'entreprises de toutes tailles. Le principe vaut pour un petit gar
 
 ---
 
-*VirtuAuto fait de vos photos une [vidéo de présentation](/blog/video-presentation-voiture-voix) de 20 à 35 secondes, au format vertical. Les premiers rendus photo sont offerts, sans carte bancaire.*
+*VirtuAuto fait de vos photos une [vidéo de présentation](/blog/video-presentation-voiture-voix) de 20 à 40 secondes, au format vertical. Les premiers rendus photo sont offerts, sans carte bancaire.*

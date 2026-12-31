@@ -416,7 +416,7 @@ export default function StudioClient({ userId, photos: stored, initialSelection,
       ...(hasVehicle ? [] : [{ at: 'car' as const, text: tr('Choisissez la marque, le modèle et l’année.') }]),
       ...(amount === undefined ? [{ at: 'car' as const, text: tr('Le prix n’est pas valide.') }] : []),
       ...(withText && tooWide ? [{ at: 'words' as const, text: tr('Une phrase est trop longue pour l’écran d’un téléphone. Raccourcissez-la.') }] : []),
-      ...(!tooLong ? [] : length === 'auto' ? [{ at: withText ? 'words' as const : 'photos' as const, text: tr('Ce texte dure plus de 35 secondes. Raccourcissez-le.') }]
+      ...(!tooLong ? [] : length === 'auto' ? [{ at: withText ? 'words' as const : 'photos' as const, text: tr('Ce texte dure plus de 40 secondes. Raccourcissez-le.') }]
         : [{ at: 'video' as const, text: tr('Trop d’images ou de texte pour {0} secondes. Retirez-en, ou choisissez une durée plus longue.', [length]) }]),
     ]),
   ]

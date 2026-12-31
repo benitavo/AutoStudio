@@ -43,6 +43,7 @@ export const maxDuration = 300
 const WATCHDOG_MS = 270_000
 const FAILED_MESSAGE = trKey('La vidéo n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez.')
 const TOO_LONG_MESSAGE = trKey('Lu à voix haute, ce texte dure plus de 35 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
+const TOO_LONG_FILM = trKey('Lu à voix haute, ce texte dure plus de 40 secondes. Raccourcissez-le. Aucun crédit n’a été consommé.')
 const TOO_LONG_FOR_LENGTH = trKey('Trop d’images ou de texte pour la durée choisie. Retirez-en, ou choisissez une durée plus longue. Aucun crédit n’a été consommé.')
 const NO_VOICE_MESSAGE = trKey('La voix n’a pas pu être créée, aucun crédit n’a été consommé. Réessayez, ou décochez « Voix ».')
 /** What the library shows as the video's style. */
@@ -200,7 +201,7 @@ export async function POST(req: NextRequest) {
   const holds = signature ? asked.map(l => l.settings.hold) : undefined
   // Clearly too long, before anything is paid: the real voice decides afterwards.
   if (length !== 'auto' && isTooLong(sentences, cardSeconds, holds, limits)) return refuse(TOO_LONG_FOR_LENGTH)
-  if ((withText || holds?.some(Boolean)) && isTooLong(sentences, cardSeconds, holds, limits)) return refuse(trKey('Ce texte dure plus de 35 secondes. Raccourcissez-le.'))
+  if ((withText || holds?.some(Boolean)) && isTooLong(sentences, cardSeconds, holds, limits)) return refuse(signature ? trKey('Ce texte dure plus de 40 secondes. Raccourcissez-le.') : trKey('Ce texte dure plus de 35 secondes. Raccourcissez-le.'))
 
   const analytics = { userId, email: session.user.email ?? null, plan: workspace.plan, workspaceId }
   let deduction: DeductResult | null = null
@@ -319,7 +320,7 @@ export async function POST(req: NextRequest) {
   }
 
   const fail = async (err: unknown, reason: 'timeout' | 'error', status: number) => {
-    const message = err instanceof TimelineTooLongError ? (length === 'auto' ? TOO_LONG_MESSAGE : TOO_LONG_FOR_LENGTH) : err instanceof VoiceFailedError ? NO_VOICE_MESSAGE : FAILED_MESSAGE
+    const message = err instanceof TimelineTooLongError ? (length !== 'auto' ? TOO_LONG_FOR_LENGTH : signature ? TOO_LONG_FILM : TOO_LONG_MESSAGE) : err instanceof VoiceFailedError ? NO_VOICE_MESSAGE : FAILED_MESSAGE
     stop.abort()
     const detail = err instanceof Error ? err.message : String(err)
     console.error('[presentation-video]', detail)

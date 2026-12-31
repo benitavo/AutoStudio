@@ -68,4 +68,4 @@ Vêm de empresas de todas as dimensões. O princípio vale para um stand pequeno
 
 ---
 
-*O VirtuAuto transforma as suas fotografias num [vídeo de apresentação](/pt/blog/video-apresentacao-carro-voz) vertical de 20 a 35 segundos. As primeiras imagens são grátis, sem cartão bancário.*
+*O VirtuAuto transforma as suas fotografias num [vídeo de apresentação](/pt/blog/video-apresentacao-carro-voz) vertical de 20 a 40 segundos. As primeiras imagens são grátis, sem cartão bancário.*

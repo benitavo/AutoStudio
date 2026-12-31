@@ -55,4 +55,4 @@ Ja, solange die Kosten pro Video sehr niedrig bleiben.
 
 ---
 
-*VirtuAuto macht aus Ihren Fotos ein [Präsentationsvideo](/de/blog/praesentationsvideo-auto-mit-stimme) von 20 bis 35 Sekunden im Hochformat. Die ersten Foto-Renderings sind kostenlos, ohne Kreditkarte.*
+*VirtuAuto macht aus Ihren Fotos ein [Präsentationsvideo](/de/blog/praesentationsvideo-auto-mit-stimme) von 20 bis 40 Sekunden im Hochformat. Die ersten Foto-Renderings sind kostenlos, ohne Kreditkarte.*

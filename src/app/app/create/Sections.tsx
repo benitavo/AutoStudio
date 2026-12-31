@@ -139,7 +139,7 @@ export function VideoSection({ choices, choose, language, videoEnabled, textEnab
                 </label>
               ))}
             </div>
-            <p className="mt-1.5 text-xs text-as-muted">{tr('Une vidéo longue demande plus d’images. En automatique : 20 à 35 secondes.')}</p>
+            <p className="mt-1.5 text-xs text-as-muted">{tr('Une vidéo longue demande plus d’images. En automatique : 20 à 40 secondes.')}</p>
           </div>
         </div>
             </Under>

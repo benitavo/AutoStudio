@@ -83,4 +83,4 @@ Três minutos, na vertical ou em quadrado. Não é razão para os encher.
 
 ---
 
-*Os [vídeos de apresentação do VirtuAuto](/pt/blog/video-apresentacao-carro-voz) duram de 15 a 60 segundos, à sua escolha: 20 a 35 segundos para atrair, mais para entrar em pormenor. As primeiras imagens são grátis, sem cartão bancário.*
+*Os [vídeos de apresentação do VirtuAuto](/pt/blog/video-apresentacao-carro-voz) duram de 15 a 60 segundos, à sua escolha: 20 a 40 segundos para atrair, mais para entrar em pormenor. As primeiras imagens são grátis, sem cartão bancário.*

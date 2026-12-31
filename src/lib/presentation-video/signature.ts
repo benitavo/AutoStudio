@@ -28,12 +28,14 @@ export const DESTINATIONS = [
 ] as const satisfies readonly { id: string; label: string; format: VideoFormat }[]
 export type Destination = typeof DESTINATIONS[number]['id']
 
-/** How long the film lasts. `auto`: as the pictures and the text ask, 20 to 35 seconds. */
+/** How long the film lasts. `auto`: as the pictures and the text ask, 20 to 40 seconds. */
 export const LENGTHS = ['auto', '15', '30', '45', '60'] as const
 export type FilmLength = typeof LENGTHS[number]
 export const isFilmLength = (v: unknown): v is FilmLength => typeof v === 'string' && (LENGTHS as readonly string[]).includes(v)
+/** Five seconds more than the first report's 35: with seven pictures its sentences were cut to the bone (31/12/2026). */
+export const AUTO_LIMITS: Limits = { min: DEFAULT_LIMITS.min, max: 40 }
 /** A length asked for is the most the film lasts, and it comes close to it. */
-export const limitsOf = (length: FilmLength): Limits => (length === 'auto' ? DEFAULT_LIMITS : { min: Number(length) - (length === '15' ? 1 : 3), max: Number(length) })
+export const limitsOf = (length: FilmLength): Limits => (length === 'auto' ? AUTO_LIMITS : { min: Number(length) - (length === '15' ? 1 : 3), max: Number(length) })
 
 /** The music beside the voice, in parts of its usual level. */
 export const MUSIC_LEVELS = { douce: 0.6, normale: 1, forte: 1.4 } as const

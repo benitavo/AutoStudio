@@ -22,7 +22,7 @@ export interface SignatureRequest extends Omit<VideoRequest, 'camera'> {
   car?: { make: string; model: string; year: number } | null
   /** Sentences written on screen; without it they are only said. */
   captions?: boolean
-  /** The length asked for; 20 to 35 seconds otherwise. */
+  /** The length asked for; 20 to 40 seconds otherwise. */
   limits?: Limits
   /** The music's level, 1 as usual. */
   musicLevel?: number
