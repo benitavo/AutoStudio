@@ -25,11 +25,11 @@ export interface CustomerStory {
   writtenIn: Locale
   quote: Record<Locale, string>
   /**
-   * A picture next to the words, in portrait (9:16, under public/temoignages/). It illustrates
-   * what they said and is not their own screenshot or film: the card labels it « Illustration ».
-   * Never a generated face or a made-up screenshot next to a real name.
+   * A picture next to the words (under public/temoignages/), in portrait (9:16) or square. It
+   * illustrates what they said and is not their own screenshot or film: the card labels it
+   * « Illustration ». Never a generated face or a made-up screenshot next to a real name.
    */
-  media?: { src: string; alt: Record<Locale, string> }
+  media?: { src: string; shape?: 'portrait' | 'square'; alt: Record<Locale, string> }
   /** When their agreement to be quoted with this text was recorded (YYYY-MM-DD). Not shown. */
   agreedOn: string
 }
@@ -55,6 +55,18 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
     ...PHONE,
     name: 'Sophie',
     saidOn: '2026-12-12',
+    media: {
+      src: '/temoignages/sophie-showroom.webp',
+      shape: 'square',
+      alt: {
+        fr: 'Illustration : un SUV gris dans un showroom sombre',
+        en: 'Illustration: a grey SUV in a dark showroom',
+        es: 'Ilustración: un SUV gris en un showroom oscuro',
+        pt: 'Ilustração: um SUV cinzento num showroom escuro',
+        it: 'Illustrazione: un SUV grigio in uno showroom scuro',
+        de: 'Illustration: ein grauer SUV in einem dunklen Showroom',
+      },
+    },
     quote: {
       fr: 'Première vidéo publiée hier soir pour un SUV. Ce matin, deux demandes d’essai en message privé. L’annonce avait enfin l’air aussi premium en ligne que la voiture en vrai.',
       en: 'First video posted last night for an SUV. This morning, two test-drive requests by private message. At last the listing looked as premium online as the car does in real life.',
@@ -91,6 +103,17 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   {
     ...PHONE,
     name: 'Thomas',
+    media: {
+      src: '/temoignages/thomas-showroom.webp',
+      alt: {
+        fr: 'Illustration : un SUV gris dans un showroom lumineux',
+        en: 'Illustration: a grey SUV in a bright showroom',
+        es: 'Ilustración: un SUV gris en un showroom luminoso',
+        pt: 'Ilustração: um SUV cinzento num showroom luminoso',
+        it: 'Illustrazione: un SUV grigio in uno showroom luminoso',
+        de: 'Illustration: ein grauer SUV in einem hellen Showroom',
+      },
+    },
     quote: {
       fr: 'Je gère mon garage seul. Avant, les réseaux passaient après tout le reste. Là, je fais la photo et la vidéo entre deux clients, et ça sort propre à chaque fois.',
       en: 'I run my garage on my own. Social media used to come after everything else. Now I do the photo and the video between two customers, and it comes out clean every time.',
@@ -139,6 +162,18 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   {
     ...PHONE,
     name: 'Hugo',
+    media: {
+      src: '/temoignages/hugo-showroom.webp',
+      shape: 'square',
+      alt: {
+        fr: 'Illustration : un SUV gris dans le showroom d’un garage',
+        en: 'Illustration: a grey SUV in a dealership showroom',
+        es: 'Ilustración: un SUV gris en el showroom de un concesionario',
+        pt: 'Ilustração: um SUV cinzento no showroom de um stand',
+        it: 'Illustrazione: un SUV grigio nello showroom di un concessionario',
+        de: 'Illustration: ein grauer SUV im Showroom eines Autohauses',
+      },
+    },
     quote: {
       fr: 'Une voiture restée trois mois sur le parc a été relancée avec une vidéo VirtuAuto. Elle est partie en dix jours. Le visuel a fait la différence.',
       en: 'A car that had sat on the lot for three months was relaunched with a VirtuAuto video. It sold within ten days. The visuals made the difference.',

@@ -65,8 +65,11 @@ async function StoryCard({ story }: { story: CustomerStory }) {
         </blockquote>
         {story.writtenIn !== tr.locale && <p className="mt-2 text-xs text-as-muted">{tr('Témoignage traduit')}</p>}
         {story.media && (
-          <div className="relative mx-auto mt-5 aspect-[9/16] w-[62%] max-w-[220px] overflow-hidden rounded-[18px] bg-as-night shadow-[0_12px_28px_-12px_rgba(11,12,15,0.55)] ring-1 ring-as-ink/10">
-            <Image src={story.media.src} alt={story.media.alt[tr.locale]} fill sizes="220px" quality={70} className="object-cover" />
+          <div className={cn(
+            'relative mx-auto mt-5 overflow-hidden bg-as-night shadow-[0_12px_28px_-12px_rgba(11,12,15,0.55)] ring-1 ring-as-ink/10',
+            story.media.shape === 'square' ? 'aspect-square w-[82%] max-w-[280px] rounded-[14px]' : 'aspect-[9/16] w-[62%] max-w-[220px] rounded-[18px]',
+          )}>
+            <Image src={story.media.src} alt={story.media.alt[tr.locale]} fill sizes={story.media.shape === 'square' ? '280px' : '220px'} quality={70} className="object-cover" />
             <span className="absolute left-2 top-2 rounded-full bg-as-night/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-as-cream backdrop-blur-sm">
               {tr('Illustration')}
             </span>
@@ -80,20 +83,13 @@ async function StoryCard({ story }: { story: CustomerStory }) {
 export async function CustomerStories({ items }: { items: readonly CustomerStory[] }) {
   if (items.length === 0) return null
   const tr = await getTr()
-  // The average of the stars given, never a figure from elsewhere.
-  const average = items.reduce((a, s) => a + s.stars, 0) / items.length
-  const averageText = average.toLocaleString(tr.intl, { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   return (
     <section id="temoignages" aria-labelledby="temoignages-title" className="section-y bg-as-cream">
       <div className="page-container">
         <h2 id="temoignages-title" className={cn(H2_HOME, 'mx-auto max-w-[14em] text-center text-as-ink')}>
           {tr('Ils promeuvent leurs voitures avec VirtuAuto.')}
         </h2>
-        <p className="mt-5 flex items-center justify-center gap-2 text-sm font-semibold text-as-ink md:text-base">
-          <StarsRow value={Math.round(average)} label={tr('{0} sur 5', [averageText])} />
-          {tr('{0}/5 sur {1} témoignages', [averageText, items.length])}
-        </p>
-        <p className="mx-auto mt-2 max-w-[40em] text-center text-sm text-as-muted text-balance md:text-base">
+        <p className="mx-auto mt-5 max-w-[40em] text-center text-sm text-as-muted text-balance md:text-base">
           {fr(tr('Retours de revendeurs qui créent leurs photos studio et vidéos de présentation avec VirtuAuto.'))}
         </p>
         <ul className="mx-auto mt-12 max-w-[1080px] columns-1 gap-5 sm:columns-2 lg:columns-3">
