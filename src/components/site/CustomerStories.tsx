@@ -65,11 +65,8 @@ async function StoryCard({ story }: { story: CustomerStory }) {
         </blockquote>
         {story.writtenIn !== tr.locale && <p className="mt-2 text-xs text-as-muted">{tr('Témoignage traduit')}</p>}
         {story.media && (
-          <div className={cn(
-            'relative mx-auto mt-5 overflow-hidden bg-as-night shadow-[0_12px_28px_-12px_rgba(11,12,15,0.55)] ring-1 ring-as-ink/10',
-            story.media.shape === 'square' ? 'aspect-square w-[82%] max-w-[280px] rounded-[14px]' : 'aspect-[9/16] w-[62%] max-w-[220px] rounded-[18px]',
-          )}>
-            <Image src={story.media.src} alt={story.media.alt[tr.locale]} fill sizes={story.media.shape === 'square' ? '280px' : '220px'} quality={70} className="object-cover" />
+          <div className="relative mx-auto mt-5 aspect-[9/16] w-[62%] max-w-[220px] overflow-hidden rounded-[18px] bg-as-night shadow-[0_12px_28px_-12px_rgba(11,12,15,0.55)] ring-1 ring-as-ink/10">
+            <Image src={story.media.src} alt={story.media.alt[tr.locale]} fill sizes="220px" quality={70} className="object-cover" />
             <span className="absolute left-2 top-2 rounded-full bg-as-night/70 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-as-cream backdrop-blur-sm">
               {tr('Illustration')}
             </span>

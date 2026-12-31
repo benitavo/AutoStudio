@@ -25,11 +25,13 @@ export interface CustomerStory {
   writtenIn: Locale
   quote: Record<Locale, string>
   /**
-   * A picture next to the words (under public/temoignages/), in portrait (9:16) or square. It
-   * illustrates what they said and is not their own screenshot or film: the card labels it
-   * « Illustration ». Never a generated face or a made-up screenshot next to a real name.
+   * A picture next to the words (under public/temoignages/, 9:16): a car, or a mockup of the post,
+   * conversation or statistics they talk about. It illustrates what they said and is not their own
+   * screenshot or film: the card labels it « Illustration », and every name, avatar and figure in
+   * a mockup is blurred, so it cannot pass for their account or their results. Never a face next
+   * to a real name unless it is that person's own photo.
    */
-  media?: { src: string; shape?: 'portrait' | 'square'; alt: Record<Locale, string> }
+  media?: { src: string; alt: Record<Locale, string> }
   /** When their agreement to be quoted with this text was recorded (YYYY-MM-DD). Not shown. */
   agreedOn: string
 }
@@ -56,15 +58,14 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
     name: 'Sophie',
     saidOn: '2026-12-12',
     media: {
-      src: '/temoignages/sophie-showroom.webp',
-      shape: 'square',
+      src: '/temoignages/sophie-post.webp',
       alt: {
-        fr: 'Illustration : un SUV gris dans un showroom sombre',
-        en: 'Illustration: a grey SUV in a dark showroom',
-        es: 'Ilustración: un SUV gris en un showroom oscuro',
-        pt: 'Ilustração: um SUV cinzento num showroom escuro',
-        it: 'Illustrazione: un SUV grigio in uno showroom scuro',
-        de: 'Illustration: ein grauer SUV in einem dunklen Showroom',
+        fr: 'Illustration : un post Instagram d’un SUV gris dans un showroom sombre',
+        en: 'Illustration: an Instagram post of a grey SUV in a dark showroom',
+        es: 'Ilustración: una publicación de Instagram de un SUV gris en un showroom oscuro',
+        pt: 'Ilustração: uma publicação de Instagram de um SUV cinzento num showroom escuro',
+        it: 'Illustrazione: un post Instagram di un SUV grigio in uno showroom scuro',
+        de: 'Illustration: ein Instagram-Beitrag mit einem grauen SUV in einem dunklen Showroom',
       },
     },
     quote: {
@@ -79,6 +80,17 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   {
     ...PHONE,
     name: 'Mehdi',
+    media: {
+      src: '/temoignages/mehdi-conversation.webp',
+      alt: {
+        fr: 'Illustration : une conversation avec la vidéo d’une voiture, nom du garage flouté',
+        en: 'Illustration: a conversation with a video of a car, the garage’s name blurred',
+        es: 'Ilustración: una conversación con el vídeo de un coche, nombre del concesionario difuminado',
+        pt: 'Ilustração: uma conversa com o vídeo de um carro, nome do stand desfocado',
+        it: 'Illustrazione: una conversazione con il video di un’auto, nome del concessionario sfocato',
+        de: 'Illustration: ein Chat mit dem Video eines Autos, Name des Autohauses unkenntlich',
+      },
+    },
     quote: {
       fr: 'Le plus fort, c’est la vidéo parlée. Elle dit l’année, le kilométrage et le prix, avec les sous-titres. Les clients arrivent en connaissant déjà la voiture.',
       en: 'The best part is the narrated video. It gives the year, the mileage and the price, with subtitles. Customers arrive already knowing the car.',
@@ -138,6 +150,17 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
   {
     ...PHONE,
     name: 'Julien',
+    media: {
+      src: '/temoignages/julien-statistiques.webp',
+      alt: {
+        fr: 'Illustration : des statistiques de vues Instagram, chiffres floutés',
+        en: 'Illustration: Instagram view statistics, figures blurred',
+        es: 'Ilustración: estadísticas de visualizaciones de Instagram, cifras difuminadas',
+        pt: 'Ilustração: estatísticas de visualizações do Instagram, números desfocados',
+        it: 'Illustrazione: statistiche delle visualizzazioni di Instagram, cifre sfocate',
+        de: 'Illustration: Instagram-Aufrufstatistiken, Zahlen unkenntlich',
+      },
+    },
     quote: {
       fr: 'Quatorze vidéos ce mois-ci, toutes avec la même identité visuelle. Je compare ce qui marche et j’améliore sans repartir de zéro à chaque fois.',
       en: 'Fourteen videos this month, all with the same visual identity. I compare what works and improve without starting from scratch every time.',
@@ -163,15 +186,14 @@ export const CUSTOMER_STORIES: readonly CustomerStory[] = [
     ...PHONE,
     name: 'Hugo',
     media: {
-      src: '/temoignages/hugo-showroom.webp',
-      shape: 'square',
+      src: '/temoignages/hugo-post.webp',
       alt: {
-        fr: 'Illustration : un SUV gris dans le showroom d’un garage',
-        en: 'Illustration: a grey SUV in a dealership showroom',
-        es: 'Ilustración: un SUV gris en el showroom de un concesionario',
-        pt: 'Ilustração: um SUV cinzento no showroom de um stand',
-        it: 'Illustrazione: un SUV grigio nello showroom di un concessionario',
-        de: 'Illustration: ein grauer SUV im Showroom eines Autohauses',
+        fr: 'Illustration : un post Instagram d’une compacte rouge dans un showroom',
+        en: 'Illustration: an Instagram post of a red hatchback in a showroom',
+        es: 'Ilustración: una publicación de Instagram de un compacto rojo en un showroom',
+        pt: 'Ilustração: uma publicação de Instagram de um compacto vermelho num showroom',
+        it: 'Illustrazione: un post Instagram di una compatta rossa in uno showroom',
+        de: 'Illustration: ein Instagram-Beitrag mit einem roten Kompaktwagen in einem Showroom',
       },
     },
     quote: {
