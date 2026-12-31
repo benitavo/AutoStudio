@@ -10,8 +10,10 @@ import { trKey, type Tr } from '@/i18n/tr-core'
 // videotour.ai shows its own (31/12/2026): white cards in staggered columns on the paper, each with
 // its first name (the rest blurred), where the words come from, the stars, the words, and a picture
 // in a phone's shape. The pictures illustrate the words and say so. With no story, nothing renders.
+// The avatar is the initial: a face only if it is the customer's own photo, never a generated one.
 
 const SOURCE: Record<StorySource, { label: string; tone: string }> = {
+  phone: { label: trKey('Appel client'), tone: 'bg-[#FDF0D5] text-[#7A4505]' },
   video: { label: trKey('Vidéo client'), tone: 'bg-[#FDF0D5] text-[#7A4505]' },
   instagram: { label: trKey('Instagram'), tone: 'bg-[#FCE7F1] text-[#8A1F55]' },
   message: { label: trKey('Message'), tone: 'bg-[#E4F5EA] text-[#1D6B3A]' },
