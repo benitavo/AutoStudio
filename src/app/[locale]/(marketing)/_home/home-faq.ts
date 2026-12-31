@@ -7,7 +7,7 @@ export function homeFaq({ renderCost, retouchCost, presentationCost, presentatio
   const credits = (n: number) => tr('{0} crédit{1}', [n, n > 1 ? 's' : ''])
   return [
     // The home's argument first: the honest answer to "does it sell more", with the one sourced
-    // figure also shown in VisibilitySells, then the time it takes (render times as below; the
+    // figure it was checked against (31/12/2026), then the time it takes (render times as below; the
     // video's "une à deux minutes" as Mon parc says it).
     {
       q: tr('La vidéo fait-elle vraiment vendre plus de voitures ?'),

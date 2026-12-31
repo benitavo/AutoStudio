@@ -19,7 +19,6 @@ import { TrackedLink } from './_components/TrackedLink'
 import { Hero } from './_home/Hero'
 import { VideoGallery } from '@/components/site/VideoGallery'
 import { Journey } from './_home/Journey'
-import { VisibilitySells } from './_home/VisibilitySells'
 import { TwoExamples } from './_home/TwoExamples'
 import { BookDemo } from './_home/BookDemo'
 import { GuidesTeaser } from './_home/GuidesTeaser'
@@ -29,9 +28,9 @@ import { fr } from '@/lib/typo'
 
 // The home as a dark showroom (30/12/2026), argued since 31/12/2026 around one idea: cars seen
 // more sell more, and showing each one on the social networks takes minutes. A line and a film, the
-// whole journey (a video on a phone, then the road of its four steps), why visibility sells (sourced
-// figures), the example videos, a slot to book, two more
-// cars edge to edge; then the paper for prices, questions, guides, and a last call where the photo of
+// whole journey (a video on a phone, then the road of its four steps), the example videos, two more
+// cars edge to edge, then a slot to book, just above the prices (and so above the reviews, which
+// come after them once there are real ones: asked for on 31/12/2026); then the paper for prices, questions, guides, and a last call where the photo of
 // a car is dropped. Kept short on purpose. Prices and costs come from PricingConfig and AiFeature (never hardcoded):
 // the page is static and refreshed within this window when an admin changes them. It exists in
 // every language (/en, /es, /pt, /it, /de): its texts go through tr(), and the blocks about pages
@@ -72,10 +71,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <LandingViewedTracker />
       <Hero withVideo={presentationCost != null} withVoice={presentationTextCost != null} summary={summarize(testimonials)} />
       <Journey withVideo={presentationCost != null} withVoice={presentationTextCost != null} />
-      <VisibilitySells />
       {presentationCost != null && <VideoGallery />}
-      <BookDemo />
       <TwoExamples />
+      <BookDemo />
 
       <section id="tarifs" aria-labelledby="tarifs-title" className={'py-14 md:py-16'}>
         <div className="page-container">
