@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "vercel-build": "tsx scripts/migrate-production.ts && next build",
+    "vercel-build": "tsx scripts/migrate-production.ts && tsx scripts/marketing/gallery_films.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "node scripts/patch-react.mjs && prisma generate",
